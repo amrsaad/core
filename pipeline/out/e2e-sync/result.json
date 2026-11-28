@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T09:43:15.587Z",
+ "at": "2026-11-28T11:50:10.038Z",
  "runs": [
   {
    "browser": "webkit",
@@ -54,12 +54,12 @@
    },
    "diagLines": 21,
    "diagSample": [
-    "hfh9 vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=DIV.pad band=none pt=none short=no",
-    "hfh9 sync: first upload waits for stable playback",
-    "hfh9 app: hidden",
-    "hfh9 sync: first upload released (app left) after 3.0 s"
+    "h81z vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no",
+    "h81z sync: first upload waits for stable playback",
+    "h81z app: hidden",
+    "h81z sync: first upload released (app left) after 3.0 s"
    ],
-   "writeDelayMs": 10032,
+   "writeDelayMs": 10020,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -121,12 +121,12 @@
    },
    "diagLines": 21,
    "diagSample": [
-    "k2z7 sync: first upload waits for stable playback",
-    "k2z7 vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no",
-    "k2z7 app: hidden",
-    "k2z7 sync: first upload released (app left) after 3.0 s"
+    "fzrd sync: first upload waits for stable playback",
+    "fzrd vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no",
+    "fzrd app: hidden",
+    "fzrd sync: first upload released (app left) after 3.0 s"
    ],
-   "writeDelayMs": 10020,
+   "writeDelayMs": 10018,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
