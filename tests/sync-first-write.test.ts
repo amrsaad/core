@@ -224,7 +224,9 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     }) as typeof fetch;
     const { s2, seen } = mk(t, { firstPlay: undefined }, f);
     void s2.start();
-    for (let i = 0; i < 40 && !putStarted; i++) {
+    // Runde 58c: Ver- und Entschlüsseln laufen in echter Zeit. Auf dem CI-Runner reichten 40 Runden einmal nicht (putStarted false). Deshalb Grenze in echter Zeit (5 s) statt fester Rundenzahl.
+    const putBy = performance.now() + 5000;
+    for (let i = 0; (i < 40 || performance.now() < putBy) && !putStarted; i++) {
       await vi.advanceTimersByTimeAsync(50);
       for (let j = 0; j < 10; j++) await tick();
     }
