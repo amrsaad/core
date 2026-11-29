@@ -41,8 +41,8 @@
    "status": "inactive",
    "lastShort": "2022-03-25",
    "checked": [],
-   "note": "kein neues Short seit 2022-03-25",
-   "lastRun": "2026-11-24T13:32:09.039Z"
+   "lastRun": "2026-11-29T11:48:51.026Z",
+   "note": "kein neues Short seit 2022-03-25"
   },
   {
    "name": "Yasir Qadhi",
@@ -125,8 +125,8 @@
    "status": "inactive",
    "lastShort": "2025-02-28",
    "checked": [],
-   "note": "kein neues Short seit 2025-02-28",
-   "lastRun": "2026-11-24T13:34:02.275Z"
+   "lastRun": "2026-11-29T11:48:56.035Z",
+   "note": "kein neues Short seit 2025-02-28"
   },
   {
    "name": "Renaissance Periodization",
@@ -169,7 +169,7 @@
    "status": "active",
    "lastShort": "2026-10-09",
    "checked": [],
-   "lastRun": "2026-11-24T13:34:50.078Z"
+   "lastRun": "2026-11-29T11:49:00.818Z"
   },
   {
    "name": "Peter Attia MD",
@@ -212,8 +212,8 @@
    "lastShort": "2026-07-10",
    "status": "inactive",
    "checked": [],
-   "note": "kein neues Short seit 2026-07-10",
-   "lastRun": "2026-11-24T13:35:37.440Z"
+   "lastRun": "2026-11-29T11:49:05.525Z",
+   "note": "kein neues Short seit 2026-07-10"
   },
   {
    "name": "Cataract Coach",
@@ -239,7 +239,7 @@
    "status": "active",
    "lastShort": "2026-10-07",
    "checked": [],
-   "lastRun": "2026-11-24T13:35:42.061Z"
+   "lastRun": "2026-11-29T11:49:10.356Z"
   },
   {
    "name": "Shannon Wong MD",
@@ -253,8 +253,8 @@
    "status": "inactive",
    "lastShort": "2026-02-28",
    "checked": [],
-   "note": "kein neues Short seit 2026-02-28",
-   "lastRun": "2026-11-24T13:35:46.717Z"
+   "lastRun": "2026-11-29T11:49:15.051Z",
+   "note": "kein neues Short seit 2026-02-28"
   },
   {
    "name": "glaucomavids",
@@ -269,8 +269,8 @@
    "lastShort": "2024-06-27",
    "status": "inactive",
    "checked": [],
-   "note": "kein neues Short seit 2024-06-27",
-   "lastRun": "2026-11-24T13:35:51.418Z"
+   "lastRun": "2026-11-29T11:49:19.909Z",
+   "note": "kein neues Short seit 2024-06-27"
   },
   {
    "name": "Ophthalminute",
@@ -285,7 +285,7 @@
    "lastShort": "2026-10-19",
    "status": "active",
    "checked": [],
-   "lastRun": "2026-11-24T13:35:56.076Z"
+   "lastRun": "2026-11-29T11:49:24.602Z"
   },
   {
    "name": "Two Minute Papers",
@@ -300,8 +300,8 @@
    "lastShort": "2026-06-05",
    "status": "inactive",
    "checked": [],
-   "note": "kein neues Short seit 2026-06-05",
-   "lastRun": "2026-11-24T13:36:00.713Z"
+   "lastRun": "2026-11-29T11:49:29.375Z",
+   "note": "kein neues Short seit 2026-06-05"
   },
   {
    "name": "AI Explained",
@@ -329,8 +329,8 @@
    "lastShort": "2026-09-01",
    "status": "inactive",
    "checked": [],
-   "note": "kein neues Short seit 2026-09-01",
-   "lastRun": "2026-11-24T13:36:18.967Z"
+   "lastRun": "2026-11-29T11:49:34.062Z",
+   "note": "kein neues Short seit 2026-09-01"
   },
   {
    "name": "Dwarkesh Patel",
@@ -359,8 +359,8 @@
    "lastShort": "2024-09-21",
    "status": "inactive",
    "checked": [],
-   "note": "kein neues Short seit 2024-09-21",
-   "lastRun": "2026-11-24T13:36:49.796Z"
+   "lastRun": "2026-11-29T11:49:38.742Z",
+   "note": "kein neues Short seit 2024-09-21"
   },
   {
    "name": "3Blue1Brown",
@@ -470,7 +470,8 @@
    "resolvedTitle": "Veritasium",
    "verified": true,
    "status": "active",
-   "lastShort": "2026-10-27"
+   "lastShort": "2026-10-27",
+   "checked": []
   },
   {
    "name": "Dinge Erklärt, Kurzgesagt",
@@ -483,7 +484,7 @@
    "resolvedTitle": "Dinge Erklärt – Kurzgesagt",
    "verified": true,
    "status": "inactive",
-   "note": "keine Shorts gefunden (UUSH 404, channel-feed 200, shorts-tab 0 (0))"
+   "checked": []
   },
   {
    "name": "Kurzgesagt",
@@ -496,7 +497,8 @@
    "resolvedTitle": "Kurzgesagt – In a Nutshell",
    "verified": true,
    "status": "active",
-   "lastShort": "2026-10-29"
+   "lastShort": "2026-10-29",
+   "checked": []
   },
   {
    "name": "TED-Ed",
@@ -510,7 +512,9 @@
    "verified": true,
    "status": "inactive",
    "lastShort": "2026-04-23",
-   "note": "kein neues Short seit 2026-04-23"
+   "checked": [],
+   "note": "kein neues Short seit 2026-04-23",
+   "lastRun": "2026-11-29T11:48:46.249Z"
   }
  ]
 }
