@@ -167,7 +167,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await navTo(page, 'Settings');
       await page.waitForSelector('[data-testid=sync-card]');
       c.settingsTokenField = (await page.locator('[data-testid=sync-token]').count()) === 0;
-      c.settingsLastSync = /^Last sync: (just now|\d+ min ago)/.test((await page.textContent('[data-testid=sync-last]')) ?? '');
+      // Runde 58: der letzte Tipp auf Save ist eine lokale Änderung, bis zum Upload steht hier "Last sync: upload pending". Die Zeit muss danach von selbst zurückkommen (höchstens 45 s).
+      const tLs = Date.now();
+      const lsFirst = (await page.textContent('[data-testid=sync-last]')) ?? '';
+      c.settingsLastSync = await waitFor(page, () => /^Last sync: (just now|\d+ min ago)/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? ''), null, 45000);
+      console.error(`${name}/${kind}: Settings Last sync zuerst "${lsFirst}", Zeit sichtbar ${c.settingsLastSync} nach ${Date.now() - tLs} ms, am Ende "${(await page.textContent('[data-testid=sync-last]')) ?? ''}"`);
       await page.click('[data-testid=copy-diagnostics]');
       await waitFor(page, () => !!window.__copied, null, 5000);
       const diag = await page.evaluate(() => window.__copied ?? '');
