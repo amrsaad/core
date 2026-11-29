@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T11:56:54.612Z",
+ "at": "2026-11-29T17:20:43.325Z",
  "runs": [
   {
    "browser": "webkit",
@@ -13,6 +13,16 @@
     "tokenNotInDom": true,
     "firstUploadHeldWhileIdle": true,
     "firstUploadWaitLine": true,
+    "pendingShownBeforeUpload": true,
+    "pendingNoPut": true,
+    "noStaleTokenErrorWhilePending": true,
+    "syncNowTappableWhilePending": true,
+    "noJustNowBeforeUpload": true,
+    "syncNowOnePut": true,
+    "afterSyncNowJustNow": true,
+    "afterSyncNowPendingGone": true,
+    "syncNowNoSecondPut": true,
+    "remoteEqualsLocalAfterSyncNow": true,
     "firstFileCreated": true,
     "diagFlushedOnHide": true,
     "diagInFile": true,
@@ -27,6 +37,20 @@
     "captionInFile": true,
     "debounceOneWrite": true,
     "debounceFromLast": true,
+    "localChangeShowsPendingWithin1s": true,
+    "localChangeNoNewPut": true,
+    "localChangeSyncNowTappable": true,
+    "localChangeSyncNowOnePut": true,
+    "afterSyncNowTimeAndEqual": true,
+    "delayedPutStartedAndSyncing": true,
+    "changeDuringPutShowsPending": true,
+    "afterDelayedPutPendingNotJustNow": true,
+    "delayedPutThenSyncNowOnePut": true,
+    "delayedPutThenSyncNowEqual": true,
+    "reloadUnsyncedNoTime": true,
+    "reloadUnsyncedThenSyncNow": true,
+    "steadyPlaybackNoPending": true,
+    "steadyPlaybackTicksHappened": true,
     "bUnlocked": true,
     "firstVideoLoadedB": true,
     "bHasTokenFromQr": true,
@@ -52,28 +76,72 @@
     "qrNoteAboutToken": true,
     "copyFullShown": true,
     "copyFullNote": true,
+    "copyFailShowsField": true,
+    "copyFailLine": true,
     "freshLockedScreen": true,
     "freshNoMomentBeforeUnlock": true,
     "freshUnlocked": true,
     "freshPasteWayUsed": true,
     "freshTokenStoredFromLink": true,
-    "freshKeyInIdbAndCache": false,
+    "freshKeyInIdb": true,
     "freshSyncStartedByItself": true,
     "freshAdoptedSeenSavedNotes": true,
     "freshAdoptedSettings": true,
+    "freshTimeShownWithProof": true,
     "freshLastSyncShown": true,
     "freshNoSecretsInDom": true,
+    "freshReloadStaysUnlocked": true,
+    "freshReloadTokenStays": true,
+    "freshReloadSyncRuns": true,
+    "freshReloadKeyInIdb": true,
+    "freshEPasteLocked": true,
+    "freshEUnlocked": true,
+    "freshKeyInIdbAndCache": false,
+    "freshEReloadStaysUnlocked": true,
+    "freshEReloadTokenStays": true,
+    "freshEReloadStored": false,
+    "freshEIdbDeleted": true,
+    "freshERestoredFromCache": true,
+    "freshERestoredTokenStays": false,
+    "freshERestoredIdbRewritten": false,
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 21,
+   "diagLines": 23,
    "diagSample": [
-    "uvkk vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=DIV.pad band=none pt=none short=no sbs=none",
-    "uvkk sync: first upload waits for stable playback",
-    "uvkk app: hidden",
-    "uvkk sync: first upload released (app left) after 3.0 s"
+    "suiv sync: first upload released (sync now) after 3.1 s",
+    "suiv sync: packed 2 kB to 1 kB",
+    "suiv sync: PUT ok 2 kB in 0.0 s",
+    "suiv app: hidden"
    ],
-   "writeDelayMs": 10037,
+   "writeDelayMs": 10036,
+   "keyProbeB": {
+    "raw": true,
+    "gh": true,
+    "keyCache": true,
+    "tokCache": true
+   },
+   "keyProbe": {
+    "p0": {
+     "raw": true,
+     "gh": true,
+     "keyCache": false,
+     "tokCache": false
+    },
+    "p1": {
+     "raw": true,
+     "gh": true,
+     "keyCache": false,
+     "tokCache": false
+    }
+   },
+   "lastSyncShownMs": 344,
+   "syncDisplay": [
+    {
+     "at": 344,
+     "t": "Last sync: just now"
+    }
+   ],
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -94,6 +162,16 @@
     "tokenNotInDom": true,
     "firstUploadHeldWhileIdle": true,
     "firstUploadWaitLine": true,
+    "pendingShownBeforeUpload": true,
+    "pendingNoPut": true,
+    "noStaleTokenErrorWhilePending": true,
+    "syncNowTappableWhilePending": true,
+    "noJustNowBeforeUpload": true,
+    "syncNowOnePut": true,
+    "afterSyncNowJustNow": true,
+    "afterSyncNowPendingGone": true,
+    "syncNowNoSecondPut": true,
+    "remoteEqualsLocalAfterSyncNow": true,
     "firstFileCreated": true,
     "diagFlushedOnHide": true,
     "diagInFile": true,
@@ -108,6 +186,20 @@
     "captionInFile": true,
     "debounceOneWrite": true,
     "debounceFromLast": true,
+    "localChangeShowsPendingWithin1s": true,
+    "localChangeNoNewPut": true,
+    "localChangeSyncNowTappable": true,
+    "localChangeSyncNowOnePut": true,
+    "afterSyncNowTimeAndEqual": true,
+    "delayedPutStartedAndSyncing": true,
+    "changeDuringPutShowsPending": true,
+    "afterDelayedPutPendingNotJustNow": true,
+    "delayedPutThenSyncNowOnePut": true,
+    "delayedPutThenSyncNowEqual": true,
+    "reloadUnsyncedNoTime": true,
+    "reloadUnsyncedThenSyncNow": true,
+    "steadyPlaybackNoPending": true,
+    "steadyPlaybackTicksHappened": true,
     "bUnlocked": true,
     "firstVideoLoadedB": true,
     "bHasTokenFromQr": true,
@@ -133,6 +225,8 @@
     "qrNoteAboutToken": true,
     "copyFullShown": true,
     "copyFullNote": true,
+    "copyFailShowsField": true,
+    "copyFailLine": true,
     "copyFullMessage": true,
     "copyFullHasKeyAndToken": true,
     "copyFullNotInDom": true,
@@ -144,23 +238,65 @@
     "freshUnlocked": true,
     "freshPasteWayUsed": true,
     "freshTokenStoredFromLink": true,
+    "freshKeyInIdb": true,
     "freshKeyInIdbAndCache": true,
     "freshSyncStartedByItself": true,
     "freshAdoptedSeenSavedNotes": true,
     "freshAdoptedSettings": true,
-    "freshLastSyncShown": false,
+    "freshTimeShownWithProof": true,
+    "freshLastSyncShown": true,
     "freshNoSecretsInDom": true,
+    "freshReloadStaysUnlocked": true,
+    "freshReloadTokenStays": true,
+    "freshReloadSyncRuns": true,
+    "freshReloadKeyInIdb": true,
+    "freshEPasteLocked": true,
+    "freshEUnlocked": true,
+    "freshEReloadStaysUnlocked": true,
+    "freshEReloadTokenStays": true,
+    "freshEReloadStored": true,
+    "freshEIdbDeleted": true,
+    "freshERestoredFromCache": true,
+    "freshERestoredTokenStays": true,
+    "freshERestoredIdbRewritten": true,
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 21,
+   "diagLines": 23,
    "diagSample": [
-    "s54i sync: first upload waits for stable playback",
-    "s54i vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no sbs=none",
-    "s54i app: hidden",
-    "s54i sync: first upload released (app left) after 3.0 s"
+    "jst1 sync: first upload released (sync now) after 3.1 s",
+    "jst1 sync: packed 2 kB to 1 kB",
+    "jst1 sync: PUT ok 2 kB in 0.0 s",
+    "jst1 app: hidden"
    ],
-   "writeDelayMs": 10019,
+   "writeDelayMs": 10023,
+   "keyProbeB": {
+    "raw": true,
+    "gh": true,
+    "keyCache": true,
+    "tokCache": true
+   },
+   "keyProbe": {
+    "p0": {
+     "raw": true,
+     "gh": true,
+     "keyCache": true,
+     "tokCache": true
+    },
+    "p1": {
+     "raw": true,
+     "gh": true,
+     "keyCache": true,
+     "tokCache": true
+    }
+   },
+   "lastSyncShownMs": 112,
+   "syncDisplay": [
+    {
+     "at": 112,
+     "t": "Last sync: just now"
+    }
+   ],
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -172,7 +308,9 @@
  ],
  "failed": [
   "webkit.freshKeyInIdbAndCache",
-  "chromium.freshLastSyncShown"
+  "webkit.freshEReloadStored",
+  "webkit.freshERestoredTokenStays",
+  "webkit.freshERestoredIdbRewritten"
  ],
  "exceptions": []
 }
