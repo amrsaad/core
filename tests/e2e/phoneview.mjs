@@ -567,6 +567,41 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     }
     if (process.env.PV_ONLY === '54') throw new Error('PV_ONLY');
 
+    // ---------- Runde 54c: Karte "Unlock another device" mit drei Tasten (Show QR code, Share unlock link, Copy full link) ----------
+    sec('Runde 54c: Karte "Unlock another device" mit drei Tasten, Profile A, D, C, hell und dunkel');
+    {
+      const TOK = 'github_pat_E2ELAYOUTTOKEN0123456789_abcdefghijklmnopqrstuvwxyz';
+      for (const [pn, base] of [['A 393x852', { ...GER, height: 852 }], ['D 393x793', { name: '393x793', width: 393, height: 793, device: 'iPhone 14', safeT: 0, safeB: 34, standalone: true }], ['C 375x667', SIZES[1]]]) {
+        for (const scheme of ['light', 'dark']) {
+          const o = await open(type, { ...base, scheme }, { tab: null, pool: POOL }); const pg = o.pg;
+          await o.cx.route('https://api.github.com/**', (x) => x.abort());
+          await E(pg, 'today').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000);
+          c[`54c ${pn} ${scheme}: ohne Token keine Taste "Copy full link"`] = (await pg.locator('[data-testid=copy-full-link]').count()) === 0;
+          await pg.fill('[data-testid=sync-token]', TOK); await pg.click('[data-testid=sync-save]');
+          await waitFor(pg, () => !!document.querySelector('[data-testid=sync-last]') && !!document.querySelector('[data-testid=copy-full-link]'), undefined, 6000);
+          await pg.evaluate(() => document.querySelector('[data-testid=unlock-device]').scrollIntoView({ block: 'center' })); await pg.waitForTimeout(400);
+          const m = await pg.evaluate(() => {
+            const card = document.querySelector('[data-testid=unlock-device]'); const cr = card.getBoundingClientRect();
+            const bs = [...card.querySelectorAll('button')].map((b) => { const r = b.getBoundingClientRect(); return { t: b.textContent.trim(), top: r.top, bottom: r.bottom, l: r.left, r: r.right, h: r.height, clip: b.scrollWidth > b.clientWidth + 1 }; });
+            const notes = [...card.querySelectorAll('.grp-note')].map((n) => { const r = n.getBoundingClientRect(); return { t: n.textContent.slice(0, 40), top: r.top, bottom: r.bottom, clip: n.scrollWidth > n.clientWidth + 1 }; });
+            return { card: { t: cr.top, b: cr.bottom, l: cr.left, r: cr.right }, bs, notes, iw: innerWidth, ih: innerHeight };
+          });
+          const three = ['Show QR code', 'Share unlock link', 'Copy full link'].every((t) => m.bs.some((b) => b.t === t));
+          const ordered = m.bs.every((b, i) => i === 0 || b.top >= m.bs[i - 1].bottom - 0.5);
+          const inside = m.bs.every((b) => b.l >= m.card.l - 0.5 && b.r <= m.card.r + 0.5 && b.r <= m.iw + 0.5);
+          console.error(`54c ${pn} ${scheme}: Tasten ${m.bs.map((b) => `${b.t} ${Math.round(b.h)}px`).join(', ')}, Abstände ${m.bs.slice(1).map((b, i) => Math.round(b.top - m.bs[i].bottom)).join('/')}, Hinweise ${m.notes.length}`);
+          c[`54c ${pn} ${scheme}: drei Tasten da`] = three;
+          c[`54c ${pn} ${scheme}: Tasten mindestens 44 px hoch`] = m.bs.length >= 3 && m.bs.every((b) => b.h >= 43.5);
+          c[`54c ${pn} ${scheme}: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten`] = ordered && inside && m.bs.every((b) => !b.clip) && m.notes.every((n) => !n.clip);
+          c[`54c ${pn} ${scheme}: Hinweis zum Link steht unter der Taste`] = m.notes.some((n) => /^Carries your key and sync token/.test(n.t));
+          await pg.screenshot({ path: `${out}/${name}-54c-${pn.split(' ')[0]}-${scheme}.png` });
+          c[`54c ${pn} ${scheme}: keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '54c') throw new Error('PV_ONLY');
+
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');
     {

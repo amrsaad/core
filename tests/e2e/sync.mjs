@@ -247,6 +247,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     // QR-Code zeigt den Hinweis zum Token
     await A.click('[data-testid=sync-remove]');
     c.removeShowsField = await waitFor(A, () => !!document.querySelector('[data-testid=sync-token]'));
+    // Runde 54c: ohne Token gibt es die Taste "Copy full link" nicht
+    c.copyFullHiddenWithoutToken = (await A.locator('[data-testid=copy-full-link]').count()) === 0;
     await A.fill('[data-testid=sync-token]', TOKEN);
     await A.click('[data-testid=sync-save]');
     await waitFor(A, () => !!document.querySelector('[data-testid=sync-last]'));
@@ -254,6 +256,23 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.qrShown = await waitFor(A, () => !!document.querySelector('[data-testid=unlock-qr] svg'));
     c.qrNoteAboutToken = /QR code also carries your sync token/.test((await text(A, 'unlock-device')) ?? '');
     await A.screenshot({ path: `${out}/${name}-7-qr-mit-token.png`, fullPage: true });
+    // Runde 54c: "Copy full link" legt den Link mit Schlüssel und Token in die Zwischenablage (Chromium), danach steht er nirgends im DOM
+    c.copyFullShown = (await A.locator('[data-testid=copy-full-link]').count()) === 1 && /Copy full link/.test((await text(A, 'copy-full-link')) ?? '');
+    c.copyFullNote = /Carries your key and sync token\. Paste it only into your own devices\./.test((await text(A, 'unlock-device')) ?? '');
+    let copiedLink = null;
+    if (name === 'chromium') {
+      await ctxA.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin });
+      await A.click('[data-testid=copy-full-link]');
+      c.copyFullMessage = await waitFor(A, () => /Full link copied\./.test(document.querySelector('[data-testid=unlock-device]')?.textContent ?? ''), null, 3000);
+      copiedLink = await A.evaluate(() => navigator.clipboard.readText());
+      c.copyFullHasKeyAndToken = copiedLink.includes(`#k=${k}`) && /&t=[A-Za-z0-9_-]{40,}/.test(copiedLink);
+      c.copyFullNotInDom = !(await A.content()).includes(k) && !(await A.content()).includes(TOKEN) && !(await A.content()).includes(copiedLink.split('&t=')[1] ?? 'x');
+      c.copyFullNoFallbackField = (await A.locator('[data-testid=copy-full-fallback]').count()) === 0;
+      c.copyFullNotInDiag = !JSON.stringify(await A.evaluate(() => window.__core.diag())).includes(copiedLink.split('&t=')[1] ?? 'x');
+      await A.screenshot({ path: `${out}/${name}-7b-full-link-kopiert.png`, fullPage: true });
+      await sleep(3300);
+      c.copyFullMessageGone = !/Full link copied\./.test((await text(A, 'unlock-device')) ?? '');
+    }
 
     // Runde 54b: frische Installation mit leerem Speicher. Gesperrter Startbildschirm, "Paste link" mit einem Link aus k und t (so wie ihn der QR-Code trägt).
     // Danach müssen Schlüssel UND Token gespeichert sein, der Sync von selbst starten (kein Tipp auf Sync now) und den Stand von GitHub holen: Gesehenes, Gemerktes, Notizen, Einstellungen.
@@ -266,7 +285,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       rem.state.settings = { ...rem.state.settings, captionMode: 'on', playbackRate: 1.5 };
       rem.ts = { ...rem.ts, 'saved:fresh:saved1': seenTs, 'set:captionMode': seenTs, 'set:playbackRate': seenTs };
       api.file = { text: await encryptFile(rem), sha: `sha${++api.n}` };
-      const link54 = `${APP}#k=${k}&t=${await encToken(TOKEN)}`;
+      const link54 = copiedLink ?? `${APP}#k=${k}&t=${await encToken(TOKEN)}`; // in Chromium der Link, den "Copy full link" auf Gerät A in die Zwischenablage gelegt hat
       const ctxC = await browser.newContext({ ...devices['iPhone 15'], serviceWorkers: 'block', ...(name === 'chromium' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
       await ctxC.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
       await ctxC.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
