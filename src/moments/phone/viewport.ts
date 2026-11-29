@@ -45,17 +45,25 @@ export interface PhoneViewportReading {
   short: boolean;
   /** Wert der Meta-Angabe apple-mobile-web-app-status-bar-style oder none (Runde 54) */
   sbs?: string;
+  /** Wirksamer Wert von --ph-clear in px (Runde 58b) */
+  clear?: number;
 }
 
 /** Diag-Zeile "vp: ..." (keine personenbezogenen Daten, vom User-Agent nur die Hauptversion) */
 export function phoneViewportLine(v: PhoneViewportReading): string {
-  return `vp: iw=${r(v.iw)} ih=${r(v.ih)} vvh=${r(v.vvh)} ch=${r(v.ch)} sw=${r(v.sw)} sh=${r(v.sh)} st=${r(v.st)} sb=${r(v.sb)} standalone=${v.standalone ? 'yes' : 'no'} ios=${v.ios} head=${pair(v.head?.[0], v.head?.[1])} bar=${pair(v.bar?.[0], v.bar?.[1])} feed=${pair(v.feed?.[0], v.feed?.[1])} dh=${r(v.dh)} sy=${r(v.sy)} top=${v.top} band=${v.band === undefined ? 'none' : r(v.band)} pt=${v.pt ?? 'none'} short=${v.short ? 'yes' : 'no'} sbs=${v.sbs ?? 'none'}`;
+  return `vp: iw=${r(v.iw)} ih=${r(v.ih)} vvh=${r(v.vvh)} ch=${r(v.ch)} sw=${r(v.sw)} sh=${r(v.sh)} st=${r(v.st)} sb=${r(v.sb)} standalone=${v.standalone ? 'yes' : 'no'} ios=${v.ios} head=${pair(v.head?.[0], v.head?.[1])} bar=${pair(v.bar?.[0], v.bar?.[1])} feed=${pair(v.feed?.[0], v.feed?.[1])} dh=${r(v.dh)} sy=${r(v.sy)} top=${v.top} band=${v.band === undefined ? 'none' : r(v.band)} pt=${v.pt ?? 'none'} short=${v.short ? 'yes' : 'no'} sbs=${v.sbs ?? 'none'} clear=${v.clear === undefined ? 'none' : r(v.clear)}`;
 }
 
-/** Runde 54: Abstand der Kopfleiste zur Oberkante in der installierten App ohne black-translucent (Statusleiste über dem Fenster, Sicherheitsrand oben 0 oder klein): mindestens 12 px, so hoch wie das Band #ios-edge-band (index.html).
- *  Mit Sicherheitsrand ab 12 px (alter Fall, 59 pt) 0, nichts ändert sich. */
+/** Runde 54: Abstand der Kopfleiste zur Oberkante in der installierten App ohne black-translucent (Statusleiste über dem Fenster, Sicherheitsrand oben 0): mindestens 12 px, so hoch wie das Band #ios-edge-band (index.html). */
 export const EDGE_MIN_PX = 12;
-export const edgeClear = (standalone: boolean, safeT: number): number => (standalone && Number.isFinite(safeT) && safeT < EDGE_MIN_PX ? EDGE_MIN_PX - Math.max(0, safeT) : 0);
+/** Runde 58b: iOS 27 zeichnet in installierten Web-Apps mit durchscheinender Statusleiste (Sicherheitsrand oben größer 0, Max' Gerät: 59 pt) die obersten rund 105 pt weich (Foto von Max, Reiterleiste verwaschen, die Zeile ab rund 127 pt scharf).
+ *  Dort beginnt die oberste Bedienzeile erst bei 112 px ab Bildschirmoberkante (105 pt Weichzeichner plus Luft). Am echten Gerät unbelegt. */
+export const IOS_BLUR_PX = 112;
+export const edgeClear = (standalone: boolean, safeT: number): number => {
+  if (!standalone || !Number.isFinite(safeT) || safeT < 0) return 0;
+  if (safeT > 0) return Math.max(0, IOS_BLUR_PX - safeT);
+  return EDGE_MIN_PX;
+};
 
 /** Hauptversion von iOS aus dem User-Agent oder "?" */
 export function iosMajor(ua: string): string {

@@ -38,7 +38,7 @@ body {
 }
 
 .pad {
-  padding-top: calc(var(--safe-t) + 20px);
+  padding-top: calc(var(--top-c) + 20px); /* Runde 58b: --top-c statt Sicherheitsrand allein (112 px in der installierten App mit durchscheinender Statusleiste) */
   padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
   padding-left: calc(env(safe-area-inset-left) + 20px);
   padding-right: calc(env(safe-area-inset-right) + 20px);

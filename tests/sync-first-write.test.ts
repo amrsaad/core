@@ -90,7 +90,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(t.api.puts).toBe(0);
     expect(seen.at(-1)!.lastSync).toBeNull();
     expect(seen.at(-1)!.pending).toBe(true);
-    expect(seen.at(-1)!.running).toBe(true);
+    expect(seen.at(-1)!.running).toBe(false); // Runde 58: im Warten läuft nichts
     expect(seen.some((x) => x.lastSync !== null)).toBe(false);
     markFirstPlay();
     await advance(100);
@@ -165,6 +165,138 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(seen.at(-1)!.error).toBeNull();
     expect(seen.at(-1)!.pending).toBe(false);
     expect(seen.at(-1)!.lastSync).not.toBeNull();
+  });
+
+  const change = (t: ReturnType<typeof dev>, n = 1) => {
+    t.state.state = { ...t.state.state, momentSeen: { ...t.state.state.momentSeen, [`n${n}`]: 1_700_000_300_000 + n } };
+  };
+
+  it('Runde 58 a: eine relevante lokale Änderung macht pending sofort wahr, Nutzungszeit und Diagnose nicht', async () => {
+    const t = dev(false);
+    const { s2, seen } = mk(t, { firstPlay: undefined });
+    void s2.start();
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.pending).toBe(false);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
+    // Nutzungszeit (weich): keine Anzeigeänderung
+    t.state.state = { ...t.state.state, feedTime: { ...t.state.state.feedTime, '2026-11-13': 120 } };
+    s2.poke(true);
+    expect(seen.at(-1)!.pending).toBe(false);
+    // Relevante Änderung: sofort pending, noch kein neuer PUT
+    change(t);
+    s2.poke(false);
+    expect(seen.at(-1)!.pending).toBe(true);
+    expect(t.api.puts).toBe(1);
+    // Änderung zurücknehmen: wieder gleich dem bestätigten Stand
+    const back = { ...t.state.state.momentSeen };
+    delete back.n1;
+    t.state.state = { ...t.state.state, momentSeen: back };
+    s2.poke(false);
+    expect(seen.at(-1)!.pending).toBe(false);
+  });
+
+  it('Runde 58 a/c: nach Sync now ist die Änderung hochgeladen, genau ein weiterer PUT, pending weg', async () => {
+    const t = dev(false);
+    const { s2, seen } = mk(t, { firstPlay: undefined });
+    void s2.start();
+    await advance(100);
+    change(t);
+    s2.poke(false);
+    expect(seen.at(-1)!.pending).toBe(true);
+    await s2.syncNow();
+    await advance(100);
+    expect(t.api.puts).toBe(2);
+    expect(seen.at(-1)!.pending).toBe(false);
+  });
+
+  it('Runde 58 b: Änderung während des PUT: nach dem PUT bleibt pending, der nächste Upload ist eingeplant und löscht es', async () => {
+    const t = dev(false);
+    let putStarted = false;
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const f = (async (i: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method === 'PUT') {
+        putStarted = true;
+        await gate;
+      }
+      return t.api.fetch(i, init);
+    }) as typeof fetch;
+    const { s2, seen } = mk(t, { firstPlay: undefined }, f);
+    void s2.start();
+    for (let i = 0; i < 40 && !putStarted; i++) {
+      await vi.advanceTimersByTimeAsync(50);
+      for (let j = 0; j < 10; j++) await tick();
+    }
+    expect(putStarted).toBe(true);
+    // während des PUT: "syncing…" (pending falsch), dann Änderung
+    expect(seen.at(-1)!.running).toBe(true);
+    expect(seen.at(-1)!.pending).toBe(false);
+    change(t, 2);
+    s2.poke(false);
+    expect(seen.at(-1)!.pending).toBe(true);
+    release();
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.pending).toBe(true);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
+    // der geplante Upload (10 s nach der Änderung) bringt den Rest
+    await advance(11_000);
+    expect(t.api.puts).toBe(2);
+    expect(seen.at(-1)!.pending).toBe(false);
+  });
+
+  it('Runde 58 d: offline ohne Ungesichertes bleibt die Zeit, mit Ungesichertem steht pending, die Fehlerzeile bleibt', async () => {
+    const t = dev(false);
+    const { s2, seen } = mk(t, { firstPlay: undefined });
+    void s2.start();
+    await advance(100);
+    const when = seen.at(-1)!.lastSync;
+    t.api.offline = true;
+    await s2.syncNow();
+    await advance(100);
+    expect(seen.at(-1)!.error).not.toBeNull();
+    expect(seen.at(-1)!.pending).toBe(false);
+    expect(seen.at(-1)!.lastSync).toBe(when);
+    change(t);
+    s2.poke(false);
+    expect(seen.at(-1)!.pending).toBe(true);
+    await s2.syncNow();
+    await advance(100);
+    expect(seen.at(-1)!.error).not.toBeNull();
+    expect(seen.at(-1)!.pending).toBe(true);
+    expect(seen.at(-1)!.lastSync).toBe(when);
+  });
+
+  it('Runde 58 e: Kennzeichen "unsynced" in der Meta: gesetzt bei Änderung, gelöscht nach bestätigtem Stand, nach Neuladen pending bis zum ersten Abruf', async () => {
+    const t = dev(false);
+    const metas: { lastSync?: number; unsynced?: boolean }[] = [];
+    const { s2, seen } = mk(t, { firstPlay: undefined, saveMeta: async (m: { lastSync?: number; unsynced?: boolean }) => void metas.push(m) });
+    void s2.start();
+    await advance(100);
+    expect(metas.at(-1)!.unsynced).toBe(false);
+    change(t);
+    s2.poke(false);
+    expect(metas.at(-1)!.unsynced).toBe(true);
+    await s2.syncNow();
+    await advance(100);
+    expect(metas.at(-1)!.unsynced).toBe(false);
+    // Neuladen mit Kennzeichen und ohne Netz: keine Zeit als Tatsache
+    const t2 = dev(false);
+    t2.api.offline = true;
+    const m2 = mk(t2, { firstPlay: undefined, loadMeta: async () => ({ lastSync: Date.now() - 5_000, unsynced: true }) });
+    void m2.s2.start();
+    await advance(100);
+    expect(m2.seen.at(-1)!.pending).toBe(true);
+    // und ohne Kennzeichen: die gespeicherte Zeit bleibt stehen
+    const t3 = dev(false);
+    t3.api.offline = true;
+    const m3 = mk(t3, { firstPlay: undefined, loadMeta: async () => ({ lastSync: Date.now() - 5_000, unsynced: false }) });
+    void m3.s2.start();
+    await advance(100);
+    expect(m3.seen.at(-1)!.pending).toBe(false);
+    expect(m3.seen.at(-1)!.lastSync).not.toBeNull();
+    void seen;
   });
 
   it('spielt nichts, geht der PUT nach 20 s los', async () => {

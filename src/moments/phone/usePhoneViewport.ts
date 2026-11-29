@@ -35,8 +35,11 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
       short = phoneShortWindow({ standalone: sa, portrait: window.innerHeight >= window.innerWidth, screenH: window.screen.height, innerH: window.innerHeight, safeT: st });
       if (short) root.setAttribute('data-ph-short', '');
       else root.removeAttribute('data-ph-short');
-      root.style.setProperty('--ph-clear', `${sa ? Math.max(phoneTopClear(), edgeClear(sa, st)) : 0}px`);
-      return { st, sb, sa };
+      const clear = sa ? Math.max(phoneTopClear(), edgeClear(sa, st)) : 0;
+      root.style.setProperty('--ph-clear', `${clear}px`);
+      if (sa && st > 0 && clear > 0) root.setAttribute('data-ph-blur', '');
+      else root.removeAttribute('data-ph-blur');
+      return { st, sb, sa, clear };
     };
     const topEl = (): string => {
       const e = document.elementFromPoint(window.innerWidth / 2, 2);
@@ -59,12 +62,12 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
     };
     let firstIh = -1;
     const write = () => {
-      const { st, sb, sa } = apply();
+      const { st, sb, sa, clear } = apply();
       log(
         phoneViewportLine({
           iw: window.innerWidth, ih: window.innerHeight, vvh: window.visualViewport?.height, ch: root.clientHeight, sw: window.screen.width, sh: window.screen.height, st, sb,
           standalone: sa, ios, head: rect('.ph-head'), bar: rect('.ph-bar'), feed: rect('.vfeed[data-phone]'),
-          dh: root.scrollHeight, sy: window.scrollY, top: topEl(), band: bandH(), pt: fixedAt(), short,
+          dh: root.scrollHeight, sy: window.scrollY, top: topEl(), band: bandH(), pt: fixedAt(), short, clear,
           sbs: document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.getAttribute('content') ?? 'none',
         }),
       );
@@ -105,6 +108,7 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
       probe.remove();
       root.removeAttribute('data-ph-short');
       root.style.removeProperty('--ph-clear');
+      root.removeAttribute('data-ph-blur');
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);

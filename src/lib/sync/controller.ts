@@ -83,8 +83,9 @@ export interface SyncDeps {
   weakNet?: () => boolean;
   fetchImpl?: typeof fetch;
   now?: () => number;
-  loadMeta?: () => Promise<{ lastSync?: number } | undefined>;
-  saveMeta?: (m: { lastSync: number }) => Promise<void>;
+  /** unsynced (Runde 58): lokal lag beim letzten Speichern etwas, das GitHub nicht hat. Nach dem Neuladen zeigt die Karte dann "upload pending", bis ein Abruf abgeschlossen ist. */
+  loadMeta?: () => Promise<{ lastSync?: number; unsynced?: boolean } | undefined>;
+  saveMeta?: (m: { lastSync?: number; unsynced?: boolean }) => Promise<void>;
   onStatus?: (s: SyncStatus) => void;
 }
 
@@ -138,14 +139,42 @@ export function createSync(deps: SyncDeps): Sync {
   let lastPut = -Infinity;
   let urgent = false;
   let deferredUpload = false;
-  /** Runde 57: der zusammengeführte Stand liegt noch nicht auf GitHub (gilt von der Entscheidung zum Hochladen bis zum erfolgreichen PUT oder bis GitHub denselben Stand hat) */
+  /**
+   * Runde 58, eine Regel: die Karte zeigt genau dann eine Zeit, wenn der lokale sync-relevante Stand gleich dem zuletzt bestätigten Stand von GitHub ist.
+   * Verglichen wird die kanonische Form ohne Diagnosezeilen und ohne Nutzungszeit (feedTime): beide ändern sich dauernd und sind nie der Grund für "upload pending".
+   * unsynced: lokal liegt etwas, das GitHub nicht hat. confirmedKey: Form des Stands, den GitHub zuletzt bestätigt hat (null: seit dem Start noch nicht abgerufen).
+   */
   let unsynced = false;
-  /** lastSync gilt nur, wenn GitHub den lokalen Stand hat: nach erfolgreichem PUT oder nach einem Abruf, bei dem nichts hochzuladen ist */
-  const markSynced = () => {
-    unsynced = false;
+  let confirmedKey: string | null = null;
+  /** Abruf oder PUT laufen wirklich (nicht: Warten im Hold, zurückgestellt), und eine relevante Änderung kam, nachdem der Lauf den Stand gelesen hat */
+  let inFlight = false;
+  let changedInFlight = false;
+  const fixDoc = (d: SyncDoc) => (deps.resolve ? deps.resolve(d) : d);
+  const stripKey = (d: SyncDoc) => {
+    const { diag: _diag, feedTime: _ft, ...state } = d.state;
+    return canon({ v: d.v, state });
+  };
+  const isDirty = () => {
+    const cur = deps.getState();
+    if (!cur || confirmedKey === null) return true;
+    return stripKey(fixDoc(toDoc(cur))) !== confirmedKey;
+  };
+  const pendingNow = () => st.hasToken && unsynced && !(inFlight && !changedInFlight);
+  const persist = () => void deps.saveMeta?.({ lastSync: st.lastSync ?? undefined, unsynced });
+  const setUnsynced = (v: boolean) => {
+    const was = unsynced;
+    unsynced = v;
+    set({ pending: pendingNow() });
+    if (was !== v) persist();
+  };
+  /** GitHub hat diesen Stand (nach erfolgreichem PUT oder weil Abruf und lokaler Stand gleich sind). Kam in der Zwischenzeit lokal etwas dazu, bleibt pending stehen. */
+  const markSynced = (doc: SyncDoc) => {
+    confirmedKey = stripKey(doc);
+    inFlight = false;
     const t = now();
-    set({ lastSync: t, error: null, pending: false });
-    void deps.saveMeta?.({ lastSync: t });
+    unsynced = isDirty();
+    set({ lastSync: t, error: null, pending: pendingNow() });
+    void deps.saveMeta?.({ lastSync: t, unsynced });
   };
   /** Runde 46b: die Wochenkarte wurde in diesem Lauf schon vor dem Warten auf den ersten Upload geladen */
   let digestLoaded = false;
@@ -225,6 +254,7 @@ export function createSync(deps: SyncDeps): Sync {
       }
       const cur = deps.getState();
       if (!cur) return;
+      changedInFlight = false;
       const local = withDiag(fix(toDoc(cur)), lines);
       let merged = remoteDoc ? mergeDocs(local, remoteDoc) : local;
       const mergedKey = canon(merged);
@@ -241,17 +271,25 @@ export function createSync(deps: SyncDeps): Sync {
       if (remoteDoc && mergedKey === rawKey) {
         lastDiagT = Math.max(lastDiagT, newestT(lines));
         flushDiag = false;
-        markSynced();
+        markSynced(remoteDoc);
         return;
       }
       // Unterscheidet sich nur das Protokoll, ist Schreiben nicht dringend (jeder Start und jede Rückkehr würde sonst einen Commit machen)
       if (remoteDoc && canonNoDiag(merged) === rawNoDiag && !flushDiag && now() - lastDiagWrite < DIAG_FLUSH_MS) {
-        markSynced();
+        markSynced(remoteDoc);
         return;
       }
-      // Runde 57: ab hier ist ein Upload nötig. Bis er geglückt ist, steht die Karte auf "upload pending" (kein "just now").
-      unsynced = true;
-      set({ pending: true });
+      // Runde 57/58: ab hier ist ein Upload nötig. Unterscheiden sich nur Nutzungszeit und Diagnose von GitHub (Ticks), ist der Stand bestätigt und die Karte bleibt bei der Zeit. Sonst steht sie bis zum PUT auf "upload pending".
+      if (remoteDoc && stripKey(merged) === stripKey(remoteDoc)) {
+        const t = now();
+        confirmedKey = stripKey(remoteDoc);
+        unsynced = isDirty();
+        set({ lastSync: t, error: null, pending: false });
+        void deps.saveMeta?.({ lastSync: t, unsynced });
+      } else {
+        inFlight = false;
+        setUnsynced(true);
+      }
       // Runde 18: sichtbar höchstens ein Upload je UPLOAD_GAP_MS und keiner, solange ein Moment lädt. Zurückgestellt bleibt pending stehen, ein Zeitgeber holt es nach.
       const wait = uploadWait();
       if (wait > 0) {
@@ -267,14 +305,21 @@ export function createSync(deps: SyncDeps): Sync {
         digestLoaded = true;
         if (stopped) return;
       }
-      if (await holdFirstWrite()) {
+      // Runde 58: im Warten auf das erste PLAYING läuft nichts: die Karte zeigt die Zeit oder "upload pending", nicht bis zu zwei Minuten "syncing…"
+      const holding = !firstWriteOpen && !!deps.firstPlay;
+      if (holding) set({ running: false, pending: pendingNow() });
+      const held = await holdFirstWrite();
+      if (holding && !stopped) set({ running: true, pending: pendingNow() });
+      if (held) {
         if (stopped) return;
         // Runde 46: das Warten kann bis zu zwei Minuten dauern, der zusammengeführte Stand wird aus dem jetzigen lokalen neu gebildet (ohne Netz, derselbe Stand von GitHub)
         const cur2 = deps.getState();
+        changedInFlight = false;
         if (cur2) merged = remoteDoc ? mergeDocs(withDiag(fix(toDoc(cur2)), deps.diag?.() ?? []), remoteDoc) : withDiag(fix(toDoc(cur2)), deps.diag?.() ?? []);
       }
       try {
-        set({ pending: false }); // Upload läuft wirklich: "syncing…"
+        inFlight = true; // Upload läuft wirklich: "syncing…", bis eine Änderung dazukommt
+        set({ pending: pendingNow() });
         const stats = { bytes: 0 };
         const pack: PackStats = { raw: 0, packed: 0, compressed: false };
         const body = await encryptDoc(key, merged, pack);
@@ -288,10 +333,11 @@ export function createSync(deps: SyncDeps): Sync {
         lastPut = now();
         lastDiagT = Math.max(lastDiagT, newestT(lines));
         flushDiag = false;
-        markSynced();
+        markSynced(merged);
         return;
       } catch (e) {
-        set({ pending: unsynced });
+        inFlight = false;
+        set({ pending: pendingNow() });
         if (e instanceof SyncError && e.kind === 'conflict' && i < MAX_ATTEMPTS - 1) continue;
         if (e instanceof SyncError && e.kind === 'conflict') throw new SyncError('server', 'The sync file keeps changing. Will retry.');
         throw e;
@@ -361,7 +407,9 @@ export function createSync(deps: SyncDeps): Sync {
     }
     const startRev = rev;
     active = (async () => {
-      set({ running: true, pending: false });
+      inFlight = true;
+      changedInFlight = false;
+      set({ running: true, pending: pendingNow() });
       try {
         deferredUpload = false;
         digestLoaded = false;
@@ -386,7 +434,8 @@ export function createSync(deps: SyncDeps): Sync {
           else if (!hidden) retryTimer = setTimeout(() => void run(), uploadRetryDelay(putFails - putBase));
         }
       } finally {
-        set({ running: false, pending: unsynced });
+        inFlight = false;
+        set({ running: false, pending: pendingNow() });
       }
     })();
     try {
@@ -405,6 +454,13 @@ export function createSync(deps: SyncDeps): Sync {
       if (stopped) return;
       rev++;
       pending = true;
+      // Runde 58: eine Änderung am sync-relevanten Stand (keine Nutzungszeit, keine Diagnose) macht die Zeile sofort zu "upload pending"
+      if (!soft && st.hasToken) {
+        const d = isDirty();
+        if (d && inFlight) changedInFlight = true;
+        if (d !== unsynced) setUnsynced(d);
+        else set({ pending: pendingNow() });
+      }
       // Weiche Änderung (Nutzungszeit-Tick): startet die Frist nur, wenn keine läuft, schiebt eine laufende nie weiter
       if (soft && timer) return;
       clearTimeout(timer);
@@ -471,7 +527,8 @@ export function createSync(deps: SyncDeps): Sync {
       stopped = false;
       const meta = await deps.loadMeta?.();
       const token = await deps.getToken();
-      set({ hasToken: !!token, lastSync: meta?.lastSync ?? null });
+      unsynced = !!token && !!meta?.unsynced;
+      set({ hasToken: !!token, lastSync: meta?.lastSync ?? null, pending: !!token && unsynced });
       if (token) await run();
     },
     stop() {

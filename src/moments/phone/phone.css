@@ -50,11 +50,11 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone][data-form='text'] { --ph-bar-h: calc(var(--s-2) + 56px + 1px + var(--ph-pb)); }
 .vfeed[data-phone][data-notes] { --ph-notes: var(--notes-row); }
 .vfeed[data-phone][data-statusrow] { --ph-status: 28px; }
-/* Runde 57: in Audio nimmt die Statuszeile keinen Platz mehr (--ph-status 0 auch bei data-statusrow). Sie liegt in dem Abstand von 12 px zwischen Karte und Aktionsreihe (14 px hoch, 2 px davon über dem Rand der Aktionsreihe),
-   Erscheinen und Verschwinden von "Loading, keep screen on" ändert darum keine Größe in der Karte. Gemessen: mit 28 px reserviert (und 18 px) käme der längste Hook bei 375x667 nicht mehr ungekürzt in die Karte. */
+/* Runde 57/58: in Audio nimmt die Statuszeile keinen Platz (--ph-status 0 auch bei data-statusrow). Runde 58: sie liegt innerhalb der Karte im unteren Innenabstand (20 px, unter der Zeilenfläche und ihrer Maske, Grund in Kartenfarbe),
+   18 px hoch: Textzeile 16 px und Lade-Rad 16 px mit je 1 px Luft, 2 px zur Zeilenfläche, nichts ragt in den Hintergrund der Aktionsreihe. Die Karte wird dadurch nicht kleiner (Messung Runde 57: 0 px). Unten 13 px = Abstand der Karte (12 px) plus ihr Rand (1 px). */
 .vfeed[data-phone][data-form='audio'] { --ph-status: 0px; }
-.vfeed[data-phone][data-form='audio'] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) - 2px); height: 14px; padding: 0; align-items: center; }
-.vfeed[data-phone][data-form='audio'] .status > span { line-height: 14px; }
+.vfeed[data-phone][data-form='audio'] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) + 13px); left: calc(var(--s-5) * 2 + 1px); right: calc(var(--s-5) * 2 + 1px); height: 18px; padding: 0; align-items: center; background: var(--surface); }
+.vfeed[data-phone][data-form='audio'] .status > span { line-height: 16px; }
 
 .vfeed[data-phone] .vframe > div,
 .vfeed[data-phone] .vposter,

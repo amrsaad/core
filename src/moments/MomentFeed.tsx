@@ -4007,6 +4007,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       // Setzt die Schauzeit des laufenden Moments auf null (Tests prüfen die 3-Sekunden-Regel, ohne von der Geschwindigkeit des Runners abzuhängen)
       motion: () => ({ busy: mot.current.busy, drag: dragging.current, raf: mot.current.raf, y: mot.current.y }),
       markStart: () => { since.current = Date.now(); },
+      /** Nur Tests (Runde 58): Nutzungszeit des Tages um ms erhöhen, wie ein Tick der Wiedergabe (ändert nur feedTime, kein Sync-relevanter Zustand) */
+      addFeedTime: (ms: number) => update((s) => ({ ...s, feedTime: { ...s.feedTime, [dayKey(clockNow())]: (s.feedTime[dayKey(clockNow())] ?? 0) + ms } })),
       diag: () => diag.current.slice(-400),
       overlays: () => measureLayers().filter(isCover),
       /** Angewendete Lautheit je Slot (Tests, Entscheidung 16) */

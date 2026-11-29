@@ -73,15 +73,15 @@ export function parseImport(text: string): AppState {
 /** Gerätespezifisches zum Sync (letzter Kontakt), nicht Teil des Nutzungsstands und nicht im Export */
 const META = 'sync-meta';
 
-export async function loadSyncMeta(): Promise<{ lastSync?: number } | undefined> {
+export async function loadSyncMeta(): Promise<{ lastSync?: number; unsynced?: boolean } | undefined> {
   try {
-    return (await (await db()).get(STORE, META)) as { lastSync?: number } | undefined;
+    return (await (await db()).get(STORE, META)) as { lastSync?: number; unsynced?: boolean } | undefined;
   } catch {
     return undefined;
   }
 }
 
-export async function saveSyncMeta(m: { lastSync: number }): Promise<void> {
+export async function saveSyncMeta(m: { lastSync?: number; unsynced?: boolean }): Promise<void> {
   try {
     await (await db()).put(STORE, m, META);
   } catch {

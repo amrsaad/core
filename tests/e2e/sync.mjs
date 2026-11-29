@@ -217,6 +217,92 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.debounceOneWrite = await poll(() => api.puts.length === p2 + 1, 16000);
     c.debounceFromLast = (api.puts.at(-1)?.at ?? 0) - t1 >= 9500;
 
+    // Runde 58: eine Regel. Die Zeile zeigt genau dann eine Zeit, wenn der lokale Stand gleich dem bestätigten von GitHub ist.
+    {
+      const shown = (page) => page.evaluate(() => ({ last: document.querySelector('[data-testid=sync-last]')?.textContent ?? '', pend: !!document.querySelector('[data-testid=sync-pending]'), disabled: document.querySelector('[data-testid=sync-now]')?.disabled, st: (({ running, pending, error }) => ({ running, pending, error: !!error }))(window.__sync.status()) }));
+      const eqLocal = async (page) => {
+        const rd = await decryptFile(api.file.text); const lc = await readLocalState(page);
+        const pk = (o) => JSON.stringify([Object.keys(o?.momentSeen ?? {}).sort(), Object.keys(o?.savedMoments ?? {}).sort(), (o?.feedbackNotes ?? []).map((n) => n.id).sort()]);
+        const sk = (o) => JSON.stringify(['captionMode', 'playbackRate', 'form'].map((x) => o?.[x] ?? null));
+        return !!lc && pk(rd.state) === pk(lc) && sk(rd.state.settings) === sk(lc.settings);
+      };
+      await waitFor(A, () => !window.__sync.status().running, null, 8000);
+      await sleep(300);
+      // (1) nach dem Sync eine lokale Änderung (Tempo): innerhalb 1 s "upload pending" plus sync-pending, PUT-Zähler unverändert, Sync now tippbar
+      const c1 = api.puts.length;
+      const tChange = Date.now();
+      await A.selectOption('[data-testid=speed]', '1.5');
+      const pend1 = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? '') && !!document.querySelector('[data-testid=sync-pending]'), null, 1000);
+      const ms1 = Date.now() - tChange;
+      const s1 = await shown(A);
+      console.error(`[${name}] Nach Änderung (Tempo): "${s1.last}" nach ${ms1} ms, sync-pending ${s1.pend}, Sync now disabled ${s1.disabled}, PUT ${api.puts.length - c1} neu, Status ${JSON.stringify(s1.st)}`);
+      c.localChangeShowsPendingWithin1s = pend1 && s1.pend && ms1 <= 1500;
+      c.localChangeNoNewPut = api.puts.length === c1;
+      c.localChangeSyncNowTappable = s1.disabled === false;
+      await A.screenshot({ path: `${out}/${name}-1c-nach-lokaler-aenderung.png`, fullPage: true });
+      await A.click('[data-testid=sync-now]');
+      c.localChangeSyncNowOnePut = await poll(() => api.puts.length === c1 + 1, 8000);
+      await sleep(600);
+      const s1b = await shown(A);
+      console.error(`[${name}] Nach Sync now: "${s1b.last}", sync-pending ${s1b.pend}, PUT ${api.puts.length - c1} neu`);
+      c.afterSyncNowTimeAndEqual = /Last sync: (just now|\d+ min ago)/.test(s1b.last) && s1b.pend === false && (await eqLocal(A)) && api.puts.length === c1 + 1;
+
+      // (2) PUT künstlich 2,5 s verzögert, währenddessen ändern: nach dem PUT "upload pending", nicht "just now"
+      const c2 = api.puts.length;
+      let putStarted = false;
+      api.beforePut = async () => { putStarted = true; await sleep(2500); };
+      await A.selectOption('[data-testid=speed]', '2');
+      await A.click('[data-testid=sync-now]');
+      const started = await poll(() => putStarted, 8000);
+      const dur = await A.evaluate(() => ({ last: document.querySelector('[data-testid=sync-last]')?.textContent ?? '', pend: !!document.querySelector('[data-testid=sync-pending]') }));
+      await A.selectOption('[data-testid=speed]', '1');
+      const pendDuring = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? ''), null, 1000);
+      const putDone = await poll(() => api.puts.length === c2 + 1, 6000);
+      await sleep(700);
+      const s2 = await shown(A);
+      console.error(`[${name}] PUT verzögert: vor Änderung "${dur.last}", Änderung während PUT zeigt pending ${pendDuring}, nach PUT "${s2.last}", sync-pending ${s2.pend}, PUT ${api.puts.length - c2} neu, lokal gleich API ${await eqLocal(A)}`);
+      c.delayedPutStartedAndSyncing = started && /syncing/.test(dur.last);
+      c.changeDuringPutShowsPending = pendDuring;
+      c.afterDelayedPutPendingNotJustNow = putDone && /Last sync: upload pending/.test(s2.last) && s2.pend && !(await eqLocal(A));
+      await A.click('[data-testid=sync-now]');
+      c.delayedPutThenSyncNowOnePut = await poll(() => api.puts.length === c2 + 2, 8000);
+      await sleep(600);
+      const s2b = await shown(A);
+      c.delayedPutThenSyncNowEqual = /Last sync: (just now|\d+ min ago)/.test(s2b.last) && !s2b.pend && (await eqLocal(A));
+
+      // (3) Neuladen mit ungesicherter Änderung (API nicht erreichbar): keine Zeit ohne Gleichheit
+      api.mode = 'offline';
+      await A.selectOption('[data-testid=speed]', '1.5');
+      await sleep(400);
+      await A.reload();
+      await waitFor(A, () => !!window.__core, null, 20000);
+      await settings(A);
+      await waitFor(A, () => !!document.querySelector('[data-testid=sync-last]'), null, 8000);
+      await sleep(1500);
+      const s3 = await shown(A);
+      console.error(`[${name}] Neuladen mit Ungesichertem (API weg): "${s3.last}", sync-pending ${s3.pend}, Fehlerzeile ${s3.st.error}, Status ${JSON.stringify(s3.st)}`);
+      c.reloadUnsyncedNoTime = /Last sync: upload pending/.test(s3.last) && s3.pend && !(await eqLocal(A));
+      api.mode = 'ok';
+      await A.click('[data-testid=sync-now]');
+      c.reloadUnsyncedThenSyncNow = await waitFor(A, () => /Last sync: (just now|\d+ min ago)/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? '') && !document.querySelector('[data-testid=sync-pending]'), null, 10000) && (await eqLocal(A));
+
+      // Dauertest: 60 s Wiedergabe ohne Nutzeraktion, die Zeile springt nie auf "upload pending" (Nutzungszeit und Diagnose zählen nicht)
+      await navTo(A, 'Feed');
+      await sleep(12000); // erst alles Relevante (Moment gesehen) hinausgehen lassen
+      await A.evaluate(() => window.__sync.syncNow());
+      await waitFor(A, () => !window.__sync.status().running && !window.__sync.status().pending, null, 10000);
+      const f0 = await readLocalState(A); const ft = (o) => Object.values(o?.feedTime ?? {}).reduce((x, y) => x + Number(y), 0);
+      const p0 = api.puts.length; let pendSamples = 0; let n = 0; let runSamples = 0;
+      const tEnd = Date.now() + 60_000;
+      let lastTick = 0; while (Date.now() < tEnd) { if (Date.now() - lastTick >= 2000) { lastTick = Date.now(); await A.evaluate(() => window.__core.addFeedTime(2000)).catch(() => {}); } const x = await A.evaluate(() => window.__sync.status()).catch(() => null); n++; if (x?.pending) pendSamples++; if (x?.running) runSamples++; await sleep(500); }
+      const f1 = await readLocalState(A);
+      console.error(`[${name}] Dauertest 60 s Wiedergabe: ${n} Proben, pending in ${pendSamples} Proben, running in ${runSamples} Proben, Nutzungszeit ${ft(f0)} auf ${ft(f1)} ms, neue PUT ${api.puts.length - p0}, Diagnosezeilen lokal ${(f1?.diag ?? []).length}`);
+      c.steadyPlaybackNoPending = n >= 100 && pendSamples === 0;
+      // im Fake-Player läuft keine echte Wiedergabe: alle 2 s ein Takt der Nutzungszeit über den Test-Hook (wie die Wiedergabe: nur feedTime ändert sich)
+      c.steadyPlaybackTicksHappened = ft(f1) > ft(f0);
+      await settings(A);
+    }
+
     // Gerät B: Link mit Token, wie ihn der QR-Code trägt
     const link = `${APP}#k=${k}&t=${await encToken(TOKEN)}`;
     const ctxB = await mkCtx();

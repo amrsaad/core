@@ -353,7 +353,7 @@ html {
   flex-direction: column;
   justify-content: center;
   gap: var(--s-3);
-  padding: calc(var(--safe-t) + var(--s-6)) calc(var(--safe-r) + var(--s-6) + var(--s-1)) calc(var(--safe-b) + var(--s-16) + var(--s-8)) calc(var(--safe-l) + var(--s-6) + var(--s-1));
+  padding: calc(var(--top-c) + var(--s-6)) calc(var(--safe-r) + var(--s-6) + var(--s-1)) calc(var(--safe-b) + var(--s-16) + var(--s-8)) calc(var(--safe-l) + var(--s-6) + var(--s-1));
 }
 .foryou-label { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-status); line-height: var(--t-status-lh); letter-spacing: var(--tracking-caps); font-weight: var(--w-tab); color: var(--area); }
 .foryou-label::before { content: ''; width: var(--s-2); height: var(--s-2); border-radius: var(--r-pill); background: var(--area); }

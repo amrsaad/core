@@ -81,3 +81,6 @@
 .wk-opt { display: block; }
 .wk-choice small { display: block; opacity: 0.75; font-size: var(--t-meta); line-height: var(--t-meta-lh); }
 .sv-headr { display: flex; align-items: center; gap: var(--s-3); }
+
+/* Runde 58b: in der installierten App mit durchscheinender Statusleiste bleibt der Streifen von der Oberkante bis zur Bedienzeile (--top-c) leer: scrollender Inhalt scheint dort nicht durch */
+html[data-ph-blur] .scr::before { content: ''; position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: var(--top-c); background: var(--bg); pointer-events: none; }
