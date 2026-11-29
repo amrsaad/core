@@ -188,7 +188,8 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const [wide, setWide] = useState('');
   // Reserve unter dem Hook: wie ohne Bild. Der Hook wird wegen des Bildes nicht kleiner (Runde 50, gemessen): das Bild nimmt nur Platz, der übrig ist, und entfällt sonst.
   const cues = p.m.cues ?? [];
-  const sample = (p.cueIdx >= 0 && cues[p.cueIdx]?.[1]) || cues[0]?.[1] || p.fallbackText || p.m.hook;
+  // Runde 57: die Richtung der Karte (Zeilenhöhe, Platzbedarf, ob das Quadrat Platz bekommt) folgt der ersten Zeile des Moments und wechselt nicht mit der laufenden Zeile
+  const sample = cues[0]?.[1] || p.fallbackText || p.m.hook;
   // Mindesthöhe der Karte ohne Bild: drei Zeilen der aktuellen Zeile samt Innenabstand und Rand (arabisch höhere Zeilen)
   useHookFit(box, hook, lineProps(sample).dir === 'rtl' ? 180 : 132, p.m.id, undefined, true);
   const lines =
@@ -231,6 +232,11 @@ export function PhoneAudio(p: PhoneAudioProps) {
               />
             )}
           </div>
+        )}
+        {!fill && (
+          <span className="ph-idle-sym" data-testid="ph-idle-sym" aria-hidden="true">
+            <Icon name="headphones" size="40px" />
+          </span>
         )}
         {fill ? null : lines}
       </section>

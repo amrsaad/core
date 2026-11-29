@@ -63,32 +63,108 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(t.lines.some((l) => /^sync: first upload released \(playing\) after \d+\.\d s$/.test(l))).toBe(true);
   });
 
-  it('Runde 56: lastSync steht nach Abruf und Zusammenführen, auch solange der erste Upload noch wartet (die Karte zeigt die Zeit statt "syncing…")', async () => {
-    const t = dev();
-    const seen: { running: boolean; holding?: boolean; lastSync: number | null }[] = [];
+  const mk = (t: ReturnType<typeof dev>, extra: Record<string, unknown> = {}, fetchImpl: typeof fetch = t.api.fetch) => {
+    const seen: { running: boolean; pending?: boolean; lastSync: number | null; error: string | null }[] = [];
     const s2 = createSync({
       getState: () => t.state.state,
       adopt: (fn) => (t.state.state = fn(t.state.state)),
       getKey: key,
       getToken: async () => TOKEN,
-      fetchImpl: t.api.fetch,
+      fetchImpl,
       now: () => Date.now(),
       log: () => {},
       firstPlay: waitFirstPlay,
       firstPlayed: hasFirstPlayed,
-      onStatus: (x) => seen.push({ running: x.running, holding: x.holding, lastSync: x.lastSync }),
+      onStatus: (x) => seen.push({ running: x.running, pending: x.pending, lastSync: x.lastSync, error: x.error }),
+      ...extra,
     });
     running.push(s2);
+    return { s2, seen };
+  };
+
+  it('Runde 57 a: im Hold steht lastSync nicht (kein PUT, nichts auf GitHub), pending ist wahr; nach dem PUT steht die Zeit', async () => {
+    const t = dev();
+    const { s2, seen } = mk(t);
     void s2.start();
     await advance(100);
     expect(t.api.puts).toBe(0);
-    const last = seen.at(-1)!;
-    expect(last.lastSync).not.toBeNull();
-    expect(last.holding).toBe(true);
+    expect(seen.at(-1)!.lastSync).toBeNull();
+    expect(seen.at(-1)!.pending).toBe(true);
+    expect(seen.at(-1)!.running).toBe(true);
+    expect(seen.some((x) => x.lastSync !== null)).toBe(false);
     markFirstPlay();
     await advance(100);
-    expect(seen.at(-1)!.holding).toBe(false);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
+    expect(seen.at(-1)!.pending).toBe(false);
     expect(seen.at(-1)!.running).toBe(false);
+  });
+
+  it('Runde 57 a: ist nichts hochzuladen (GitHub hat den Stand), steht lastSync nach dem Abruf', async () => {
+    const t = dev(false);
+    void t.s.start();
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    const { s2, seen } = mk(t, { firstPlay: undefined });
+    void s2.start();
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
+    expect(seen.at(-1)!.pending).toBe(false);
+  });
+
+  it('Runde 57 c: Sync now im Hold lädt sofort hoch, genau ein PUT, danach Zeit und kein pending; ein zweites Tippen macht keinen zweiten PUT', async () => {
+    const t = dev();
+    const { s2, seen } = mk(t);
+    void s2.start();
+    await advance(100);
+    expect(seen.at(-1)!.pending).toBe(true);
+    const a = s2.syncNow();
+    const b = s2.syncNow();
+    await a;
+    await b;
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.pending).toBe(false);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
+    // während des PUT: kein pending, running (Karte: "syncing…")
+    expect(seen.some((x) => x.running && x.pending === false && x.lastSync === null)).toBe(true);
+  });
+
+  it('Runde 57 a/c: zurückgestellter Upload (deferredUpload) setzt lastSync nicht, pending bleibt, Sync now lädt hoch', async () => {
+    const t = dev(false);
+    const { s2, seen } = mk(t, { firstPlay: undefined, playGate: () => 1_000 });
+    void s2.start();
+    await advance(100);
+    expect(t.api.puts).toBe(0);
+    expect(seen.at(-1)!.lastSync).toBeNull();
+    expect(seen.at(-1)!.pending).toBe(true);
+    expect(seen.at(-1)!.running).toBe(false);
+    await s2.syncNow();
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.pending).toBe(false);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
+  });
+
+  it('Runde 57 e: scheitert der PUT, bleibt der Fehler, lastSync wird nicht gesetzt und pending bleibt wahr', async () => {
+    const t = dev(false);
+    let failPut = true;
+    const f = ((i: RequestInfo | URL, init?: RequestInit) => (failPut && init?.method === 'PUT' ? Promise.resolve(new Response('{}', { status: 500 })) : t.api.fetch(i, init))) as typeof fetch;
+    const { s2, seen } = mk(t, { firstPlay: undefined }, f);
+    void s2.start();
+    await advance(100);
+    expect(t.api.puts).toBe(0);
+    expect(seen.at(-1)!.error).not.toBeNull();
+    expect(seen.at(-1)!.lastSync).toBeNull();
+    expect(seen.at(-1)!.pending).toBe(true);
+    failPut = false;
+    await s2.syncNow();
+    await advance(100);
+    expect(t.api.puts).toBe(1);
+    expect(seen.at(-1)!.error).toBeNull();
+    expect(seen.at(-1)!.pending).toBe(false);
+    expect(seen.at(-1)!.lastSync).not.toBeNull();
   });
 
   it('spielt nichts, geht der PUT nach 20 s los', async () => {

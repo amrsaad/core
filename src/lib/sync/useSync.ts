@@ -77,7 +77,8 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
 
   const setToken = useCallback(async (token: string) => {
     if (!(await saveToken(token))) return false;
-    await sync.current?.tokenChanged();
+    // Runde 57: nicht auf den Lauf warten (er wartet im Hold bis zu zwei Minuten auf den ersten Upload), sonst bliebe die Meldung "That does not look like a GitHub token" so lange stehen
+    void sync.current?.tokenChanged();
     return true;
   }, []);
   const removeToken = useCallback(async () => {

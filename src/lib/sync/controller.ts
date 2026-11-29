@@ -46,8 +46,8 @@ export interface SyncStatus {
   /** eine Zeile, null wenn alles gut */
   error: string | null;
   running: boolean;
-  /** Runde 56: der Lauf wartet nur noch auf den ersten Upload (Abruf und Zusammenführen sind fertig, lastSync steht). Die Karte zeigt dann die Zeit statt "syncing…". */
-  holding?: boolean;
+  /** Runde 57: lokale Änderungen sind noch nicht auf GitHub (Abruf und Zusammenführen sind fertig, der Upload wartet, ist zurückgestellt oder gescheitert). Gilt nicht, solange Abruf oder Upload wirklich laufen. */
+  pending?: boolean;
 }
 
 export interface SyncDeps {
@@ -138,6 +138,15 @@ export function createSync(deps: SyncDeps): Sync {
   let lastPut = -Infinity;
   let urgent = false;
   let deferredUpload = false;
+  /** Runde 57: der zusammengeführte Stand liegt noch nicht auf GitHub (gilt von der Entscheidung zum Hochladen bis zum erfolgreichen PUT oder bis GitHub denselben Stand hat) */
+  let unsynced = false;
+  /** lastSync gilt nur, wenn GitHub den lokalen Stand hat: nach erfolgreichem PUT oder nach einem Abruf, bei dem nichts hochzuladen ist */
+  const markSynced = () => {
+    unsynced = false;
+    const t = now();
+    set({ lastSync: t, error: null, pending: false });
+    void deps.saveMeta?.({ lastSync: t });
+  };
   /** Runde 46b: die Wochenkarte wurde in diesem Lauf schon vor dem Warten auf den ersten Upload geladen */
   let digestLoaded = false;
   const openFirstWrite = (why: string) => {
@@ -154,7 +163,6 @@ export function createSync(deps: SyncDeps): Sync {
     const t0 = now();
     const fw = deps.firstWait ?? { label: 'playback', why: 'playing', maxMs: FIRST_WRITE_MAX_MS };
     log(`sync: first upload waits for ${fw.label === 'playback' ? 'first playback' : fw.label}`);
-    set({ holding: true });
     const why = await new Promise<string>((res) => {
       const to = setTimeout(() => res('timeout'), fw.maxMs);
       const done = (w: string) => {
@@ -165,7 +173,6 @@ export function createSync(deps: SyncDeps): Sync {
       releaseFirstWrite = done;
       void deps.firstPlay!().then(() => done(fw.why), () => done('error'));
     });
-    set({ holding: false });
     firstWriteOpen = true;
     log(`sync: first upload released (${why}) after ${((now() - t0) / 1000).toFixed(1)} s`);
     return true;
@@ -229,19 +236,22 @@ export function createSync(deps: SyncDeps): Sync {
           return canon(m) === canon(toDoc(s)) ? s : applyDoc(s, m);
         });
       }
-      // Runde 56: Abruf und Zusammenführen sind geglückt, der Stand von GitHub ist da. "Last sync" gilt ab hier, nicht erst nach einem Upload, der bis zu zwei Minuten auf stabiles Spielen wartet.
-      if (st.hasToken) {
-        const t = now();
-        set({ lastSync: t, error: null });
-        void deps.saveMeta?.({ lastSync: t });
-      }
+      // Runde 57: Abruf geglückt, auch wenn noch nichts hochgeladen ist. Ein alter Fehler (zum Beispiel vom Abruf) gilt nicht mehr.
+      set({ error: null });
       if (remoteDoc && mergedKey === rawKey) {
         lastDiagT = Math.max(lastDiagT, newestT(lines));
         flushDiag = false;
+        markSynced();
         return;
       }
       // Unterscheidet sich nur das Protokoll, ist Schreiben nicht dringend (jeder Start und jede Rückkehr würde sonst einen Commit machen)
-      if (remoteDoc && canonNoDiag(merged) === rawNoDiag && !flushDiag && now() - lastDiagWrite < DIAG_FLUSH_MS) return;
+      if (remoteDoc && canonNoDiag(merged) === rawNoDiag && !flushDiag && now() - lastDiagWrite < DIAG_FLUSH_MS) {
+        markSynced();
+        return;
+      }
+      // Runde 57: ab hier ist ein Upload nötig. Bis er geglückt ist, steht die Karte auf "upload pending" (kein "just now").
+      unsynced = true;
+      set({ pending: true });
       // Runde 18: sichtbar höchstens ein Upload je UPLOAD_GAP_MS und keiner, solange ein Moment lädt. Zurückgestellt bleibt pending stehen, ein Zeitgeber holt es nach.
       const wait = uploadWait();
       if (wait > 0) {
@@ -264,6 +274,7 @@ export function createSync(deps: SyncDeps): Sync {
         if (cur2) merged = remoteDoc ? mergeDocs(withDiag(fix(toDoc(cur2)), deps.diag?.() ?? []), remoteDoc) : withDiag(fix(toDoc(cur2)), deps.diag?.() ?? []);
       }
       try {
+        set({ pending: false }); // Upload läuft wirklich: "syncing…"
         const stats = { bytes: 0 };
         const pack: PackStats = { raw: 0, packed: 0, compressed: false };
         const body = await encryptDoc(key, merged, pack);
@@ -277,8 +288,10 @@ export function createSync(deps: SyncDeps): Sync {
         lastPut = now();
         lastDiagT = Math.max(lastDiagT, newestT(lines));
         flushDiag = false;
+        markSynced();
         return;
       } catch (e) {
+        set({ pending: unsynced });
         if (e instanceof SyncError && e.kind === 'conflict' && i < MAX_ATTEMPTS - 1) continue;
         if (e instanceof SyncError && e.kind === 'conflict') throw new SyncError('server', 'The sync file keeps changing. Will retry.');
         throw e;
@@ -348,7 +361,7 @@ export function createSync(deps: SyncDeps): Sync {
     }
     const startRev = rev;
     active = (async () => {
-      set({ running: true });
+      set({ running: true, pending: false });
       try {
         deferredUpload = false;
         digestLoaded = false;
@@ -358,11 +371,6 @@ export function createSync(deps: SyncDeps): Sync {
         fails = 0;
         clearTimeout(retryTimer);
         if (rev === startRev && !deferredUpload) pending = false;
-        if (st.hasToken) {
-          const t = now();
-          set({ lastSync: t, error: null });
-          void deps.saveMeta?.({ lastSync: t });
-        }
       } catch (e) {
         const err = e instanceof SyncError ? e : new SyncError('server', 'Sync failed. Will retry.');
         set({ error: err.message });
@@ -378,7 +386,7 @@ export function createSync(deps: SyncDeps): Sync {
           else if (!hidden) retryTimer = setTimeout(() => void run(), uploadRetryDelay(putFails - putBase));
         }
       } finally {
-        set({ running: false });
+        set({ running: false, pending: unsynced });
       }
     })();
     try {

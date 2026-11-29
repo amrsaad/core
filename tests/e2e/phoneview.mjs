@@ -128,6 +128,8 @@ const AR_TXT = 'الخسار مراتب متعددة متفاوتة:قد يكو�
 const M83 = mk(83, 'body', { form: 'text', videoId: 'texto00083', author: 'Author 83', ref: 'Ref 83', sourceUrl: 'https://example.org/s/83', license: 'CC BY 4.0', hook: 'هذا عنوان تجريبي لنص عربي', excerpt: AR_TXT });
 // Runde 53b: arabisches Audio-Moment (84) mit Doppelpunkt ohne Leerzeichen in Hook, Auszug, Kontext und Abrufkarte (eigene Testtexte)
 const M84 = mk(84, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/84.m3u8', hook: 'ونمجِّدك بكل صفات:الإيمان والعمل', excerpt: AR_TXT, context: 'قال:{وَالْعَصْرِ} ثم:قد يكون خسارًا', recall: { question: 'ما الذي يلي:هذا الكلام؟', options: ['خطأ:أولا', 'صحيح:ثانيا', 'خطأ:ثالثا'], correct: 1, why: 'لأن:هذا هو الجواب الصحيح' } });
+// Runde 57: arabischer Audio-Moment ohne Titelbild mit Zeilen ab 0 s (Gegenstück zu 58, Karte mit und ohne Bild über die ganze Folge messen)
+const M101 = mk(101, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/101.m3u8', hook: 'هذا عنوان تجريبي طويل قليلا للحظة الاختبار', cues: AR_CUES });
 const ALL = [...moments, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70, M90, M91];
 const numOf = (m) => Number(m.id.slice(4, 11));
 const poolOf = async (audio, text = null) => {
@@ -143,6 +145,8 @@ const POOL_O = await poolOf([78, 79, 80, 81, 82]);
 const POOL_Q = await poolOf([76, 40]);
 const POOL_C = await poolOf([40, 44, 68, 69, 70]);
 const POOL_N = await poolOf([90, 91]);
+ALL.push(M101);
+const POOL_57 = await poolOf([40, 41, 58, 101]);
 const POOL_G = await poolOf([40, 58, 59]);
 const POOL_T = await poolOf([40], [48, 63, 64]);
 const POOL_AT = await poolOf([40], [48, 83]);
@@ -617,7 +621,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const card = q('[data-testid=ph-lyrics]'); const slot = q('[data-testid=ph-cover-slot]'); const sym = slot?.querySelector('.ph-art-sym'); const img = q('[data-testid=ph-cover]');
         const visible = (e) => { if (!e) return false; const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.height > 0 && parseFloat(cs.opacity) > 0; };
         const inside = card ? [...card.querySelectorAll('*')].filter((e) => visible(e) && !(e.matches('.ph-art::after'))) : [];
-        return { card: R(card), slot: R(slot), slotVis: visible(slot), state: slot?.dataset.state ?? null, symVis: visible(sym), symOp: sym ? parseFloat(getComputedStyle(sym).opacity) : null, imgOp: img ? parseFloat(getComputedStyle(img).opacity) : null, hasImg: !!img,
+        return { card: R(card), slot: R(slot), slotVis: visible(slot), state: slot?.dataset.state ?? null, idleSym: visible(q('[data-testid=ph-idle-sym]')), symVis: visible(sym), symOp: sym ? parseFloat(getComputedStyle(sym).opacity) : null, imgOp: img ? parseFloat(getComputedStyle(img).opacity) : null, hasImg: !!img,
           rows: card ? card.querySelectorAll('.ph-row').length : 0, visibleInside: inside.length, art: card?.dataset.art ?? null, idle: card ? card.hasAttribute('data-idle') : null, dir: card?.dataset.dir ?? null, hook: R(q('[data-testid=hook]')), cardOk: !!card && card.getBoundingClientRect().height > 40 };
       };
       const dd55 = (x, y) => (x && y ? Math.max(Math.abs(x.t - y.t), Math.abs(x.l - y.l), Math.abs(x.w - y.w), Math.abs(x.h - y.h)) : 999);
@@ -632,10 +636,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const pre = await pg.evaluate(MEAS55);
           const preD = await diagOf(idOf(90));
           console.error(`55 ${pn} ${scheme} Titelbild hängt: Karte ${pre.card && Math.round(pre.card.h)} px, Quadrat ${pre.slot && Math.round(pre.slot.w)}x${pre.slot && Math.round(pre.slot.h)}, Zustand ${pre.state}, Symbol sichtbar ${pre.symVis}, Bild Deckkraft ${pre.imgOp}, Zeilen ${pre.rows}, sichtbare Elemente in der Karte ${pre.visibleInside}, art ${pre.art}, idle ${pre.idle}, rtl ${pre.dir}, Diag ${JSON.stringify(preD)}`);
-          c[`${tag} Titelbild hängt: Quadrat vorhanden, quadratisch, mindestens 72 px`] = !!pre.slot && pre.slotVis && Math.abs(pre.slot.w - pre.slot.h) <= 1 && pre.slot.w >= 72;
-          c[`${tag} Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar`] = pre.symVis && pre.symOp > 0.4 && pre.state === 'wait' && (pre.imgOp === 0);
+          // Runde 57: ob das Quadrat Platz bekommt, entscheidet allein die Kartengröße. In zu kleinen Karten (arabisch, Profil C) gibt es nie ein Quadrat, dort steht das Kopfhörer-Symbol mittig in der Zeilenfläche
+          c[`${tag} Titelbild hängt: Quadrat (quadratisch, mindestens 72 px) oder in zu kleiner Karte das Kopfhörer-Symbol`] = (pre.slotVis && Math.abs(pre.slot.w - pre.slot.h) <= 1 && pre.slot.w >= 72) || (!pre.slotVis && pre.idleSym);
+          c[`${tag} Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar`] = ((pre.symVis && pre.symOp > 0.4) || (!pre.slotVis && pre.idleSym)) && pre.state === 'wait' && (pre.imgOp === 0);
           c[`${tag} Titelbild hängt: Karte nicht leer (mindestens ein sichtbares Element, hier Quadrat mit Symbol), keine Zeile fällig`] = pre.visibleInside >= 1 && pre.rows === 0 && pre.idle === true;
-          c[`${tag} Titelbild hängt: Quadrat liegt ganz in der Karte`] = !!pre.slot && !!pre.card && pre.slot.t >= pre.card.t - 0.5 && pre.slot.b <= pre.card.b + 0.5 && pre.slot.l >= pre.card.l - 0.5 && pre.slot.r <= pre.card.r + 0.5;
+          c[`${tag} Titelbild hängt: Quadrat liegt ganz in der Karte (oder entfällt)`] = !pre.slotVis || !!pre.slot && !!pre.card && pre.slot.t >= pre.card.t - 0.5 && pre.slot.b <= pre.card.b + 0.5 && pre.slot.l >= pre.card.l - 0.5 && pre.slot.r <= pre.card.r + 0.5;
           c[`${tag} Titelbild hängt: Diag cover late 600ms, keine Adresse`] = preD.length === 1 && preD[0] === `cover: ${idOf(90)} late 600ms`;
           await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-1-titelbild-haengt.png` });
           // Das Bild kommt: blendet in 200 ms darüber ein, nichts springt
@@ -650,7 +655,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await showMoment(pg, idOf(91)); await pg.waitForTimeout(700);
           const none = await pg.evaluate(MEAS55); const noneD = await diagOf(idOf(91));
           console.error(`55 ${pn} ${scheme} Adresse fehlt: Karte ${none.card && Math.round(none.card.h)} px, Quadrat ${none.slot && Math.round(none.slot.w)}x${none.slot && Math.round(none.slot.h)}, Zustand ${none.state}, Symbol sichtbar ${none.symVis}, Zeilen ${none.rows}, sichtbare Elemente ${none.visibleInside}, Diag ${JSON.stringify(noneD)}`);
-          c[`${tag} Adresse fehlt: Quadrat mit Symbol da, kein Bild-Element, Karte nicht leer`] = !!none.slot && none.slotVis && Math.abs(none.slot.w - none.slot.h) <= 1 && none.slot.w >= 72 && none.symVis && !none.hasImg && none.visibleInside >= 1 && none.rows === 0;
+          c[`${tag} Adresse fehlt: Quadrat mit Symbol (oder in zu kleiner Karte das Kopfhörer-Symbol), kein Bild-Element, Karte nicht leer`] = ((!!none.slot && none.slotVis && Math.abs(none.slot.w - none.slot.h) <= 1 && none.slot.w >= 72 && none.symVis) || (!none.slotVis && none.idleSym)) && !none.hasImg && none.visibleInside >= 1 && none.rows === 0;
           c[`${tag} Adresse fehlt: Diag cover none`] = noneD.length === 1 && noneD[0] === `cover: ${idOf(91)} none`;
           await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-2-ohne-adresse.png` });
           c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
@@ -660,6 +665,79 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       }
     }
     if (process.env.PV_ONLY === '55') throw new Error('PV_ONLY');
+
+    // ---------- Runde 57: Die Anordnung der Audio-Karte ändert sich über die ganze Folge nicht (Laden, geladen, erste Zeile, Statuszeile weg, laufend) ----------
+    sec('Runde 57: Audio-Karte stabil, Quadrat nur in Karten mit Platz, sonst Kopfhörer-Symbol vor der ersten Zeile');
+    {
+      const D57 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34, standalone: true };
+      const HOLDINIT = () => { window.__hold = false; window.__pend = []; const P = HTMLMediaElement.prototype; const orig = P.play; P.play = function () { if (window.__hold) return new Promise((res) => window.__pend.push(() => res(orig.call(this)))); return orig.call(this); }; };
+      const REC57 = () => {
+        window.__rec = { f: [], on: true };
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; };
+        const q = (x) => document.querySelector(x);
+        const shown = (e) => { if (!e) return false; const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.9 && b.width * b.height > 0; };
+        const loop = () => {
+          if (!window.__rec.on) return;
+          const card = q('[data-testid=ph-lyrics]'); const art = q('.ph-art'); const sym = q('[data-testid=ph-idle-sym]');
+          const artShown = !!art && getComputedStyle(art).display !== 'none';
+          const row = q('.ph-row[data-role=cur]');
+          window.__rec.f.push({ id: window.__core.moment()?.id, card: R(card), art: artShown ? R(art) : null, hook: R(q('[data-testid=hook]')), body: R(q('.ph-lyr-body')), rows: card ? card.querySelectorAll('.ph-row').length : 0, status: !!q('.status') && (q('.status').textContent ?? '').trim() !== '', cur: R(row), vis: shown(art) || shown(sym), has: !!card });
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      };
+      const KOF = () => { const r = document.querySelector('.ph-row'); const b = document.querySelector('.ph-lyr-body'); return { clamp: r ? getComputedStyle(r).getPropertyValue('--clamp') || getComputedStyle(r).webkitLineClamp : null, body: b ? Math.round(b.getBoundingClientRect().height * 10) / 10 : null }; };
+      const dev = (fr, key) => {
+        const v = fr.filter((x) => x[key]);
+        if (v.length === 0) return { n: 0, absent: true, d: 0 };
+        if (v.length !== fr.length) return { n: v.length, of: fr.length, mixed: true, d: 999 };
+        let d = 0; for (const x of v) for (let j = 0; j < 4; j++) d = Math.max(d, Math.abs(x[key][j] - v[0][key][j]));
+        return { n: v.length, d: Math.round(d * 100) / 100 };
+      };
+      const SC57 = [['lat-bild', 40], ['lat-ohne', 41], ['ar-bild', 58], ['ar-ohne', 101]];
+      for (const [pn, base] of [['A 393x852', D57], ['C 375x667', SIZES[1]]]) {
+        for (const [tag, num] of SC57) {
+          const t57 = `57 ${pn} ${tag}`;
+          const o = await open(type, { ...base, scheme: 'dark' }, { tab: 'audio', pool: POOL_57, init: HOLDINIT }); const pg = o.pg;
+          const release = () => pg.evaluate(() => { window.__hold = false; window.__pend.splice(0).forEach((f) => f()); });
+          await showMoment(pg, idOf(num === 41 ? 40 : 41)); // erst ein anderer Moment, damit der Wechsel zum Zielmoment wirklich lädt
+          await pg.evaluate(() => { window.__hold = true; });
+          await showMoment(pg, idOf(num)); await pg.waitForTimeout(400);
+          await pg.evaluate(REC57); await pg.waitForTimeout(500);
+          const pre = await pg.evaluate(() => ({ status: document.querySelector('.status')?.textContent ?? null, rows: document.querySelectorAll('.ph-row').length }));
+          await pg.screenshot({ path: `${out}/${name}-57-${pn.split(' ')[0]}-${tag}-1-laden.png` });
+          await release(); await pg.waitForTimeout(600);
+          await pg.screenshot({ path: `${out}/${name}-57-${pn.split(' ')[0]}-${tag}-2-geladen.png` });
+          await pg.evaluate(() => { const b = document.querySelector('[data-testid=ctl-play]'); if (b?.getAttribute('aria-label') === 'Play') b.click(); });
+          const gotRow = await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000);
+          await pg.screenshot({ path: `${out}/${name}-57-${pn.split(' ')[0]}-${tag}-3-erste-zeile.png` });
+          const symTr = await pg.evaluate(() => { const e = document.querySelector('[data-testid=ph-idle-sym]'); return e ? parseFloat(getComputedStyle(e).transitionDuration) * 1000 : 0; });
+          c[`${t57}: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer ${symTr} ms)`] = symTr > 0 && symTr <= 200;
+          const gone = await waitFor(pg, () => !document.querySelector('.status') || (document.querySelector('.status').textContent ?? '').trim() === '', undefined, 8000);
+          // 30 Bilder nach dem späteren der beiden Ereignisse
+          const n0 = await pg.evaluate(() => window.__rec.f.length);
+          await waitFor(pg, (n) => window.__rec.f.length >= n + 30, n0, 3000);
+          await pg.waitForTimeout(500);
+          await pg.screenshot({ path: `${out}/${name}-57-${pn.split(' ')[0]}-${tag}-4-laeuft.png` });
+          const frames = (await pg.evaluate(() => { window.__rec.on = false; return window.__rec.f; })).filter((x) => x.id === idOf(num) && x.has);
+          const kof = await pg.evaluate(KOF);
+          const iRow = frames.findIndex((x) => x.rows > 0);
+          const iGone = frames.findIndex((x, i) => i > 0 && frames[i - 1].status && !x.status);
+          const D = { art: dev(frames, 'art'), hook: dev(frames, 'hook'), body: dev(frames, 'body'), card: dev(frames, 'card') };
+          const artSize = frames.find((x) => x.art)?.art?.slice(2) ?? null;
+          console.error(`57 ${pn} ${tag}: ${frames.length} Bilder (erste Zeile ab Bild ${iRow}, Statuszeile weg ab Bild ${iGone}, vorher Status "${pre.status}"), Abweichung Quadrat ${D.art.absent ? 'keines (Karte zu klein)' : D.art.d + ' px'}${artSize ? ` ${artSize.map(Math.round).join('x')}` : ''}, Titel ${D.hook.d} px, Zeilenfläche ${D.body.d} px, Karte ${D.card.d} px, K ${JSON.stringify(kof)}, erste Zeile oben ${frames[iRow]?.cur ? Math.round(frames[iRow].cur[1] * 10) / 10 : 'n/a'}`);
+          r.notes[`57 ${pn} ${tag}`] = { frames: frames.length, iRow, iGone, D, kof, artSize };
+          c[`${t57}: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging`] = frames.length >= 40 && gotRow && gone && iRow > 0 && pre.status !== null;
+          c[`${t57}: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px`] = D.art.d <= 1 && D.hook.d <= 1 && D.body.d <= 1 && D.card.d <= 1;
+          const before = frames.slice(0, Math.max(iRow, 0));
+          c[`${t57}: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)`] = before.length > 0 && before.every((x) => x.vis);
+          if (D.art.absent) c[`${t57}: Karte zu klein, nie ein Quadrat`] = true;
+          c[`${t57}: keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '57') throw new Error('PV_ONLY');
 
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');
@@ -2440,14 +2518,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         });
         const S = await stat();
         const kk = `${size.name} Status ${form}`;
+        // Runde 57: im Audio-Reiter liegt die Statuszeile ohne Platzverbrauch im Abstand zwischen Karte und Aktionsreihe (2 px über dem Rand der Aktionsreihe, dort steht kein Inhalt). Verglichen werden dort die Karte, Texte und Tasten, nicht die Behälter von Inhalt und Aktionsreihe.
+        const skip = form === 'audio' ? new Set(['audio', 'aktionen']) : new Set();
         r.notes[kk] = { st: S.st, kind: S.kind, content: S.content, before };
-        c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= 20 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
-        c[`${kk}: schneidet kein Rechteck von Chip, Kanal, Überschrift, Inhalt, Karte, Aktionsreihe, Leiste, Kopf`] = !!S.st && Object.entries(S.others).every(([n, rr]) => !hitR(S.st, rr)) && S.kids.every((rr) => !hitR(S.st, rr));
-        c[`${kk}: direkt über der Aktionsreihe, Inhalt endet darüber`] = !!S.st && Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5;
+        c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= S.lh - 0.5 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
+        c[`${kk}: schneidet kein Rechteck von Chip, Kanal, Überschrift, Inhalt, Karte, Aktionsreihe, Leiste, Kopf`] = !!S.st && Object.entries(S.others).every(([n, rr]) => skip.has(n) || !hitR(S.st, rr)) && S.kids.every((rr) => !hitR(S.st, rr));
+        c[`${kk}: direkt über der Aktionsreihe, Inhalt endet darüber`] = !!S.st && (form === 'audio' ? S.st.b - S.others.aktionen.t >= -0.5 && S.st.b - S.others.aktionen.t <= 2.5 && S.others.karte.b <= S.st.t + 0.5 : Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5);
         // Meldung ohne Rest: Text wird bei sehr langer Meldung einzeilig mit Auslassung (Sync-Fehler und jede andere Art)
         await pg2.evaluate(() => { const sp = document.querySelector('.status > span'); sp.textContent = 'Sync failed, will retry, the server did not answer in time and the next attempt starts in a minute or so'; });
         const L = await stat();
-        c[`${kk}: sehr lange Meldung einzeilig mit Auslassung, nichts überlappt`] = L.spanH <= L.lh + 2 && L.sh <= L.ch + 1 && Object.entries(L.others).every(([n, rr]) => !hitR(L.st, rr)) && L.kids.every((rr) => !hitR(L.st, rr));
+        c[`${kk}: sehr lange Meldung einzeilig mit Auslassung, nichts überlappt`] = L.spanH <= L.lh + 2 && L.sh <= L.ch + 1 && Object.entries(L.others).every(([n, rr]) => skip.has(n) || !hitR(L.st, rr)) && L.kids.every((rr) => !hitR(L.st, rr));
         await pg2.screenshot({ path: `${out}/${name}-${size.name === GER.name ? 'geraet' : '390'}-status-${form}.png` });
         await o2.cx.setOffline(false);
         await waitFor(pg2, () => !document.querySelector('.status[data-status=offline]'), undefined, 5000);

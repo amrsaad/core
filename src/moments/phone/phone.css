@@ -50,6 +50,11 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone][data-form='text'] { --ph-bar-h: calc(var(--s-2) + 56px + 1px + var(--ph-pb)); }
 .vfeed[data-phone][data-notes] { --ph-notes: var(--notes-row); }
 .vfeed[data-phone][data-statusrow] { --ph-status: 28px; }
+/* Runde 57: in Audio nimmt die Statuszeile keinen Platz mehr (--ph-status 0 auch bei data-statusrow). Sie liegt in dem Abstand von 12 px zwischen Karte und Aktionsreihe (14 px hoch, 2 px davon über dem Rand der Aktionsreihe),
+   Erscheinen und Verschwinden von "Loading, keep screen on" ändert darum keine Größe in der Karte. Gemessen: mit 28 px reserviert (und 18 px) käme der längste Hook bei 375x667 nicht mehr ungekürzt in die Karte. */
+.vfeed[data-phone][data-form='audio'] { --ph-status: 0px; }
+.vfeed[data-phone][data-form='audio'] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) - 2px); height: 14px; padding: 0; align-items: center; }
+.vfeed[data-phone][data-form='audio'] .status > span { line-height: 14px; }
 
 .vfeed[data-phone] .vframe > div,
 .vfeed[data-phone] .vposter,
@@ -227,8 +232,16 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 @media (prefers-reduced-motion: reduce) { .ph-art-img { transition: none; } }
 .ph-lyrics[data-art='top'] > .ph-art { width: clamp(72px, calc(100cqh - var(--ph-lines)), 128px); height: clamp(72px, calc(100cqh - var(--ph-lines)), 128px); align-self: flex-start; }
 .ph-lyrics[data-art='top'][data-dir='rtl'] > .ph-art { align-self: flex-end; }
-@container ph-card (max-height: 219px) { .ph-lyrics[data-art='top']:not([data-idle]) > .ph-art { display: none; } }
-@container ph-card (max-height: 283px) { .ph-lyrics[data-art='top'][data-dir='rtl']:not([data-idle]) > .ph-art { display: none; } }
+/* Runde 57: ob das Quadrat Platz bekommt, entscheidet allein die Kartengröße (72 px plus Zeilenfläche), vom ersten Bild an, nicht ob schon eine Zeile steht. Reicht die Karte nicht, gibt es nie ein Quadrat. */
+@container ph-card (max-height: 219px) { .ph-lyrics[data-art='top'] > .ph-art { display: none; } }
+@container ph-card (max-height: 283px) { .ph-lyrics[data-art='top'][data-dir='rtl'] > .ph-art { display: none; } }
+/* Runde 57: in solchen Karten steht vor der ersten Zeile das Kopfhörer-Symbol mittig in der Zeilenfläche (absolut, ohne Platzverbrauch) und blendet mit der ersten Zeile in höchstens 200 ms aus */
+.ph-lyrics { position: relative; }
+.ph-idle-sym { position: absolute; inset: 0; align-items: center; justify-content: center; display: none; color: color-mix(in srgb, var(--ad, var(--accent)) 55%, transparent); opacity: 0; pointer-events: none; transition: opacity 160ms var(--ease); }
+@container ph-card (max-height: 219px) { .ph-lyrics[data-art='top'] > .ph-idle-sym { display: flex; } }
+@container ph-card (max-height: 283px) { .ph-lyrics[data-art='top'][data-dir='rtl'] > .ph-idle-sym { display: flex; } }
+.ph-lyrics[data-idle] > .ph-idle-sym { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) { .ph-idle-sym { transition: none; } }
 .ph-lyrics[data-art='fill'] { display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); place-items: center; }
 .ph-lyrics[data-art='fill'] > .ph-art { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
 

@@ -77,6 +77,7 @@ function mockApi() {
 
 const APP = url + '?now=2026-10-22';
 const waitFor = (page, fn, arg, timeout = 15000) => page.waitForFunction(fn, arg, { timeout }).then(() => true).catch(() => false);
+const readLocalState = (page) => page.evaluate(() => new Promise((res) => { const r = indexedDB.open('core'); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('state'); g.onsuccess = () => res(g.result ?? null); g.onerror = () => res(null); }; r.onerror = () => res(null); }));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const poll = async (fn, timeout = 20000) => { const t = Date.now(); while (Date.now() - t < timeout) { if (await fn()) return true; await sleep(100); } return false; };
 // Der Player des ersten Moments muss geladen haben (Fake-Log), bevor Settings aufgeht. Wird er erst danach bereit, startet der Feed hinter Settings von selbst,
@@ -143,9 +144,38 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     await sleep(3000);
     c.firstUploadHeldWhileIdle = api.puts.length === 0 && api.gets >= 1;
     c.firstUploadWaitLine = (await A.evaluate(() => window.__core.diag())).includes('sync: first upload waits for stable playback');
+    // Runde 57: Hold ohne stabiles Spielen. Die Karte sagt "upload pending" (kein "just now"), die Zeile darunter steht da, kein PUT, "Sync now" ist tippbar
+    {
+      const pendingShown = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? '') && !!document.querySelector('[data-testid=sync-pending]'), null, 8000);
+      const st = await A.evaluate(() => ({ last: document.querySelector('[data-testid=sync-last]')?.textContent ?? '', pend: document.querySelector('[data-testid=sync-pending]')?.textContent ?? '', disabled: document.querySelector('[data-testid=sync-now]')?.disabled, status: { running: window.__sync.status().running, pending: window.__sync.status().pending, lastSync: window.__sync.status().lastSync !== null } }));
+      console.error(`[${name}] Vor Sync now: "${st.last}" | Zeile: "${st.pend}" | Sync now disabled ${st.disabled} | Status ${JSON.stringify(st.status)} | PUT ${api.puts.length} | GET ${api.gets}`);
+      c.pendingShownBeforeUpload = pendingShown && st.last === 'Last sync: upload pending' && st.pend === 'Your latest changes are not on GitHub yet. Tap Sync now to upload them.';
+      c.pendingNoPut = api.puts.length === 0;
+      c.noStaleTokenErrorWhilePending = (await A.locator('[data-testid=sync-error]').count()) === 0;
+      console.error(`[${name}] Fehlerzeile beim Warten: ${(await A.locator('[data-testid=sync-error]').count()) === 0 ? 'keine' : await text(A, 'sync-error')}`);
+      c.syncNowTappableWhilePending = st.disabled === false;
+      c.noJustNowBeforeUpload = !/just now|min ago/.test(st.last);
+      await A.screenshot({ path: `${out}/${name}-1b-upload-pending.png`, fullPage: true });
+      await A.click('[data-testid=sync-now]');
+      c.syncNowOnePut = await poll(() => api.puts.length === 1, 8000);
+      await sleep(600);
+      const st2 = await A.evaluate(() => ({ last: document.querySelector('[data-testid=sync-last]')?.textContent ?? '', pend: !!document.querySelector('[data-testid=sync-pending]'), disabled: document.querySelector('[data-testid=sync-now]')?.disabled }));
+      console.error(`[${name}] Nach Sync now: "${st2.last}" | sync-pending da ${st2.pend} | disabled ${st2.disabled} | PUT ${api.puts.length}`);
+      c.afterSyncNowJustNow = /Last sync: (just now|\d+ min ago)/.test(st2.last) && api.puts.length === 1;
+      c.afterSyncNowPendingGone = st2.pend === false;
+      c.syncNowNoSecondPut = api.puts.length === 1;
+      // Stand auf der nachgebauten API gleich dem lokalen (belegte Gleichheit)
+      const remoteDoc = await decryptFile(api.file.text);
+      const loc0 = await readLocalState(A);
+      const pick = (o) => JSON.stringify([Object.keys(o?.momentSeen ?? {}).sort(), Object.keys(o?.savedMoments ?? {}).sort(), (o?.feedbackNotes ?? []).map((n) => n.id).sort()]);
+      const setPick = (o) => JSON.stringify(['captionMode', 'playbackRate', 'form', 'areaShares'].map((k) => (o?.[k] && typeof o[k] === 'object' ? Object.fromEntries(Object.entries(o[k]).sort()) : o?.[k] ?? null)));
+      c.remoteEqualsLocalAfterSyncNow = !!loc0 && pick(remoteDoc.state) === pick(loc0) && setPick(remoteDoc.state.settings) === setPick(loc0.settings);
+      console.error(`[${name}] Gleichheit Einzelteile: ${pick(remoteDoc.state) === pick(loc0)} ${setPick(remoteDoc.state.settings)} gegen ${setPick(loc0?.settings)}`);
+      console.error(`[${name}] Gleichheit Gerät A gegen API: Moment-Zeilen ${Object.keys(remoteDoc.state.momentSeen ?? {}).length}/${Object.keys(loc0?.momentSeen ?? {}).length} gleich ${c.remoteEqualsLocalAfterSyncNow}`);
+    }
     // Diagnose im Sync-Stand (Entscheidung 31): Verlassen der App spült die Zeilen dieser Sitzung sofort in die Datei, eine Kennung für das Gerät, kein Token und kein Schlüssel darin
     await A.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
-    c.firstFileCreated = await poll(() => api.puts.length === 1, 8000);
+    c.firstFileCreated = await poll(() => api.puts.length === 2, 8000); // Sync now war der erste PUT, das Verlassen spült die Diagnose-Zeilen als zweiten
     c.diagFlushedOnHide = c.firstFileCreated;
     const diagDoc = await decryptFile(api.file.text);
     const diagLines = diagDoc.state.diag ?? [];
@@ -347,19 +377,30 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.freshAdoptedSettings = !!loc && loc.settings?.captionMode === 'on' && loc.settings?.playbackRate === 1.5;
       // Runde 56: Text der Sync-Anzeige im Sekundentakt bis 40 s nach dem Entsperren (stderr), Prüfung wie bisher "Last sync: just now oder N min ago"
       {
-        let shownAt = null; const seen = [];
+        let shownAt = null, shownText = ''; const seen = [];
         while (sinceU() < 40_000) {
           const t = await C.evaluate(() => document.querySelector('[data-testid=sync-last]')?.textContent ?? '(keine Anzeige)').catch(() => '(Seite weg)');
           const e = await C.evaluate(() => document.querySelector('[data-testid=sync-error]')?.textContent ?? '').catch(() => '');
           const line = `${t}${e ? ` | Fehler: ${e}` : ''}`;
           if (seen.at(-1)?.t !== line) seen.push({ at: sinceU(), t: line });
-          if (/Last sync: (just now|\d+ min ago)/.test(t)) { shownAt = sinceU(); break; }
+          if (/Last sync: (just now|\d+ min ago|upload pending)/.test(t)) { shownAt = sinceU(); shownText = t; break; }
           await sleep(1000);
         }
         console.error(`[${name}] Sync-Anzeige (Wechsel mit ms nach Entsperren, GET ${api.gets - getsBefore}, PUT ${api.puts.length}): ${seen.map((x) => `${x.at} ms: ${x.t}`).join(' || ')}`);
         console.error(`[${name}] Last sync sichtbar nach ${shownAt === null ? 'nie (40 s)' : shownAt + ' ms'}`);
         r.lastSyncShownMs = shownAt; r.syncDisplay = seen;
-        c.freshLastSyncShown = shownAt !== null;
+        // Runde 57: innerhalb von 5 s steht eine Zeit oder "upload pending". Eine Zeit gilt nur mit belegter Gleichheit (kein Upload nötig, API gleich lokal) oder mit PUT.
+        let eqNote = 'n/a';
+        if (shownAt !== null && !/upload pending/.test(shownText)) {
+          const locC = await readLocalState(C);
+          const remoteC = api.file ? await decryptFile(api.file.text) : null;
+          const pickC = (o) => JSON.stringify([Object.keys(o?.momentSeen ?? {}).sort(), Object.keys(o?.savedMoments ?? {}).sort(), (o?.feedbackNotes ?? []).map((n) => n.id).sort()]);
+          const eq = !!remoteC && !!locC && pickC(remoteC.state) === pickC(locC);
+          eqNote = `PUT ${api.puts.length}, API gleich lokal ${eq}`;
+          c.freshTimeShownWithProof = api.puts.length > 0 || eq;
+        }
+        console.error(`[${name}] freshLastSyncShown: Text "${shownText}" nach ${shownAt} ms (Grenze 5000), ${eqNote}`);
+        c.freshLastSyncShown = shownAt !== null && shownAt <= 5000;
       }
       c.freshNoSecretsInDom = !(await C.content()).includes(TOKEN) && !(await C.content()).includes(k);
       await C.screenshot({ path: `${out}/${name}-9-neu-nach-sync.png`, fullPage: true });
