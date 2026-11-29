@@ -255,6 +255,60 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.qrNoteAboutToken = /QR code also carries your sync token/.test((await text(A, 'unlock-device')) ?? '');
     await A.screenshot({ path: `${out}/${name}-7-qr-mit-token.png`, fullPage: true });
 
+    // Runde 54b: frische Installation mit leerem Speicher. Gesperrter Startbildschirm, "Paste link" mit einem Link aus k und t (so wie ihn der QR-Code trägt).
+    // Danach müssen Schlüssel UND Token gespeichert sein, der Sync von selbst starten (kein Tipp auf Sync now) und den Stand von GitHub holen: Gesehenes, Gemerktes, Notizen, Einstellungen.
+    {
+      const seenTs = 1_760_000_000_000;
+      const rem = await decryptFile(api.file.text);
+      rem.state.momentSeen = { ...rem.state.momentSeen, 'fresh:seen1': seenTs, 'fresh:seen2': seenTs + 1 };
+      rem.state.savedMoments = { ...rem.state.savedMoments, 'fresh:saved1': { savedAt: '2026-10-20T10:00:00.000Z', stub: { id: 'fresh:saved1', hook: 'Gemerkter Moment aus A' } } };
+      rem.state.feedbackNotes = [...(rem.state.feedbackNotes ?? []), { key: 'fresh:note1:1', id: 'fresh:note1', hook: 'Notiz aus A', chips: [], text: 'Notiz von Gerät A', tab: 'Video', commit: 'test', at: seenTs }];
+      rem.state.settings = { ...rem.state.settings, captionMode: 'on', playbackRate: 1.5 };
+      rem.ts = { ...rem.ts, 'saved:fresh:saved1': seenTs, 'set:captionMode': seenTs, 'set:playbackRate': seenTs };
+      api.file = { text: await encryptFile(rem), sha: `sha${++api.n}` };
+      const link54 = `${APP}#k=${k}&t=${await encToken(TOKEN)}`;
+      const ctxC = await browser.newContext({ ...devices['iPhone 15'], serviceWorkers: 'block', ...(name === 'chromium' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
+      await ctxC.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
+      await ctxC.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
+      await ctxC.route('https://api.github.com/**', (route, request) => api.handle(route, request));
+      ctxC.on('weberror', (e) => errors.push(String(e.error())));
+      const C = await ctxC.newPage();
+      await C.goto(APP); // leerer Speicher, kein Fragment: gesperrt wie eine neue Home-Bildschirm-App
+      c.freshLockedScreen = await waitFor(C, () => !!document.querySelector('[data-testid=unlock-screen]'));
+      c.freshNoMomentBeforeUnlock = !(await C.evaluate(() => !!window.__core?.moment?.()));
+      await C.screenshot({ path: `${out}/${name}-8-neu-gesperrt.png`, fullPage: true });
+      const getsBefore = api.gets;
+      let pasted = false;
+      if (name === 'chromium') {
+        await C.evaluate((t) => navigator.clipboard.writeText(t), link54);
+        await C.click('button:has-text("Paste link")');
+        pasted = true;
+      }
+      if (!pasted) { await C.fill('[data-testid=unlock-screen] input', link54); await C.click('button:has-text("Unlock")'); }
+      c.freshUnlocked = await waitFor(C, () => !!window.__core?.moment(), null, 20000);
+      c.freshPasteWayUsed = pasted || name !== 'chromium';
+      await settings(C);
+      // Token wurde mit dem Link gespeichert (Anzeige "Last sync" statt Eingabefeld), ohne dass ein Token getippt wurde
+      c.freshTokenStoredFromLink = await waitFor(C, () => !!document.querySelector('[data-testid=sync-last]') && !document.querySelector('[data-testid=sync-token]'));
+      c.freshKeyInIdbAndCache = await C.evaluate(async () => {
+        const raw = await new Promise((res) => { const r = indexedDB.open('core-key'); r.onsuccess = () => { const g = r.result.transaction('k').objectStore('k').get('raw'); g.onsuccess = () => res(g.result); g.onerror = () => res(null); }; r.onerror = () => res(null); });
+        const gh = await new Promise((res) => { const r = indexedDB.open('core-key'); r.onsuccess = () => { const g = r.result.transaction('k').objectStore('k').get('gh'); g.onsuccess = () => res(g.result); g.onerror = () => res(null); }; r.onerror = () => res(null); });
+        const inCache = !!(await (await caches.open('core-key')).match(new URL(`${location.pathname.replace(/[^/]*$/, '')}__key`, location.origin).href));
+        const tokCache = !!(await (await caches.open('core-token')).keys()).length;
+        return typeof raw === 'string' && raw.length >= 40 && typeof gh === 'string' && gh.length >= 40 && inCache && tokCache;
+      });
+      // Der Sync holt den Stand von selbst (kein Tipp auf Sync now): GET auf die Datei, danach steht alles im lokalen Zustand
+      c.freshSyncStartedByItself = await poll(() => api.gets > getsBefore, 20000);
+      const readLocal = () => C.evaluate(() => new Promise((res) => { const r = indexedDB.open('core'); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('state'); g.onsuccess = () => res(g.result ?? null); g.onerror = () => res(null); }; r.onerror = () => res(null); }));
+      let loc = null;
+      c.freshAdoptedSeenSavedNotes = await poll(async () => { loc = await readLocal(); return !!loc && !!loc.momentSeen?.['fresh:seen1'] && !!loc.momentSeen?.['fresh:seen2'] && !!loc.savedMoments?.['fresh:saved1'] && (loc.feedbackNotes ?? []).some((n) => n.id === 'fresh:note1'); }, 20000);
+      c.freshAdoptedSettings = !!loc && loc.settings?.captionMode === 'on' && loc.settings?.playbackRate === 1.5;
+      c.freshLastSyncShown = await waitFor(C, () => /Last sync: (just now|\d+ min ago)/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? ''), null, 20000);
+      c.freshNoSecretsInDom = !(await C.content()).includes(TOKEN) && !(await C.content()).includes(k);
+      await C.screenshot({ path: `${out}/${name}-9-neu-nach-sync.png`, fullPage: true });
+      await ctxC.close();
+    }
+
     // Netz: nur lokaler Ursprung, api.github.com und die bekannten Nachbauten
     const allowed = new Set([new URL(url).host, 'api.github.com', 'www.youtube.com', 'i.ytimg.com']);
     const stray = [...requested].filter((h) => h && !allowed.has(h) && !/^fonts\.g/.test(h));

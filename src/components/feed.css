@@ -15,7 +15,7 @@ html {
 .vfeed {
   --band-w: min(calc(100vw - var(--safe-l) - var(--safe-r) - 2 * var(--margin)), 640px);
   --band-h: calc(var(--band-w) * 9 / 16);
-  --band-top: calc(var(--safe-t) + var(--head-h) + var(--s-10));
+  --band-top: calc(var(--top-c) + var(--head-h) + var(--s-10));
   --band-left: calc((100vw - var(--band-w)) / 2);
   --rail-w: 64px;
   --text-right: calc(var(--safe-r) + var(--rail-w) + var(--s-3));
@@ -132,7 +132,7 @@ html {
   position: absolute;
   z-index: var(--z-ui);
   right: calc(var(--safe-r) + var(--margin));
-  top: calc(var(--safe-t) + var(--head-h) + var(--s-3));
+  top: calc(var(--top-c) + var(--head-h) + var(--s-3));
   font-size: var(--t-meta);
   line-height: var(--t-meta-lh);
   font-weight: var(--w-tab);
@@ -247,7 +247,7 @@ html {
   --src-h: calc(var(--t-meta-lh) + var(--s-2));
   --hook-h: calc(3 * var(--t-hook-lh));
   --stack-h: calc(var(--sub-h) + var(--bar-h) + var(--s-16) + var(--src-h) + var(--hook-h) + 4 * var(--s-2));
-  --art-top: calc(var(--safe-t) + var(--head-h) + var(--s-3) + var(--t-meta-lh) + var(--s-3)); /* unter dem Zähler (heute gesehen), der nie über dem Cover liegt */
+  --art-top: calc(var(--top-c) + var(--head-h) + var(--s-3) + var(--t-meta-lh) + var(--s-3)); /* unter dem Zähler (heute gesehen), der nie über dem Cover liegt */
   --art-room: calc(100dvh - var(--art-top) - var(--actions-top) - var(--s-3) - var(--stack-h) - var(--s-4));
   --art: clamp(var(--s-16), min(62vw, var(--art-max), var(--art-room)), var(--art-max));
 }
@@ -356,7 +356,7 @@ html {
    Kopfzeile und Zähler liegen über dem oberen Rand der Spalte, nie über dem Inhalt. Die Leiste liegt unter dem unteren Rand. */
 .vtext-col {
   position: absolute;
-  top: calc(var(--safe-t) + var(--head-h) + var(--s-10));
+  top: calc(var(--top-c) + var(--head-h) + var(--s-10));
   bottom: calc(var(--actions-top) + var(--s-3));
   left: calc(var(--safe-l) + var(--margin));
   right: calc(var(--safe-r) + var(--margin));
@@ -422,7 +422,7 @@ a.vtext-source { text-decoration: underline; text-underline-offset: 3px; }
   z-index: 34;
   left: 0;
   right: 0;
-  top: calc(var(--safe-t) + var(--head-h));
+  top: calc(var(--top-c) + var(--head-h));
   bottom: 0;
   padding: var(--rc-top, 16px) calc(var(--safe-r) + 24px) calc(var(--safe-b) + var(--nav-h, 0px) + var(--s-2)) calc(var(--safe-l) + 24px);
   background: var(--bg);
@@ -505,7 +505,7 @@ a.vtext-source { text-decoration: underline; text-underline-offset: 3px; }
 .desk .vtext { bottom: 0; }
 
 /* Blatt mit dem ganzen Text im Text-Reiter (Tipp auf gekürzten Text): es gibt kein Bildband, das Blatt beginnt unter der Kopfzeile */
-.vfeed[data-form='text'] .vcap-sheet { top: calc(var(--safe-t) + var(--head-h) + var(--s-2)); }
+.vfeed[data-form='text'] .vcap-sheet { top: calc(var(--top-c) + var(--head-h) + var(--s-2)); }
 
 /* ---------- Blätter einhändig (Entscheidung 54, Brief 16) ----------
    Jedes Blatt von unten (More, Fokus, Share) endet oben bei 35 Prozent der Höhe, damit jede Aktion darin in der Daumenzone liegt. Längerer Inhalt scrollt in .sheet-body.

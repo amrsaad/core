@@ -6,7 +6,7 @@
 .vfeed[data-phone] {
   --head-h: 44px;
   /* Runde 50: --ph-clear (Abstand unter der Statusleiste, nur Standalone, siehe PHONE_TOP_CLEAR_PX) setzt usePhoneViewport am Wurzelelement. Fehlt er, gilt 0. */
-  --ph-top: calc(var(--safe-t) + var(--ph-clear, 0px) + var(--head-h));
+  --ph-top: calc(var(--top-c) + var(--head-h));
   /* Unterkante: die Home-Anzeige, mindestens 16 px */
   --ph-pb: max(var(--s-4), var(--safe-b));
   /* Höhe der Aktionsreihe: Taste 52 px mit Abstand oben und unten, auf kurzen Geräten (iPhone SE) enger */
@@ -68,9 +68,9 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
   width: 100%;
   /* Runde 50c: nimmt Berührungen an (.head ist sonst pointer-events none). Nur so findet die Trefferprüfung an der oberen Kante diese feste, deckende Leiste und iOS 26 lässt den Rand-Weichzeichner weg. */
   pointer-events: auto;
-  height: calc(var(--safe-t) + var(--ph-clear, 0px) + 44px);
+  height: calc(var(--top-c) + 44px);
   box-sizing: border-box;
-  padding: calc(var(--safe-t) + var(--ph-clear, 0px)) var(--margin) 0;
+  padding: var(--top-c) var(--margin) 0;
   justify-content: space-between;
   background: var(--stage);
 }

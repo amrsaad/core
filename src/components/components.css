@@ -6,7 +6,7 @@
 .status {
   position: absolute;
   z-index: var(--z-ui);
-  top: calc(var(--safe-t) + var(--head-h) + var(--s-3));
+  top: calc(var(--top-c) + var(--head-h) + var(--s-3));
   left: calc(var(--safe-l) + var(--margin));
   right: calc(var(--safe-r) + var(--margin));
   display: flex;

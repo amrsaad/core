@@ -441,17 +441,39 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const tabs = q('[data-testid=form-switch]'); const head = q('.ph-head');
         return { ih: innerHeight, iw: innerWidth, head: R(head), tabs: tabs && vis(tabs) ? R(tabs) : null, bar: R(q('[data-testid=ph-bar]')), band: band && getComputedStyle(band).display !== 'none' ? R(band) : null, clear: getComputedStyle(document.documentElement).getPropertyValue('--ph-clear'), vp: [...document.querySelectorAll('*')].length };
       };
+      const COV = () => {
+        const sw = document.querySelector('[data-testid=form-switch]'); if (!sw || getComputedStyle(sw).display === 'none') return null;
+        const out = []; const head = document.querySelector('.ph-head');
+        for (const b of sw.querySelectorAll('button')) {
+          const r = b.getBoundingClientRect(); if (r.width < 4) continue;
+          const pts = [['oben', r.left + r.width / 2, r.top + 2], ['mitte', r.left + r.width / 2, r.top + r.height / 2], ['unten', r.left + r.width / 2, r.bottom - 2], ['links', r.left + 3, r.top + r.height / 2], ['rechts', r.right - 3, r.top + r.height / 2]];
+          for (const [n, x, y] of pts) { const e = document.elementFromPoint(x, y); const inHead = !!e && !!head && head.contains(e); const scrim = !inHead && !!e && !!e.closest('[class*=backdrop],[class*=scrim]'); out.push({ n, x: Math.round(x), y: Math.round(y), inHead, scrim, cls: e ? (e.getAttribute('data-testid') || e.className || e.tagName).toString().slice(0, 40) : 'none' }); }
+        }
+        return out;
+      };
+      const GAPS = {};
       for (const [pn, base] of [['D', D], ['A', A]]) {
         const zh = Math.max(base.safeT, 12);
         const w = base.width;
         const pair = async (pg) => { const clip = { x: 0, y: 0, width: w, height: zh }; await pg.evaluate(TOG, false); await pg.waitForTimeout(40); const off = await pg.screenshot({ clip }); await pg.evaluate(TOG, true); await pg.waitForTimeout(40); const on = await pg.screenshot({ clip }); return pg.evaluate(DEL, [off.toString('base64'), on.toString('base64')]); };
-        const chk = async (pg, tag, { head = true, label = tag } = {}) => {
+        const chk = async (pg, tag, { head = true, top = null, scrimOk = false } = {}) => {
           await pg.waitForTimeout(350);
           const m = await pg.evaluate(MEAS);
           const dl = await pair(pg);
           console.error(`54 ${pn} ${tag}: Fenster ${m.iw}x${m.ih}, ph-clear ${m.clear}, Kopfleiste ${m.head ? `${m.head.t},${m.head.b}` : 'none'}, Reiter ${m.tabs ? `${m.tabs.t},${m.tabs.b}` : 'none'}, Band ${m.band ? `${m.band.t},${m.band.b} (${m.band.w} breit)` : 'none'}, untere Leiste ${m.bar ? `${m.bar.t},${m.bar.b}` : 'none'}, Zone ${zh} px Delta ${dl}`);
           c[`54 ${pn} ${tag}: Band verdeckt nichts (Zone 0 bis ${zh} px mit und ohne Band, Delta höchstens 1)`] = dl <= 1;
           c[`54 ${pn} ${tag}: Band steht, volle Breite, ab 0, über 10 px hoch`] = !!m.band && m.band.t === 0 && Math.abs(m.band.w - m.iw) <= 0.5 && m.band.h > 10;
+          const cov = await pg.evaluate(COV);
+          if (cov) {
+            const bad = cov.filter((x) => !x.inHead && !(scrimOk && x.scrim)); const scr = cov.filter((x) => !x.inHead && x.scrim).length;
+            console.error(`54 ${pn} ${tag}: Reiter-Punkte ${cov.length}, in Kopfleiste ${cov.filter((x) => x.inHead).length}, unter Scrim (erwartet) ${scr}, verdeckt ${bad.length}${bad.length ? ' ' + JSON.stringify(bad.slice(0, 3)) : ''}`);
+            c[`54 ${pn} ${tag}: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)`] = bad.length === 0;
+          }
+          if (top) {
+            const gp = await pg.evaluate((sel) => { const e = document.querySelector(sel); const h = document.querySelector('.ph-head'); return e && h ? e.getBoundingClientRect().top - h.getBoundingClientRect().bottom : null; }, top);
+            (GAPS[tag] ??= {})[pn] = gp; console.error(`54 ${pn} ${tag}: Abstand Unterkante Kopfleiste zu Oberkante ${top}: ${gp}`);
+            c[`54 ${pn} ${tag}: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)`] = gp !== null && gp >= -0.5;
+          }
           if (head) {
             c[`54 ${pn} ${tag}: Kopfleiste fest ab y 0, volle Breite`] = !!m.head && m.head.t === 0 && Math.abs(m.head.w - m.iw) <= 0.5;
             c[`54 ${pn} ${tag}: Reiter mindestens 12 px unter der Oberkante`] = !!m.tabs && m.tabs.t >= 12 - 0.5;
@@ -469,11 +491,19 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             c[`54 ${pn} Video: untere Leiste vollständig im Fenster`] = !!m.bar && m.bar.b <= m.ih + 0.5 && m.bar.t > 0;
             await pg.screenshot({ path: `${out}/${name}-54-${pn}-video.png` });
             await pg.evaluate(() => window.__core.openNote()); await waitFor(pg, () => !!document.querySelector('[data-testid=note-sheet]'), undefined, 3000); await pg.waitForTimeout(450);
-            await chk(pg, 'More-Blatt', { head: false });
+            await chk(pg, 'More-Blatt', { head: false, top: '[data-testid=note-sheet] .sheet', scrimOk: true });
             const sh = await pg.evaluate(() => { const b = document.querySelector('[data-testid=note-sheet] .sheet').getBoundingClientRect(); return { t: b.top, b: b.bottom, ih: innerHeight }; });
             c[`54 ${pn} More-Blatt: Blatt im Fenster, mindestens 12 px unter der Oberkante`] = sh.t >= 12 && sh.b <= sh.ih + 0.5;
             await pg.screenshot({ path: `${out}/${name}-54-${pn}-more.png` });
             await pg.evaluate(() => document.querySelector('[data-testid=note-sheet-close]')?.click()); await pg.waitForTimeout(300);
+            await E(pg, 'share').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 3000); await pg.waitForTimeout(450);
+            await chk(pg, 'Share-Blatt', { head: false, top: '[data-testid=share-sheet] .sheet', scrimOk: true });
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-share.png` });
+            await pg.evaluate(() => document.querySelector('[data-testid=share-sheet-close]')?.click()); await pg.waitForTimeout(300);
+            await E(pg, 'info-tap').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=caption-sheet]'), undefined, 3000); await pg.waitForTimeout(450);
+            await chk(pg, 'Untertitel-Blatt', { top: '[data-testid=caption-sheet]', scrimOk: true });
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-untertitelblatt.png` });
+            await pg.evaluate(() => document.querySelector('[data-testid=caption-close]')?.click()); await waitFor(pg, () => !document.querySelector('[data-testid=caption-sheet]'), undefined, 3000);
             // Einstellungen
             await E(pg, 'today').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000);
             await pg.evaluate(() => { const e = document.querySelector('.scr'); if (e) e.scrollTop = 0; });
@@ -497,10 +527,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             c[`54 ${pn} Audio: untere Leiste vollständig im Fenster`] = !!m.bar && m.bar.b <= m.ih + 0.5;
             await pg.screenshot({ path: `${out}/${name}-54-${pn}-audio.png` });
             await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000);
-            await chk(pg, 'Abrufkarte');
+            await chk(pg, 'Abrufkarte vor Antwort', { top: '[data-testid=recall-page]' });
             const rp = await pg.evaluate(() => { const b = document.querySelector('[data-testid=recall-page]').getBoundingClientRect(); const sw = document.querySelector('[data-testid=form-switch]').getBoundingClientRect(); return { t: b.top, b: b.bottom, swb: sw.bottom, ih: innerHeight }; });
             c[`54 ${pn} Abrufkarte: Seite im Fenster, unter den Reitern`] = rp.b <= rp.ih + 0.5 && rp.t >= 0 && rp.swb <= rp.ih;
             await pg.screenshot({ path: `${out}/${name}-54-${pn}-abrufkarte.png` });
+            await pg.locator('[data-testid=recall-option][data-correct="1"]').first().click(); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-why]'), undefined, 3000); await pg.waitForTimeout(400);
+            await chk(pg, 'Abrufkarte nach Antwort', { top: '[data-testid=recall-page]' });
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-abrufkarte-antwort.png` });
             if (pn === 'D') {
               let gotE = false;
               for (let n = 0; n < 40 && !gotE; n++) {
@@ -530,6 +563,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           }
         }
       }
+      for (const [tag, g] of Object.entries(GAPS)) { console.error(`54 Abstand ${tag}: D ${g.D}, A ${g.A}`); if (/Abrufkarte|Untertitel/.test(tag)) c[`54 Abstand Unterkante Kopfleiste zu Karte/Blatt (${tag}) in D gleich A`] = g.D !== undefined && g.A !== undefined && Math.abs(g.D - g.A) <= 0.5; /* More und Share sind unten verankert, ihre Höhe folgt Inhalt und Fenster: nur der Abstand >= 0 gilt */ }
     }
     if (process.env.PV_ONLY === '54') throw new Error('PV_ONLY');
 
