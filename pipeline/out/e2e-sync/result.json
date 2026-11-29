@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T06:49:22.079Z",
+ "at": "2026-11-29T11:56:54.612Z",
  "runs": [
   {
    "browser": "webkit",
@@ -61,19 +61,19 @@
     "freshSyncStartedByItself": true,
     "freshAdoptedSeenSavedNotes": true,
     "freshAdoptedSettings": true,
-    "freshLastSyncShown": false,
+    "freshLastSyncShown": true,
     "freshNoSecretsInDom": true,
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
    "diagLines": 21,
    "diagSample": [
-    "bvt6 vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=DIV.pad band=none pt=none short=no sbs=none",
-    "bvt6 sync: first upload waits for stable playback",
-    "bvt6 app: hidden",
-    "bvt6 sync: first upload released (app left) after 3.0 s"
+    "uvkk vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=DIV.pad band=none pt=none short=no sbs=none",
+    "uvkk sync: first upload waits for stable playback",
+    "uvkk app: hidden",
+    "uvkk sync: first upload released (app left) after 3.0 s"
    ],
-   "writeDelayMs": 10039,
+   "writeDelayMs": 10037,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -155,12 +155,12 @@
    },
    "diagLines": 21,
    "diagSample": [
-    "7new sync: first upload waits for stable playback",
-    "7new vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no sbs=none",
-    "7new app: hidden",
-    "7new sync: first upload released (app left) after 3.0 s"
+    "s54i sync: first upload waits for stable playback",
+    "s54i vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no sbs=none",
+    "s54i app: hidden",
+    "s54i sync: first upload released (app left) after 3.0 s"
    ],
-   "writeDelayMs": 10024,
+   "writeDelayMs": 10019,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -172,7 +172,6 @@
  ],
  "failed": [
   "webkit.freshKeyInIdbAndCache",
-  "webkit.freshLastSyncShown",
   "chromium.freshLastSyncShown"
  ],
  "exceptions": []
