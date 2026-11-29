@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T12:23:28.722Z",
+ "at": "2026-11-29T17:48:10.900Z",
  "runs": [
   {
    "browser": "chromium",
@@ -208,6 +208,179 @@
     "54c C 375x667 dark: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
     "54c C 375x667 dark: Hinweis zum Link steht unter der Taste": true,
     "54c C 375x667 dark: keine Seitenfehler": true,
+    "55 A light Titelbild hängt: kein Quadrat, Kopfhörer-Symbol in der Zeilenfläche": true,
+    "55 A light Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar": true,
+    "55 A light Titelbild hängt: Karte nicht leer (mindestens ein sichtbares Element, hier Quadrat mit Symbol), keine Zeile fällig": true,
+    "55 A light Titelbild hängt: Quadrat liegt ganz in der Karte (oder entfällt)": true,
+    "55 A light Titelbild hängt: Diag cover late 600ms, keine Adresse": true,
+    "55 A light Bild gekommen: Bild sichtbar (Deckkraft 1), Symbol danach weg": true,
+    "55 A light Bild gekommen: Quadrat, Karte und Überschrift springen nicht (0 px)": true,
+    "55 A light Bild gekommen: Diag late 600ms und arrived Nms, keine Adresse": true,
+    "55 A light Adresse fehlt: Kopfhörer-Symbol statt Quadrat, kein Bild-Element, Karte nicht leer": true,
+    "55 A light Adresse fehlt: Diag cover none": true,
+    "55 A light: keine Seitenfehler": true,
+    "55 A dark Titelbild hängt: kein Quadrat, Kopfhörer-Symbol in der Zeilenfläche": true,
+    "55 A dark Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar": true,
+    "55 A dark Titelbild hängt: Karte nicht leer (mindestens ein sichtbares Element, hier Quadrat mit Symbol), keine Zeile fällig": true,
+    "55 A dark Titelbild hängt: Quadrat liegt ganz in der Karte (oder entfällt)": true,
+    "55 A dark Titelbild hängt: Diag cover late 600ms, keine Adresse": true,
+    "55 A dark Bild gekommen: Bild sichtbar (Deckkraft 1), Symbol danach weg": true,
+    "55 A dark Bild gekommen: Quadrat, Karte und Überschrift springen nicht (0 px)": true,
+    "55 A dark Bild gekommen: Diag late 600ms und arrived Nms, keine Adresse": true,
+    "55 A dark Adresse fehlt: Kopfhörer-Symbol statt Quadrat, kein Bild-Element, Karte nicht leer": true,
+    "55 A dark Adresse fehlt: Diag cover none": true,
+    "55 A dark: keine Seitenfehler": true,
+    "55 D dark Titelbild hängt: kein Quadrat, Kopfhörer-Symbol in der Zeilenfläche": true,
+    "55 D dark Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar": true,
+    "55 D dark Titelbild hängt: Karte nicht leer (mindestens ein sichtbares Element, hier Quadrat mit Symbol), keine Zeile fällig": true,
+    "55 D dark Titelbild hängt: Quadrat liegt ganz in der Karte (oder entfällt)": true,
+    "55 D dark Titelbild hängt: Diag cover late 600ms, keine Adresse": true,
+    "55 D dark Bild gekommen: Bild sichtbar (Deckkraft 1), Symbol danach weg": true,
+    "55 D dark Bild gekommen: Quadrat, Karte und Überschrift springen nicht (0 px)": true,
+    "55 D dark Bild gekommen: Diag late 600ms und arrived Nms, keine Adresse": true,
+    "55 D dark Adresse fehlt: Kopfhörer-Symbol statt Quadrat, kein Bild-Element, Karte nicht leer": true,
+    "55 D dark Adresse fehlt: Diag cover none": true,
+    "55 D dark: keine Seitenfehler": true,
+    "55 C dark Titelbild hängt: kein Quadrat, Kopfhörer-Symbol in der Zeilenfläche": true,
+    "55 C dark Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar": true,
+    "55 C dark Titelbild hängt: Karte nicht leer (mindestens ein sichtbares Element, hier Quadrat mit Symbol), keine Zeile fällig": true,
+    "55 C dark Titelbild hängt: Quadrat liegt ganz in der Karte (oder entfällt)": true,
+    "55 C dark Titelbild hängt: Diag cover late 600ms, keine Adresse": true,
+    "55 C dark Bild gekommen: Bild sichtbar (Deckkraft 1), Symbol danach weg": true,
+    "55 C dark Bild gekommen: Quadrat, Karte und Überschrift springen nicht (0 px)": true,
+    "55 C dark Bild gekommen: Diag late 600ms und arrived Nms, keine Adresse": true,
+    "55 C dark Adresse fehlt: Kopfhörer-Symbol statt Quadrat, kein Bild-Element, Karte nicht leer": true,
+    "55 C dark Adresse fehlt: Diag cover none": true,
+    "55 C dark: keine Seitenfehler": true,
+    "57 A 393x852 lat-bild: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 A 393x852 lat-bild: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 A 393x852 lat-bild: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 A 393x852 lat-bild: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 A 393x852 lat-bild: keine Seitenfehler": true,
+    "57 A 393x852 lat-ohne: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 A 393x852 lat-ohne: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 A 393x852 lat-ohne: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 A 393x852 lat-ohne: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 A 393x852 lat-ohne: Karte zu klein, nie ein Quadrat": true,
+    "57 A 393x852 lat-ohne: keine Seitenfehler": true,
+    "57 A 393x852 ar-bild: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 A 393x852 ar-bild: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 A 393x852 ar-bild: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 A 393x852 ar-bild: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 A 393x852 ar-bild: Karte zu klein, nie ein Quadrat": true,
+    "57 A 393x852 ar-bild: keine Seitenfehler": true,
+    "57 A 393x852 ar-ohne: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 A 393x852 ar-ohne: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 A 393x852 ar-ohne: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 A 393x852 ar-ohne: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 A 393x852 ar-ohne: Karte zu klein, nie ein Quadrat": true,
+    "57 A 393x852 ar-ohne: keine Seitenfehler": true,
+    "57 C 375x667 lat-bild: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 C 375x667 lat-bild: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 C 375x667 lat-bild: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 C 375x667 lat-bild: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 C 375x667 lat-bild: Karte zu klein, nie ein Quadrat": true,
+    "57 C 375x667 lat-bild: keine Seitenfehler": true,
+    "57 C 375x667 lat-ohne: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 C 375x667 lat-ohne: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 C 375x667 lat-ohne: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 C 375x667 lat-ohne: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 C 375x667 lat-ohne: Karte zu klein, nie ein Quadrat": true,
+    "57 C 375x667 lat-ohne: keine Seitenfehler": true,
+    "57 C 375x667 ar-bild: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 C 375x667 ar-bild: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 C 375x667 ar-bild: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 C 375x667 ar-bild: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 C 375x667 ar-bild: Karte zu klein, nie ein Quadrat": true,
+    "57 C 375x667 ar-bild: keine Seitenfehler": true,
+    "57 C 375x667 ar-ohne: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer 160 ms)": true,
+    "57 C 375x667 ar-ohne: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging": true,
+    "57 C 375x667 ar-ohne: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px": true,
+    "57 C 375x667 ar-ohne: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)": true,
+    "57 C 375x667 ar-ohne: Karte zu klein, nie ein Quadrat": true,
+    "57 C 375x667 ar-ohne: keine Seitenfehler": true,
+    "58 A lat loading: richtige Meldung (Loading, keep screen on)": true,
+    "58 A lat loading: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 A lat loading: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 A lat loading: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 A lat loading: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 A lat loading: keine Seitenfehler": true,
+    "58 A lat offline: richtige Meldung (Offline, playing from your device)": true,
+    "58 A lat offline: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 A lat offline: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 A lat offline: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 A lat offline: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 A lat offline: keine Seitenfehler": true,
+    "58 A ar loading: richtige Meldung (Loading, keep screen on)": true,
+    "58 A ar loading: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 A ar loading: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 A ar loading: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 A ar loading: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 A ar loading: keine Seitenfehler": true,
+    "58 A ar offline: richtige Meldung (Offline, playing from your device)": true,
+    "58 A ar offline: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 A ar offline: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 A ar offline: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 A ar offline: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 A ar offline: keine Seitenfehler": true,
+    "58 C lat loading: richtige Meldung (Loading, keep screen on)": true,
+    "58 C lat loading: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 C lat loading: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 C lat loading: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 C lat loading: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 C lat loading: keine Seitenfehler": true,
+    "58 C lat offline: richtige Meldung (Offline, playing from your device)": true,
+    "58 C lat offline: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 C lat offline: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 C lat offline: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 C lat offline: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 C lat offline: keine Seitenfehler": true,
+    "58 C ar loading: richtige Meldung (Loading, keep screen on)": true,
+    "58 C ar loading: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 C ar loading: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 C ar loading: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 C ar loading: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 C ar loading: keine Seitenfehler": true,
+    "58 C ar offline: richtige Meldung (Offline, playing from your device)": true,
+    "58 C ar offline: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten": true,
+    "58 C ar offline: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe": true,
+    "58 C ar offline: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol": true,
+    "58 C ar offline: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile": true,
+    "58 C ar offline: keine Seitenfehler": true,
+    "58b A dark Video: Oberkante aller Bedienelemente und Texte mindestens 112 px, Reiter bei 112": true,
+    "58b A dark Video: Videofläche nicht abgeschnitten (unten unverändert, oben unter der Kopfleiste)": true,
+    "58b A dark More-Blatt: Oberkante mindestens 112 px": true,
+    "58b A dark Share-Blatt: Oberkante mindestens 112 px": true,
+    "58b A dark Untertitel-Blatt: Oberkante mindestens 112 px": true,
+    "58b A dark Settings: Oberkante mindestens 112 px": true,
+    "58b A dark Settings gescrollt: Streifen bis 112 px von einer deckenden Fläche in der Hintergrundfarbe belegt, nichts darunter sichtbar": true,
+    "58b A dark Saved: Oberkante mindestens 112 px": true,
+    "58b A dark Saved: Streifen bis 112 px von einer deckenden Fläche in der Hintergrundfarbe belegt": true,
+    "58b A dark Video: keine Seitenfehler": true,
+    "58b A dark Audio: Oberkante aller Bedienelemente und Texte mindestens 112 px, Reiter bei 112": true,
+    "58b A dark Audio: K nachher mindestens 2, Karte unten unverändert, nichts überlappt": true,
+    "58b A dark Audio: keine Seitenfehler": true,
+    "58b A dark Text: Oberkante aller Bedienelemente und Texte mindestens 112 px, Reiter bei 112": true,
+    "58b A dark Text: keine Seitenfehler": true,
+    "58b A light Video: Oberkante aller Bedienelemente und Texte mindestens 112 px, Reiter bei 112": true,
+    "58b A light More-Blatt: Oberkante mindestens 112 px": true,
+    "58b A light Share-Blatt: Oberkante mindestens 112 px": true,
+    "58b A light Untertitel-Blatt: Oberkante mindestens 112 px": true,
+    "58b A light Settings: Oberkante mindestens 112 px": true,
+    "58b A light Settings gescrollt: Streifen bis 112 px von einer deckenden Fläche in der Hintergrundfarbe belegt, nichts darunter sichtbar": true,
+    "58b A light Saved: Oberkante mindestens 112 px": true,
+    "58b A light Saved: Streifen bis 112 px von einer deckenden Fläche in der Hintergrundfarbe belegt": true,
+    "58b A light Video: keine Seitenfehler": true,
+    "58b A light Audio: Oberkante aller Bedienelemente und Texte mindestens 112 px, Reiter bei 112": true,
+    "58b A light Audio: keine Seitenfehler": true,
+    "58b A light Text: Oberkante aller Bedienelemente und Texte mindestens 112 px, Reiter bei 112": true,
+    "58b A light Text: keine Seitenfehler": true,
+    "58b A Sperrbildschirm: Oberkante aller Bedienelemente und Texte mindestens 112 px": true,
+    "58b A Fehlerseite: Oberkante aller Bedienelemente und Texte mindestens 112 px": true,
+    "58b D 393x793 installiert, Sicherheitsrand 0: Reiter bei 12 px, ph-clear 12px, kein data-ph-blur (Werte wie vorher)": true,
+    "58b D 393x793 installiert, Sicherheitsrand 0: Diag-Zeile vp enthält clear=12": true,
+    "58b 393x852 nicht installiert: Reiter bei 59 px, ph-clear 0px, kein data-ph-blur (Werte wie vorher)": true,
+    "58b 393x852 nicht installiert: Diag-Zeile vp enthält clear=0": true,
     "52b index.html: vor dem ersten Bild von React hat das Band die Seitenfarbe (--edge-base: var(--bg)), Ansichten und Blatt-Abdunklung als Regeln im head": true,
     "52b dist/index.html: vor dem ersten Bild von React hat das Band die Seitenfarbe (--edge-base: var(--bg)), Ansichten und Blatt-Abdunklung als Regeln im head": true,
     "52b A 393x852 light Feed (Video): Zone 0 bis Statusleiste mit und ohne Band gleich (höchstens 1 je Kanal, alle Stimmungen)": true,
@@ -640,7 +813,7 @@
     "kurzer Feed text Fläche unter der Leiste hat Leistenfarbe": true,
     "kurzer Feed keine Seitenfehler": true,
     "375x667 Titelbild Moment ohne thumb steht": true,
-    "375x667 Titelbild ohne thumb: kein Bild, kein leerer Platz, Karte wie vorher": true,
+    "375x667 Titelbild ohne thumb: kein Bild, Quadrat mit Symbol (Runde 55), Zeilen in der Karte": true,
     "375x667 Titelbild Moment mit Bild steht": true,
     "375x667 Titelbild Bild ist ein Quadrat nach der Größenregel (72 bis 128 px), bei zu kleiner Karte ganz weg": true,
     "375x667 Titelbild Bild mit normalem Karten-Innenabstand oben": true,
@@ -674,7 +847,7 @@
     "375x667 Titelbild Ladefehler: kein Bild-Element, Fläche bleibt, Zeilen unter der Fläche": true,
     "375x667 Titelbild keine Seitenfehler": true,
     "393x852 Titelbild Moment ohne thumb steht": true,
-    "393x852 Titelbild ohne thumb: kein Bild, kein leerer Platz, Karte wie vorher": true,
+    "393x852 Titelbild ohne thumb: kein Bild, Quadrat mit Symbol (Runde 55), Zeilen in der Karte": true,
     "393x852 Titelbild Moment mit Bild steht": true,
     "393x852 Titelbild Bild ist ein Quadrat nach der Größenregel (72 bis 128 px), bei zu kleiner Karte ganz weg": true,
     "393x852 Titelbild Bild mit normalem Karten-Innenabstand oben": true,
@@ -732,7 +905,7 @@
     "Gerät kurzes Fenster: Abspielleiste endet bei innerHeight, Aktionsreihe direkt darüber": true,
     "Gerät kurzes Fenster: alle Tasten ganz im Fenster, keine angeschnitten": true,
     "Gerät kurzes Fenster: Abstand der Tasten zur Unterkante gleich s-4 (16 px)": true,
-    "Gerät kurzes Fenster: Leiste 18 px niedriger, Karte 18 px höher als mit Home-Rand (Gegenprobe B)": true,
+    "Gerät kurzes Fenster: Leiste 18 px niedriger, Karte 18 px höher als mit Home-Rand, aber 53 px niedriger durch die Kopfleiste bei 112 (Gegenprobe B, Runde 58b)": true,
     "Gerät html-Hintergrund gleich der Farbe der Leiste (der Streifen darunter wirkt wie ihre Fortsetzung)": true,
     "Gerät Gegenprobe ohne Standalone: Leiste endet bei 793, Home-Rand 34 bleibt": true,
     "Gerät normales Standalone-Profil 393x852: Leiste bis 852, Tasten oberhalb von 852 minus 34": true,
@@ -742,7 +915,7 @@
     "Gegenprobe ohne Standalone: kein Rückfall (short=no, Feed endet bei 793)": true,
     "Gegenprobe ih gleich sh: kein Rückfall (short=no, Feed und Leiste enden bei 852)": true,
     "Gerät Kopfleiste position fixed, deckender Hintergrund, nicht im bewegten Stapel": true,
-    "Gerät Kopfleiste Rechteck wie vorher (0 bis 103, volle Breite, Reiter 59 bis 103)": true,
+    "Gerät Kopfleiste Rechteck (Runde 58b: 0 bis 156, volle Breite, Reiter 112 bis 156; ohne Standalone wie vorher 0 bis 103)": true,
     "Gerät Kopfleiste bleibt beim Wischen stehen": true,
     "Gerät nach resize: neue Zeile, Attribut data-ph-short folgt dem Fenster": true,
     "Gerät Diag höchstens 5 Zeilen je Sitzung": true,
@@ -755,38 +928,38 @@
     "Gerät 51d Endseite: html gleich dem Hintergrund der Endseite (nicht var(--feed-surface))": true,
     "Gerät 51d nach Endseite im Reiter Text: html wieder gleich Leistenfarbe": true,
     "Gerät keine Seitenfehler": true,
-    "Abstand 40 video: Kopf und Reiter 40 px tiefer": true,
-    "Abstand 40 video: Inhalt 40 px tiefer": true,
-    "Abstand 40 video: Leiste und Aktionsreihe unverändert": true,
-    "Abstand 40 video: nichts überlappt, nichts ragt heraus": true,
-    "Abstand 40 video: Text passt weiter ohne Scrollen": true,
-    "Abstand 40 video: Kopf endet bei 143 (59 + 40 + 44)": true,
-    "Abstand 40 video: keine Seitenfehler": true,
-    "Abstand 40 audio: Kopf und Reiter 40 px tiefer": true,
-    "Abstand 40 audio: Inhalt 40 px tiefer": true,
-    "Abstand 40 audio: Leiste und Aktionsreihe unverändert": true,
-    "Abstand 40 audio: nichts überlappt, nichts ragt heraus": true,
-    "Abstand 40 audio: Text passt weiter ohne Scrollen": true,
-    "Abstand 40 audio: Kopf endet bei 143 (59 + 40 + 44)": true,
-    "Abstand 40 audio: keine Seitenfehler": true,
-    "Abstand 40 text: Kopf und Reiter 40 px tiefer": true,
-    "Abstand 40 text: Inhalt 40 px tiefer": true,
-    "Abstand 40 text: Leiste und Aktionsreihe unverändert": true,
-    "Abstand 40 text: nichts überlappt, nichts ragt heraus": true,
-    "Abstand 40 text: Text passt weiter ohne Scrollen": true,
-    "Abstand 40 text: Kopf endet bei 143 (59 + 40 + 44)": true,
-    "Abstand 40 text: keine Seitenfehler": true,
-    "Abstand 40 im Browser-Tab (nicht Standalone): keine Verschiebung": true,
-    "390x844 Titelbild-Platz: ohne thumb Diag cover none, kein Quadrat, kein Bild": true,
+    "Abstand 80 video: Kopf und Reiter 27 px tiefer (Schalter 80 über dem Standardwert 53 von Runde 58b)": true,
+    "Abstand 80 video: Inhalt 27 px tiefer (Schalter 80 über dem Standardwert 53 von Runde 58b)": true,
+    "Abstand 80 video: Leiste und Aktionsreihe unverändert": true,
+    "Abstand 80 video: nichts überlappt, nichts ragt heraus": true,
+    "Abstand 80 video: Text passt weiter ohne Scrollen": true,
+    "Abstand 80 video: Kopf endet bei 183 (59 + 80 + 44), ohne Schalter bei 156 (112 + 44)": true,
+    "Abstand 80 video: keine Seitenfehler": true,
+    "Abstand 80 audio: Kopf und Reiter 27 px tiefer (Schalter 80 über dem Standardwert 53 von Runde 58b)": true,
+    "Abstand 80 audio: Inhalt 27 px tiefer (Schalter 80 über dem Standardwert 53 von Runde 58b)": true,
+    "Abstand 80 audio: Leiste und Aktionsreihe unverändert": true,
+    "Abstand 80 audio: nichts überlappt, nichts ragt heraus": true,
+    "Abstand 80 audio: Text passt weiter ohne Scrollen": true,
+    "Abstand 80 audio: Kopf endet bei 183 (59 + 80 + 44), ohne Schalter bei 156 (112 + 44)": true,
+    "Abstand 80 audio: keine Seitenfehler": true,
+    "Abstand 80 text: Kopf und Reiter 27 px tiefer (Schalter 80 über dem Standardwert 53 von Runde 58b)": true,
+    "Abstand 80 text: Inhalt 27 px tiefer (Schalter 80 über dem Standardwert 53 von Runde 58b)": true,
+    "Abstand 80 text: Leiste und Aktionsreihe unverändert": true,
+    "Abstand 80 text: nichts überlappt, nichts ragt heraus": true,
+    "Abstand 80 text: Text passt weiter ohne Scrollen": true,
+    "Abstand 80 text: Kopf endet bei 183 (59 + 80 + 44), ohne Schalter bei 156 (112 + 44)": true,
+    "Abstand 80 text: keine Seitenfehler": true,
+    "Abstand 80 im Browser-Tab (nicht Standalone): keine Verschiebung": true,
+    "390x844 Titelbild-Platz: ohne thumb Diag cover none, Quadrat mit Symbol (Runde 55), kein Bild": true,
     "390x844 Titelbild-Platz vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)": true,
     "390x844 Titelbild-Platz vor dem Laden: Fläche in der Bereichsfarbe mit niedriger Deckkraft (Alpha unter 0,3, über 0)": true,
     "390x844 Titelbild-Platz vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)": true,
     "390x844 Titelbild-Platz vor dem Laden: Zeilen unter dem Quadrat, nichts überlappt": true,
-    "390x844 Titelbild-Platz: Ladezustand und geladener Zustand zeigen kein Symbol": true,
+    "390x844 Titelbild-Platz: Ladezustand zeigt das Symbol (Runde 55), geladener Zustand nicht mehr": true,
     "390x844 Titelbild-Platz nach dem Laden: Bild sichtbar (Deckkraft 1, naturalWidth über 0), füllt das Quadrat": true,
     "390x844 Titelbild-Platz Lage der aktuellen Zeile vor und nach dem Laden gleich (0 px)": true,
     "390x844 Titelbild-Platz Quadrat und Karte vor und nach dem Laden gleich (0 px)": true,
-    "390x844 Titelbild-Platz Diag nach dem Laden weiter genau eine Zeile late": true,
+    "390x844 Titelbild-Platz Diag nach dem Laden late 600ms und arrived Nms": true,
     "390x844 Titelbild-Platz kaputt: Diag cover error, genau eine Zeile": true,
     "390x844 Titelbild-Platz kaputt: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)": true,
     "390x844 Titelbild-Platz kaputt: Fehlerzustand zeigt das Symbol (inline-SVG, 40 px, 55 %, mittig, Bereichsfarbe)": true,
@@ -797,26 +970,26 @@
     "390x844 Titelbild-Platz durchsichtig 1x1: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)": true,
     "390x844 Titelbild-Platz: schnelles Bild: Diag cover ok, Bild sichtbar als Quadrat": true,
     "390x844 Titelbild-Platz: keine Seitenfehler": true,
-    "393x852 Titelbild-Platz: ohne thumb Diag cover none, kein Quadrat, kein Bild": true,
-    "393x852 Titelbild-Platz vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)": true,
-    "393x852 Titelbild-Platz vor dem Laden: Fläche in der Bereichsfarbe mit niedriger Deckkraft (Alpha unter 0,3, über 0)": true,
-    "393x852 Titelbild-Platz vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)": true,
-    "393x852 Titelbild-Platz vor dem Laden: Zeilen unter dem Quadrat, nichts überlappt": true,
-    "393x852 Titelbild-Platz: Ladezustand und geladener Zustand zeigen kein Symbol": true,
-    "393x852 Titelbild-Platz nach dem Laden: Bild sichtbar (Deckkraft 1, naturalWidth über 0), füllt das Quadrat": true,
-    "393x852 Titelbild-Platz Lage der aktuellen Zeile vor und nach dem Laden gleich (0 px)": true,
-    "393x852 Titelbild-Platz Quadrat und Karte vor und nach dem Laden gleich (0 px)": true,
-    "393x852 Titelbild-Platz Diag nach dem Laden weiter genau eine Zeile late": true,
-    "393x852 Titelbild-Platz kaputt: Diag cover error, genau eine Zeile": true,
-    "393x852 Titelbild-Platz kaputt: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)": true,
-    "393x852 Titelbild-Platz kaputt: Fehlerzustand zeigt das Symbol (inline-SVG, 40 px, 55 %, mittig, Bereichsfarbe)": true,
-    "393x852 Titelbild-Platz kaputt: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)": true,
-    "393x852 Titelbild-Platz durchsichtig 1x1: Diag cover error, genau eine Zeile": true,
-    "393x852 Titelbild-Platz durchsichtig 1x1: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)": true,
-    "393x852 Titelbild-Platz durchsichtig 1x1: Fehlerzustand zeigt das Symbol (inline-SVG, 40 px, 55 %, mittig, Bereichsfarbe)": true,
-    "393x852 Titelbild-Platz durchsichtig 1x1: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)": true,
-    "393x852 Titelbild-Platz: schnelles Bild: Diag cover ok, Bild sichtbar als Quadrat": true,
-    "393x852 Titelbild-Platz: keine Seitenfehler": true,
+    "393x905 Titelbild-Platz: ohne thumb Diag cover none, Quadrat mit Symbol (Runde 55), kein Bild": true,
+    "393x905 Titelbild-Platz vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)": true,
+    "393x905 Titelbild-Platz vor dem Laden: Fläche in der Bereichsfarbe mit niedriger Deckkraft (Alpha unter 0,3, über 0)": true,
+    "393x905 Titelbild-Platz vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)": true,
+    "393x905 Titelbild-Platz vor dem Laden: Zeilen unter dem Quadrat, nichts überlappt": true,
+    "393x905 Titelbild-Platz: Ladezustand zeigt das Symbol (Runde 55), geladener Zustand nicht mehr": true,
+    "393x905 Titelbild-Platz nach dem Laden: Bild sichtbar (Deckkraft 1, naturalWidth über 0), füllt das Quadrat": true,
+    "393x905 Titelbild-Platz Lage der aktuellen Zeile vor und nach dem Laden gleich (0 px)": true,
+    "393x905 Titelbild-Platz Quadrat und Karte vor und nach dem Laden gleich (0 px)": true,
+    "393x905 Titelbild-Platz Diag nach dem Laden late 600ms und arrived Nms": true,
+    "393x905 Titelbild-Platz kaputt: Diag cover error, genau eine Zeile": true,
+    "393x905 Titelbild-Platz kaputt: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)": true,
+    "393x905 Titelbild-Platz kaputt: Fehlerzustand zeigt das Symbol (inline-SVG, 40 px, 55 %, mittig, Bereichsfarbe)": true,
+    "393x905 Titelbild-Platz kaputt: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)": true,
+    "393x905 Titelbild-Platz durchsichtig 1x1: Diag cover error, genau eine Zeile": true,
+    "393x905 Titelbild-Platz durchsichtig 1x1: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)": true,
+    "393x905 Titelbild-Platz durchsichtig 1x1: Fehlerzustand zeigt das Symbol (inline-SVG, 40 px, 55 %, mittig, Bereichsfarbe)": true,
+    "393x905 Titelbild-Platz durchsichtig 1x1: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)": true,
+    "393x905 Titelbild-Platz: schnelles Bild: Diag cover ok, Bild sichtbar als Quadrat": true,
+    "393x905 Titelbild-Platz: keine Seitenfehler": true,
     "Obere Kante kurzes Fenster 793: Trefferprüfung an (2,2), (Mitte,2), (rechts,2), (Mitte,30), (Mitte,58) liefert die Kopfleiste": true,
     "Obere Kante kurzes Fenster 793: position fixed, left 0, top 0, Breite gleich innerWidth, nimmt Berührungen an (pointer-events auto)": true,
     "Obere Kante kurzes Fenster 793: Hintergrund voll deckend ohne Alpha, einfarbig (kein Verlauf), Deckkraft 1": true,
@@ -1205,20 +1378,20 @@
     "393x852 Auflage 3: keine Seitenfehler": true,
     "375x667 Anker: keine vorige Zeile sichtbar (die alte aktuelle Zeile ist ausgeblendet)": true,
     "375x667 Anker: aktuelle Zeile oben, die nächste direkt darunter (Abstand 12)": true,
-    "375x667 Anker: Cover, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand) oder ohne Cover am oberen Innenrand": true,
+    "375x667 Anker: Cover oder Quadrat mit Symbol, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand), ohne sichtbares Quadrat am oberen Innenrand": true,
     "375x667 Anker: nächste Zeile Deckkraft 1, weitere Zeilen 0,6, Deckkraft nimmt nach unten nie zu": true,
     "375x667 Anker: Kontrast der direkt nächsten Zeile mindestens 4,5 zu 1": true,
     "375x667 Anker: Kontrast der aktuellen Zeile mindestens 7 zu 1": true,
-    "375x667 Anker: ohne Bild beginnt die aktuelle Zeile am oberen Innenrand der Karte": true,
+    "375x667 Anker: ohne Bild beginnt die aktuelle Zeile unter dem Quadrat mit Symbol (16 px), ohne sichtbares Quadrat am oberen Innenrand": true,
     "375x667 Anker: arabisch gleiche Anordnung (oben, nächste darunter, keine vorige)": true,
     "375x667 Anker: arabisch aktuelle Zeile oben, vorige ausgeblendet, nächste direkt darunter": true,
     "393x852 Anker: keine vorige Zeile sichtbar (die alte aktuelle Zeile ist ausgeblendet)": true,
     "393x852 Anker: aktuelle Zeile oben, die nächste direkt darunter (Abstand 12)": true,
-    "393x852 Anker: Cover, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand) oder ohne Cover am oberen Innenrand": true,
+    "393x852 Anker: Cover oder Quadrat mit Symbol, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand), ohne sichtbares Quadrat am oberen Innenrand": true,
     "393x852 Anker: nächste Zeile Deckkraft 1, weitere Zeilen 0,6, Deckkraft nimmt nach unten nie zu": true,
     "393x852 Anker: Kontrast der direkt nächsten Zeile mindestens 4,5 zu 1": true,
     "393x852 Anker: Kontrast der aktuellen Zeile mindestens 7 zu 1": true,
-    "393x852 Anker: ohne Bild beginnt die aktuelle Zeile am oberen Innenrand der Karte": true,
+    "393x852 Anker: ohne Bild beginnt die aktuelle Zeile unter dem Quadrat mit Symbol (16 px), ohne sichtbares Quadrat am oberen Innenrand": true,
     "393x852 Anker: arabisch gleiche Anordnung (oben, nächste darunter, keine vorige)": true,
     "393x852 Anker: arabisch aktuelle Zeile oben, vorige ausgeblendet, nächste direkt darunter": true,
     "375x667 Rand: Chip links bei 20 in Video, Audio und Text (1 px)": true,
@@ -1331,6 +1504,240 @@
     "aus text Seite auf Papier": true
    },
    "notes": {
+    "57 A 393x852 lat-bild": {
+     "frames": 140,
+     "iRow": 34,
+     "iGone": 42,
+     "D": {
+      "art": {
+       "n": 140,
+       "d": 0
+      },
+      "hook": {
+       "n": 140,
+       "d": 0
+      },
+      "body": {
+       "n": 140,
+       "d": 0
+      },
+      "card": {
+       "n": 140,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "3",
+      "body": 133
+     },
+     "artSize": [
+      128,
+      128
+     ]
+    },
+    "57 A 393x852 lat-ohne": {
+     "frames": 142,
+     "iRow": 35,
+     "iGone": 39,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 142,
+       "d": 0
+      },
+      "body": {
+       "n": 142,
+       "d": 0
+      },
+      "card": {
+       "n": 142,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "5",
+      "body": 207
+     },
+     "artSize": null
+    },
+    "57 A 393x852 ar-bild": {
+     "frames": 140,
+     "iRow": 34,
+     "iGone": 41,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 140,
+       "d": 0
+      },
+      "body": {
+       "n": 140,
+       "d": 0
+      },
+      "card": {
+       "n": 140,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "4",
+      "body": 241.4
+     },
+     "artSize": null
+    },
+    "57 A 393x852 ar-ohne": {
+     "frames": 142,
+     "iRow": 35,
+     "iGone": 42,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 142,
+       "d": 0
+      },
+      "body": {
+       "n": 142,
+       "d": 0
+      },
+      "card": {
+       "n": 142,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "4",
+      "body": 241.4
+     },
+     "artSize": null
+    },
+    "57 C 375x667 lat-bild": {
+     "frames": 138,
+     "iRow": 34,
+     "iGone": 42,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 138,
+       "d": 0
+      },
+      "body": {
+       "n": 138,
+       "d": 0
+      },
+      "card": {
+       "n": 138,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "6",
+      "body": 216
+     },
+     "artSize": null
+    },
+    "57 C 375x667 lat-ohne": {
+     "frames": 138,
+     "iRow": 34,
+     "iGone": 39,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 138,
+       "d": 0
+      },
+      "body": {
+       "n": 138,
+       "d": 0
+      },
+      "card": {
+       "n": 138,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "3",
+      "body": 146
+     },
+     "artSize": null
+    },
+    "57 C 375x667 ar-bild": {
+     "frames": 138,
+     "iRow": 34,
+     "iGone": 42,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 138,
+       "d": 0
+      },
+      "body": {
+       "n": 138,
+       "d": 0
+      },
+      "card": {
+       "n": 138,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "3",
+      "body": 180.4
+     },
+     "artSize": null
+    },
+    "57 C 375x667 ar-ohne": {
+     "frames": 138,
+     "iRow": 34,
+     "iGone": 41,
+     "D": {
+      "art": {
+       "n": 0,
+       "absent": true,
+       "d": 0
+      },
+      "hook": {
+       "n": 138,
+       "d": 0
+      },
+      "body": {
+       "n": 138,
+       "d": 0
+      },
+      "card": {
+       "n": 138,
+       "d": 0
+      }
+     },
+     "kof": {
+      "clamp": "3",
+      "body": 180.4
+     },
+     "artSize": null
+    },
     "52b Zonen": [
      [
       "A 393x852 light Feed (Video)",
@@ -1818,8 +2225,8 @@
      "cardRadius": "18px",
      "padTop": "20px",
      "cardOverflow": "hidden",
-     "art": null,
-     "dir": null,
+     "art": "top",
+     "dir": "ltr",
      "img": null,
      "out": null,
      "cur": {
@@ -1924,7 +2331,17 @@
      },
      "note": null,
      "noteText": null,
-     "slot": null,
+     "slot": {
+      "l": 0,
+      "t": 0,
+      "r": 0,
+      "b": 0,
+      "w": 0,
+      "h": 0,
+      "state": "error",
+      "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
+      "vis": false
+     },
      "count": 0,
      "small": 0,
      "hook": {
@@ -3369,42 +3786,42 @@
      "id": "test0000041:100",
      "card": {
       "l": 20,
-      "t": 323,
+      "t": 376,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 261
+      "h": 208
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 324,
+      "t": 377,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 344,
+      "t": 397,
       "b": 563
      },
      "cardRadius": "18px",
      "padTop": "20px",
      "cardOverflow": "hidden",
-     "art": null,
-     "dir": null,
+     "art": "top",
+     "dir": "ltr",
      "img": null,
      "out": null,
      "cur": {
       "l": 41,
-      "t": 344,
+      "t": 397,
       "r": 352,
-      "b": 434,
+      "b": 487,
       "w": 311,
       "h": 90,
-      "vt": 344,
-      "vb": 434,
-      "k": 6,
+      "vt": 397,
+      "vb": 487,
+      "k": 4,
       "clipped": false,
       "lh": 30,
       "sh": 90,
@@ -3422,14 +3839,14 @@
      },
      "next": {
       "l": 41,
-      "t": 446,
+      "t": 499,
       "r": 352,
-      "b": 476,
+      "b": 529,
       "w": 311,
       "h": 30,
-      "vt": 446,
-      "vb": 476,
-      "k": 6,
+      "vt": 499,
+      "vb": 529,
+      "k": 4,
       "clipped": false,
       "lh": 30,
       "sh": 30,
@@ -3447,14 +3864,14 @@
      },
      "next2": {
       "l": 41,
-      "t": 488,
+      "t": 541,
       "r": 352,
-      "b": 548,
+      "b": 601,
       "w": 311,
       "h": 60,
-      "vt": 488,
-      "vb": 548,
-      "k": 6,
+      "vt": 541,
+      "vb": 563,
+      "k": 4,
       "clipped": false,
       "lh": 30,
       "sh": 60,
@@ -3472,14 +3889,14 @@
      },
      "next3": {
       "l": 41,
-      "t": 560,
+      "t": 613,
       "r": 352,
-      "b": 590,
+      "b": 643,
       "w": 311,
       "h": 30,
-      "vt": 560,
+      "vt": 613,
       "vb": 563,
-      "k": 6,
+      "k": 4,
       "clipped": true,
       "lh": 30,
       "sh": 30,
@@ -3497,14 +3914,24 @@
      },
      "note": null,
      "noteText": null,
-     "slot": null,
+     "slot": {
+      "l": 0,
+      "t": 0,
+      "r": 0,
+      "b": 0,
+      "w": 0,
+      "h": 0,
+      "state": "error",
+      "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
+      "vis": false
+     },
      "count": 0,
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 307,
+      "b": 360,
       "w": 353,
       "h": 140,
       "step": "0",
@@ -3522,19 +3949,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -3542,23 +3969,23 @@
      "id": "test0000040:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -3568,11 +3995,11 @@
      "dir": "ltr",
      "img": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "vis": true,
       "fit": "cover",
       "dfit": "cover",
@@ -3602,13 +4029,13 @@
      "out": null,
      "cur": {
       "l": 41,
-      "t": 418,
+      "t": 431,
       "r": 352,
-      "b": 508,
+      "b": 521,
       "w": 311,
       "h": 90,
-      "vt": 418,
-      "vb": 508,
+      "vt": 431,
+      "vb": 521,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -3627,13 +4054,13 @@
      },
      "next": {
       "l": 41,
-      "t": 520,
+      "t": 533,
       "r": 352,
-      "b": 550,
+      "b": 563,
       "w": 311,
       "h": 30,
-      "vt": 520,
-      "vb": 550,
+      "vt": 533,
+      "vb": 563,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -3652,12 +4079,12 @@
      },
      "next2": {
       "l": 41,
-      "t": 562,
+      "t": 575,
       "r": 352,
-      "b": 622,
+      "b": 635,
       "w": 311,
       "h": 60,
-      "vt": 562,
+      "vt": 575,
       "vb": 563,
       "k": 3,
       "clipped": true,
@@ -3677,12 +4104,12 @@
      },
      "next3": {
       "l": 41,
-      "t": 634,
+      "t": 647,
       "r": 352,
-      "b": 664,
+      "b": 677,
       "w": 311,
       "h": 30,
-      "vt": 634,
+      "vt": 647,
       "vb": 563,
       "k": 3,
       "clipped": true,
@@ -3704,11 +4131,11 @@
      "noteText": null,
      "slot": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -3717,9 +4144,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -3737,19 +4164,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -3757,23 +4184,23 @@
      "id": "test0000040:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -3783,11 +4210,11 @@
      "dir": "ltr",
      "img": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "vis": true,
       "fit": "cover",
       "dfit": "cover",
@@ -3816,13 +4243,13 @@
      },
      "out": {
       "l": 41,
-      "t": 316,
+      "t": 329,
       "r": 352,
-      "b": 406,
+      "b": 419,
       "w": 311,
       "h": 90,
-      "vt": 418,
-      "vb": 406,
+      "vt": 431,
+      "vb": 419,
       "k": 3,
       "clipped": true,
       "lh": 30,
@@ -3841,13 +4268,13 @@
      },
      "cur": {
       "l": 41,
-      "t": 418,
+      "t": 431,
       "r": 352,
-      "b": 448,
+      "b": 461,
       "w": 311,
       "h": 30,
-      "vt": 418,
-      "vb": 448,
+      "vt": 431,
+      "vb": 461,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -3866,13 +4293,13 @@
      },
      "next": {
       "l": 41,
-      "t": 460,
+      "t": 473,
       "r": 352,
-      "b": 520,
+      "b": 533,
       "w": 311,
       "h": 60,
-      "vt": 460,
-      "vb": 520,
+      "vt": 473,
+      "vb": 533,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -3891,13 +4318,13 @@
      },
      "next2": {
       "l": 41,
-      "t": 532,
+      "t": 545,
       "r": 352,
-      "b": 562,
+      "b": 575,
       "w": 311,
       "h": 30,
-      "vt": 532,
-      "vb": 562,
+      "vt": 545,
+      "vb": 563,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -3919,11 +4346,11 @@
      "noteText": null,
      "slot": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -3932,9 +4359,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -3952,19 +4379,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -3972,23 +4399,23 @@
      "id": "test0000040:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -3998,11 +4425,11 @@
      "dir": "ltr",
      "img": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "vis": true,
       "fit": "cover",
       "dfit": "cover",
@@ -4031,13 +4458,13 @@
      },
      "out": {
       "l": 41,
-      "t": 376,
+      "t": 389,
       "r": 352,
-      "b": 406,
+      "b": 419,
       "w": 311,
       "h": 30,
-      "vt": 418,
-      "vb": 406,
+      "vt": 431,
+      "vb": 419,
       "k": 3,
       "clipped": true,
       "lh": 30,
@@ -4056,13 +4483,13 @@
      },
      "cur": {
       "l": 41,
-      "t": 418,
+      "t": 431,
       "r": 352,
-      "b": 478,
+      "b": 491,
       "w": 311,
       "h": 60,
-      "vt": 418,
-      "vb": 478,
+      "vt": 431,
+      "vb": 491,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -4081,13 +4508,13 @@
      },
      "next": {
       "l": 41,
-      "t": 490,
+      "t": 503,
       "r": 352,
-      "b": 520,
+      "b": 533,
       "w": 311,
       "h": 30,
-      "vt": 490,
-      "vb": 520,
+      "vt": 503,
+      "vb": 533,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -4110,11 +4537,11 @@
      "noteText": null,
      "slot": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -4123,9 +4550,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -4143,19 +4570,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -4163,23 +4590,23 @@
      "id": "test0000040:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": null,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -4188,12 +4615,12 @@
      "art": "fill",
      "dir": "ltr",
      "img": {
-      "l": 52,
-      "t": 274,
-      "r": 341,
+      "l": 78.5,
+      "t": 327,
+      "r": 314.5,
       "b": 563,
-      "w": 289,
-      "h": 289,
+      "w": 236,
+      "h": 236,
       "vis": true,
       "fit": "cover",
       "dfit": "cover",
@@ -4228,12 +4655,12 @@
      "note": null,
      "noteText": null,
      "slot": {
-      "l": 52,
-      "t": 274,
-      "r": 341,
+      "l": 78.5,
+      "t": 327,
+      "r": 314.5,
       "b": 563,
-      "w": 289,
-      "h": 289,
+      "w": 236,
+      "h": 236,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -4242,9 +4669,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -4262,19 +4689,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "false"
     },
@@ -4282,23 +4709,23 @@
      "id": "test0000042:100",
      "card": {
       "l": 20,
-      "t": 428,
+      "t": 422,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 156
+      "h": 162
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 429,
+      "t": 423,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 449,
+      "t": 443,
       "b": 563
      },
      "cardRadius": "18px",
@@ -4342,18 +4769,18 @@
      "out": null,
      "cur": {
       "l": 41,
-      "t": 449,
+      "t": 443,
       "r": 352,
-      "b": 509,
+      "b": 533,
       "w": 311,
-      "h": 60,
-      "vt": 449,
-      "vb": 509,
-      "k": 2,
+      "h": 90,
+      "vt": 443,
+      "vb": 533,
+      "k": 3,
       "clipped": false,
       "lh": 30,
       "sh": 90,
-      "ch": 60,
+      "ch": 90,
       "sw": 311,
       "cw": 311,
       "ws": "normal",
@@ -4367,14 +4794,14 @@
      },
      "next": {
       "l": 41,
-      "t": 521,
+      "t": 545,
       "r": 352,
-      "b": 551,
+      "b": 575,
       "w": 311,
       "h": 30,
-      "vt": 521,
-      "vb": 551,
-      "k": 2,
+      "vt": 545,
+      "vb": 563,
+      "k": 3,
       "clipped": false,
       "lh": 30,
       "sh": 30,
@@ -4392,14 +4819,14 @@
      },
      "next2": {
       "l": 41,
-      "t": 563,
+      "t": 587,
       "r": 352,
-      "b": 623,
+      "b": 647,
       "w": 311,
       "h": 60,
-      "vt": 563,
+      "vt": 587,
       "vb": 563,
-      "k": 2,
+      "k": 3,
       "clipped": true,
       "lh": 30,
       "sh": 60,
@@ -4417,14 +4844,14 @@
      },
      "next3": {
       "l": 41,
-      "t": 635,
+      "t": 659,
       "r": 352,
-      "b": 665,
+      "b": 689,
       "w": 311,
       "h": 30,
-      "vt": 635,
+      "vt": 659,
       "vb": 563,
-      "k": 2,
+      "k": 3,
       "clipped": true,
       "lh": 30,
       "sh": 30,
@@ -4457,15 +4884,15 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 412,
+      "b": 406,
       "w": 353,
-      "h": 245,
-      "step": "0",
-      "size": 28,
-      "sh": 245,
-      "ch": 245
+      "h": 186,
+      "step": "1",
+      "size": 24,
+      "sh": 186,
+      "ch": 186
      },
      "actions": {
       "l": 0,
@@ -4477,19 +4904,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -4498,23 +4925,23 @@
       "id": "test0000058:100",
       "card": {
        "l": 20,
-       "t": 288.59375,
+       "t": 341.59375,
        "r": 373,
        "b": 584,
        "w": 353,
-       "h": 295.40625
+       "h": 242.40625
       },
       "areaB": 563,
       "cardInner": {
        "l": 21,
        "r": 372,
-       "t": 289.59375,
+       "t": 342.59375,
        "b": 583
       },
       "content": {
        "l": 41,
        "r": 352,
-       "t": 309.59375,
+       "t": 362.59375,
        "b": 563
       },
       "cardRadius": "18px",
@@ -4557,14 +4984,14 @@
       },
       "out": {
        "l": 41,
-       "t": 159.59375,
+       "t": 212.59375,
        "r": 352,
-       "b": 297.59375,
+       "b": 350.59375,
        "w": 311,
        "h": 138,
-       "vt": 309.59375,
-       "vb": 297.59375,
-       "k": 4,
+       "vt": 362.59375,
+       "vb": 350.59375,
+       "k": 3,
        "clipped": true,
        "lh": 46,
        "sh": 138,
@@ -4582,14 +5009,14 @@
       },
       "cur": {
        "l": 41,
-       "t": 309.59375,
+       "t": 362.59375,
        "r": 352,
-       "b": 355.59375,
+       "b": 408.59375,
        "w": 311,
        "h": 46,
-       "vt": 309.59375,
-       "vb": 355.59375,
-       "k": 4,
+       "vt": 362.59375,
+       "vb": 408.59375,
+       "k": 3,
        "clipped": false,
        "lh": 46,
        "sh": 46,
@@ -4607,14 +5034,14 @@
       },
       "next": {
        "l": 41,
-       "t": 367.59375,
+       "t": 420.59375,
        "r": 352,
-       "b": 505.59375,
+       "b": 558.59375,
        "w": 311,
        "h": 138,
-       "vt": 367.59375,
-       "vb": 505.59375,
-       "k": 4,
+       "vt": 420.59375,
+       "vb": 558.59375,
+       "k": 3,
        "clipped": false,
        "lh": 46,
        "sh": 138,
@@ -4632,15 +5059,15 @@
       },
       "next2": {
        "l": 41,
-       "t": 517.59375,
+       "t": 570.59375,
        "r": 352,
-       "b": 563.59375,
+       "b": 616.59375,
        "w": 311,
        "h": 46,
-       "vt": 517.59375,
+       "vt": 570.59375,
        "vb": 563,
-       "k": 4,
-       "clipped": false,
+       "k": 3,
+       "clipped": true,
        "lh": 46,
        "sh": 46,
        "ch": 46,
@@ -4650,7 +5077,7 @@
        "to": "clip",
        "ov": "hidden",
        "op": 0.6,
-       "hidden": false,
+       "hidden": true,
        "pt": 0,
        "pb": 0,
        "text": "الرابع."
@@ -4673,9 +5100,9 @@
       "small": 0,
       "hook": {
        "l": 20,
-       "t": 167,
+       "t": 220,
        "r": 373,
-       "b": 272.59375,
+       "b": 325.59375,
        "w": 353,
        "h": 105.59375,
        "step": "0",
@@ -4693,19 +5120,19 @@
       },
       "row": {
        "l": 20,
-       "t": 127,
+       "t": 180,
        "r": 373,
-       "b": 151,
+       "b": 204,
        "w": 353,
        "h": 24
       },
       "contentBox": {
        "l": 0,
-       "t": 103,
+       "t": 156,
        "r": 393,
        "b": 596,
        "w": 393,
-       "h": 493
+       "h": 440
       },
       "cc": "true"
      },
@@ -4759,23 +5186,23 @@
      "id": "test0000043:100",
      "card": {
       "l": 20,
-      "t": 323,
+      "t": 376,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 261
+      "h": 208
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 324,
+      "t": 377,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 344,
+      "t": 397,
       "b": 563
      },
      "cardRadius": "18px",
@@ -4787,14 +5214,14 @@
      "out": null,
      "cur": {
       "l": 41,
-      "t": 344,
+      "t": 397,
       "r": 352,
-      "b": 434,
+      "b": 487,
       "w": 311,
       "h": 90,
-      "vt": 344,
-      "vb": 434,
-      "k": 6,
+      "vt": 397,
+      "vb": 487,
+      "k": 4,
       "clipped": false,
       "lh": 30,
       "sh": 90,
@@ -4812,14 +5239,14 @@
      },
      "next": {
       "l": 41,
-      "t": 446,
+      "t": 499,
       "r": 352,
-      "b": 476,
+      "b": 529,
       "w": 311,
       "h": 30,
-      "vt": 446,
-      "vb": 476,
-      "k": 6,
+      "vt": 499,
+      "vb": 529,
+      "k": 4,
       "clipped": false,
       "lh": 30,
       "sh": 30,
@@ -4837,14 +5264,14 @@
      },
      "next2": {
       "l": 41,
-      "t": 488,
+      "t": 541,
       "r": 352,
-      "b": 548,
+      "b": 601,
       "w": 311,
       "h": 60,
-      "vt": 488,
-      "vb": 548,
-      "k": 6,
+      "vt": 541,
+      "vb": 563,
+      "k": 4,
       "clipped": false,
       "lh": 30,
       "sh": 60,
@@ -4862,14 +5289,14 @@
      },
      "next3": {
       "l": 41,
-      "t": 560,
+      "t": 613,
       "r": 352,
-      "b": 590,
+      "b": 643,
       "w": 311,
       "h": 30,
-      "vt": 560,
+      "vt": 613,
       "vb": 563,
-      "k": 6,
+      "k": 4,
       "clipped": true,
       "lh": 30,
       "sh": 30,
@@ -4902,9 +5329,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 307,
+      "b": 360,
       "w": 353,
       "h": 140,
       "step": "0",
@@ -4922,19 +5349,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -5497,23 +5924,23 @@
      "id": "test0000059:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -5523,11 +5950,11 @@
      "dir": "ltr",
      "img": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "vis": true,
       "fit": "cover",
       "dfit": "cover",
@@ -5556,13 +5983,13 @@
      },
      "out": {
       "l": 41,
-      "t": 316,
+      "t": 329,
       "r": 352,
-      "b": 406,
+      "b": 419,
       "w": 311,
       "h": 90,
-      "vt": 418,
-      "vb": 406,
+      "vt": 431,
+      "vb": 419,
       "k": 3,
       "clipped": true,
       "lh": 30,
@@ -5581,13 +6008,13 @@
      },
      "cur": {
       "l": 41,
-      "t": 418,
+      "t": 431,
       "r": 352,
-      "b": 448,
+      "b": 461,
       "w": 311,
       "h": 30,
-      "vt": 418,
-      "vb": 448,
+      "vt": 431,
+      "vb": 461,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -5606,13 +6033,13 @@
      },
      "next": {
       "l": 41,
-      "t": 460,
+      "t": 473,
       "r": 352,
-      "b": 550,
+      "b": 563,
       "w": 311,
       "h": 90,
-      "vt": 460,
-      "vb": 550,
+      "vt": 473,
+      "vb": 563,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -5631,12 +6058,12 @@
      },
      "next2": {
       "l": 41,
-      "t": 562,
+      "t": 575,
       "r": 352,
-      "b": 592,
+      "b": 605,
       "w": 311,
       "h": 30,
-      "vt": 562,
+      "vt": 575,
       "vb": 563,
       "k": 3,
       "clipped": true,
@@ -5659,11 +6086,11 @@
      "noteText": null,
      "slot": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -5672,9 +6099,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -5692,19 +6119,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -5718,23 +6145,23 @@
      "id": "test0000062:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": 563,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -5744,11 +6171,11 @@
      "dir": "ltr",
      "img": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "vis": true,
       "fit": "contain",
       "dfit": "contain",
@@ -5778,13 +6205,13 @@
      "out": null,
      "cur": {
       "l": 41,
-      "t": 418,
+      "t": 431,
       "r": 352,
-      "b": 508,
+      "b": 521,
       "w": 311,
       "h": 90,
-      "vt": 418,
-      "vb": 508,
+      "vt": 431,
+      "vb": 521,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -5803,13 +6230,13 @@
      },
      "next": {
       "l": 41,
-      "t": 520,
+      "t": 533,
       "r": 352,
-      "b": 550,
+      "b": 563,
       "w": 311,
       "h": 30,
-      "vt": 520,
-      "vb": 550,
+      "vt": 533,
+      "vb": 563,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -5828,12 +6255,12 @@
      },
      "next2": {
       "l": 41,
-      "t": 562,
+      "t": 575,
       "r": 352,
-      "b": 622,
+      "b": 635,
       "w": 311,
       "h": 60,
-      "vt": 562,
+      "vt": 575,
       "vb": 563,
       "k": 3,
       "clipped": true,
@@ -5853,12 +6280,12 @@
      },
      "next3": {
       "l": 41,
-      "t": 634,
+      "t": 647,
       "r": 352,
-      "b": 664,
+      "b": 677,
       "w": 311,
       "h": 30,
-      "vt": 634,
+      "vt": 647,
       "vb": 563,
       "k": 3,
       "clipped": true,
@@ -5880,11 +6307,11 @@
      "noteText": null,
      "slot": {
       "l": 41,
-      "t": 274,
-      "r": 169,
-      "b": 402,
-      "w": 128,
-      "h": 128,
+      "t": 327,
+      "r": 129,
+      "b": 415,
+      "w": 88,
+      "h": 88,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -5893,9 +6320,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -5913,19 +6340,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": "true"
     },
@@ -5933,23 +6360,23 @@
      "id": "test0000060:100",
      "card": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "areaB": null,
      "cardInner": {
       "l": 21,
       "r": 372,
-      "t": 254,
+      "t": 307,
       "b": 583
      },
      "content": {
       "l": 41,
       "r": 352,
-      "t": 274,
+      "t": 327,
       "b": 563
      },
      "cardRadius": "18px",
@@ -5958,12 +6385,12 @@
      "art": "fill",
      "dir": "ltr",
      "img": {
-      "l": 52,
-      "t": 274,
-      "r": 341,
+      "l": 78.5,
+      "t": 327,
+      "r": 314.5,
       "b": 563,
-      "w": 289,
-      "h": 289,
+      "w": 236,
+      "h": 236,
       "vis": true,
       "fit": "cover",
       "dfit": "cover",
@@ -5998,12 +6425,12 @@
      "note": null,
      "noteText": null,
      "slot": {
-      "l": 52,
-      "t": 274,
-      "r": 341,
+      "l": 78.5,
+      "t": 327,
+      "r": 314.5,
       "b": 563,
-      "w": 289,
-      "h": 289,
+      "w": 236,
+      "h": 236,
       "state": "ready",
       "bg": "color(srgb 0.647059 0.580392 1 / 0.14)",
       "vis": true
@@ -6012,9 +6439,9 @@
      "small": 0,
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70,
       "step": "0",
@@ -6032,19 +6459,19 @@
      },
      "row": {
       "l": 20,
-      "t": 127,
+      "t": 180,
       "r": 373,
-      "b": 151,
+      "b": 204,
       "w": 353,
       "h": 24
      },
      "contentBox": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "cc": null
     },
@@ -6057,7 +6484,7 @@
      "393x852 Hook mit Bild kurz": "0",
      "393x852 Hook-Stufe ohne Bild": 0,
      "393x852 Hook-Stufe mit Bild": 0,
-     "393x852 Karte hoch mit Bild": 261,
+     "393x852 Karte hoch mit Bild": 208,
      "393x852 Bild px": 0
     },
     "Gerät A (kurzes Fenster, Rückfall an)": {
@@ -6146,15 +6573,15 @@
       "l": 0,
       "t": 0,
       "r": 393,
-      "b": 103,
+      "b": 156,
       "w": 393,
-      "h": 103
+      "h": 156
      },
      "tabs": {
       "l": 16,
-      "t": 59,
+      "t": 112,
       "r": 192.828125,
-      "b": 103,
+      "b": 156,
       "w": 176.828125,
       "h": 44
      },
@@ -6176,25 +6603,25 @@
      },
      "lyrics": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 331
+      "h": 278
      },
      "audio": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 596,
       "w": 393,
-      "h": 493
+      "h": 440
      },
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70
      },
@@ -6204,7 +6631,7 @@
      "vstage": "none",
      "scrollY": 793,
      "vp": [
-      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,103 bar=674,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=yes sbs=none"
+      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,156 bar=674,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=yes sbs=none clear=53"
      ]
     },
     "Gerät B (kein Standalone)": {
@@ -6351,7 +6778,7 @@
      "vstage": "none",
      "scrollY": 793,
      "vp": [
-      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=no ios=16 head=0,103 bar=656,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none"
+      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=no ios=16 head=0,103 bar=656,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=0"
      ]
     },
     "Gerät C (Fensterhöhe gleich screen.height)": {
@@ -6440,15 +6867,15 @@
       "l": 0,
       "t": 0,
       "r": 393,
-      "b": 103,
+      "b": 156,
       "w": 393,
-      "h": 103
+      "h": 156
      },
      "tabs": {
       "l": 16,
-      "t": 59,
+      "t": 112,
       "r": 192.828125,
-      "b": 103,
+      "b": 156,
       "w": 176.828125,
       "h": 44
      },
@@ -6470,25 +6897,25 @@
      },
      "lyrics": {
       "l": 20,
-      "t": 253,
+      "t": 306,
       "r": 373,
       "b": 625,
       "w": 353,
-      "h": 372
+      "h": 319
      },
      "audio": {
       "l": 0,
-      "t": 103,
+      "t": 156,
       "r": 393,
       "b": 637,
       "w": 393,
-      "h": 534
+      "h": 481
      },
      "hook": {
       "l": 20,
-      "t": 167,
+      "t": 220,
       "r": 373,
-      "b": 237,
+      "b": 290,
       "w": 353,
       "h": 70
      },
@@ -6498,7 +6925,7 @@
      "vstage": "none",
      "scrollY": 852,
      "vp": [
-      "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,103 bar=715,852 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none"
+      "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,156 bar=715,852 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=53"
      ]
     },
     "Gerät Diag Zahl": 2,
@@ -6531,69 +6958,69 @@
      "end": "rgb(10, 14, 18)",
      "feedSurface": "rgb(20, 26, 32)"
     },
-    "Abstand 40 video": {
+    "Abstand 80 video": {
      "z": {
-      "head": 103,
-      "tabs": 59,
-      "hookT": 376.0625,
-      "hookB": 469.0625,
+      "head": 156,
+      "tabs": 112,
+      "hookT": 429.0625,
+      "hookB": 510.0625,
       "tvT": null,
-      "clear": "0px",
-      "top": "calc(calc(59px + 0px) + 44px)",
+      "clear": "53px",
+      "top": "calc(calc(59px + 53px) + 44px)",
       "fit": null
      },
      "k": {
-      "head": 143,
-      "tabs": 99,
-      "hookT": 416.0625,
-      "hookB": 509.0625,
+      "head": 183,
+      "tabs": 139,
+      "hookT": 456.0625,
+      "hookB": 504.0625,
       "tvT": null,
-      "clear": "40px",
-      "top": "calc(calc(59px + 40px) + 44px)",
+      "clear": "80px",
+      "top": "calc(calc(59px + 80px) + 44px)",
       "fit": null
      }
     },
-    "Abstand 40 audio": {
+    "Abstand 80 audio": {
      "z": {
-      "head": 103,
-      "tabs": 59,
-      "hookT": 167,
-      "hookB": 237,
+      "head": 156,
+      "tabs": 112,
+      "hookT": 220,
+      "hookB": 290,
       "tvT": null,
-      "clear": "0px",
-      "top": "calc(calc(59px + 0px) + 44px)",
+      "clear": "53px",
+      "top": "calc(calc(59px + 53px) + 44px)",
       "fit": null
      },
      "k": {
-      "head": 143,
-      "tabs": 99,
-      "hookT": 207,
-      "hookB": 277,
+      "head": 183,
+      "tabs": 139,
+      "hookT": 247,
+      "hookB": 317,
       "tvT": null,
-      "clear": "40px",
-      "top": "calc(calc(59px + 40px) + 44px)",
+      "clear": "80px",
+      "top": "calc(calc(59px + 80px) + 44px)",
       "fit": null
      }
     },
-    "Abstand 40 text": {
+    "Abstand 80 text": {
      "z": {
-      "head": 103,
-      "tabs": 59,
-      "hookT": 167,
-      "hookB": 378.171875,
-      "tvT": 103,
-      "clear": "0px",
-      "top": "calc(calc(59px + 0px) + 44px)",
+      "head": 156,
+      "tabs": 112,
+      "hookT": 220,
+      "hookB": 431.171875,
+      "tvT": 156,
+      "clear": "53px",
+      "top": "calc(calc(59px + 53px) + 44px)",
       "fit": "no"
      },
      "k": {
-      "head": 143,
-      "tabs": 99,
-      "hookT": 207,
-      "hookB": 418.171875,
-      "tvT": 143,
-      "clear": "40px",
-      "top": "calc(calc(59px + 40px) + 44px)",
+      "head": 183,
+      "tabs": 139,
+      "hookT": 247,
+      "hookB": 458.171875,
+      "tvT": 183,
+      "clear": "80px",
+      "top": "calc(calc(59px + 80px) + 44px)",
       "fit": "no"
      }
     },
@@ -6639,7 +7066,7 @@
       "text": "Dritte Zeile mit einem Satz, der ebenfalls umbricht."
      },
      "d": [
-      "cover: test0000068:100 late"
+      "cover: test0000068:100 late 600ms"
      ]
     },
     "390x844 Titelbild-Platz nach dem Laden": {
@@ -6655,7 +7082,7 @@
       "vis": true
      },
      "img": {
-      "op": 0.999909,
+      "op": 0.999908,
       "nw": 96
      },
      "cur": {
@@ -6684,7 +7111,8 @@
       "text": "Dritte Zeile mit einem Satz, der ebenfalls umbricht."
      },
      "d": [
-      "cover: test0000068:100 late"
+      "cover: test0000068:100 late 600ms",
+      "cover: test0000068:100 arrived 4283ms"
      ]
     },
     "390x844 Titelbild-Platz kaputt": {
@@ -6735,6 +7163,7 @@
      "op": 0.55,
      "dx": 0,
      "dy": 0,
+     "vis": true,
      "colorOk": true,
      "paths": 1,
      "svg": true,
@@ -6789,18 +7218,19 @@
      "op": 0.55,
      "dx": 0,
      "dy": 0,
+     "vis": true,
      "colorOk": true,
      "paths": 1,
      "svg": true,
      "aw": 104,
      "ah": 104
     },
-    "393x852 Titelbild-Platz vor dem Laden": {
+    "393x905 Titelbild-Platz vor dem Laden": {
      "slot": {
       "l": 41,
-      "t": 344,
+      "t": 397,
       "r": 153,
-      "b": 456,
+      "b": 509,
       "w": 112,
       "h": 112,
       "state": "wait",
@@ -6813,13 +7243,13 @@
      },
      "cur": {
       "l": 41,
-      "t": 472,
+      "t": 525,
       "r": 352,
-      "b": 532,
+      "b": 585,
       "w": 311,
       "h": 60,
-      "vt": 472,
-      "vb": 532,
+      "vt": 525,
+      "vb": 585,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -6837,15 +7267,15 @@
       "text": "Dritte Zeile mit einem Satz, der ebenfalls umbricht."
      },
      "d": [
-      "cover: test0000068:100 late"
+      "cover: test0000068:100 late 600ms"
      ]
     },
-    "393x852 Titelbild-Platz nach dem Laden": {
+    "393x905 Titelbild-Platz nach dem Laden": {
      "slot": {
       "l": 41,
-      "t": 344,
+      "t": 397,
       "r": 153,
-      "b": 456,
+      "b": 509,
       "w": 112,
       "h": 112,
       "state": "ready",
@@ -6858,13 +7288,13 @@
      },
      "cur": {
       "l": 41,
-      "t": 472,
+      "t": 525,
       "r": 352,
-      "b": 532,
+      "b": 585,
       "w": 311,
       "h": 60,
-      "vt": 472,
-      "vb": 532,
+      "vt": 525,
+      "vb": 585,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -6882,18 +7312,19 @@
       "text": "Dritte Zeile mit einem Satz, der ebenfalls umbricht."
      },
      "d": [
-      "cover: test0000068:100 late"
+      "cover: test0000068:100 late 600ms",
+      "cover: test0000068:100 arrived 4273ms"
      ]
     },
-    "393x852 Titelbild-Platz kaputt": {
+    "393x905 Titelbild-Platz kaputt": {
      "d": [
       "cover: test0000069:100 error"
      ],
      "slot": {
       "l": 41,
-      "t": 344,
+      "t": 397,
       "r": 153,
-      "b": 456,
+      "b": 509,
       "w": 112,
       "h": 112,
       "state": "error",
@@ -6903,13 +7334,13 @@
      "img": null,
      "cur": {
       "l": 41,
-      "t": 472,
+      "t": 525,
       "r": 352,
-      "b": 532,
+      "b": 585,
       "w": 311,
       "h": 60,
-      "vt": 472,
-      "vb": 532,
+      "vt": 525,
+      "vb": 585,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -6927,27 +7358,28 @@
       "text": "Dritte Zeile mit einem Satz, der ebenfalls umbricht."
      }
     },
-    "393x852 Titelbild-Platz kaputt Symbol": {
+    "393x905 Titelbild-Platz kaputt Symbol": {
      "w": 40,
      "h": 40,
      "op": 0.55,
      "dx": 0,
      "dy": 0,
+     "vis": true,
      "colorOk": true,
      "paths": 1,
      "svg": true,
      "aw": 112,
      "ah": 112
     },
-    "393x852 Titelbild-Platz durchsichtig 1x1": {
+    "393x905 Titelbild-Platz durchsichtig 1x1": {
      "d": [
       "cover: test0000070:100 error"
      ],
      "slot": {
       "l": 41,
-      "t": 344,
+      "t": 397,
       "r": 153,
-      "b": 456,
+      "b": 509,
       "w": 112,
       "h": 112,
       "state": "error",
@@ -6957,13 +7389,13 @@
      "img": null,
      "cur": {
       "l": 41,
-      "t": 472,
+      "t": 525,
       "r": 352,
-      "b": 532,
+      "b": 585,
       "w": 311,
       "h": 60,
-      "vt": 472,
-      "vb": 532,
+      "vt": 525,
+      "vb": 585,
       "k": 3,
       "clipped": false,
       "lh": 30,
@@ -6981,12 +7413,13 @@
       "text": "Dritte Zeile mit einem Satz, der ebenfalls umbricht."
      }
     },
-    "393x852 Titelbild-Platz durchsichtig 1x1 Symbol": {
+    "393x905 Titelbild-Platz durchsichtig 1x1 Symbol": {
      "w": 40,
      "h": 40,
      "op": 0.55,
      "dx": 0,
      "dy": 0,
+     "vis": true,
      "colorOk": true,
      "paths": 1,
      "svg": true,
@@ -6997,14 +7430,14 @@
      "390x844": {
       "base": {
        "l": 41,
-       "t": 344,
+       "t": 464,
        "r": 349,
-       "b": 404,
+       "b": 524,
        "w": 308,
        "h": 60,
-       "vt": 344,
-       "vb": 404,
-       "k": 7,
+       "vt": 464,
+       "vb": 524,
+       "k": 3,
        "clipped": false,
        "lh": 30,
        "sh": 60,
@@ -7033,17 +7466,17 @@
        "vis": true
       }
      },
-     "393x852": {
+     "393x905": {
       "base": {
        "l": 41,
-       "t": 344,
+       "t": 525,
        "r": 352,
-       "b": 404,
+       "b": 585,
        "w": 311,
        "h": 60,
-       "vt": 344,
-       "vb": 404,
-       "k": 7,
+       "vt": 525,
+       "vb": 585,
+       "k": 3,
        "clipped": false,
        "lh": 30,
        "sh": 60,
@@ -7062,9 +7495,9 @@
       "card": 302,
       "reserved": {
        "l": 41,
-       "t": 344,
+       "t": 397,
        "r": 153,
-       "b": 456,
+       "b": 509,
        "w": 112,
        "h": 112,
        "state": "wait",
@@ -7075,18 +7508,21 @@
     },
     "Titelbild im kurzen Fenster 793": {
      "40": {
-      "card": 331,
+      "card": 278,
       "slot": {
        "vis": true,
-       "w": 128
+       "w": 88
       }
      },
      "44": {
-      "card": 261,
-      "slot": null
+      "card": 208,
+      "slot": {
+       "vis": false,
+       "w": 0
+      }
      },
      "68": {
-      "card": 261,
+      "card": 208,
       "slot": {
        "vis": false,
        "w": 0
@@ -7505,114 +7941,114 @@
      "will": "auto"
     },
     "393x852 Zeilenwechsel Oberkanten": [
-     274,
-     274,
-     274,
-     274
+     431,
+     431,
+     431,
+     431
     ],
     "393x852 Zeilenwechsel Sprung": {
      "back": true,
      "jump": 9
     },
     "393x852 Verlauf Zeilenwechsel 4x": {
-     "frames": 332,
+     "frames": 331,
      "maxDt": 16.800000000000182,
      "changes": [
       {
        "cue": 2,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 15,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 16,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 3,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 15,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 16,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 4,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 15,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 16,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 5,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 16,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 15,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 6,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 16,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 15,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 7,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 16,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 15,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 8,
        "frames": 15,
        "durMs": 250,
        "animsSeen": 16,
-       "fromTop": 346,
-       "toTop": 274
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 9,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 15,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 16,
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 10,
        "frames": 15,
        "durMs": 250,
        "animsSeen": 15,
-       "fromTop": 346,
-       "toTop": 274
+       "fromTop": 503,
+       "toTop": 431
       },
       {
        "cue": 11,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 15,
-       "fromTop": 346,
-       "toTop": 274
+       "animsSeen": 16,
+       "fromTop": 503,
+       "toTop": 431
       }
      ]
     },
     "51e Messwerte": {
      "393x852 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.3694610778443943,
-      "a": 0.00048828125,
+      "v": 0.7826347305388842,
+      "a": 0.000244140625,
       "b": 0.0001220703125,
       "c": 0,
-      "d": 22.86999999999989,
-      "dRaw": 22.86999999999989,
+      "d": 13.069999999999936,
+      "dRaw": 13.069999999999936,
       "e": 0.6,
       "f": 0,
-      "fz": 133.40000000000146,
-      "m": 180,
+      "fz": 133.4000000000001,
+      "m": 43,
       "fz05": 116.70000000000073,
       "curHs": [
        30,
@@ -7623,9 +8059,9 @@
        30,
        90,
        60,
-       150,
        90,
-       150,
+       90,
+       90,
        30,
        30
       ],
@@ -7647,11 +8083,11 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.23333333333296
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 116.70000000000012
        },
        {
         "n": 4,
@@ -7667,40 +8103,40 @@
         20,
         21
        ],
-       "sinceChangeMs": 183,
-       "frame": 47
+       "sinceChangeMs": 33,
+       "frame": 94
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 22.87,
+       "step": 13.07,
        "dtMs": 16.7,
-       "frame": 884
+       "frame": 772
       },
       "dw": {
-       "step": 22.87,
+       "step": 13.07,
        "dtMs": 16.7,
-       "frame": 884,
-       "y0": -1589.21,
-       "y1": -1612.08
+       "frame": 772,
+       "y0": -1125.53,
+       "y1": -1138.6
       },
-      "k": "10",
-      "kfill": 0,
+      "k": "3",
+      "kfill": 6,
       "frames": 1106
      },
      "393x852 lateinisch mit Titelbild": {
       "changes": 25,
-      "v": 1.1167664670658115,
-      "a": 0.00048828125,
-      "b": 0.000244140625,
+      "v": 0.7819277108433574,
+      "a": 0.000244140625,
+      "b": 0.0001220703125,
       "c": 0,
-      "d": 18.649999999999864,
-      "dRaw": 18.649999999999864,
+      "d": 13.039999999999964,
+      "dRaw": 13.039999999999964,
       "e": 0.6,
       "f": 0,
       "fz": 133.40000000000146,
-      "m": 36,
+      "m": 43,
       "fz05": 116.70000000000073,
       "curHs": [
        30,
@@ -7711,13 +8147,13 @@
        30,
        90,
        60,
-       150,
        90,
-       150,
+       90,
+       90,
        30,
        30
       ],
-      "i": 0.04593900000000006,
+      "i": 0.04593899999999995,
       "labs": {
        "1 auf 1": 1,
        "1 auf 2": 1,
@@ -7735,7 +8171,7 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.19999999999952
+        "gap": 116.66666666666667
        },
        {
         "n": 4,
@@ -7743,52 +8179,52 @@
        },
        {
         "n": 4,
-        "gap": 77.79999999999927
+        "gap": 83.29999999999927
        }
       ],
       "minGap": 11.9998779296875,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 12.0002,
+       "dev": 0.0001,
+       "gap": 12.0001,
        "pair": [
-        23,
-        24
+        19,
+        20
        ],
-       "sinceChangeMs": 50,
-       "frame": 135
+       "sinceChangeMs": 33,
+       "frame": 27
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 18.65,
-       "dtMs": 16.7,
-       "frame": 864
+       "step": 12.98,
+       "dtMs": 16.6,
+       "frame": 759
       },
       "dw": {
-       "step": 18.65,
+       "step": 13.04,
        "dtMs": 16.7,
-       "frame": 864,
-       "y0": -1499.9,
-       "y1": -1518.55
+       "frame": 856,
+       "y0": -1312.65,
+       "y1": -1325.69
       },
-      "k": "5",
-      "kfill": 2,
-      "frames": 1095
+      "k": "3",
+      "kfill": 6,
+      "frames": 1094
      },
      "393x852 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.822754491017888,
+      "v": 1.0873493975903485,
       "a": 0.00048828125,
       "b": 0.0001220703125,
       "c": 0,
-      "d": 30.440000000000055,
-      "dRaw": 30.440000000000055,
+      "d": 18.050000000000182,
+      "dRaw": 18.050000000000182,
       "e": 0.6,
       "f": 0,
-      "fz": 133.40000000000146,
-      "m": 71.203125,
+      "fz": 133.4000000000001,
+      "m": 58,
       "fz05": 116.70000000000073,
       "curHs": [
        46,
@@ -7799,13 +8235,13 @@
        46,
        138,
        92,
-       276,
        138,
-       276,
+       138,
+       138,
        46,
        46
       ],
-      "i": 0.04593900000000006,
+      "i": 0.046211,
       "labs": {
        "1 auf 1": 1,
        "1 auf 2": 1,
@@ -7823,7 +8259,7 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.23333333333296
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
@@ -7840,44 +8276,44 @@
        "dev": 0.0001,
        "gap": 12.0001,
        "pair": [
-        15,
-        16
+        14,
+        15
        ],
-       "sinceChangeMs": 67,
-       "frame": 189
+       "sinceChangeMs": 17,
+       "frame": 25
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 30.44,
-       "dtMs": 16.7,
-       "frame": 863
+       "step": 18.05,
+       "dtMs": 16.6,
+       "frame": 760
       },
       "dw": {
-       "step": 30.44,
-       "dtMs": 16.7,
-       "frame": 863,
-       "y0": -2299.63,
-       "y1": -2330.07
+       "step": 18.05,
+       "dtMs": 16.6,
+       "frame": 760,
+       "y0": -1612.59,
+       "y1": -1630.64
       },
-      "k": "6",
-      "kfill": 2,
-      "frames": 1094
+      "k": "3",
+      "kfill": 6,
+      "frames": 1093
      },
      "393x852 arabisch mit Titelbild": {
       "changes": 25,
-      "v": 1.1287425149701418,
+      "v": 1.1287425149700188,
       "a": 0.00048828125,
-      "b": 0.0001220703125,
+      "b": 0.000244140625,
       "c": 0,
       "d": 18.850000000000136,
       "dRaw": 18.850000000000136,
       "e": 0.6,
       "f": 0,
-      "fz": 133.39999999999964,
-      "m": 65.203125,
-      "fz05": 116.80000000000109,
+      "fz": 133.40000000000146,
+      "m": 58,
+      "fz05": 116.70000000000073,
       "curHs": [
        46,
        92,
@@ -7893,7 +8329,271 @@
        46,
        46
       ],
+      "i": 0.04593899999999995,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 116.63333333333321
+       },
+       {
+        "n": 4,
+        "gap": 116.70000000000012
+       },
+       {
+        "n": 4,
+        "gap": 83.33333333333333
+       }
+      ],
+      "minGap": 11.999755859375,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0002,
+       "gap": 11.9998,
+       "pair": [
+        18,
+        19
+       ],
+       "sinceChangeMs": 167,
+       "frame": 88
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 18.85,
+       "dtMs": 16.7,
+       "frame": 759
+      },
+      "dw": {
+       "step": 18.85,
+       "dtMs": 16.7,
+       "frame": 759,
+       "y0": -1607.09,
+       "y1": -1625.94
+      },
+      "k": "3",
+      "kfill": 6,
+      "frames": 1094
+     },
+     "393x793 lateinisch mit Titelbild": {
+      "changes": 25,
+      "v": 0.7826347305388842,
+      "a": 0.000244140625,
+      "b": 0.0001220703125,
+      "c": 0,
+      "d": 13.069999999999936,
+      "dRaw": 13.069999999999936,
+      "e": 0.6,
+      "f": 0,
+      "fz": 133.40000000000055,
+      "m": 42,
+      "fz05": 116.80000000000018,
+      "curHs": [
+       30,
+       60,
+       60,
+       90,
+       90,
+       30,
+       90,
+       60,
+       90,
+       90,
+       90,
+       30,
+       30
+      ],
       "i": 0.045938000000000034,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 116.63333333333321
+       },
+       {
+        "n": 4,
+        "gap": 116.66666666666667
+       },
+       {
+        "n": 4,
+        "gap": 83.36666666666618
+       }
+      ],
+      "minGap": 11.9998779296875,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0001,
+       "gap": 11.9999,
+       "pair": [
+        20,
+        21
+       ],
+       "sinceChangeMs": 50,
+       "frame": 28
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 13.07,
+       "dtMs": 16.7,
+       "frame": 759
+      },
+      "dw": {
+       "step": 13.07,
+       "dtMs": 16.7,
+       "frame": 759,
+       "y0": -1121.99,
+       "y1": -1135.06
+      },
+      "k": "3",
+      "kfill": 6,
+      "frames": 1094
+     },
+     "375x667 lateinisch ohne Titelbild": {
+      "changes": 25,
+      "v": 1.2319277108434843,
+      "a": 0.00048828125,
+      "b": 0.0001220703125,
+      "c": 0,
+      "d": 20.450000000000045,
+      "dRaw": 20.450000000000045,
+      "e": 0.6,
+      "f": 0,
+      "fz": 133.40000000000146,
+      "m": 36,
+      "fz05": 116.80000000000018,
+      "curHs": [
+       30,
+       60,
+       60,
+       90,
+       90,
+       30,
+       90,
+       60,
+       180,
+       90,
+       180,
+       30,
+       30
+      ],
+      "i": 0.04593899999999995,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 122.20000000000012
+       },
+       {
+        "n": 4,
+        "gap": 116.66666666666667
+       },
+       {
+        "n": 4,
+        "gap": 77.76666666666642
+       }
+      ],
+      "minGap": 11.9998779296875,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0001,
+       "gap": 11.9999,
+       "pair": [
+        19,
+        20
+       ],
+       "sinceChangeMs": 183,
+       "frame": 49
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 20.45,
+       "dtMs": 16.6,
+       "frame": 878
+      },
+      "dw": {
+       "step": 20.45,
+       "dtMs": 16.6,
+       "frame": 878,
+       "y0": -1572.51,
+       "y1": -1592.96
+      },
+      "k": "6",
+      "kfill": 2,
+      "frames": 1111
+     },
+     "375x667 arabisch ohne Titelbild": {
+      "changes": 25,
+      "v": 1.1289156626505783,
+      "a": 0.00048828125,
+      "b": 0.000244140625,
+      "c": 0,
+      "d": 18.74000000000001,
+      "dRaw": 18.74000000000001,
+      "e": 0.6,
+      "f": 0,
+      "fz": 133.40000000000055,
+      "m": 49.203125,
+      "fz05": 116.80000000000018,
+      "curHs": [
+       46,
+       92,
+       92,
+       138,
+       138,
+       46,
+       138,
+       92,
+       184,
+       138,
+       184,
+       46,
+       46
+      ],
+      "i": 0.04621200000000003,
       "labs": {
        "1 auf 1": 1,
        "1 auf 2": 1,
@@ -7922,296 +8622,32 @@
         "gap": 83.36666666666618
        }
       ],
-      "minGap": 11.9998779296875,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0001,
-       "gap": 11.9999,
-       "pair": [
-        14,
-        15
-       ],
-       "sinceChangeMs": 33,
-       "frame": 26
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 18.85,
-       "dtMs": 16.7,
-       "frame": 759
-      },
-      "dw": {
-       "step": 18.85,
-       "dtMs": 16.7,
-       "frame": 759,
-       "y0": -1607.08,
-       "y1": -1625.93
-      },
-      "k": "3",
-      "kfill": 6,
-      "frames": 1096
-     },
-     "393x793 lateinisch mit Titelbild": {
-      "changes": 25,
-      "v": 0.809580838323317,
-      "a": 0.000244140625,
-      "b": 0.0001220703125,
-      "c": 0,
-      "d": 13.519999999999982,
-      "dRaw": 13.519999999999982,
-      "e": 0.6,
-      "f": 0,
-      "fz": 133.40000000000146,
-      "m": 55,
-      "fz05": 116.80000000000109,
-      "curHs": [
-       30,
-       60,
-       60,
-       90,
-       90,
-       30,
-       90,
-       60,
-       90,
-       90,
-       90,
-       30,
-       30
-      ],
-      "i": 0.046211,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333358
-       },
-       {
-        "n": 4,
-        "gap": 116.70000000000012
-       },
-       {
-        "n": 4,
-        "gap": 77.76666666666642
-       }
-      ],
-      "minGap": 11.99993896484375,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0001,
-       "gap": 12.0001,
-       "pair": [
-        21,
-        22
-       ],
-       "sinceChangeMs": 67,
-       "frame": 136
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 13.52,
-       "dtMs": 16.7,
-       "frame": 864
-      },
-      "dw": {
-       "step": 13.52,
-       "dtMs": 16.7,
-       "frame": 864,
-       "y0": -1366.07,
-       "y1": -1379.59
-      },
-      "k": "3",
-      "kfill": 6,
-      "frames": 1095
-     },
-     "375x667 lateinisch ohne Titelbild": {
-      "changes": 25,
-      "v": 1.1838323353292886,
-      "a": 0.00048828125,
-      "b": 0.0001220703125,
-      "c": 0,
-      "d": 19.769999999999982,
-      "dRaw": 19.769999999999982,
-      "e": 0.6,
-      "f": 0,
-      "fz": 133.40000000000055,
-      "m": 36,
-      "fz05": 116.70000000000073,
-      "curHs": [
-       30,
-       60,
-       60,
-       90,
-       90,
-       30,
-       90,
-       60,
-       180,
-       90,
-       180,
-       30,
-       30
-      ],
-      "i": 0.045938000000000034,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333358
-       },
-       {
-        "n": 4,
-        "gap": 122.23333333333296
-       },
-       {
-        "n": 4,
-        "gap": 77.76666666666642
-       }
-      ],
-      "minGap": 11.9998779296875,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0001,
-       "gap": 11.9999,
-       "pair": [
-        19,
-        20
-       ],
-       "sinceChangeMs": 183,
-       "frame": 48
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 19.77,
-       "dtMs": 16.7,
-       "frame": 878
-      },
-      "dw": {
-       "step": 19.77,
-       "dtMs": 16.7,
-       "frame": 878,
-       "y0": -1579.81,
-       "y1": -1599.58
-      },
-      "k": "6",
-      "kfill": 2,
-      "frames": 1106
-     },
-     "375x667 arabisch ohne Titelbild": {
-      "changes": 25,
-      "v": 1.1198795180722596,
-      "a": 0.00048828125,
-      "b": 0.000244140625,
-      "c": 0,
-      "d": 18.589999999999918,
-      "dRaw": 18.589999999999918,
-      "e": 0.6,
-      "f": 0,
-      "fz": 150.0999999999999,
-      "m": 49.203125,
-      "fz05": 133.39999999999986,
-      "curHs": [
-       46,
-       92,
-       92,
-       138,
-       138,
-       46,
-       138,
-       92,
-       184,
-       138,
-       184,
-       46,
-       46
-      ],
-      "i": 0.045938000000000034,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.20000000000012
-       },
-       {
-        "n": 4,
-        "gap": 116.63333333333321
-       },
-       {
-        "n": 4,
-        "gap": 77.79999999999927
-       }
-      ],
-      "minGap": 11.99993896484375,
+      "minGap": 11.999755859375,
       "overlap": 0,
       "bw": {
        "dev": 0.0002,
-       "gap": 12.0002,
+       "gap": 11.9998,
        "pair": [
-        20,
-        21
+        17,
+        18
        ],
-       "sinceChangeMs": 233,
-       "frame": 253
+       "sinceChangeMs": 133,
+       "frame": 87
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 18.59,
+       "step": 18.74,
        "dtMs": 16.6,
-       "frame": 856
+       "frame": 760
       },
       "dw": {
-       "step": 18.59,
+       "step": 18.74,
        "dtMs": 16.6,
-       "frame": 856,
-       "y0": -1979.5,
-       "y1": -1998.09
+       "frame": 760,
+       "y0": -1699.11,
+       "y1": -1717.85
       },
       "k": "4",
       "kfill": 2,
@@ -8235,7 +8671,7 @@
     },
     "51e Pixel oberhalb der Fläche": {
      "groups": 2,
-     "frames": 75,
+     "frames": 78,
      "diffs": [
       {
        "worst": 0,
@@ -8245,7 +8681,7 @@
       {
        "worst": 0,
        "inside": 43.565300546448086,
-       "n": 14
+       "n": 17
       }
      ]
     },
@@ -8530,8 +8966,8 @@
     "393x852 Abruf audio": {
      "vor": {
       "W": 393,
-      "top": 127,
-      "expect": 127,
+      "top": 180,
+      "expect": 180,
       "lefts": [
        20,
        20,
@@ -8550,17 +8986,17 @@
        20,
        20
       ],
-      "bottom": 483,
+      "bottom": 536,
       "room": 695,
       "scroll": 0,
       "canScroll": true,
       "scrollTop": 0,
-      "pageTop": 111
+      "pageTop": 164
      },
      "nach": {
       "W": 393,
-      "top": 127,
-      "expect": 127,
+      "top": 180,
+      "expect": 180,
       "lefts": [
        20,
        20,
@@ -8579,19 +9015,19 @@
        20,
        20
       ],
-      "bottom": 526,
+      "bottom": 579,
       "room": 695,
       "scroll": 0,
       "canScroll": true,
       "scrollTop": 0,
-      "pageTop": 111
+      "pageTop": 164
      }
     },
     "393x852 Abruf audio lang": {
      "vor": {
       "W": 393,
-      "top": 127,
-      "expect": 127,
+      "top": 180,
+      "expect": 180,
       "lefts": [
        20,
        20,
@@ -8610,17 +9046,17 @@
        20,
        20
       ],
-      "bottom": 611,
+      "bottom": 664,
       "room": 695,
       "scroll": 0,
       "canScroll": true,
       "scrollTop": 0,
-      "pageTop": 111
+      "pageTop": 164
      },
      "nach": {
       "W": 393,
-      "top": 127,
-      "expect": 127,
+      "top": 180,
+      "expect": 180,
       "lefts": [
        20,
        20,
@@ -8639,12 +9075,12 @@
        20,
        20
       ],
-      "bottom": 686,
+      "bottom": 695,
       "room": 695,
-      "scroll": 0,
+      "scroll": 44,
       "canScroll": true,
       "scrollTop": 0,
-      "pageTop": 111
+      "pageTop": 164
      }
     },
     "390x844 4-Zeilen-Hook Auflage 3": {
@@ -8884,11 +9320,11 @@
     "393x852 4-Zeilen-Hook Auflage 3": {
      "card": {
       "l": 20,
-      "t": 393,
+      "t": 446,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 191
+      "h": 138
      },
      "actions": {
       "l": 0,
@@ -8906,28 +9342,28 @@
       "ov": "visible",
       "step": "0"
      },
-     "curLines": 4,
+     "curLines": 2,
      "natural": 7,
      "cur": {
-      "t": 414,
-      "b": 534
+      "t": 467,
+      "b": 527
      },
      "cardB": 583,
      "img": false
     },
     "393x852 4-Zeilen-Hook Abstand zur Maske": {
-     "over": 29,
-     "k": 4,
-     "lines": 4
+     "over": 36,
+     "k": 2,
+     "lines": 2
     },
     "393x852 10-Zeilen-Hook Auflage 3": {
      "card": {
       "l": 20,
-      "t": 426,
+      "t": 452,
       "r": 373,
       "b": 584,
       "w": 353,
-      "h": 158
+      "h": 132
      },
      "actions": {
       "l": 0,
@@ -8939,7 +9375,7 @@
      },
      "hook": {
       "sh": 405,
-      "ch": 243,
+      "ch": 216,
       "lh": 27,
       "clamp": true,
       "ov": "hidden",
@@ -8948,14 +9384,14 @@
      "curLines": 2,
      "natural": 7,
      "cur": {
-      "t": 447,
-      "b": 507
+      "t": 473,
+      "b": 533
      },
      "cardB": 583,
      "img": false
     },
     "393x852 10-Zeilen-Hook Abstand zur Maske": {
-     "over": 56,
+     "over": 30,
      "k": 2,
      "lines": 2
     },
@@ -9013,14 +9449,14 @@
     "393x852 Anker Zeilen": {
      "cur": {
       "l": 41,
-      "t": 274,
+      "t": 431,
       "r": 352,
-      "b": 334,
+      "b": 491,
       "w": 311,
       "h": 60,
-      "vt": 274,
-      "vb": 334,
-      "k": 8,
+      "vt": 431,
+      "vb": 491,
+      "k": 3,
       "clipped": false,
       "lh": 30,
       "sh": 60,
@@ -9037,7 +9473,7 @@
       "text": "Zeile 3 des Frametests, kurz und klar."
      },
      "next": {
-      "t": 346,
+      "t": 503,
       "op": 1
      },
      "next2": {
@@ -9048,7 +9484,7 @@
      },
      "out": {
       "op": 0,
-      "t": 202
+      "t": 359
      }
     },
     "375x667 Rand Messwerte": [
@@ -9128,59 +9564,59 @@
      {
       "k": "video",
       "chipL": 20,
-      "chipT": 340.1,
-      "tabsB": 103,
+      "chipT": 393.1,
+      "tabsB": 156,
       "hookL": 20
      },
      {
       "k": "audio",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20,
       "cardL": 20
      },
      {
       "k": "audio langer Hook",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20,
       "cardL": 20
      },
      {
       "k": "text kurz",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20
      },
      {
       "k": "text mittel",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20
      },
      {
       "k": "text lang",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20
      },
      {
       "k": "text langer Hook",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20
      },
      {
       "k": "text Takeaway",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20,
       "cardL": 20,
       "applyL": 20,
@@ -9189,8 +9625,8 @@
      {
       "k": "text Takeaway alt",
       "chipL": 20,
-      "chipT": 127,
-      "tabsB": 103,
+      "chipT": 180,
+      "tabsB": 156,
       "hookL": 20,
       "cardL": 20,
       "applyL": 20,
@@ -9373,21 +9809,21 @@
     },
     "390x844 Status audio": {
      "st": {
-      "l": 20,
-      "t": 601,
-      "r": 370,
-      "b": 629,
-      "w": 350,
-      "h": 28
+      "l": 41,
+      "t": 598,
+      "r": 349,
+      "b": 616,
+      "w": 308,
+      "h": 18
      },
      "kind": "offline",
      "content": {
       "l": 0,
       "t": 103,
       "r": 390,
-      "b": 601,
+      "b": 629,
       "w": 390,
-      "h": 498
+      "h": 526
      },
      "before": {
       "b": 629
@@ -9591,21 +10027,21 @@
     },
     "393x852 Status audio": {
      "st": {
-      "l": 20,
-      "t": 609,
-      "r": 373,
-      "b": 637,
-      "w": 353,
-      "h": 28
+      "l": 41,
+      "t": 606,
+      "r": 352,
+      "b": 624,
+      "w": 311,
+      "h": 18
      },
      "kind": "offline",
      "content": {
       "l": 0,
       "t": 103,
       "r": 393,
-      "b": 609,
+      "b": 637,
       "w": 393,
-      "h": 506
+      "h": 534
      },
      "before": {
       "b": 637
@@ -9656,7 +10092,7 @@
      "ui: overlay vfeed opacity=1.00 bg=1.00 after tab feed/audio",
      "ui: overlay vaudio opacity=1.00 bg=1.00 after tab feed/audio",
      "deck: gesture pointerup unlocked 6/6",
-     "vp: iw=390 ih=844 vvh=844 ch=844 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=707,844 feed=0,844 dh=844 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none"
+     "vp: iw=390 ih=844 vvh=844 ch=844 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=707,844 feed=0,844 dh=844 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=0"
     ],
     "aus video": {
      "phoneAttr": false,
