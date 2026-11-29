@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T17:20:43.325Z",
+ "at": "2026-11-29T18:55:27.298Z",
  "runs": [
   {
    "browser": "webkit",
@@ -96,25 +96,25 @@
     "freshReloadKeyInIdb": true,
     "freshEPasteLocked": true,
     "freshEUnlocked": true,
-    "freshKeyInIdbAndCache": false,
+    "freshKeyInIdbAndCache": true,
     "freshEReloadStaysUnlocked": true,
     "freshEReloadTokenStays": true,
-    "freshEReloadStored": false,
+    "freshEReloadStored": true,
     "freshEIdbDeleted": true,
     "freshERestoredFromCache": true,
-    "freshERestoredTokenStays": false,
-    "freshERestoredIdbRewritten": false,
+    "freshERestoredTokenStays": true,
+    "freshERestoredIdbRewritten": true,
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
    "diagLines": 23,
    "diagSample": [
-    "suiv sync: first upload released (sync now) after 3.1 s",
-    "suiv sync: packed 2 kB to 1 kB",
-    "suiv sync: PUT ok 2 kB in 0.0 s",
-    "suiv app: hidden"
+    "6o0v sync: first upload released (sync now) after 3.1 s",
+    "6o0v sync: packed 2 kB to 1 kB",
+    "6o0v sync: PUT ok 2 kB in 0.0 s",
+    "6o0v app: hidden"
    ],
-   "writeDelayMs": 10036,
+   "writeDelayMs": 10034,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,13 +135,14 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 344,
+   "lastSyncShownMs": 238,
    "syncDisplay": [
     {
-     "at": 344,
+     "at": 238,
      "t": "Last sync: just now"
     }
    ],
+   "tokenCacheUnproven": false,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -264,12 +265,12 @@
    },
    "diagLines": 23,
    "diagSample": [
-    "jst1 sync: first upload released (sync now) after 3.1 s",
-    "jst1 sync: packed 2 kB to 1 kB",
-    "jst1 sync: PUT ok 2 kB in 0.0 s",
-    "jst1 app: hidden"
+    "n5w9 sync: first upload released (sync now) after 3.1 s",
+    "n5w9 sync: packed 2 kB to 1 kB",
+    "n5w9 sync: PUT ok 2 kB in 0.0 s",
+    "n5w9 app: hidden"
    ],
-   "writeDelayMs": 10023,
+   "writeDelayMs": 10015,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -290,13 +291,14 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 112,
+   "lastSyncShownMs": 81,
    "syncDisplay": [
     {
-     "at": 112,
+     "at": 81,
      "t": "Last sync: just now"
     }
    ],
+   "tokenCacheUnproven": false,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -306,11 +308,6 @@
    "errors": []
   }
  ],
- "failed": [
-  "webkit.freshKeyInIdbAndCache",
-  "webkit.freshEReloadStored",
-  "webkit.freshERestoredTokenStays",
-  "webkit.freshERestoredIdbRewritten"
- ],
+ "failed": [],
  "exceptions": []
 }
