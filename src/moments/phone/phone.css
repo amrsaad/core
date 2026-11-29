@@ -31,7 +31,7 @@
 /* Runde 48: unterer Rand. Der Feed sitzt fest am Fenster (inset 0 statt 100dvh). Zusätzlich hat die Seite hinter dem Feed die Farbe der unteren Leiste, falls das Fenster dennoch höher ist als der Feed. */
 /* height: auto ist nötig: .vfeed hat sonst 100dvh (index.css), und 100dvh kann in der installierten App vom Fenster abweichen. Mit auto bestimmen top und bottom die Höhe. */
 .vfeed[data-phone] { position: fixed; inset: 0; height: auto; }
-/* Runde 50c: WebKit-Fehler 301108. In der installierten App (viewport-fit=cover, black-translucent) ist das Layout-Fenster um die Statusleiste kürzer als der Bildschirm, solange die Seite kürzer als der Bildschirm ist,
+/* Runde 50c: WebKit-Fehler 301108. In der installierten App (viewport-fit=cover, bei bestehender Installation mit festgehaltenem black-translucent, neue Installationen haben die Angabe nicht mehr, Runde 54) ist das Layout-Fenster um die Statusleiste kürzer als der Bildschirm, solange die Seite kürzer als der Bildschirm ist,
    darunter bleibt ein leerer Streifen. Ist das Dokument mindestens so hoch wie der Bildschirm, gibt iOS der Seite das volle Fenster, und der feste Feed (inset 0) reicht von selbst bis unten.
    min-height gewinnt gegen height: 100% aus index.css. */
 @media (display-mode: standalone) {

@@ -408,6 +408,131 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     process.exit(1);
   }, 35 * 60 * 1000);
   try {
+    // ---------- Runde 54: Profil D (393x793, Sicherheitsrand oben 0, unten 34, Standalone nachgebildet): Statusleiste über dem Fenster (ohne black-translucent) ----------
+    sec('Runde 54: Profil D, Statusleiste über dem Fenster (Sicherheitsrand oben 0)');
+    {
+      const { readFileSync, existsSync } = await import('node:fs');
+      for (const f of ['index.html', 'dist/index.html']) {
+        if (!existsSync(f)) continue;
+        const h = readFileSync(f, 'utf8');
+        c[`54 ${f}: keine Angabe apple-mobile-web-app-status-bar-style (kein black-translucent), viewport-fit=cover bleibt`] = !/status-bar-style/.test(h) && !/black-translucent/.test(h) && /viewport-fit=cover/.test(h);
+      }
+      const D = { name: '393x793', width: 393, height: 793, device: 'iPhone 14', safeT: 0, safeB: 34, standalone: true };
+      const A = { ...GER, height: 852 };
+      const INJ = (zh) => {
+        let inner = '';
+        for (const ss of document.styleSheets) { let rules; try { rules = ss.cssRules; } catch { continue; } for (const x of rules) if (x.media && /display-mode:\s*standalone/.test(x.media.mediaText)) for (const y of x.cssRules) if (y.conditionText !== undefined && /touch-callout/.test(y.conditionText)) for (const z of y.cssRules) if (/ios-edge-band/.test(z.cssText)) inner += z.cssText + '\n'; }
+        inner += `#ios-edge-band { height: ${zh}px !important; }\n`;
+        const st = document.createElement('style'); st.id = 'band-test'; st.textContent = inner; document.head.appendChild(st);
+      };
+      const TOG = (on) => { const st = document.getElementById('band-test'); if (st) st.disabled = !on; };
+      const DEL = async ([a, b]) => {
+        const load = (u) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
+        const [ia, ib] = await Promise.all([load('data:image/png;base64,' + a), load('data:image/png;base64,' + b)]);
+        const cv = (i) => { const k = document.createElement('canvas'); k.width = i.width; k.height = i.height; const x = k.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height).data; };
+        const da = cv(ia), db = cv(ib); let max = 0;
+        for (let i = 0; i < da.length; i += 4) for (let ch = 0; ch < 3; ch++) max = Math.max(max, Math.abs(da[i + ch] - db[i + ch]));
+        return max;
+      };
+      const MEAS = () => {
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right, h: b.height, w: b.width }; };
+        const q = (x) => document.querySelector(x); const band = document.getElementById('ios-edge-band');
+        const vis = (e) => { if (!e) return false; const cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
+        const tabs = q('[data-testid=form-switch]'); const head = q('.ph-head');
+        return { ih: innerHeight, iw: innerWidth, head: R(head), tabs: tabs && vis(tabs) ? R(tabs) : null, bar: R(q('[data-testid=ph-bar]')), band: band && getComputedStyle(band).display !== 'none' ? R(band) : null, clear: getComputedStyle(document.documentElement).getPropertyValue('--ph-clear'), vp: [...document.querySelectorAll('*')].length };
+      };
+      for (const [pn, base] of [['D', D], ['A', A]]) {
+        const zh = Math.max(base.safeT, 12);
+        const w = base.width;
+        const pair = async (pg) => { const clip = { x: 0, y: 0, width: w, height: zh }; await pg.evaluate(TOG, false); await pg.waitForTimeout(40); const off = await pg.screenshot({ clip }); await pg.evaluate(TOG, true); await pg.waitForTimeout(40); const on = await pg.screenshot({ clip }); return pg.evaluate(DEL, [off.toString('base64'), on.toString('base64')]); };
+        const chk = async (pg, tag, { head = true, label = tag } = {}) => {
+          await pg.waitForTimeout(350);
+          const m = await pg.evaluate(MEAS);
+          const dl = await pair(pg);
+          console.error(`54 ${pn} ${tag}: Fenster ${m.iw}x${m.ih}, ph-clear ${m.clear}, Kopfleiste ${m.head ? `${m.head.t},${m.head.b}` : 'none'}, Reiter ${m.tabs ? `${m.tabs.t},${m.tabs.b}` : 'none'}, Band ${m.band ? `${m.band.t},${m.band.b} (${m.band.w} breit)` : 'none'}, untere Leiste ${m.bar ? `${m.bar.t},${m.bar.b}` : 'none'}, Zone ${zh} px Delta ${dl}`);
+          c[`54 ${pn} ${tag}: Band verdeckt nichts (Zone 0 bis ${zh} px mit und ohne Band, Delta höchstens 1)`] = dl <= 1;
+          c[`54 ${pn} ${tag}: Band steht, volle Breite, ab 0, über 10 px hoch`] = !!m.band && m.band.t === 0 && Math.abs(m.band.w - m.iw) <= 0.5 && m.band.h > 10;
+          if (head) {
+            c[`54 ${pn} ${tag}: Kopfleiste fest ab y 0, volle Breite`] = !!m.head && m.head.t === 0 && Math.abs(m.head.w - m.iw) <= 0.5;
+            c[`54 ${pn} ${tag}: Reiter mindestens 12 px unter der Oberkante`] = !!m.tabs && m.tabs.t >= 12 - 0.5;
+          }
+          return m;
+        };
+        for (const scheme of ['dark']) {
+          const size = { ...base, scheme };
+          // Video, More-Blatt
+          {
+            const o = await open(type, size, { tab: null, pool: POOL }); const pg = o.pg;
+            await pg.waitForTimeout(300); await pg.evaluate(INJ, zh);
+            const m = await chk(pg, 'Video');
+            const g = await pg.evaluate(GEOM); geomOk({ ...g, safeT: g.safeT + (pn === 'D' ? 12 : 0) }, `54 ${pn} Video`, c, r.notes);
+            c[`54 ${pn} Video: untere Leiste vollständig im Fenster`] = !!m.bar && m.bar.b <= m.ih + 0.5 && m.bar.t > 0;
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-video.png` });
+            await pg.evaluate(() => window.__core.openNote()); await waitFor(pg, () => !!document.querySelector('[data-testid=note-sheet]'), undefined, 3000); await pg.waitForTimeout(450);
+            await chk(pg, 'More-Blatt', { head: false });
+            const sh = await pg.evaluate(() => { const b = document.querySelector('[data-testid=note-sheet] .sheet').getBoundingClientRect(); return { t: b.top, b: b.bottom, ih: innerHeight }; });
+            c[`54 ${pn} More-Blatt: Blatt im Fenster, mindestens 12 px unter der Oberkante`] = sh.t >= 12 && sh.b <= sh.ih + 0.5;
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-more.png` });
+            await pg.evaluate(() => document.querySelector('[data-testid=note-sheet-close]')?.click()); await pg.waitForTimeout(300);
+            // Einstellungen
+            await E(pg, 'today').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000);
+            await pg.evaluate(() => { const e = document.querySelector('.scr'); if (e) e.scrollTop = 0; });
+            await chk(pg, 'Einstellungen', { head: false });
+            const st = await pg.evaluate(() => ({ h1: document.querySelector('.scr-title')?.getBoundingClientRect().top ?? null, nav: document.querySelector('nav')?.getBoundingClientRect().bottom ?? null, ih: innerHeight }));
+            c[`54 ${pn} Einstellungen: Titel mindestens 12 px unter der Oberkante, untere Navigation im Fenster`] = st.h1 !== null && st.h1 >= 12 && st.nav !== null && st.nav <= st.ih + 0.5;
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-einstellungen.png` });
+            c[`54 ${pn} Video: keine Seitenfehler`] = o.errors.length === 0;
+            await o.browser.close();
+          }
+          // Audio mit Untertiteln, Abrufkarte, Endseite
+          {
+            const o = await open(type, size, { tab: 'audio', pool: POOL_G }); const pg = o.pg;
+            await showMoment(pg, idOf(59)); await waitFor(pg, () => document.querySelector('[data-testid=caption]')?.textContent.startsWith('Zweite') && !!document.querySelector('[data-testid=ph-lyric-next]'), undefined, 9000); await pg.waitForTimeout(300);
+            await pg.evaluate(INJ, zh);
+            const m = await chk(pg, 'Audio');
+            const g = await pg.evaluate(GEOM); geomOk({ ...g, safeT: g.safeT + (pn === 'D' ? 12 : 0) }, `54 ${pn} Audio`, c, r.notes);
+            const lyr = await pg.evaluate(() => { const b = document.querySelector('.ph-lyr-body')?.getBoundingClientRect(); const lh = parseFloat(getComputedStyle(document.querySelector('[data-testid=caption]')).lineHeight); return { h: b ? b.height : 0, lh }; });
+            console.error(`54 ${pn} Audio: Untertitelfläche ${Math.round(lyr.h)} px, Zeilenhöhe ${lyr.lh}, Platz für ${(lyr.h / lyr.lh).toFixed(1)} Zeilen`);
+            c[`54 ${pn} Audio: Untertitel-Karte hat Platz für mindestens 3 Zeilen`] = lyr.h >= 3 * lyr.lh - 0.5;
+            c[`54 ${pn} Audio: untere Leiste vollständig im Fenster`] = !!m.bar && m.bar.b <= m.ih + 0.5;
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-audio.png` });
+            await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000);
+            await chk(pg, 'Abrufkarte');
+            const rp = await pg.evaluate(() => { const b = document.querySelector('[data-testid=recall-page]').getBoundingClientRect(); const sw = document.querySelector('[data-testid=form-switch]').getBoundingClientRect(); return { t: b.top, b: b.bottom, swb: sw.bottom, ih: innerHeight }; });
+            c[`54 ${pn} Abrufkarte: Seite im Fenster, unter den Reitern`] = rp.b <= rp.ih + 0.5 && rp.t >= 0 && rp.swb <= rp.ih;
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-abrufkarte.png` });
+            if (pn === 'D') {
+              let gotE = false;
+              for (let n = 0; n < 40 && !gotE; n++) {
+                gotE = await pg.evaluate(() => !!document.querySelector('[data-testid=end-page]') && !document.querySelector('[data-testid=recall-card]'));
+                if (gotE) break;
+                if (await pg.locator('[data-testid=recall-card]').count()) { await pg.locator('[data-testid=recall-option][data-correct="1"]').first().click().catch(() => {}); await pg.waitForTimeout(250); await pg.locator('[data-testid=recall-next]').first().click().catch(() => {}); } else await pg.evaluate(() => window.__core.next());
+                await pg.waitForTimeout(450);
+              }
+              c['54 D: Endseite erreicht'] = gotE;
+              await chk(pg, 'Endseite');
+              const ep = await pg.evaluate(() => { const b = document.querySelector('[data-testid=end-page]').getBoundingClientRect(); return { b: b.bottom, ih: innerHeight }; });
+              c['54 D Endseite: im Fenster'] = ep.b <= ep.ih + 0.5;
+            }
+            c[`54 ${pn} Audio: keine Seitenfehler`] = o.errors.length === 0;
+            await o.browser.close();
+          }
+          // Text
+          {
+            const o = await open(type, size, { tab: 'text', pool: POOL_T }); const pg = o.pg;
+            await pg.waitForTimeout(300); await pg.evaluate(INJ, zh);
+            const m = await chk(pg, 'Text');
+            const g = await pg.evaluate(GEOM); geomOk({ ...g, safeT: g.safeT + (pn === 'D' ? 12 : 0) }, `54 ${pn} Text`, c, r.notes);
+            c[`54 ${pn} Text: untere Leiste vollständig im Fenster`] = !!m.bar && m.bar.b <= m.ih + 0.5;
+            await pg.screenshot({ path: `${out}/${name}-54-${pn}-text.png` });
+            c[`54 ${pn} Text: keine Seitenfehler`] = o.errors.length === 0;
+            await o.browser.close();
+          }
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '54') throw new Error('PV_ONLY');
+
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');
     {
@@ -1242,10 +1367,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c['Gerät html min-height-Regel für die Standalone-App im Stylesheet (WebKit 301108)'] = A.minRule === true;
       c['Gerät kein Seitenscroll durch die Überhöhe'] = A.scrollY <= A.ih + 1;
       const vpA = A.vp[0] ?? '';
-      c['Gerät Diag-Zeile "vp:" mit dh, sy, top, short=yes'] = /^vp: iw=393 ih=793 vvh=\d+(\.\d+)? ch=793 sw=\d+ sh=852 st=59 sb=34 standalone=yes ios=\S+ head=0,103 bar=\S+ feed=0,793 dh=\d+(\.\d+)? sy=0 top=DIV\.head band=\S+ pt=DIV\.head short=yes$/.test(vpA);
+      c['Gerät Diag-Zeile "vp:" mit dh, sy, top, short=yes'] = /^vp: iw=393 ih=793 vvh=\d+(\.\d+)? ch=793 sw=\d+ sh=852 st=59 sb=34 standalone=yes ios=\S+ head=0,103 bar=\S+ feed=0,793 dh=\d+(\.\d+)? sy=0 top=DIV\.head band=\S+ pt=DIV\.head short=yes sbs=\S+$/.test(vpA);
       if (!c['Gerät Diag-Zeile "vp:" mit dh, sy, top, short=yes']) r.notes['Gerät Diag A'] = A.vp;
-      c['Gegenprobe ohne Standalone: kein Rückfall (short=no, Feed endet bei 793)'] = B.short === false && !!B.feed && Math.abs(B.feed.b - 793) <= 0.5 && /standalone=no/.test(B.vp[0] ?? '') && /short=no$/.test(B.vp[0] ?? '');
-      c['Gegenprobe ih gleich sh: kein Rückfall (short=no, Feed und Leiste enden bei 852)'] = C.short === false && !!C.feed && Math.abs(C.feed.b - 852) <= 0.5 && !!C.bar && Math.abs(C.bar.b - 852) <= 0.5 && /short=no$/.test(C.vp[0] ?? '');
+      c['Gegenprobe ohne Standalone: kein Rückfall (short=no, Feed endet bei 793)'] = B.short === false && !!B.feed && Math.abs(B.feed.b - 793) <= 0.5 && /standalone=no/.test(B.vp[0] ?? '') && /short=no sbs=\S+$/.test(B.vp[0] ?? '');
+      c['Gegenprobe ih gleich sh: kein Rückfall (short=no, Feed und Leiste enden bei 852)'] = C.short === false && !!C.feed && Math.abs(C.feed.b - 852) <= 0.5 && !!C.bar && Math.abs(C.bar.b - 852) <= 0.5 && /short=no sbs=\S+$/.test(C.vp[0] ?? '');
       // Kopfleiste: fest, deckend, Rechteck wie vorher (0 bis 103, volle Breite), nicht im bewegten Stapel
       c['Gerät Kopfleiste position fixed, deckender Hintergrund, nicht im bewegten Stapel'] = A.pos === 'fixed' && /^rgb\(/.test(A.bg) && !A.inStage;
       c['Gerät Kopfleiste Rechteck wie vorher (0 bis 103, volle Breite, Reiter 59 bis 103)'] = !!A.head && Math.abs(A.head.t) <= 0.5 && Math.abs(A.head.b - 103) <= 0.5 && Math.abs(A.head.l) <= 0.5 && Math.abs(A.head.w - 393) <= 0.5 && Math.abs(A.tabs.t - 59) <= 0.5 && Math.abs(A.tabs.b - 103) <= 0.5 && JSON.stringify(A.head) === JSON.stringify(B.head);
@@ -1268,7 +1393,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const pg = oA.pg;
         await pg.waitForTimeout(2200);
         await pg.setViewportSize({ width: 393, height: 700 });
-        const got = await waitFor(pg, () => window.__core.diag().some((x) => /^vp: .* ih=700 /.test(x) && /short=no$/.test(x)), undefined, 4000);
+        const got = await waitFor(pg, () => window.__core.diag().some((x) => /^vp: .* ih=700 /.test(x) && /short=no sbs=\S+$/.test(x)), undefined, 4000);
         const gone = await pg.evaluate(() => !document.documentElement.hasAttribute('data-ph-short'));
         await pg.setViewportSize({ width: 393, height: 793 });
         const back = await waitFor(pg, () => document.documentElement.hasAttribute('data-ph-short'), undefined, 3000);
@@ -1510,7 +1635,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const o = await open(type, GER, { tab: 'audio', pool: POOL_G });
         await waitFor(o.pg, () => window.__core.diag().some((x) => x.startsWith('vp:')), undefined, 6000);
         await o.pg.setViewportSize({ width: 393, height: 852 });
-        const got = await waitFor(o.pg, () => window.__core.diag().some((x) => /^vp: .* ih=852 /.test(x) && /short=no$/.test(x)), undefined, 4000);
+        const got = await waitFor(o.pg, () => window.__core.diag().some((x) => /^vp: .* ih=852 /.test(x) && /short=no sbs=\S+$/.test(x)), undefined, 4000);
         const n = await o.pg.evaluate(() => window.__core.diag().filter((x) => x.startsWith('vp:')).length);
         c['Diag vp: nach geänderter Fensterhöhe folgt eine neue Zeile (ih=852, short=no), höchstens 5 Zeilen'] = got && n >= 2 && n <= 5;
         await o.browser.close();

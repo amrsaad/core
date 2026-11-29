@@ -23,7 +23,9 @@ export const phoneEnabled = (): boolean => PHONE_V2 && phoneOverride();
 
 /**
  * Runde 50: Abstand unter der Statusleiste der installierten App, in px. 0 = aus.
- * Auf iOS 26 legt das System bei black-translucent einen Weichzeichner rund 40 pt unter die Statusleiste. Bleibt die feste Kopfleiste allein nicht scharf,
+ * Runde 54: black-translucent ist aus index.html entfernt (am Gerät blieb der Weichzeichner unter der Statusleiste mit jedem Band, nur ohne diese Angabe verschwindet er, Quelle: rexdotsh/ios-pwa-top-blur, nicht selbst am Gerät belegt). Die Art der Statusleiste hält iOS bei der Installation fest.
+ * Ohne black-translucent liegt die Statusleiste über dem Fenster, der Sicherheitsrand oben ist 0 oder klein: dann hält edgeClear (viewport.ts) die Kopfleiste mindestens 12 px von der Oberkante.
+ * Frühere Annahme (Runde 50): auf iOS 26 legt das System bei black-translucent einen Weichzeichner rund 40 pt unter die Statusleiste. Bleibt die feste Kopfleiste allein nicht scharf,
  * genügt hier ein Einzeiler (40): die Reiterleiste und alles darunter rückt um diesen Wert nach unten, die Fläche dazwischen hat die Farbe der Bühne.
  * Gilt nur in der installierten App (usePhoneViewport setzt --ph-clear), nie im Browser-Tab. Test: window.__phTopClear (Zahl, vor dem Laden gesetzt) überschreibt den Wert.
  */

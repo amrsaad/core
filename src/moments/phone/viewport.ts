@@ -43,12 +43,19 @@ export interface PhoneViewportReading {
   pt?: string;
   /** Rückfall aktiv (data-ph-short) */
   short: boolean;
+  /** Wert der Meta-Angabe apple-mobile-web-app-status-bar-style oder none (Runde 54) */
+  sbs?: string;
 }
 
 /** Diag-Zeile "vp: ..." (keine personenbezogenen Daten, vom User-Agent nur die Hauptversion) */
 export function phoneViewportLine(v: PhoneViewportReading): string {
-  return `vp: iw=${r(v.iw)} ih=${r(v.ih)} vvh=${r(v.vvh)} ch=${r(v.ch)} sw=${r(v.sw)} sh=${r(v.sh)} st=${r(v.st)} sb=${r(v.sb)} standalone=${v.standalone ? 'yes' : 'no'} ios=${v.ios} head=${pair(v.head?.[0], v.head?.[1])} bar=${pair(v.bar?.[0], v.bar?.[1])} feed=${pair(v.feed?.[0], v.feed?.[1])} dh=${r(v.dh)} sy=${r(v.sy)} top=${v.top} band=${v.band === undefined ? 'none' : r(v.band)} pt=${v.pt ?? 'none'} short=${v.short ? 'yes' : 'no'}`;
+  return `vp: iw=${r(v.iw)} ih=${r(v.ih)} vvh=${r(v.vvh)} ch=${r(v.ch)} sw=${r(v.sw)} sh=${r(v.sh)} st=${r(v.st)} sb=${r(v.sb)} standalone=${v.standalone ? 'yes' : 'no'} ios=${v.ios} head=${pair(v.head?.[0], v.head?.[1])} bar=${pair(v.bar?.[0], v.bar?.[1])} feed=${pair(v.feed?.[0], v.feed?.[1])} dh=${r(v.dh)} sy=${r(v.sy)} top=${v.top} band=${v.band === undefined ? 'none' : r(v.band)} pt=${v.pt ?? 'none'} short=${v.short ? 'yes' : 'no'} sbs=${v.sbs ?? 'none'}`;
 }
+
+/** Runde 54: Abstand der Kopfleiste zur Oberkante in der installierten App ohne black-translucent (Statusleiste über dem Fenster, Sicherheitsrand oben 0 oder klein): mindestens 12 px, so hoch wie das Band #ios-edge-band (index.html).
+ *  Mit Sicherheitsrand ab 12 px (alter Fall, 59 pt) 0, nichts ändert sich. */
+export const EDGE_MIN_PX = 12;
+export const edgeClear = (standalone: boolean, safeT: number): number => (standalone && Number.isFinite(safeT) && safeT < EDGE_MIN_PX ? EDGE_MIN_PX - Math.max(0, safeT) : 0);
 
 /** Hauptversion von iOS aus dem User-Agent oder "?" */
 export function iosMajor(ua: string): string {

@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { phoneTopClear } from './flags';
-import { iosMajor, makeVpLimiter, phoneShortWindow, phoneViewportLine } from './viewport';
+import { edgeClear, iosMajor, makeVpLimiter, phoneShortWindow, phoneViewportLine } from './viewport';
 
 /**
  * Runde 50: iPhone-App, optionaler Abstand unter der Statusleiste (--ph-clear am Wurzelelement, nur Standalone, siehe viewport.ts und PHONE_TOP_CLEAR_PX in flags.ts).
@@ -35,7 +35,7 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
       short = phoneShortWindow({ standalone: sa, portrait: window.innerHeight >= window.innerWidth, screenH: window.screen.height, innerH: window.innerHeight, safeT: st });
       if (short) root.setAttribute('data-ph-short', '');
       else root.removeAttribute('data-ph-short');
-      root.style.setProperty('--ph-clear', `${sa ? phoneTopClear() : 0}px`);
+      root.style.setProperty('--ph-clear', `${sa ? Math.max(phoneTopClear(), edgeClear(sa, st)) : 0}px`);
       return { st, sb, sa };
     };
     const topEl = (): string => {
@@ -65,6 +65,7 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
           iw: window.innerWidth, ih: window.innerHeight, vvh: window.visualViewport?.height, ch: root.clientHeight, sw: window.screen.width, sh: window.screen.height, st, sb,
           standalone: sa, ios, head: rect('.ph-head'), bar: rect('.ph-bar'), feed: rect('.vfeed[data-phone]'),
           dh: root.scrollHeight, sy: window.scrollY, top: topEl(), band: bandH(), pt: fixedAt(), short,
+          sbs: document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.getAttribute('content') ?? 'none',
         }),
       );
     };
