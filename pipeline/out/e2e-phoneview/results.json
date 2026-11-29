@@ -1,9 +1,213 @@
 {
- "at": "2026-11-29T05:35:10.211Z",
+ "at": "2026-11-29T07:16:25.028Z",
  "runs": [
   {
    "browser": "chromium",
    "checks": {
+    "54 index.html: keine Angabe apple-mobile-web-app-status-bar-style (kein black-translucent), viewport-fit=cover bleibt": true,
+    "54 dist/index.html: keine Angabe apple-mobile-web-app-status-bar-style (kein black-translucent), viewport-fit=cover bleibt": true,
+    "54 D Video: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Video: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Video: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Video: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Video: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D Video Leiste im Fenster": true,
+    "54 D Video Leiste über der sicheren Unterkante": true,
+    "54 D Video Aktionsreihe direkt über der Leiste": true,
+    "54 D Video Kopf unter der Statusleiste": true,
+    "54 D Video keine Überschneidung": true,
+    "54 D Video alle Tasten mindestens 44 px": true,
+    "54 D Video Tasten im Fenster": true,
+    "54 D Video Hook nicht abgeschnitten": true,
+    "54 D Video: untere Leiste vollständig im Fenster": true,
+    "54 D More-Blatt: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D More-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D More-Blatt: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D More-Blatt: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 D More-Blatt: Blatt im Fenster, mindestens 12 px unter der Oberkante": true,
+    "54 D Share-Blatt: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Share-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Share-Blatt: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Share-Blatt: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 D Untertitel-Blatt: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Untertitel-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Untertitel-Blatt: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Untertitel-Blatt: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 D Untertitel-Blatt: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Untertitel-Blatt: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D Einstellungen: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Einstellungen: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Einstellungen: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Einstellungen: Titel mindestens 12 px unter der Oberkante, untere Navigation im Fenster": true,
+    "54 D Video: keine Seitenfehler": true,
+    "54 D Audio: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Audio: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Audio: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Audio: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Audio: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D Audio Leiste im Fenster": true,
+    "54 D Audio Leiste über der sicheren Unterkante": true,
+    "54 D Audio Aktionsreihe direkt über der Leiste": true,
+    "54 D Audio Kopf unter der Statusleiste": true,
+    "54 D Audio keine Überschneidung": true,
+    "54 D Audio alle Tasten mindestens 44 px": true,
+    "54 D Audio Tasten im Fenster": true,
+    "54 D Audio Hook nicht abgeschnitten": true,
+    "54 D Audio: Untertitel-Karte hat Platz für mindestens 3 Zeilen": true,
+    "54 D Audio: untere Leiste vollständig im Fenster": true,
+    "54 D Abrufkarte vor Antwort: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Abrufkarte vor Antwort: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Abrufkarte vor Antwort: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Abrufkarte vor Antwort: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 D Abrufkarte vor Antwort: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Abrufkarte vor Antwort: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D Abrufkarte: Seite im Fenster, unter den Reitern": true,
+    "54 D Abrufkarte nach Antwort: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Abrufkarte nach Antwort: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Abrufkarte nach Antwort: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Abrufkarte nach Antwort: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 D Abrufkarte nach Antwort: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Abrufkarte nach Antwort: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D: Endseite erreicht": true,
+    "54 D Endseite: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Endseite: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Endseite: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Endseite: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Endseite: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D Endseite: im Fenster": true,
+    "54 D Audio: keine Seitenfehler": true,
+    "54 D Text: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 D Text: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 D Text: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 D Text: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 D Text: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 D Text Leiste im Fenster": true,
+    "54 D Text Leiste über der sicheren Unterkante": true,
+    "54 D Text Aktionsreihe direkt über der Leiste": true,
+    "54 D Text Kopf unter der Statusleiste": true,
+    "54 D Text keine Überschneidung": true,
+    "54 D Text alle Tasten mindestens 44 px": true,
+    "54 D Text Tasten im Fenster": true,
+    "54 D Text Hook nicht abgeschnitten": true,
+    "54 D Text: untere Leiste vollständig im Fenster": true,
+    "54 D Text: keine Seitenfehler": true,
+    "54 A Video: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Video: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Video: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Video: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 A Video: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 A Video Leiste im Fenster": true,
+    "54 A Video Leiste über der sicheren Unterkante": true,
+    "54 A Video Aktionsreihe direkt über der Leiste": true,
+    "54 A Video Kopf unter der Statusleiste": true,
+    "54 A Video keine Überschneidung": true,
+    "54 A Video alle Tasten mindestens 44 px": true,
+    "54 A Video Tasten im Fenster": true,
+    "54 A Video Hook nicht abgeschnitten": true,
+    "54 A Video: untere Leiste vollständig im Fenster": true,
+    "54 A More-Blatt: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A More-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A More-Blatt: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A More-Blatt: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 A More-Blatt: Blatt im Fenster, mindestens 12 px unter der Oberkante": true,
+    "54 A Share-Blatt: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Share-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Share-Blatt: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Share-Blatt: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 A Untertitel-Blatt: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Untertitel-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Untertitel-Blatt: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Untertitel-Blatt: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 A Untertitel-Blatt: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 A Untertitel-Blatt: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 A Einstellungen: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Einstellungen: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Einstellungen: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Einstellungen: Titel mindestens 12 px unter der Oberkante, untere Navigation im Fenster": true,
+    "54 A Video: keine Seitenfehler": true,
+    "54 A Audio: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Audio: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Audio: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Audio: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 A Audio: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 A Audio Leiste im Fenster": true,
+    "54 A Audio Leiste über der sicheren Unterkante": true,
+    "54 A Audio Aktionsreihe direkt über der Leiste": true,
+    "54 A Audio Kopf unter der Statusleiste": true,
+    "54 A Audio keine Überschneidung": true,
+    "54 A Audio alle Tasten mindestens 44 px": true,
+    "54 A Audio Tasten im Fenster": true,
+    "54 A Audio Hook nicht abgeschnitten": true,
+    "54 A Audio: Untertitel-Karte hat Platz für mindestens 3 Zeilen": true,
+    "54 A Audio: untere Leiste vollständig im Fenster": true,
+    "54 A Abrufkarte vor Antwort: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Abrufkarte vor Antwort: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Abrufkarte vor Antwort: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Abrufkarte vor Antwort: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 A Abrufkarte vor Antwort: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 A Abrufkarte vor Antwort: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 A Abrufkarte: Seite im Fenster, unter den Reitern": true,
+    "54 A Abrufkarte nach Antwort: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Abrufkarte nach Antwort: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Abrufkarte nach Antwort: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Abrufkarte nach Antwort: Karte beginnt nicht über der Kopfleiste (Abstand >= 0)": true,
+    "54 A Abrufkarte nach Antwort: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 A Abrufkarte nach Antwort: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 A Audio: keine Seitenfehler": true,
+    "54 A Text: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
+    "54 A Text: Band steht, volle Breite, ab 0, über 10 px hoch": true,
+    "54 A Text: Reiterleiste nicht verdeckt (5 Punkte je Reiter, elementFromPoint)": true,
+    "54 A Text: Kopfleiste fest ab y 0, volle Breite": true,
+    "54 A Text: Reiter mindestens 12 px unter der Oberkante": true,
+    "54 A Text Leiste im Fenster": true,
+    "54 A Text Leiste über der sicheren Unterkante": true,
+    "54 A Text Aktionsreihe direkt über der Leiste": true,
+    "54 A Text Kopf unter der Statusleiste": true,
+    "54 A Text keine Überschneidung": true,
+    "54 A Text alle Tasten mindestens 44 px": true,
+    "54 A Text Tasten im Fenster": true,
+    "54 A Text Hook nicht abgeschnitten": true,
+    "54 A Text: untere Leiste vollständig im Fenster": true,
+    "54 A Text: keine Seitenfehler": true,
+    "54 Abstand Unterkante Kopfleiste zu Karte/Blatt (Untertitel-Blatt) in D gleich A": true,
+    "54 Abstand Unterkante Kopfleiste zu Karte/Blatt (Abrufkarte vor Antwort) in D gleich A": true,
+    "54 Abstand Unterkante Kopfleiste zu Karte/Blatt (Abrufkarte nach Antwort) in D gleich A": true,
+    "54c A 393x852 light: ohne Token keine Taste \"Copy full link\"": true,
+    "54c A 393x852 light: drei Tasten da": true,
+    "54c A 393x852 light: Tasten mindestens 44 px hoch": true,
+    "54c A 393x852 light: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
+    "54c A 393x852 light: Hinweis zum Link steht unter der Taste": true,
+    "54c A 393x852 light: keine Seitenfehler": true,
+    "54c A 393x852 dark: ohne Token keine Taste \"Copy full link\"": true,
+    "54c A 393x852 dark: drei Tasten da": true,
+    "54c A 393x852 dark: Tasten mindestens 44 px hoch": true,
+    "54c A 393x852 dark: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
+    "54c A 393x852 dark: Hinweis zum Link steht unter der Taste": true,
+    "54c A 393x852 dark: keine Seitenfehler": true,
+    "54c D 393x793 light: ohne Token keine Taste \"Copy full link\"": true,
+    "54c D 393x793 light: drei Tasten da": true,
+    "54c D 393x793 light: Tasten mindestens 44 px hoch": true,
+    "54c D 393x793 light: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
+    "54c D 393x793 light: Hinweis zum Link steht unter der Taste": true,
+    "54c D 393x793 light: keine Seitenfehler": true,
+    "54c D 393x793 dark: ohne Token keine Taste \"Copy full link\"": true,
+    "54c D 393x793 dark: drei Tasten da": true,
+    "54c D 393x793 dark: Tasten mindestens 44 px hoch": true,
+    "54c D 393x793 dark: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
+    "54c D 393x793 dark: Hinweis zum Link steht unter der Taste": true,
+    "54c D 393x793 dark: keine Seitenfehler": true,
+    "54c C 375x667 light: ohne Token keine Taste \"Copy full link\"": true,
+    "54c C 375x667 light: drei Tasten da": true,
+    "54c C 375x667 light: Tasten mindestens 44 px hoch": true,
+    "54c C 375x667 light: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
+    "54c C 375x667 light: Hinweis zum Link steht unter der Taste": true,
+    "54c C 375x667 light: keine Seitenfehler": true,
+    "54c C 375x667 dark: ohne Token keine Taste \"Copy full link\"": true,
+    "54c C 375x667 dark: drei Tasten da": true,
+    "54c C 375x667 dark: Tasten mindestens 44 px hoch": true,
+    "54c C 375x667 dark: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten": true,
+    "54c C 375x667 dark: Hinweis zum Link steht unter der Taste": true,
+    "54c C 375x667 dark: keine Seitenfehler": true,
     "52b index.html: vor dem ersten Bild von React hat das Band die Seitenfarbe (--edge-base: var(--bg)), Ansichten und Blatt-Abdunklung als Regeln im head": true,
     "52b dist/index.html: vor dem ersten Bild von React hat das Band die Seitenfarbe (--edge-base: var(--bg)), Ansichten und Blatt-Abdunklung als Regeln im head": true,
     "52b A 393x852 light Feed (Video): Zone 0 bis Statusleiste mit und ohne Band gleich (höchstens 1 je Kanal, alle Stimmungen)": true,
@@ -6000,7 +6204,7 @@
      "vstage": "none",
      "scrollY": 793,
      "vp": [
-      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,103 bar=674,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=yes"
+      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,103 bar=674,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=yes sbs=none"
      ]
     },
     "Gerät B (kein Standalone)": {
@@ -6147,7 +6351,7 @@
      "vstage": "none",
      "scrollY": 793,
      "vp": [
-      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=no ios=16 head=0,103 bar=656,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=no"
+      "vp: iw=393 ih=793 vvh=793 ch=793 sw=390 sh=852 st=59 sb=34 standalone=no ios=16 head=0,103 bar=656,793 feed=0,793 dh=793 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none"
      ]
     },
     "Gerät C (Fensterhöhe gleich screen.height)": {
@@ -6294,7 +6498,7 @@
      "vstage": "none",
      "scrollY": 852,
      "vp": [
-      "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,103 bar=715,852 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no"
+      "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=852 st=59 sb=34 standalone=yes ios=16 head=0,103 bar=715,852 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none"
      ]
     },
     "Gerät Diag Zahl": 2,
@@ -6335,7 +6539,7 @@
       "hookB": 469.0625,
       "tvT": null,
       "clear": "0px",
-      "top": "calc(59px + 0px + 44px)",
+      "top": "calc(calc(59px + 0px) + 44px)",
       "fit": null
      },
      "k": {
@@ -6345,7 +6549,7 @@
       "hookB": 509.0625,
       "tvT": null,
       "clear": "40px",
-      "top": "calc(59px + 40px + 44px)",
+      "top": "calc(calc(59px + 40px) + 44px)",
       "fit": null
      }
     },
@@ -6357,7 +6561,7 @@
       "hookB": 237,
       "tvT": null,
       "clear": "0px",
-      "top": "calc(59px + 0px + 44px)",
+      "top": "calc(calc(59px + 0px) + 44px)",
       "fit": null
      },
      "k": {
@@ -6367,7 +6571,7 @@
       "hookB": 277,
       "tvT": null,
       "clear": "40px",
-      "top": "calc(59px + 40px + 44px)",
+      "top": "calc(calc(59px + 40px) + 44px)",
       "fit": null
      }
     },
@@ -6379,7 +6583,7 @@
       "hookB": 378.171875,
       "tvT": 103,
       "clear": "0px",
-      "top": "calc(59px + 0px + 44px)",
+      "top": "calc(calc(59px + 0px) + 44px)",
       "fit": "no"
      },
      "k": {
@@ -6389,7 +6593,7 @@
       "hookB": 418.171875,
       "tvT": 143,
       "clear": "40px",
-      "top": "calc(59px + 40px + 44px)",
+      "top": "calc(calc(59px + 40px) + 44px)",
       "fit": "no"
      }
     },
@@ -6649,7 +6853,7 @@
       "vis": true
      },
      "img": {
-      "op": 0.99991,
+      "op": 0.999911,
       "nw": 96
      },
      "cur": {
@@ -7311,7 +7515,7 @@
      "jump": 9
     },
     "393x852 Verlauf Zeilenwechsel 4x": {
-     "frames": 332,
+     "frames": 333,
      "maxDt": 16.800000000000182,
      "changes": [
       {
@@ -7326,7 +7530,7 @@
        "cue": 3,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 16,
+       "animsSeen": 15,
        "fromTop": 346,
        "toTop": 274
       },
@@ -7350,7 +7554,7 @@
        "cue": 6,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 16,
+       "animsSeen": 15,
        "fromTop": 346,
        "toTop": 274
       },
@@ -7366,7 +7570,7 @@
        "cue": 8,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 16,
+       "animsSeen": 15,
        "fromTop": 346,
        "toTop": 274
       },
@@ -7382,7 +7586,7 @@
        "cue": 10,
        "frames": 15,
        "durMs": 250,
-       "animsSeen": 15,
+       "animsSeen": 16,
        "fromTop": 346,
        "toTop": 274
       },
@@ -7399,104 +7603,16 @@
     "51e Messwerte": {
      "393x852 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.369277108433706,
-      "a": 0.0003662109375,
-      "b": 0.000244140625,
-      "c": 0,
-      "d": 22.730000000000018,
-      "dRaw": 22.730000000000018,
-      "e": 0.6,
-      "f": 0,
-      "fz": 133.40000000000055,
-      "m": 180,
-      "fz05": 116.70000000000073,
-      "curHs": [
-       30,
-       60,
-       60,
-       90,
-       90,
-       30,
-       90,
-       60,
-       150,
-       90,
-       150,
-       30,
-       30
-      ],
-      "i": 0.04593900000000006,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333358
-       },
-       {
-        "n": 4,
-        "gap": 116.70000000000012
-       },
-       {
-        "n": 4,
-        "gap": 77.76666666666642
-       }
-      ],
-      "minGap": 11.999755859375,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0002,
-       "gap": 12.0002,
-       "pair": [
-        22,
-        23
-       ],
-       "sinceChangeMs": 117,
-       "frame": 45
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 22.73,
-       "dtMs": 16.6,
-       "frame": 886
-      },
-      "dw": {
-       "step": 22.73,
-       "dtMs": 16.6,
-       "frame": 886,
-       "y0": -1589.33,
-       "y1": -1612.06
-      },
-      "k": "10",
-      "kfill": 0,
-      "frames": 1106
-     },
-     "393x852 lateinisch mit Titelbild": {
-      "changes": 25,
-      "v": 1.083734939759013,
+      "v": 1.374251497005931,
       "a": 0.00048828125,
       "b": 0.000244140625,
       "c": 0,
-      "d": 17.99000000000001,
-      "dRaw": 17.99000000000001,
+      "d": 22.950000000000045,
+      "dRaw": 22.950000000000045,
       "e": 0.6,
       "f": 0,
-      "fz": 133.4000000000001,
-      "m": 36,
+      "fz": 133.40000000000146,
+      "m": 180,
       "fz05": 116.70000000000073,
       "curHs": [
        30,
@@ -7531,43 +7647,131 @@
       "cl": [
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.23333333333296
        },
+       {
+        "n": 4,
+        "gap": 122.23333333333358
+       },
+       {
+        "n": 4,
+        "gap": 77.76666666666642
+       }
+      ],
+      "minGap": 11.999755859375,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0002,
+       "gap": 11.9998,
+       "pair": [
+        22,
+        23
+       ],
+       "sinceChangeMs": 133,
+       "frame": 44
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 22.95,
+       "dtMs": 16.7,
+       "frame": 990
+      },
+      "dw": {
+       "step": 22.95,
+       "dtMs": 16.7,
+       "frame": 990,
+       "y0": -1966.68,
+       "y1": -1989.63
+      },
+      "k": "10",
+      "kfill": 0,
+      "frames": 1106
+     },
+     "393x852 lateinisch mit Titelbild": {
+      "changes": 25,
+      "v": 1.117261904761952,
+      "a": 0.00048828125,
+      "b": 0.0001220703125,
+      "c": 0,
+      "d": 18.769999999999982,
+      "dRaw": 18.769999999999982,
+      "e": 0.6,
+      "f": 0,
+      "fz": 133.40000000000146,
+      "m": 36,
+      "fz05": 116.70000000000073,
+      "curHs": [
+       30,
+       60,
+       60,
+       90,
+       90,
+       30,
+       90,
+       60,
+       150,
+       90,
+       150,
+       30,
+       30
+      ],
+      "i": 0.045938000000000034,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
        {
         "n": 4,
         "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 83.33333333333333
+        "gap": 116.66666666666667
+       },
+       {
+        "n": 4,
+        "gap": 77.76666666666642
        }
       ],
       "minGap": 11.9998779296875,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 12.0002,
+       "dev": 0.0001,
+       "gap": 11.9999,
        "pair": [
-        22,
-        23
+        18,
+        19
        ],
-       "sinceChangeMs": 133,
-       "frame": 32
+       "sinceChangeMs": 150,
+       "frame": 33
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 17.99,
-       "dtMs": 16.6,
+       "step": 18.77,
+       "dtMs": 16.8,
        "frame": 864
       },
       "dw": {
-       "step": 17.99,
-       "dtMs": 16.6,
+       "step": 18.77,
+       "dtMs": 16.8,
        "frame": 864,
-       "y0": -1504.87,
-       "y1": -1522.86
+       "y0": -1499.88,
+       "y1": -1518.65
       },
       "k": "5",
       "kfill": 2,
@@ -7575,17 +7779,17 @@
      },
      "393x852 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.8233532934130834,
+      "v": 1.8227544910180864,
       "a": 0.00048828125,
       "b": 0.0001220703125,
       "c": 0,
-      "d": 30.449999999999818,
-      "dRaw": 30.449999999999818,
+      "d": 30.440000000000055,
+      "dRaw": 30.440000000000055,
       "e": 0.6,
       "f": 0,
       "fz": 133.40000000000055,
       "m": 71.203125,
-      "fz05": 116.80000000000018,
+      "fz05": 116.70000000000073,
       "curHs": [
        46,
        92,
@@ -7623,11 +7827,11 @@
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 116.63333333333321
        },
        {
         "n": 4,
-        "gap": 77.73333333333358
+        "gap": 77.76666666666642
        }
       ],
       "minGap": 11.9998779296875,
@@ -7636,26 +7840,26 @@
        "dev": 0.0001,
        "gap": 11.9999,
        "pair": [
-        15,
-        16
+        14,
+        15
        ],
        "sinceChangeMs": 67,
-       "frame": 189
+       "frame": 135
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 30.45,
+       "step": 30.44,
        "dtMs": 16.7,
        "frame": 863
       },
       "dw": {
-       "step": 30.45,
+       "step": 30.44,
        "dtMs": 16.7,
        "frame": 863,
-       "y0": -2299.75,
-       "y1": -2330.2
+       "y0": -2299.59,
+       "y1": -2330.03
       },
       "k": "6",
       "kfill": 2,
@@ -7663,15 +7867,15 @@
      },
      "393x852 arabisch mit Titelbild": {
       "changes": 25,
-      "v": 1.0867469879517813,
+      "v": 1.086746987951914,
       "a": 0.00048828125,
       "b": 0.000244140625,
       "c": 0,
-      "d": 18.039999999999964,
-      "dRaw": 18.039999999999964,
+      "d": 18.04000000000019,
+      "dRaw": 18.04000000000019,
       "e": 0.6,
       "f": 0,
-      "fz": 133.40000000000055,
+      "fz": 133.40000000000146,
       "m": 65.203125,
       "fz05": 116.70000000000073,
       "curHs": [
@@ -7688,6 +7892,94 @@
        138,
        46,
        46
+      ],
+      "i": 0.045938000000000034,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 122.23333333333296
+       },
+       {
+        "n": 4,
+        "gap": 116.63333333333321
+       },
+       {
+        "n": 4,
+        "gap": 77.76666666666642
+       }
+      ],
+      "minGap": 11.9998779296875,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0002,
+       "gap": 12.0002,
+       "pair": [
+        20,
+        21
+       ],
+       "sinceChangeMs": 200,
+       "frame": 197
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 18.04,
+       "dtMs": 16.6,
+       "frame": 759
+      },
+      "dw": {
+       "step": 18.04,
+       "dtMs": 16.6,
+       "frame": 759,
+       "y0": -1612.6,
+       "y1": -1630.64
+      },
+      "k": "3",
+      "kfill": 6,
+      "frames": 1095
+     },
+     "393x793 lateinisch mit Titelbild": {
+      "changes": 25,
+      "v": 0.8215568862276003,
+      "a": 0.000244140625,
+      "b": 0.0001220703125,
+      "c": 0,
+      "d": 13.720000000000027,
+      "dRaw": 13.720000000000027,
+      "e": 0.6,
+      "f": 0,
+      "fz": 133.40000000000146,
+      "m": 55,
+      "fz05": 116.70000000000073,
+      "curHs": [
+       30,
+       60,
+       60,
+       90,
+       90,
+       30,
+       90,
+       60,
+       90,
+       90,
+       90,
+       30,
+       30
       ],
       "i": 0.04593899999999995,
       "labs": {
@@ -7707,99 +7999,11 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.23333333333358
+        "gap": 122.23333333333296
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
-       },
-       {
-        "n": 4,
-        "gap": 77.76666666666642
-       }
-      ],
-      "minGap": 11.999755859375,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0002,
-       "gap": 11.9998,
-       "pair": [
-        18,
-        19
-       ],
-       "sinceChangeMs": 167,
-       "frame": 87
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 18.04,
-       "dtMs": 16.6,
-       "frame": 759
-      },
-      "dw": {
-       "step": 18.04,
-       "dtMs": 16.6,
-       "frame": 759,
-       "y0": -1612.68,
-       "y1": -1630.72
-      },
-      "k": "3",
-      "kfill": 6,
-      "frames": 1095
-     },
-     "393x793 lateinisch mit Titelbild": {
-      "changes": 25,
-      "v": 0.8101190476190903,
-      "a": 0.000244140625,
-      "b": 0.0001220703125,
-      "c": 0,
-      "d": 13.610000000000127,
-      "dRaw": 13.610000000000127,
-      "e": 0.6,
-      "f": 0,
-      "fz": 133.40000000000055,
-      "m": 55,
-      "fz05": 116.70000000000073,
-      "curHs": [
-       30,
-       60,
-       60,
-       90,
-       90,
-       30,
-       90,
-       60,
-       90,
-       90,
-       90,
-       30,
-       30
-      ],
-      "i": 0.04621200000000003,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.16666666666667
-       },
-       {
-        "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
@@ -7810,41 +8014,41 @@
       "overlap": 0,
       "bw": {
        "dev": 0.0001,
-       "gap": 12.0001,
+       "gap": 11.9999,
        "pair": [
         20,
         21
        ],
-       "sinceChangeMs": 33,
+       "sinceChangeMs": 17,
        "frame": 25
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 13.61,
-       "dtMs": 16.8,
-       "frame": 863
+       "step": 13.72,
+       "dtMs": 16.7,
+       "frame": 865
       },
       "dw": {
-       "step": 13.61,
-       "dtMs": 16.8,
-       "frame": 863,
-       "y0": -1366.04,
-       "y1": -1379.65
+       "step": 13.72,
+       "dtMs": 16.7,
+       "frame": 865,
+       "y0": -1379.58,
+       "y1": -1393.3
       },
       "k": "3",
       "kfill": 6,
-      "frames": 1094
+      "frames": 1095
      },
      "375x667 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.2502994011976793,
+      "v": 1.2497005988023477,
       "a": 0.00048828125,
       "b": 0.000244140625,
       "c": 0,
-      "d": 20.87999999999988,
-      "dRaw": 20.87999999999988,
+      "d": 20.87000000000012,
+      "dRaw": 20.87000000000012,
       "e": 0.6,
       "f": 0,
       "fz": 133.39999999999964,
@@ -7865,6 +8069,94 @@
        30,
        30
       ],
+      "i": 0.046211,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 122.20000000000012
+       },
+       {
+        "n": 4,
+        "gap": 122.19999999999952
+       },
+       {
+        "n": 4,
+        "gap": 77.79999999999927
+       }
+      ],
+      "minGap": 11.999755859375,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0002,
+       "gap": 11.9998,
+       "pair": [
+        23,
+        24
+       ],
+       "sinceChangeMs": 167,
+       "frame": 207
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 20.87,
+       "dtMs": 16.7,
+       "frame": 876
+      },
+      "dw": {
+       "step": 20.87,
+       "dtMs": 16.7,
+       "frame": 876,
+       "y0": -1593.06,
+       "y1": -1613.93
+      },
+      "k": "6",
+      "kfill": 2,
+      "frames": 1105
+     },
+     "375x667 arabisch ohne Titelbild": {
+      "changes": 25,
+      "v": 1.1197604790418565,
+      "a": 0.00048828125,
+      "b": 0.000244140625,
+      "c": 0,
+      "d": 18.699999999999818,
+      "dRaw": 18.699999999999818,
+      "e": 0.6,
+      "f": 0,
+      "fz": 133.40000000000146,
+      "m": 49.203125,
+      "fz05": 116.80000000000018,
+      "curHs": [
+       46,
+       92,
+       92,
+       138,
+       138,
+       46,
+       138,
+       92,
+       184,
+       138,
+       184,
+       46,
+       46
+      ],
       "i": 0.04593900000000006,
       "labs": {
        "1 auf 1": 1,
@@ -7883,11 +8175,11 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.23333333333358
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
@@ -7900,124 +8192,36 @@
        "dev": 0.0002,
        "gap": 12.0002,
        "pair": [
-        22,
-        23
-       ],
-       "sinceChangeMs": 167,
-       "frame": 155
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 20.88,
-       "dtMs": 16.7,
-       "frame": 878
-      },
-      "dw": {
-       "step": 20.88,
-       "dtMs": 16.7,
-       "frame": 878,
-       "y0": -1592.96,
-       "y1": -1613.84
-      },
-      "k": "6",
-      "kfill": 2,
-      "frames": 1107
-     },
-     "375x667 arabisch ohne Titelbild": {
-      "changes": 25,
-      "v": 1.120359281437079,
-      "a": 0.00048828125,
-      "b": 0.000244140625,
-      "c": 0,
-      "d": 18.710000000000036,
-      "dRaw": 18.710000000000036,
-      "e": 0.6,
-      "f": 0,
-      "fz": 133.39999999999986,
-      "m": 49.203125,
-      "fz05": 116.70000000000073,
-      "curHs": [
-       46,
-       92,
-       92,
-       138,
-       138,
-       46,
-       138,
-       92,
-       184,
-       138,
-       184,
-       46,
-       46
-      ],
-      "i": 0.04621199999999992,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333358
-       },
-       {
-        "n": 4,
-        "gap": 122.19999999999952
-       },
-       {
-        "n": 4,
-        "gap": 77.79999999999927
-       }
-      ],
-      "minGap": 11.999755859375,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0002,
-       "gap": 11.9998,
-       "pair": [
         17,
         18
        ],
-       "sinceChangeMs": 150,
-       "frame": 86
+       "sinceChangeMs": 133,
+       "frame": 85
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 18.71,
+       "step": 18.7,
        "dtMs": 16.7,
        "frame": 856
       },
       "dw": {
-       "step": 18.71,
+       "step": 18.7,
        "dtMs": 16.7,
        "frame": 856,
-       "y0": -1979.48,
-       "y1": -1998.19
+       "y0": -1979.39,
+       "y1": -1998.09
       },
       "k": "4",
       "kfill": 2,
-      "frames": 1095
+      "frames": 1094
      }
     },
     "51e Sprung": {
      "c0": 0,
      "c1": 8,
-     "frames": 73,
+     "frames": 72,
      "bigStep": 2,
      "bigVisible": 0,
      "minCo": 0,
@@ -9439,8 +9643,6 @@
      }
     },
     "ersteGeste": [
-     "deck: pool fill 3/5 (local 0, net 3)",
-     "load: test0000043 pool ls=- fb=- md=20 cp=- sk=- total=20 conc=2 result=ready",
      "deck: pool ready test0000043 after 20 ms host=stream.test",
      "pool 2/5 ready",
      "deck: pool load test0000045 src=net",
@@ -9448,11 +9650,13 @@
      "load: test0000044 pool ls=- fb=- md=0 cp=- sk=- total=0 conc=2 result=ready",
      "deck: pool ready test0000044 after 0 ms host=stream.test",
      "pool 3/5 ready",
-     "load: test0000045 pool ls=- fb=- md=1 cp=- sk=- total=1 conc=2 result=ready",
-     "deck: pool ready test0000045 after 1 ms host=stream.test",
+     "load: test0000045 pool ls=- fb=- md=0 cp=- sk=- total=0 conc=2 result=ready",
+     "deck: pool ready test0000045 after 0 ms host=stream.test",
      "pool 4/5 ready",
+     "ui: overlay vfeed opacity=1.00 bg=1.00 after tab feed/audio",
+     "ui: overlay vaudio opacity=1.00 bg=1.00 after tab feed/audio",
      "deck: gesture pointerup unlocked 6/6",
-     "vp: iw=390 ih=844 vvh=844 ch=844 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=707,844 feed=0,844 dh=844 sy=0 top=DIV.head band=none pt=DIV.head short=no"
+     "vp: iw=390 ih=844 vvh=844 ch=844 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=707,844 feed=0,844 dh=844 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none"
     ],
     "aus video": {
      "phoneAttr": false,
