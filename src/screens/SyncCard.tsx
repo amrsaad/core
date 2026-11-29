@@ -63,7 +63,7 @@ export function SyncCard({ sync }: { sync: SyncUi }) {
       )}
       {status.hasToken && (
         <>
-          <span className="grp-row" data-testid="sync-last">Last sync: {status.running ? 'syncing…' : status.lastSync ? ago(status.lastSync, tick) : 'not yet'}</span>
+          <span className="grp-row" data-testid="sync-last">Last sync: {status.running && !status.holding ? 'syncing…' : status.lastSync ? ago(status.lastSync, tick) : 'not yet'}</span>
           <button className={btn} onClick={() => void sync.syncNow()} disabled={status.running} data-testid="sync-now">Sync now</button>
           <button className={btn} onClick={() => void sync.removeToken()} data-testid="sync-remove">Remove token</button>
         </>

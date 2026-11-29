@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { storeKeyFrom } from '../lib/vault';
+import { backupsComplete, storeKeyFrom } from '../lib/vault';
 import { Icon } from '../components/Icon';
 
 /** Home-Bildschirm-Apps auf iOS haben eigenen Speicher. Daher Freischalten per eingefügtem Link direkt in der App. */
@@ -7,7 +7,11 @@ export function Unlock() {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
   const tryText = async (t: string) => {
-    if (await storeKeyFrom(t)) location.reload();
+    if (await storeKeyFrom(t)) {
+      // Runde 56: Die Seite lädt gleich neu. WebKit verliert Cache-Einträge, die kurz davor geschrieben wurden: erst warten (höchstens 1,5 s), bis beide Sicherungen lesbar sind. Fehlt eine, trägt der nächste Start sie nach.
+      for (let i = 0; i < 15 && !(await backupsComplete().catch(() => true)); i++) await new Promise((r) => setTimeout(r, 100));
+      location.reload();
+    }
     else setMsg('That is not a valid unlock link. Please paste the whole link.');
   };
   const paste = async () => {

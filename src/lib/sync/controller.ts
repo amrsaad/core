@@ -46,6 +46,8 @@ export interface SyncStatus {
   /** eine Zeile, null wenn alles gut */
   error: string | null;
   running: boolean;
+  /** Runde 56: der Lauf wartet nur noch auf den ersten Upload (Abruf und Zusammenführen sind fertig, lastSync steht). Die Karte zeigt dann die Zeit statt "syncing…". */
+  holding?: boolean;
 }
 
 export interface SyncDeps {
@@ -152,6 +154,7 @@ export function createSync(deps: SyncDeps): Sync {
     const t0 = now();
     const fw = deps.firstWait ?? { label: 'playback', why: 'playing', maxMs: FIRST_WRITE_MAX_MS };
     log(`sync: first upload waits for ${fw.label === 'playback' ? 'first playback' : fw.label}`);
+    set({ holding: true });
     const why = await new Promise<string>((res) => {
       const to = setTimeout(() => res('timeout'), fw.maxMs);
       const done = (w: string) => {
@@ -162,6 +165,7 @@ export function createSync(deps: SyncDeps): Sync {
       releaseFirstWrite = done;
       void deps.firstPlay!().then(() => done(fw.why), () => done('error'));
     });
+    set({ holding: false });
     firstWriteOpen = true;
     log(`sync: first upload released (${why}) after ${((now() - t0) / 1000).toFixed(1)} s`);
     return true;
@@ -224,6 +228,12 @@ export function createSync(deps: SyncDeps): Sync {
           const m = mergeDocs(withDiag(fix(toDoc(s)), lines), r);
           return canon(m) === canon(toDoc(s)) ? s : applyDoc(s, m);
         });
+      }
+      // Runde 56: Abruf und Zusammenführen sind geglückt, der Stand von GitHub ist da. "Last sync" gilt ab hier, nicht erst nach einem Upload, der bis zu zwei Minuten auf stabiles Spielen wartet.
+      if (st.hasToken) {
+        const t = now();
+        set({ lastSync: t, error: null });
+        void deps.saveMeta?.({ lastSync: t });
       }
       if (remoteDoc && mergedKey === rawKey) {
         lastDiagT = Math.max(lastDiagT, newestT(lines));

@@ -86,6 +86,16 @@ const firstPlayerLoaded = async (page) => {
   const v = await page.evaluate(() => window.__core.moment()?.videoId);
   return !!v && (await waitFor(page, (id) => (window.__ytlog ?? []).some((x) => x.startsWith(`load ${id} `)), v, 20000));
 };
+// Runde 56: Sonde für Schlüssel und Token in IndexedDB und Cache Storage (nur Längen und ja/nein)
+const probeKeys = (page) => page.evaluate(async () => {
+  const get = (k) => new Promise((res) => { const r = indexedDB.open('core-key'); r.onsuccess = () => { try { const g = r.result.transaction('k').objectStore('k').get(k); g.onsuccess = () => { res(g.result); r.result.close(); }; g.onerror = () => res(null); } catch { res(null); } }; r.onerror = () => res(null); });
+  const raw = await get('raw'); const gh = await get('gh');
+  let keyCache = null; let tokCache = null; let names = [];
+  try { names = await caches.keys(); } catch (e) { names = ['ERR ' + String(e).slice(0, 40)]; }
+  try { const ck = await caches.open('core-key'); const ks = await ck.keys(); const m = await ck.match(new URL(`${location.pathname.replace(/[^/]*$/, '')}__key`, location.origin).href); keyCache = { entries: ks.length, match: !!m, len: m ? (await m.text()).trim().length : 0 }; } catch (e) { keyCache = { err: String(e).slice(0, 60) }; }
+  try { const ct = await caches.open('core-token'); const ks = await ct.keys(); tokCache = { entries: ks.length }; } catch (e) { tokCache = { err: String(e).slice(0, 60) }; }
+  return { idbRaw: typeof raw === 'string' ? raw.length : 0, idbGh: typeof gh === 'string' ? gh.length : 0, keyCache, tokCache, names };
+});
 const text = (page, id) => page.textContent(`[data-testid=${id}]`).catch(() => null);
 
 const results = { at: new Date().toISOString(), runs: [] };
@@ -183,6 +193,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     const B = await ctxB.newPage();
     await B.goto(link);
     c.bUnlocked = await waitFor(B, () => !!window.__core?.moment());
+    { const x = await probeKeys(B); console.error(`[${name}] Gerät B (Adresszeile, #k und &t): IndexedDB Schlüssel ${x.idbRaw > 0 ? 'ja' : 'nein'} (${x.idbRaw}), Token ${x.idbGh > 0 ? 'ja' : 'nein'} (${x.idbGh}), Cache core-key ${JSON.stringify(x.keyCache)}, Cache core-token ${JSON.stringify(x.tokCache)}`); r.keyProbeB = { raw: x.idbRaw > 0, gh: x.idbGh > 0, keyCache: !!x.keyCache?.match, tokCache: (x.tokCache?.entries ?? 0) > 0 }; }
     c.firstVideoLoadedB = await firstPlayerLoaded(B);
     await settings(B);
     c.bHasTokenFromQr = await waitFor(B, () => !!document.querySelector('[data-testid=sync-last]'));
@@ -296,7 +307,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await ctxC.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
       await ctxC.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
       await ctxC.route('https://api.github.com/**', (route, request) => api.handle(route, request));
-      ctxC.on('weberror', (e) => errors.push(String(e.error())));
+      // WebKit meldet beim Neuladen mitten im Vorladen "Cannot load blob ... access control checks" (Blob-URL des abgebauten Dokuments). Nur diese Meldung und nur kurz nach dem Neuladen zählt nicht, jede andere bleibt ein Fehler.
+      let reloadedAt = 0;
+      ctxC.on('weberror', (e) => { const m = String(e.error()); if (/^Cannot load blob: .*access control checks/.test(m) && Date.now() - reloadedAt < 4000) console.error(`[${name}] Beim Neuladen ignoriert: ${m.replace(/[0-9a-f-]{36}/, '<id>')}`); else errors.push(m); });
       const C = await ctxC.newPage();
       await C.goto(APP); // leerer Speicher, kein Fragment: gesperrt wie eine neue Home-Bildschirm-App
       c.freshLockedScreen = await waitFor(C, () => !!document.querySelector('[data-testid=unlock-screen]'));
@@ -311,27 +324,120 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       }
       if (!pasted) { await C.fill('[data-testid=unlock-screen] input', link54); await C.click('button:has-text("Unlock")'); }
       c.freshUnlocked = await waitFor(C, () => !!window.__core?.moment(), null, 20000);
+      const tUnlock = Date.now();
       c.freshPasteWayUsed = pasted || name !== 'chromium';
       await settings(C);
       // Token wurde mit dem Link gespeichert (Anzeige "Last sync" statt Eingabefeld), ohne dass ein Token getippt wurde
       c.freshTokenStoredFromLink = await waitFor(C, () => !!document.querySelector('[data-testid=sync-last]') && !document.querySelector('[data-testid=sync-token]'));
-      c.freshKeyInIdbAndCache = await C.evaluate(async () => {
-        const raw = await new Promise((res) => { const r = indexedDB.open('core-key'); r.onsuccess = () => { const g = r.result.transaction('k').objectStore('k').get('raw'); g.onsuccess = () => res(g.result); g.onerror = () => res(null); }; r.onerror = () => res(null); });
-        const gh = await new Promise((res) => { const r = indexedDB.open('core-key'); r.onsuccess = () => { const g = r.result.transaction('k').objectStore('k').get('gh'); g.onsuccess = () => res(g.result); g.onerror = () => res(null); }; r.onerror = () => res(null); });
-        const inCache = !!(await (await caches.open('core-key')).match(new URL(`${location.pathname.replace(/[^/]*$/, '')}__key`, location.origin).href));
-        const tokCache = !!(await (await caches.open('core-token')).keys()).length;
-        return typeof raw === 'string' && raw.length >= 40 && typeof gh === 'string' && gh.length >= 40 && inCache && tokCache;
-      });
+      // Runde 56: Messung statt Vermutung. Je Sonde: Länge des Schlüsseltexts und des Tokens in IndexedDB (core-key), Schlüssel und Token im Cache Storage, Namen der Caches (nur ja/nein und Längen, keine Geheimnisse), Millisekunden seit dem Entsperren
+      const probe = () => probeKeys(C);
+      const sinceU = () => Date.now() - tUnlock;
+      const logProbe = async (label) => { const x = await probe(label); console.error(`[${name}] ${sinceU()} ms nach Entsperren, ${label}: IndexedDB Schlüssel ${x.idbRaw > 0 ? 'ja' : 'nein'} (${x.idbRaw} Zeichen), Token ${x.idbGh > 0 ? 'ja' : 'nein'} (${x.idbGh}), Cache core-key ${JSON.stringify(x.keyCache)}, Cache core-token ${JSON.stringify(x.tokCache)}, Caches ${JSON.stringify(x.names)}`); return x; };
+      const p0 = await logProbe('Sonde 1 (direkt)');
+      // Schlüssel und Token in IndexedDB: in jedem Browser hart. Cache Storage: hier ist der Service Worker blockiert (wegen der nachgebauten API), dann verliert Playwright-WebKit Einträge im Cache Storage (gemessen, siehe Gerät E unten mit Service Worker). Der Cache wird deshalb nur in Chromium und im Gerät E hart geprüft.
+      c.freshKeyInIdb = await poll(async () => { const x = await probe('poll'); return x.idbRaw >= 40 && x.idbGh >= 40; }, 5000);
+      if (name === 'chromium') c.freshKeyInIdbAndCache = await poll(async () => { const x = await probe('poll'); return x.idbRaw >= 40 && x.idbGh >= 40 && !!x.keyCache?.match && (x.tokCache?.entries ?? 0) > 0; }, 5000);
+      const p1 = await logProbe('Sonde 2 (nach Warten, höchstens 5 s)');
+      r.keyProbe = { p0: { raw: p0.idbRaw > 0, gh: p0.idbGh > 0, keyCache: !!p0.keyCache?.match, tokCache: (p0.tokCache?.entries ?? 0) > 0 }, p1: { raw: p1.idbRaw > 0, gh: p1.idbGh > 0, keyCache: !!p1.keyCache?.match, tokCache: (p1.tokCache?.entries ?? 0) > 0 } };
       // Der Sync holt den Stand von selbst (kein Tipp auf Sync now): GET auf die Datei, danach steht alles im lokalen Zustand
       c.freshSyncStartedByItself = await poll(() => api.gets > getsBefore, 20000);
       const readLocal = () => C.evaluate(() => new Promise((res) => { const r = indexedDB.open('core'); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('state'); g.onsuccess = () => res(g.result ?? null); g.onerror = () => res(null); }; r.onerror = () => res(null); }));
       let loc = null;
       c.freshAdoptedSeenSavedNotes = await poll(async () => { loc = await readLocal(); return !!loc && !!loc.momentSeen?.['fresh:seen1'] && !!loc.momentSeen?.['fresh:seen2'] && !!loc.savedMoments?.['fresh:saved1'] && (loc.feedbackNotes ?? []).some((n) => n.id === 'fresh:note1'); }, 20000);
       c.freshAdoptedSettings = !!loc && loc.settings?.captionMode === 'on' && loc.settings?.playbackRate === 1.5;
-      c.freshLastSyncShown = await waitFor(C, () => /Last sync: (just now|\d+ min ago)/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? ''), null, 20000);
+      // Runde 56: Text der Sync-Anzeige im Sekundentakt bis 40 s nach dem Entsperren (stderr), Prüfung wie bisher "Last sync: just now oder N min ago"
+      {
+        let shownAt = null; const seen = [];
+        while (sinceU() < 40_000) {
+          const t = await C.evaluate(() => document.querySelector('[data-testid=sync-last]')?.textContent ?? '(keine Anzeige)').catch(() => '(Seite weg)');
+          const e = await C.evaluate(() => document.querySelector('[data-testid=sync-error]')?.textContent ?? '').catch(() => '');
+          const line = `${t}${e ? ` | Fehler: ${e}` : ''}`;
+          if (seen.at(-1)?.t !== line) seen.push({ at: sinceU(), t: line });
+          if (/Last sync: (just now|\d+ min ago)/.test(t)) { shownAt = sinceU(); break; }
+          await sleep(1000);
+        }
+        console.error(`[${name}] Sync-Anzeige (Wechsel mit ms nach Entsperren, GET ${api.gets - getsBefore}, PUT ${api.puts.length}): ${seen.map((x) => `${x.at} ms: ${x.t}`).join(' || ')}`);
+        console.error(`[${name}] Last sync sichtbar nach ${shownAt === null ? 'nie (40 s)' : shownAt + ' ms'}`);
+        r.lastSyncShownMs = shownAt; r.syncDisplay = seen;
+        c.freshLastSyncShown = shownAt !== null;
+      }
       c.freshNoSecretsInDom = !(await C.content()).includes(TOKEN) && !(await C.content()).includes(k);
       await C.screenshot({ path: `${out}/${name}-9-neu-nach-sync.png`, fullPage: true });
+      // Runde 56: der Fall, den Max erlebt. App schließen und wieder öffnen (Neuladen): bleibt entsperrt, Token da, Sync läuft
+      {
+        const getsB = api.gets;
+        reloadedAt = Date.now();
+        await C.reload();
+        const t1 = Date.now();
+        // Entsperrt heißt: kein Sperrbildschirm, App läuft, und es steht ein Moment oder die Endseite da (das gefälschte Video läuft zehnmal schneller, nach der Probe sind alle sechs gesehen)
+        const again = await waitFor(C, () => !!window.__core && !document.querySelector('[data-testid=unlock-screen]') && (!!window.__core.moment() || !!document.querySelector('[data-testid=end-page]')), null, 20000);
+        const locked = await C.evaluate(() => !!document.querySelector('[data-testid=unlock-screen]'));
+        if (!again) console.error(`[${name}] Neuladen ohne Moment, Zustand: ${await C.evaluate(() => JSON.stringify({ core: !!window.__core, ids: [...document.querySelectorAll('[data-testid]')].map((x) => x.getAttribute('data-testid')).slice(0, 12), text: document.body.innerText.slice(0, 160) })).catch((e) => String(e).slice(0, 100))}`);
+        await settings(C);
+        const tokenStill = await waitFor(C, () => !!document.querySelector('[data-testid=sync-last]') && !document.querySelector('[data-testid=sync-token]'), null, 5000);
+        const syncRan = await poll(() => api.gets > getsB, 20000);
+        const kp = await probeKeys(C);
+        console.error(`[${name}] Neuladen: entsperrt ${again} nach ${Date.now() - t1} ms, Sperrbildschirm ${locked}, Token da ${tokenStill}, Sync GET ${api.gets - getsB}, IndexedDB Schlüssel ${kp.idbRaw > 0 ? 'ja' : 'nein'}, Token ${kp.idbGh > 0 ? 'ja' : 'nein'}, Cache core-key ${JSON.stringify(kp.keyCache)}, Cache core-token ${JSON.stringify(kp.tokCache)}`);
+        c.freshReloadStaysUnlocked = again && !locked;
+        c.freshReloadTokenStays = tokenStill;
+        c.freshReloadSyncRuns = syncRan;
+        c.freshReloadKeyInIdb = kp.idbRaw >= 40 && kp.idbGh >= 40;
+      }
       await ctxC.close();
+      // Gerät E: Service Worker erlaubt wie in der installierten App und in keyrestore.mjs (die nachgebaute API ist hier nicht erreichbar, deshalb ohne Sync-Prüfung).
+      // Einfügen des Links, dann Schlüssel und Token in IndexedDB UND Cache Storage, Neuladen, und mit gelöschter IndexedDB (Cache stellt Schlüssel und Token wieder her).
+      {
+        const ctxE = await browser.newContext({ ...devices['iPhone 15'] });
+        // Mit erlaubtem Service Worker fängt context.route Anfragen der Seite in WebKit nicht ab: der Nachbau kommt darum als Startskript (loadYT nimmt window.YT)
+        await ctxE.addInitScript(FAKE);
+        await ctxE.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
+        await ctxE.route('https://api.github.com/**', (route, request) => api.handle(route, request));
+        const E1 = await ctxE.newPage();
+        await E1.goto(APP);
+        c.freshEPasteLocked = await waitFor(E1, () => !!document.querySelector('[data-testid=unlock-screen]'));
+        await E1.fill('[data-testid=unlock-screen] input', link54);
+        await E1.click('button:has-text("Unlock")');
+        const tE = Date.now();
+        c.freshEUnlocked = await waitFor(E1, () => !document.querySelector('[data-testid=unlock-screen]') && !!window.__core, null, 20000);
+        const okBoth = (x) => x.idbRaw >= 40 && x.idbGh >= 40 && !!x.keyCache?.match && (x.tokCache?.entries ?? 0) > 0;
+        let e1 = await probeKeys(E1);
+        const okE1 = await poll(async () => { e1 = await probeKeys(E1); return okBoth(e1); }, 5000);
+        console.error(`[${name}] Gerät E (Service Worker erlaubt) nach Einfügen, ${Date.now() - tE} ms: IndexedDB Schlüssel ${e1.idbRaw > 0 ? 'ja' : 'nein'} (${e1.idbRaw}), Token ${e1.idbGh > 0 ? 'ja' : 'nein'} (${e1.idbGh}), Cache core-key ${JSON.stringify(e1.keyCache)}, Cache core-token ${JSON.stringify(e1.tokCache)}`);
+        c.freshKeyInIdbAndCache = c.freshKeyInIdbAndCache !== undefined ? c.freshKeyInIdbAndCache && okE1 : okE1;
+        await E1.reload();
+        const eBack = await waitFor(E1, () => !document.querySelector('[data-testid=unlock-screen]') && !!window.__core, null, 20000);
+        await settings(E1);
+        const eTok = await waitFor(E1, () => !!document.querySelector('[data-testid=sync-last]') && !document.querySelector('[data-testid=sync-token]'), null, 8000);
+        const e2 = await probeKeys(E1);
+        console.error(`[${name}] Gerät E nach Neuladen: entsperrt ${eBack}, Token da ${eTok}, IndexedDB Schlüssel ${e2.idbRaw > 0 ? 'ja' : 'nein'}, Token ${e2.idbGh > 0 ? 'ja' : 'nein'}, Cache core-key ${JSON.stringify(e2.keyCache)}, Cache core-token ${JSON.stringify(e2.tokCache)}`);
+        c.freshEReloadStaysUnlocked = eBack;
+        c.freshEReloadTokenStays = eTok;
+        c.freshEReloadStored = okBoth(e2);
+        await E1.close();
+        const E2 = await ctxE.newPage();
+        E2.on('pageerror', (e) => console.error(`[${name}] E2 pageerror: ${String(e.message).slice(0, 300)}`));
+        await E2.goto(url + 'icon.svg');
+        const del = await E2.evaluate(() => new Promise((res) => { const q = indexedDB.deleteDatabase('core-key'); q.onsuccess = () => res('ok'); q.onerror = () => res('error'); q.onblocked = () => res('blocked'); }));
+        await E2.goto(APP);
+        const tR = Date.now();
+        const back = await waitFor(E2, () => !document.querySelector('[data-testid=unlock-screen]') && !!window.__core, null, 20000);
+        await E2.screenshot({ path: `${out}/${name}-9c-e-nach-wiederherstellung.png`, fullPage: true });
+        console.error(`[${name}] Gerät E2 Zustand: ${await E2.evaluate(() => JSON.stringify({ unlock: !!document.querySelector('[data-testid=unlock-screen]'), locked: !!document.querySelector('[data-testid=locked-screen]'), vfeed: !!document.querySelector('.vfeed'), today: !!document.querySelector('[data-testid=today]'), nav: !!document.querySelector('nav'), moment: !!window.__core?.moment?.(), text: document.body.innerText.slice(0, 120) }))}`);
+        // Auf der frischen Seite ohne Berührung kann der erste Tipp nur den Ton freischalten (iOS-Regel der App): bis zu dreimal tippen
+        for (let n = 0; n < 3 && !(await E2.locator('[data-testid=sync-card]').count()); n++) {
+          await E2.click('[data-testid=today]', { timeout: 4000 }).catch((e) => console.error(`[${name}] E2 Tipp auf Today: ${String(e.message).split('\n').slice(0, 6).join(' | ').slice(0, 500)}`)); await E2.waitForTimeout(800);
+          if (await E2.locator('nav [aria-label=Settings]').count()) { await E2.click('nav [aria-label=Settings]'); await E2.waitForTimeout(500); }
+        }
+        await E2.waitForSelector('[data-testid=sync-card]', { timeout: 10000 });
+        const tok2 = await waitFor(E2, () => !!document.querySelector('[data-testid=sync-last]') && !document.querySelector('[data-testid=sync-token]'), null, 8000);
+        const e3 = await probeKeys(E2);
+        console.error(`[${name}] Gerät E mit gelöschter IndexedDB (${del}), Neuladen: entsperrt ${back} nach ${Date.now() - tR} ms, Token da ${tok2}, IndexedDB Schlüssel ${e3.idbRaw > 0 ? 'ja' : 'nein'}, Token ${e3.idbGh > 0 ? 'ja' : 'nein'}, Cache core-key ${JSON.stringify(e3.keyCache)}, Cache core-token ${JSON.stringify(e3.tokCache)}`);
+        c.freshEIdbDeleted = del === 'ok';
+        c.freshERestoredFromCache = back;
+        c.freshERestoredTokenStays = tok2;
+        c.freshERestoredIdbRewritten = e3.idbRaw >= 40 && e3.idbGh >= 40;
+        await ctxE.close();
+      }
     }
 
     // Netz: nur lokaler Ursprung, api.github.com und die bekannten Nachbauten

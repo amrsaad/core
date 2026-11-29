@@ -63,6 +63,34 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(t.lines.some((l) => /^sync: first upload released \(playing\) after \d+\.\d s$/.test(l))).toBe(true);
   });
 
+  it('Runde 56: lastSync steht nach Abruf und Zusammenführen, auch solange der erste Upload noch wartet (die Karte zeigt die Zeit statt "syncing…")', async () => {
+    const t = dev();
+    const seen: { running: boolean; holding?: boolean; lastSync: number | null }[] = [];
+    const s2 = createSync({
+      getState: () => t.state.state,
+      adopt: (fn) => (t.state.state = fn(t.state.state)),
+      getKey: key,
+      getToken: async () => TOKEN,
+      fetchImpl: t.api.fetch,
+      now: () => Date.now(),
+      log: () => {},
+      firstPlay: waitFirstPlay,
+      firstPlayed: hasFirstPlayed,
+      onStatus: (x) => seen.push({ running: x.running, holding: x.holding, lastSync: x.lastSync }),
+    });
+    running.push(s2);
+    void s2.start();
+    await advance(100);
+    expect(t.api.puts).toBe(0);
+    const last = seen.at(-1)!;
+    expect(last.lastSync).not.toBeNull();
+    expect(last.holding).toBe(true);
+    markFirstPlay();
+    await advance(100);
+    expect(seen.at(-1)!.holding).toBe(false);
+    expect(seen.at(-1)!.running).toBe(false);
+  });
+
   it('spielt nichts, geht der PUT nach 20 s los', async () => {
     const t = dev();
     void t.s.start();

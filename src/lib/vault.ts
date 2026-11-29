@@ -134,7 +134,11 @@ export async function saveToken(token: string): Promise<boolean> {
 /** Verschlüsselter Token für den QR-Code, null ohne Token */
 export async function tokenForLink(): Promise<string | null> {
   const a = await tokenIdb();
-  if (a) return a;
+  if (a) {
+    // Runde 56: fehlt die Kopie im Cache Storage (WebKit verliert den Eintrag, wenn die Seite gleich nach dem Schreiben neu lädt), wird sie aus IndexedDB nachgetragen, wie beim Schlüssel in unlockKey
+    if (!(await tokenCacheRead())) await tokenCacheWrite(a);
+    return a;
+  }
   const b = await tokenCacheRead();
   if (b) {
     try {
@@ -180,6 +184,13 @@ export async function unlockKey(): Promise<CryptoKey | null> {
     key = (await idb<CryptoKey>('readonly', (s) => s.get('main'))) ?? null;
   } else if (raw && !inCache) await cacheWrite(raw);
   return key;
+}
+
+/** Runde 56: beide Sicherungen sind geschrieben (Schlüssel im Cache Storage, und das Token im Cache Storage, falls ein Token in IndexedDB liegt). Der Einfüge-Weg wartet darauf, bevor die Seite neu lädt. */
+export async function backupsComplete(): Promise<boolean> {
+  const keyOk = !!(await cacheRead());
+  const tok = await tokenIdb();
+  return keyOk && (!tok || !!(await tokenCacheRead()));
 }
 
 /** Wo der Schlüsseltext liegt. Ältere Installationen haben nur den nicht exportierbaren Schlüssel. */
