@@ -248,17 +248,23 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     await A.click('[data-testid=sync-remove]');
     c.removeShowsField = await waitFor(A, () => !!document.querySelector('[data-testid=sync-token]'));
     // Runde 54c: ohne Token gibt es die Taste "Copy full link" nicht
-    c.copyFullHiddenWithoutToken = (await A.locator('[data-testid=copy-full-link]').count()) === 0;
+    c.copyFullHiddenWithoutToken = await waitFor(A, () => !document.querySelector('[data-testid=copy-full-link]'), null, 3000);
     await A.fill('[data-testid=sync-token]', TOKEN);
     await A.click('[data-testid=sync-save]');
     await waitFor(A, () => !!document.querySelector('[data-testid=sync-last]'));
     await A.click('[data-testid=unlock-device] button:has-text("Show QR code")');
     c.qrShown = await waitFor(A, () => !!document.querySelector('[data-testid=unlock-qr] svg'));
-    c.qrNoteAboutToken = /QR code also carries your sync token/.test((await text(A, 'unlock-device')) ?? '');
+    c.qrNoteAboutToken = /Share unlock link sends only the key\. Copy full link and the QR code also carry your sync token, so use them only on your own devices\./.test((await text(A, 'unlock-device')) ?? '');
     await A.screenshot({ path: `${out}/${name}-7-qr-mit-token.png`, fullPage: true });
     // Runde 54c: "Copy full link" legt den Link mit Schlüssel und Token in die Zwischenablage (Chromium), danach steht er nirgends im DOM
     c.copyFullShown = (await A.locator('[data-testid=copy-full-link]').count()) === 1 && /Copy full link/.test((await text(A, 'copy-full-link')) ?? '');
-    c.copyFullNote = /Carries your key and sync token\. Paste it only into your own devices\./.test((await text(A, 'unlock-device')) ?? '');
+    c.copyFullNote = ((await text(A, 'unlock-device')) ?? '').split('Share unlock link sends only the key.').length === 2 && !/Anyone with this link/.test((await text(A, 'unlock-device')) ?? '');
+    // Runde 55: schlägt das Kopieren fehl, steht eine Zeile "Copying failed..." über dem markierten Textfeld, "Full link copied." ist leer
+    await A.evaluate(() => { window.__wt = navigator.clipboard.writeText; Object.defineProperty(navigator.clipboard, 'writeText', { configurable: true, value: () => Promise.reject(new Error('blocked')) }); });
+    await A.click('[data-testid=copy-full-link]');
+    c.copyFailShowsField = await waitFor(A, () => !!document.querySelector('[data-testid=copy-full-fallback]'), null, 3000);
+    c.copyFailLine = /Copying failed\. Press and hold the link to copy it\./.test((await text(A, 'unlock-device')) ?? '') && !/Full link copied\./.test((await text(A, 'unlock-device')) ?? '');
+    await A.evaluate(() => { Object.defineProperty(navigator.clipboard, 'writeText', { configurable: true, value: window.__wt }); });
     let copiedLink = null;
     if (name === 'chromium') {
       await ctxA.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(url).origin });

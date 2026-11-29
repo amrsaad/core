@@ -219,14 +219,16 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-art::after { content: ''; position: absolute; inset: 0; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--on-media) 8%, transparent); pointer-events: none; }
 .ph-art-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 200ms var(--ease); }
 .ph-art-img[data-ready='yes'] { opacity: 1; }
-/* Runde 51d: nur im Fehlerzustand ein ruhiges Symbol mittig (Bereichsfarbe, 55 %, 40 px), das Quadrat behält seine Größe */
+/* Runde 51d, Runde 55: ruhiges Symbol mittig (Bereichsfarbe, 55 %, 40 px) in jedem Zustand ohne sichtbares Bild (lädt, fehlt, Fehler), das Quadrat behält seine Größe */
 .ph-art-sym { position: absolute; inset: 0; margin: auto; color: var(--ad, var(--accent)); opacity: 0.55; pointer-events: none; }
+/* Runde 55: das Symbol steht, bis das Bild ganz eingeblendet ist (200 ms), dann ist es weg */
+.ph-art[data-state='ready'] > .ph-art-sym { visibility: hidden; transition: visibility 0s 200ms; }
 .ph-art-img[data-fit='contain'] { object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .ph-art-img { transition: none; } }
 .ph-lyrics[data-art='top'] > .ph-art { width: clamp(72px, calc(100cqh - var(--ph-lines)), 128px); height: clamp(72px, calc(100cqh - var(--ph-lines)), 128px); align-self: flex-start; }
 .ph-lyrics[data-art='top'][data-dir='rtl'] > .ph-art { align-self: flex-end; }
-@container ph-card (max-height: 219px) { .ph-lyrics[data-art='top'] > .ph-art { display: none; } }
-@container ph-card (max-height: 283px) { .ph-lyrics[data-art='top'][data-dir='rtl'] > .ph-art { display: none; } }
+@container ph-card (max-height: 219px) { .ph-lyrics[data-art='top']:not([data-idle]) > .ph-art { display: none; } }
+@container ph-card (max-height: 283px) { .ph-lyrics[data-art='top'][data-dir='rtl']:not([data-idle]) > .ph-art { display: none; } }
 .ph-lyrics[data-art='fill'] { display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); place-items: center; }
 .ph-lyrics[data-art='fill'] > .ph-art { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
 

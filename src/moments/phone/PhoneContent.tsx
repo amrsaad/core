@@ -116,7 +116,7 @@ export interface PhoneAudioProps {
   fallbackText: string;
   /** Platz unter der Zeile der Rückmeldung ("N notes, send?") */
   notes: boolean;
-  /** Diagnose-Zeile "cover: <id> ok|late|error|none" */
+  /** Diagnose-Zeile "cover: <id> ok|late 600ms|arrived <ms>ms|error|none" (ohne Adresse und Quellenname) */
   onCover?: (line: string) => void;
 }
 
@@ -130,14 +130,14 @@ type CoverPhase = 'wait' | 'ready' | 'error';
 export function PhoneAudio(p: PhoneAudioProps) {
   const box = useRef<HTMLDivElement>(null);
   const hook = useRef<HTMLHeadingElement>(null);
-  // Titelbild nur im aktiven Moment (diese Ansicht steht nur für ihn). Hat der Moment ein Bild (thumb), ist das Quadrat von Anfang an reserviert (Runde 50c, keine Layoutverschiebung):
-  // bis das Bild da ist (ohne Zeitgrenze) und bei einem Ladefehler steht dort eine ruhige Fläche in der Bereichsfarbe, das Bild blendet ein. Ohne thumb kein Quadrat.
+  // Titelbild nur im aktiven Moment (diese Ansicht steht nur für ihn). Das Quadrat ist immer da (Runde 55, die Karte ist nie leer; Runde 50c: keine Layoutverschiebung):
+  // solange kein Bild sichtbar ist (lädt ohne Zeitgrenze, fehlt oder Ladefehler) steht dort das Kopfhörer-Symbol auf der ruhigen Fläche in der Bereichsfarbe, das Bild blendet in 200 ms darüber ein.
   const thumb = coverUrl(p.m.thumb);
   const [st, setSt] = useState<{ src: string; p: CoverPhase }>({ src: '', p: 'wait' });
   const phase: CoverPhase = thumb ? (st.src === thumb ? st.p : 'wait') : 'error';
   const src = thumb && phase !== 'error' ? thumb : '';
   const ready = !!src && phase === 'ready';
-  const reserved = !!thumb;
+  const reserved = true;
   const img = useRef<HTMLImageElement>(null);
   const t0 = useRef(0);
   const logged = useRef('');
@@ -148,7 +148,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
   };
   // Diagnose: nur das erste Urteil je Moment zählt (ok: kam innerhalb COVER_WAIT_MS, late: kam später oder war nach COVER_WAIT_MS noch nicht da, error: Ladefehler)
   const settled = useRef('');
-  const verdict = (v: 'ok' | 'late' | 'error') => {
+  const verdict = (v: string) => {
     if (settled.current === `${p.m.id}|${thumb}`) return;
     settled.current = `${p.m.id}|${thumb}`;
     note(p.m.id, v);
@@ -157,7 +157,10 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const judge = (el: HTMLImageElement) => {
     if (!(el.naturalWidth >= COVER_MIN_PX && el.naturalHeight >= COVER_MIN_PX)) return fail();
     setWide(Math.abs(el.naturalWidth / el.naturalHeight - 1) > 0.02 ? thumb : '');
-    verdict(performance.now() - t0.current <= COVER_WAIT_MS ? 'ok' : 'late');
+    const ms = performance.now() - t0.current;
+    verdict(ms <= COVER_WAIT_MS ? 'ok' : `late ${COVER_WAIT_MS}ms`);
+    // Runde 55: kam das Bild nach dem Urteil "late", steht die Wartezeit in einer zweiten Zeile (ohne Adresse und Quellenname)
+    if (ms > COVER_WAIT_MS) note(p.m.id, `arrived ${Math.round(ms)}ms`);
     setSt({ src: thumb, p: 'ready' });
   };
   useLayoutEffect(() => {
@@ -166,7 +169,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
       return;
     }
     t0.current = performance.now();
-    const timer = window.setTimeout(() => verdict('late'), COVER_WAIT_MS);
+    const timer = window.setTimeout(() => verdict(`late ${COVER_WAIT_MS}ms`), COVER_WAIT_MS);
     // Ein Bild aus dem Cache kann geladen sein, bevor der Handler hängt
     const el = img.current;
     if (el?.complete) {
@@ -178,7 +181,9 @@ export function PhoneAudio(p: PhoneAudioProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thumb, p.m.id]);
   // Ohne Untertitel zum Anzeigen (CC aus, kein Text): das Bild steht als größtmögliches Quadrat mittig in der Karte
-  const fill = reserved && (p.hasCaptions ? !p.captionsOn : !p.fallbackText);
+  const fill = !!thumb && (p.hasCaptions ? !p.captionsOn : !p.fallbackText);
+  // Ton lädt, Untertitel an, noch keine Zeile fällig: die Fläche unter dem Quadrat bleibt frei, das Quadrat muss auch in kleinen Karten stehen (nie eine leere Karte)
+  const idle = p.hasCaptions && p.captionsOn && p.cueIdx < 0;
   // Nicht quadratisches Bild: ganz sichtbar (contain) auf der Quadratfläche statt beschnitten (cover)
   const [wide, setWide] = useState('');
   // Reserve unter dem Hook: wie ohne Bild. Der Hook wird wegen des Bildes nicht kleiner (Runde 50, gemessen): das Bild nimmt nur Platz, der übrig ist, und entfällt sonst.
@@ -203,10 +208,10 @@ export function PhoneAudio(p: PhoneAudioProps) {
   return (
     <div className="ph-audio" ref={box} data-testid="ph-audio" data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
       <PhoneInfo m={p.m} speaker={p.speaker} info={p.info} onSource={p.onSource} hookRef={hook} />
-      <section className="ph-lyrics" data-testid="ph-lyrics" aria-label="Captions" aria-live="off" data-art={reserved ? (fill ? 'fill' : 'top') : undefined} data-dir={reserved ? lineProps(sample).dir : undefined}>
+      <section className="ph-lyrics" data-testid="ph-lyrics" aria-label="Captions" aria-live="off" data-art={fill ? 'fill' : 'top'} data-idle={idle ? '' : undefined} data-dir={lineProps(sample).dir}>
         {reserved && (
           <div className="ph-art" data-testid="ph-cover-slot" data-state={phase}>
-            {phase === 'error' && <Icon name="headphones" size="40px" className="ph-art-sym" />}
+            <Icon name="headphones" size="40px" className="ph-art-sym" />
             {src && (
               <img
                 key={`c${p.m.id}`}

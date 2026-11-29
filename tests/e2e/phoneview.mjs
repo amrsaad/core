@@ -97,6 +97,10 @@ const M72 = mk(72, 'brain', { form: 'audio', audio: true, hls: 'https://stream.t
 const M73 = mk(73, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/73.m3u8', hook: HOOK10, cues: [[0, 'Eins: ' + EN_LONG], [1, 'Zwei: ' + CUE5], [600, 'Drei: ' + EN_LONG], [601, CUE5], [602, EN_LONG]], thumb: 'https://img.test/cover73.png' });
 const M68 = mk(68, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/68.m3u8', thumb: 'https://img.test/slow68.png' });
 const M69 = mk(69, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/69.m3u8', thumb: 'https://img.test/broken69.png' });
+// Runde 55: arabischer Audio-Moment, dessen erste Zeile erst nach 30 s fällig ist (Ton lädt, noch keine Zeile): 90 mit hängendem Titelbild, 91 ohne Titelbild-Adresse
+const AR_LATE = [[30, AR_LONG], [34, 'هذا سطر تجريبي ثان قصير.'], [38, AR_LONG]];
+const M90 = mk(90, 'beat', { form: 'audio', audio: true, hls: 'https://stream.test/90.m3u8', hook: 'هذا عنوان تجريبي طويل قليلا للحظة الاختبار', cues: AR_LATE, thumb: 'https://img.test/slow90.png' });
+const M91 = mk(91, 'beat', { form: 'audio', audio: true, hls: 'https://stream.test/91.m3u8', hook: 'هذا عنوان تجريبي طويل قليلا للحظة الاختبار', cues: AR_LATE });
 const M70 = mk(70, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/70.m3u8', thumb: 'https://img.test/tiny70.png' });
 // Runde 51e: Zeilen mit festen Zeilenzahlen (1, 2, 3 und 6 Zeilen) lateinisch und arabisch, mit und ohne Titelbild, für den Zeilenwechsel bild für bild. Die Folge deckt 1 auf 1, 2 auf 2, 3 auf 3, 1 auf 3, 2 auf 6, 3 auf 6 und 6 auf 1 ab,
 // danach Doppelwechsel im Abstand von 0,12 s und ein Dreifachwechsel im Abstand von 0,08 s. M82: 40 Zeilen im Abstand von 3 s für Sprünge und das Pixel-Vergleichsbild.
@@ -124,7 +128,7 @@ const AR_TXT = 'الخسار مراتب متعددة متفاوتة:قد يكو�
 const M83 = mk(83, 'body', { form: 'text', videoId: 'texto00083', author: 'Author 83', ref: 'Ref 83', sourceUrl: 'https://example.org/s/83', license: 'CC BY 4.0', hook: 'هذا عنوان تجريبي لنص عربي', excerpt: AR_TXT });
 // Runde 53b: arabisches Audio-Moment (84) mit Doppelpunkt ohne Leerzeichen in Hook, Auszug, Kontext und Abrufkarte (eigene Testtexte)
 const M84 = mk(84, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/84.m3u8', hook: 'ونمجِّدك بكل صفات:الإيمان والعمل', excerpt: AR_TXT, context: 'قال:{وَالْعَصْرِ} ثم:قد يكون خسارًا', recall: { question: 'ما الذي يلي:هذا الكلام؟', options: ['خطأ:أولا', 'صحيح:ثانيا', 'خطأ:ثالثا'], correct: 1, why: 'لأن:هذا هو الجواب الصحيح' } });
-const ALL = [...moments, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70];
+const ALL = [...moments, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70, M90, M91];
 const numOf = (m) => Number(m.id.slice(4, 11));
 const poolOf = async (audio, text = null) => {
   const iv2 = crypto.getRandomValues(new Uint8Array(12));
@@ -138,6 +142,7 @@ const POOL_X = await poolOf([72, 73]);
 const POOL_O = await poolOf([78, 79, 80, 81, 82]);
 const POOL_Q = await poolOf([76, 40]);
 const POOL_C = await poolOf([40, 44, 68, 69, 70]);
+const POOL_N = await poolOf([90, 91]);
 const POOL_G = await poolOf([40, 58, 59]);
 const POOL_T = await poolOf([40], [48, 63, 64]);
 const POOL_AT = await poolOf([40], [48, 83]);
@@ -593,7 +598,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`54c ${pn} ${scheme}: drei Tasten da`] = three;
           c[`54c ${pn} ${scheme}: Tasten mindestens 44 px hoch`] = m.bs.length >= 3 && m.bs.every((b) => b.h >= 43.5);
           c[`54c ${pn} ${scheme}: keine Überlappung, Tasten in der Karte, Text nicht abgeschnitten`] = ordered && inside && m.bs.every((b) => !b.clip) && m.notes.every((n) => !n.clip);
-          c[`54c ${pn} ${scheme}: Hinweis zum Link steht unter der Taste`] = m.notes.some((n) => /^Carries your key and sync token/.test(n.t));
+          c[`54c ${pn} ${scheme}: Hinweis zum Link steht unter der Taste`] = m.notes.some((n) => /^Share unlock link sends only/.test(n.t));
           await pg.screenshot({ path: `${out}/${name}-54c-${pn.split(' ')[0]}-${scheme}.png` });
           c[`54c ${pn} ${scheme}: keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();
@@ -601,6 +606,60 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       }
     }
     if (process.env.PV_ONLY === '54c') throw new Error('PV_ONLY');
+
+    // ---------- Runde 55: Die Karte im Audio-Reiter ist nie leer (Ton lädt, noch keine Zeile fällig; Titelbild hängt oder fehlt) ----------
+    sec('Runde 55: Audio-Karte nie leer, Quadrat mit Symbol solange kein Bild sichtbar ist');
+    {
+      const D55 = { name: '393x793', width: 393, height: 793, device: 'iPhone 14', safeT: 0, safeB: 34, standalone: true };
+      const MEAS55 = () => {
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+        const q = (x) => document.querySelector(x);
+        const card = q('[data-testid=ph-lyrics]'); const slot = q('[data-testid=ph-cover-slot]'); const sym = slot?.querySelector('.ph-art-sym'); const img = q('[data-testid=ph-cover]');
+        const visible = (e) => { if (!e) return false; const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.height > 0 && parseFloat(cs.opacity) > 0; };
+        const inside = card ? [...card.querySelectorAll('*')].filter((e) => visible(e) && !(e.matches('.ph-art::after'))) : [];
+        return { card: R(card), slot: R(slot), slotVis: visible(slot), state: slot?.dataset.state ?? null, symVis: visible(sym), symOp: sym ? parseFloat(getComputedStyle(sym).opacity) : null, imgOp: img ? parseFloat(getComputedStyle(img).opacity) : null, hasImg: !!img,
+          rows: card ? card.querySelectorAll('.ph-row').length : 0, visibleInside: inside.length, art: card?.dataset.art ?? null, idle: card ? card.hasAttribute('data-idle') : null, dir: card?.dataset.dir ?? null, hook: R(q('[data-testid=hook]')), cardOk: !!card && card.getBoundingClientRect().height > 40 };
+      };
+      const dd55 = (x, y) => (x && y ? Math.max(Math.abs(x.t - y.t), Math.abs(x.l - y.l), Math.abs(x.w - y.w), Math.abs(x.h - y.h)) : 999);
+      for (const [pn, base] of [['A', { ...GER, height: 852 }], ['D', D55], ['C', SIZES[1]]]) {
+        for (const scheme of (pn === 'A' ? ['light', 'dark'] : ['dark'])) {
+          const size = { ...base, scheme }; const tag = `55 ${pn} ${scheme}`;
+          const o = await open(type, size, { tab: 'audio', pool: POOL_N }); const pg = o.pg;
+          const diagOf = (id) => pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), id);
+          // Zustand 1: Ton lädt (noch keine Zeile fällig, erste Zeile bei 30 s), Titelbild hängt (Anfrage 5 s zurückgehalten)
+          let release; const t0 = Date.now(); HOLD.p = new Promise((res) => { release = res; setTimeout(res, 5000); });
+          await showMoment(pg, idOf(90)); await pg.waitForTimeout(700);
+          const pre = await pg.evaluate(MEAS55);
+          const preD = await diagOf(idOf(90));
+          console.error(`55 ${pn} ${scheme} Titelbild hängt: Karte ${pre.card && Math.round(pre.card.h)} px, Quadrat ${pre.slot && Math.round(pre.slot.w)}x${pre.slot && Math.round(pre.slot.h)}, Zustand ${pre.state}, Symbol sichtbar ${pre.symVis}, Bild Deckkraft ${pre.imgOp}, Zeilen ${pre.rows}, sichtbare Elemente in der Karte ${pre.visibleInside}, art ${pre.art}, idle ${pre.idle}, rtl ${pre.dir}, Diag ${JSON.stringify(preD)}`);
+          c[`${tag} Titelbild hängt: Quadrat vorhanden, quadratisch, mindestens 72 px`] = !!pre.slot && pre.slotVis && Math.abs(pre.slot.w - pre.slot.h) <= 1 && pre.slot.w >= 72;
+          c[`${tag} Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar`] = pre.symVis && pre.symOp > 0.4 && pre.state === 'wait' && (pre.imgOp === 0);
+          c[`${tag} Titelbild hängt: Karte nicht leer (mindestens ein sichtbares Element, hier Quadrat mit Symbol), keine Zeile fällig`] = pre.visibleInside >= 1 && pre.rows === 0 && pre.idle === true;
+          c[`${tag} Titelbild hängt: Quadrat liegt ganz in der Karte`] = !!pre.slot && !!pre.card && pre.slot.t >= pre.card.t - 0.5 && pre.slot.b <= pre.card.b + 0.5 && pre.slot.l >= pre.card.l - 0.5 && pre.slot.r <= pre.card.r + 0.5;
+          c[`${tag} Titelbild hängt: Diag cover late 600ms, keine Adresse`] = preD.length === 1 && preD[0] === `cover: ${idOf(90)} late 600ms`;
+          await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-1-titelbild-haengt.png` });
+          // Das Bild kommt: blendet in 200 ms darüber ein, nichts springt
+          await pg.waitForTimeout(Math.max(0, 5200 - (Date.now() - t0))); release();
+          await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 6000); await pg.waitForTimeout(300);
+          const post = await pg.evaluate(MEAS55); const postD = await diagOf(idOf(90));
+          console.error(`55 ${pn} ${scheme} Bild gekommen: Zustand ${post.state}, Bild Deckkraft ${post.imgOp}, Symbol sichtbar ${post.symVis}, Verschiebung Quadrat ${dd55(pre.slot, post.slot)} px, Karte ${dd55(pre.card, post.card)} px, Überschrift ${dd55(pre.hook, post.hook)} px, Diag ${JSON.stringify(postD)}`);
+          c[`${tag} Bild gekommen: Bild sichtbar (Deckkraft 1), Symbol danach weg`] = post.state === 'ready' && post.imgOp >= 0.99 && post.symVis === false;
+          c[`${tag} Bild gekommen: Quadrat, Karte und Überschrift springen nicht (0 px)`] = dd55(pre.slot, post.slot) === 0 && dd55(pre.card, post.card) === 0 && dd55(pre.hook, post.hook) === 0;
+          c[`${tag} Bild gekommen: Diag late 600ms und arrived Nms, keine Adresse`] = postD.length === 2 && postD[0] === `cover: ${idOf(90)} late 600ms` && /^cover: \S+ arrived \d+ms$/.test(postD[1]) && !postD.some((x) => /https?:|img\.test|slow90/.test(x));
+          // Zustand 2: keine Titelbild-Adresse
+          await showMoment(pg, idOf(91)); await pg.waitForTimeout(700);
+          const none = await pg.evaluate(MEAS55); const noneD = await diagOf(idOf(91));
+          console.error(`55 ${pn} ${scheme} Adresse fehlt: Karte ${none.card && Math.round(none.card.h)} px, Quadrat ${none.slot && Math.round(none.slot.w)}x${none.slot && Math.round(none.slot.h)}, Zustand ${none.state}, Symbol sichtbar ${none.symVis}, Zeilen ${none.rows}, sichtbare Elemente ${none.visibleInside}, Diag ${JSON.stringify(noneD)}`);
+          c[`${tag} Adresse fehlt: Quadrat mit Symbol da, kein Bild-Element, Karte nicht leer`] = !!none.slot && none.slotVis && Math.abs(none.slot.w - none.slot.h) <= 1 && none.slot.w >= 72 && none.symVis && !none.hasImg && none.visibleInside >= 1 && none.rows === 0;
+          c[`${tag} Adresse fehlt: Diag cover none`] = noneD.length === 1 && noneD[0] === `cover: ${idOf(91)} none`;
+          await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-2-ohne-adresse.png` });
+          c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
+          HOLD.p = null;
+          await o.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '55') throw new Error('PV_ONLY');
 
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');
@@ -1262,7 +1321,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c[`${tag} Moment ohne thumb steht`] = (await info()).id === idOf(41);
       const b = await info();
       r.notes[`${tag} ohne thumb`] = b;
-      c[`${tag} ohne thumb: kein Bild, kein leerer Platz, Karte wie vorher`] = !b.img && b.count === 0 && b.art === null && linesOk(b, false) && b.padTop === '20px';
+      c[`${tag} ohne thumb: kein Bild, Quadrat mit Symbol (Runde 55), Zeilen in der Karte`] = !b.img && b.count === 0 && (b.art === 'top' || b.art === 'fill') && !!b.slot && b.slot.state === 'error' && linesOk(b, false);
       const stepNo = b.hook.step;
       // Latein mit quadratischem Titelbild
       await showMoment(pg, idOf(40));
@@ -1587,14 +1646,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const pg = o.pg; const { info, atLine, linesOk } = H50(pg);
         const diagOf = (id) => pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), id);
         // Runde 51d: Symbol im Fehlerzustand (Kopfhörer aus dem Symbolsatz der App, mittig, Bereichsfarbe, 55 %, 40 px)
-        const symOf = () => pg.evaluate(() => { const s = document.querySelector('[data-testid=ph-cover-slot] .ph-art-sym'); const sl = document.querySelector('[data-testid=ph-cover-slot]'); if (!s || !sl) return null; const b = s.getBoundingClientRect(); const a = sl.getBoundingClientRect(); const probe = document.createElement('i'); probe.style.color = 'var(--ad)'; document.querySelector('.ph-audio').appendChild(probe); const area = getComputedStyle(probe).color; probe.remove(); const cs = getComputedStyle(s); return { w: b.width, h: b.height, op: parseFloat(cs.opacity), dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), colorOk: cs.color === area, paths: s.querySelectorAll('path').length, svg: s.tagName.toLowerCase() === 'svg', aw: a.width, ah: a.height }; });
+        const symOf = () => pg.evaluate(() => { const s = document.querySelector('[data-testid=ph-cover-slot] .ph-art-sym'); const sl = document.querySelector('[data-testid=ph-cover-slot]'); if (!s || !sl) return null; const b = s.getBoundingClientRect(); const a = sl.getBoundingClientRect(); const probe = document.createElement('i'); probe.style.color = 'var(--ad)'; document.querySelector('.ph-audio').appendChild(probe); const area = getComputedStyle(probe).color; probe.remove(); const cs = getComputedStyle(s); return { w: b.width, h: b.height, op: parseFloat(cs.opacity), dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), vis: cs.visibility !== 'hidden', colorOk: cs.color === area, paths: s.querySelectorAll('path').length, svg: s.tagName.toLowerCase() === 'svg', aw: a.width, ah: a.height }; });
         const tag = `${size.name} Titelbild-Platz`;
         // Bezug: Moment ohne Titelbild (kein Quadrat)
         await showMoment(pg, idOf(44));
         await atLine('Dritte');
         const base = await info();
         const baseD = await diagOf(idOf(44));
-        c[`${tag}: ohne thumb Diag cover none, kein Quadrat, kein Bild`] = baseD.length === 1 && baseD[0].endsWith(' none') && !base.slot && !base.img && base.art === null && base.padTop === '20px';
+        c[`${tag}: ohne thumb Diag cover none, Quadrat mit Symbol (Runde 55), kein Bild`] = baseD.length === 1 && baseD[0].endsWith(' none') && !!base.slot && base.slot.vis && base.slot.state === 'error' && !base.img;
         // Verzögertes Bild (Route gehalten, bis wir freigeben): sofort das reservierte Quadrat mit Fläche
         let release; HOLD.p = new Promise((res) => { release = res; });
         await showMoment(pg, idOf(68));
@@ -1606,7 +1665,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const alpha = (col) => { const m = /\/\s*([\d.]+)\s*\)/.exec(col ?? '') ?? /rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(col ?? ''); return m ? parseFloat(m[1]) : /^(rgb|color)\(/.test(col ?? '') ? 1 : null; };
         c[`${tag} vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)`] = !!pre.slot && pre.slot.vis && pre.slot.state === 'wait' && Math.abs(pre.slot.w - pre.slot.h) <= 1 && pre.slot.w >= 72 && pre.art === 'top';
         c[`${tag} vor dem Laden: Fläche in der Bereichsfarbe mit niedriger Deckkraft (Alpha unter 0,3, über 0)`] = !!pre.slot && alpha(pre.slot.bg) > 0 && alpha(pre.slot.bg) < 0.3;
-        c[`${tag} vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)`] = !!pre.img && !pre.img.done && pre.img.op === 0 && preD.length === 1 && preD[0] === `cover: ${idOf(68)} late`;
+        c[`${tag} vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)`] = !!pre.img && !pre.img.done && pre.img.op === 0 && preD.length === 1 && preD[0] === `cover: ${idOf(68)} late 600ms`;
         c[`${tag} vor dem Laden: Zeilen unter dem Quadrat, nichts überlappt`] = !!pre.slot && linesOk({ ...pre, img: pre.slot }, true);
         await pg.screenshot({ path: `${out}/${name}-cover-${size.name}-1-vor-dem-laden.png` });
         release(); HOLD.p = null;
@@ -1616,7 +1675,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await pg.screenshot({ path: `${out}/${name}-cover-${size.name}-2-nach-dem-laden.png` });
         const postD = await diagOf(idOf(68));
         const symPost = await symOf();
-        c[`${tag}: Ladezustand und geladener Zustand zeigen kein Symbol`] = symPre === null && symPost === null;
+        c[`${tag}: Ladezustand zeigt das Symbol (Runde 55), geladener Zustand nicht mehr`] = !!symPre && symPre.vis && !!symPost && symPost.vis === false;
         r.notes[`${tag} nach dem Laden`] = { slot: post.slot, img: post.img ? { op: post.img.op, nw: post.img.nw } : null, cur: post.cur, d: postD };
         c[`${tag} nach dem Laden: Bild sichtbar (Deckkraft 1, naturalWidth über 0), füllt das Quadrat`] = gotImg && !!post.img && post.img.op >= 0.99 && post.img.nw > 0 && !!post.slot && Math.abs(post.img.l - post.slot.l) <= 0.5 && Math.abs(post.img.t - post.slot.t) <= 0.5 && Math.abs(post.img.w - post.slot.w) <= 0.5 && Math.abs(post.img.h - post.slot.h) <= 0.5 && post.slot.state === 'ready';
         if (!(gotImg && !!post.img && post.img.op >= 0.99 && post.img.nw > 0 && !!post.slot && Math.abs(post.img.l - post.slot.l) <= 0.5 && Math.abs(post.img.t - post.slot.t) <= 0.5 && Math.abs(post.img.w - post.slot.w) <= 0.5 && Math.abs(post.img.h - post.slot.h) <= 0.5 && post.slot.state === 'ready')) {
@@ -1626,7 +1685,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const dd = (x, y) => Math.max(Math.abs(x.t - y.t), Math.abs(x.l - y.l), Math.abs(x.w - y.w), Math.abs(x.h - y.h));
         c[`${tag} Lage der aktuellen Zeile vor und nach dem Laden gleich (0 px)`] = !!pre.cur && !!post.cur && pre.cur.text === post.cur.text && dd(pre.cur, post.cur) === 0;
         c[`${tag} Quadrat und Karte vor und nach dem Laden gleich (0 px)`] = !!pre.slot && !!post.slot && dd(pre.slot, post.slot) === 0 && dd(pre.card, post.card) === 0 && dd(pre.hook, post.hook) === 0;
-        c[`${tag} Diag nach dem Laden weiter genau eine Zeile late`] = postD.length === 1 && postD[0] === `cover: ${idOf(68)} late`;
+        c[`${tag} Diag nach dem Laden late 600ms und arrived Nms`] = postD.length === 2 && postD[0] === `cover: ${idOf(68)} late 600ms` && /^cover: \S+ arrived \d+ms$/.test(postD[1]);
         // Fehlerfälle: abgebrochene Route (69) und 1x1 (70): Fläche bleibt, kein Bild-Element, gleiche Lage wie im Wartezustand
         for (const [id, label] of [[69, 'kaputt'], [70, 'durchsichtig 1x1']]) {
           await showMoment(pg, idOf(id));
@@ -2273,7 +2332,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         r.notes[`${tag} Kontrast`] = kont; r.notes[`${tag} Zeilen`] = { cur: a.cur, next: a.next && { t: a.next.t, op: a.next.op }, next2: a.next2 && { op: a.next2.op }, next3: a.next3 && { op: a.next3.op }, out: a.out && { op: a.out.op, t: a.out.t } };
         c[`${tag}: keine vorige Zeile sichtbar (die alte aktuelle Zeile ist ausgeblendet)`] = !a.out || a.out.op === 0;
         c[`${tag}: aktuelle Zeile oben, die nächste direkt darunter (Abstand 12)`] = !!a.next && Math.abs(a.next.t - (a.cur.b + 12)) <= 1.5;
-        c[`${tag}: Cover, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand) oder ohne Cover am oberen Innenrand`] = !a.img || !a.img.vis ? Math.abs(a.cur.t - a.content.t) <= 1 : Math.abs(a.cur.t - a.img.b - 16) <= 1.5;
+        c[`${tag}: Cover oder Quadrat mit Symbol, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand), ohne sichtbares Quadrat am oberen Innenrand`] = (() => { const art = a.img && a.img.vis ? a.img : a.slot && a.slot.vis ? a.slot : null; return !art ? Math.abs(a.cur.t - a.content.t) <= 1 : Math.abs(a.cur.t - art.b - 16) <= 1.5; })();
         c[`${tag}: nächste Zeile Deckkraft 1, weitere Zeilen 0,6, Deckkraft nimmt nach unten nie zu`] = !!a.next && !!a.next2 && !!a.next3 && Math.abs(a.next.op - 1) <= 0.02 && Math.abs(a.next2.op - 0.6) <= 0.02 && a.next3.op <= a.next2.op && a.next2.op < a.next.op;
         c[`${tag}: Kontrast der direkt nächsten Zeile mindestens 4,5 zu 1`] = kont.next >= 4.5;
         c[`${tag}: Kontrast der aktuellen Zeile mindestens 7 zu 1`] = kont.cur >= 7;
@@ -2282,7 +2341,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const i2 = H50(o2.pg);
         await showMoment(o2.pg, idOf(44)); await i2.atLine('Zweite');
         const b = await i2.info();
-        c[`${tag}: ohne Bild beginnt die aktuelle Zeile am oberen Innenrand der Karte`] = !b.img && Math.abs(b.cur.t - b.content.t) <= 1;
+        c[`${tag}: ohne Bild beginnt die aktuelle Zeile unter dem Quadrat mit Symbol (16 px), ohne sichtbares Quadrat am oberen Innenrand`] = !b.img && (b.slot && b.slot.vis ? Math.abs(b.cur.t - b.slot.b - 16) <= 1.5 : Math.abs(b.cur.t - b.content.t) <= 1);
         // Arabisch
         await showMoment(o2.pg, idOf(58)); await o2.pg.evaluate(async () => { await document.fonts.ready; });
         await i2.atLine('هذا سطر تجريبي ثان');

@@ -38,8 +38,8 @@ export function UnlockDevice({ tokenKey }: { tokenKey?: boolean }) {
     }
   };
 
-  // Runde 54c: ein Einfügen genügt auf dem neuen Gerät. Der Link mit Schlüssel und Token wird erst beim Tippen gebaut und nur in die Zwischenablage gelegt (nie in Zustand, DOM, Diag oder Sync).
-  // Schlägt das Kopieren fehl, steht er höchstens 60 s in einem markierten Textfeld (verschwindet auch beim Schließen der Karte).
+  // Runde 54c: ein Einfügen genügt auf dem neuen Gerät. Der Link mit Schlüssel und Token liegt in der Zustandsvariable qrLink, solange die Karte offen ist (nicht im DOM, außer als QR-Code, nicht in Diag oder Sync).
+  // Kopiert wird eine frisch gebaute Fassung. Schlägt das Kopieren fehl, steht sie höchstens 60 s in einem markierten Textfeld (verschwindet auch beim Schließen der Karte).
   const [manual, setManual] = useState<string | null>(null);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
@@ -52,6 +52,7 @@ export function UnlockDevice({ tokenKey }: { tokenKey?: boolean }) {
       setMsg('Full link copied.');
       timers.current.push(window.setTimeout(() => setMsg((m) => (m === 'Full link copied.' ? '' : m)), 3000));
     } catch {
+      setMsg('');
       setManual(full);
       timers.current.push(window.setTimeout(() => setManual(null), 60_000));
     }
@@ -70,8 +71,9 @@ export function UnlockDevice({ tokenKey }: { tokenKey?: boolean }) {
           {qrLink?.includes('&t=') && (
             <>
               <button className={btn} onClick={copyFull} data-testid="copy-full-link">Copy full link</button>
-              <p className="grp-note">Carries your key and sync token. Paste it only into your own devices.</p>
               {manual && (
+                <>
+                <p className="grp-err">Copying failed. Press and hold the link to copy it.</p>
                 <input
                   className="grp-input"
                   data-testid="copy-full-fallback"
@@ -84,10 +86,15 @@ export function UnlockDevice({ tokenKey }: { tokenKey?: boolean }) {
                   onFocus={(e) => e.currentTarget.select()}
                   ref={(el) => el?.select()}
                 />
+                </>
               )}
             </>
           )}
-          <p className="grp-note">Anyone with this link can open your moments. Only send it to your own devices.{qrLink?.includes('&t=') ? ' The QR code also carries your sync token. Only show it to your own devices.' : ''}</p>
+          <p className="grp-note">
+            {qrLink?.includes('&t=')
+              ? 'Share unlock link sends only the key. Copy full link and the QR code also carry your sync token, so use them only on your own devices.'
+              : 'Anyone with this link can open your moments. Only send it to your own devices.'}
+          </p>
         </>
       )}
       {backups && (
