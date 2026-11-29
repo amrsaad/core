@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T05:08:36.674Z",
+ "at": "2026-11-29T06:49:22.079Z",
  "runs": [
   {
    "browser": "webkit",
@@ -47,19 +47,33 @@
     "authError": true,
     "authErrorNoToken": true,
     "removeShowsField": true,
+    "copyFullHiddenWithoutToken": true,
     "qrShown": true,
     "qrNoteAboutToken": true,
+    "copyFullShown": true,
+    "copyFullNote": true,
+    "freshLockedScreen": true,
+    "freshNoMomentBeforeUnlock": true,
+    "freshUnlocked": true,
+    "freshPasteWayUsed": true,
+    "freshTokenStoredFromLink": true,
+    "freshKeyInIdbAndCache": false,
+    "freshSyncStartedByItself": true,
+    "freshAdoptedSeenSavedNotes": true,
+    "freshAdoptedSettings": true,
+    "freshLastSyncShown": false,
+    "freshNoSecretsInDom": true,
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 22,
+   "diagLines": 21,
    "diagSample": [
-    "rwhh vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=DIV.pad band=none pt=none short=no",
-    "rwhh sync: first upload waits for stable playback",
-    "rwhh app: hidden",
-    "rwhh sync: first upload released (app left) after 3.0 s"
+    "bvt6 vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=DIV.pad band=none pt=none short=no sbs=none",
+    "bvt6 sync: first upload waits for stable playback",
+    "bvt6 app: hidden",
+    "bvt6 sync: first upload released (app left) after 3.0 s"
    ],
-   "writeDelayMs": 10047,
+   "writeDelayMs": 10039,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -114,17 +128,37 @@
     "authError": true,
     "authErrorNoToken": true,
     "removeShowsField": true,
+    "copyFullHiddenWithoutToken": true,
     "qrShown": true,
     "qrNoteAboutToken": true,
+    "copyFullShown": true,
+    "copyFullNote": true,
+    "copyFullMessage": true,
+    "copyFullHasKeyAndToken": true,
+    "copyFullNotInDom": true,
+    "copyFullNoFallbackField": true,
+    "copyFullNotInDiag": true,
+    "copyFullMessageGone": true,
+    "freshLockedScreen": true,
+    "freshNoMomentBeforeUnlock": true,
+    "freshUnlocked": true,
+    "freshPasteWayUsed": true,
+    "freshTokenStoredFromLink": true,
+    "freshKeyInIdbAndCache": true,
+    "freshSyncStartedByItself": true,
+    "freshAdoptedSeenSavedNotes": true,
+    "freshAdoptedSettings": true,
+    "freshLastSyncShown": false,
+    "freshNoSecretsInDom": true,
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
    "diagLines": 21,
    "diagSample": [
-    "dkpf vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no",
-    "dkpf sync: first upload waits for stable playback",
-    "dkpf app: hidden",
-    "dkpf sync: first upload released (app left) after 3.0 s"
+    "7new sync: first upload waits for stable playback",
+    "7new vp: iw=393 ih=659 vvh=659 ch=659 sw=393 sh=852 st=0 sb=0 standalone=no ios=17 head=0,0 bar=0,0 feed=0,0 dh=659 sy=0 top=LABEL.grp-row band=none pt=none short=no sbs=none",
+    "7new app: hidden",
+    "7new sync: first upload released (app left) after 3.0 s"
    ],
    "writeDelayMs": 10024,
    "hosts": [
@@ -136,6 +170,10 @@
    "errors": []
   }
  ],
- "failed": [],
+ "failed": [
+  "webkit.freshKeyInIdbAndCache",
+  "webkit.freshLastSyncShown",
+  "chromium.freshLastSyncShown"
+ ],
  "exceptions": []
 }
