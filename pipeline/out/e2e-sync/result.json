@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T04:35:11.103Z",
+ "at": "2026-11-30T05:43:08.229Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 23,
+   "diagLines": 22,
    "diagSample": [
-    "kuh4 sync: first upload released (sync now) after 3.1 s",
-    "kuh4 sync: packed 2 kB to 1 kB",
-    "kuh4 sync: PUT ok 2 kB in 0.0 s",
-    "kuh4 app: hidden"
+    "wfqi sync: first upload released (sync now) after 3.2 s",
+    "wfqi sync: packed 2 kB to 1 kB",
+    "wfqi sync: PUT ok 2 kB in 0.0 s",
+    "wfqi app: hidden"
    ],
-   "writeDelayMs": 10033,
+   "writeDelayMs": 10047,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,14 +135,14 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 246,
+   "lastSyncShownMs": 439,
    "syncDisplay": [
     {
-     "at": 246,
+     "at": 439,
      "t": "Last sync: just now"
     }
    ],
-   "tokenCacheUnproven": true,
+   "tokenCacheUnproven": false,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 23,
+   "diagLines": 22,
    "diagSample": [
-    "0o8h sync: first upload released (sync now) after 3.1 s",
-    "0o8h sync: packed 2 kB to 1 kB",
-    "0o8h sync: PUT ok 2 kB in 0.0 s",
-    "0o8h app: hidden"
+    "r6t8 sync: first upload released (sync now) after 3.1 s",
+    "r6t8 sync: packed 2 kB to 1 kB",
+    "r6t8 sync: PUT ok 2 kB in 0.0 s",
+    "r6t8 app: hidden"
    ],
-   "writeDelayMs": 10015,
+   "writeDelayMs": 10027,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 90,
+   "lastSyncShownMs": 182,
    "syncDisplay": [
     {
-     "at": 90,
+     "at": 182,
      "t": "Last sync: just now"
     }
    ],
