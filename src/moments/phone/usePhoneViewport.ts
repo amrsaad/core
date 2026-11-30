@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { phoneTopClear } from './flags';
-import { edgeClear, iosMajor, makeVpLimiter, phoneShortWindow, phoneViewportLine } from './viewport';
+import { HEAD_TOP_KEY, clampHeadTop, edgeClear, iosMajor, makeVpLimiter, phoneShortWindow, phoneViewportLine } from './viewport';
 
 /**
  * Runde 50: iPhone-App, optionaler Abstand unter der Statusleiste (--ph-clear am Wurzelelement, nur Standalone, siehe viewport.ts und PHONE_TOP_CLEAR_PX in flags.ts).
@@ -35,7 +35,10 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
       short = phoneShortWindow({ standalone: sa, portrait: window.innerHeight >= window.innerWidth, screenH: window.screen.height, innerH: window.innerHeight, safeT: st });
       if (short) root.setAttribute('data-ph-short', '');
       else root.removeAttribute('data-ph-short');
-      const clear = sa ? Math.max(phoneTopClear(), edgeClear(sa, st)) : 0;
+      // Runde 59: vom Nutzer eingestellte Höhe der obersten Bedienzeile (Settings), nur gültige Werte
+      let headTop: number | undefined;
+      try { headTop = clampHeadTop(window.localStorage.getItem(HEAD_TOP_KEY)); } catch { headTop = undefined; }
+      const clear = sa ? Math.max(phoneTopClear(), edgeClear(sa, st, headTop)) : 0;
       root.style.setProperty('--ph-clear', `${clear}px`);
       if (sa && st > 0 && clear > 0) root.setAttribute('data-ph-blur', '');
       else root.removeAttribute('data-ph-blur');
@@ -99,12 +102,14 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
     window.addEventListener('resize', onChange);
     window.addEventListener('orientationchange', onChange);
     window.addEventListener('pageshow', apply);
+    window.addEventListener(HEAD_TOP_KEY, apply);
     return () => {
       dead = true;
       window.clearTimeout(timer);
       window.removeEventListener('resize', onChange);
       window.removeEventListener('orientationchange', onChange);
       window.removeEventListener('pageshow', apply);
+      window.removeEventListener(HEAD_TOP_KEY, apply);
       probe.remove();
       root.removeAttribute('data-ph-short');
       root.style.removeProperty('--ph-clear');

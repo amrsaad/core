@@ -59,9 +59,35 @@ export const EDGE_MIN_PX = 12;
 /** Runde 58b: iOS 27 zeichnet in installierten Web-Apps mit durchscheinender Statusleiste (Sicherheitsrand oben größer 0, Max' Gerät: 59 pt) die obersten rund 105 pt weich (Foto von Max, Reiterleiste verwaschen, die Zeile ab rund 127 pt scharf).
  *  Dort beginnt die oberste Bedienzeile erst bei 112 px ab Bildschirmoberkante (105 pt Weichzeichner plus Luft). Am echten Gerät unbelegt. */
 export const IOS_BLUR_PX = 112;
-export const edgeClear = (standalone: boolean, safeT: number): number => {
+/** Runde 59: Höhe der obersten Bedienzeile einstellbar (Settings, Karte "Header position"), Bereich 60 bis 140 px in Schritten von 4, gespeichert unter HEAD_TOP_KEY. */
+export const HEAD_TOP_MIN_PX = 60;
+export const HEAD_TOP_MAX_PX = 140;
+export const HEAD_TOP_STEP_PX = 4;
+export const HEAD_TOP_KEY = 'core-head-top';
+
+/** Ganze Zahl im Bereich 60 bis 140 oder undefined, wenn n keine endliche Zahl ist (Zeichenketten wie "96" zählen als Zahl, leer und null nicht) */
+export function clampHeadTop(n: unknown): number | undefined {
+  if (n === null || n === undefined || typeof n === 'boolean') return undefined;
+  if (typeof n === 'string' && n.trim() === '') return undefined;
+  if (typeof n !== 'number' && typeof n !== 'string') return undefined;
+  const v = Number(n);
+  if (!Number.isFinite(v)) return undefined;
+  return Math.min(HEAD_TOP_MAX_PX, Math.max(HEAD_TOP_MIN_PX, Math.round(v)));
+}
+
+/** Ein Schritt höher (dir -1) oder tiefer (dir 1), begrenzt auf 60 bis 140 */
+export function stepHeadTop(current: number, dir: -1 | 1): number {
+  return Math.min(HEAD_TOP_MAX_PX, Math.max(HEAD_TOP_MIN_PX, current + dir * HEAD_TOP_STEP_PX));
+}
+
+export const edgeClear = (standalone: boolean, safeT: number, headTop?: number): number => {
   if (!standalone || !Number.isFinite(safeT) || safeT < 0) return 0;
-  if (safeT > 0) return Math.max(0, IOS_BLUR_PX - safeT);
+  if (safeT > 0) {
+    const own = clampHeadTop(headTop);
+    // Eigener Wert: mindestens 1, damit data-ph-blur und damit die Karte in Settings nie entfallen (Sicherheitsrand 62 und Wert 60 ergäben sonst 0, der Nutzer könnte nicht mehr zurückstellen)
+    if (own !== undefined) return Math.max(1, own - safeT);
+    return Math.max(0, IOS_BLUR_PX - safeT);
+  }
   return EDGE_MIN_PX;
 };
 

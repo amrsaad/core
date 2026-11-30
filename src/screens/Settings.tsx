@@ -8,6 +8,7 @@ import { dayKey, isTimeShifted, now } from '../lib/clock';
 import type { CaptionMode } from '../moments/captions';
 import { UnlockDevice } from './UnlockDevice';
 import { SyncCard } from './SyncCard';
+import { HeadTopCard } from './HeadTopCard';
 import { lastDigestLine } from '../moments/digest';
 import type { SyncUi } from '../lib/sync/useSync';
 import { tapStats, TAP_TARGET_MS, type TapSample } from '../moments/actions';
@@ -171,6 +172,7 @@ export function Settings({ state, update, replace, moments, skipped = 0, sync }:
 
         <span className="grp-label">Sync and devices</span>
         <SyncCard sync={sync} />
+        <HeadTopCard />
         <p className="grp-foot" data-testid="digest-line">{lastDigestLine(state.digestLatest, state.digestTaps)}</p>
         <UnlockDevice tokenKey={sync.status.hasToken} />
 

@@ -81,7 +81,7 @@ describe('Abstand oben', () => {
   });
 });
 
-import { edgeClear } from '../src/moments/phone/viewport';
+import { clampHeadTop, edgeClear, stepHeadTop } from '../src/moments/phone/viewport';
 describe('edgeClear (Runde 54)', () => {
   it('Standalone mit Sicherheitsrand 0 oder klein: auf 12 px auffüllen, sonst 0', () => {
     expect(edgeClear(true, 0)).toBe(12);
@@ -92,5 +92,34 @@ describe('edgeClear (Runde 54)', () => {
     expect(edgeClear(true, 130)).toBe(0);
     expect(edgeClear(false, 0)).toBe(0);
     expect(edgeClear(true, NaN)).toBe(0);
+  });
+});
+
+describe('Runde 59: einstellbare Kopfhöhe', () => {
+  it('clampHeadTop: Grenzen, Runden, Zeichenketten, ungültig', () => {
+    expect(clampHeadTop(60)).toBe(60);
+    expect(clampHeadTop(140)).toBe(140);
+    expect(clampHeadTop(59)).toBe(60);
+    expect(clampHeadTop(141)).toBe(140);
+    expect(clampHeadTop('96')).toBe(96);
+    expect(clampHeadTop(97.6)).toBe(98);
+    expect(clampHeadTop(NaN)).toBeUndefined();
+    expect(clampHeadTop(null)).toBeUndefined();
+    expect(clampHeadTop('')).toBeUndefined();
+  });
+  it('stepHeadTop: 4 px je Schritt, begrenzt', () => {
+    expect(stepHeadTop(112, -1)).toBe(108);
+    expect(stepHeadTop(60, -1)).toBe(60);
+    expect(stepHeadTop(140, 1)).toBe(140);
+  });
+  it('edgeClear mit drittem Argument', () => {
+    expect(edgeClear(true, 59, 96)).toBe(37);
+    expect(edgeClear(true, 59, undefined)).toBe(53);
+    expect(edgeClear(true, 0, 96)).toBe(12);
+    // Sicherheitsrand größer als der eigene Wert: nie 0, sonst verschwindet die Karte in Settings
+    expect(edgeClear(true, 62, 60)).toBe(1);
+    expect(edgeClear(true, 59, 60)).toBe(1);
+    expect(edgeClear(true, 59, -5)).toBe(1);
+    expect(edgeClear(false, 59, 96)).toBe(0);
   });
 });

@@ -956,6 +956,72 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     }
     if (process.env.PV_ONLY === '58b') throw new Error('PV_ONLY');
 
+    // ---------- Runde 59: Höhe der obersten Bedienzeile in Settings einstellbar (Karte "Header position", 4-px-Schritte, gespeichert) ----------
+    sec('Runde 59: Kopfhöhe einstellbar (Settings, Profil A installiert) und Karte nicht installiert nicht im DOM');
+    {
+      const A59 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34, standalone: true, scheme: 'dark' };
+      const N59 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34, scheme: 'dark' };
+      const tabsTop = (pg) => pg.evaluate(() => { const e = document.querySelector('.ph-tabs'); const b = e?.getBoundingClientRect(); return b && b.height > 0 ? b.top : null; });
+      const setHeadTop = (pg) => pg.evaluate(() => { const e = document.querySelector('.scr-title'); const b = e?.getBoundingClientRect(); return b ? b.top : null; });
+      const clearOf = (pg) => pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ph-clear').trim());
+      const valOf = (pg) => pg.evaluate(() => document.querySelector('[data-testid=head-top-value]')?.textContent ?? null);
+      const openSet = async (pg) => { await E(pg, 'today').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pg.waitForTimeout(400); await pg.evaluate(() => { const e = document.querySelector('.scr'); if (e) e.scrollTop = 0; }); };
+      const o = await open(type, A59, { tab: null, pool: POOL }); const pg = o.pg;
+      await pg.waitForTimeout(400);
+      try {
+        // (a) Karte sichtbar, Startwert 112
+        await openSet(pg);
+        const card = await E(pg, 'head-top-card').count();
+        const v0 = await valOf(pg);
+        const h0 = await setHeadTop(pg);
+        console.error(`59 a: Karte ${card}, Wert "${v0}", Settings-Titel bei ${h0}`);
+        c['59 a: Karte "Header position" in Settings sichtbar, Wert "Top edge at 112 px"'] = card === 1 && v0 === 'Top edge at 112 px';
+        // (b) zweimal Higher
+        await E(pg, 'head-top-up').scrollIntoViewIfNeeded();
+        await E(pg, 'head-top-up').click(); await E(pg, 'head-top-up').click(); await pg.waitForTimeout(300);
+        await pg.evaluate(() => { const e = document.querySelector('.scr'); if (e) e.scrollTop = 0; }); await pg.waitForTimeout(200);
+        const v1 = await valOf(pg); const cl1 = await clearOf(pg); const h1 = await setHeadTop(pg);
+        console.error(`59 b: Wert "${v1}", --ph-clear ${cl1}, Settings-Titel vorher ${h0} nachher ${h1}, Differenz ${h0 !== null && h1 !== null ? (h0 - h1).toFixed(2) : 'none'}`);
+        c['59 b: zwei Tipps auf Higher: Wert 104, --ph-clear 45px'] = v1 === 'Top edge at 104 px' && cl1 === '45px';
+        c['59 b: Oberkante der Settings-Kopfzeile 8 px höher'] = h0 !== null && h1 !== null && Math.abs((h0 - h1) - 8) <= 0.5;
+        // (c) Feed: Reiterleiste bei 104
+        await pg.locator('nav [aria-label=Feed]').click();
+        await waitFor(pg, () => !!document.querySelector('.ph-tabs'), undefined, 3000); await pg.waitForTimeout(400);
+        const t1 = await tabsTop(pg);
+        console.error(`59 c: Reiterleiste im Feed bei ${t1 === null ? 'none' : t1.toFixed(2)}`);
+        c['59 c: Feed: Oberkante der Reiterleiste bei 104'] = t1 !== null && Math.abs(t1 - 104) <= 0.5;
+        // (d) Neuladen: 104 bleibt
+        await pg.reload();
+        await waitFor(pg, () => !!document.querySelector('.ph-tabs'), undefined, 9000); await pg.waitForTimeout(800);
+        const t2 = await tabsTop(pg);
+        await openSet(pg);
+        const v2 = await valOf(pg);
+        console.error(`59 d: nach Neuladen Reiterleiste bei ${t2 === null ? 'none' : t2.toFixed(2)}, Karte "${v2}"`);
+        c['59 d: nach Neuladen Reiterleiste bei 104 und Karte zeigt 104'] = t2 !== null && Math.abs(t2 - 104) <= 0.5 && v2 === 'Top edge at 104 px';
+        // (e) zweimal Lower: 112, Eintrag entfernen
+        await E(pg, 'head-top-down').scrollIntoViewIfNeeded();
+        await E(pg, 'head-top-down').click(); await E(pg, 'head-top-down').click(); await pg.waitForTimeout(300);
+        const v3 = await valOf(pg); const cl3 = await clearOf(pg);
+        await pg.evaluate(() => { try { localStorage.removeItem('core-head-top'); } catch {} });
+        console.error(`59 e: Wert "${v3}", --ph-clear ${cl3}`);
+        c['59 e: zwei Tipps auf Lower stellen 112 wieder her (--ph-clear 53px)'] = v3 === 'Top edge at 112 px' && cl3 === '53px';
+        c['59 a-e: keine Seitenfehler'] = o.errors.length === 0;
+      } finally {
+        await o.browser.close();
+      }
+      // (f) nicht installiert: kein data-ph-blur, Karte nicht im DOM
+      {
+        const o2 = await open(type, N59, { tab: null, pool: POOL }); const pg2 = o2.pg;
+        await pg2.waitForTimeout(400);
+        await E(pg2, 'today').click(); await waitFor(pg2, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pg2.waitForTimeout(300);
+        const n = await E(pg2, 'head-top-card').count(); const blur = await pg2.evaluate(() => document.documentElement.hasAttribute('data-ph-blur'));
+        console.error(`59 f: nicht installiert: Karten im DOM ${n}, data-ph-blur ${blur}`);
+        c['59 f: nicht installiert: Karte nicht im DOM, kein data-ph-blur'] = n === 0 && !blur;
+        await o2.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '59') throw new Error('PV_ONLY');
+
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');
     {
