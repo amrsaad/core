@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-11-30",
+ "records": [
+  {
+   "sourceId": "wiki:de:Aberkiosinschrift",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Aberkiosinschrift",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/11/30",
+    "status": 200
+   },
+   "title": "Aberkiosinschrift",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Als Aberkiosinschrift wird eine 22-zeilige, in altgriechischer Sprache verfasste Grabinschrift aus Hieropolis in Phrygien bezeichnet. Sie befand sich auf dem Grab des christlichen Klerikers Aberkios, der vermutlich Bischof von Hieropolis war und um 200 n. Chr. starb. Dem Schlussteil der Inschrift zufolge wurde sie von Aberkios selbst noch zu Lebzeiten verfasst. Der vollständige Text ist nur als Abschrift in einer spätantiken Heiligenvita überliefert. Im 19. Jahrhundert wurden auch Fragmente des originalen Grabsteins aus der Zeit gefunden, sodass sich die spätere Überlieferung des Textes überprüfen und bestätigen lässt. Die Aberkiosinschrift ist ein wichtiges Zeugnis des frühen Christentums und von großer religionshistorischer Bedeutung."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-11-30T04:27:26.474Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Aberkiosinschrift": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Siegfried Haag",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Siegfried_Haag",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/11/30",
+    "status": 200
+   },
+   "title": "Siegfried Haag",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Siegfried Gottlieb Haag ist ein ehemaliger deutscher linksextremistischer Terrorist der Roten Armee Fraktion (RAF). Der Rechtsanwalt von Andreas Baader war eine Führungsperson der zweiten Generation der RAF und von 1976 bis 1987 inhaftiert."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-11-30T04:27:26.474Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Siegfried_Haag": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Wädenswil-Einsiedeln-Bahn",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/W%C3%A4denswil-Einsiedeln-Bahn",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/11/30",
+    "status": 200
+   },
+   "title": "Wädenswil-Einsiedeln-Bahn",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Wädenswil-Einsiedeln-Bahn (WE) war eine 1870 gegründete Eisenbahngesellschaft in der Schweiz. Sie war Eigentümerin und Betreiberin der heute noch bestehenden Bahnstrecke Wädenswil–Einsiedeln im Kanton Schwyz. Die Gesellschaft ging 1890 in den Besitz der neugegründeten Schweizerischen Südostbahn über."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-11-30T04:27:26.474Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/W%C3%A4denswil-Einsiedeln-Bahn": 200
+   }
+  }
+ ]
+}

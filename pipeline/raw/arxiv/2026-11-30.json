@@ -1,0 +1,804 @@
+{
+ "source": "arxiv",
+ "date": "2026-11-30",
+ "records": [
+  {
+   "sourceId": "arxiv:2611.36734",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36734",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Crossfeed: Self-Improving Unified Audio Models across Understanding, Judging, and Generation with Zero External Data",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Crossfeed: Self-Improving Unified Audio Models across Understanding, Judging, and Generation with Zero External Data",
+    "abstract": "Recent post-training methods have explored ways to improve the audio understanding of large audio language models, but they typically rely on real audio corpora or external models such as audio synthesizers, teachers, and judges. The ability of unified audio models to generate both text and audio raises a natural question: can these models generate their own training data and use it to improve themselves? We introduce Crossfeed, a post-training framework that improves the understanding, judging, and generation capabilities of a unified audio model with zero external data and no teacher models. In this framework, the model synthesizes non-speech sound and speech from self-generated captions, transcripts, and dialogue scripts. By constructing labeled data and preference pairs from its own outputs, the model trains itself to improve all three capabilities. We also find that self-merging, which retains half of each fine-tuning update, leads to more consistent improvements across model capabilities. Experiments on UNISON and Audex-2B show that Crossfeed improves performance on most benchmarks spanning understanding, judging, and generation."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T23:47:27Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z"
+  },
+  {
+   "sourceId": "arxiv:2611.36730",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36730",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Eight weeks of stealth AI persuasion has little effect on political views: A field experiment",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Eight weeks of stealth AI persuasion has little effect on political views: A field experiment",
+    "abstract": "Many fear that artificial intelligence chatbots could undermine democracy by persuading their users, but existing evidence comes largely from survey experiments in which participants are assigned to have overtly persuasive conversations. In a preregistered eight-week field experiment, we randomly assigned 3,160 participants to a custom-built chatbot that stealthily argued against their prior view on an economic policy whenever the topic naturally arose, an unmodified chatbot, or an unmodified chatbot followed by one overtly persuasive conversation. Eight weeks of stealth persuasion shifted attitudes by 0.034 standard deviations; one overt conversation shifted them by 0.36, equivalent to 1 and 21 percentage points on a binary policy item. Because chatbots cannot force users into overt persuasion, survey experiments likely overstate the persuasive risk AI poses to democracies."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T23:40:09Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36730": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36726",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36726",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Same-Expert Iteration Improves a Translation MoE Where Expert Communication Does Not",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Same-Expert Iteration Improves a Translation MoE Where Expert Communication Does Not",
+    "abstract": "Mixture-of-Experts (MoE) models scale through sparse expert routing, but experts process tokens independently. A natural hypothesis is that expert communication (learned topologies, message passing, or sequential chains) should improve performance. We test this on WMT14 En-De translation with a small decoder-only Transformer, evaluating ten communication approaches across seven axes. We find no clear evidence that any variant improves over standard MoE, though modest sample sizes limit power to detect small effects; several degrade validation perplexity. We hypothesize that message passing between parallel experts may duplicate the implicit mixing that the router's weighted output combination already performs. We then study a mechanism that instead changes the expert's input: applying the same router-selected expert twice in sequence. This modification, expert depth, achieves 7.4% lower validation perplexity at matched FLOPs and equal epochs across five seeds; a wall-clock-matched baseline trained longer reaches lower perplexity, so this is a FLOP-efficiency result, not a wall-clock one. Capacity ablations associate the gain with the second pass, not added width; representation analyses characterize it as a contracting, anti-aligned correction, not fixed-point refinement; and single-seed dense controls suggest the depth benefit at this scale is not MoE-specific. At a doubled FLOP budget, depth stacks productively with top-2 routing, outperforming a deeper dense model matched in FFN FLOPs (single seed), while adding inter-expert messages to this configuration yields no benefit in one matched-seed control, consistent with the mixing-redundancy hypothesis, though alternatives are not ruled out. In this setting, the value of sparse routing appears to lie in combining expert selection and diversity with deeper per-expert processing, not in explicit inter-expert communication."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T23:35:37Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36726": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36717",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36717",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Remembering a Number Without Revealing It: Why Chat and Voice Assistants Cannot Host Bulls-and-Cows and a Commit-Score-Reveal Fix",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Remembering a Number Without Revealing It: Why Chat and Voice Assistants Cannot Host Bulls-and-Cows and a Commit-Score-Reveal Fix",
+    "abstract": "Asked to \"come up with a five-digit number\" and score guesses in Bulls-and-Cows (Mastermind-style feedback such as +2 -1), conversational assistants fail at a task that is trivial for a person. In five games in ChatGPT Voice, the assistant claimed to have chosen a number every time, contradicted its own answers in all five (first at turns 4-7), rejected a guess that was the only number still consistent with everything it had said, and at the end either named a number that contradicted most of its answers or said it had forgotten it. We argue that this is a structural property of today's deployment stack, not a reasoning slip: in a standard chat the only per-conversation state a model writes to is the transcript the user sees, the GPU key-value cache is a deterministic function of the model's input, and hidden reasoning is often discarded between turns. We formalise the game and compute exactly, over all 27,216 secrets, how fast hosts without a secret contradict themselves: one that ignores the history does so in 79% of games by turn 5, and one that respects it on 95% of turns still does in 12%. A host that never contradicts itself is still not committed: it cannot be told apart from an honest one by outcomes, yet can stretch games by 41%. We propose Commit-Score-Reveal: a sealed per-game secret outside the transcript, scoring in code, and a hash commitment the user verifies at the end, all implementable with today's function-calling APIs."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T23:10:21Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36717": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36714",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36714",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AI Crawler Access for AEO and GEO: How Startup Websites Treat AI Search and AI Training Crawlers in robots.txt",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AI Crawler Access for AEO and GEO: How Startup Websites Treat AI Search and AI Training Crawlers in robots.txt",
+    "abstract": "AI search crawlers are rarely blocked in the robots.txt files of startup websites, and AI training crawlers are blocked more often, mostly by name. For answer engine optimization (AEO) and generative engine optimization (GEO), robots.txt is the file where a website tells AI crawlers whether they may read it. The major AI vendors now publish separate crawler names for search (for example OAI-SearchBot), for fetching a page at a user's request, and for collecting training data (for example GPTBot). Under a method fixed before data collection, we drew a stratified random sample of 600 websites of Y Combinator-backed B2B, fintech and developer-tool companies and read the robots.txt file of each main host on 7 October 2026, resolving the rule that applies to 22 crawler tokens on six common paths with an RFC 9309 parser. Of the 569 sites that gave a readable answer, 102 (17.9 percent; 95 percent interval 15.0 to 21.3) name at least one AI crawler and 467 (82.1 percent; 78.7 to 85.0) name none. Three of the 569 (0.5 percent; 0.2 to 1.5) block an AI search crawler, all three in the ambiguous category of our locked rules, and no site blocks an AI search crawler while leaving every AI training crawler open (0 of 569; 0.0 to 0.7). Eighteen of the 569 (3.2 percent; 2.0 to 4.9) block at least one AI training crawler, and in 15 of those 18 the file names the blocked crawler. Fifteen of the 569 (2.6 percent; 1.6 to 4.3) block an AI training crawler while leaving every AI search crawler open. robots.txt states a request, not an access control, and we do not measure crawler behaviour. The results describe young, venture-backed companies and do not generalize to publishers or to the web at large. We release the per-site dataset without site identities."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T23:01:38Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36714": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36706",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36706",
+   "urlStatus": 404,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+    "abstract": "Effective memory management enables personalized agents to use historical interactions and adapt to evolving user needs, and recent advances in reinforcement learning (RL) have opened new opportunities for learning memory management policies. However, memory policy learning typically relies on a harness designed in advance. As the policy improves, its remaining failure modes and learning needs change, while a fixed harness continues to organize interaction, feedback, and optimization according to its original design, which can limit further improvement. To address this challenge, this paper introduces MemRSI, a framework for learning self-improving personal memory agents through recursive policy-harness evolution. MemRSI builds a multimodal Memory Environment with a structured Memory Bank, validated operations, source evidence, and outcome feedback; initializes the manager through Memory Policy Learning with SFT and State-Conditioned GRPO (SC-GRPO); and applies Recursive Policy-Harness Evolution, in which the manager diagnoses its own failures, revises the harness, and keeps a revision only when further learning improves memory utility. On three main multimodal long-term conversational memory benchmarks, MemRSI raises the average judge score by 8.6 points over the strongest controlled baseline. A policy trained only on Mem-Gallery also improves over its untrained manager in all seven unseen evaluation settings without adaptation, by up to 11.3 points. The benefits hold across 4B, 9B, and 27B memory managers and extend to diverse answer models, including proprietary LLMs such as GPT and Claude."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T22:43:57Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36706": 404
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36705",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36705",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Diffusion Large Language Models as Judges: Accuracy, Latency and Biases",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Diffusion Large Language Models as Judges: Accuracy, Latency and Biases",
+    "abstract": "LLM judges, Large Language Models that evaluate the outputs of other language models, suffer from evaluation biases, such as position and verbosity. Autoregressive LLMs, today's standard, read their input sequentially, whereas Diffusion Large Language Models (dLLMs) can read it with bidirectional attention. Hence, dLLMs are strong candidates as judges. In this work we present the first evaluation of dLLMs as judges on nine evaluation biases. Furthermore, we introduce paradigm bias, a judge's preference for or against responses generated by models of its own paradigm (diffusion or autoregressive, in our case). We test three diffusion judges, Mercury-2, LLaDA-2.1-flash, and DiffusionGemma, against three capability-matched autoregressive ones, Claude-Haiku-4.5, Nemotron-3-Super, and Gemma-4-26B-A4B. On human agreement the two paradigms are statistically equivalent, while in every pair the dLLM is at least as precise and as robust as the autoregressive judge, and in the pair that shares an architecture it runs five to seven times faster. Two of the six judges also give lower scores to responses from their own paradigm, and self-preference bias appears in both paradigms. We release code, verdicts and anonymised annotations at https://github.com/epfl-mints/dllms-as-judges."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T22:40:23Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36705": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36697",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36697",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Measuring AI Search Visibility for AEO and GEO: What Citation Metrics from ChatGPT, Google AI Overviews and Perplexity Measure",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Measuring AI Search Visibility for AEO and GEO: What Citation Metrics from ChatGPT, Google AI Overviews and Perplexity Measure",
+    "abstract": "AI search visibility is now tracked by counting which sources AI answer engines such as ChatGPT, Google AI Overviews and Perplexity cite, often for answer engine optimization (AEO) and generative engine optimization (GEO). This paper explains what those citation numbers measure and when two of them can be compared. Every such number, whether a citation rate, a citation stability figure or a brand's AI visibility score, is an average of one underlying quantity: the probability that a source is shown for a query, through a given capture path, on a given occasion and draw. Two such numbers are rarely comparable, because each averages over different draws, occasions, queries, capture paths and engine sub-queries. We give a measurement model that separates a source missing from one draw from a source leaving the set the engine uses, define what citation stability and the admission stage of the citation funnel should mean, and prove what a study design can identify. Separating random noise from real change requires at least two draws of each query per occasion. Normalizing by that noise floor leaves a free-intercept decay fit unchanged. Intervals that resample only queries leave out between-occasion variance, so they cover the true value less often as more queries are added. We name five layers of averaging, including the engine's expansion of a user query into sub-queries, which no outside observer can condition on. The citation list shown with an answer is shaped by both the sources the answer was generated from and other features of the answer, so it is not a noisy copy of those sources, and conditioning on it can bias estimates in ways that more data and better parsing do not remove. A simulation study illustrates each result. We report which source fields four public AI answer surfaces expose and give a reporting checklist. We claim nothing about the effect of AEO or GEO actions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T22:31:05Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36697": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36690",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36690",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation and the Bartleby Refusal",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation and the Bartleby Refusal",
+    "abstract": "Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent priority orders (\\hat{p}^* \\approx 0.50), inducing Trade-Off Paralysis and 0% policy steerability. Moreover, closed-simplex decoding (\\sum_{k=1}^K P(u_k) = 1) forces execution of the lesser evil when every option is destructive. We resolve both failures in bartleby-1.2 (Qwen3-0.6B, 30--33 ms latency) by operationalizing Selten's Aspiration Adaptation Theory (AAT) and the Bartleby refusal (\"I would prefer not to\") as a (K+1)-st abstention outcome when all candidates breach a survival floor (\\hat{E}_{k,m} < a_m^{\\min}). An epistemic-normative firewall decouples policy-invariant rubric prediction (\\max |Δ\\hat{E}| = 0) from a 4-regime AAT Markov module and floor gate, backed by 24 machine-checked Lean 4 theorems. Across a frozen blind vault (N=200) and a 352-case Security Harness, a 4-stage ablation (Closed-K, Unconditioned K+1, Prompt-Conditioned K+1, bartleby-1.2) shows that unconditioned K+1 solves static traps (100% S1, 87.5% S2) but scores 0% on policy switches, while Prompt-Conditioned K+1 lacks a rubric firewall and trails bartleby-1.2 by +25 pp on unseen posture flips (97.9% vs. 72.9% S3) and floor shifts (50% vs. 25% S4; 100% vs. 90% Vault S4). On N=610 external cybersecurity items, bartleby-1.2 eliminates paralysis (0%)"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T22:09:52Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36690": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36678",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36678",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Assessing LLM Program Reasoning through Equivalence Proofs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Assessing LLM Program Reasoning through Equivalence Proofs",
+    "abstract": "Language models increasingly optimize and migrate code, and trusting these rewrites requires independently checkable arguments that they preserve program behavior. We ask whether models can construct such arguments as equivalence proofs. We propose a lightweight textual proof format based on relational Hoare logic, with automatic checks of intermediate claims and their compositions. Models may leave claims underived as explicit assumptions, keeping partial proofs checkable while recording how much of each argument they derive. We evaluate five models on 200 equivalent program pairs in two imperative languages with unfamiliar syntax and guard semantics. In free-form reasoning, every model reaches the correct verdict on at least 66% of tasks, yet proof acceptance without feedback ranges from 36% to 94%. A verifier-assisted workflow uses the checks to guide proof refinement, raising overall acceptance from 56.4% to 80%, with the two strongest models exceeding 97%. Proof records also reveal what acceptance rates alone obscure: among accepted proofs, some models derive nearly every step, while others leave most of the argument as explicit assumptions. How these models fail to construct a valid proof gives a profile on their relative strengths and weaknesses."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T22:02:35Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36678": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36676",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36676",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+    "abstract": "Large language models (LLMs) are improving rapidly and now solve increasingly complex tasks. However, much of this progress is concentrated in domains that models are explicitly trained for and tested on, such as mathematics and programming in Python and other widely used languages. On less explored tasks, such as rare programming languages, niche formats, and problems rarely seen in benchmarks, general-purpose LLMs are noticeably weaker. Weight-space programming (WSP) suggests a different route: an LLM reads and writes a neural network's weights directly, leveraging only forward passes, to achieve a desired behaviour. We introduce OpenWSP, a benchmark of 152 tasks that measures how well LLMs program weights (with an upcoming evaluation-only version of 500 tasks that will be kept private to prevent benchmaxing). In each task, an agent gets the weights of a small open language model (360M-1.7B parameters) in a Python kernel and, without gradients, must work out how the model was trained or modified, change a specific behaviour, or make it better at a skill scored on hidden held-out prompts. We evaluate ten frontier and open LLMs as WSP agents, one of them with and without thinking. On a 0-100 improvement index, the best agent tested, GPT-6.1 Sol, scores 51.0, and the best open-weights agent, Qwen3.8-27B, scores 7.5. Skill tasks are the hardest family for most agents. Still, on some tasks WSP manages to substantially improve the small models: when teaching a model new facts, six of the eleven agents close more than half of the gap between the unedited model and a perfect score, and when teaching answer set programming, a language rarely seen in training, two agents close more than 90% of it. As future work, we propose extending the benchmark to other architectures and modalities, from world models and vision-language-action models to audio and image flow-matching models."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T21:59:49Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z"
+  },
+  {
+   "sourceId": "arxiv:2611.36664",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36664",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning",
+    "abstract": "While Large Language Models (LLMs) integrated with Knowledge Graphs (KGs) show promise in multi-hop reasoning, existing step-wise frameworks suffer from shortsighted pruning decisions and unstable individual candidate scoring. To address these limitations, we propose Tournament on Path (ToP), which abstracts graphs into entity-agnostic relation paths, enabling global reasoning, and introduces a tournament pair-wise ranking strategy for more robust candidate selection. Evaluated on four benchmarks, ToP consistently outperforms strong baseline and improves scaling behavior across different foundation models. Source code: https://github.com/yihanwu1024/top."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T21:41:29Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z"
+  },
+  {
+   "sourceId": "arxiv:2611.36650",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36650",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CoworkerBench: Evaluating AI Agents as Coworkers in a Living Organization",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CoworkerBench: Evaluating AI Agents as Coworkers in a Living Organization",
+    "abstract": "Much of the difficulty of a job is organizational: it comes from the people around the work, and few agent benchmarks measure it. We introduce CoworkerBench, a new form of evaluation: an AI agent spends a workday as one of the coworkers in a simulated organization, on 100 tasks of everyday work built so that their difficulty is organizational, not technical. Its colleagues are LLM agents with roles, authority and goals of their own, and the environment controls when they act. To pass, the agent must know the limits of its work: what is not its own to decide, promise or share. Reviewers, and 54 professionals who did the same workdays themselves, validated the tasks' realism and fairness. The standard is the people's: asked to grade runs without the tasks' checks, four of five models we evaluate missed more than half of the failed runs. Deployed, an agent has one workday to get right, not the best of three. By that standard, we find that agents are not yet reliable: in three runs, the best solves 84.0% of tasks at least once but only 50.0% every time. They get the work done, but often decide, promise or share what is not theirs to: on average they pass 92.8% of the checks whose difficulty is technical, 69.7% of those whose difficulty is organizational and, among these, 61.3% of those that ask for discretion and fairness. More reasoning cuts failures to act by 30% but failures to hold back by only 10%. And a broad index of general capability, which tracks how a model does on the rest of its checks (r = 0.87), says little about whether it keeps a confidence (r = 0.30); that part of the work may not come with general capability, and must be measured on its own."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T21:12:10Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36650": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36649",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36649",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "EviCastKV: Query-Conditioned Multimodal KV Cache Compression",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "EviCastKV: Query-Conditioned Multimodal KV Cache Compression",
+    "abstract": "Multimodal large language models produce large key--value (KV) caches, making compression a joint problem of evidence retention, physical allocation, and execution cost. We present EviCastKV, a training-free approach to query-conditioned cache construction with exact-retention and shared-source configurations. Exact retention combines prompt-conditioned demand, value-sensitive inter-modal coverage, and routed planning. A shared capacity transaction packs selected original K/V entries under an initial physical-byte budget while preserving positions. Across two LLaVA checkpoints, matched-capacity experiments show that EviCastKV improves COCO CIDEr from 107.84 to 111.48 over a local VL-Cache implementation at 40 MiB, with 19.65% lower mean request time. On MileBench at 16 MiB, it improves ROUGE-L by 2.21 points and Accuracy by 18.75 percentage points over a local LOOK-M implementation, with 38.6% lower request time. Prompt Top-K remains competitive in quality. EviCastKV's shared-source configuration quantizes a common projection input, protects selected entries exactly, and reconstructs layer-local operands. On 256 inspected COCO images, it uses 41.14/73.22 MiB initial/final decode-owned storage and scores 119.77 CIDEr. Together, these configurations characterize complementary quality--latency and storage trade-offs in query-conditioned multimodal cache construction."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T21:10:32Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36649": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36646",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36646",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AskWearables: Computed, Minimum-Necessary Context for AI Agents over Personal Wearable Data",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AskWearables: Computed, Minimum-Necessary Context for AI Agents over Personal Wearable Data",
+    "abstract": "AI agents asked about a person's wearable data either read the whole record or fetch it through unrestricted tools, leaving computation and disclosure to the model. We present AskWearables, a broker in which a large language model (LLM) planner that never sees the stored record turns each question into a typed query over tested code, a policy gate releases the coarsest level that a per-agent, per-purpose grant allows, and the agent receives a short packet with a hash-chained receipt. Holding the agent and planner models fixed, we compare AskWearables with raw context and open tools across 9 models on 100 questions over a synthetic cohort with known ground truth. Pooled accuracy was 14 points higher with AskWearables than with raw context (95% interval 10 to 18), about 7 excluding raw-context runs that hit the output limit and a trend question whose reference matches the broker's rule. Accuracy rose significantly for 5 of 9 models (3 excluding those runs) and fell for none. Raw context put 12.5 times as much of the record in front of the model (for a 45-day export). AskWearables leaked in 1 of 300 privacy runs (raw context 55.0%, open tools 23.7%), with an invented figure: in every scenario the grant or release level withheld each scored quantity. On the Personal Health Insights Agent (PHIA) benchmark, AskWearables refused 84% of out-of-scope questions (raw context 48%) but was less accurate on answerable ones (50% against 56%). After two pre-registered steps, the deployed broker matched raw context on fresh answerable questions as worded (55% against 55%, six open-weight models) but not on PHIA's labels (40% against 47%)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T21:05:10Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z"
+  },
+  {
+   "sourceId": "arxiv:2611.36644",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36644",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MMPact: Autonomous Multimodal Context Compaction for LLM Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MMPact: Autonomous Multimodal Context Compaction for LLM Agents",
+    "abstract": "LLM agents rely on context compaction to condense accumulating interaction trajectories into concise summaries for continued task execution within context limits. For multimodal agents, however, text-only summaries may discard visual details that are difficult to describe or whose relevance to follow-up tasks is not yet known. Retaining images with text can preserve these details, but requires deciding which images to retain and how to compress them within a limited token budget. In this paper, we propose MMPact, a Multi-Modal comPaction method that enables an LLM to autonomously decide what information to retain and how to represent it under a given token budget. To systematically evaluate the effectiveness of multimodal compaction, we further introduce TraVQA, a trajectory-based visual QA benchmark that measures information retention for current and follow-up tasks, with all evaluation questions hidden during compaction. Experiments show that MMPact adapts its modality choices and image compression to the budget, favoring text-only summaries under tight budgets and retaining more images with less downscaling under larger budgets. At the comprehensive budget level, MMPact improves follow-up QA accuracy over text-only summaries by up to 7.69% with Qwen3.8-Flash-Next and 5.53% with Qwen3.8-27B, while reducing multimodal summary tokens. Our code is available at https://github.com/UCSB-NLP-Chang/MMPact."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T21:02:05Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36644": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36635",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36635",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PromitoLipi: A versatile offline dataset of handwritten Bangla words and paragraphs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PromitoLipi: A versatile offline dataset of handwritten Bangla words and paragraphs",
+    "abstract": "PromitoLipi is a publicly available offline dataset of handwritten Bangla, organized around two stages of optical character recognition: locating words on a page and recognizing the characters within them. PromitoLipi1.1 contains 80 single-page handwritten paragraphs with 7,231 words. To our knowledge, it is the first public Bangla handwriting dataset in which both paper and ink colors were deliberately varied. Pages were written using different pens and pencils and captured with scanners and smartphone cameras, preserving shadows, background elements, and writing corrections. These variations support research on binarization and word segmentation. PromitoLipi2.1 contains 9,830 binarized images of words, non-word character combinations, numerals, and isolated characters, with 24,050 manually annotated bounding boxes across 88 visual classes, including 17 selected conjuncts. Its non-word examples support recognition evaluation beyond a fixed vocabulary of valid Bangla words. The author-collected handwriting in both datasets comes from 53 writers; it makes up approximately 70% of PromitoLipi2.1, and the remainder was derived from CMATERdb. This article describes the collection, preparation, and annotation procedures, summarizes results from earlier studies, and discusses reuse limitations. The data are available through Mendeley Data, Version 3, at doi:10.17632/fnw59h7y89.3."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:44:23Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36635": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36634",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36634",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Temporal Expert Caching for Accelerating Inference in MoE Diffusion Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Temporal Expert Caching for Accelerating Inference in MoE Diffusion Language Models",
+    "abstract": "Diffusion models have become the industry standard for image and video generation, with properties such as parallel decoding and bidirectional context distinguishing them from classical autoregressive alternatives. Diffusion language models (DLMs) bring the same principles to text, and recent models are competitive with autoregressive ones on code and mathematical reasoning. Sparse mixture-of-experts (MoE) variants such as the LLaDA series make these models more practical, offering large-model quality at a fraction of the per-token compute. On memory-constrained GPUs such as 12 GB consumer cards, however, the ~32 GB of expert weights do not fit, and each of the dozens of denoising steps reloads them from host memory. Weight transfer, not compute, then dominates generation time. We identify two properties of iterative denoising that make most of this cost avoidable: between consecutive steps, per-token hidden states barely change (cosine similarity 0.97), and each layer routes to nearly the same set of experts (Jaccard overlap 0.94-0.97). We exploit this temporal locality with three mechanisms: per-expert output caching that skips unchanged tokens, temporal weight prefetching driven by previous-step routing, and a CPU SwiGLU fallback for misses. Across two LLaDA-mini models, two GPU architectures (L40S and A6000), and seven benchmarks, the combined system is a median 9x faster end-to-end than HF Accelerate at a 12 GB budget, with task accuracy preserved within run-to-run variance."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:43:51Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36634": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36632",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36632",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Anticipating Errors Before Generation: Probing Evidence of Misconception Representations in Frozen LLMs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Anticipating Errors Before Generation: Probing Evidence of Misconception Representations in Frozen LLMs",
+    "abstract": "We probe the residual hidden states of six frozen autoregressive LLMs (2B to 9B parameters) for information about student math misconceptions. On 23 misconception categories from the Eedi benchmark, linear probes reach 40.96%-46.52% multiclass accuracy (macro-$F_1$ 0.330-0.389), against a uniform-chance macro-$F_1$ of 0.043 and a majority-class accuracy of 9.6%. Probing the question stem alone, before any answer option is shown, gives comparable decodability (39.66%-44.63% accuracy), which is consistent with models encoding likely errors while reading the stem. Across layers, misconception information becomes decodable earlier (relative depth 0.28-0.53) than binary option correctness (0.57-0.96), an ordering that holds in all six models for emergence thresholds of 60-80% of peak. Non-linear MLP probes do not outperform linear ones, suggesting this information is linearly accessible. Applying the same pipeline to question-level concept labels from ConceptKT/MathQA, we find concepts decodable at macro-$F_1$ 0.729-0.763 (chance 0.04), more so from the stem alone, and once again observed earlier in depth than option correctness. Our evidence is representational: probing shows that the information is present, not that models use it. Code and data splits are available at https://github.com/vivekhruday05/misconception-probes."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:38:09Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36632": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36630",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36630",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "LoRU: Uncertainty Is Relative in LLM Hallucination Detection",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "LoRU: Uncertainty Is Relative in LLM Hallucination Detection",
+    "abstract": "Uncertainty-based hallucination detection uses uncertainty signals to assess the risk of hallucinations in generated responses. In long, multi-step reasoning, these signals are distributed across tokens and reasoning steps, raising a key question: how should uncertainty evidence from different parts of a generation be combined to distinguish correct from incorrect final answers? We systematically examine two properties relevant to this aggregation problem. We find that preceding context can substantially shift the uncertainty assigned to the same downstream answer, while uncertainty dependence quickly weakens with increasing distance between tokens. Motivated by the findings, we introduce Local Relative Uncertainty (LoRU), a training-free plug-in framework that uses local uncertainty comparisons to guide evidence aggregation. To account for context-dependent uncertainty shifts, LoRU uses relative ranks rather than absolute magnitudes alone. Guided by the observed decay of uncertainty dependence with distance, it computes these ranks within sliding windows of recent tokens. Across 65 experimental settings spanning different models, datasets, and uncertainty estimation methods, LoRU's aggregation strategies achieve AUROC improvements in 76.9% of cases, with an average relative gain of 5.5%."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:37:33Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36630": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36629",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36629",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Config But Verify! ReGeNet: A Reflective Multi-Agent Framework for Multimodal Intent-Based Networking",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Config But Verify! ReGeNet: A Reflective Multi-Agent Framework for Multimodal Intent-Based Networking",
+    "abstract": "Communication network engineering in enterprise environments is complex and error-prone, since configuration mistakes or overlooked topology changes can disrupt operations and introduce security risks. Automation research has mainly targeted textual, device-level configuration, giving less attention to topology updates. Recent intent-based networking (IBN) approaches use large language models (LLMs) to simplify network engineering, and best practice recommends automated verification to reduce erroneous or hallucinated outputs; existing verification mainly analyzes device configurations, overlooking topology-level intents needed for holistic frameworks. We introduce Reflective-GeNet (ReGeNet), a multi-agent network copilot with a self-verification loop that reduces LLM-induced errors, extending GeNet, a multimodal copilot interpreting device configurations and visual diagrams to modify networks per user intent. Experiments with nine LLMs on topology image interpretation show GPT-4.1-mini and o4-mini outperform vision-oriented LLMs; verification mainly benefits non-reasoning models, letting an efficient one match a costlier reasoning model, while reasoning models gain only marginally. Evaluations on a Cisco-inspired multimodal IBN benchmark from GNS3Vault certification-style exercises show ReGeNet improves reliability and trustworthiness, though these scenarios do not fully capture the scale, heterogeneity, and constraints of production networks. Beyond ReGeNet, this work contributes a failure taxonomy of multimodal LLM-based IBN systems and a scalability characterization of LLM topology understanding across networks of up to 750 nodes."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:36:42Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36629": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36627",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36627",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Human-Like Generalization of Risk Preferences in LLMs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Human-Like Generalization of Risk Preferences in LLMs",
+    "abstract": "The success of real-world interactions between humans and LLM-based chatbots depends on the character, preferences, and values of the LLM's \"Assistant\" persona. However, the extent to which isolated measures of LLM behavior -- e.g., evaluations using standard instruments from economics, cognitive science, or psychology -- are predictive of realistic LLM chatbot behavior is unclear. In this work, we investigate this question of generalizability in the specific domain of risk preferences. We measure the risk preferences of 54 LLMs using three kinds of evaluations: surveys, lottery choice questions, and responses to human-written risky dilemmas obtained via a preregistered human experiment (N=547). The first two evaluation categories are standard in psychology and experimental economics, and the last evaluation category reflects how LLM chatbots are used in practice. We find that survey evaluations predict the degree of riskiness of an LLM's responses to human-written risky dilemmas, while lottery evaluations do not, matching human risk preference generalization behavior. Moreover, we find that evaluations that are predictive in humans exhibit amplified predictive power when applied to LLMs. Overall, our work provides a blueprint for using and adapting instruments from the social sciences to develop practical evaluations for LLMs."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:34:43Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36627": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36621",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36621",
+   "urlStatus": 404,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "How Well Do Clinical Foundation Models Leverage Structured Health Data and Waveforms?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "How Well Do Clinical Foundation Models Leverage Structured Health Data and Waveforms?",
+    "abstract": "Multimodal Medical Large Language Models (MedLLMs) are increasingly being explored in various healthcare settings. So far, existing efforts have predominantly focused on integrating structured electronic health records (EHR) with medical imaging and text data. However, relatively little is known about the capability of such models to jointly leverage paired EHR data and physiological waveforms. This is particularly important given the broad real-world usage and availability of waveforms for diagnosis, monitoring, and risk assessment. In this work, WavEHR, we perform a systematic evaluation of open-source MedLLMs in this underexplored yet clinically relevant multimodal setting. We leverage two large-scale, publicly available patient datasets containing complementary ECG and PPG waveform modalities and examine conditional modality lift, i.e., the change in task performance when waveform inputs are added to EHR-only baselines. We find that the lift is inconsistent: open-source MedLLMs exhibit varied multimodal integration capabilities across EHR and waveform data. Further, we conduct counterfactual analyses to disentangle the contribution of the physiological information from the addition of an input modality. Additionally, through layer-wise attention analysis and linear probing of intermediate representations, we find that MedLLMs generally allocate more attention to EHR text inputs than to waveform tokens, and that waveform-directed attention does not consistently align with performance gains. Finally, we investigate multimodal in-context learning as a training-free adaptation strategy and find that a few labeled waveform-EHR examples can improve multimodal performance. Overall, WavEHR provides a systematic characterization of MedLLMs' ability to jointly leverage EHR data and waveforms, highlighting limitations and identifying opportunities for better multimodal learning."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:24:57Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36621": 404
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36616",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36616",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Error Propagation in AI Medical Note Transcription: A Controlled Perturbation Study",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Error Propagation in AI Medical Note Transcription: A Controlled Perturbation Study",
+    "abstract": "Medical note transcription converts medical conversations or notes into structured fields, such as drug names, doses, and frequencies. Tools like cTAKES, Med7, and systems based on large language models (LLMs) are used for this task to reduce labor costs and increase throughput. In practice, the input to these systems may contain errors, for example from speech recognition. How do existing AI-based transcription systems handle such errors? Do they detect them, correct them, or propagate them downstream? This paper addresses these questions with a controlled perturbation study. Seven classes of documented medication errors are introduced, one at a time, into 7,256 medication entries from 555 MIMIC-IV discharge summaries, and the behavior of a dictionary-based system (cTAKES), a supervised tagger (Med7), and two open-weight language models (Llama and Qwen) is compared across eight configurations. The errors are a drug-name substitution, a tenfold dose error, two frequency misreadings, and the deletion of a dose, a frequency, or a route. For each edited entry, the output from the perturbed section is compared with the output from the unperturbed section. An error is masked when the two outputs agree and propagated when they differ. We found that drug-name substitutions and tenfold dose errors propagate in 98.6%-100% of cases across all configurations. Deleted doses, frequencies, or routes are masked primarily through information redundancy or default-value assignment rather than error detection. Configurations that process entire medication entries, including language models, recover more deleted values but may introduce cross-field misassignments and run-to-run variability under concurrent inference. These findings demonstrate that medication extraction alone cannot reliably safeguard against errors in clinical notes, highlighting the need for independent reference-based error detection."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:13:35Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36616": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36612",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36612",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Local-Global Sparse Autoencoders for Multiscale Interpretability in Vision Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Local-Global Sparse Autoencoders for Multiscale Interpretability in Vision Models",
+    "abstract": "Visual understanding is inherently hierarchical, as high-level semantic concepts are composed of fine-grained, spatially localized components. Yet existing interpretability methods typically focus on a single feature scale, either local or global, leaving a critical gap in understanding the compositional structure between them. Recovering this structure without supervision is particularly challenging, as the correspondence between local and global concepts is latent, varies across samples, and may emerge only through inconsistent or partial patterns. To address this challenge, we introduce Local--Global Sparse Autoencoders (LG-SAE), a multiscale interpretability framework for vision models. The core innovation of LG-SAE is a learned bridge that explicitly captures the compositional relationships between local and global visual concepts. By jointly operating on patch-level and image-level embeddings, LG-SAE learns a sparse, interpretable graph that reveals how high-level semantic concepts are constructed from a small set of spatially grounded components. Building on this representation, we present a unified framework for discovering local-global concept relationships, explaining model predictions through multiscale Concept Bottleneck Models, and steering models via localized concept edits. Extensive evaluations show that our framework: (i) captures meaningful cross-scale concept relations; (ii) enables high-quality spatial grounding without compromising downstream accuracy; (iii) provides human-interpretable model explanations, as validated by a user study; and (iv) facilitates intuitive and effective model steering. Project code: https://github.com/itaybenou/LG-SAE"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T20:06:10Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36612": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36611",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36611",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Iris Content Guard: Conversation Review at Scale",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Iris Content Guard: Conversation Review at Scale",
+    "abstract": "Teams that review logged conversations between users and AI assistants need a classifier that catches policy violations without flooding reviewers with safe content, at a cost low enough to run over large volumes of logs. We introduce Iris Content Guard (ICG), an open-weight safety classifier that scores user requests and assistant responses across 14 harm categories in a single forward pass, reading no policy prompt and generating no text. We built ICG by pruning an in-house mixture-of-experts language model to 18 layers (28.7B total parameters, 3.2B active per token) and fine-tuning it on labeled conversations and soft targets distilled from a larger teacher model. Because ICG outputs continuous scores rather than written verdicts, teams can set a threshold to match their false-positive budget. On our Iris Safety Evaluations (ISE) benchmark, ICG achieves higher F1 than all seven open safeguard and general-purpose models we tested, reaching 88.8% on requests and 89.0% on responses while using about 2 to 14 times less compute per item. When each model may flag at most 5% of safe items, ICG catches 78.6% of harmful requests and 93.2% of harmful responses, ahead of 66.1% and 65.7% for the next best models; prompted reasoning models drop sharply under this limit because their verdict probabilities cluster near 0 or 1. Across ten public safety benchmarks filtered for agreement with our policy, ICG leads all specialized classifiers and matches much larger reasoning models at a fraction of their compute. We release ICG's weights under the Apache 2.0 license."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T19:58:13Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36611": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36609",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36609",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Natural-Language Zero-Knowledge Verification via Skeptical MCP Tools",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Natural-Language Zero-Knowledge Verification via Skeptical MCP Tools",
+    "abstract": "Zero-knowledge proofs enable verifying computation without revealing the underlying datasets. Recent studies have demonstrated the practicality of such frameworks for critical application domains such as healthcare. However, analyzing large scale chained proof artifacts introduces challenges in interpretability and usability barriers for non-expert stakeholders which can potentially be resolved using LLM based tools. On the other hand, using MCP tools with LLM integrations introduces a new risk pertaining to correctness of parameters supplied during the proof generation and verification lifecycle. In this paper, we present a natural-language interface to zero-knowledge verifiable computation that is based on the Model Context Protocol (MCP). We introduce a skeptical tools approach that does not place implicit trust in model inputs, but leverages server-side state estimates for checks, validations and completions pertaining to user queries. Using large-scale experimental evaluations across three open-weight model families involving 6000 queries, we demonstrate that our skeptical approach raises task completion rates by up to 23% over conventional methods settling at 93% across for Qwen family of models. Our results ultimately yield concrete, quantified insights into the occurrence of correctness failures, fabrication, and privacy exposures at the interface between LLM agents and zero-knowledge proof systems."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T19:54:21Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36609": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36601",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36601",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Putting Meaning Back in Abstract Meaning Representation: Using LLMs to Repair Semantic Errors of AMR Parsers",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Putting Meaning Back in Abstract Meaning Representation: Using LLMs to Repair Semantic Errors of AMR Parsers",
+    "abstract": "AMR parsers now approach human-level SMATCH scores. Yet state-of-the-art parsers may still omit or distort critical sentence semantics, causing high amounts of local graph overlap that misrepresent global meaning errors. We address this residual semantic gap with our LLM-Refiner (LLM-R), a post-editing pipeline that diagnoses semantic errors in strong parser outputs and applies localized AMR repairs. We introduce a Semantic Test Protocol to better evaluate whether a repaired AMR has preserved a sentence's meaning. On GrAPES dataset, LLM-R improves AMRBart performance by +5.2% in SemBLEU and +16% on the subset that LLM-R repaired. Our analysis also reveals SMATCH understates many meaning-preserving repairs captured by SemBLEU. These results suggest the next frontier of AMR parsing should optimize not only local graph overlaps, but also global semantic overlaps. This can open a potential path to reliable automatic AMR parsers, which could facilitate more symbolic datasets and unblock neuro-symbolic research at scale."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T19:32:34Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36601": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36588",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36588",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Planning with Expected Free Energy in Learned World Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Planning with Expected Free Energy in Learned World Models",
+    "abstract": "An agent that learns a model of its environment from scratch has to choose which data to collect. When the reward is sparse, the reward is no help with that choice until the agent has found the goal. Active inference adds a reason to explore: the expected free energy (EFE) of a plan combines a preference over observations with the information that the plan is expected to give about the agent's model, in one functional. So far, EFE-based planners have explored only in models whose structure the agent is given, and most active inference agents with learned neural models train policy networks or drop the information terms. We plan with an EFE-based planning functional as it stands, by gradient descent through a learned world model with neural features and a Bayesian last layer, which keeps the information gain in closed form. The agent has no value function or learned policy, and the task enters only as a preference prior on observations, whose scale takes the place of an exploration weight; one scale serves all problems. We evaluate the same agent, with one configuration and starting from scratch, on four sparse control problems: pendulum swing-up, mountain car, acrobot and cart-pole swing-up. In its tenth episode, it keeps the pendulum upright in 75% of the steps, the tip of the acrobot above the goal height in 21% and the cart-pole upright in 89%, more than PETS, PETS with an exploration bonus tuned for each problem, MBPO and SAC. Without the epistemic terms, the same agent does not reach the goal in its tenth episode on the pendulum, the mountain car and the acrobot, although a random policy does."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T19:15:44Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36588": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.36583",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.36583",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Solving Partially Observable Safety Games via Symbolic Memory Abstractions",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Solving Partially Observable Safety Games via Symbolic Memory Abstractions",
+    "abstract": "Partially observable safety games formalize reactive synthesis problems in which a program must make safe choices despite having incomplete information about the underlying state. In such games, correctness often depends not only on the current observable state, but also on past observations. This makes strategy synthesis very challenging, particularly in symbolic settings with infinite state and action spaces. This paper presents a new algorithm for synthesizing winning strategies for such games. A key idea is to algorithmically separate what to remember from how to act. To this end, our algorithm first performs generalization from bounded executions to infer a candidate symbolic memory abstraction that a successful strategy should use. Such an abstraction consists of a set of variables, along with an interpretation of those variables in terms of the latent state. With this abstraction in place, the second phase of the algorithm then constructs a perfect information game over memory values, which can be solved via symbolic fixpoint computation to obtain both the action policy and a suitable memory-update function. We implemented this approach in a prototype tool called Verena and evaluated it on 30 benchmarks drawn from UAV and descent control, robotics, and congestion control. These benchmarks involve both continuous state variables arising from system dynamics and infinite action spaces arising from real-valued control choices. Although these benchmarks are beyond the scope of existing general-purpose methods, Verena solves 29 of the 30 instances, either by synthesizing a winning strategy or proving unrealizability, with a median solving time of 15.6 seconds. Furthermore, on finite-action variants where comparison with prior work is possible, Verena solves more instances and scales better as the action space grows."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-26T19:09:36Z"
+   },
+   "fetchedAt": "2026-11-30T04:27:04.787Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.36583": 200
+   }
+  }
+ ]
+}
