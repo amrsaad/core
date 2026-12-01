@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { diagLog } from '../lib/diag';
+import { headSetLine } from '../lib/startDiag';
 import { HEAD_TOP_KEY, HEAD_TOP_MAX_PX, HEAD_TOP_MIN_PX, IOS_BLUR_PX, clampHeadTop, stepHeadTop } from '../moments/phone/viewport';
 
 const stored = (): number => {
@@ -17,6 +19,7 @@ export function HeadTopCard() {
   const move = (dir: -1 | 1) => {
     const next = stepHeadTop(n, dir);
     setN(next);
+    if (next !== n) diagLog.push(headSetLine(next, n));
     try {
       window.localStorage.setItem(HEAD_TOP_KEY, String(next));
     } catch {

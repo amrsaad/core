@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
+import { logStartup } from './lib/startDiag';
 import { Preview } from './design/Preview';
 import './design/fonts.css';
 import './design/tokens.css';
@@ -16,6 +17,7 @@ import './moments/phone/phone.css';
 import './index.css';
 
 registerSW({ immediate: true });
+logStartup();
 
 const design = new URLSearchParams(location.search).get('design');
 createRoot(document.getElementById('root')!).render(<StrictMode>{design ? <Preview which={design} /> : <App />}</StrictMode>);

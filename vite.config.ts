@@ -22,7 +22,7 @@ export default defineConfig({
   base: BASE,
   // Zweiter Eingang (Brief 05): clip.html wird zu <outDir>/clip/index.html, damit <BASE>clip/ auf GitHub Pages wie in vite preview ohne Weiterleitung läuft
   build: { outDir: PREVIEW ? 'dist/preview' : 'dist', rollupOptions: { input: { main: 'index.html', clip: 'clip.html' } } },
-  define: { __APP_VERSION__: JSON.stringify(`${pkg.version}`), __APP_COMMIT__: JSON.stringify(commit) },
+  define: { __APP_VERSION__: JSON.stringify(`${pkg.version}`), __APP_COMMIT__: JSON.stringify(commit), __APP_BUILT__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     {

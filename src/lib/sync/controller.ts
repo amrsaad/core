@@ -23,6 +23,10 @@ export const UPLOAD_BUSY_RECHECK_MS = 5_000;
 export const UPLOAD_BUSY_MAX_MS = 30_000;
 /** Offline-Pause: Meldet der Browser das Netz nicht zurück (iOS lässt das online-Ereignis manchmal aus), endet sie nach 5 Minuten von selbst (Issue 45) */
 export const PAUSE_MAX_MS = 5 * 60_000;
+/** Runde 60: Abstand der Weckprüfung in der Offline-Pause (liest nur navigator.onLine, kein Netzabruf) */
+export const OFFLINE_WAKE_MS = 30_000;
+/** Runde 60: meldet der Browser das Netz so lange als weg, geht trotzdem ein einzelner Versuch ab (iOS meldet onLine gelegentlich fälschlich false) */
+export const OFFLINE_PROBE_MS = 30 * 60_000;
 export const MAX_ATTEMPTS = 4;
 /** Runde 12: der erste Upload nach dem Öffnen wartet auf das erste PLAYING, höchstens so lange (ms). Downloads warten nie. */
 export const FIRST_WRITE_MAX_MS = 20_000;
@@ -64,6 +68,8 @@ export interface SyncDeps {
   diag?(): readonly DiagEntry[];
   /** Eine Zeile ins Diagnose-Protokoll (Issue 45). Ohne Angabe geht sie in lib/diag.ts. */
   log?(line: string): void;
+  /** Runde 60: ist das Gerät online? Ohne Angabe navigator.onLine (nur false gilt als offline). Offline startet der periodische Sync keinen Abruf. */
+  isOnline?: () => boolean;
   /** Runde 12: löst sich, sobald der erste Audio- oder Video-Moment spielt. Der erste Upload dieser Sitzung wartet darauf (höchstens FIRST_WRITE_MAX_MS), beim Verlassen der App und bei Sync now nie. Ohne Angabe wartet nichts. */
   firstPlay?: () => Promise<void>;
   /** Hat schon ein Moment gespielt? Dann wartet der erste Upload gar nicht. */
@@ -110,6 +116,7 @@ export interface Sync {
 export function createSync(deps: SyncDeps): Sync {
   const now = deps.now ?? Date.now;
   const log = deps.log ?? ((line: string) => diagLog.push(line));
+  const isOnline = deps.isOnline ?? (() => typeof navigator === 'undefined' || navigator.onLine !== false);
   let st: SyncStatus = { hasToken: false, lastSync: null, error: null, running: false };
   let timer: ReturnType<typeof setTimeout> | undefined;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -214,7 +221,30 @@ export function createSync(deps: SyncDeps): Sync {
     deps.onStatus?.(st);
   };
 
+  /**
+   * Runde 60: Weckprüfung in der Offline-Pause. iOS meldet das online-Ereignis nicht immer (Issue 45). Der Zeitgeber liest nur isOnline(), ohne Netzabruf,
+   * und startet den Sync, sobald der Browser das Netz wieder meldet. clearTimers() räumt ihn mit ab.
+   */
+  let wakeTimer: ReturnType<typeof setTimeout> | undefined;
+  const armWake = () => {
+    clearTimeout(wakeTimer);
+    wakeTimer = setTimeout(() => {
+      wakeTimer = undefined;
+      if (stopped || !paused) return;
+      if (!isOnline()) {
+        if (now() - pausedAt >= OFFLINE_PROBE_MS) void run();
+        else armWake();
+        return;
+      }
+      paused = false;
+      fails = 0;
+      log('sync: back online, no online event came');
+      void run();
+    }, OFFLINE_WAKE_MS);
+  };
   const clearTimers = () => {
+    clearTimeout(wakeTimer);
+    wakeTimer = undefined;
     clearTimeout(timer);
     clearTimeout(retryTimer);
     timer = retryTimer = undefined;
@@ -387,6 +417,22 @@ export function createSync(deps: SyncDeps): Sync {
 
   async function run(force = false, fromTimer = false): Promise<void> {
     if (stopped) return;
+    // Runde 60: offline kein Netzabruf aus Zeitgebern. Eine Zeile beim Übergang, danach Ruhe bis zur Rückkehr (online-Ereignis, Vordergrund oder Sync now).
+    const probe = !force && paused && !isOnline() && now() - pausedAt >= OFFLINE_PROBE_MS;
+    if (probe) {
+      paused = false;
+      log('sync: offline for 30 min, one try');
+    }
+    if (!force && !probe && !isOnline()) {
+      if (!paused) {
+        paused = true;
+        pausedAt = now();
+        log('sync: offline, paused');
+      }
+      clearTimers();
+      armWake();
+      return;
+    }
     if (paused && !force) {
       if (now() - pausedAt < PAUSE_MAX_MS) return;
       paused = false;
@@ -480,7 +526,7 @@ export function createSync(deps: SyncDeps): Sync {
       if (v) putBase = putFails;
       // Zurück im Vordergrund gilt eine Offline-Pause nicht mehr: iOS meldet das online-Ereignis nicht immer, die Pause blieb dann für immer (Issue 45).
       // Ist das Netz wirklich weg, scheitert der Lauf und die Wiederholung (15 s, 1 min, 5 min) übernimmt.
-      if (v && paused) {
+      if (v && paused && isOnline()) {
         paused = false;
         fails = 0;
         clearTimers();
@@ -500,13 +546,15 @@ export function createSync(deps: SyncDeps): Sync {
     },
     offline() {
       if (stopped) return;
+      const was = paused;
       paused = true;
       pausedAt = now();
       // Wartende Schreib- und Wiederholungstimer ruhen. pending bleibt stehen, der Lauf nach der Rückkehr holt alles nach.
       clearTimers();
-      log('sync: paused, offline event');
-      // Bleibt das online-Ereignis aus, versucht es der Sync nach PAUSE_MAX_MS von selbst (höchstens ein Lauf alle 5 Minuten)
-      retryTimer = setTimeout(() => void run(), PAUSE_MAX_MS);
+      if (!was) log('sync: offline, paused');
+      // Bleibt das online-Ereignis aus, versucht es der Sync nach PAUSE_MAX_MS von selbst, aber nur wenn der Browser das Netz nicht als weg meldet
+      if (isOnline()) retryTimer = setTimeout(() => void run(), PAUSE_MAX_MS);
+      else armWake();
     },
     online() {
       if (stopped) return;
