@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T04:35:11.758Z",
+ "at": "2026-12-01T05:46:34.521Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 24,
+   "diagLines": 25,
    "diagSample": [
-    "9xgv sync: first upload released (sync now) after 3.2 s",
-    "9xgv sync: packed 2 kB to 1 kB",
-    "9xgv sync: PUT ok 2 kB in 0.0 s",
-    "9xgv app: hidden"
+    "ye07 sync: first upload released (sync now) after 3.1 s",
+    "ye07 sync: packed 2 kB to 1 kB",
+    "ye07 sync: PUT ok 2 kB in 0.0 s",
+    "ye07 app: hidden"
    ],
-   "writeDelayMs": 10042,
+   "writeDelayMs": 10032,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 382,
+   "lastSyncShownMs": 279,
    "syncDisplay": [
     {
-     "at": 381,
+     "at": 279,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 23,
+   "diagLines": 25,
    "diagSample": [
-    "1g0m sync: first upload released (sync now) after 3.1 s",
-    "1g0m sync: packed 2 kB to 1 kB",
-    "1g0m sync: PUT ok 2 kB in 0.0 s",
-    "1g0m app: hidden"
+    "tyop sync: first upload released (sync now) after 3.1 s",
+    "tyop sync: packed 2 kB to 1 kB",
+    "tyop sync: PUT ok 2 kB in 0.0 s",
+    "tyop app: hidden"
    ],
-   "writeDelayMs": 10025,
+   "writeDelayMs": 10021,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 141,
+   "lastSyncShownMs": 105,
    "syncDisplay": [
     {
-     "at": 141,
+     "at": 105,
      "t": "Last sync: just now"
     }
    ],
