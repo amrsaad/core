@@ -1,0 +1,795 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-01",
+ "records": [
+  {
+   "sourceId": "arxiv:2611.39855",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39855",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "The Illusion of Expertise: Narrow Finetuning Induces Persistent Domain Priors in Vision-Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "The Illusion of Expertise: Narrow Finetuning Induces Persistent Domain Priors in Vision-Language Models",
+    "abstract": "Narrow-domain finetuning makes vision-language models (VLMs) sound like domain experts while quietly making them less attentive to the image. We attribute this gap to a persistent domain prior: an input-agnostic shift in hidden state, installed by narrow finetuning, that biases the model toward domain-style outputs regardless of visual evidence. To test the claim we introduce ActDiff, a white-box diagnostic that isolates the finetuning trace by differencing base and finetuned hidden states under progressively degraded images. The trace is compact and persists under blank and Gaussian-noise inputs; the finetuned model is correspondingly less, not more, disrupted when the image is destroyed (gap $0.323 \\pm 0.036$ nats on BIOMED, generic eval). Subtracting the trace at inference recovers 54% of the MMStar accuracy collapse on BIOMED, with a peak-and-collapse dose response that random and wrong-domain controls do not produce. A single first-moment regulariser added at training time shrinks the trace by 20-64 times across three AdaptLLM domains and improves generic NLL. The prior thus has a clean diagnostic, a causal handle at inference, and a one-line mitigation at training."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:45:40Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39855": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39847",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39847",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+    "abstract": "Self-evolving memory systems use large language model (LLM) agents to evaluate performance, diagnose failures, and revise shared memory components. These loops often improve early and then plateau. Their logic rests on three assumptions: evaluation identifies failures, edits repair them, and accepted repairs persist. Using question-level evidence independent of the agent, we test where each assumption fails in several self-evolution methods for memory systems on three conversational memory benchmarks and identify three failure modes. (1) Evaluation provides unstable feedback for repair. When an unchanged system is evaluated again, its set of failed questions changes, and at least half of the accepted single-step gains fall within this evaluation noise. (2) Edits break questions they do not target. Edits aimed at the stage with the most failures raise scores much more often than other edits, yet do not reduce regressions, largely because the components they change are shared across queries. (3) Across rounds, repairs do not accumulate reliably. Repairs decline toward the level of answer flips observed in an unchanged system, while regressions persist. To address these failure modes, we extend MemPro, one of the methods we study, with verified feedback, repair rounds, and paired acceptance. Each mechanism reduces the loss it targets and raises development accuracy. Held-out accuracy also improves by about 3-5 points with much lower run-to-run variation. Our results suggest that self-evolving loops should evaluate each revision more than once and track repairs and regressions at the question level."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:38:04Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39847": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39843",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39843",
+   "urlStatus": 404,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Fork Preference Distillation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Fork Preference Distillation",
+    "abstract": "In sampled-token on-policy distillation (OPD), the teacher scores only the token the student chose on its own rollout. Discouraging an unfavorable choice leaves open what should replace it, giving little direct feedback when the student rarely tries the teacher's preferred alternative. Fork Preference Distillation (FPD) addresses this limitation at decision forks, prefixes where a strong teacher and a frozen foil policy rank different next tokens first. At each fork, FPD augments standard OPD with a soft-label Bradley-Terry loss matching the strong teacher's conditional odds over the two candidates, even when the student samples neither. In three-domain multi-teacher distillation across math, code, and instruction following, FPD reuses a specialist from another domain as the cross-domain foil. In a two-token model, FPD preserves the strong teacher's distribution as the stationary target; for fixed teacher odds and step size, raising the preferred token's probability from $ε$ to at least $1/2$ takes $Θ(1/(ε\\log(1/ε)))$ gradient steps under vanilla OPD versus $O(\\log(1/ε)/λ)$ under FPD ($λ> 0$, $ε\\to 0$). With Qwen3-1.7B students and 4B/8B teachers, FPD improves the seven-benchmark average over vanilla OPD by 3.0 and 8.4 points at matched steps; with Qwen3-4B specialists across three domains, FPD gains 4.6 points and stays stable over 240 updates, whereas vanilla OPD degenerates after about 180."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:35:56Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39843": 404
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39842",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39842",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Osler: Open Medical Decision Models and MedDecide-Bench",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Osler: Open Medical Decision Models and MedDecide-Bench",
+    "abstract": "Routine medical workflows -- verifying whether a discharge summary supports a documented diagnosis, assigning an MS-DRG, screening trial eligibility, or flagging drug warnings -- are bounded decisions over noisy text rather than prose generation. Decision models score options in tens of milliseconds, yet existing open models stumble on real EHR notes, cap out at ten options, or output poorly calibrated scores. Fine-tuning on clinical records hits two persistent failures: general medical QA drops 2-4 points (even with 27B-120B distillation), and accuracy collapses past 26 options when option codes shift from one to two letters. We release Osler-9B (8.39B, non-generative) and Osler-4B (4.55B), Apache-2.0 medical decision models trained with per-item weighting, dynamic option-count augmentation, format-matched KL-to-base regularization, dosed distillation, and dev-only temperature scaling, alongside MedDecide-Bench -- a unified 14-model, 9-set evaluation (35,769 items) with a CC0-1.0 post-cutoff fresh tier and live leaderboard. Across five headline sets, Osler-9B ranks first overall (78.0% macro accuracy vs. 76.0% for pplx-27B and 72.6% for elephant-1), ranks first on fresh post-cutoff decisions (90.1%) and External Panel calibration (ECE 0.023), holds base parity on external QA, and beats pplx-27B by +9.6 points on clinical docs and EHR tasks at 2.7x lower latency (33.7 ms) and 3.1x less VRAM (17.3 GB). Osler-4B ranks third overall (75.3%) in 9.6 GB VRAM (26.5 ms), strictly dominating MedDecider-4B on every headline set with a candid ~1-point general-QA trade-off against its base. A local MIMIC-IV privacy audit clears visited-member membership inference ($Δ\\mathrm{AUC} \\le 0.05$), zero verbatim extractions on Osler-4B (0/300 notes), and non-generativity on Osler-9B."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:33:47Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39842": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39838",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39838",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights",
+    "abstract": "On-policy distillation combines diffusion specialists into one student by supervising the student's own denoising trajectories. Yet its transfer mechanisms remain unclear. We study on-policy distillation across text-to-image generation, image editing, and multi-image composition through controlled comparisons and trajectory interventions. Transfer is selective, and neither teacher scores nor teacher resemblance consistently tracks student task gains. Sparse methods lead at equal training time whereas dense methods lead at equal condition exposure, with query count per trajectory explaining 83.0% of the equal-data lead. Early high-noise steps capture 80.2% of the final edit direction in image editing, whereas 5.75x wider late solver steps favor low-noise supervision in generation. Narrow single-route reinforcement learning without cross-route regularization increases teacher target scores by up to 28.2% yet reduces student held-out editing by up to 42.5%, whereas joint reinforcement learning preserves a broader task profile with online rewards. Grounded in these mechanisms, we propose PrefixOPD, an efficient on-policy distillation method that aligns supervision with task-specific trajectory dynamics. PrefixOPD pairs low-noise generation queries with step-1 prefix editing rollouts and initialization-referenced target extrapolation, skipping 81.8% of editing forwards while preserving the full-rollout stop-gradient update. Over full-rollout distillation, PrefixOPD reduces active training time by 44.5% while improving text-to-image generation by 3.7%, overall eight-route editing by 9.3%, and the three-route editing diagnostic suite by 15.5%, and outperforms equal-compute baselines by up to 17.4% across backbones and mixtures, surpassing equal-data extrapolation at nearly half the cost."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:31:49Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39838": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39834",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39834",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Flow2Act: Learning to Act through Geometrically Grounded Motion Anticipation",
+    "abstract": "Successful manipulation requires understanding scene geometry and anticipating how scene points will move during interaction. Action imitation supervises robot commands, but does not explicitly shape the vision-language-action (VLA) model's representations of these spatial and temporal relationships. We present Flow2Act, a framework that uses geometrically grounded motion anticipation to condition action generation. Within a pretrained VLA, learnable future queries integrate current visual features with sparse observations from previous replanning steps. A frozen geometry teacher grounds the visual features via distillation, while paired 2D trajectories and relative-scale 3D displacement targets supervise the queries to anticipate where current scene anchors will move over the action horizon. The same query representations condition the native action generator through their layer-wise key-value states, providing a shared pathway for motion prediction and control. At deployment, Flow2Act uses only RGB observations, robot states, and decision history, without teacher networks and dense prediction heads. Evaluations across four pretrained VLA backbones and three simulation benchmarks show aggregate success gains over the corresponding base policies, complemented by experiments on six real-world manipulation tasks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:28:43Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39830",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39830",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "TF-MoE-USS: Time-Frequency Mixture-of-Experts for Universal Sound Separation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "TF-MoE-USS: Time-Frequency Mixture-of-Experts for Universal Sound Separation",
+    "abstract": "The acoustic diversity of universal sound separation (USS) calls for models that balance capacity and computational cost. We propose TF-MoE-USS with two complementary contributions. First, we extend TF-MoE from speech separation to USS, using its load-balanced time- and frequency-axis routing to expand model capacity with limited additional computation. Second, we introduce event-supervised mixture-level routing, which uses source-event labels to guide expert selection during training and complements acoustic routing with mixture-level semantic information. Both routing mechanisms use top-1 expert selection and require no labels or prompts at inference. Trained on 2,000 hours of source audio, TF-MoE-USS achieves 8.42 dB signal-to-distortion ratio (SDR), surpassing state-of-the-art models with 84.8\\% fewer multiply-accumulate operations."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:25:01Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39830": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39825",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39825",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Learning Programs as Neural Networks for Generalization and Reuse",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Learning Programs as Neural Networks for Generalization and Reuse",
+    "abstract": "We investigate knowledge acquisition through human-like logical reasoning by learning executable computations from examples and retaining them for later use. Generalization is sought through acquiring a program that expresses the rule behind the examples. Neural NP4G represents programs as networks of computational nodes and directed connections, jointly learns their structure and numerical parameters, and accumulates acquired programs as reusable automatically defined functions (ADFs). We assume access to a detector that checks candidate behavior and guides acceptance or correction. We evaluate this approach on relational reasoning tasks with known specifications, where faithful logical extraction and equivalence checking prove that each accepted circuit implements its target on every input in the declared domain under real arithmetic. In a 160-run detector comparison, feeding the exact detectors' counterexamples back into training increased verified acquisition on both edge reversal and edge symmetrization. In the main experiment, selecting the first program verified by the equivalence oracle among ten seeds per task yielded one library covering all fourteen tasks. With the selected dependencies held fixed for downstream tasks, acquisition succeeded in 74/100 primary and 22/40 auxiliary attempts. The learned circuit for reachability within six edges composed two previously acquired relations, for paths of at most two and at most four edges, in the opposite order from the target formula. We proved that this circuit computes the target reachability relation on every finite graph in the declared domain."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:19:11Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39825": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39820",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39820",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MoP: Mixture of Predictors",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MoP: Mixture of Predictors",
+    "abstract": "Cross-layer key--value sharing lets a language model construct the history of a sequence before its final layers predict the next token. We use this separation to reduce the average cost of generating tokens. In \\emph{Mixture of Predictors} (MoP), the original prefix updates the shared state at every step. A learned router selects positions for a distilled two-layer decoder with a 512-token attention window, bypassing the full decoder. Low confidence predictions by the small decoder are rerouted back to the full decoder, which makes predictions together with the non-selected tokens. We evaluate four pretrained models on 1,260 questions from five benchmarks. At 512--800 resident requests on GH200 GPUs, the short decoder supplies 36.5--48.9\\% of decoded tokens and throughput rises by 13.7--18.2\\% over each model's full-depth decoder. This speedup comes with minimal accuracy penalty, differences range from $-0.64$ to $+2.13$ percentage points. On Bolt, for example, throughput rises from 11,622 to 13,222 tokens/s at 600 requests, and the two systems answer 676 and 675 of their 1,253 jointly completed questions correctly."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:12:00Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39820": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39816",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39816",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Why Stop at Software? Recursive Self-Improvement Reaches Robot Hardware",
+    "abstract": "Agentic robots can improve their control programs and manipulation skills through experience, yet the hardware through which they act and sense typically remains fixed. We introduce HardwareRSI, to our knowledge the first framework for recursive self-improvement (RSI) of robot hardware in which a closed-loop manipulation agent can redesign its own hardware, including its mechanisms and sensors. The agent identifies limitations of its current hardware from execution feedback and uses observations from each modified design to guide the next hardware change. We further develop HardwareRSI-Bench to evaluate RSI of robot hardware across eight classes of simulated manipulation tasks drawn from real jobs. Within a budget of 30 attempts per task, the agent completes 33 of 36 tasks. It completes 3 with its original hardware and 30 after redesign, with multiple hardware changes on 21 of those 30 tasks. To test whether one hardware design can serve a family of related tasks, we evaluate four families of three tasks each. In three of these families, the agent solves all three tasks with the same design. A single design also completes a four-stage assembly task spanning multiple classes. The agent keeps improving after its first success: more efficient designs and practice cut the control steps a task takes by a median of 22%. On a physical robot, the agent uses feedback from a failed box lift to design gripper sleeves and successfully lifts the box with them."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:08:40Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39816": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39813",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39813",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PaSM: Parsimonious Certified Routing for Trustworthy Serving of Merged Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PaSM: Parsimonious Certified Routing for Trustworthy Serving of Merged Language Models",
+    "abstract": "Trustworthy serving of open-weight language models requires balancing truthfulness, safety, and confidence calibration. Weight-space merging navigates these trade-offs without retraining by interpolating a base checkpoint with an instruction-tuned or reasoning variant. Standard deployments serve one preference-tuned fixed merge for all queries, yet static merges can make mistakes while another merge from the same pair answers correctly. Recent input-conditioned merging methods try to capture this headroom by routing every query dynamically. However, across four model pairs and six router families we study, unconditional per-query routing consistently loses to the fixed merge. Our analysis shows that merge paths are intrinsically parsimonious, with dozens of merges acting like a few independent models, while leaving the fixed merge incurs a steep choice cost that prompt features cannot recover. Given that, we introduce a certified fallback and build PaSM (Pareto Specialist Mixture), enforcing decision parsimony by keeping the fixed merge unless held-out evidence certifies a clear gain. Wrapping four adapted routers lifts every method by more than five points. PaSM achieves the highest average utility, is the only compared method to significantly beat the fixed merge where safety dominates, and answers most queries from one resident checkpoint, while a compact bank of about ten actions per pair suffices."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:07:07Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39813": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39809",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39809",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
+    "abstract": "Embodied intelligence has long posed a formidable challenge and has often been regarded as distinct from the intelligence exhibited by language models. Yet frontier models' growing competence as virtual agents and their emerging ability to interact with physical environments suggest a closer connection between these forms of intelligence. We introduce Embodied Virtual-to-Real Agents (EVA), a conceptual framework for a progressive transition from virtual agency to physical intelligence. Environments and embodied agents are the basic elements of EVA, and recursive self-improvement is the route by which it would be realised: an embodied agent first improves through repeated interaction in an initial environment; the environment is then made more complex and closer to reality, and the agent continues to improve within it. This cycle repeats until the agent is capable enough to enter the real world, where the same process continues. As EVA is an early-stage concept, we gather recent research across language models, agents, and robotics into possible technical solutions for each step of this pathway, examining which components and connections existing approaches establish and which remain unsolved. The survey outlines a potential pathway toward general-purpose physical intelligence and identifies open challenges in sustaining self-improvement across simulated and real environments."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T16:03:25Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39809": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39803",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39803",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Where to Look and at What Precision: Action-Conditioned Visual Allocation for Robot Manipulation",
+    "abstract": "Identifying a task-relevant region does not determine the visual precision or additional capacity it requires. We recast the global resolution trade-off as local visual configuration beyond a fixed base observation. With the same local input size, denser sampling preserves finer details but reduces spatial coverage. Maintaining coverage requires more observations. We hold the Base policy and candidate precision levels fixed to examine how visual supplementation and additional capacity affect control. Among the tested configurations, control gains do not increase monotonically with the number of observations, and the preferred capacity varies across tasks. Supplementary value must be evaluated through action outcomes, but encoding all candidates before selection incurs the full processing cost. The number of candidates varies across precision levels, yet all candidates must be compared under a shared budget. We propose action-visual precision matching, which uses the base policy's action and visual context to score candidates before additional encoding. We train this allocation by comparing action errors between supplementary sets. After cardinality correction, location-precision candidates compete in a global Top-K. Only selected local observations are encoded, and Base-aligned visual residuals correct the actions. We combine action predictions from different prefixes of the same ranking through learned multi-capacity fusion, and evaluate the complete system against Base policies with different input resolutions and training budgets on LIBERO and RLBench10."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:56:44Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39803": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39796",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39796",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search",
+    "abstract": "Agentic search requires reasoning over evidence accumulated across interactions, yet the underlying language model is stateless across invocations. Existing approaches typically bridge this gap by carrying interaction histories across turns and applying post-training techniques. However, growing contexts can obscure earlier evidence and force the model to reconstruct search progress at each decision. Moreover, when supervision relies solely on final outcomes, training provides limited corrective feedback, leaving intermediate errors unaddressed and potentially reinforcing flawed reasoning or redundant actions. We introduce H-Search, a framework that addresses these challenges through the joint design of a stateful search harness and decision-level policy training. H-Search organizes multi-turn search into self-contained decisions: each model invocation conditions on the current structured state, with cross-turn dependencies preserved through explicit state transitions. This separation makes the same state-conditioned decision the basic unit of both search execution and policy supervision. To train within this structure, we develop harness-grounded on-policy self-distillation, where a frozen copy of the initial model uses privileged information about evidence coverage and termination readiness to provide dense token-level guidance along student-generated trajectories. The resulting policy operates within the same harness at inference without privileged information or teacher access. Across five open-domain benchmarks over Wikipedia, H-Search with a 27B backbone achieves 79.8% average recall, outperforming the evaluated same-backbone baselines by at least 11.2 percentage points. These results demonstrate the potential of coupling explicit search-state management with supervision at the level of individual decisions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:52:25Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39796": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39795",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39795",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning",
+    "abstract": "LLMs are increasingly deployed across open-ended tasks, where high-quality outputs must satisfy multiple, task-specific criteria. Rubric-based evaluation makes these criteria explicit and is used to assess complex outputs in specialized, high-stakes domains. The Rubrics as Rewards (RaR) framework extends this approach to reinforcement learning by aggregating rubric-level verdicts into structured reward signals. We characterize rubric signals along two dimensions: discrimination across policy-generated responses and stability across repeated evaluations. The two dimensions divide rubric signals into four quadrants, with stable and discriminative signals providing the most reliable guidance for policy learning. However, standard RaR implicitly assumes noise-free rubric verdicts and therefore cannot distinguish genuine differences between responses from those induced by unstable judgments. To address this limitation, we propose Reliability-Aware Rubrics as Rewards (RAR^2). RAR^2 measures stability through within-response variance and discrimination through between-response variance. A Beta-Binomial random-effects model then assesses whether each rubric's apparent discrimination is supported by stable judgments, and a reliability gate filters out rubric signals that lack such support. Experiments show that RAR^2 achieves the best performance across models of different sizes and diverse tasks. Additional analyses demonstrate that RAR^2 delivers consistent performance gains across judge reasoning-effort settings and improves agreement with expert assessments across judge models."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:51:22Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39795": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39790",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39790",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "BRAPO: Alternating Belief Refinement and Program Optimization for Sample-Efficient LLM-Guided Program Search",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "BRAPO: Alternating Belief Refinement and Program Optimization for Sample-Efficient LLM-Guided Program Search",
+    "abstract": "Large language model (LLM)-guided program search learns mainly which programs perform well. What it learns about why they perform well stays in text that no evaluation tests. When evaluations are expensive, these untested beliefs limit sample efficiency, because they decide which candidates are evaluated. We treat budget-constrained program search as two interdependent processes: refining beliefs about why programs perform well and optimizing programs. We propose alternating belief refinement and program optimization, a framework in which each round refines predictive beliefs with inexpensive pilot experiments before the refined beliefs choose a candidate for formal evaluation. BRAPO implements this framework with LLM agents that state competing hypotheses, forecast the outcomes of their experiments in advance, and revise their hypotheses in light of the pilot outcomes. On each of two combinatorial optimization tasks and two model-training tasks, BRAPO reaches higher scores within 10 formal evaluations than ShinkaEvolve, AdaEvolve, and BRAPO without belief refinement. After the pilot experiments, its forecasts of the formal outcomes become more accurate, gaining 0.65 bits of logarithmic score per forecast on average."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:49:57Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39786",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39786",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "HiGRTrack: Hierarchical Gated Residual Collaboration for RGB-D-T Object Tracking",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "HiGRTrack: Hierarchical Gated Residual Collaboration for RGB-D-T Object Tracking",
+    "abstract": "RGB-D-T tracking combines appearance, geometry, and thermal contrast, providing complementary evidence for target localization under diverse conditions. However, the three modalities play different roles, and their useful information varies across targets, regions, and frames. Direct fusion can weaken reliable RGB representations and mix redundant responses from depth and thermal inputs. We propose HiGRTrack (Hierarchical Gated Residual Tracking), a hierarchical collaboration framework that coordinates the three modalities according to their roles. First, frozen DINOv3 features enrich RGB semantics, and a residual gate controls their contribution to the tracker tokens. In parallel, a bidirectional residual interaction processes depth and thermal features, while spatial and channel routing selects their contributions. The calibrated representations are then delivered to a frozen tracking backbone through recurrent deep prompts. Experiments on RGBDT500 show that HiGRTrack achieves 0.759 AUC and 0.804 DP, and ablation results support the complete configuration."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:47:26Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39786": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39784",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39784",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement",
+    "abstract": "Foundation agents are increasingly deployed as persistent personal assistants that serve the same user across many sessions, yet their policies typically remain frozen after deployment. Corrections, latent preferences, and effective strategies discovered through interaction remain largely external to the policy: at best logged externally and retrieved reactively or rely on extra inference-time computation, rather than internalized to proactively shape future behavior. We introduce Sleep-Time Training (STT), a modality-agnostic, proactive deployment-time learning paradigm that consolidates daily interaction experience into persistent policy updates before the user returns. However, deployment trajectories collected during active sessions are noisy and rarely successful, leaving standard outcome-based RL with almost no effective learning signal. STT overcomes this critical challenge in two stages: (i) an auxiliary model reconstructs environment-verified demonstrations for supervised fine-tuning, recalibrating action priors toward viable execution paths; (ii) iterative step repair localizes the earliest defective intermediate steps to construct original--repaired trajectory pairs, supplying dense, off-policy contrast for group-relative reinforcement learning. To evaluate continual adaptation across repeated sessions in a controlled stateful testbed, we build STT-Bench, a four-day benchmark comprising 20 multi-day base task families and 20 held-out generalization families under varying levels of preference disclosure. Across three model scales and two architectures, STT significantly outperforms baselines without increasing online inference cost. These gains persist across consecutive sleep cycles and transfer to unseen workflows, opening a new avenue for continual agent learning from deployment experience."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:47:10Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39784": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39755",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39755",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Multi-Agent System for Orchestrating Retrieval and Multimodal Reasoning in Cloud Environments",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Multi-Agent System for Orchestrating Retrieval and Multimodal Reasoning in Cloud Environments",
+    "abstract": "Intelligent reasoning services in cloud environments increasingly support knowledge-intensive tasks such as multimodal generation and fact-checking. While large language models have greatly improved individual reasoning capability, existing systems often rely on single-agent designs and fixed inference pipelines, which are brittle under unreliable retrieval and partial execution failures. In this paper, we propose OR$^2$-MAS, a retrieval-augmented multi-agent framework designed to improve the robustness and efficiency of intelligent reasoning services through state-aware orchestration. OR$^2$-MAS coordinates retrieval and multi-agent reasoning through a global reasoning state, enabling adaptive routing, failure-aware redundancy, and dynamic control of reasoning depth. Experiments on multimodal fact-checking benchmarks show that OR$^2$-MAS achieves strong performance while remaining robust to retrieval and agent failures, highlighting the importance of system-level orchestration for cloud-based intelligent reasoning."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:15:19Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39753",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39753",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "On the Sample Complexity of Language Generation in the Limit with Noise, Prompts, and Feedback",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "On the Sample Complexity of Language Generation in the Limit with Noise, Prompts, and Feedback",
+    "abstract": "Language generation in the limit is a learning paradigm in which a learner observes an infinite stream of strings from an unknown target language, chosen from a countable collection, and must eventually produce strings not yet seen. This task is always tractable, i.e., for any countable collection, there exists a learner that eventually succeeds. A natural follow-up question is: how many examples does the learner need before it can do so? Previous work established upper and lower bounds for regular, locally threshold testable (LTT), and context-free languages. However, the sample complexity has not been studied under the extensions of the framework that model noisy input, conditioning on a prefix, and feedback. In this paper, we analyze the sample complexity of language generation in each of these settings. First, we study the sample complexity for partially-ordered (PO) languages, a class not previously analyzed in this framework, and we establish exponential upper and lower bounds. Next, we show that for context-free languages, the sample bounds remain uncomputable in every setting. Finally, we show that for regular, LTT, and PO languages, finite noise increases the sample complexity by only a linear additive term, prompting leaves the bounds unchanged up to a constant factor in the exponent, and finite feedback can sometimes reduce them exponentially."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:14:23Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39752",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39752",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Bridging MITRE ATT&CK and OSC&R: A Sentence-Level Cyber Threat Intelligence Classification Study",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Bridging MITRE ATT&CK and OSC&R: A Sentence-Level Cyber Threat Intelligence Classification Study",
+    "abstract": "Cyber Threat Intelligence (CTI) reports describe attacker behavior in natural language, which analysts map to frameworks such as MITRE ATT&CK. ATT&CK covers a broad range of cyberattacks and describes supply chain compromise at a coarse level, whereas the Open Software Supply Chain Attack Reference (OSC&R) provides a fine-grained classification focused on software supply chain attacks. We found no prior study that classifies CTI sentences across both frameworks. We address this gap by annotating sentence-level segments as ATTCK, OSCR, BOTH, or NON-ATTACK, assigning applicable technique identifiers, and evaluating models on these tasks. We built a corpus of 2,254 sentence-level segments from 20 CTI reports, held out 4 reports (451 segments) as a test set, and performed 4-fold cross-validation on the remaining 16 reports(1,803 segments), keeping segments from each report together. We compared a majority-class baseline, a TF-IDF linear SVM, three CTI-BERT models (single-head, multi-task, and two-stage), and a QLoRA-adapted Qwen2.5-7B-Instruct model. The two-stage CTI-BERT model achieved the highest average macro-F1 score on the held-out test set at 0.6392, whereas the TF-IDF model scored 0.4846 and the QLoRA model scored 0.1985. For technique identification, the multi-task model achieved macro-F1 scores of 0.0146 (ATT&CK) and 0.0174 (OSC&R), and micro-F1 scores of 0.0215 and 0.0212, respectively. The multi-task model most often made errors by classifying BOTH segments as ATTCK only."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:14:16Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39752": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39746",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39746",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Behavior Generation for the Real World: A Tutorial on AICON",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Behavior Generation for the Real World: A Tutorial on AICON",
+    "abstract": "AICON (Active InterCONnect) generates behavior by gradient descent through a graph of recursive estimators coupled by differentiable constraints, without searching over future trajectories or hand-specifying controllers and transitions. Across a series of papers, it has produced robust real-world robot systems, including sequential manipulation with emergent interactive perception and failure recovery, multi-goal pushing, and articulated-object perception, and it has served as a model of human vision and behavior. This paper is the first unified account of AICON, written as a tutorial for roboticists and other scientists. It also adds two technical results that go beyond the earlier papers. First, we give one formulation in which a single constraint serves both perception and action: for perception, its residual updates the connected beliefs; for action, differentiating that update yields a factor in the goal gradient. Second, we show that this formulation requires no designed gating or switching: we only write down regularities, and the factor a constraint contributes to the gradient scales with the belief that the regularity currently holds. As beliefs change, some gradient paths steepen and others flatten, and selecting the steepest path yields the emergent subgoal sequencing observed in prior work, which we work through on a cube-in-drawer example. The tutorial part organizes inference schemes for Gaussian, categorical, and particle beliefs into one overview, gives a step-by-step recipe for building an AICON graph for a new problem, outlines interfaces with reinforcement learning and learning from demonstration, relates AICON to planning, control, model predictive control, factor graphs, and active inference, and states its limitations. An open-source implementation is available at https://github.com/tu-rbo/aicon."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:08:44Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39746": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39745",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39745",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SpikeEEGNet: Spike-Driven Masked Autoencoder for Efficient EEG Modeling",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SpikeEEGNet: Spike-Driven Masked Autoencoder for Efficient EEG Modeling",
+    "abstract": "Electroencephalography (EEG) reflects the dynamics of underlying neuronal activity. However, most EEG decoding methods rely on artificial neural networks (ANNs), which use dense, continuous-valued computations that differ fundamentally from the discrete, spike-driven (0/1) communication of biological neural systems. Spiking neural networks (SNNs) provide a biologically inspired alternative by modeling spike timing explicitly, offering fine-grained spatiotemporal processing and potential advantages for transient EEG event prediction and brain-state classification. Nevertheless, their sparse spike representations can constrain feature expressiveness. To address this challenge, we propose SpikeEEGNet, a highly efficient SNN framework coupled with a self-supervised spike-driven masked autoencoder (SMAE) pretraining paradigm. By reconstructing randomly tube-masked EEG signals, the model learns robust spatiotemporal representations from unlabeled data and supports efficient downstream fine-tuning and personalized clinical adaptation. Experiments on five datasets, including three motor-imagery benchmarks and two early seizure-prediction cohorts--one of which is a private clinical cohort comprising 20 subjects--show that SpikeEEGNet consistently matches or surpasses state-of-the-art (SOTA) ANN-based methods. It achieves an ultra-low inference latency of $19.9\\,μ\\text{s}$, less than 10\\% of that of recent Transformer-based ANNs, while attaining SOTA accuracy of 76.8\\% on the large-scale OpenBMI dataset. In the challenging early seizure prediction task on our private clinical cohort, SpikeEEGNet achieves the highest AUROC of 0.734 and improves sensitivity to 67.8\\%, demonstrating its potential for efficient clinical EEG monitoring."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:08:21Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39745": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39743",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39743",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "ApneaEye : Contactless Sleep Apnea Monitoring by Measuring Nasal Respiration and Thoracoabdominal Effort using Commodity Thermal Camera",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "ApneaEye : Contactless Sleep Apnea Monitoring by Measuring Nasal Respiration and Thoracoabdominal Effort using Commodity Thermal Camera",
+    "abstract": "Sleep apnea affects nearly one billion people worldwide but remains widely underdiagnosed, partly because diagnosis relies on polysomnography (PSG), an overnight study requiring multiple contact sensors, specialized facilities, and trained technicians. Clinical assessment relies on three complementary signals: nasal airflow, thoracoabdominal respiratory effort, and blood oxygen saturation (SpO$_2$). Existing non-contact approaches, including WiFi, radar, acoustic, and accelerometer-based systems, primarily capture body motion and cannot directly measure nasal airflow. This limits their ability to distinguish obstructive events, where respiratory effort persists despite airflow cessation, from normal breathing. We introduce ApneaEye, a contactless system that uses a single commodity thermal camera to simultaneously capture nasal airflow and thoracoabdominal motion without body-attached sensors. Temperature variations around the nostrils provide a thermal correlate of airflow, while chest motion reflects respiratory effort. We evaluate ApneaEye on 261 sleep clinic patients, comprising over 2,000 hours of synchronized overnight thermal and PSG recordings. Incorporating nasal airflow improves exact sleep apnea severity classification by 8.7 percentage points, with 93.3\\% of nights classified within one severity band of PSG. ApneaEye estimates the apnea-hypopnea index (AHI) with an MAE of 9.7 events/h, compared to 11.5 events/h using motion alone. Adding oximetry further reduces AHI MAE to 6.8 events/h, comparable to 6.9 events/h using PSG-derived SpO$_2$. These results demonstrate that a single thermal camera can capture clinically relevant respiratory signals for sleep apnea assessment, suggesting a path toward non-contact home sleep testing with reduced reliance on body-worn sensors."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:06:10Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39740",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39740",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SpatialProbe: Diagnosing Internal 3D Representations of Vision-Language Models for Fine-Grained Spatial Reasoning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SpatialProbe: Diagnosing Internal 3D Representations of Vision-Language Models for Fine-Grained Spatial Reasoning",
+    "abstract": "Current vision-language models (VLMs) achieve strong spatial understanding of what they see, yet fall far behind humans in fine-grained spatial reasoning, which requires imagining beyond what is seen. Inspired by the cognitive reasoning chain in which humans mentally construct a 3D representation of the scene, operate on it, and reason from it for further action, we ask whether VLMs construct, operate on, and use internal 3D representations. Existing benchmarks score only the final outcome, while representation-level diagnostic studies mainly probe object positions in static scenes, leaving open whether these representations are operable at a fine granularity. To this end, we propose SpatialProbe, a representation-level diagnostic framework that follows this cognitive reasoning chain to probe a VLM's hidden states in three dimensions (construction, operation, and use) at increasing granularity from position to orientation and geometry. We further build SpatialProbe-Bench, which pairs a diagnostic set that directly evaluates a specific property for fine-grained spatial reasoning in the internal representations with a closed-loop planning set that requires the same reasoning property for success. Our experiments test and analyze a diverse set of VLMs. We find that the finer the 3D property, the earlier the internal 3D representations of VLMs break, both at an earlier step of this cognitive reasoning chain and at an earlier representation along inference from the input to the answer. These findings highlight the importance of operable internal 3D representations for fine-grained spatial reasoning."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T15:00:11Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39731",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39731",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Mitigating Data Scarcity for Low-Resource Discourse Classification via Large Language Model-Driven Cross-Lingual Synthetic Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Mitigating Data Scarcity for Low-Resource Discourse Classification via Large Language Model-Driven Cross-Lingual Synthetic Generation",
+    "abstract": "Urdu discourse-relation classification is limited by the lack of annotated training data. This study examines whether synthetic examples generated by large language models can support the task when Urdu annotations are unavailable. Examples from the English Penn Discourse Treebank 3.0 provide few-shot anchors for generating labeled English and Urdu argument pairs. We fine-tune five multilingual encoders on individual and pooled synthetic datasets and evaluate them on held-out English data and a human-verified Urdu test set. On Urdu, pooled synthetic training achieves 44.15% accuracy with the best encoder, exceeding the 28.77% majority-class baseline and direct English-to-Urdu transfer for all five encoders. In size-matched experiments, human-supervised Urdu training remains stronger, reaching 68.24% accuracy with the best encoder. The larger synthetic dataset yields modest gains but does not close this gap. These results indicate that synthetic supervision is useful when Urdu annotations are unavailable, while human annotation remains more effective when it can be obtained."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T14:54:40Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z"
+  },
+  {
+   "sourceId": "arxiv:2611.39728",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39728",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents",
+    "abstract": "GUI agents still fail silently on multi-step enterprise tasks, reporting completion when a form was never submitted, a required tab or file was missed, a record was duplicated after a crash, or a policy was violated. Adding a vision-language critic before every step backfires for two structural reasons: small per-step false-positive rates compound exponentially with horizon length, and a single active-pane screenshot cannot observe off-screen tabs, closed folders, background files, or prior writes committed before a crash. We introduce CommitJIT, a runtime wrapper that moves verification from every visual step to state-mutating and policy boundaries (K << T). CommitJIT combines fast deterministic before-commit provenance, policy, and write-ahead saga logging with a graded post-write verification ladder, chrome-normalized local 4B visual checks with regime-matched calibration, and verified replay compilation that repairs across UI upgrades inside a stripped structural twin with zero raw field-value egress. Across six external benchmarks, open-source chaos suites (EnterpriseSessionBench, DesktopChaosBench, ExtraDup), and real Docker upgrades, CommitJIT cuts HealthAdminBench Silent Error Rate (SER) from 61.5% to 1.9% (N=52, p=9.3e-10) and from 62.0% to 2.0% on 50 held-out appeals tasks with 10 demos (p=1.9e-9); cuts 3-app ST-WebAgentBench SER from 95.5% to 27.3% (N=44, p=1.9e-9); eliminates duplicate writes across 64 multi-fault episodes (29.7% -> 0.0%, p=4.0e-6) and SIGKILL crashes across two model generations; lifts unseen-app OSWorld-Verified detection to 0.7905 AUROC at 6.9% FPR (N=160); and reaches 93.3% autonomous and 100.0% zero-egress survival across 60 Docker upgrades (0.0% SER). We also map three limits: unwritten clinic rules, ~45% non-visual desktop errors on pure pixels, and 40/105 H.264 RDP jitter false stops despite 0/105 wrong writes."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T14:48:58Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39728": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39723",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39723",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "BanTMedQA: A Multimodal Benchmark for Open-Ended Bangla Medical Question Answering",
+    "abstract": "Large Language Models (LLMs) now perform strongly on medical licensing exams, but solving multiple-choice questions is very different from helping real patients. This is especially important in low-income countries like Bangladesh where doctor shortages and long waiting times make healthcare difficult to access. AI assistants could help by guiding patients before appointments, organizing symptom details, and answering health queries. However, most medical AI benchmarks still rely on textbook-style multiple-choice datasets, which do not reflect real-world scenarios in which patients describe symptoms informally. In Bangladesh, people often communicate using a mix of Bangla, English, and transliterated Bangla, frequently alongside medical images such as X-rays or reports. To address this gap, we introduce the first open-ended, multimodal medical QA dataset for the Bangla language ecosystem. Our dataset includes Standard Bangla, transliterated Bangla, English and image-based patient scenarios to better reflect real-world communication. Using this benchmark, we evaluate leading proprietary and open-source LLMs and identify where current models succeed and fail in realistic low-resource healthcare settings. The dataset is available under gated access on Hugging Face Hub at https://huggingface.co/datasets/FaiyazAbdullah114708/BanTMedQA"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T14:46:20Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39723": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39717",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39717",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CSBench: Evaluating Project-Level System Construction in Computer Science",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CSBench: Evaluating Project-Level System Construction in Computer Science",
+    "abstract": "While LLM-based coding agents have advanced to repository-scale engineering, existing benchmarks predominantly focus on software maintenance, overlooking the foundational capability of system construction. We introduce CSBench, a benchmark evaluating project-level Spec-to-Code implementation across core computer science domains (e.g., OS, compilers, databases). CSBench features 100 expert-curated tasks from top-tier university assignments within containerized environments. Evaluating 9 state-of-the-art LLMs reveals a stark performance disparity: even the strongest model, GPT-5.2, achieves 94.44% on Machine Learning tasks but only 34.78% on the broad System category. Our analysis highlights persistent challenges in systemic reasoning and construction knowledge. Agents often stop before completing all requirements or fail to use execution feedback to identify and fix underlying problems. These findings motivate CSBench as a testbed for evaluating and improving system construction capabilities, advancing autonomous agents toward deep computer science mastery."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T14:41:31Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39717": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2611.39712",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2611.39712",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Rules of Thumb for Decision Models: What Makes Performance Better (or Worse)",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Rules of Thumb for Decision Models: What Makes Performance Better (or Worse)",
+    "abstract": "Text-focused typed decision models take a text and a list of options and return a probability for each option, but which changes to a request make them more or less accurate? We screened 60 techniques on TypeSafe's Jev, then re-tested the key ones on 12 datasets (8 public, 4 private) with 8 different decision models and 4 additional local models. Our experiments find several behavioural trends that held across models and datasets. Adding nearest-neighbour labelled examples similar to the input added 6 to 11 points on Jev. However, wording changes (personas, politeness, capitals) provided negligible changes in accuracy, often less than 2 points. If the option names were vague or made-up, we find that a one-line description per option added 10.7 to 25.0 points on Jev. However, with clear option names, this description added little. Unsurprisingly, adding incorrectly labelled examples hurt performance. If the pool of examples used for nearest-neighbour input enrichment is contaminated with 30% incorrectly labelled samples, Jev lost 7.0 points and six other models lost 12.6 on average. We provide six do's and six don'ts for boosting the performance of decision models. All our input enrichment techniques and experiments are publicly available at https://github.com/BjBodner/decision-levers."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-11-29T14:37:53Z"
+   },
+   "fetchedAt": "2026-12-01T04:22:06.272Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2611.39712": 200
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-01",
+ "records": [
+  {
+   "sourceId": "wiki:de:Jaco Pastorius",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Jaco_Pastorius",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/01",
+    "status": 200
+   },
+   "title": "Jaco Pastorius",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "John Francis Anthony „Jaco“ Pastorius III. war ein US-amerikanischer virtuoser E-Bassist. Er spielte meistens einen bundlosen E-Bass und war einer der einflussreichsten Bassisten der jüngeren Musikgeschichte. Von 1976 bis 1981 war er Mitglied der Band Weather Report; er spielte im Laufe seiner Karriere mit Pat Metheny, Joni Mitchell, Al Di Meola, Herbie Hancock, John McLaughlin, Mike Stern, John Scofield oder Othello Molineaux und nahm Alben als Bandleader auf."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-01T04:22:12.403Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Jaco_Pastorius": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Christa Wolf",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Christa_Wolf",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/01",
+    "status": 200
+   },
+   "title": "Christa Wolf",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Christa Wolf, geborene Ihlenfeld, war eine deutsche Schriftstellerin. Sie zählte zu den bedeutendsten Schriftstellerpersönlichkeiten der DDR und wurde vielfach ausgezeichnet, u. a. mit dem Georg-Büchner-Preis. Ihr Werk wurde in viele Sprachen übersetzt."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-01T04:22:12.403Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Christa_Wolf": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Margret Krick",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Margret_Krick",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/01",
+    "status": 200
+   },
+   "title": "Margret Krick",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Margarete „Margret“ Krick war eine deutsche Verlegerin und Unternehmerin."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-01T04:22:12.403Z"
+  }
+ ]
+}
