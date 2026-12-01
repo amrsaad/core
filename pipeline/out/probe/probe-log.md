@@ -32,3 +32,4 @@ Eine Zeile pro Lauf (täglich 04:00 UTC, .github/workflows/probe.yml). Erstes Bi
 | 2026-11-28 | 12:40:22 | 214 | ok | 0 | ok | actions |
 | 2026-11-29 | 12:54:14 | 263 | ok | 0 | ok | actions |
 | 2026-11-30 | 14:50:22 | 536 | ok | 0 | ok | actions |
+| 2026-12-01 | 22:11:21 | 404 | ok | 0 | ok | actions |
