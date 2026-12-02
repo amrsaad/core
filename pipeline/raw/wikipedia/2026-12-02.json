@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-02",
+ "records": [
+  {
+   "sourceId": "wiki:de:Streifenhörnchen",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Streifenh%C3%B6rnchen",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/02",
+    "status": 200
+   },
+   "title": "Streifenhörnchen",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Streifenhörnchen, Backenhörnchen oder Chipmunks (Neotamias) sind eine Gattung der Hörnchen (Sciuridae) innerhalb der Nagetiere. Sie enthält etwa 25 Arten, die in Nordamerika heimisch sind."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-02T04:25:54.773Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Streifenh%C3%B6rnchen": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Anschlag in Haifa am 2. Dezember 2001",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Anschlag_in_Haifa_am_2._Dezember_2001",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/02",
+    "status": 200
+   },
+   "title": "Anschlag in Haifa am 2. Dezember 2001",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Beim Anschlag in Haifa am 2. Dezember 2001 sprengte sich ein Selbstmordattentäter der Hamas in einem Linienbus der israelischen Küstenstadt, wodurch neben dem Attentäter 15 Menschen getötet und rund 40 weitere verletzt wurden."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-02T04:25:54.773Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Anschlag_in_Haifa_am_2._Dezember_2001": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Radiologischer Unfall von Lia",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Radiologischer_Unfall_von_Lia",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/02",
+    "status": 200
+   },
+   "title": "Radiologischer Unfall von Lia",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der radiologische Unfall von Lia ereignete sich im Winter 2001/2002 nahe der Stadt Lia in der Munizipalität Zalendschicha in Georgien. Drei Männer fanden Überreste von Radionuklidbatterien und kamen durch die Strahlenexposition zu Schaden."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-02T04:25:54.773Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Radiologischer_Unfall_von_Lia": 200
+   }
+  }
+ ]
+}
