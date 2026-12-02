@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T04:34:53.324Z",
+ "at": "2026-12-02T07:32:11.521Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "goi2 sync: first upload released (sync now) after 3.2 s",
-    "goi2 sync: packed 2 kB to 1 kB",
-    "goi2 sync: PUT ok 2 kB in 0.0 s",
-    "goi2 app: hidden"
+    "dd91 sync: first upload released (sync now) after 3.2 s",
+    "dd91 sync: packed 2 kB to 1 kB",
+    "dd91 sync: PUT ok 2 kB in 0.0 s",
+    "dd91 app: hidden"
    ],
-   "writeDelayMs": 10036,
+   "writeDelayMs": 10042,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 292,
+   "lastSyncShownMs": 385,
    "syncDisplay": [
     {
-     "at": 292,
+     "at": 385,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 24,
+   "diagLines": 25,
    "diagSample": [
-    "pb9u sync: first upload released (sync now) after 3.1 s",
-    "pb9u sync: packed 2 kB to 1 kB",
-    "pb9u sync: PUT ok 2 kB in 0.0 s",
-    "pb9u app: hidden"
+    "mq8g sync: first upload released (sync now) after 3.1 s",
+    "mq8g sync: packed 2 kB to 1 kB",
+    "mq8g sync: PUT ok 2 kB in 0.0 s",
+    "mq8g app: hidden"
    ],
-   "writeDelayMs": 10018,
+   "writeDelayMs": 10025,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 108,
+   "lastSyncShownMs": 151,
    "syncDisplay": [
     {
-     "at": 108,
+     "at": 151,
      "t": "Last sync: just now"
     }
    ],
