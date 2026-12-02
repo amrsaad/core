@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T21:02:11.960Z",
+ "at": "2026-12-02T04:34:53.324Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "n3sz sync: first upload released (sync now) after 3.2 s",
-    "n3sz sync: packed 2 kB to 1 kB",
-    "n3sz sync: PUT ok 2 kB in 0.0 s",
-    "n3sz app: hidden"
+    "goi2 sync: first upload released (sync now) after 3.2 s",
+    "goi2 sync: packed 2 kB to 1 kB",
+    "goi2 sync: PUT ok 2 kB in 0.0 s",
+    "goi2 app: hidden"
    ],
-   "writeDelayMs": 10047,
+   "writeDelayMs": 10036,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 421,
+   "lastSyncShownMs": 292,
    "syncDisplay": [
     {
-     "at": 421,
+     "at": 292,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 24,
    "diagSample": [
-    "0js9 sync: first upload released (sync now) after 3.1 s",
-    "0js9 sync: packed 2 kB to 1 kB",
-    "0js9 sync: PUT ok 2 kB in 0.0 s",
-    "0js9 app: hidden"
+    "pb9u sync: first upload released (sync now) after 3.1 s",
+    "pb9u sync: packed 2 kB to 1 kB",
+    "pb9u sync: PUT ok 2 kB in 0.0 s",
+    "pb9u app: hidden"
    ],
-   "writeDelayMs": 10025,
+   "writeDelayMs": 10018,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 132,
+   "lastSyncShownMs": 108,
    "syncDisplay": [
     {
-     "at": 132,
+     "at": 108,
      "t": "Last sync: just now"
     }
    ],
