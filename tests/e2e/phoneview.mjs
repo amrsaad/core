@@ -130,7 +130,11 @@ const M83 = mk(83, 'body', { form: 'text', videoId: 'texto00083', author: 'Autho
 const M84 = mk(84, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/84.m3u8', hook: 'ونمجِّدك بكل صفات:الإيمان والعمل', excerpt: AR_TXT, context: 'قال:{وَالْعَصْرِ} ثم:قد يكون خسارًا', recall: { question: 'ما الذي يلي:هذا الكلام؟', options: ['خطأ:أولا', 'صحيح:ثانيا', 'خطأ:ثالثا'], correct: 1, why: 'لأن:هذا هو الجواب الصحيح' } });
 // Runde 57: arabischer Audio-Moment ohne Titelbild mit Zeilen ab 0 s (Gegenstück zu 58, Karte mit und ohne Bild über die ganze Folge messen)
 const M101 = mk(101, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/101.m3u8', hook: 'هذا عنوان تجريبي طويل قليلا للحظة الاختبار', cues: AR_CUES });
-const ALL = [...moments, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70, M90, M91];
+// Runde 61: drei Audio-Momente mit Titelbild auf dem Testhost i1.sndcdn.com (im Test abgefangen, kein echter Server). 112: die kleine Variante fehlt (Fehler), das Original ist da.
+const M110 = mk(110, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/110.m3u8', hook: 'Testmoment 110 brain, ein kurzer Satz', thumb: 'https://i1.sndcdn.com/artworks-r61a-original.jpg' });
+const M111 = mk(111, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/111.m3u8', hook: 'Testmoment 111 brain, ein kurzer Satz', thumb: 'https://i1.sndcdn.com/artworks-r61b-t3000x3000.jpg' });
+const M112 = mk(112, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/112.m3u8', hook: 'Testmoment 112 brain, ein kurzer Satz', thumb: 'https://i1.sndcdn.com/artworks-r61c-original.jpg' });
+const ALL = [...moments, M110, M111, M112, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70, M90, M91];
 const numOf = (m) => Number(m.id.slice(4, 11));
 const poolOf = async (audio, text = null) => {
   const iv2 = crypto.getRandomValues(new Uint8Array(12));
@@ -145,6 +149,7 @@ const POOL_O = await poolOf([78, 79, 80, 81, 82]);
 const POOL_Q = await poolOf([76, 40]);
 const POOL_C = await poolOf([40, 44, 68, 69, 70]);
 const POOL_N = await poolOf([90, 91]);
+const POOL_61 = await poolOf([110, 111, 112]);
 ALL.push(M101);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
 const POOL_G = await poolOf([40, 58, 59]);
@@ -1021,6 +1026,65 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       }
     }
     if (process.env.PV_ONLY === '59') throw new Error('PV_ONLY');
+
+    // ---------- Runde 61: Titelbild in kleiner Variante, Titelbild des nächsten Moments schon vor dem Wisch angefordert ----------
+    sec('Runde 61: kleine Variante (sndcdn), Rückfall auf das Original, Vorladen des nächsten Titelbilds');
+    {
+      const A61 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34, standalone: true, scheme: 'dark' };
+      const o = await open(type, A61, { tab: null, pool: POOL_61 }); const pg = o.pg;
+      const reqs = [];
+      // Testhost abfangen: kein Netzzugriff. Die kleine Variante von 112 fehlt (Fehler), alles andere kommt. Die zuletzt angelegte Regel gilt zuerst.
+      await o.cx.route(/i1\.sndcdn\.com\//, (x) => { reqs.push({ u: x.request().url(), t: Date.now() }); return x.fulfill({ contentType: 'image/png', body: PNG }); });
+      await o.cx.route(/i1\.sndcdn\.com\/artworks-r61c-t500x500/, (x) => { reqs.push({ u: x.request().url(), t: Date.now() }); return x.abort(); });
+      const tag = '61';
+      const SMALLOF = { [idOf(110)]: 'https://i1.sndcdn.com/artworks-r61a-t500x500.jpg', [idOf(111)]: 'https://i1.sndcdn.com/artworks-r61b-t500x500.jpg', [idOf(112)]: 'https://i1.sndcdn.com/artworks-r61c-t500x500.jpg' };
+      const ORIGOF = { [idOf(112)]: 'https://i1.sndcdn.com/artworks-r61c-original.jpg' };
+      try {
+        await gotoTab(pg, 'audio');
+        await showMoment(pg, idOf(110));
+        await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes'; }, undefined, 8000);
+        const a = await pg.evaluate(() => ({ ready: document.querySelector('[data-testid=ph-cover]')?.dataset.ready, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') }));
+        console.error(`61 a: sichtbares Bild ready ${a.ready}, Adresse endet auf ${String(a.src).slice(-26)}`);
+        c[`${tag} a: sichtbares Titelbild data-ready=yes`] = a.ready === 'yes';
+        c[`${tag} a: sichtbares Bild ist die kleine Variante (t500x500)`] = a.src === SMALLOF[idOf(110)];
+        c[`${tag} a: die große Datei wurde nie angefordert`] = !reqs.some((r) => /original\.jpg|t3000x3000/.test(r.u) && /r61[ab]/.test(r.u));
+        // Nächster Moment: sein Bild muss schon vor dem Wisch angefordert sein
+        // Reihenfolge festlegen: 111 steht als Nächster (die Reihe ist sonst gemischt)
+        const nextId = await pg.evaluate((i) => { window.__core.arrange([i]); return window.__core.queue()[window.__core.idx() + 1]; }, idOf(111));
+        const nextSmall = SMALLOF[nextId];
+        for (let n = 0; n < 40 && !reqs.some((r) => r.u === nextSmall); n++) await pg.waitForTimeout(150);
+        const before = reqs.some((r) => r.u === nextSmall);
+        const preLines = await pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: pre ${i} `)), nextId);
+        console.error(`61 b: nächster Moment ${nextId}, vor dem Wisch angefordert ${before}, Diag ${JSON.stringify(preLines)}`);
+        c[`${tag} b: Titelbild des nächsten Moments vor dem Wisch angefordert (kleine Variante)`] = nextId === idOf(111) && !!nextSmall && before;
+        c[`${tag} b: Diag-Zeile "cover: pre <id> ok|error", ohne Adresse`] = preLines.length === 1 && /^cover: pre \S+ (ok \d+ms|error)$/.test(preLines[0]) && !/https?:|sndcdn|r61/.test(preLines[0]);
+        const nReq = reqs.filter((r) => r.u === nextSmall).length;
+        await pg.evaluate(() => window.__core.next());
+        await waitFor(pg, (i) => window.__core.moment()?.id === i, nextId, 5000, true);
+        await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes'; }, undefined, 8000, true);
+        await pg.waitForTimeout(300);
+        const b = await pg.evaluate(() => ({ ready: document.querySelector('[data-testid=ph-cover]')?.dataset.ready, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') }));
+        const nReq2 = reqs.filter((r) => r.u === nextSmall).length;
+        const cvD = await pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), nextId);
+        console.error(`61 c: nach dem Wisch ready ${b.ready}, Anfragen vorher ${nReq} nachher ${nReq2}, Diag ${JSON.stringify(cvD)}`);
+        {
+          c[`${tag} c: nach dem Wisch Titelbild bereit, gleiche Adresse, keine zweite Anfrage`] = b.ready === 'yes' && b.src === nextSmall && nReq2 === nReq;
+          c[`${tag} c: Diag-Urteil ok, kein error`] = cvD.length >= 1 && /^cover: \S+ (ok|late 600ms)$/.test(cvD[0]) && !cvD.some((x) => /error/.test(x));
+        }
+        // Rückfall: Moment 112, kleine Variante fehlt, das Original kommt
+        await showMoment(pg, idOf(112));
+        await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes'; }, undefined, 8000, true);
+        const d = await pg.evaluate(() => ({ ready: document.querySelector('[data-testid=ph-cover]')?.dataset.ready, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') }));
+        const d112 = await pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), idOf(112));
+        console.error(`61 d: Rückfall ready ${d.ready}, Original geladen ${d.src === ORIGOF[idOf(112)]}, Diag ${JSON.stringify(d112)}`);
+        c[`${tag} d: kleine Variante fehlt: das Original wird angezeigt, data-ready=yes`] = d.ready === 'yes' && d.src === ORIGOF[idOf(112)];
+        c[`${tag} d: Diag zeigt kein error, keine Adresse`] = d112.length >= 1 && !d112.some((x) => /error|https?:|sndcdn/.test(x));
+        c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
+      } finally {
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '61') throw new Error('PV_ONLY');
 
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');

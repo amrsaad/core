@@ -4,6 +4,7 @@ import { AREA_COLOR, AREA_LABEL } from '../../lib/labels';
 import { isArabic, type Moment } from '../types';
 import { PhoneLyrics } from './PhoneLyrics';
 import { cleanText } from '../textfit';
+import { coverSmall } from '../coverSmall';
 
 /**
  * Runde 45: Inhalt der iPhone-Ansicht zwischen Reiterleiste und Aktionsreihe (Audio und Video). Chip, Kanal, Hook, im Audio das Feld mit dem mitlaufenden Text.
@@ -133,9 +134,12 @@ export function PhoneAudio(p: PhoneAudioProps) {
   // Titelbild nur im aktiven Moment (diese Ansicht steht nur für ihn). Das Quadrat ist immer da (Runde 55, die Karte ist nie leer; Runde 50c: keine Layoutverschiebung):
   // solange kein Bild sichtbar ist (lädt ohne Zeitgrenze, fehlt oder Ladefehler) steht dort das Kopfhörer-Symbol auf der ruhigen Fläche in der Bereichsfarbe, das Bild blendet in 200 ms darüber ein.
   const thumb = coverUrl(p.m.thumb);
-  const [st, setSt] = useState<{ src: string; p: CoverPhase }>({ src: '', p: 'wait' });
+  // Runde 61: zuerst die kleine Variante (coverSmall), bei Fehler einmal die Originaladresse
+  const small = coverSmall(thumb);
+  const [st, setSt] = useState<{ src: string; p: CoverPhase; orig: boolean }>({ src: '', p: 'wait', orig: false });
   const phase: CoverPhase = thumb ? (st.src === thumb ? st.p : 'wait') : 'error';
-  const src = thumb && phase !== 'error' ? thumb : '';
+  const orig = st.src === thumb && st.orig;
+  const src = thumb && phase !== 'error' ? (orig ? thumb : small) : '';
   const ready = !!src && phase === 'ready';
   const reserved = true;
   const img = useRef<HTMLImageElement>(null);
@@ -153,15 +157,20 @@ export function PhoneAudio(p: PhoneAudioProps) {
     settled.current = `${p.m.id}|${thumb}`;
     note(p.m.id, v);
   };
-  const fail = () => { verdict('error'); setSt({ src: thumb, p: 'error' }); };
+  const fail = () => {
+    // Kleine Variante gescheitert und anders als das Original: einmal das Original versuchen, noch kein Urteil
+    if (!orig && small !== thumb) { setSt({ src: thumb, p: 'wait', orig: true }); return; }
+    verdict('error');
+    setSt({ src: thumb, p: 'error', orig });
+  };
   const judge = (el: HTMLImageElement) => {
     if (!(el.naturalWidth >= COVER_MIN_PX && el.naturalHeight >= COVER_MIN_PX)) return fail();
-    setWide(Math.abs(el.naturalWidth / el.naturalHeight - 1) > 0.02 ? thumb : '');
+    setWide(Math.abs(el.naturalWidth / el.naturalHeight - 1) > 0.02 ? (el.getAttribute('src') ?? '') : '');
     const ms = performance.now() - t0.current;
     verdict(ms <= COVER_WAIT_MS ? 'ok' : `late ${COVER_WAIT_MS}ms`);
     // Runde 55: kam das Bild nach dem Urteil "late", steht die Wartezeit in einer zweiten Zeile (ohne Adresse und Quellenname)
     if (ms > COVER_WAIT_MS) note(p.m.id, `arrived ${Math.round(ms)}ms`);
-    setSt({ src: thumb, p: 'ready' });
+    setSt({ src: thumb, p: 'ready', orig });
   };
   useLayoutEffect(() => {
     if (!thumb) {
@@ -215,7 +224,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
             <Icon name="headphones" size="40px" className="ph-art-sym" />
             {src && (
               <img
-                key={`c${p.m.id}`}
+                key={`c${p.m.id}${orig ? 'o' : ''}`}
                 ref={img}
                 className="ph-art-img"
                 data-testid="ph-cover"

@@ -47,7 +47,9 @@ import { DeskCenter, DeskTextFoot, DeskTextHead } from './desk/DeskCenter';
 import { DeskQueue } from './desk/DeskQueue';
 import { PhoneActions } from './phone/PhoneActions';
 import { PhoneTransport, PhoneTextBar } from './phone/PhoneTransport';
-import { PhoneAudio, PhoneVideo } from './phone/PhoneContent';
+import { PhoneAudio, PhoneVideo, coverUrl } from './phone/PhoneContent';
+import { coverSmall } from './coverSmall';
+import { preloadCover } from './coverPreload';
 import { PhoneTextFoot, PhoneTextHead } from './phone/PhoneText';
 import { usePhoneTextFit } from './phone/usePhoneTextFit';
 import { usePhoneViewport } from './phone/usePhoneViewport';
@@ -455,6 +457,22 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     setMood(active && moodArea ? moodArea : null);
     return () => setMood(null);
   }, [active, moodArea]);
+  // Runde 61: Titelbild der nächsten Audio-Momente vorladen (kleine Variante, wie PhoneAudio sie zeigt), damit es beim Wischen im Cache liegt.
+  // Bei schwachem Netz (weakNow: Merker von Audio-Deck und Video) oder Datensparmodus/2g (lowNet) nur der nächste Moment, sonst die nächsten zwei (der übernächste nur mit kleiner Variante).
+  const aheadId = queue.current[idx + 1]?.id;
+  useEffect(() => {
+    if (!ph || form !== 'audio' || !queue.current[idx]?.audio) return;
+    const n = weakNow() || lowNet() ? 1 : 2;
+    for (let k = 1; k <= n; k++) {
+      const nm = queue.current[idx + k];
+      const u = nm?.audio ? coverUrl(nm.thumb) : '';
+      if (!nm || !u) continue;
+      // Der übernächste Moment nur, wenn es eine kleine Variante gibt: eine große Datei zwei Momente voraus nähme dem Ton bei schwachem Netz die Leitung
+      if (k > 1 && coverSmall(u) === u) continue;
+      preloadCover(coverSmall(u), (ok, ms) => diag.current.push(ok ? `cover: pre ${nm.id} ok ${Math.round(ms)}ms` : `cover: pre ${nm.id} error`));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ph, form, idx, aheadId, queue.current.length]);
   const [, setTick] = useState(0);
   const rerender = () => setTick((t) => t + 1);
   const [progress, setProgress] = useState(0);
@@ -4760,7 +4778,7 @@ function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {
   if (!mm || mm.form === 'text') return null;
   // Runde 51: iPhone-Ansicht, Audio: das Cover zeigt PhoneAudio selbst. Hier höchstens das Cover des aktiven und des nächsten Moments vorladen, nur mit echtem thumb (nie der Rückfall auf i.ytimg.com), sonst kein Bild.
   if (phoneAudio && mm.audio)
-    return <div className="vaudio">{phoneAudio === 'art' && mm.thumb ? <Cover className="vaudio-art" src={mm.thumb} /> : null}</div>;
+    return <div className="vaudio">{phoneAudio === 'art' && mm.thumb ? <Cover className="vaudio-art" src={coverSmall(mm.thumb.trim())} /> : null}</div>;
   if (!mm.audio)
     return (
       <>
