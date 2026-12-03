@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T12:40:18.489Z",
+ "at": "2026-12-03T14:29:30.144Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "4ihm sync: first upload released (sync now) after 3.2 s",
-    "4ihm sync: packed 2 kB to 1 kB",
-    "4ihm sync: PUT ok 2 kB in 0.0 s",
-    "4ihm app: hidden"
+    "60rc sync: first upload released (sync now) after 3.2 s",
+    "60rc sync: packed 2 kB to 1 kB",
+    "60rc sync: PUT ok 2 kB in 0.0 s",
+    "60rc app: hidden"
    ],
-   "writeDelayMs": 10051,
+   "writeDelayMs": 10038,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 395,
+   "lastSyncShownMs": 374,
    "syncDisplay": [
     {
-     "at": 395,
+     "at": 373,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 26,
    "diagSample": [
-    "chvv sync: first upload released (sync now) after 3.1 s",
-    "chvv sync: packed 2 kB to 1 kB",
-    "chvv sync: PUT ok 2 kB in 0.0 s",
-    "chvv app: hidden"
+    "kd9a sync: first upload released (sync now) after 3.1 s",
+    "kd9a sync: packed 2 kB to 1 kB",
+    "kd9a sync: PUT ok 2 kB in 0.0 s",
+    "kd9a app: hidden"
    ],
-   "writeDelayMs": 10027,
+   "writeDelayMs": 10025,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 145,
+   "lastSyncShownMs": 133,
    "syncDisplay": [
     {
-     "at": 145,
+     "at": 133,
      "t": "Last sync: just now"
     }
    ],
