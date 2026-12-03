@@ -1,125 +1,77 @@
 {
  "date": "2026-12-03",
  "seed": false,
- "candidates": 231,
- "accepted": 213,
- "rejectedCount": 18,
- "passRate": 0.922,
+ "candidates": 250,
+ "accepted": 240,
+ "rejectedCount": 10,
+ "passRate": 0.96,
  "selected": 16,
  "selectedByArea": {
   "brain": 14,
   "body": 0,
   "beat": 2
  },
- "total": 3574,
+ "total": 3590,
  "rejected": [
   {
-   "id": "pmid:42445655",
+   "id": "pmid:42889437",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "AI-Augmented Mentorship in Orthopedic Surgery"
+   "headline": "Effectiveness of NSAIDs premedication following third molar extraction"
   },
   {
-   "id": "pmid:41590385",
+   "id": "pmid:41783063",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Artificial Intelligence and Machine Learning in Bone Metastasis Management"
+   "headline": "Western medical acupuncture techniques for pain management in athletes"
   },
   {
-   "id": "pmid:41527165",
+   "id": "pmid:43030463",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Artificial Intelligence in Coronary Computed Tomography"
+   "headline": "Exploring Artificial Intelligence Models for the Detection and Prediction of Sarcopenia"
   },
   {
-   "id": "pmid:42689038",
+   "id": "pmid:41480344",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "The Leeuwenhoek paradox in dental artificial intelligence"
+   "headline": "Clinical prediction models for post-stroke depression"
   },
   {
-   "id": "pmid:42577893",
+   "id": "pmid:42325316",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Quantifying Metabolic Syndrome Severity"
+   "headline": "Art-based interventions and non-motor outcomes in Parkinson's disease"
   },
   {
-   "id": "pmid:43123851",
+   "id": "pmid:39757287",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Current Status of AI-Assisted Pap Screening in China"
+   "headline": "Artificial intelligence in antimicrobial stewardship"
   },
   {
-   "id": "pmid:42199650",
+   "id": "pmid:41567770",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Toxicodynamics and Human Health Risks of Metal Nanoparticles"
+   "headline": "Comparative effectiveness of traditional Chinese exercises for knee osteoarthritis"
   },
   {
-   "id": "pmid:41783697",
+   "id": "pmid:42291748",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Prevalence and patterns of psychiatric comorbidities in type 2 diabetes mellitus"
+   "headline": "The effects of exercise interventions on bone mineral density in middle-aged and older men"
   },
   {
-   "id": "pmid:41610568",
+   "id": "pmid:41337874",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "The role of artificial intelligence in sarcopenia"
+   "headline": "Applications of artificial intelligence-based conversational agents in healthcare"
   },
   {
-   "id": "pmid:41641332",
+   "id": "pmid:42852227",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Efficacy and safety of stellate ganglion block for tinnitus"
-  },
-  {
-   "id": "pmid:42794920",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Multimodal Artificial Intelligence in Lung Cancer"
-  },
-  {
-   "id": "pmid:42028333",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Comparisons of Intraocular Lens Calculation Formulas for Eyes With Astigmatism"
-  },
-  {
-   "id": "pmid:43041763",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Radiomics- based biomarkers for immunotherapy in non-small cell lung cancer"
-  },
-  {
-   "id": "pmid:42423711",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Universal interventions to improve young children's mental well-being"
-  },
-  {
-   "id": "pmid:41346991",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Clinical applications of large language models in knee osteoarthritis: a systematic review"
-  },
-  {
-   "id": "pmid:41643064",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Exploring Clinician Perspectives on Artificial Intelligence in Primary Care"
-  },
-  {
-   "id": "pmid:41719115",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Value of Machine Learning Models for Cell-Free DNA-Based Multi-Cancer Early Detection"
-  },
-  {
-   "id": "pmid:42310664",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Transformer-based models in dentistry: a systematic review"
+   "headline": "Effects of generative artificial intelligence on students' learning motivation"
   }
  ],
  "skippedByBuilder": [
@@ -2741,6 +2693,242 @@
   },
   {
    "id": "pmid:36623867",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38199527",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37611892",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:34954332",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37154065",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39725023",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36333227",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39755350",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39954936",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37683184",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36423732",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39245300",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36728028",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40334739",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36581531",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37696451",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35660416",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38513948",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40769301",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41985834",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42376655",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41486117",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41907594",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:41675088",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42553159",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42534823",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42491015",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42793686",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42781544",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41919083",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42609444",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41919256",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41608456",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:42292585",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41122169",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41681818",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42460018",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40323647",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39635592",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42169935",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42528679",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42624598",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42893284",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:43013774",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42738276",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42851737",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42798532",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42412916",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42754668",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42145491",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42890874",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42377343",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42090319",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42369207",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43106749",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42394422",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36752769",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38216322",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35700439",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36730979",
    "reason": "Titel zu lang für Headline"
   }
  ]
