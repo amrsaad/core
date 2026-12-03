@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T16:16:42.924Z",
+ "at": "2026-12-03T19:29:30.285Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 26,
+   "diagLines": 25,
    "diagSample": [
-    "3oz5 sync: first upload released (sync now) after 3.1 s",
-    "3oz5 sync: packed 2 kB to 1 kB",
-    "3oz5 sync: PUT ok 2 kB in 0.0 s",
-    "3oz5 app: hidden"
+    "bsqs sync: first upload released (sync now) after 3.1 s",
+    "bsqs sync: packed 2 kB to 1 kB",
+    "bsqs sync: PUT ok 2 kB in 0.0 s",
+    "bsqs app: hidden"
    ],
-   "writeDelayMs": 10032,
+   "writeDelayMs": 10040,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 284,
+   "lastSyncShownMs": 305,
    "syncDisplay": [
     {
-     "at": 284,
+     "at": 305,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 26,
    "diagSample": [
-    "n65z sync: first upload released (sync now) after 3.1 s",
-    "n65z sync: packed 2 kB to 1 kB",
-    "n65z sync: PUT ok 2 kB in 0.0 s",
-    "n65z app: hidden"
+    "40ai sync: first upload released (sync now) after 3.1 s",
+    "40ai sync: packed 2 kB to 1 kB",
+    "40ai sync: PUT ok 2 kB in 0.0 s",
+    "40ai app: hidden"
    ],
-   "writeDelayMs": 10017,
+   "writeDelayMs": 10023,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 104,
+   "lastSyncShownMs": 111,
    "syncDisplay": [
     {
-     "at": 104,
+     "at": 111,
      "t": "Last sync: just now"
     }
    ],
