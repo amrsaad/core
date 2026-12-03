@@ -50,6 +50,7 @@ import { PhoneTransport, PhoneTextBar } from './phone/PhoneTransport';
 import { PhoneAudio, PhoneVideo, coverUrl } from './phone/PhoneContent';
 import { coverSmall } from './coverSmall';
 import { preloadCover } from './coverPreload';
+import { coverAheadPlan } from './coverAhead';
 import { PhoneTextFoot, PhoneTextHead } from './phone/PhoneText';
 import { usePhoneTextFit } from './phone/usePhoneTextFit';
 import { usePhoneViewport } from './phone/usePhoneViewport';
@@ -458,19 +459,25 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     return () => setMood(null);
   }, [active, moodArea]);
   // Runde 61: Titelbild der nächsten Audio-Momente vorladen (kleine Variante, wie PhoneAudio sie zeigt), damit es beim Wischen im Cache liegt.
-  // Bei schwachem Netz (weakNow: Merker von Audio-Deck und Video) oder Datensparmodus/2g (lowNet) nur der nächste Moment, sonst die nächsten zwei (der übernächste nur mit kleiner Variante).
+  // Runde 62: die App zieht beim Wisch einen Moment vor, dessen Ton im Vorrat schon bereit ist (readyFirst), das muss nicht idx+1 sein. Darum zählen außer idx+1
+  // alle Momente bis idx+POOL_WINDOW, deren Ton bereit ist (auch bei schwachem Netz). idx+2 sonst nur mit kleiner Variante und ohne schwaches Netz (weakNow: Merker von Audio-Deck und Video, lowNet: Datensparmodus/2g).
+  // Der Lauf hängt in einer Ref, damit auch audioDeck.onReady (neue Bereitschaft) ihn ohne veraltete Closure anstoßen kann.
+  const preloadAhead = () => {
+    if (!ph || form !== 'audio' || !queue.current[idxRef.current]?.audio || isBackground(document.visibilityState)) return;
+    const plan = coverAheadPlan(queue.current, idxRef.current, {
+      weak: weakNow() || lowNet(),
+      window: POOL_WINDOW,
+      poolReady: (m) => LOCAL.has(keyOf(m)) || audioDeck.poolReady(keyOf(m)),
+      isAudio: (m) => !!m.audio,
+      url: (m) => coverUrl(m.thumb),
+    });
+    for (const it of plan) preloadCover(it.url, (ok, ms) => diag.current.push(ok ? `cover: pre ${it.id} ok ${Math.round(ms)}ms` : `cover: pre ${it.id} error`));
+  };
+  const preloadAheadRef = useRef(preloadAhead);
+  preloadAheadRef.current = preloadAhead;
   const aheadId = queue.current[idx + 1]?.id;
   useEffect(() => {
-    if (!ph || form !== 'audio' || !queue.current[idx]?.audio) return;
-    const n = weakNow() || lowNet() ? 1 : 2;
-    for (let k = 1; k <= n; k++) {
-      const nm = queue.current[idx + k];
-      const u = nm?.audio ? coverUrl(nm.thumb) : '';
-      if (!nm || !u) continue;
-      // Der übernächste Moment nur, wenn es eine kleine Variante gibt: eine große Datei zwei Momente voraus nähme dem Ton bei schwachem Netz die Leitung
-      if (k > 1 && coverSmall(u) === u) continue;
-      preloadCover(coverSmall(u), (ok, ms) => diag.current.push(ok ? `cover: pre ${nm.id} ok ${Math.round(ms)}ms` : `cover: pre ${nm.id} error`));
-    }
+    preloadAheadRef.current();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ph, form, idx, aheadId, queue.current.length]);
   const [, setTick] = useState(0);
@@ -1958,6 +1965,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // sichtbar ist und ein Element bereit steht. Verdeckt bleibt es vorgemerkt (nie ein Netzstart verdeckt, Entscheidung 45).
     audioDeck.onReady = (n) => {
       diag.current.push(`pool ${n}/${POOL} ready`);
+      // Runde 62: ein Ton ist bereit, sein Titelbild wird jetzt angefordert, falls er im Fenster steht
+      preloadAheadRef.current();
       if (queuedNext.current && !isBackground(document.visibilityState)) lockNextRef.current(true);
     };
     // Kaltstart: auf die Blob-URL aus dem Vorrat warten statt vom Netz zu starten
@@ -3887,6 +3896,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     const on = () => {
       visAt.current = Date.now();
       visRef.current(document.visibilityState);
+      // Runde 62: zurück aus dem Hintergrund fehlende Titelbilder der nächsten Momente nachholen (verdeckt lief nichts)
+      if (!isBackground(document.visibilityState)) preloadAheadRef.current();
     };
     document.addEventListener('visibilitychange', on);
     return () => document.removeEventListener('visibilitychange', on);
@@ -4778,7 +4789,7 @@ function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {
   if (!mm || mm.form === 'text') return null;
   // Runde 51: iPhone-Ansicht, Audio: das Cover zeigt PhoneAudio selbst. Hier höchstens das Cover des aktiven und des nächsten Moments vorladen, nur mit echtem thumb (nie der Rückfall auf i.ytimg.com), sonst kein Bild.
   if (phoneAudio && mm.audio)
-    return <div className="vaudio">{phoneAudio === 'art' && mm.thumb ? <Cover className="vaudio-art" src={coverSmall(mm.thumb.trim())} /> : null}</div>;
+    return <div className="vaudio">{phoneAudio === 'art' && mm.thumb ? <Cover className="vaudio-art" src={coverSmall(mm.thumb.trim())} plain /> : null}</div>;
   if (!mm.audio)
     return (
       <>
@@ -4799,7 +4810,8 @@ function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {
  * sonst zeigte es das Bild des vorigen Moments, bis das neue geladen ist. Bei Ladefehler bleibt die Fläche neutral (leeres alt, die Hintergrundfarbe der Kachel, kein Bildsymbol; das Element bleibt, es deckt den Player ab).
  */
 /** fallback (nur Desktop-Audio): nach einem Ladefehler statt der leeren Bildfläche, bei "online" wieder das Bild */
-function Cover({ src, className, fallback }: { src: string; className: string; fallback?: ReactNode }) {
+/** plain (Runde 62, verstecktes Titelbild der iPhone-Ansicht): referrerPolicy und decoding wie beim Vorladen und beim sichtbaren Bild, damit alle drei Anfragen gleich sind */
+function Cover({ src, className, fallback, plain }: { src: string; className: string; fallback?: ReactNode; plain?: boolean }) {
   const [st, setSt] = useState(() => coverStart(src));
   // Neue Adresse: sofort neuer Zustand, noch im selben Aufbau (kein Bild der alten Adresse im DOM)
   const cur = coverStep(st, { type: 'src', src });
@@ -4810,7 +4822,7 @@ function Cover({ src, className, fallback }: { src: string; className: string; f
     return () => window.removeEventListener('online', on);
   }, [src]);
   if (cur.bad && fallback) return <>{fallback}</>;
-  return <img key={coverKey(cur)} className={className} src={cur.src} alt="" draggable={false} onError={() => setSt((x) => coverStep(x, { type: 'error' }))} />;
+  return <img key={coverKey(cur)} className={className} {...(plain ? { referrerPolicy: 'no-referrer' as const, decoding: 'async' as const } : {})} src={cur.src} alt="" draggable={false} onError={() => setSt((x) => coverStep(x, { type: 'error' }))} />;
 }
 
 /** Ruhige Endseite: Satz, zweiter Satz, zwei Knöpfe zu den anderen Reitern. Wisch nach unten geht zurück (nur hinter dem letzten Moment). */

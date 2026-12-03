@@ -230,12 +230,12 @@ export function PhoneAudio(p: PhoneAudioProps) {
                 data-testid="ph-cover"
                 data-ready={ready ? 'yes' : 'no'}
                 data-fit={wide === src ? 'contain' : 'cover'}
+                decoding="async"
+                referrerPolicy="no-referrer"
                 src={src}
                 alt=""
                 width={128}
                 height={128}
-                decoding="async"
-                referrerPolicy="no-referrer"
                 onLoad={(e) => judge(e.currentTarget)}
                 onError={fail}
               />

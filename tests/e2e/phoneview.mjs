@@ -134,7 +134,9 @@ const M101 = mk(101, 'brain', { form: 'audio', audio: true, hls: 'https://stream
 const M110 = mk(110, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/110.m3u8', hook: 'Testmoment 110 brain, ein kurzer Satz', thumb: 'https://i1.sndcdn.com/artworks-r61a-original.jpg' });
 const M111 = mk(111, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/111.m3u8', hook: 'Testmoment 111 brain, ein kurzer Satz', thumb: 'https://i1.sndcdn.com/artworks-r61b-t3000x3000.jpg' });
 const M112 = mk(112, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/112.m3u8', hook: 'Testmoment 112 brain, ein kurzer Satz', thumb: 'https://i1.sndcdn.com/artworks-r61c-original.jpg' });
-const ALL = [...moments, M110, M111, M112, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70, M90, M91];
+// Runde 62: acht Audio-Momente mit Titelbild auf dem Testhost i1.sndcdn.com (eigene Nummern 120 bis 127, eigene Bildadressen), für das Vorladen aller Momente, deren Ton im Vorrat bereit ist
+const MS62 = [120, 121, 122, 123, 124, 125, 126, 127].map((i) => mk(i, 'brain', { form: 'audio', audio: true, hls: `https://stream.test/${i}.m3u8`, hook: `Testmoment ${i} brain, ein kurzer Satz`, thumb: `https://i1.sndcdn.com/artworks-r62-${i}-original.jpg` }));
+const ALL = [...moments, M110, M111, M112, ...MS62, M84, M83, M76, M78, M79, M80, M81, M82, M58, M59, M60, M61, M62, M63, M64, M65, M66, M67, M72, M73, M68, M69, M70, M90, M91];
 const numOf = (m) => Number(m.id.slice(4, 11));
 const poolOf = async (audio, text = null) => {
   const iv2 = crypto.getRandomValues(new Uint8Array(12));
@@ -150,6 +152,7 @@ const POOL_Q = await poolOf([76, 40]);
 const POOL_C = await poolOf([40, 44, 68, 69, 70]);
 const POOL_N = await poolOf([90, 91]);
 const POOL_61 = await poolOf([110, 111, 112]);
+const POOL_62 = await poolOf([120, 121, 122, 123, 124, 125, 126, 127]);
 ALL.push(M101);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
 const POOL_G = await poolOf([40, 58, 59]);
@@ -635,10 +638,12 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       for (const [pn, base] of [['A', { ...GER, height: 852 }], ['D', D55], ['C', SIZES[1]]]) {
         for (const scheme of (pn === 'A' ? ['light', 'dark'] : ['dark'])) {
           const size = { ...base, scheme }; const tag = `55 ${pn} ${scheme}`;
+          // Runde 62: die Zurückhaltung gilt schon vor open(), denn das Vorladen fordert das Bild gleich nach dem Öffnen an. Sicherheitsfreigabe nach 30 s.
+          let release; HOLD.p = new Promise((res) => { release = res; setTimeout(res, 30000); });
           const o = await open(type, size, { tab: 'audio', pool: POOL_N }); const pg = o.pg;
           const diagOf = (id) => pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), id);
           // Zustand 1: Ton lädt (noch keine Zeile fällig, erste Zeile bei 30 s), Titelbild hängt (Anfrage 5 s zurückgehalten)
-          let release; const t0 = Date.now(); HOLD.p = new Promise((res) => { release = res; setTimeout(res, 5000); });
+          const t0 = Date.now();
           await showMoment(pg, idOf(90)); await pg.waitForTimeout(700);
           const pre = await pg.evaluate(MEAS55);
           const preD = await diagOf(idOf(90));
@@ -1087,6 +1092,140 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       }
     }
     if (process.env.PV_ONLY === '61') throw new Error('PV_ONLY');
+
+    // ---------- Runde 62: Titelbild jedes Moments, dessen Ton im Vorrat bereit ist, vor dem Wisch angefordert ----------
+    sec('Runde 62: Vorladen der Titelbilder aller bereiten Momente im Fenster');
+    {
+      const A62 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34, standalone: true, scheme: 'dark' };
+      const o = await open(type, A62, { tab: null, pool: POOL_62 }); const pg = o.pg;
+      const reqs = [];
+      // Testhost abfangen: kein Netzzugriff
+      await o.cx.route(/i1\.sndcdn\.com\//, (x) => { reqs.push({ u: x.request().url(), t: Date.now() }); return x.fulfill({ contentType: 'image/png', body: PNG }); });
+      const tag = '62';
+      const smallOf = (id) => `https://i1.sndcdn.com/artworks-r62-${Number(id.slice(4, 11))}-t500x500.jpg`;
+      try {
+        await gotoTab(pg, 'audio');
+        // Warten, bis der Vorrat mehrere Töne bereit hält (mindestens 4)
+        await waitFor(pg, () => window.__core.deck().pool.filter((e) => e.ready).length >= 4, undefined, 12000, true);
+        await pg.waitForTimeout(600);
+        const snap = await pg.evaluate(() => {
+          const q = window.__core.queue(); const i = window.__core.idx();
+          // Der Vorrat nennt die Momente mit ihrer Nummer (ohne Zusatz nach dem Doppelpunkt), die Warteschlange mit voller Kennung
+          const ready = new Set(window.__core.deck().pool.filter((e) => e.ready).map((e) => String(e.id).slice(0, 11)));
+          return { idx: i, cur: q[i], q: q.slice(i + 1, i + 7), ready: q.filter((x) => ready.has(x.slice(0, 11))) };
+        });
+        // Erwartet: idx+1 und jeder bereite Moment bis idx+6 (Testmomente 120 bis 127 sind alle Audio mit Adresse)
+        const mine = (id) => /^test00001(2[0-7])/.test(id);
+        const expectIds = snap.q.filter((id, k) => mine(id) && (k === 0 || snap.ready.includes(id)));
+        const far = snap.q.map((id, k) => [id, k + 1]).filter(([id, pos]) => pos >= 3 && expectIds.includes(id));
+        for (let n = 0; n < 40 && !expectIds.every((id) => reqs.some((r) => r.u === smallOf(id))); n++) await pg.waitForTimeout(150);
+        const got = expectIds.map((id) => reqs.some((r) => r.u === smallOf(id)));
+        console.error(`62 a: idx ${snap.idx}, Fenster ${JSON.stringify(snap.q.map((x) => Number(x.slice(4, 11))))}, bereit ${JSON.stringify(snap.ready.map((x) => Number(x.slice(4, 11))))}, erwartet ${JSON.stringify(expectIds.map((x) => Number(x.slice(4, 11))))}, angefordert ${JSON.stringify(got)}, weiter als idx+2: ${far.length}`);
+        c[`${tag} a: Titelbilder aller bereiten Momente im Fenster (und idx+1) vor dem Wisch angefordert`] = expectIds.length >= 2 && got.every(Boolean);
+        c[`${tag} a: mindestens ein Moment an idx+3 oder weiter dabei`] = far.length >= 1;
+        // Je Moment genau eine Zeile "cover: pre <id> ok <n>ms", ohne Adresse
+        // Runde 62: auf die Diag-Zeilen warten statt feste Zeit (jede Vorladung meldet "ok" oder "error")
+        await waitFor(pg, (ids) => ids.every((i) => window.__core.diag().some((x) => x.startsWith(`cover: pre ${i} `))), expectIds, 8000, true);
+        const lines = await pg.evaluate((ids) => ids.map((i) => window.__core.diag().filter((x) => x.startsWith(`cover: pre ${i} `))), expectIds);
+        console.error(`62 b: Diag-Zeilen ${JSON.stringify(lines.map((l) => l.length))}, ${JSON.stringify(lines.flat().slice(0, 3))}`);
+        c[`${tag} b: je Moment genau eine Zeile "cover: pre <id> ok <n>ms", ohne Adresse`] = lines.length === expectIds.length && lines.every((l) => l.length === 1 && /^cover: pre \S+ ok \d+ms$/.test(l[0]) && !/https?:|sndcdn|r62/.test(l[0]));
+        // Wisch: gezeigt wird, was moment() nach dem Wisch meldet
+        const nReq = Object.fromEntries(expectIds.map((id) => [id, reqs.filter((r) => r.u === smallOf(id)).length]));
+        await pg.evaluate(() => window.__core.next());
+        await pg.waitForTimeout(500);
+        await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes'; }, undefined, 8000, true);
+        await pg.waitForTimeout(300);
+        const shown = await pg.evaluate(() => ({ id: window.__core.moment()?.id, ready: document.querySelector('[data-testid=ph-cover]')?.dataset.ready }));
+        const cv = await pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), shown.id);
+        const pulled = await pg.evaluate(() => window.__core.diag().filter((x) => x.startsWith('deck: ready first')).length);
+        const nReq2 = reqs.filter((r) => r.u === smallOf(shown.id)).length;
+        console.error(`62 c: gezeigt ${Number(String(shown.id ?? '').slice(4, 11) || NaN)} (erwartet gewesen ${expectIds.includes(shown.id)}, idx+1 war ${Number(snap.q[0]?.slice(4, 11) ?? NaN)}), ready ${shown.ready}, Diag ${JSON.stringify(cv)}, Anfragen vorher ${nReq[shown.id] ?? '-'} nachher ${nReq2}, deck: ready first ${pulled}x`);
+        c[`${tag} c: nach dem Wisch ist das sichtbare Titelbild data-ready=yes`] = shown.ready === 'yes';
+        c[`${tag} c: Diag-Urteil des gezeigten Moments ist ok, nicht late`] = expectIds.includes(shown.id) && cv.length >= 1 && cv[0] === `cover: ${shown.id} ok`;
+        c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
+      } finally {
+        await o.browser.close();
+      }
+    }
+
+    // Runde 62 e: "Moment wird vorgezogen". Die Töne von idx+1 und idx+2 laden künstlich langsam (ihr load() hängt), dahinter sind Töne sofort bereit.
+    // Der Wisch zieht dann einen Moment an idx+3 oder weiter vor ("deck: ready first ... (go)"). Dessen Titelbild muss schon vor dem Wisch angefordert sein und beim Zeigen sofort da sein.
+    {
+      const A62 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34, standalone: true, scheme: 'dark' };
+      // Die Töne der Momente 126 und 127 laden nie (ihr load() hängt). Der Test legt sie danach an idx+1 und idx+2.
+      const SLOW2 = () => {
+        const P = HTMLMediaElement.prototype;
+        const orig = P.load;
+        window.__slow = ['test0000126', 'test0000127'];
+        // Quelle heißt https://stream.test/<Nummer>.m3u8, die Kennung des Moments test<Nummer, 7 Stellen>
+        const idOf = (src) => { const n = (/\/([^/.]+)\.m3u8/.exec(src) ?? [])[1] ?? ''; return n ? `test${n.padStart(7, '0')}` : ''; };
+        P.load = function () {
+          const src = String(this.__src || '');
+          if (src && window.__slow.includes(idOf(src))) return undefined;
+          return orig.call(this);
+        };
+        // Ereignisse, die ein Element bereit melden, kommen für diese Töne nie an
+        const de = P.dispatchEvent;
+        P.dispatchEvent = function (ev) {
+          const src = String(this.__src || '');
+          if (src && window.__slow.includes(idOf(src)) && /^(loadedmetadata|loadeddata|canplay|canplaythrough|progress)$/.test(ev.type)) return true;
+          return de.call(this, ev);
+        };
+        // Die Nachbildung meldet readyState 4, sobald eine Quelle steht: für diese zwei Töne bleibt es bei 0 (nicht bereit)
+        const rs = Object.getOwnPropertyDescriptor(P, 'readyState');
+        Object.defineProperty(P, 'readyState', { configurable: true, get() { const src = String(this.__src || ''); return src && window.__slow.includes(idOf(src)) ? 0 : rs.get.call(this); } });
+      };
+      const o = await open(type, A62, { tab: null, pool: POOL_62, init: SLOW2 }); const pg = o.pg;
+      const reqs = [];
+      await o.cx.route(/i1\.sndcdn\.com\//, (x) => { reqs.push({ u: x.request().url(), t: Date.now() }); return x.fulfill({ contentType: 'image/png', body: PNG }); });
+      const tag = '62';
+      const smallOf = (id) => `https://i1.sndcdn.com/artworks-r62-${Number(id.slice(4, 11))}-t500x500.jpg`;
+      try {
+        await gotoTab(pg, 'audio');
+        await pg.evaluate((ids) => { window.__core.arrange(ids); }, [idOf(126), idOf(127)]);
+        await waitFor(pg, () => window.__core.deck().pool.filter((e) => e.ready).length >= 2, undefined, 12000, true);
+        await pg.waitForTimeout(600);
+        // Lage lesen (ohne Wisch): erster bereiter Moment hinter idx+2 und ob sein Bild schon angefordert ist
+        const look = () => pg.evaluate(() => {
+          const q = window.__core.queue(); const i = window.__core.idx();
+          const ready = window.__core.deck().pool.filter((e) => e.ready).map((e) => String(e.id).slice(0, 11));
+          const rest = q.slice(i + 3);
+          return { i, cur: q[i], planned: q[i + 1], second: q[i + 2], ready, slow: window.__slow, firstReady: rest.find((x) => ready.includes(x.slice(0, 11))) ?? null, pos: rest.findIndex((x) => ready.includes(x.slice(0, 11))) + 3 };
+        });
+        let l0 = await look();
+        for (let n = 0; n < 40 && !(l0.firstReady && reqs.some((r) => r.u === smallOf(l0.firstReady))); n++) { await pg.waitForTimeout(150); l0 = await look(); }
+        // Bestimmen und wischen in EINEM Schritt: zwischen Lage und next() kann sich nichts ändern. tB: was bis hierher angefordert war, zählt als "vor dem Wisch".
+        const tB = Date.now();
+        const b4 = await pg.evaluate(() => {
+          const q = window.__core.queue(); const i = window.__core.idx();
+          const ready = window.__core.deck().pool.filter((e) => e.ready).map((e) => String(e.id).slice(0, 11));
+          const rest = q.slice(i + 3);
+          const firstReady = rest.find((x) => ready.includes(x.slice(0, 11))) ?? null;
+          const out = { i, cur: q[i], planned: q[i + 1], second: q[i + 2], ready, slow: window.__slow, firstReady, pos: rest.findIndex((x) => ready.includes(x.slice(0, 11))) + 3, n: window.__core.diag().length };
+          if (firstReady) window.__core.next();
+          return out;
+        });
+        const firstReady = b4.firstReady;
+        const slowOk = !!b4.planned && !!b4.slow?.includes(b4.planned.slice(0, 11)) && !b4.ready.includes(b4.planned.slice(0, 11)) && !!b4.second && !!b4.slow?.includes(b4.second.slice(0, 11)) && !!b4.cur && !b4.slow?.includes(b4.cur.slice(0, 11));
+        const preReq = !!firstReady && reqs.some((r) => r.u === smallOf(firstReady) && r.t <= tB);
+        await waitFor(pg, (n) => window.__core.diag().slice(n).some((x) => x.startsWith('deck: ready first ')), b4.n, 5000, true);
+        await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes'; }, undefined, 8000, true);
+        await pg.waitForTimeout(300);
+        const a1 = await pg.evaluate((n) => ({ id: window.__core.moment()?.id, ready: document.querySelector('[data-testid=ph-cover]')?.dataset.ready, lines: window.__core.diag().slice(n) }), b4.n);
+        const pull = a1.lines.find((x) => x.startsWith('deck: ready first '));
+        const verdict = a1.lines.filter((x) => x.startsWith(`cover: ${a1.id} `));
+        console.error(`62 e0: aktuell ${b4.cur ?? '-'}, langsam ${JSON.stringify(b4.slow ?? [])}, bereit ${JSON.stringify(b4.ready)}, idx+1 ${b4.planned ?? '-'}`);
+        console.error(`62 e: idx+1 ${Number(b4.planned?.slice(4, 11) ?? NaN)} (langsam), idx+2 ${Number(b4.second?.slice(4, 11) ?? NaN)} (langsam), erster bereiter ${firstReady ? Number(firstReady.slice(4, 11)) : '-'} an Stelle ${firstReady ? b4.pos : '-'}, vor dem Wisch angefordert ${preReq}, gezeigt ${Number(String(a1.id ?? '').slice(4, 11) || NaN)}, Zeile ${JSON.stringify(pull ?? null)}, Bild ready ${a1.ready}, Urteil ${JSON.stringify(verdict)}`);
+        c[`${tag} e: Ausgangslage: laufender Moment nicht langsam, idx+1 und idx+2 langsam, dahinter ein Ton bereit`] = slowOk && !!firstReady;
+        c[`${tag} e: Titelbild des bereiten Moments (idx+3 oder weiter) vor dem Wisch angefordert`] = preReq;
+        c[`${tag} e: der Wisch zieht den bereiten Moment vor (Zeile "deck: ready first <id> over <id> (go)"), gezeigt wird er`] = !!pull && a1.id === firstReady && pull === `deck: ready first ${firstReady} over ${b4.planned} (go)`;
+        c[`${tag} e: sein Titelbild ist data-ready=yes und das Urteil ist ok, nicht late`] = a1.ready === 'yes' && verdict.length >= 1 && verdict[0] === `cover: ${a1.id} ok`;
+        c[`${tag} e: keine Seitenfehler`] = o.errors.length === 0;
+      } finally {
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '62') throw new Error('PV_ONLY');
 
     // ---------- Runde 52b: Das Band hat in jeder Ansicht genau die Farbe der Fläche, die ohne Band im Bereich 0 bis Statusleiste zu sehen wäre (auch bei offenem Blatt mit Abdunklung) ----------
     sec('Runde 52b: Bandfarbe gleich der Fläche darunter in allen Ansichten');
@@ -2070,6 +2209,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       // Profil Gerät hier mit Fensterhöhe 852 (so gibt iOS der Seite das Fenster mit der Regel in phone.css): im kurzen Fenster 793 liegt die Kartenhöhe von Moment 68 genau an der Grenze, ab der die Karte das Quadrat ausblendet (siehe Notiz unten)
       // Runde 58b: im Standalone-Profil A fehlen 53 px Höhe (Kopfleiste bei 112 px), die Karte von Moment 68 fällt dort unter die Grenze des Quadrats. Dieselbe Kartenhöhe wie vorher hat das Fenster 905 hoch (852 + 53, Sicherheitsrand 59, Standalone)
       for (const size of [SIZES[0], { ...GER, height: 905, name: '393x905' }]) {
+        // Runde 62: Zurückhaltung schon vor open() (das Vorladen fordert das Bild von Moment 68 gleich nach dem Öffnen an), Freigabe weiter unten
+        let release; HOLD.p = new Promise((res) => { release = res; });
         const o = await open(type, size, { tab: 'audio', pool: POOL_C });
         const pg = o.pg; const { info, atLine, linesOk } = H50(pg);
         const diagOf = (id) => pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), id);
@@ -2083,7 +2224,6 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const baseD = await diagOf(idOf(44));
         c[`${tag}: ohne thumb Diag cover none, Quadrat mit Symbol (Runde 55), kein Bild`] = baseD.length === 1 && baseD[0].endsWith(' none') && !!base.slot && base.slot.vis && base.slot.state === 'error' && !base.img;
         // Verzögertes Bild (Route gehalten, bis wir freigeben): sofort das reservierte Quadrat mit Fläche
-        let release; HOLD.p = new Promise((res) => { release = res; });
         await showMoment(pg, idOf(68));
         await atLine('Dritte');
         const pre = await info();
