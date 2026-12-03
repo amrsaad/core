@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T08:46:15.146Z",
+ "at": "2026-12-03T11:12:51.750Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 26,
+   "diagLines": 25,
    "diagSample": [
-    "6but sync: first upload released (sync now) after 3.1 s",
-    "6but sync: packed 2 kB to 1 kB",
-    "6but sync: PUT ok 2 kB in 0.0 s",
-    "6but app: hidden"
+    "sfre sync: first upload released (sync now) after 3.1 s",
+    "sfre sync: packed 2 kB to 1 kB",
+    "sfre sync: PUT ok 2 kB in 0.0 s",
+    "sfre app: hidden"
    ],
-   "writeDelayMs": 10034,
+   "writeDelayMs": 10036,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 262,
+   "lastSyncShownMs": 323,
    "syncDisplay": [
     {
-     "at": 262,
+     "at": 323,
      "t": "Last sync: just now"
     }
    ],
@@ -265,10 +265,10 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "00v5 sync: first upload released (sync now) after 3.1 s",
-    "00v5 sync: packed 2 kB to 1 kB",
-    "00v5 sync: PUT ok 2 kB in 0.0 s",
-    "00v5 app: hidden"
+    "eytg sync: first upload released (sync now) after 3.1 s",
+    "eytg sync: packed 2 kB to 1 kB",
+    "eytg sync: PUT ok 2 kB in 0.0 s",
+    "eytg app: hidden"
    ],
    "writeDelayMs": 10018,
    "keyProbeB": {
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 109,
+   "lastSyncShownMs": 130,
    "syncDisplay": [
     {
-     "at": 109,
+     "at": 130,
      "t": "Last sync: just now"
     }
    ],
