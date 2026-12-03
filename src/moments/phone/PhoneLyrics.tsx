@@ -13,7 +13,7 @@ const lineProps = (s: string) => ({ dir: isArabic(s) ? ('rtl' as const) : ('ltr'
 /** Weg (px), bis zu dem die Bewegung 250 ms dauert */
 const NEAR_PX = 120;
 /** Höhe der Ausblendung am unteren Rand der Fläche (phone.css, mask-image): die aktuelle Zeile endet immer darüber */
-const MASK_PX = 28;
+export const MASK_PX = 28;
 const DUR_MIN = 250;
 const DUR_MAX = 420;
 

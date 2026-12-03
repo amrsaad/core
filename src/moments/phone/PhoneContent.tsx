@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } fro
 import { Icon } from '../../components/Icon';
 import { AREA_COLOR, AREA_LABEL } from '../../lib/labels';
 import { isArabic, type Moment } from '../types';
-import { PhoneLyrics } from './PhoneLyrics';
+import { PhoneLyrics, MASK_PX } from './PhoneLyrics';
 import { cleanText } from '../textfit';
 import { coverSmall } from '../coverSmall';
 
@@ -73,7 +73,8 @@ export interface PhoneInfoHandlers {
 /** Titelbild des Audio-Moments (Runde 48, ab Runde 49 groß oben in der Karte, ab Runde 50 als Quadrat): Adresse beim Originalanbieter, nur wenn das Feld thumb eine https-Adresse ist */
 export const coverUrl = (thumb?: string): string => (thumb && /^https:\/\//i.test(thumb.trim()) ? thumb.trim() : '');
 
-export function PhoneInfo({ m, speaker, info, onSource, hookRef }: { m: Moment; speaker: string; info: PhoneInfoHandlers; onSource?: () => void; hookRef: RefObject<HTMLHeadingElement> }) {
+/** cover (Runde 63): Titelbild als 40-px-Quadrat in der Zeile mit Chip und Kanal, vor dem Öffnen-Symbol (nur Audio, wenn die Karte kein 56-px-Quadrat samt zwei Untertitelzeilen aufnimmt) */
+export function PhoneInfo({ m, speaker, info, onSource, hookRef, cover }: { m: Moment; speaker: string; info: PhoneInfoHandlers; onSource?: () => void; hookRef: RefObject<HTMLHeadingElement>; cover?: ReactNode }) {
   return (
     <>
       <div className="ph-chiprow">
@@ -88,6 +89,7 @@ export function PhoneInfo({ m, speaker, info, onSource, hookRef }: { m: Moment; 
             </span>
           </div>
         </div>
+        {cover}
         {onSource && (
           <button type="button" className="ph-src" data-testid="source" data-primary="true" aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={onSource}>
             <Icon name="arrow-square-out" size="var(--icon)" />
@@ -126,6 +128,10 @@ export const COVER_WAIT_MS = 600;
 /** Kleinere Bilder (zum Beispiel ein durchsichtiges 1x1) gelten als Fehler */
 const COVER_MIN_PX = 16;
 type CoverPhase = 'wait' | 'ready' | 'error';
+/** Runde 63: Kantenlänge des Titelbilds in der Karte (phone.css) und Zeilenhöhen der Untertitel (lateinisch 30 px, arabisch 46 px) */
+const ART_PX = 56;
+const ROW_LH = 30;
+const ROW_LH_AR = 46;
 
 /** Audio: Chip, Kanal, Hook, darunter das Feld mit dem mitlaufenden Text (durchgehende Liste, siehe PhoneLyrics) */
 export function PhoneAudio(p: PhoneAudioProps) {
@@ -141,7 +147,6 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const orig = st.src === thumb && st.orig;
   const src = thumb && phase !== 'error' ? (orig ? thumb : small) : '';
   const ready = !!src && phase === 'ready';
-  const reserved = true;
   const img = useRef<HTMLImageElement>(null);
   const t0 = useRef(0);
   const logged = useRef('');
@@ -201,6 +206,26 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const sample = cues[0]?.[1] || p.fallbackText || p.m.hook;
   // Mindesthöhe der Karte ohne Bild: drei Zeilen der aktuellen Zeile samt Innenabstand und Rand (arabisch höhere Zeilen)
   useHookFit(box, hook, lineProps(sample).dir === 'rtl' ? 180 : 132, p.m.id, undefined, true);
+  // Runde 63: bei Untertiteln steht das Titelbild immer da. Zuerst als 56-px-Quadrat in der Kopfzeile der Karte (siehe phone.css). Reicht die Karte dafür nicht (Innenabstand, Quadrat, Abstand, dazu zwei Untertitelzeilen
+  // und die Ausblendung unten), sitzt es als 40-px-Quadrat in der Zeile mit Chip und Kanal. Die Kartenhöhe hängt nicht vom Quadrat ab (die Karte füllt den Rest), die Entscheidung kippt also nicht hin und her.
+  // Sie hängt nur von Kartenhöhe und Richtung ab, nicht von der laufenden Zeile (Runde 57: Richtung folgt der ersten Zeile).
+  const card = useRef<HTMLElement>(null);
+  const [inHead, setInHead] = useState(false);
+  const rtl = lineProps(sample).dir === 'rtl';
+  const head = inHead && !fill;
+  useLayoutEffect(() => {
+    const c = card.current;
+    if (!c || fill) return;
+    const decide = () => {
+      const cs = getComputedStyle(c);
+      const room = c.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - ART_PX - (parseFloat(cs.rowGap) || 0);
+      setInHead(room < 2 * (rtl ? ROW_LH_AR : ROW_LH) + MASK_PX);
+    };
+    decide();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(decide);
+    ro?.observe(c);
+    return () => ro?.disconnect();
+  }, [fill, rtl, p.m.id]);
   const lines =
     !p.hasCaptions && !p.fallbackText ? (
       <div className="ph-lyr-body"><p className="ph-lyric-note">No captions for this moment.</p></div>
@@ -215,38 +240,34 @@ export function PhoneAudio(p: PhoneAudioProps) {
     ) : (
       <PhoneLyrics key={`l${p.m.id}`} id={p.m.id} cues={cues} idx={p.cueIdx} />
     );
+  const art = (
+    <div className={head ? 'ph-art ph-art-head' : 'ph-art'} data-testid="ph-cover-slot" data-state={phase} data-where={head ? 'head' : 'card'}>
+      <Icon name="headphones" size={head ? '22px' : '28px'} className="ph-art-sym" />
+      {src && (
+        <img
+          key={`c${p.m.id}${orig ? 'o' : ''}`}
+          ref={img}
+          className="ph-art-img"
+          data-testid="ph-cover"
+          data-ready={ready ? 'yes' : 'no'}
+          data-fit={wide === src ? 'contain' : 'cover'}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          src={src}
+          alt=""
+          width={128}
+          height={128}
+          onLoad={(e) => judge(e.currentTarget)}
+          onError={fail}
+        />
+      )}
+    </div>
+  );
   return (
     <div className="ph-audio" ref={box} data-testid="ph-audio" data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
-      <PhoneInfo m={p.m} speaker={p.speaker} info={p.info} onSource={p.onSource} hookRef={hook} />
-      <section className="ph-lyrics" data-testid="ph-lyrics" aria-label="Captions" aria-live="off" data-art={fill ? 'fill' : 'top'} data-idle={idle ? '' : undefined} data-dir={lineProps(sample).dir}>
-        {reserved && (
-          <div className="ph-art" data-testid="ph-cover-slot" data-state={phase}>
-            <Icon name="headphones" size="40px" className="ph-art-sym" />
-            {src && (
-              <img
-                key={`c${p.m.id}${orig ? 'o' : ''}`}
-                ref={img}
-                className="ph-art-img"
-                data-testid="ph-cover"
-                data-ready={ready ? 'yes' : 'no'}
-                data-fit={wide === src ? 'contain' : 'cover'}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                src={src}
-                alt=""
-                width={128}
-                height={128}
-                onLoad={(e) => judge(e.currentTarget)}
-                onError={fail}
-              />
-            )}
-          </div>
-        )}
-        {!fill && (
-          <span className="ph-idle-sym" data-testid="ph-idle-sym" aria-hidden="true">
-            <Icon name="headphones" size="40px" />
-          </span>
-        )}
+      <PhoneInfo m={p.m} speaker={p.speaker} info={p.info} onSource={p.onSource} hookRef={hook} cover={head ? art : undefined} />
+      <section className="ph-lyrics" ref={card} data-testid="ph-lyrics" aria-label="Captions" aria-live="off" data-art={fill ? 'fill' : 'top'} data-idle={idle ? '' : undefined} data-dir={lineProps(sample).dir}>
+        {!head && art}
         {fill ? null : lines}
       </section>
     </div>
