@@ -2424,9 +2424,21 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await showMoment(o.pg, idOf(65));
         const tr = await o.pg.evaluate(() => { const cs = getComputedStyle(document.querySelector('.ph-col')); return { prop: cs.transitionProperty, dur: cs.transitionDuration }; });
         c['Bewegung reduziert: die Spalte fährt nicht (kein Übergang), nur die Deckkraft der Zeilen blendet'] = /^0s(, 0s)*$/.test(tr.dur) || tr.prop === 'none';
-        const w = await waitFor(o.pg, () => document.querySelector('[data-testid=caption]')?.textContent.startsWith('Beta'), undefined, 4000);
+        // Runde 62b: CI 47068557415 war hier rot (Zeile "Beta" kam in 4 s nicht, sonst 1 bis 2 s), ohne dass das Protokoll den Grund zeigte.
+        // Wahrscheinliche Ursache (Prüfer, aus dem Code): "Beta" steht nur rund 100 ms (Cues bei 1, 1,1 und 1,2 s, Anzeige 0,1 s vor der Zeit), waitFor fragt im 100-ms-Takt.
+        // Darum wartet die Prüfung jetzt auf einen vollzogenen Zeilenwechsel (irgendeine Zeile nach "Alpha") statt auf die flüchtige Zeile "Beta". Die Aussage bleibt: nach einem Zeilenwechsel läuft keine Transform-Animation.
+        // Dazu steht immer eine Messzeile da: welcher Moment läuft, welcher Text steht, spielt der Ton, hat die App einen anderen Moment vorgezogen.
+        const red = async () => o.pg.evaluate(() => { const a = [...document.querySelectorAll('audio')].find((x) => !x.paused) ?? null; return { id: window.__core.moment()?.id ?? null, cap: document.querySelector('[data-testid=caption]')?.textContent ?? null, playing: !!a, t: a ? Math.round(a.currentTime * 10) / 10 : null, first: window.__core.diag().filter((x) => /ready first|deck play#|needs tap|stall/.test(x)).slice(-6) }; });
+        const r0 = await red();
+        // Hat die App nach dem Wechsel einen schon bereiten Moment vorgezogen ("ready first ... (race)"), läuft nicht mehr Moment 65: dann noch einmal auf 65 gehen
+        if (r0.id !== idOf(65)) await showMoment(o.pg, idOf(65));
+        const w = await waitFor(o.pg, () => /^(Beta|Gamma|Delta|Epsilon|Zeta)/.test(document.querySelector('[data-testid=caption]')?.textContent ?? ''), undefined, 4000);
         const an = await o.pg.evaluate(() => document.getAnimations().filter((x) => x.transitionProperty === 'transform').length);
+        const r1 = await red();
+        console.error(`Bewegung reduziert: vor dem Warten ${JSON.stringify(r0)}, danach ${JSON.stringify(r1)}, Zeilenwechsel erreicht ${w}`);
         c['Bewegung reduziert: Wechsel ohne laufende Bewegung (keine Transform-Animation)'] = w && an === 0;
+        // Eigener Punkt, damit "falscher Moment läuft" oder "Ton startet nicht" nicht in der Aussage zur Bewegung untergeht
+        c['Bewegung reduziert: Moment 65 läuft und der Ton spielt'] = r1.id === idOf(65) && r1.playing;
         await o.browser.close();
       }
       // Arabisch (RTL): gleiche Bewegung, Endzustand richtig
