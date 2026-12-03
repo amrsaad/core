@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-03",
+ "records": [
+  {
+   "sourceId": "wiki:de:Francesco Maria Veracini",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Francesco_Maria_Veracini",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/03",
+    "status": 200
+   },
+   "title": "Francesco Maria Veracini",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Francesco Maria Veracini war ein italienischer Violinist und Komponist des Spätbarock. Veracinis Lebenslauf ist durch eine rege Reisetätigkeit geprägt, wobei er im Gegensatz zu anderen italienischen Vertretern der Instrumentalmusik immer wieder nach Italien zurückkehrte. Wichtige Stationen waren Dresden, wo er Kammerkomponist des Kurprinzen Friedrich August war, und London, zu dessen Opernbetrieb er mehrere Werke beisteuerte."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-03T02:15:28.373Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Francesco_Maria_Veracini": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Bob Marley",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Bob_Marley",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/03",
+    "status": 200
+   },
+   "title": "Bob Marley",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Bob Marley [bɒb ˈmɑː(ɹ)li] war ein jamaikanischer Reggaemusiker, Gitarrist, Songwriter sowie Aktivist und gilt als bedeutendster Vertreter und Mitbegründer der Reggaemusik."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-03T02:15:28.373Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Bob_Marley": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Reichstag (Weimarer Republik)",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Reichstag_(Weimarer_Republik)",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/03",
+    "status": 200
+   },
+   "title": "Reichstag (Weimarer Republik)",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Reichstag der Weimarer Republik war nach der Weimarer Reichsverfassung von 1919 das Parlament und damit eines der obersten Organe des Deutschen Reichs. Der Reichstag trat erstmals am 24. Juni 1920 zusammen. Er übernahm seine Tätigkeit von der Weimarer Nationalversammlung, die vom Februar 1919 bis zum Mai 1920 als Parlament gedient hatte. Der Reichstag tagte bis zum Reichstagsbrand am 27. Februar 1933 im Berliner Reichstagsgebäude und wurde nach einem Verhältniswahlrecht gewählt. Pro 60.000 Stimmen erhielt eine Partei einen Sitz."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-03T02:15:28.373Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Reichstag_(Weimarer_Republik)": 200
+   }
+  }
+ ]
+}
