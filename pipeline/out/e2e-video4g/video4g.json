@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T11:55:07.530Z",
+ "at": "2026-12-03T13:23:17.592Z",
  "url": "http://127.0.0.1:4188/core/",
  "model": "Nachbau der IFrame-API mit Latenzmodell, kein echtes YouTube",
  "swipes": 20,
@@ -58,7 +58,7 @@
     0
    ],
    "appMs": [
-    0,
+    1,
     0,
     0,
     0,
@@ -144,7 +144,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -161,7 +161,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -195,7 +195,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -246,7 +246,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -263,7 +263,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -297,7 +297,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -314,7 +314,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -331,7 +331,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -348,7 +348,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -365,7 +365,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -399,7 +399,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     },
@@ -416,7 +416,7 @@
       0,
       0
      ],
-     "checked": 10,
+     "checked": 8,
      "reloaded": false,
      "ms": 0
     }
@@ -425,15 +425,15 @@
    "log": {
     "videoLines": [
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000040:100 canplay after 8988 ms",
+     "video: preload test0000040:100 canplay after 8990 ms",
      "video: cover on test0000040:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000053:100 canplay after 8979 ms",
+     "video: preload test0000053:100 canplay after 8975 ms",
      "video: cover on test0000053:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000039:100 canplay after 9007 ms",
+     "video: preload test0000039:100 canplay after 9005 ms",
      "video: cover on test0000039:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
@@ -472,7 +472,7 @@
    ],
    "video": {
     "frames": [
-     0,
+     1,
      0,
      0,
      0,
@@ -529,7 +529,7 @@
    "appMedian": 0,
    "appP90": 0,
    "exposedSwipes": 0,
-   "probesChecked": 194,
+   "probesChecked": 170,
    "iframePaused": {
     "vis": "hidden",
     "tapTarget": "vgesture no-callout",
@@ -600,47 +600,47 @@
     "pageErrors": true
    },
    "ms": [
-    21,
-    26,
-    44,
-    80,
-    81,
-    92,
-    69,
-    50,
-    72,
-    71,
-    41,
-    53,
-    94,
-    89,
-    54,
+    24,
+    36,
     59,
+    79,
+    79,
+    84,
     55,
-    90,
-    69,
+    54,
+    78,
+    74,
+    43,
+    50,
+    80,
+    77,
+    40,
+    58,
+    70,
+    86,
+    65,
     74
    ],
    "appMs": [
-    47,
-    47,
-    68,
-    87,
-    92,
-    95,
-    83,
+    51,
+    44,
     67,
+    88,
     95,
-    91,
+    99,
+    77,
+    61,
+    87,
+    86,
     63,
-    71,
-    101,
-    98,
-    64,
-    78,
+    67,
+    105,
+    89,
+    59,
+    79,
     74,
-    91,
-    78,
+    92,
+    77,
     86
    ],
    "exposed": [
@@ -659,7 +659,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 21
+     "ms": 24
     },
     {
      "n": 1,
@@ -676,7 +676,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 26
+     "ms": 36
     },
     {
      "n": 2,
@@ -693,7 +693,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 44
+     "ms": 59
     },
     {
      "n": 3,
@@ -710,7 +710,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 80
+     "ms": 79
     },
     {
      "n": 4,
@@ -727,7 +727,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 81
+     "ms": 79
     },
     {
      "n": 5,
@@ -744,7 +744,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 92
+     "ms": 84
     },
     {
      "n": 6,
@@ -761,7 +761,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 69
+     "ms": 55
     },
     {
      "n": 7,
@@ -778,7 +778,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 50
+     "ms": 54
     },
     {
      "n": 8,
@@ -795,7 +795,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 72
+     "ms": 78
     },
     {
      "n": 9,
@@ -812,7 +812,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 71
+     "ms": 74
     },
     {
      "n": 10,
@@ -829,7 +829,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 41
+     "ms": 43
     },
     {
      "n": 11,
@@ -846,7 +846,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 53
+     "ms": 50
     },
     {
      "n": 12,
@@ -863,7 +863,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 94
+     "ms": 80
     },
     {
      "n": 13,
@@ -880,7 +880,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 89
+     "ms": 77
     },
     {
      "n": 14,
@@ -897,7 +897,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 54
+     "ms": 40
     },
     {
      "n": 15,
@@ -914,7 +914,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 59
+     "ms": 58
     },
     {
      "n": 16,
@@ -931,7 +931,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 55
+     "ms": 70
     },
     {
      "n": 17,
@@ -948,7 +948,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 90
+     "ms": 86
     },
     {
      "n": 18,
@@ -965,7 +965,7 @@
      ],
      "checked": 2,
      "reloaded": false,
-     "ms": 69
+     "ms": 65
     },
     {
      "n": 19,
@@ -989,18 +989,18 @@
    "log": {
     "videoLines": [
      "first-frame 91ms buffered",
-     "video: swipe→ready 0ms, →playing 91ms, net 4g, warm",
+     "video: swipe→ready 0ms, →playing 92ms, net 4g, warm",
      "video: preload test0000039:100 canplay after 1175 ms",
      "video: warm done slot1 test0000053:100 played 3.8s net 4g",
      "video: warm start slot2 test0000039:100 st=2",
-     "first-frame 78ms buffered",
-     "video: swipe→ready 0ms, →playing 78ms, net 4g, warm",
+     "first-frame 77ms buffered",
+     "video: swipe→ready 0ms, →playing 77ms, net 4g, warm",
      "video: preload test0000022:100 canplay after 622 ms",
      "video: warm done slot2 test0000039:100 played 4.1s net 4g",
      "video: warm start slot0 test0000022:100 st=2",
      "first-frame 86ms buffered",
      "video: swipe→ready 0ms, →playing 86ms, net 4g, warm",
-     "video: median 78ms, p90 95ms over last 20 swipes",
+     "video: median 77ms, p90 95ms over last 20 swipes",
      "video: preload test0000041:100 canplay after 1162 ms"
     ]
    },
@@ -1037,25 +1037,25 @@
    ],
    "video": {
     "frames": [
-     47,
-     47,
-     68,
-     87,
-     92,
-     95,
-     83,
+     51,
+     44,
      67,
+     88,
      95,
-     91,
+     99,
+     77,
+     61,
+     87,
+     86,
      63,
-     71,
-     101,
-     98,
-     64,
-     78,
+     67,
+     105,
+     89,
+     59,
+     79,
      74,
-     91,
-     78,
+     92,
+     77,
      86
     ],
     "gate": true,
@@ -1086,12 +1086,12 @@
    "firstFrames": {
     "n": 18,
     "buffered": 18,
-    "medianBuffered": 83
+    "medianBuffered": 79
    },
-   "median": 69,
-   "p90": 90,
+   "median": 65,
+   "p90": 80,
    "n": 20,
-   "appMedian": 78,
+   "appMedian": 77,
    "appP90": 95,
    "exposedSwipes": 0,
    "probesChecked": 26,
@@ -1176,7 +1176,7 @@
     0
    ],
    "appMs": [
-    0,
+    1,
     0,
     0,
     0,
@@ -1209,7 +1209,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -1254,7 +1254,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -1299,7 +1299,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -1344,7 +1344,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -1359,7 +1359,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -1389,7 +1389,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -1494,7 +1494,7 @@
       0,
       0
      ],
-     "checked": 6,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     }
@@ -1503,15 +1503,15 @@
    "log": {
     "videoLines": [
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000043:100 canplay after 3593 ms",
+     "video: preload test0000043:100 canplay after 3594 ms",
      "video: cover on test0000043:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000029:100 canplay after 3576 ms",
+     "video: preload test0000029:100 canplay after 3582 ms",
      "video: cover on test0000029:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000042:100 canplay after 3639 ms",
+     "video: preload test0000042:100 canplay after 3604 ms",
      "video: cover on test0000042:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
@@ -1550,7 +1550,7 @@
    ],
    "video": {
     "frames": [
-     0,
+     1,
      0,
      0,
      0,
@@ -1607,7 +1607,7 @@
    "appMedian": 0,
    "appP90": 0,
    "exposedSwipes": 0,
-   "probesChecked": 96,
+   "probesChecked": 82,
    "iframePaused": {
     "vis": "hidden",
     "tapTarget": "vgesture no-callout",
@@ -1678,48 +1678,48 @@
     "pageErrors": true
    },
    "ms": [
-    22,
-    46,
-    73,
-    87,
-    53,
-    39,
+    37,
+    32,
     74,
-    44,
-    41,
-    93,
-    70,
-    66,
-    56,
-    87,
-    53,
-    71,
-    73,
-    59,
+    91,
     57,
-    28
+    40,
+    79,
+    44,
+    37,
+    85,
+    70,
+    61,
+    57,
+    87,
+    70,
+    72,
+    69,
+    57,
+    57,
+    33
    ],
    "appMs": [
-    50,
-    55,
-    82,
-    95,
-    68,
+    51,
     52,
+    79,
+    99,
+    68,
+    51,
     95,
     55,
-    47,
-    104,
+    46,
+    99,
     86,
-    79,
-    72,
-    107,
-    67,
+    80,
+    78,
+    105,
+    74,
     81,
-    82,
-    69,
-    76,
-    52
+    84,
+    71,
+    75,
+    51
    ],
    "exposed": [
     {
@@ -1735,7 +1735,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 22
+     "ms": 37
     },
     {
      "n": 1,
@@ -1750,7 +1750,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 46
+     "ms": 32
     },
     {
      "n": 2,
@@ -1765,7 +1765,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 73
+     "ms": 74
     },
     {
      "n": 3,
@@ -1780,7 +1780,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 87
+     "ms": 91
     },
     {
      "n": 4,
@@ -1795,7 +1795,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 53
+     "ms": 57
     },
     {
      "n": 5,
@@ -1810,7 +1810,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 39
+     "ms": 40
     },
     {
      "n": 6,
@@ -1825,7 +1825,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 74
+     "ms": 79
     },
     {
      "n": 7,
@@ -1855,7 +1855,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 41
+     "ms": 37
     },
     {
      "n": 9,
@@ -1870,7 +1870,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 93
+     "ms": 85
     },
     {
      "n": 10,
@@ -1900,7 +1900,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 66
+     "ms": 61
     },
     {
      "n": 12,
@@ -1915,7 +1915,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 56
+     "ms": 57
     },
     {
      "n": 13,
@@ -1945,7 +1945,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 53
+     "ms": 70
     },
     {
      "n": 15,
@@ -1960,7 +1960,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 71
+     "ms": 72
     },
     {
      "n": 16,
@@ -1975,7 +1975,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 73
+     "ms": 69
     },
     {
      "n": 17,
@@ -1990,7 +1990,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 59
+     "ms": 57
     },
     {
      "n": 18,
@@ -2020,26 +2020,26 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 28
+     "ms": 33
     }
    ],
    "reloads": 0,
    "log": {
     "videoLines": [
-     "first-frame 69ms buffered",
-     "video: swipe→ready 0ms, →playing 69ms, net 4g, warming",
+     "first-frame 71ms buffered",
+     "video: swipe→ready 0ms, →playing 71ms, net 4g, warming",
      "video: preload test0000042:100 canplay after 938 ms",
      "video: warm start slot2 test0000042:100 st=2",
-     "video: cover on test0000029:100 1555 ms",
-     "first-frame 76ms buffered",
-     "video: swipe→ready 0ms, →playing 76ms, net 4g, warming",
-     "video: preload test0000016:100 canplay after 1015 ms",
+     "video: cover on test0000029:100 1556 ms",
+     "first-frame 75ms buffered",
+     "video: swipe→ready 0ms, →playing 75ms, net 4g, warming",
+     "video: preload test0000016:100 canplay after 1016 ms",
      "video: warm start slot0 test0000016:100 st=2",
-     "video: cover on test0000042:100 1563 ms",
+     "video: cover on test0000042:100 1561 ms",
      "first-frame 51ms buffered",
-     "video: swipe→ready 0ms, →playing 52ms, net 4g, warming",
-     "video: median 72ms, p90 95ms over last 20 swipes",
-     "video: preload test0000038:100 canplay after 922 ms"
+     "video: swipe→ready 0ms, →playing 51ms, net 4g, warming",
+     "video: median 75ms, p90 99ms over last 20 swipes",
+     "video: preload test0000038:100 canplay after 923 ms"
     ]
    },
    "firstLoads": [
@@ -2075,26 +2075,26 @@
    ],
    "video": {
     "frames": [
-     50,
-     55,
-     82,
-     95,
-     68,
+     51,
      52,
+     79,
+     99,
+     68,
+     51,
      95,
      55,
-     47,
-     104,
+     46,
+     99,
      86,
-     79,
-     72,
-     107,
-     67,
+     80,
+     78,
+     105,
+     74,
      81,
-     82,
-     69,
-     76,
-     52
+     84,
+     71,
+     75,
+     51
     ],
     "gate": true,
     "slots": [
@@ -2124,13 +2124,13 @@
    "firstFrames": {
     "n": 18,
     "buffered": 18,
-    "medianBuffered": 76
+    "medianBuffered": 78
    },
    "median": 57,
-   "p90": 87,
+   "p90": 85,
    "n": 20,
-   "appMedian": 72,
-   "appP90": 95,
+   "appMedian": 75,
+   "appP90": 99,
    "exposedSwipes": 0,
    "probesChecked": 114,
    "iframePaused": {
@@ -2185,7 +2185,7 @@
     "visited": 20,
     "hungVisited": 9,
     "played1s": 12,
-    "watchdogAfterMs": 24864
+    "watchdogAfterMs": 24885
    },
    "errors": []
   },
@@ -2316,16 +2316,16 @@
    "diagTail": [
     "skipped (not seen) test0000003:100",
     "video: preload gate open (first playing), 2 waiting",
-    "first-frame 920ms cold",
+    "first-frame 960ms cold",
     "video: preload test0000059:100 canplay after 964 ms",
-    "first-frame 86ms buffered",
+    "first-frame 89ms buffered",
     "video: preload test0000017:100 canplay after 908 ms",
     "video: slow net, showing still test0000040:100, net 3g, bytes arriving",
     "video: next ready test0000017:100 while test0000040:100 loads",
     "video: tap on next ready, leaving test0000040:100",
     "skipped (not seen) test0000040:100",
     "video: preload test0000016:100 deferred (weak net)",
-    "first-frame 53ms buffered"
+    "first-frame 49ms buffered"
    ],
    "errors": []
   },
@@ -2507,14 +2507,14 @@
      "yt: warm cue slot2 test0000042:100",
      "yt: retry start test0000025:100 st=5 after 800 ms (try 1)",
      "slot0 test0000025:100 state 1",
-     "yt: playing after gesture test0000025:100 1135 ms (after retry)",
+     "yt: playing after gesture test0000025:100 1134 ms (after retry)",
      "slot0 test0000025:100 state 2",
      "yt: self-pause test0000025:100 after 700 ms (started in gesture)",
      "yt: resume after self-pause test0000025:100",
      "yt: tap to play test0000025:100",
      "yt: play in gesture test0000025:100 (tap)",
      "slot0 test0000025:100 state 1",
-     "yt: playing after gesture test0000025:100 78 ms"
+     "yt: playing after gesture test0000025:100 81 ms"
     ]
    },
    "startHang": {
@@ -2522,9 +2522,9 @@
     "cuedBefore": 5,
     "moved": true,
     "retried": true,
-    "retryAfterMs": 977,
+    "retryAfterMs": 979,
     "tapShown": true,
-    "tapAfterMs": 6177,
+    "tapAfterMs": 6178,
     "atTap": {
      "paused": false,
      "held": false,
@@ -2555,22 +2555,22 @@
      "slot1 test0000056:100 state -1",
      "slot0 test0000049:100 state 5",
      "yt: warm cue slot0 test0000049:100",
-     "yt: retry start test0000056:100 st=-1 after 807 ms (try 1)",
+     "yt: retry start test0000056:100 st=-1 after 806 ms (try 1)",
      "slot1 test0000056:100 state 3",
      "slot1 test0000056:100 state -1",
-     "yt: retry start test0000056:100 st=-1 after 2807 ms (try 2)",
+     "yt: retry start test0000056:100 st=-1 after 2806 ms (try 2)",
      "slot1 test0000056:100 state 3",
      "slot1 test0000056:100 state -1",
-     "yt: no start test0000056:100 st=-1 after 6007 ms",
+     "yt: no start test0000056:100 st=-1 after 6006 ms",
      "yt: tap to play test0000056:100",
      "yt: play in gesture test0000056:100 (tap)",
-     "yt: retry start test0000056:100 st=-1 after 800 ms (try 1)",
+     "yt: retry start test0000056:100 st=-1 after 802 ms (try 1)",
      "slot1 test0000056:100 state 1",
-     "yt: playing after gesture test0000056:100 890 ms (after retry)"
+     "yt: playing after gesture test0000056:100 888 ms (after retry)"
     ]
    },
    "diagTail": [
-    "yt: playing after gesture test0000004:100 853 ms (after retry)",
+    "yt: playing after gesture test0000004:100 852 ms (after retry)",
     "slot1 test0000004:100 state 2",
     "yt: play in gesture test0000026:100",
     "yt: warm cue slot1 test0000032:100",
@@ -2593,23 +2593,23 @@
     "yt: play in gesture test0000025:100",
     "yt: warm cue slot2 test0000042:100",
     "yt: retry start test0000025:100 st=5 after 800 ms (try 1)",
-    "yt: playing after gesture test0000025:100 1135 ms (after retry)",
+    "yt: playing after gesture test0000025:100 1134 ms (after retry)",
     "slot0 test0000025:100 state 2",
     "yt: self-pause test0000025:100 after 700 ms (started in gesture)",
     "yt: resume after self-pause test0000025:100",
     "yt: tap to play test0000025:100",
     "yt: play in gesture test0000025:100 (tap)",
-    "yt: playing after gesture test0000025:100 78 ms",
+    "yt: playing after gesture test0000025:100 81 ms",
     "slot0 test0000025:100 state 2",
     "yt: play in gesture test0000056:100",
     "yt: warm cue slot0 test0000049:100",
-    "yt: retry start test0000056:100 st=-1 after 807 ms (try 1)",
-    "yt: retry start test0000056:100 st=-1 after 2807 ms (try 2)",
-    "yt: no start test0000056:100 st=-1 after 6007 ms",
+    "yt: retry start test0000056:100 st=-1 after 806 ms (try 1)",
+    "yt: retry start test0000056:100 st=-1 after 2806 ms (try 2)",
+    "yt: no start test0000056:100 st=-1 after 6006 ms",
     "yt: tap to play test0000056:100",
     "yt: play in gesture test0000056:100 (tap)",
-    "yt: retry start test0000056:100 st=-1 after 800 ms (try 1)",
-    "yt: playing after gesture test0000056:100 890 ms (after retry)"
+    "yt: retry start test0000056:100 st=-1 after 802 ms (try 1)",
+    "yt: playing after gesture test0000056:100 888 ms (after retry)"
    ],
    "errors": []
   }
