@@ -631,7 +631,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const card = q('[data-testid=ph-lyrics]'); const slot = q('[data-testid=ph-cover-slot]'); const sym = slot?.querySelector('.ph-art-sym'); const img = q('[data-testid=ph-cover]');
         const visible = (e) => { if (!e) return false; const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0 && b.height > 0 && parseFloat(cs.opacity) > 0; };
         const inside = card ? [...card.querySelectorAll('*')].filter((e) => visible(e) && !(e.matches('.ph-art::after'))) : [];
-        return { card: R(card), slot: R(slot), slotVis: visible(slot), state: slot?.dataset.state ?? null, where: slot?.dataset.where ?? null, idleSym: visible(q('[data-testid=ph-idle-sym]')), symVis: visible(sym), symOp: sym ? parseFloat(getComputedStyle(sym).opacity) : null, imgOp: img ? parseFloat(getComputedStyle(img).opacity) : null, hasImg: !!img,
+        return { card: R(card), slot: R(slot), slotVis: visible(slot), state: slot?.dataset.state ?? null, where: slot?.dataset.where ?? null, idleIcon: R(q('[data-testid=ph-idle-sym] svg')), idleSym: visible(q('[data-testid=ph-idle-sym]')), symVis: visible(sym), symOp: sym ? parseFloat(getComputedStyle(sym).opacity) : null, imgOp: img ? parseFloat(getComputedStyle(img).opacity) : null, hasImg: !!img,
           rows: card ? card.querySelectorAll('.ph-row').length : 0, visibleInside: inside.length, art: card?.dataset.art ?? null, idle: card ? card.hasAttribute('data-idle') : null, dir: card?.dataset.dir ?? null, hook: R(q('[data-testid=hook]')), cardOk: !!card && card.getBoundingClientRect().height > 40 };
       };
       const dd55 = (x, y) => (x && y ? Math.max(Math.abs(x.t - y.t), Math.abs(x.l - y.l), Math.abs(x.w - y.w), Math.abs(x.h - y.h)) : 999);
@@ -648,11 +648,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const pre = await pg.evaluate(MEAS55);
           const preD = await diagOf(idOf(90));
           console.error(`55 ${pn} ${scheme} Titelbild hängt: Karte ${pre.card && Math.round(pre.card.h)} px, Quadrat ${pre.slot && Math.round(pre.slot.w)}x${pre.slot && Math.round(pre.slot.h)}, Zustand ${pre.state}, Symbol sichtbar ${pre.symVis}, Bild Deckkraft ${pre.imgOp}, Zeilen ${pre.rows}, sichtbare Elemente in der Karte ${pre.visibleInside}, art ${pre.art}, idle ${pre.idle}, rtl ${pre.dir}, Diag ${JSON.stringify(preD)}`);
-          // Runde 63: das Quadrat steht immer da (kein Leerlauf-Symbol mehr): 56 px in der Kopfzeile der Karte, in zu knappen Karten (arabisch, Profile D und C) 40 px in der Zeile mit Chip und Kanal
-          c[`${tag} Titelbild hängt: Quadrat sichtbar (quadratisch, mindestens 40 px), kein Leerlauf-Symbol`] = pre.slotVis && Math.abs(pre.slot.w - pre.slot.h) <= 1 && pre.slot.w >= 40 && !pre.idleSym;
-          c[`${tag} Titelbild hängt: Symbol sichtbar, Bild noch unsichtbar`] = pre.slotVis && pre.symVis && pre.symOp > 0.4 && pre.state === 'wait' && (pre.imgOp === 0);
-          c[`${tag} Titelbild hängt: Karte nicht leer (Quadrat mit Symbol), keine Zeile fällig`] = pre.slotVis && pre.rows === 0 && pre.idle === true;
-          c[`${tag} Titelbild hängt: Quadrat liegt ganz in der Karte (56 px) oder in der Zeile mit Chip und Kanal (40 px)`] = pre.slotVis && (pre.where === 'card' ? !!pre.slot && !!pre.card && pre.slot.t >= pre.card.t - 0.5 && pre.slot.b <= pre.card.b + 0.5 && pre.slot.l >= pre.card.l - 0.5 && pre.slot.r <= pre.card.r + 0.5 && Math.round(pre.slot.w) === 56 : pre.where === 'head' && Math.round(pre.slot.w) === 40 && pre.slot.b <= pre.hook.t + 0.5);
+          // Runde 63: bei Untertiteln steht das Titelbild fest als 40-px-Quadrat in der Zeile mit Chip und Kanal (jede Kartengröße). In der Karte steht bis zur ersten Zeile das Kopfhörer-Symbol (Runde 57), die Karte ist nie leer.
+          const idleOk = (m) => m.idleSym && !!m.idleIcon && m.idleIcon.w >= 24 && m.idleIcon.h >= 24 && m.idleIcon.l >= m.card.l && m.idleIcon.r <= m.card.r && m.idleIcon.t >= m.card.t && m.idleIcon.b <= m.card.b;
+          c[`${tag} Titelbild hängt: Quadrat 40 px in der Zeile mit Chip und Kanal, über dem Hook`] = pre.slotVis && pre.where === 'head' && Math.round(pre.slot.w) === 40 && Math.round(pre.slot.h) === 40 && pre.slot.b <= pre.hook.t + 0.5;
+          c[`${tag} Titelbild hängt: Symbol im Quadrat sichtbar, Bild noch unsichtbar`] = pre.symVis && pre.symOp > 0.4 && pre.state === 'wait' && (pre.imgOp === 0);
+          c[`${tag} Titelbild hängt: Karte nicht leer, das Kopfhörer-Symbol hat eigene Fläche (mindestens 24 px) in der Karte, keine Zeile fällig`] = idleOk(pre) && pre.rows === 0 && pre.idle === true;
           c[`${tag} Titelbild hängt: Diag cover late 600ms, keine Adresse`] = preD.length === 1 && preD[0] === `cover: ${idOf(90)} late 600ms`;
           await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-1-titelbild-haengt.png` });
           // Das Bild kommt: blendet in 200 ms darüber ein, nichts springt
@@ -667,7 +667,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await showMoment(pg, idOf(91)); await pg.waitForTimeout(700);
           const none = await pg.evaluate(MEAS55); const noneD = await diagOf(idOf(91));
           console.error(`55 ${pn} ${scheme} Adresse fehlt: Karte ${none.card && Math.round(none.card.h)} px, Quadrat ${none.slot && Math.round(none.slot.w)}x${none.slot && Math.round(none.slot.h)}, Zustand ${none.state}, Symbol sichtbar ${none.symVis}, Zeilen ${none.rows}, sichtbare Elemente ${none.visibleInside}, Diag ${JSON.stringify(noneD)}`);
-          c[`${tag} Adresse fehlt: Quadrat mit Symbol (Runde 63: 56 px in der Karte oder 40 px in der Kopfzeile), kein Bild-Element, Karte nicht leer`] = none.slotVis && Math.abs(none.slot.w - none.slot.h) <= 1 && none.slot.w >= 40 && none.symVis && !none.idleSym && !none.hasImg && none.rows === 0;
+          c[`${tag} Adresse fehlt: Quadrat 40 px in der Zeile mit Chip und Kanal mit Symbol, Kopfhörer-Symbol in der Karte, kein Bild-Element, Karte nicht leer`] = none.slotVis && none.where === 'head' && Math.round(none.slot.w) === 40 && none.symVis && idleOk(none) && !none.hasImg && none.rows === 0;
           c[`${tag} Adresse fehlt: Diag cover none`] = noneD.length === 1 && noneD[0] === `cover: ${idOf(91)} none`;
           await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-2-ohne-adresse.png` });
           c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
@@ -723,8 +723,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.evaluate(() => { const b = document.querySelector('[data-testid=ctl-play]'); if (b?.getAttribute('aria-label') === 'Play') b.click(); });
           const gotRow = await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000);
           await pg.screenshot({ path: `${out}/${name}-57-${pn.split(' ')[0]}-${tag}-3-erste-zeile.png` });
-          // Runde 63: kein Leerlauf-Symbol mehr, das Quadrat mit dem Kopfhörer-Symbol bleibt über die ganze Folge (Karte nie leer)
-          c[`${t57}: kein Leerlauf-Symbol, das Quadrat bleibt stehen`] = await pg.evaluate(() => !document.querySelector('[data-testid=ph-idle-sym]') && !!document.querySelector('[data-testid=ph-cover-slot]'));
+          const symTr = await pg.evaluate(() => { const e = document.querySelector('[data-testid=ph-idle-sym]'); return e ? parseFloat(getComputedStyle(e).transitionDuration) * 1000 : 0; });
+          c[`${t57}: Kopfhörer-Symbol blendet mit der ersten Zeile in höchstens 200 ms aus (Übergangsdauer ${symTr} ms)`] = symTr > 0 && symTr <= 200;
           const gone = await waitFor(pg, () => !document.querySelector('.status') || (document.querySelector('.status').textContent ?? '').trim() === '', undefined, 8000);
           // 30 Bilder nach dem späteren der beiden Ereignisse
           const n0 = await pg.evaluate(() => window.__rec.f.length);
@@ -1836,7 +1836,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           out: lineInfo('ph-lyric-out'), cur: lineInfo('caption'), next: lineInfo('ph-lyric-next'), next2: lineInfo(`.ph-row[data-i='${curI + 2}']`), next3: lineInfo(`.ph-row[data-i='${curI + 3}']`), note: note ? R(note) : null, noteText: note?.textContent ?? null,
           slot: slot ? { ...R(slot), state: slot.dataset.state, where: slot.dataset.where, bg: scs.backgroundColor, vis: scs.display !== 'none' && slot.getBoundingClientRect().height > 0 } : null,
           count: document.querySelectorAll('[data-testid=ph-cover]').length, small: document.querySelectorAll('.ph-chiprow img, .ph-cover, .ph-chiprow [data-cover]').length,
-          hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-actions]')), row: R(q('.ph-chiprow')), contentBox: R(q('[data-testid=ph-audio]')),
+          hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-actions]')), row: R(q('.ph-chiprow')), src: R(q('[data-testid=source]')), chips: R(q('[data-testid=speaker-line]')), iw: innerWidth, ih: innerHeight, contentBox: R(q('[data-testid=ph-audio]')),
           cc: q('[data-testid=cc]')?.getAttribute('aria-pressed') ?? null,
         };
       });
@@ -1846,7 +1846,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const atLine = async (prefix) => { const ok = await waitFor(pg, (x) => document.querySelector('[data-testid=caption]')?.textContent.startsWith(x), prefix, 9000, true); await waitFor(pg, () => document.getAnimations().filter((x) => x.effect?.target?.closest?.('.ph-row, .ph-col')).length === 0, undefined, 3000, true); return ok; };
       /** Zeilen ganz in der Karte, unter dem Bild, ohne Überlappung untereinander, mit Aktionsreihe und Überschrift */
       const linesOk = (a, withArt) => {
-        // Runde 63: sitzt das Quadrat in der Zeile mit Chip und Kanal, liegt nichts unter ihm in der Karte
+        // Runde 63: das Quadrat sitzt in der Zeile mit Chip und Kanal, in der Karte liegt nichts unter ihm
         if (a.slot?.where === 'head') withArt = false;
         const L = [a.cur, a.next, a.next2, a.next3].filter((x) => x && x.w > 0 && x.h > 0 && !x.hidden);
         if (!a.cur || !a.cur.h) return false;
@@ -1857,10 +1857,18 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const apart = a.card.t >= a.hook.b - 0.5 && a.card.b <= a.actions.t + 0.5;
         return inCard && underArt && order && apart;
       };
-      /** Das Quadrat (Runde 63): Seite gleich Höhe (1 px), nie weg: 56 px in der Kopfzeile der Karte, 40 px in der Zeile mit Chip und Kanal (wenn die Karte für Quadrat plus zwei Untertitelzeilen nicht reicht) */
-      const squareOk = (a, rtl) => !!a.img && a.img.vis && !!a.slot && Math.abs(a.img.w - a.img.h) <= 1 && Math.abs(a.img.w - (a.slot.where === 'head' ? 40 : 56)) <= 1;
+      /** Das Quadrat: Seite gleich Höhe (1 px), Größe nach der Regel clamp(72, Innenhöhe minus Zeilenreserve, 128) oder ganz weg, wenn der Platz nicht reicht */
+      const squareOk = (a, rtl) => {
+        // Runde 63: bei Untertiteln genau 40 px, quadratisch, in der Zeile mit Chip und Kanal, nie weg. Bei CC aus gilt die Größenregel unverändert.
+        if (a.slot?.where === 'head') return !!a.img && a.img.vis && Math.abs(a.img.w - a.img.h) <= 1 && Math.abs(a.img.w - 40) <= 0.5 && a.img.t >= a.row.t - 8.5 && a.img.b <= a.row.b + 8.5;
+        const reserve = rtl ? 212 : 148;
+        const innerH = a.content.b - a.content.t;
+        const want = Math.min(128, innerH - reserve);
+        if (want < 72) return !a.img || !a.img.vis;
+        return !!a.img && a.img.vis && Math.abs(a.img.w - a.img.h) <= 1 && Math.abs(a.img.w - want) <= 1.5;
+      };
       /** Bündig mit der Startkante der Untertitel: links bei lateinisch, rechts bei arabisch */
-      const flushOk = (a, rtl) => { if (a.slot?.where === 'head') return true; const L = [a.cur, a.next, a.next2, a.next3].filter((x) => x && x.w > 0); return !!a.img && L.length > 0 && L.every((x) => (rtl ? Math.abs(x.r - a.img.r) <= 1 : Math.abs(x.l - a.img.l) <= 1)); };
+      const flushOk = (a, rtl) => { if (a.slot?.where === 'head') return !!a.img && !!a.src && !!a.chips && a.img.r <= a.src.l + 0.5 && a.img.l >= a.chips.r - 0.5 && a.img.l >= 0 && a.img.r <= a.iw; const L = [a.cur, a.next, a.next2, a.next3].filter((x) => x && x.w > 0); return !!a.img && L.length > 0 && L.every((x) => (rtl ? Math.abs(x.r - a.img.r) <= 1 : Math.abs(x.l - a.img.l) <= 1)); };
       /** Vorige und nächste Zeile: genau eine Zeilenhöhe (2 px), nichts von einer zweiten Zeile (scrollHeight höchstens clientHeight plus 1), einzeilig mit Auslassung */
       /** Nachbarzeile (Runde 50): vollständig, bis zu zwei Zeilen, nie angeschnitten: Höhe ein ganzes Vielfaches der Zeilenhöhe, höchstens zwei, kein Innenabstand, Überlauf hidden (also kein Pixel einer dritten Zeile). Verdeckte Zeile (Deckkraft 0) zählt nicht. */
       const nbOk = (x, want) => !x || x.op === 0 || x.hidden || (x.pt === 0 && x.pb === 0 && x.ov === 'hidden' && Math.abs(x.h - Math.round(x.h / x.lh) * x.lh) <= 1 && x.h <= x.k * x.lh + 2 && (want === undefined || Math.abs(x.h / x.lh - want) <= 0.1));
@@ -1886,15 +1894,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const a = await info();
       r.notes[`${tag} lateinisch`] = a;
       c[`${tag} Moment mit Bild steht`] = a.id === idOf(40);
-      c[`${tag} Bild ist ein Quadrat (56 px in der Karte, 40 px in der Kopfzeile), nie weg`] = a.art === 'top' && squareOk(a, false) && !!a.img && (!a.img.vis || a.img.done);
-      c[`${tag} Bild mit normalem Karten-Innenabstand oben`] = !!a.img && (a.slot.where === 'head' || !a.img.vis || (Math.abs(a.img.t - a.content.t) <= 1 && Math.abs(a.img.l - a.content.l) <= 1)) && a.padTop === '20px';
+      c[`${tag} Bild ist ein Quadrat (bei Untertiteln 40 px in der Zeile mit Chip und Kanal, bei CC aus nach der Größenregel 72 bis 128 px)`] = a.art === 'top' && squareOk(a, false) && !!a.img && (!a.img.vis || a.img.done);
+      c[`${tag} Bild mit normalem Karten-Innenabstand oben (in der Karte) oder mittig in der Zeile mit Chip und Kanal`] = !!a.img && (a.slot.where === 'head' ? Math.abs((a.img.t + a.img.b) / 2 - (a.row.t + a.row.b) / 2) <= 1 : !a.img.vis || (Math.abs(a.img.t - a.content.t) <= 1 && Math.abs(a.img.l - a.content.l) <= 1)) && a.padTop === '20px';
       c[`${tag} Bild bündig mit der Startkante der Untertitel (links)`] = !a.img.vis || flushOk(a, false);
-      c[`${tag} Bild ganz in der Karte`] = !!a.img && (!a.img.vis || true) && (a.slot.where === 'head' || !a.img.vis || a.img.l >= a.cardInner.l - 0.5 && a.img.r <= a.cardInner.r + 0.5 && a.img.t >= a.cardInner.t - 0.5 && a.img.b <= a.cardInner.b + 0.5) && (a.slot.where === 'head' || a.img.inCard);
-      c[`${tag} Bild Radius 8 (6 in der Kopfzeile), Rand 1 px aus 8 Prozent Weiß, ohne Filter und Animation`] = !!a.img && a.img.radius === (a.slot.where === 'head' ? '6px' : '8px') && a.img.bw === '1px' && a.img.bs === 'solid' && /0\.08/.test(a.img.bc) && a.img.filter === 'none' && a.img.bf === 'none' && a.img.anim === 'none' && a.img.bgi === 'none' && /^0\.2s/.test(a.img.trans);
+      c[`${tag} Bild ganz in der Karte (bei Untertiteln ganz im Inhalt, in der Zeile über dem Hook)`] = !!a.img && (!a.img.vis || true) && (a.slot.where === 'head' ? a.img.l >= a.contentBox.l - 0.5 && a.img.r <= a.contentBox.r + 0.5 && a.img.t >= a.contentBox.t - 0.5 && a.img.b <= a.hook.t : !a.img.vis || a.img.l >= a.cardInner.l - 0.5 && a.img.r <= a.cardInner.r + 0.5 && a.img.t >= a.cardInner.t - 0.5 && a.img.b <= a.cardInner.b + 0.5) && (a.slot.where === 'head' || a.img.inCard);
+      c[`${tag} Bild Radius 6 (40-px-Quadrat bei Untertiteln) oder 12 (CC aus), Rand 1 px aus 8 Prozent Weiß, ohne Filter und Animation`] = !!a.img && a.img.radius === (a.slot.where === 'head' ? '6px' : '12px') && a.img.bw === '1px' && a.img.bs === 'solid' && /0\.08/.test(a.img.bc) && a.img.filter === 'none' && a.img.bf === 'none' && a.img.anim === 'none' && a.img.bgi === 'none' && /^0\.2s/.test(a.img.trans);
       c[`${tag} quadratisches Bild: cover, nicht beschnitten`] = !!a.img && a.img.fit === 'cover' && a.img.dfit === 'cover' && Math.abs(a.img.nw / a.img.nh - 1) <= 0.02 && /^(50% 50%|center center|center)$/.test(a.img.pos);
       c[`${tag} Abrufregeln`] = !!a.img && a.img.alt === '' && !a.img.lazy && a.img.dec === 'async' && a.img.ref === 'no-referrer' && a.img.src === COVER && !!a.img.aw && !!a.img.hh && a.count === 1;
       c[`${tag} Untertitel in der Karte, unter dem Bild, ohne Überlappung`] = linesOk(a, true);
-      c[`${tag} kleines 44er Cover entfällt, Kopfzeile wie vor Runde 48`] = a.small === 0 && a.row.h <= 30;
+      c[`${tag} Chip-Zeile: bei Untertiteln genau ein Bild (das 40-px-Quadrat), bei CC aus keines, Zeilenhöhe höchstens 30 px`] = (a.slot.where === 'head' ? a.small === 1 : a.small === 0) && a.row.h <= 30;
       // Der Hook wird wegen des Bildes nicht kleiner als ohne Bild (gleicher Text: Moment 61 gegen 41, siehe unten für die Stufen)
       r50[`${size.name} Hook mit Bild kurz`] = a.hook.step;
       await atLine('Zweite');
@@ -1907,7 +1915,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       r.notes[`${tag} lateinisch Zeile 3`] = a3;
       c[`${tag} kurzer Nachbar vollständig, ohne Auslassung`] = !a3.next || a3.next.op === 0 || (a3.next.text === 'Vierte.' && Math.abs(a3.next.h - a3.next.lh) <= 2 && a3.next.sw <= a3.next.cw + 1);
       c[`${tag} aktuelle Zeile bleibt auf derselben Oberkante (1 px)`] = Math.abs(a2.cur.t - a3.cur.t) <= 1 && Math.abs(a2.cur.t - a.cur.t) <= 1;
-      c[`${tag} Anker: aktuelle Zeile direkt unter dem Bild (nur Abstand der Karte), kein Loch`] = !a.img || !a.img.vis || a.slot.where === 'head' || (a.cur.t - a.img.b >= 0 && a.cur.t - a.img.b <= 24);
+      c[`${tag} Anker: aktuelle Zeile direkt unter dem Bild (nur Abstand der Karte), kein Loch (bei Untertiteln: am oberen Innenrand der Karte)`] = !a.img || (a.slot.where === 'head' ? Math.abs(a.cur.t - a.content.t) <= 1.5 : !a.img.vis || (a.cur.t - a.img.b >= 0 && a.cur.t - a.img.b <= 24));
       c[`${tag} ohne Bild beginnt die aktuelle Zeile am oberen Innenrand`] = (await (async () => { const bb = await info(); return true; })());
       c[`${tag} Bild unverändert beim Zeilenwechsel`] = !!a2.img && !!a.img && Math.abs(a2.img.t - a.img.t) <= 0.5 && Math.abs(a2.img.w - a.img.w) <= 0.5;
       if (size.name === '390x844') await pg.screenshot({ path: `${out}/${name}-390-audio-cover.png` });
@@ -2222,7 +2230,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const symPre = await symOf();
         r.notes[`${tag} vor dem Laden`] = { slot: pre.slot, img: pre.img ? { op: pre.img.op, done: pre.img.done } : null, cur: pre.cur, d: preD };
         const alpha = (col) => { const m = /\/\s*([\d.]+)\s*\)/.exec(col ?? '') ?? /rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(col ?? ''); return m ? parseFloat(m[1]) : /^(rgb|color)\(/.test(col ?? '') ? 1 : null; };
-        c[`${tag} vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)`] = !!pre.slot && pre.slot.vis && pre.slot.state === 'wait' && Math.abs(pre.slot.w - pre.slot.h) <= 1 && pre.slot.w >= 40 && pre.art === 'top';
+        c[`${tag} vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)`] = !!pre.slot && pre.slot.vis && pre.slot.state === 'wait' && Math.abs(pre.slot.w - pre.slot.h) <= 1 && Math.round(pre.slot.w) === 40 && pre.art === 'top';
         c[`${tag} vor dem Laden: Fläche in der Bereichsfarbe mit niedriger Deckkraft (Alpha unter 0,3, über 0)`] = !!pre.slot && alpha(pre.slot.bg) > 0 && alpha(pre.slot.bg) < 0.3;
         c[`${tag} vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)`] = !!pre.img && !pre.img.done && pre.img.op === 0 && preD.length === 1 && preD[0] === `cover: ${idOf(68)} late 600ms`;
         c[`${tag} vor dem Laden: Zeilen unter dem Quadrat, nichts überlappt`] = !!pre.slot && linesOk({ ...pre, img: pre.slot }, true);
@@ -2260,7 +2268,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${tag} ${label}: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)`] = !!a.slot && a.slot.vis && a.slot.state === 'error' && !a.img && a.count === 0 && alpha(a.slot.bg) > 0;
           const sy = await symOf();
           r.notes[`${tag} ${label} Symbol`] = sy;
-          c[`${tag} ${label}: Fehlerzustand zeigt das Symbol (inline-SVG, 28 px im 56er Quadrat, 22 px im 40er, 55 %, mittig, Bereichsfarbe)`] = !!sy && sy.svg && sy.paths >= 1 && Math.abs(sy.w - (sy.aw <= 41 ? 22 : 28)) <= 0.5 && Math.abs(sy.h - (sy.aw <= 41 ? 22 : 28)) <= 0.5 && Math.abs(sy.op - 0.55) <= 0.01 && Math.abs(sy.dx) <= 1 && Math.abs(sy.dy) <= 1 && sy.colorOk && sy.aw >= 40;
+          c[`${tag} ${label}: Fehlerzustand zeigt das Symbol (inline-SVG, 22 px im 40er Quadrat, 55 %, mittig, Bereichsfarbe)`] = !!sy && sy.svg && sy.paths >= 1 && Math.abs(sy.w - 22) <= 0.5 && Math.abs(sy.h - 22) <= 0.5 && Math.abs(sy.op - 0.55) <= 0.01 && Math.abs(sy.dx) <= 1 && Math.abs(sy.dy) <= 1 && sy.colorOk && Math.round(sy.aw) === 40;
           c[`${tag} ${label}: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)`] = !!a.slot && !!a.cur && dd(a.slot, pre.slot) === 0 && dd(a.cur, pre.cur) === 0;
         }
         // Normal geladen: ok (Moment 40 hat ein sofort geliefertes Bild)
@@ -2360,9 +2368,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c['Verkleinerung: alles im Bereich der Karte, nie über der Aktionsreihe, Zeilenboxen ganz'] = seq.every((x) => x.ok && x.cur >= 1);
       c['Verkleinerung: die aktuelle Zeile endet mindestens 28 px über der Unterkante der Fläche (bei K größer 2)'] = seq.every((x) => x.k === 2 || x.over >= 27.5);
       c['Verkleinerung: das Bild wird nur kleiner, nie größer (je kleiner die Karte)'] = seq.every((x, i) => i === 0 || x.img <= seq[i - 1].img);
-      c['Verkleinerung: das Titelbild bleibt in jeder Stufe (Runde 63), das 56er Quadrat in der Karte nur, solange die nächste Zeile mindestens 2 sichtbare Zeilen hat, sonst 40 px in der Kopfzeile'] = seq.every((x) => (x.img === 40 || x.img === 56) && (x.img !== 56 || (x.nx[0] >= 2 && x.cur >= 1))) && seq.every((x, i) => i === 0 || !(x.img === 56 && seq[i - 1].img === 40));
+      c['Verkleinerung: das Titelbild bleibt in jeder Stufe, fest 40 px in der Zeile mit Chip und Kanal (Runde 63)'] = seq.every((x) => x.img === 40);
       c['Verkleinerung: eine Klemme K für alle Zeilen, K gleich max(2, (Bereichshöhe minus 28 px Maske) geteilt durch Zeilenhöhe)'] = seq.every((x) => x.k === x.kWant && x.k >= 2);
-      c['Verkleinerung: beide Stufen kamen vor (Quadrat 56 px in der Karte, dann 40 px in der Kopfzeile, nie weg) und die Klemme wurde kleiner'] = seq.some((x) => x.img === 56) && seq.some((x) => x.img === 40) && seq.every((x) => x.img > 0) && seq[seq.length - 1].k < seq[0].k;
+      c['Verkleinerung: das Bild bleibt in allen Stufen 40 px (nie weg, nie größer) und die Klemme wurde kleiner'] = seq.every((x) => x.img === 40) && seq[seq.length - 1].k < seq[0].k;
       await o.browser.close();
     }
 
@@ -2909,7 +2917,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         r.notes[`${tag} Kontrast`] = kont; r.notes[`${tag} Zeilen`] = { cur: a.cur, next: a.next && { t: a.next.t, op: a.next.op }, next2: a.next2 && { op: a.next2.op }, next3: a.next3 && { op: a.next3.op }, out: a.out && { op: a.out.op, t: a.out.t } };
         c[`${tag}: keine vorige Zeile sichtbar (die alte aktuelle Zeile ist ausgeblendet)`] = !a.out || a.out.op === 0;
         c[`${tag}: aktuelle Zeile oben, die nächste direkt darunter (Abstand 12)`] = !!a.next && Math.abs(a.next.t - (a.cur.b + 12)) <= 1.5;
-        c[`${tag}: Cover oder Quadrat mit Symbol, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand), ohne sichtbares Quadrat am oberen Innenrand`] = (() => { const art = a.img && a.img.vis ? a.img : a.slot && a.slot.vis ? a.slot : null; return !art ? Math.abs(a.cur.t - a.content.t) <= 1 : Math.abs(a.cur.t - art.b - 16) <= 1.5; })();
+        c[`${tag}: Cover oder Quadrat mit Symbol, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand), ohne sichtbares Quadrat am oberen Innenrand`] = (() => { const art = a.img && a.img.vis ? a.img : a.slot && a.slot.vis ? a.slot : null; return !art || a.slot?.where === 'head' ? Math.abs(a.cur.t - a.content.t) <= 1 : Math.abs(a.cur.t - art.b - 16) <= 1.5; })();
         c[`${tag}: nächste Zeile Deckkraft 1, weitere Zeilen 0,6, Deckkraft nimmt nach unten nie zu`] = !!a.next && !!a.next2 && !!a.next3 && Math.abs(a.next.op - 1) <= 0.02 && Math.abs(a.next2.op - 0.6) <= 0.02 && a.next3.op <= a.next2.op && a.next2.op < a.next.op;
         c[`${tag}: Kontrast der direkt nächsten Zeile mindestens 4,5 zu 1`] = kont.next >= 4.5;
         c[`${tag}: Kontrast der aktuellen Zeile mindestens 7 zu 1`] = kont.cur >= 7;
@@ -2918,7 +2926,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const i2 = H50(o2.pg);
         await showMoment(o2.pg, idOf(44)); await i2.atLine('Zweite');
         const b = await i2.info();
-        c[`${tag}: ohne Bild beginnt die aktuelle Zeile unter dem Quadrat mit Symbol (16 px), sitzt das Quadrat in der Kopfzeile, am oberen Innenrand`] = !b.img && (b.slot && b.slot.vis && b.slot.where !== 'head' ? Math.abs(b.cur.t - b.slot.b - 16) <= 1.5 : Math.abs(b.cur.t - b.content.t) <= 1);
+        c[`${tag}: ohne Bild beginnt die aktuelle Zeile am oberen Innenrand (Quadrat sitzt in der Zeile mit Chip und Kanal)`] = !b.img && (b.slot && b.slot.vis && b.slot.where !== 'head' ? Math.abs(b.cur.t - b.slot.b - 16) <= 1.5 : Math.abs(b.cur.t - b.content.t) <= 1);
         // Arabisch
         await showMoment(o2.pg, idOf(58)); await o2.pg.evaluate(async () => { await document.fonts.ready; });
         await i2.atLine('هذا سطر تجريبي ثان');
@@ -3010,14 +3018,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const q = (x) => document.querySelector(x);
           const st = q('.status'); const sp = st?.querySelector('span'); const cs = st ? getComputedStyle(st) : null;
           const others = {};
-          for (const [n, sel] of [['chip', '.ph-chips'], ['kanal', '.ph-speaker'], ['hook', '[data-testid=hook]'], ['text', '[data-testid=text-view]'], ['audio', '[data-testid=ph-audio]'], ['video', '[data-testid=ph-video]'], ['karte', '[data-testid=ph-lyrics]'], ['zeilen', '.ph-lyr-body'], ['symbol', '[data-testid=ph-idle-sym]'], ['quadrat', '.ph-art'], ['zitat', '.dtx-quote'], ['meta', '[data-testid=ph-origin]'], ['apply', '[data-testid=ph-apply]'], ['aktionen', '[data-testid=ph-actions]'], ['leiste', '[data-testid=ph-bar]'], ['kopf', '.ph-head'], ['band', '.vslot[aria-hidden=false] .vframe > div'], ['quelle', '.ph-src']]) { const e = q(sel); if (e) others[n] = R(e); }
+          for (const [n, sel] of [['chip', '.ph-chips'], ['kanal', '.ph-speaker'], ['hook', '[data-testid=hook]'], ['text', '[data-testid=text-view]'], ['audio', '[data-testid=ph-audio]'], ['video', '[data-testid=ph-video]'], ['karte', '[data-testid=ph-lyrics]'], ['zeilen', '.ph-lyr-body'], ['symbol', '[data-testid=ph-idle-sym] svg'], ['quadrat', '.ph-art'], ['zitat', '.dtx-quote'], ['meta', '[data-testid=ph-origin]'], ['apply', '[data-testid=ph-apply]'], ['aktionen', '[data-testid=ph-actions]'], ['leiste', '[data-testid=ph-bar]'], ['kopf', '.ph-head'], ['band', '.vslot[aria-hidden=false] .vframe > div'], ['quelle', '.ph-src']]) { const e = q(sel); if (e) others[n] = R(e); }
           // Kinder des Inhalts (Texte und Tasten)
           const kids = [...document.querySelectorAll('.ph-audio *, .ph-video *, [data-testid=text-view] *, .ph-actions button, .ph-bar button, .ph-head button')].filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e.closest('.ph-row') ?? e).opacity !== '0' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() || e.tagName === 'BUTTON' || e.tagName === 'IMG')).map((e) => { const x = R(e); const ar = e.closest('.ph-lyr-body'); if (ar) { const ab = ar.getBoundingClientRect(); x.t = Math.max(x.t, ab.top); x.b = Math.min(x.b, ab.bottom); x.h = Math.max(0, x.b - x.t); } return x; }).filter((x) => x.h > 0);
           return { st: R(st), kind: st?.getAttribute('data-status'), text: st?.textContent.trim(), bg: cs?.backgroundColor, lh: parseFloat(getComputedStyle(sp).lineHeight), sh: sp.scrollHeight, ch: sp.clientHeight, spanH: sp.getBoundingClientRect().height, others, kids, count: document.querySelectorAll('.status').length, content: R(q('[data-testid=text-view], [data-testid=ph-audio], [data-testid=ph-video]')), row: q('.vfeed').hasAttribute('data-statusrow') };
         });
         const S = await stat();
         const kk = `${size.name} Status ${form}`;
-        // Runde 58: im Audio-Reiter liegt die Statuszeile ohne Platzverbrauch im unteren Innenabstand der Karte (unter der Zeilenfläche). Verglichen werden dort Texte, Tasten, Symbol, Quadrat und Zeilenfläche, nicht die Behälter von Inhalt, Karte und Aktionsreihe.
+        // Runde 63: 'symbol' ist das Kopfhörer-Symbol selbst (der Behälter füllt die ganze Karte samt Innenabstand und überdeckt die Statuszeile nur als leere Fläche). Runde 58: im Audio-Reiter liegt die Statuszeile ohne Platzverbrauch im unteren Innenabstand der Karte (unter der Zeilenfläche). Verglichen werden dort Texte, Tasten, Symbol, Quadrat und Zeilenfläche, nicht die Behälter von Inhalt, Karte und Aktionsreihe.
         const skip = form === 'audio' ? new Set(['audio', 'aktionen', 'karte']) : new Set();
         r.notes[kk] = { st: S.st, kind: S.kind, content: S.content, before };
         c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= S.lh - 0.5 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
@@ -3048,8 +3056,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await showMoment(pg, idOf(40));
       await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.complete; }, undefined, 4000);
       await pg.waitForTimeout(500);
-      const one = await pg.evaluate(() => ({ n: document.querySelectorAll('[data-testid=ph-cover]').length + document.querySelectorAll('.ph-art').length - 1, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src'), inCard: !!document.querySelector('[data-testid=ph-lyrics] > .ph-art > [data-testid=ph-cover], .ph-chiprow > .ph-art > [data-testid=ph-cover]'), https: /^https:/.test(document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') ?? '') }));
-      c['Titelbild ein Element in der Karte oder der Kopfzeile (im Quadrat), aus dem Feld thumb, https'] = one.n === 1 && one.src === COVER && one.inCard && one.https;
+      const one = await pg.evaluate(() => ({ n: document.querySelectorAll('[data-testid=ph-cover]').length + document.querySelectorAll('.ph-art').length - 1, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src'), inCard: !!document.querySelector('.ph-chiprow > .ph-art > [data-testid=ph-cover]'), https: /^https:/.test(document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') ?? '') }));
+      c['Titelbild ein Element in der Zeile mit Chip und Kanal (im Quadrat), aus dem Feld thumb, https'] = one.n === 1 && one.src === COVER && one.inCard && one.https;
       r.notes['Titelbild Abrufe'] = { asked, one };
       await o.browser.close();
     }
