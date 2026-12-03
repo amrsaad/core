@@ -1,18 +1,24 @@
 {
  "date": "2026-12-03",
  "seed": false,
- "candidates": 250,
- "accepted": 240,
- "rejectedCount": 10,
- "passRate": 0.96,
+ "candidates": 268,
+ "accepted": 260,
+ "rejectedCount": 8,
+ "passRate": 0.97,
  "selected": 16,
  "selectedByArea": {
   "brain": 14,
   "body": 0,
   "beat": 2
  },
- "total": 3590,
+ "total": 3606,
  "rejected": [
+  {
+   "id": "pmid:43123851",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Current Status of AI-Assisted Pap Screening in China"
+  },
   {
    "id": "pmid:42889437",
    "rule": 1,
@@ -20,58 +26,40 @@
    "headline": "Effectiveness of NSAIDs premedication following third molar extraction"
   },
   {
-   "id": "pmid:41783063",
+   "id": "pmid:41777604",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Western medical acupuncture techniques for pain management in athletes"
+   "headline": "Prospective applications of artificial intelligence for the diagnosis of oral leukoplakia"
   },
   {
-   "id": "pmid:43030463",
+   "id": "pmid:40881734",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Exploring Artificial Intelligence Models for the Detection and Prediction of Sarcopenia"
+   "headline": "Convergence of disciplines"
   },
   {
-   "id": "pmid:41480344",
+   "id": "pmid:41194932",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Clinical prediction models for post-stroke depression"
+   "headline": "Can posttreatment blood inflammatory markers predict poor survival in gynecologic cancer?"
   },
   {
-   "id": "pmid:42325316",
+   "id": "pmid:42662000",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Art-based interventions and non-motor outcomes in Parkinson's disease"
+   "headline": "How digital health tools shape emotional support experiences in cardiovascular care"
   },
   {
-   "id": "pmid:39757287",
+   "id": "pmid:42276586",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Artificial intelligence in antimicrobial stewardship"
+   "headline": "High-throughput analysis of multimodal monitoring data"
   },
   {
-   "id": "pmid:41567770",
+   "id": "pmid:42865992",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Comparative effectiveness of traditional Chinese exercises for knee osteoarthritis"
-  },
-  {
-   "id": "pmid:42291748",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "The effects of exercise interventions on bone mineral density in middle-aged and older men"
-  },
-  {
-   "id": "pmid:41337874",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Applications of artificial intelligence-based conversational agents in healthcare"
-  },
-  {
-   "id": "pmid:42852227",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Effects of generative artificial intelligence on students' learning motivation"
+   "headline": "Posterior segment imaging clues to systemic malignancy"
   }
  ],
  "skippedByBuilder": [
@@ -2930,6 +2918,198 @@
   {
    "id": "pmid:36730979",
    "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35490733",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38430990",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:38574851",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:36402656",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38969166",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35063409",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37406879",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:34991965",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42285470",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35346623",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40913605",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39387749",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42489607",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40659111",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42254387",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42756617",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42519541",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42930047",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41945207",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41657679",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42063797",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42100384",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42986217",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42121090",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41713756",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42729406",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41338040",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41523481",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41918587",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42516411",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41836341",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40235858",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41112656",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:41859231",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42419776",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42893113",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:42844781",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42835204",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42865454",
+   "reason": "Sperrliste: nur Forschungsagenda"
+  },
+  {
+   "id": "pmid:42827513",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42787062",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41348160",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42877221",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43097663",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42415844",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42739867",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42568352",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42709026",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
   }
  ]
 }
