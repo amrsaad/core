@@ -151,12 +151,12 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-video .ph-hook { font-size: 24px; line-height: 31px; letter-spacing: -0.01em; }
 .ph-video .ph-hook[data-step='1'] { font-size: 21px; line-height: 27px; }
 .ph-video .ph-hook[data-step='2'] { font-size: 18px; line-height: 24px; }
-.ph-hook[lang='ar'], .ph-hook:dir(rtl) { font-family: var(--font-verse); font-weight: 700; letter-spacing: 0; font-size: 33px; line-height: 1.6; }
-.ph-hook[lang='ar'][data-step='1'], .ph-hook:dir(rtl)[data-step='1'] { font-size: 29px; }
-.ph-hook[lang='ar'][data-step='2'], .ph-hook:dir(rtl)[data-step='2'] { font-size: 25px; }
-.ph-video .ph-hook[lang='ar'], .ph-video .ph-hook:dir(rtl) { font-size: 29px; line-height: 1.6; }
-.ph-video .ph-hook[lang='ar'][data-step='1'], .ph-video .ph-hook:dir(rtl)[data-step='1'] { font-size: 25px; }
-.ph-video .ph-hook[lang='ar'][data-step='2'], .ph-video .ph-hook:dir(rtl)[data-step='2'] { font-size: 22px; }
+.ph-hook[lang='ar'], .ph-hook:dir(rtl) { font-family: var(--font-verse); font-weight: 700; letter-spacing: 0; font-size: 28px; line-height: 1.6; }
+.ph-hook[lang='ar'][data-step='1'], .ph-hook:dir(rtl)[data-step='1'] { font-size: 25px; }
+.ph-hook[lang='ar'][data-step='2'], .ph-hook:dir(rtl)[data-step='2'] { font-size: 22px; }
+.ph-video .ph-hook[lang='ar'], .ph-video .ph-hook:dir(rtl) { font-size: 25px; line-height: 1.6; }
+.ph-video .ph-hook[lang='ar'][data-step='1'], .ph-video .ph-hook:dir(rtl)[data-step='1'] { font-size: 22px; }
+.ph-video .ph-hook[lang='ar'][data-step='2'], .ph-video .ph-hook:dir(rtl)[data-step='2'] { font-size: 20px; }
 
 /* Video: Untertitel wie bisher (Element des Feeds), jetzt im Fluss unter dem Hook statt unter dem Bild */
 .ph-cap .vcaption { position: static; display: block; width: auto; }
@@ -353,7 +353,10 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ptx-hook { margin: 0; font-family: var(--font-brain); font-weight: 600; letter-spacing: var(--tracking-title); font-size: var(--fh, 32px); line-height: 1.32; color: var(--text); overflow-wrap: anywhere; }
 .ptx-hook[data-size='m'] { font-size: min(var(--fh), 26px); }
 .ptx-hook[data-size='s'] { font-size: min(var(--fh), 22px); }
-.ptx-hook[lang='ar'], .ptx-hook:dir(rtl) { font-family: var(--font-ar); line-height: 1.5; }
+/* Runde 64: arabische Überschriften kleiner (Max 04.12.: zu groß) */
+.ptx-hook[lang='ar'], .ptx-hook:dir(rtl) { font-family: var(--font-ar); line-height: 1.5; font-size: min(var(--fh, 32px), 27px); }
+.ptx-hook[lang='ar'][data-size='m'], .ptx-hook:dir(rtl)[data-size='m'] { font-size: min(var(--fh), 24px); }
+.ptx-hook[lang='ar'][data-size='s'], .ptx-hook:dir(rtl)[data-size='s'] { font-size: min(var(--fh), 21px); }
 .vfeed[data-phone] .dtx-quote { margin: 0; padding-inline-start: var(--s-4); border-inline-start: 2px solid color-mix(in srgb, var(--on-media) 22%, transparent); }
 .vfeed[data-phone] .vtext-body { overflow: visible; font-family: var(--font-brain); font-size: var(--fq); line-height: var(--fql); color: var(--body); }
 .vfeed[data-phone] .vtext-rtl { font-family: var(--font-ar); font-size: var(--fa); line-height: var(--fal); }

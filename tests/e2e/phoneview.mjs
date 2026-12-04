@@ -1963,6 +1963,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c[`${tag} arabisch: Amiri geladen (document.fonts.check)`] = af.check4 && af.check7;
       c[`${tag} arabisch: Zeilenhöhe mindestens 1,8, Überschrift 1,5`] = af.cur.lh / af.cur.size >= 1.8 && af.hook.lh / af.hook.size >= 1.5;
       c[`${tag} arabisch: Überschrift nicht abgeschnitten`] = af.hookSh;
+      // Runde 64: arabische Überschrift höchstens so groß wie die lateinische (28 px)
+      c[`${tag} arabisch: Überschrift höchstens 28 px`] = !!af.hook && af.hook.size <= 28;
       c[`${tag} arabisch: Bild und Untertitel in der Karte, ohne Überlappung`] = !!ar.img && linesOk(ar, ar.img.vis);
       c[`${tag} arabisch: Bild Quadrat nach der Größenregel oder bei zu kleiner Karte ganz weg`] = ar.dir === 'rtl' && squareOk(ar, true);
       c[`${tag} arabisch: Bild bündig mit der rechten Textkante`] = !ar.img || !ar.img.vis || flushOk(ar, true);
