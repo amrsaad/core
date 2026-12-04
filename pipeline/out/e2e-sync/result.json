@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T08:25:40.714Z",
+ "at": "2026-12-04T09:35:19.283Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "x74e sync: first upload released (sync now) after 3.1 s",
-    "x74e sync: packed 2 kB to 1 kB",
-    "x74e sync: PUT ok 2 kB in 0.0 s",
-    "x74e app: hidden"
+    "0zh7 sync: first upload released (sync now) after 3.2 s",
+    "0zh7 sync: packed 2 kB to 1 kB",
+    "0zh7 sync: PUT ok 2 kB in 0.0 s",
+    "0zh7 app: hidden"
    ],
-   "writeDelayMs": 10031,
+   "writeDelayMs": 10043,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 297,
+   "lastSyncShownMs": 367,
    "syncDisplay": [
     {
-     "at": 297,
+     "at": 367,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 24,
+   "diagLines": 25,
    "diagSample": [
-    "ih9j sync: first upload released (sync now) after 3.1 s",
-    "ih9j sync: packed 2 kB to 1 kB",
-    "ih9j sync: PUT ok 2 kB in 0.0 s",
-    "ih9j app: hidden"
+    "9hsy sync: first upload released (sync now) after 3.1 s",
+    "9hsy sync: packed 2 kB to 1 kB",
+    "9hsy sync: PUT ok 2 kB in 0.0 s",
+    "9hsy app: hidden"
    ],
-   "writeDelayMs": 10017,
+   "writeDelayMs": 10022,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 105,
+   "lastSyncShownMs": 138,
    "syncDisplay": [
     {
-     "at": 105,
+     "at": 138,
      "t": "Last sync: just now"
     }
    ],
