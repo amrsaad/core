@@ -73,6 +73,30 @@
    "urlChecks": {
     "https://de.wikipedia.org/wiki/Walter_Gropius": 200
    }
+  },
+  {
+   "sourceId": "wiki:de:Jean-Bedel Bokassa",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Jean-Bedel_Bokassa",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/04",
+    "status": 200
+   },
+   "title": "Jean-Bedel Bokassa",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Jean-Bedel Bokassa war ein Militär, Politiker und von 1966 bis 1979 Diktator der Zentralafrikanischen Republik. Bokassa wurde nach einem Putsch 1966 der zweite Präsident des Landes. Ab Dezember 1976 bis zu seinem Sturz am 20. September 1979 war er als Bokassa I. Kaiser des Zentralafrikanischen Kaiserreichs."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-04T10:41:33.957Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Jean-Bedel_Bokassa": 200
+   }
   }
  ]
 }
