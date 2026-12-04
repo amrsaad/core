@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-04",
+ "records": [
+  {
+   "sourceId": "wiki:de:Dunkerque-Klasse",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Dunkerque-Klasse",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/04",
+    "status": 200
+   },
+   "title": "Dunkerque-Klasse",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Dunkerque-Klasse war eine Klasse von Großkampfschiffen der französischen Marine. Ihr gehörten mit der Dunkerque und der Strasbourg nur zwei Schiffe an, die in den 1930er-Jahren entwickelt und gebaut wurden. Die ersten Entwurfskizzen wurden bereits 1926 gefertigt. Ihr Bau war Teil der umfassenden Modernisierungsanstrengungen der französischen Marine nach dem Ersten Weltkrieg."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-04T04:10:40.484Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Dunkerque-Klasse": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Jean-Bédel Bokassa",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Jean-B%C3%A9del_Bokassa",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/04",
+    "status": 200
+   },
+   "title": "Jean-Bédel Bokassa",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Jean-Bédel Bokassa war ein Militär, Politiker und von 1966 bis 1979 Diktator der Zentralafrikanischen Republik. Bokassa wurde nach einem Putsch 1966 der zweite Präsident des Landes. Ab Dezember 1976 bis zu seinem Sturz am 20. September 1979 war er als Bokassa I. Kaiser des Zentralafrikanischen Kaiserreichs."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-04T04:10:40.484Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Jean-B%C3%A9del_Bokassa": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Walter Gropius",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Walter_Gropius",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/04",
+    "status": 200
+   },
+   "title": "Walter Gropius",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Walter Adolf Georg Gropius war ein deutscher Architekt und Gründer des Bauhauses. Neben Ludwig Mies van der Rohe, Frank Lloyd Wright und Le Corbusier gilt er als ein Pionier der internationalen modernistischen Architektur."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-04T04:10:40.484Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Walter_Gropius": 200
+   }
+  }
+ ]
+}
