@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T05:32:00.742Z",
+ "at": "2026-12-04T06:59:06.509Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,12 +107,12 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 26,
    "diagSample": [
-    "i74a sync: first upload released (sync now) after 3.2 s",
-    "i74a sync: packed 2 kB to 1 kB",
-    "i74a sync: PUT ok 2 kB in 0.0 s",
-    "i74a app: hidden"
+    "okc9 sync: first upload released (sync now) after 3.2 s",
+    "okc9 sync: packed 2 kB to 1 kB",
+    "okc9 sync: PUT ok 2 kB in 0.0 s",
+    "okc9 app: hidden"
    ],
    "writeDelayMs": 10044,
    "keyProbeB": {
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 394,
+   "lastSyncShownMs": 396,
    "syncDisplay": [
     {
-     "at": 394,
+     "at": 396,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 24,
+   "diagLines": 25,
    "diagSample": [
-    "95qd sync: first upload released (sync now) after 3.1 s",
-    "95qd sync: packed 2 kB to 1 kB",
-    "95qd sync: PUT ok 2 kB in 0.0 s",
-    "95qd app: hidden"
+    "rteo sync: first upload released (sync now) after 3.1 s",
+    "rteo sync: packed 2 kB to 1 kB",
+    "rteo sync: PUT ok 2 kB in 0.0 s",
+    "rteo app: hidden"
    ],
-   "writeDelayMs": 10019,
+   "writeDelayMs": 10027,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 142,
+   "lastSyncShownMs": 184,
    "syncDisplay": [
     {
-     "at": 142,
+     "at": 184,
      "t": "Last sync: just now"
     }
    ],
