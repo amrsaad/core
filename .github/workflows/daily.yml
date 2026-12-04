@@ -112,12 +112,14 @@ jobs:
           videos=$(node -p "require('./public/videos/pool.json').videos.length" 2>/dev/null || echo 0)
           cards=$(node -p "require('./public/cards/index.json').total")
           git commit -m "content: $(date -u +%F) (${videos} Videos, ${cards} Karten)"
+          # Nicht eingereichte Reste (z. B. index.json mit neuem updatedAt) blockieren sonst pull --rebase
+          git checkout -- . && git clean -fdq
           # Ein gleichzeitiger Push (Content-Bot, Entwicklung) darf den Schritt nicht rot machen
           for i in 1 2 3 4 5; do
             # Zwei Läufe am selben Tag legen dieselben Rohdateien an (add/add). Dann gilt der Stand auf dem Branch.
             if ! git pull --rebase -q -X theirs origin "${{ github.ref_name }}"; then
               git checkout --theirs -- . 2>/dev/null || true
-              git add -A && GIT_EDITOR=true git rebase --continue || git rebase --abort
+              git add -A && GIT_EDITOR=true git rebase --continue || git rebase --abort || true
             fi
             git push origin "HEAD:${{ github.ref_name }}" && exit 0
             sleep $((i * 5))
