@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T13:09:45.930Z",
+ "at": "2026-12-05T15:43:38.383Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 24,
    "diagSample": [
-    "yogo sync: first upload released (sync now) after 3.2 s",
-    "yogo sync: packed 2 kB to 1 kB",
-    "yogo sync: PUT ok 2 kB in 0.0 s",
-    "yogo app: hidden"
+    "9gjp sync: first upload released (sync now) after 3.2 s",
+    "9gjp sync: packed 2 kB to 1 kB",
+    "9gjp sync: PUT ok 2 kB in 0.0 s",
+    "9gjp app: hidden"
    ],
-   "writeDelayMs": 10042,
+   "writeDelayMs": 10038,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 370,
+   "lastSyncShownMs": 274,
    "syncDisplay": [
     {
-     "at": 370,
+     "at": 274,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 24,
+   "diagLines": 25,
    "diagSample": [
-    "eber sync: first upload released (sync now) after 3.1 s",
-    "eber sync: packed 2 kB to 1 kB",
-    "eber sync: PUT ok 2 kB in 0.0 s",
-    "eber app: hidden"
+    "q1tc sync: first upload released (sync now) after 3.1 s",
+    "q1tc sync: packed 2 kB to 1 kB",
+    "q1tc sync: PUT ok 2 kB in 0.0 s",
+    "q1tc app: hidden"
    ],
-   "writeDelayMs": 10025,
+   "writeDelayMs": 10021,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 171,
+   "lastSyncShownMs": 109,
    "syncDisplay": [
     {
-     "at": 171,
+     "at": 109,
      "t": "Last sync: just now"
     }
    ],
