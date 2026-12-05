@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T10:47:59.096Z",
+ "at": "2026-12-05T04:09:07.395Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 26,
    "diagSample": [
-    "mmdz sync: first upload released (sync now) after 3.1 s",
-    "mmdz sync: packed 2 kB to 1 kB",
-    "mmdz sync: PUT ok 2 kB in 0.0 s",
-    "mmdz app: hidden"
+    "leur sync: first upload released (sync now) after 3.1 s",
+    "leur sync: packed 2 kB to 1 kB",
+    "leur sync: PUT ok 2 kB in 0.0 s",
+    "leur app: hidden"
    ],
-   "writeDelayMs": 10028,
+   "writeDelayMs": 10033,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 232,
+   "lastSyncShownMs": 286,
    "syncDisplay": [
     {
-     "at": 232,
+     "at": 286,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 24,
    "diagSample": [
-    "76ll sync: first upload released (sync now) after 3.1 s",
-    "76ll sync: packed 2 kB to 1 kB",
-    "76ll sync: PUT ok 2 kB in 0.0 s",
-    "76ll app: hidden"
+    "1mkg sync: first upload released (sync now) after 3.1 s",
+    "1mkg sync: packed 2 kB to 1 kB",
+    "1mkg sync: PUT ok 2 kB in 0.0 s",
+    "1mkg app: hidden"
    ],
-   "writeDelayMs": 10019,
+   "writeDelayMs": 10016,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 113,
+   "lastSyncShownMs": 105,
    "syncDisplay": [
     {
-     "at": 113,
+     "at": 105,
      "t": "Last sync: just now"
     }
    ],
