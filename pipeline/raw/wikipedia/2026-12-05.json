@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-05",
+ "records": [
+  {
+   "sourceId": "wiki:de:Chișinău",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Chi%C8%99in%C4%83u",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/05",
+    "status": 200
+   },
+   "title": "Chișinău",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Chișinău [kiʃiˈnəu̯], deutsch auch Chisinau, Kischinau, ist die Hauptstadt der Republik Moldau und mit mehr als 560.000 Einwohnern auch deren bevölkerungsreichste Stadt. Sie ist ein wichtiger Wirtschaftsstandort sowie Universitätsstadt und Kulturzentrum. Chișinău hat eine Fläche von 120 km². Zusammen mit ihrem Umkreis bildet sie das Munizipium Chișinău, das 563,3 km² groß ist und 2024 über 720.000 Menschen beheimatet."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-05T04:02:53.312Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Chi%C8%99in%C4%83u": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Afghanistan-Konferenz",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Afghanistan-Konferenz",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/05",
+    "status": 200
+   },
+   "title": "Afghanistan-Konferenz",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Afghanistan-Konferenz ist eine seit dem Jahr 2001 unregelmäßig stattfindende diplomatische Zusammenkunft unter Leitung der Vereinten Nationen, die die Koordinierung des politischen und wirtschaftlichen Wiederaufbaus des Landes nach dem Sturz des Taliban-Regimes 2001 zum Ziel hat."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-05T04:02:53.312Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Afghanistan-Konferenz": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Jacques Chirac",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Jacques_Chirac",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/05",
+    "status": 200
+   },
+   "title": "Jacques Chirac",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Jacques René Chirac war ein französischer Politiker und von Mai 1995 bis Mai 2007 Staatspräsident Frankreichs. Zuvor war Chirac von 1974 bis 1976 und 1986 bis 1988 Premierminister sowie von 1977 bis 1995 Bürgermeister von Paris. Jacques Chirac gründete 1976 die gaullistische Partei Rassemblement pour la République (RPR), die er 2002 in die Mitte-rechts-Sammlungsbewegung Union pour un mouvement populaire (UMP) überführte."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-05T04:02:53.312Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Jacques_Chirac": 200
+   }
+  }
+ ]
+}
