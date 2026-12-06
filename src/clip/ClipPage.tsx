@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ClipView } from '../components/ClipView';
 import { Icon } from '../components/Icon';
 import { atTime } from '../moments/hook';
+import { CLIP_ERRORS } from '../share/clipsec';
 import { episodeUrlOf, isYtId, sourceLabel, type ClipPayload } from '../share/link';
 
 /**
@@ -11,7 +12,7 @@ import { episodeUrlOf, isYtId, sourceLabel, type ClipPayload } from '../share/li
  * Issue 52: Neue Links tragen nur noch Hook, Quelle, Zeiten, Sprache. Kanal, Folge und Caption fehlen dann, die Kopfzeile zeigt den Host der Quelle,
  * "Open the original" führt zur Quelle ab Start. Alte Links mit allen Feldern werden weiter voll gezeigt.
  */
-export function ClipPage({ clip }: { clip: ClipPayload | null }) {
+export function ClipPage({ clip, error }: { clip: ClipPayload | null; error?: 'notfound' | 'network' | 'decrypt' }) {
   // Issue 55: Schreibrichtung, Sprache und Titel stehen, bevor die Seite gezeichnet wird (Layout-Effekt). Seit Issue 52 kommt der Inhalt asynchron,
   // ein Effekt nach dem Zeichnen ließ ein Bild lang die Vorgaben (dir leer, Titel "Clip") stehen, und Tests lasen genau dieses Bild.
   useLayoutEffect(() => {
@@ -21,6 +22,17 @@ export function ClipPage({ clip }: { clip: ClipPayload | null }) {
     document.title = clip ? `${clip.hook} · ${sourceLabel(clip)}` : 'Clip';
   }, [clip]);
 
+  if (!clip && error) {
+    return (
+      <main className="clip" data-testid="clip-error" data-error={error}>
+        <div className="clip-col">
+          <p className="clip-kicker">Clip</p>
+          <h1 className="clip-hook">{CLIP_ERRORS[error].title}</h1>
+          <p className="clip-note">{CLIP_ERRORS[error].note}</p>
+        </div>
+      </main>
+    );
+  }
   if (!clip) {
     return (
       <main className="clip" data-testid="clip-empty">

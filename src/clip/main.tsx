@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ClipPage } from './ClipPage';
 import { decodePayload } from '../share/link';
+import { loadClip, parseShortHash, payloadOfRecord } from '../share/clipsec';
 import '../design/fonts.css';
 import '../design/tokens.css';
 import '../components/components.css';
@@ -17,6 +18,13 @@ let seq = 0;
 const render = async () => {
   const n = ++seq;
   const hash = location.hash;
+  // Runde 66: kurzer Link "#s<cid>.<sk>", der Inhalt kommt verschlüsselt aus moments/clips/<xx>.json
+  if (parseShortHash(hash)) {
+    const r = await loadClip(hash, import.meta.env.BASE_URL);
+    if (n !== seq) return;
+    root.render(<StrictMode><ClipPage key={hash} clip={r?.ok ? payloadOfRecord(r.rec) : null} error={r && !r.ok ? r.error : undefined} /></StrictMode>);
+    return;
+  }
   const clip = await decodePayload(hash);
   if (n !== seq) return;
   root.render(<StrictMode><ClipPage key={hash} clip={clip} /></StrictMode>);

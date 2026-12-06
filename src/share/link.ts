@@ -2,6 +2,7 @@ import { formOf, type Form } from '../moments/form';
 import { atTime } from '../moments/hook';
 import type { Moment } from '../moments/types';
 import { langOf, type Lang } from '../moments/focus';
+import { clipIdOf, shortHash } from './clipsec';
 
 /**
  * Share (Brief 05, Entscheidung 27, Issue 21, Issue 52): Text plus Link zur öffentlichen Clip-Seite.
@@ -212,6 +213,12 @@ export async function clipUrl(p: ClipPayload, origin: string, base: string): Pro
   return `${origin}${b}clip/#${await encodePayload(p)}`;
 }
 
+/** Kurzer Link (Runde 66): <Basis>clip/#s<cid>.<sk>, rund 60 Zeichen */
+export function shortClipUrl(cid: string, sk: string, origin: string, base: string): string {
+  const b = base.endsWith('/') ? base : `${base}/`;
+  return `${origin}${b}clip/#${shortHash(cid, sk)}`;
+}
+
 /** Anzeige im Share-Blatt: Host, Pfad und der Anfang des Hashs, der Rest ist für Menschen ohne Wert */
 export function shortLink(url: string): string {
   const [head, hash = ''] = url.split('#');
@@ -240,7 +247,9 @@ export interface ShareBundle {
 export async function shareOf(m: Moment, origin: string, base: string): Promise<ShareBundle | null> {
   const p = payloadOf(m);
   if (!p) return null;
-  return { title: p.hook, text: shareText(p), url: await clipUrl(p, origin, base) };
+  // Runde 66: mit Geheimnis (sk) der kurze Link, der Inhalt liegt verschlüsselt in moments/clips/<xx>.json. Sonst wie bisher der lange.
+  const url = m.sk && /^[A-Za-z0-9_-]{16}$/.test(m.sk) ? shortClipUrl(await clipIdOf(m.id), m.sk, origin, base) : await clipUrl(p, origin, base);
+  return { title: p.hook, text: shareText(p), url };
 }
 
 /** Link zur ganzen Folge beim Original-Host, für die Clip-Seite */

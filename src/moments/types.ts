@@ -55,6 +55,8 @@ export interface Moment {
   excerpt?: string;
   /** Frühere IDs dieses Moments (Neueinordnung im Audio, Issue 7). Gespeicherte Stände mit alter ID werden auf die aktuelle umgestellt, siehe aliases.ts. */
   aliases?: string[];
+  /** Geheimnis des kurzen Teilen-Links (12 Byte, base64url, 16 Zeichen), von build-enc in die verschlüsselte Pool-Datei geschrieben (Runde 66, src/share/clipsec.ts). Fehlt es, teilt die App den langen Link. */
+  sk?: string;
   /** Unterthemen, 2 bis 3 Tags aus einer festen Liste je Thema, z.B. "ki/regulatorik" (Entscheidung 38, die Pipeline füllt es, Brief 04). Fehlt das Feld, wirkt keine Unterthema-Regel. */
   subtopic?: string[];
   /** Sprache des Sprechers (Entscheidung 23). Fehlt das Feld, schätzt focus.ts langOf sie aus Untertiteln und Text. */
