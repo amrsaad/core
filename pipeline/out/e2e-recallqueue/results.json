@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T15:44:09.261Z",
+ "at": "2026-12-06T18:01:47.680Z",
  "runs": [
   {
    "browser": "webkit",
@@ -15,6 +15,8 @@
     "noShownOnReturn": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -23,7 +25,7 @@
    "notes": {
     "playedAway": 10,
     "shown": [
-     "recall: shown rq000000004:100 after 11 played"
+     "recall: shown rq000000029:100 after 11 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -41,6 +43,8 @@
     "noShownOnReturn": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -49,7 +53,7 @@
    "notes": {
     "playedAway": 10,
     "shown": [
-     "recall: shown rq000000004:100 after 11 played"
+     "recall: shown rq000000029:100 after 11 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -67,6 +71,8 @@
     "noShownOnReturn": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -75,7 +81,7 @@
    "notes": {
     "playedAway": 10,
     "shown": [
-     "recall: shown rq000000004:100 after 11 played"
+     "recall: shown rq000000029:100 after 11 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -94,6 +100,8 @@
     "bgMomentsNotCounted": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -102,7 +110,7 @@
    "notes": {
     "playedAway": 9,
     "shown": [
-     "recall: shown rq000000026:100 after 10 played"
+     "recall: shown rq000000029:100 after 10 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -120,6 +128,8 @@
     "noShownOnReturn": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -128,7 +138,7 @@
    "notes": {
     "playedAway": 10,
     "shown": [
-     "recall: shown rq000000004:100 after 11 played"
+     "recall: shown rq000000029:100 after 11 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -146,6 +156,8 @@
     "noShownOnReturn": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -154,7 +166,7 @@
    "notes": {
     "playedAway": 10,
     "shown": [
-     "recall: shown rq000000004:100 after 11 played"
+     "recall: shown rq000000029:100 after 11 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -172,6 +184,8 @@
     "noShownOnReturn": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -180,7 +194,7 @@
    "notes": {
     "playedAway": 10,
     "shown": [
-     "recall: shown rq000000004:100 after 11 played"
+     "recall: shown rq000000029:100 after 11 played (first, read 2026-10-21)"
     ]
    }
   },
@@ -199,6 +213,8 @@
     "bgMomentsNotCounted": true,
     "cardAfterTenForeground": true,
     "diagShown": true,
+    "tagYesterdayNotToday": true,
+    "notPlayedToday": true,
     "counterReset": true,
     "skipWritesTomorrow": true,
     "noSecondCard": true,
@@ -207,7 +223,71 @@
    "notes": {
     "playedAway": 9,
     "shown": [
-     "recall: shown rq000000026:100 after 10 played"
+     "recall: shown rq000000029:100 after 10 played (first, read 2026-10-21)"
+    ]
+   }
+  },
+  {
+   "browser": "webkit",
+   "scenario": "nocandidate",
+   "checks": {
+    "feedUp": true,
+    "noCardWithoutCandidate": true,
+    "counterStaysUp": true,
+    "nothingQueued": true,
+    "noErrors": true
+   },
+   "notes": {}
+  },
+  {
+   "browser": "chromium",
+   "scenario": "nocandidate",
+   "checks": {
+    "feedUp": true,
+    "noCardWithoutCandidate": true,
+    "counterStaysUp": true,
+    "nothingQueued": true,
+    "noErrors": true
+   },
+   "notes": {}
+  },
+  {
+   "browser": "webkit",
+   "scenario": "text",
+   "checks": {
+    "feedUp": true,
+    "skimmedNotCounted": true,
+    "skimmedNoCard": true,
+    "skimmedNoReadFlag": true,
+    "readFlagSet": true,
+    "cardAfterTenRead": true,
+    "diagShownText": true,
+    "notFromToday": true,
+    "noErrors": true
+   },
+   "notes": {
+    "shown": [
+     "recall: shown rt000000029:100 after 10 played (first, read 2026-10-21)"
+    ]
+   }
+  },
+  {
+   "browser": "chromium",
+   "scenario": "text",
+   "checks": {
+    "feedUp": true,
+    "skimmedNotCounted": true,
+    "skimmedNoCard": true,
+    "skimmedNoReadFlag": true,
+    "readFlagSet": true,
+    "cardAfterTenRead": true,
+    "diagShownText": true,
+    "notFromToday": true,
+    "noErrors": true
+   },
+   "notes": {
+    "shown": [
+     "recall: shown rt000000029:100 after 10 played (first, read 2026-10-21)"
     ]
    }
   },
