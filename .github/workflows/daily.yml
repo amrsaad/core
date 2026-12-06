@@ -288,8 +288,8 @@ jobs:
         if: always() && matrix.group == 3
         timeout-minutes: 8
         run: |
-          npx vite preview --host 127.0.0.1 --port 4190 --strictPort &
-          node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4190/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}process.exit(1)})()"
+          npx vite preview --host 127.0.0.1 --port 4190 --strictPort > /tmp/preview-4190.log 2>&1 &
+          node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4190/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}console.log('videostart: Vorschau-Server auf Port 4190 antwortet nach 30 s nicht');process.exit(1)})()" || { cat /tmp/preview-4190.log; exit 1; }
           node tests/e2e/videostart.mjs http://127.0.0.1:4190/core/ pipeline/out/e2e-videostart
       - name: Abrufkarten-Warteschlange testen (Settings, Saved, Feedback-Blatt, Hintergrund; WebKit und Chromium)
         if: matrix.group == 4
