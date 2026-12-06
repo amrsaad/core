@@ -107,7 +107,8 @@ export function fitRoot(root: HTMLElement, answered = false, from = 0, top: numb
     const mt = answered ? recallTopDone(top ?? mt0, areaH, done[level] - head[level]) : mt0;
     root.style.setProperty('--rc-top', `${RECALL_TOP_MIN}px`);
     root.style.setProperty('--rc-mt', `${mt}px`);
-    return { level, top: top ?? mt0 };
+    // Vor der Antwort gilt immer der frisch gemessene Wert (Schrift geladen, Größe geändert), nach der Antwort der zuletzt vor der Antwort gemessene
+    return { level, top: answered ? top ?? mt0 : mt0 };
   }
   const t0 = answered && top !== null ? top : recallTop(room, ask[level]);
   const t = answered ? recallTopDone(t0, room, done[level]) : t0;
