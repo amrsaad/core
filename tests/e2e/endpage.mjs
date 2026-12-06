@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { seedLog } from './recallseed.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-endpage'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -59,6 +60,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     const errors = [];
     page.on('pageerror', onPageError(errors));
     await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: poolBody }));
+    // Runde 67: eine erste Abrufkarte kommt nie von heute und ein Kandidat vom Vortag stünde im Verlauf, der kleine Pool hätte dann nur drei Videos. Testzustand darum: eine fällige Wiedervorlage
+    // (erstes Video, vor sieben Tagen richtig, seit drei Tagen fällig). Sie hat Vorrang und kommt nach dem zehnten gespielten Moment vor der Endseite.
+    await seedLog(page, url, [], { recall: { [moments[0].id]: { id: moments[0].id, due: Date.parse('2026-10-20'), results: [{ at: Date.parse('2026-10-13'), got: true }] } } });
     await page.goto(`${url}?now=2026-10-23&seed=3#k=${k}`);
     c.feedLoaded = await waitFor(page, () => !!window.__core?.moment());
     const vp = page.viewportSize();

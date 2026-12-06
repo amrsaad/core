@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { chromium } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { seedLog } from './recallseed.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-desktop'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -53,6 +54,8 @@ const freshPage = async (browser, size, opts = {}) => {
     if (ms) { const orig = ms.setActionHandler.bind(ms); ms.setActionHandler = (n, f) => { window.__msHandlers[n] = f; return orig(n, f); }; }
   });
   await pg.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: POOL }));
+  // Runde 67: eine erste Abrufkarte kommt nie von heute. Testzustand: 18 Brain-Video-Momente am Vortag ganz gesehen (Kandidaten).
+  await seedLog(pg, url, Array.from({ length: 18 }, (_, i) => ({ id: `test${String(12 + i).padStart(7, '0')}:100`, day: '2026-10-22', ended: true, watched: 60 })));
   await pg.goto(`${url}?now=2026-10-23&seed=3#k=${k}`);
   await waitFor(pg, () => !!window.__core?.moment());
   return { cx, pg, errors };

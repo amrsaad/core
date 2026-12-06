@@ -6,6 +6,7 @@ import { webcrypto as crypto } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
 import { navTo } from './phonenav.mjs';
+import { seedLog } from './recallseed.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-moments'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -203,6 +204,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       document.addEventListener('scroll', (e) => { const f = document.querySelector('.vfeed'); if (f && f.scrollTop > 0) note('scroll', e.target); }, true);
     });
 
+    // Runde 67: die erste Abrufkarte kommt nie von heute. Testzustand: 18 Brain-Video-Momente am Vortag ganz gesehen (Kandidaten), der erste Moment des Tages bleibt Beat.
+    await seedLog(page, url, Array.from({ length: 18 }, (_, i) => ({ id: `test${String(12 + i).padStart(7, '0')}:100`, day: '2026-10-22', ended: true, watched: 60 })));
     // Ohne Schlüssel gesperrt
     await page.goto(url + '?now=2026-10-23');
     c.lockedWithoutKey = await waitFor(page, () => document.body.innerText.includes('This device is locked'));

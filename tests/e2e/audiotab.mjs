@@ -10,6 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { seedLog } from './recallseed.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-audiotab'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -28,7 +29,8 @@ const waitFor = async (page, fn, arg, timeout = 8000) => {
   try { await page.waitForFunction(fn, arg, { timeout, polling: 100 }); return true; } catch { return false; }
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const freshPage = async (browser, poolBody, extraInit) => {
+/** seed: Logeinträge vom Vortag (Runde 67: eine erste Abrufkarte kommt nie von heute, Kandidaten stammen aus dem momentLog) */
+const freshPage = async (browser, poolBody, extraInit, seed) => {
   const cx = await browser.newContext({ ...devices['iPhone 15'], serviceWorkers: 'block' });
   await cx.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
   await cx.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
@@ -39,6 +41,7 @@ const freshPage = async (browser, poolBody, extraInit) => {
   await pg.addInitScript(FAKE_MEDIA);
   if (extraInit) await pg.addInitScript(extraInit);
   await pg.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: poolBody }));
+  if (seed) await seedLog(pg, url, seed);
   await pg.goto(`${url}?now=2026-10-23&seed=3#k=${k}`);
   return { cx, pg, errors };
 };
@@ -64,6 +67,8 @@ const dense = (end) => Array.from({ length: Math.floor(end * 10) }, (_, i) => [M
 const poolShort = await encPool(Array.from({ length: 14 }, (_, i) => mk(`atshort${i}`, 4)));
 const poolTempo = await encPool(Array.from({ length: 14 }, (_, i) => mk(`attempo${i}`, 6)));
 const recallOf = (i) => ({ question: `Question for ${i}?`, options: [`Right ${i}`, `Wrong A ${i}`, `Wrong B ${i}`], correct: 0, why: `Because ${i}.` });
+/** Drei Audio-Momente am Vortag ganz gehört: gültige Kandidaten für die erste Abrufkarte */
+const RECALL_SEED = [13, 14, 15].map((i) => ({ id: `atrecall${i}:0`, day: '2026-10-22', ended: true, watched: 4 }));
 const poolRecall = await encPool(Array.from({ length: 16 }, (_, i) => ({ ...mk(`atrecall${i}`, 4), recall: recallOf(i) })));
 const poolCue = await encPool(Array.from({ length: 6 }, (_, i) => mk(`atcue${i}`, 40, dense(40))));
 
@@ -398,7 +403,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     // 5. Abstand erreicht, dann Auto-Weiter im Hintergrund (Runde 34): keine Karte, nichts vorgemerkt, Ton läuft durch, bei der Rückkehr keine Karte.
     // Erst nach einem im Vordergrund gehörten Moment kommt sie.
     if (want('recall')) {
-      const f5 = await freshPage(browser, poolRecall);
+      const f5 = await freshPage(browser, poolRecall, undefined, RECALL_SEED);
       const p5 = f5.pg;
       await startAudio(p5);
       await p5.evaluate(() => window.__core.setRecallPlayed(10));
@@ -429,7 +434,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
 
     // 6. Karte ist im Vordergrund schon offen (Ton angehalten), dann Sperren: Karte gilt als weggewischt (frühestens morgen wieder), Ton läuft weiter, Rückkehr zeigt keine Karte
     if (want('recall')) {
-      const f6 = await freshPage(browser, poolRecall);
+      const f6 = await freshPage(browser, poolRecall, undefined, RECALL_SEED);
       const p6 = f6.pg;
       await startAudio(p6);
       // Der neunte gespielte Moment steht, der zehnte endet im Vordergrund von selbst, die Karte erscheint
