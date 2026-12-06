@@ -173,6 +173,7 @@ function ClipMedia({ clip }: { clip: ClipVM }) {
     m.addEventListener('pause', onPause);
     const onTimeUpdate = () => {
       setT(m.currentTime);
+      if (settled.current && !m.paused && m.currentTime >= end) { m.pause(); setT(end); setPhase('done'); return; }
       // Headless WebKit meldet nach einem Sprung manchmal weder "playing" noch löst play() auf, obwohl das Element läuft. Die Anzeige folgt dem Element.
       if (!m.paused && !m.seeking && !m.ended) {
         setPhase((p) => (p === 'failed' || p === 'playing' ? p : 'playing'));

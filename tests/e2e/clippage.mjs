@@ -26,7 +26,7 @@ const SRC = `${url}e2e/clip.wav`;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
 const CUES = [[0, 'First subtitle line of the example clip'], [2, 'Second subtitle line that is a little longer than the first'], [4, 'Third subtitle line'], [6, 'Fourth subtitle line']];
-const AR_CUES = [[0, 'لا تقصص رؤياك على إخوتك فيكيدوا لك كيدا'], [2, 'إن الشيطان للإنسان عدو مبين'], [4, 'وكذلك يجتبيك ربك ويعلمك من تأويل الأحاديث'], [6, 'ويتم نعمته عليك']];
+const AR_CUES = [[0, 'هذا سطر تجريبي أول لاختبار العرض'], [2, 'هذا سطر تجريبي ثان أطول قليلا من السطر الأول'], [4, 'هذا سطر تجريبي ثالث'], [6, 'هذا سطر تجريبي رابع']];
 const REC = {
   lat: { v: 2, f: 'audio', s: SRC, a: 1, b: 9, l: 'en', d: 'ltr', h: 'Example hook line for the clip page, long enough to wrap over two lines', c: 'Example Channel', e: 'Episode 12: a rather long example episode title that has to be cut with an ellipsis at the end of its line', u: 'https://podcast.example.org/ep12', i: 'https://img.example.org/cover.png', r: 'beat', q: CUES },
   noimg: { v: 2, f: 'audio', s: SRC, a: 1, b: 9, l: 'en', d: 'ltr', h: 'Short hook', c: 'Zeta Channel', e: 'Episode 2', u: 'https://podcast.example.org/ep2', r: 'body', q: CUES },
@@ -114,10 +114,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     c.latNoHostname = !/example\.org|cdn\.|127\.0\.0\.1|localhost|\.wav|anchor/i.test(lat.text);
     c.latChip = lat.chip === 'Beat' && lat.chipSize === '13px' && lat.dot === 'rgb(212, 169, 76)';
     c.latHook = lat.hookSize === '26px' && lat.hookW === '600' && Math.abs(parseFloat(lat.hookLh) - 33.8) < 0.6;
-    c.latCueStyle = lat.cueNow === '20px|rgb(255, 255, 255)' && lat.cueNext === '20px|rgb(107, 116, 128)';
+    c.latCueStyle = lat.cueNow === '20px|rgb(255, 255, 255)' && lat.cueNext === '20px|rgb(122, 132, 144)';
     c.latColors = lat.bg === 'rgb(11, 14, 19)' && lat.barBg === 'rgb(26, 31, 39)' && lat.fill === 'rgb(212, 169, 76)' && lat.barH === 4 && lat.playBg === 'rgb(212, 169, 76)' && lat.playFg === 'rgb(11, 14, 19)';
     c.latSizes = lat.playW === 64 && lat.playH === 64 && lat.tempoW >= 44 && lat.tempoH >= 44 && lat.repW >= 44 && lat.openH === 48 && lat.openBorder === 'rgb(42, 49, 59) 1px' && lat.col <= 561 && lat.col >= 360;
-    c.latOpen = lat.openText === 'Open full episode' && lat.openHref === REC.lat.u && lat.foot === 'Plays from the original source.' && lat.footSize === '12px' && lat.footColor === 'rgb(107, 116, 128)';
+    c.latOpen = lat.openText === 'Open full episode' && lat.openHref === REC.lat.u && lat.foot === 'Plays from the original source.' && lat.footSize === '12px' && lat.footColor === 'rgb(122, 132, 144)';
     // Zeit rechts ist die Länge des Ausschnitts (8 s), nicht die der Folge (10 s) und nicht das Ende (9 s)
     c.latTimes = lat.elapsed === '0:00' && lat.length === '0:08';
     c.latNoAutoplay = lat.hasPlayer && lat.autoplay === false;
@@ -166,6 +166,20 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     r.repeat = await page.evaluate(() => ({ t: document.querySelector('[data-testid=clip-audio]').currentTime, el: document.querySelector('[data-testid=clip-elapsed]').textContent }));
     // Spielt wieder ab dem Anfang des Ausschnitts (1 s), nicht vom Ende
     c.latRepeat = c.latRepeat && r.repeat.t >= 0.9 && r.repeat.t < 4 && ['0:00', '0:01', '0:02'].includes(r.repeat.el);
+
+    // Ende allein über timeupdate (ohne Animationsbild): ein timeupdate jenseits des Endes hält an und zeigt den Endzustand
+    r.endByEvent = await page.evaluate(async () => {
+      const a = document.querySelector('[data-testid=clip-audio]');
+      const was = a.paused;
+      Object.defineProperty(a, 'currentTime', { configurable: true, get: () => 9.2 });
+      a.dispatchEvent(new Event('timeupdate'));
+      const pausedNow = a.paused; // synchron, vor jedem Animationsbild
+      await new Promise((res) => setTimeout(res, 150));
+      const out = { was, pausedNow, phase: document.querySelector('[data-testid=clip-player]').dataset.phase, el: document.querySelector('[data-testid=clip-elapsed]').textContent, label: document.querySelector('[data-testid=clip-repeat]')?.textContent ?? null };
+      delete a.currentTime;
+      return out;
+    });
+    c.latEndByTimeupdate = r.endByEvent.was === false && r.endByEvent.pausedNow === true && r.endByEvent.phase === 'done' && r.endByEvent.el === '0:08';
 
     // ---- Ohne Titelbild: Quadrat mit dem ersten Buchstaben ----
     c.noimgOpens = await open('noimg');
