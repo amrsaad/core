@@ -26,13 +26,23 @@ export function logStartup(): void {
 export function rejectionLine(reason: unknown): string {
   const r = reason as { name?: unknown; message?: unknown } | null | undefined;
   const name = typeof r?.name === 'string' && r.name ? r.name : typeof reason;
-  const msg = String(typeof r?.message === 'string' ? r.message : reason ?? '').replace(/\s+/g, ' ');
+  let raw = '';
+  try {
+    raw = String(typeof r?.message === 'string' ? r.message : reason ?? '');
+  } catch {
+    raw = '';
+  }
+  const msg = raw.replace(/\s+/g, ' ').replace(/https?:\/\/\S+/g, '<url>');
   return `app: unhandled rejection ${name}: ${msg.length > 120 ? `${msg.slice(0, 117)}...` : msg}`;
 }
 
 /** Z8, nur Diagnose: schreibt je unbehandelter Ablehnung eine Zeile. Kein preventDefault, der Fehler bleibt sichtbar. */
 export function watchRejections(target: Pick<Window, 'addEventListener'> = window): void {
   target.addEventListener('unhandledrejection', (e) => {
-    diagLog.push(rejectionLine((e as PromiseRejectionEvent).reason));
+    try {
+      diagLog.push(rejectionLine((e as PromiseRejectionEvent).reason));
+    } catch {
+      /* Diagnose darf nie werfen */
+    }
   });
 }

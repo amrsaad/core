@@ -21,4 +21,14 @@ describe('Z8: unhandledrejection', () => {
     expect(prevented).toBe(false);
     expect(diagLog.raw().some((x) => /^app: unhandled rejection NetworkError: A network error occurred\.$/.test(x))).toBe(true);
   });
+  it('Adressen werden maskiert, bevor gekürzt wird', () => {
+    const l = rejectionLine(Object.assign(new Error('Load failed https://api.example.org/a/b?x=1 und http://x.test/y'), { name: 'TypeError' }));
+    expect(l).toBe('app: unhandled rejection TypeError: Load failed <url> und <url>');
+  });
+  it('ein Grund ohne Prototyp wirft nicht', () => {
+    let fn: ((e: unknown) => void) | undefined;
+    watchRejections({ addEventListener: (_t: string, f: unknown) => { fn = f as (e: unknown) => void; } } as never);
+    expect(() => fn!({ reason: Object.create(null) })).not.toThrow();
+    expect(() => rejectionLine(Object.create(null))).not.toThrow();
+  });
 });
