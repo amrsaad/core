@@ -258,9 +258,9 @@ const gone = (pg, sel) => pg.waitForSelector(sel, { state: 'detached', timeout: 
 async function textChecks(pg, tag, vp, dir, { area, scheme }) {
   const suffix = scheme === 'light' ? '-hell' : '';
   const seen = { cut: null, ar: null, ar60: null, recall: null, readMore: false, overflow: [], bar: [], fills: [] };
-  // Runde 67: die erste Karte kommt nie von heute und ein Text zählt erst nach Lesezeit. Die Abrufseite wird darum über den Test-Hook am dritten Moment geöffnet (Abstand und Lesezeit prüft recallqueue.mjs).
-  for (let i = 0; i < 12; i++) {
-    if (i === 2) { await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await pg.waitForTimeout(500); }
+  // Runde 67: die erste Karte kommt nie von heute und ein Text zählt erst nach Lesezeit. Die Abrufseite wird darum über den Test-Hook nach zwölf Texten geöffnet (Abstand und Lesezeit prüft recallqueue.mjs).
+  for (let i = 0; i < 13; i++) {
+    if (i === 12) { await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await pg.waitForTimeout(500); }
     const r = await pg.evaluate(() => {
       const b = document.querySelector('[data-testid=text-body]');
       const col = document.querySelector('.vtext-col');
@@ -356,7 +356,7 @@ async function textChecks(pg, tag, vp, dir, { area, scheme }) {
   // Issue 53: der arabische Moment mit etwa 60 Prozent Füllung bleibt in Stufe 0 und passt ganz
   if (!seen.ar60) fail(`text arabisch 60 Prozent in Stufe 0 ${tag}`, 'Moment test0000066 (60 Prozent Füllung) nicht gesehen');
   else if (seen.ar60.step !== '0' || seen.ar60.cut || seen.ar60.clamp || seen.ar60.overflow) fail(`text arabisch 60 Prozent in Stufe 0 ${tag}`, JSON.stringify({ step: seen.ar60.step, cut: seen.ar60.cut, clamp: seen.ar60.clamp, overflow: seen.ar60.overflow, empty: Math.round((seen.ar60.empty ?? 0) * 100) })); else ok(`text arabisch 60 Prozent in Stufe 0 ${tag}`);
-  if (!seen.recall) fail(`text Abrufseite ${tag}`, 'keine Abrufkarte im Text-Reiter nach 12 Momenten (Hook am dritten)');
+  if (!seen.recall) fail(`text Abrufseite ${tag}`, 'keine Abrufkarte im Text-Reiter nach 12 Momenten (Hook am dreizehnten)');
   else {
     const q = seen.recall;
     if (!q.card || !q.covers) fail(`text Abrufseite kein Overlay ${tag}`, JSON.stringify(q)); else ok(`text Abrufseite kein Overlay ${tag}`);

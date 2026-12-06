@@ -59,7 +59,7 @@ const recallOf = (kind, i) =>
       : { question: `What follows from moment ${i}?`, options: [`Right ${i}`, `Wrong A ${i}`, `Wrong B ${i}`], correct: 0, why: `Because ${i} says so, and here is one more sentence of the reason.` };
 const hookOf = (kind, i) =>
   kind === 'long' ? `A very long hook that keeps going over several lines to test wrapping in the page, with many words and a clause or two ${i}`
-    : kind === 'arabic' ? 'تفسير السعدي: إن مع العسر يسرا، وما يتصل به من الفوائد في هذه الآية الكريمة'
+    : kind === 'arabic' ? 'ملاحظة للاختبار: هذه جملة عربية عادية، وما يتصل بها من الفوائد في هذا النص القصير'
       : `Check lens status before the next injection ${i} and note it in the chart`;
 let n = 0;
 const mk = (form, kind) => {
