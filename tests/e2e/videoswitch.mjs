@@ -2,11 +2,11 @@
 // Pool: HLS-Momente (Form video). Nur ted-2 hängt (kein Bild), die anderen sind bereit (nachgebaut, die Elemente laufen wie in den anderen E2E mit der nachgebauten API).
 // Prüft: (a) steht ein hängender Moment vorn, wechselt die App von selbst auf einen bereiten, in unter 5 s nach dem Wechsel auf den hängenden, mit der Zeile
 // "video: switch A -> B after N ms" und danach "video: switch ok B", (b) der verlassene Moment bleibt ungesehen und zählt nicht als Skip,
-// (c) ein spielender Moment wird nie ersetzt, (d) Ambient: ein weißes Vorschaubild ergibt keinen hellgrauen Schleier (Pixel unter 45).
+// (c) ein spielender Moment wird nie ersetzt, (d) Ambient: ein weißes Vorschaubild ergibt keinen hellgrauen Schleier (Pixel unter 45), in der klassischen Ansicht (&phone=0), denn in der Handy-Ansicht ist die Fläche ausgeblendet (Runde 65: dort wird nichts gezeichnet).
 // Aufruf: node tests/e2e/videoswitch.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
-import { chromium, devices } from 'playwright';
+import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-videoswitch'] = process.argv.slice(2);
@@ -28,7 +28,8 @@ const results = { at: new Date().toISOString(), checks: {}, notes: {} };
 const c = results.checks;
 let browser;
 try {
-  browser = await chromium.launch(process.env.E2E_CHROME ? { executablePath: process.env.E2E_CHROME } : {});
+  // E2E_BROWSERS=webkit läuft in WebKit (Standard bleibt Chromium)
+  browser = await (process.env.E2E_BROWSERS === 'webkit' ? webkit : chromium).launch(process.env.E2E_CHROME ? { executablePath: process.env.E2E_CHROME } : {});
   const ctx = await browser.newContext({ ...devices['iPhone 15'], viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   await ctx.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
   await ctx.route(/fonts\.g/, (x) => x.abort());
@@ -60,7 +61,7 @@ try {
   const errors = [];
   page.on('pageerror', onPageError(errors));
   await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: POOL }));
-  await page.goto(`${url}?now=2026-10-22&seed=3#k=${b64u(raw)}`);
+  await page.goto(`${url}?now=2026-10-22&seed=3&phone=0#k=${b64u(raw)}`);
   await page.waitForSelector('[data-testid=form-switch]');
   await page.click('[data-testid=form-switch] >> text=Video');
   const diag = async () => page.evaluate(() => window.__core.diag());
@@ -94,7 +95,7 @@ try {
     c.switched = !!sw;
     const ms = Number(/after (\d+) ms/.exec(sw ?? '')?.[1] ?? 0);
     results.notes.switchMs = ms;
-    c.switchBetween3and6s = ms >= 3000 && ms <= 6000;
+    c.switchBetween2500and6s = ms >= 2500 && ms <= 6000;
     c.switchOk = d.some((l) => /video: switch ok ted-\d+:\d+ first frame \d+ ms after the switch/.test(l));
     c.leftNotSeen = !!sw && (await page.evaluate((id) => window.__core.probe(id).seen, /video: switch (ted-\d+:\d+)/.exec(sw)?.[1])) === null;
     c.leftNoSkip = !!sw && (await page.evaluate((id) => window.__core.probe(id).skips, /video: switch (ted-\d+:\d+)/.exec(sw)?.[1])) == null;

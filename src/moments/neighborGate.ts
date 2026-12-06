@@ -55,6 +55,16 @@ export interface ActiveObs {
 export const VIDEO_SWITCH = true;
 /** Ohne erstes Bild nach so langer Zeit wechselt die App auf einen bereiten Nachbarn und lässt den Nachbarn vorladen (ms). Die Messgröße des Nutzers: kein Wechsel über 3 s. */
 export const SWITCH_MS = 3000;
+/**
+ * Runde 65 (Gerätediag 06.12.): ein Stream-Moment (HLS, MP4) ohne erstes Bild liess den nächsten Nachbarn erst nach SWITCH_MS laden (3,1 s), der Nachbar brauchte noch 1,6 s bis canplay,
+ * der Wechsel kam nach 5,1 s. Jetzt lädt der nächste Nachbar nach PRELOAD_EARLY_MS, wenn ein Stream-Moment bis dahin kein erstes Bild hat. Für YouTube-Momente bleibt SWITCH_MS (der Player puffert dort legitim 3 bis 5 s).
+ */
+export const PRELOAD_EARLY_MS = 1000;
+/**
+ * Runde 65: Wechsel auf einen bereiten Nachbarn, wenn ein Stream-Moment (nicht YouTube) so lange kein erstes Bild hat (ms). Nicht unter 2 s: Streams im Mobilnetz brauchen bis zum ersten Bild oft 1 bis 2 s,
+ * ein Wechsel davor verwürfe Momente, die gleich gelaufen wären. Bei 2,5 s ist der früh geladene Nachbar (1 s Start plus rund 1,6 s bis canplay) gerade bereit. Der verlassene Moment bleibt ungesehen.
+ */
+export const SWITCH_STREAM_MS = 2500;
 /** Schalter nur für (3): im schwachen Netz zählt ein HLS-Moment hinter einem YouTube-Moment als nächster Vorlade-Kandidat (YouTube lädt auf iOS nur per cue und startet im Weak-Netz unsicher) */
 export const HLS_BEHIND_YT = true;
 
@@ -71,8 +81,8 @@ export type SwitchCall =
  * mitten im Spiel ist kein nie startender Moment). ready1, ready2: der nächste und der übernächste Moment haben ihr erstes Bild (HLS mit Daten). Der nächste hat Vorrang.
  * Ein Moment, den der Nutzer angehalten hat, bleibt stehen.
  */
-export function switchCall(o: { enabled?: boolean; waitedMs: number; playedBefore: boolean; userPaused: boolean; ready1: boolean; ready2: boolean }): SwitchCall {
-  if (!(o.enabled ?? VIDEO_SWITCH) || o.playedBefore || o.userPaused || o.waitedMs < SWITCH_MS) return { call: 'none' };
+export function switchCall(o: { enabled?: boolean; waitedMs: number; playedBefore: boolean; userPaused: boolean; ready1: boolean; ready2: boolean; /** Runde 65: der aktive Moment ist ein Stream (nicht YouTube): Frist SWITCH_STREAM_MS statt SWITCH_MS */ stream?: boolean }): SwitchCall {
+  if (!(o.enabled ?? VIDEO_SWITCH) || o.playedBefore || o.userPaused || o.waitedMs < (o.stream ? SWITCH_STREAM_MS : SWITCH_MS)) return { call: 'none' };
   if (o.ready1) return { call: 'go', offset: 1 };
   if (o.ready2) return { call: 'go', offset: 2 };
   return { call: 'no-ready' };

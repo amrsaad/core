@@ -1,5 +1,5 @@
 import { describeMedia, holdsNeighbor, needsLoad, type MediaItem } from './slotplan';
-import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, recoverCall, slowStart, START_NO_YT_WAIT, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs } from './neighborGate';
+import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_NO_YT_WAIT, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs } from './neighborGate';
 import { notesRow } from './notesrow';
 import { diagLog, netType } from '../lib/diag';
 import { markFirstPlay, setFeedLoading, setPlayPhase, setWeakNet } from '../lib/sync/firstPlay';
@@ -1126,7 +1126,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       return;
     }
     syncWeak();
-    const a: ActiveObs = { ...activeObs(), weak: weakNow(), deadlineMs: VIDEO_SWITCH ? SWITCH_MS : undefined };
+    const a: ActiveObs = { ...activeObs(), weak: weakNow(), deadlineMs: VIDEO_SWITCH ? (activeIsYoutube() ? SWITCH_MS : PRELOAD_EARLY_MS) : undefined };
     for (const [id] of n.started) {
       const k = queue.current.findIndex((x) => x.id === id);
       if (k < idxRef.current - 1 || k > idxRef.current + 2) n.started.delete(id);
@@ -2641,7 +2641,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             const ns = slotFor(k);
             return !!nm && nm.form !== 'text' && !nm.audio && !AUDIO_ONLY.has(nm.videoId) && HLS.has(nm.videoId) && !bad.current.has(nm.videoId) && ns.index === k && ns.mid === nm.id && ns.ready && !ns.broken && (ns.preloadLogged || !!ns.player?.isBuffered?.());
           };
-          const sw = switchCall({ waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2) });
+          const sw = switchCall({ waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2), stream: streamKind(m) !== 'youtube' });
           if (sw.call === 'go') {
             const to = queue.current[idxRef.current + sw.offset];
             diag.current.push(`video: switch ${m.id} -> ${to.id} after ${waitedSw} ms without first frame (${streamKind(m)}, next+${sw.offset} ready, net ${netType()})`);
