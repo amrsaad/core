@@ -211,6 +211,10 @@ async function scenario(type, name, form, lane, rate) {
     // Tempo-Wechsel mitten im Lauf: Netzanfragen und Neuladen müssen 0 sein
     if (rate === 1 && lane === 'off') {
       const changes = [];
+      // Runde 65 (Z3): die erste Geste der Seite schaltet die leeren Video-Elemente einmal frei (Probe mit der Stille, loadstart und emptied auf diesen Elementen). Das geschieht einmal je Element, nicht beim Tempo-Wechsel.
+      // Eine Taste (Shift, ohne Wirkung in der App) liefert diese Geste vorab, damit die Messung nur den Tempo-Wechsel sieht. Wie bisher gilt: Tempo-Wechsel ohne Netzanfrage, Laden und Leeren.
+      await page.keyboard.press('Shift');
+      await sleep(400);
       for (let step = 0; step < 3; step++) {
         const before = await page.evaluate(() => ({ r: window.__core.rate(), idx: window.__core.idx() }));
         await sleep(500);

@@ -246,3 +246,20 @@ describe('Audio-Deck nur im Audio-Reiter freischalten (Issue 59, Ziel 1)', () =>
     unlock.mockRestore();
   });
 });
+
+describe('Runde 65: Freischalten je Element höchstens einmal', () => {
+  it('die zweite Geste spielt kein Element noch einmal an (keine weitere Probe, kein Laden)', async () => {
+    const p = mk([]);
+    for (const m of made) m.play = function (this: FakeMedia) { this.playCalls++; this.paused = false; return Promise.resolve(); };
+    const first = await p.unlockMedia!();
+    expect(first && first.n).toBeGreaterThan(0);
+    expect(first && first.ok).toBe(first && first.n);
+    await vi.advanceTimersByTimeAsync(300);
+    const plays = made.reduce((a, m) => a + m.playCalls, 0);
+    const loads = made.map((m) => m.ls.length);
+    expect(await p.unlockMedia!()).toBeNull();
+    await vi.advanceTimersByTimeAsync(300);
+    expect(made.reduce((a, m) => a + m.playCalls, 0)).toBe(plays);
+    expect(made.map((m) => m.ls.length)).toEqual(loads);
+  });
+});
