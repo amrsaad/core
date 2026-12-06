@@ -121,7 +121,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.diagShown = shown.length === 1 && Number(/after (\d+) played/.exec(shown[0])[1]) >= 10;
       // Runde 67: genau eine Kopfzeile mit dem Vortag als Lesetag, nie heute (22 Oct), keine zweite Beschriftung
       const head = await page.evaluate(() => ({ tag: document.querySelector('[data-testid=recall-tag]')?.textContent ?? null, kicker: !!document.querySelector('.vrecall-page .vkicker, .vrecall-origin'), tags: document.querySelectorAll('[data-testid=recall-tag]').length }));
-      c.tagYesterdayNotToday = head.tag === 'Recall · read 21 Oct' && head.tags === 1 && !head.kicker;
+      const tagForm = await page.evaluate(() => document.querySelector('.vfeed')?.dataset.form);
+      c.tagYesterdayNotToday = head.tag === `Recall · ${tagForm === 'video' ? 'watched' : tagForm === 'audio' ? 'heard' : 'read'} 21 Oct` && head.tags === 1 && !head.kicker;
       const shownId = /^recall: shown (\S+) after/.exec(shown[0] ?? '')?.[1];
       const todayLog = await page.evaluate((i) => window.__core.probe(i).log.filter((e) => e.day === '2026-10-22').length, shownId);
       c.notPlayedToday = !!shownId && todayLog === 0;

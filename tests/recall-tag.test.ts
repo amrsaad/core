@@ -15,6 +15,8 @@ describe('Kennzeichnungszeile der Abrufkarte', () => {
   it('erste Abfrage, Wiederholung und ohne Datum', () => {
     expect(recallTag(false, '2026-11-12')).toBe('Recall · read 12 Nov');
     expect(recallTag(true, '2026-11-12')).toBe('Recall again · read 12 Nov');
+    expect(recallTag(false, '2026-11-12', 'video')).toBe('Recall · watched 12 Nov');
+    expect(recallTag(true, '2026-11-12', 'audio')).toBe('Recall again · heard 12 Nov');
     expect(recallTag(false, null)).toBe('Recall');
     expect(recallTag(true, undefined)).toBe('Recall again');
   });

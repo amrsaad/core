@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefO
 import { AREA_COLOR, AREA_LABEL } from '../lib/labels';
 import { Icon } from '../components/Icon';
 import { recallTag, shuffleOrder } from './recall';
+import { formOf } from './form';
 import { isArabic, thumbOf, type Moment } from './types';
 import { sourceLine } from './source';
 import { FIT_LEVELS, RECALL_TOP_MIN, RECALL_TOP_MIN_DONE, pickRecallFit, recallSwipe, recallTop, recallTopDone } from './recallfit';
@@ -14,8 +15,8 @@ export function originOf(m: Moment): { hook: string; dir: 'rtl' | 'ltr'; source:
 }
 
 /** Kennzeichnungszeile: macht klar, dass die Karte eine Wiederholungsfrage zu früher Gelesenem ist */
-export function RecallTag({ review, day, dir }: { review: boolean; day?: string | null; dir?: 'rtl' | 'ltr' }) {
-  return <div className="recall-tag" data-testid="recall-tag" dir={dir} lang="en">{recallTag(review, day)}</div>;
+export function RecallTag({ review, day, dir, form }: { review: boolean; day?: string | null; dir?: 'rtl' | 'ltr'; form?: 'text' | 'video' | 'audio' }) {
+  return <div className="recall-tag" data-testid="recall-tag" dir={dir} lang="en">{recallTag(review, day, form)}</div>;
 }
 
 /** Hook des Ursprungs-Moments (Desktop-Panel). Auf dem Handy erscheint er nicht (nach der Antwort steht nur die Erklärung). */
@@ -245,7 +246,7 @@ export function RecallCard({ m, review, read, rng, onAnswer, onClose, onSkip, on
           <div className="recall-speaker">{speaker}{review ? ' · again' : ''}</div>
         </div>
       </div>
-      {origin && <RecallTag review={review} day={read} dir={dir} />}
+      {origin && <RecallTag review={review} day={read} form={formOf(m)} dir={dir} />}
       {origin && (
         <div className="recall-origin" data-testid="recall-hook">
           <RecallHook className="recall-hook" dir={originOf(m).dir} text={originOf(m).hook} />

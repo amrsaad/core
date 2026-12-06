@@ -1338,9 +1338,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     update((s) => {
       const watched = Math.round((Date.now() - since.current) / 1000);
       const entries = [...s.momentLog];
-      const i = entries.findIndex((e) => e.id === m.id && e.day === today);
+      // Tag frisch von der Uhr: ohne neues Rendern über Mitternacht bekäme der Eintrag sonst den Vortag und wäre sofort Kandidat
+      const day = dayKey(clockNow());
+      const i = entries.findIndex((e) => e.id === m.id && e.day === day);
       if (i >= 0) entries[i] = { ...entries[i], ...patch, watched: Math.max(entries[i].watched, watched) };
-      else entries.push({ id: m.id, day: today, ended: false, watched, ...patch });
+      else entries.push({ id: m.id, day, ended: false, watched, ...patch });
       return { ...s, momentLog: entries.slice(-LOG_MAX) };
     });
 
@@ -1703,7 +1705,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Jüngster Lesetag vor heute (A4, Runde 67), nie heute. null: kein Datum auf der Karte. */
   const readDayOf = (id: string) => lastReadDay(stateRef.current.momentLog, id, dayKey(clockNow()));
   /** Kann der aktuelle Text jetzt gelesen werden: Text-Reiter, Feed offen, Seite sichtbar, keine Karte, kein Blatt */
-  const readRunning = () => textRef.current && activeRef.current && !isBackground(document.visibilityState) && !recallRef.current && !forYouRef.current && !noteRef.current;
+  const readRunning = () => textRef.current && activeRef.current && !isBackground(document.visibilityState) && !recallRef.current && !forYouRef.current && !noteRef.current && !deskRef.current?.help && !deskRef.current?.sheet;
   const readTick = () => readClk.current.set(textRef.current ? queue.current[idxRef.current]?.id ?? null : null, readRunning(), Date.now());
   useEffect(() => {
     const t = window.setInterval(readTick, 250);
@@ -4738,7 +4740,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         return (
           <div className="vrecall-page" data-testid="recall-page" data-area={recall.m.area} style={{ ['--area' as string]: AREA_COLOR[recall.m.area] }}>
             <div className="vrecall-head">
-              <RecallTag review={recall.review} day={recall.read} dir={isArabic(recall.m.recall?.question ?? '') ? 'rtl' : 'ltr'} />
+              <RecallTag review={recall.review} day={recall.read} form={formOf(recall.m)} dir={isArabic(recall.m.recall?.question ?? '') ? 'rtl' : 'ltr'} />
               {peek && <RecallTextPeek key={recall.m.id} text={peek} dir={isArabic(peek) ? 'rtl' : 'ltr'} />}
             </div>
             {recallEl}

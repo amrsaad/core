@@ -201,8 +201,8 @@ export function formatReadDay(day: string | null | undefined): string | null {
 }
 
 /** Kennzeile oben auf der Abrufkarte, die einzige Beschriftung: "Recall · read 12 Nov", bei Wiederholung "Recall again · read 12 Nov", ohne Datum nur "Recall" */
-export function recallTag(review: boolean, day: string | null | undefined): string {
+export function recallTag(review: boolean, day: string | null | undefined, form: 'text' | 'video' | 'audio' = 'text'): string {
   const head = review ? 'Recall again' : 'Recall';
   const d = formatReadDay(day);
-  return d ? `${head} · read ${d}` : head;
+  return d ? `${head} · ${form === 'video' ? 'watched' : form === 'audio' ? 'heard' : 'read'} ${d}` : head;
 }

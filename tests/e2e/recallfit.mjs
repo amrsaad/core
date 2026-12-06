@@ -296,7 +296,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             if (e.gaps.optGap !== null && Math.abs(e.gaps.optGap - W.og) > 0.6) fail(`${t} Tastenabstand ${W.og}`, `${e.gaps.optGap}`); else ok(`${t} Tastenabstand ${W.og}`);
             if (Math.abs(e.gaps.qOpt - W.go) > 0.6) fail(`${t} Abstand Frage zu Antworten ${W.go}`, `${e.gaps.qOpt}`); else ok(`${t} Abstand Frage zu Antworten ${W.go}`);
             // Runde 67 (B1): genau eine Kopfzeile "Recall · read 21 Oct", der Lesetag ist der Vortag und nie heute (22 Oct), keine zweite Beschriftung
-            if (e.tagCount !== 1 || e.extraLabels.length || e.tagText !== (c === 'normal' ? 'Recall · read 21 Oct' : 'Recall') || /22 Oct/.test(e.tagText ?? '')) fail(`${t} genau eine Kopfzeile ohne heutiges Datum`, JSON.stringify({ tag: e.tagText, n: e.tagCount, extra: e.extraLabels })); else ok(`${t} genau eine Kopfzeile ohne heutiges Datum`);
+            if (e.tagCount !== 1 || e.extraLabels.length || e.tagText !== (c === 'normal' ? `Recall · ${form === 'video' ? 'watched' : form === 'audio' ? 'heard' : 'read'} 21 Oct` : 'Recall') || /22 Oct/.test(e.tagText ?? '')) fail(`${t} genau eine Kopfzeile ohne heutiges Datum`, JSON.stringify({ tag: e.tagText, n: e.tagCount, extra: e.extraLabels })); else ok(`${t} genau eine Kopfzeile ohne heutiges Datum`);
             // Runde 67 (B3): "Don't know" da, volle Blockbreite, zurückgenommen (kein Fülltón wie eine Antwort), 44 px hoch
             if (!e.dk || e.dk.text !== "Don't know" || Math.abs(e.dk.w - e.colW) > 1 || e.dk.h < 43.5 || e.dk.bg === e.dk.optBg) fail(`${t} Don't know da und zurückgenommen`, JSON.stringify(e.dk)); else ok(`${t} Don't know da und zurückgenommen`);
             if (ph === 'vor der Antwort') {
