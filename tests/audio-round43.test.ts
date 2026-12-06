@@ -595,8 +595,40 @@ describe('Runde 65: kein Durchwechseln, wenn die Ausgabe steht', () => {
     await adv(50);
     expect(has(t, /^bg: audioSession state interrupted to active hidden=true$/)).toBe(1);
     expect(plays()).toBe(before + 1);
-    expect(has(t, /^bg: resume after interruption a ok \(statechange\)$/)).toBe(1);
+    expect(has(t, /^bg: resume after interruption a \(statechange\)$/)).toBe(1);
     expect(t.adv).toEqual([]);
+  });
+
+  it('(A1) Ton aus: audioSession active löst kein play() aus', async () => {
+    const as = fakeAs('interrupted');
+    const t = setup();
+    const a = await boot(t);
+    await adv(10);
+    t.deck.setMuted(t.sink, true);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    await adv(3000);
+    const before = a.log.filter((x) => x === 'play').length;
+    as.set('active');
+    await adv(50);
+    expect(a.log.filter((x) => x === 'play').length).toBe(before);
+  });
+
+  it('(A1) laufender Sprung: audioSession active löst kein play() aus', async () => {
+    const as = fakeAs('interrupted');
+    const t = setup();
+    const a = await boot(t);
+    await adv(10);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    await adv(3000);
+    (t.deck as unknown as { jump: unknown }).jump = { el: (t.deck as unknown as { el: unknown }).el, key: 'a', id: 'a', t0: Date.now(), why: 'test', timer: setTimeout(() => {}, 60000) };
+    const before = a.log.filter((x) => x === 'play').length;
+    as.set('active');
+    await adv(50);
+    expect(a.log.filter((x) => x === 'play').length).toBe(before);
   });
 
   it('(3) Zustand steht in den Seitenzeilen, ohne Schnittstelle "n/a" und eine Zeile je Seitenstart', async () => {

@@ -4801,15 +4801,9 @@ export class AudioDeck {
     const c = this.clip;
     if (!el || !c || this.done || this.holding || !this.want || el.ended || !el.src || el.src.startsWith('data:')) return;
     if (!el.paused && !frozen) return;
-    try {
-      const p = el.play();
-      p?.then?.(
-        () => this.diag(`bg: resume after interruption ${c.id} ok (${why})`),
-        (e: unknown) => this.diag(`bg: resume after interruption ${c.id} refused ${e instanceof Error ? e.name : String(e)} (${why})`),
-      );
-    } catch (e) {
-      this.diag(`bg: resume after interruption ${c.id} refused ${e instanceof Error ? e.name : String(e)} (${why})`);
-    }
+    // Alle Schranken von kick (Datenwarten, Sprung, Ton aus ohne Geste, Tipp nötig, play im Flug) gelten auch hier
+    this.diag(`bg: resume after interruption ${c.id} (${why})`);
+    this.kick('interruption');
   }
 
   /** Audio-Sitzung auf playback: Ton läuft auch bei gesperrtem Bildschirm und mit Stumm-Schalter (iOS 17 und neuer) */
