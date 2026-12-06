@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T09:02:40.805Z",
+ "at": "2026-12-06T10:37:37.112Z",
  "runs": [
   {
    "browser": "webkit",
@@ -23,15 +23,15 @@
     "tapsShown": true,
     "settingsLineZero": true,
     "tapChanged": true,
-    "tapsWritten": true,
-    "tapShape": true,
-    "tapsHaveTimestamps": true,
+    "tapsWritten": false,
+    "tapShape": false,
+    "tapsHaveTimestamps": false,
     "fileStillEncrypted": true,
     "cardNotInSyncFile": true,
     "digestFileNeverWritten": true,
     "bUnlocked": true,
     "bGetsCard": true,
-    "bGetsTaps": true,
+    "bGetsTaps": false,
     "bWrites": true,
     "aGetsBsTap": true,
     "newWeekReplacesCard": true,
@@ -74,15 +74,15 @@
     "tapsShown": true,
     "settingsLineZero": true,
     "tapChanged": true,
-    "tapsWritten": true,
-    "tapShape": true,
-    "tapsHaveTimestamps": true,
+    "tapsWritten": false,
+    "tapShape": false,
+    "tapsHaveTimestamps": false,
     "fileStillEncrypted": true,
     "cardNotInSyncFile": true,
     "digestFileNeverWritten": true,
     "bUnlocked": true,
     "bGetsCard": true,
-    "bGetsTaps": true,
+    "bGetsTaps": false,
     "bWrites": true,
     "aGetsBsTap": true,
     "newWeekReplacesCard": true,
@@ -104,6 +104,15 @@
    "errors": []
   }
  ],
- "failed": [],
+ "failed": [
+  "webkit.tapsWritten",
+  "webkit.tapShape",
+  "webkit.tapsHaveTimestamps",
+  "webkit.bGetsTaps",
+  "chromium.tapsWritten",
+  "chromium.tapShape",
+  "chromium.tapsHaveTimestamps",
+  "chromium.bGetsTaps"
+ ],
  "exceptions": []
 }
