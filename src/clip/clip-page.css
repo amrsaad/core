@@ -1,26 +1,26 @@
-/* Clip-Seite (Runde 66): eigene, feste Gestaltung, unabhängig von der Stimmung der App. Raster 8 px. Fläche #0B0E13, eine Spalte bis 560 px.
+/* Clip-Seite (Runde 66): eigene, feste Gestaltung, unabhängig von der Stimmung der App. Raster 8 px. eine Spalte bis 560 px.
    Bereichsfarbe aus den dunklen Bereichs-Tokens (--c-*-dk), sie bleiben in jeder Stimmung gleich. */
-:root:root, :root:root body { background: #0b0e13; color: #ffffff; color-scheme: dark; }
-.cp { --area: var(--c-body-dk); min-height: 100dvh; background: #0b0e13; color: #ffffff; font-family: var(--font-ui);
+:root:root, :root:root body { background: var(--clip-bg); color: var(--clip-fg); color-scheme: dark; }
+.cp { --area: var(--c-body-dk); min-height: 100dvh; background: var(--clip-bg); color: var(--clip-fg); font-family: var(--font-ui);
   padding: calc(var(--safe-t) + 16px) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 16px); display: flex; justify-content: center; }
 .cp-col { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 16px; }
 
 .cp-head { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.cp-thumb { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #1a1f27; display: block; }
-.cp-thumb-letter { display: grid; place-items: center; color: #ffffff; font-size: 24px; font-weight: 600; line-height: 1; }
+.cp-thumb { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--clip-surface); display: block; }
+.cp-thumb-letter { display: grid; place-items: center; color: var(--clip-fg); font-size: 24px; font-weight: 600; line-height: 1; }
 .cp-head-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: start; }
-.cp-channel { font-size: 16px; line-height: 24px; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cp-episode { font-size: 14px; line-height: 20px; color: #9aa3ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-channel { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--clip-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-episode { font-size: 14px; line-height: 20px; color: var(--clip-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.cp-media { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000000; overflow: hidden; }
+.cp-media { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--media); overflow: hidden; }
 .cp-media iframe, .cp-media video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
 
-.cp-chip { margin: 0 0 -8px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 16px; font-weight: 600; color: #9aa3ad; }
+.cp-chip { margin: 0 0 -8px; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--clip-muted); }
 .cp-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--area); }
-.cp-hook { margin: 0; font-size: 26px; line-height: 1.3; font-weight: 600; color: #ffffff; overflow-wrap: anywhere; }
+.cp-hook { margin: 0; font-size: 26px; line-height: 1.3; font-weight: 600; color: var(--clip-fg); overflow-wrap: anywhere; }
 .cp-hook:lang(ar) { font-family: var(--font-ar); font-size: 28px; line-height: 1.5; }
 
-.cp-text { display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.6; color: #e3e7eb; }
+.cp-text { display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.6; color: var(--clip-body); }
 .cp-text p { margin: 0; overflow-wrap: anywhere; }
 .cp-text:lang(ar) { font-family: var(--font-ar); }
 
@@ -31,27 +31,27 @@
 .cp-cue { margin: 0; font-size: 20px; line-height: 28px; height: 56px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; text-align: start; }
 .cp-cues:lang(ar) { font-family: var(--font-ar); }
 .cp-cues:lang(ar) .cp-cue { line-height: 32px; height: 64px; }
-.cp-cue-now { color: #ffffff; }
-.cp-cue-next { color: #6b7480; }
+.cp-cue-now { color: var(--clip-fg); }
+.cp-cue-next { color: var(--clip-dim); }
 
 .cp-progress { display: flex; flex-direction: column; gap: 0; }
 .cp-bar-hit { height: 24px; display: flex; align-items: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.cp-bar { width: 100%; height: 4px; border-radius: 2px; background: #1a1f27; overflow: hidden; }
+.cp-bar { width: 100%; height: 4px; border-radius: 2px; background: var(--clip-surface); overflow: hidden; }
 .cp-bar-fill { height: 100%; background: var(--area); }
-.cp-times { display: flex; justify-content: space-between; font-size: 13px; line-height: 16px; color: #9aa3ad; font-variant-numeric: tabular-nums; }
+.cp-times { display: flex; justify-content: space-between; font-size: 13px; line-height: 16px; color: var(--clip-muted); font-variant-numeric: tabular-nums; }
 
 .cp-controls { display: flex; align-items: center; justify-content: center; gap: 24px; height: 64px; }
-.cp-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: transparent; color: #ffffff; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--clip-fg); border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cp-tempo { font-variant-numeric: tabular-nums; }
-.cp-play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--area); color: #0b0e13; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.cp-btn:focus-visible, .cp-play:focus-visible, .cp-open:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.cp-play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--area); color: var(--clip-bg); border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp-btn:focus-visible, .cp-play:focus-visible, .cp-open:focus-visible { outline: 2px solid var(--clip-fg); outline-offset: 2px; }
 
-.cp-open { height: 48px; border: 1px solid #2a313b; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 16px; font-weight: 600; text-decoration: none; }
-.cp-foot { margin: auto 0 0; padding-top: 0; text-align: center; font-size: 12px; line-height: 16px; color: #6b7480; }
+.cp-open { height: 48px; border: 1px solid var(--clip-line); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--clip-fg); font-size: 16px; font-weight: 600; text-decoration: none; }
+.cp-foot { margin: auto 0 0; padding-top: 0; text-align: center; font-size: 12px; line-height: 16px; color: var(--clip-dim); }
 
-.cp-fail { align-items: center; text-align: center; color: #9aa3ad; padding: 16px 0; }
+.cp-fail { align-items: center; text-align: center; color: var(--clip-muted); padding: 16px 0; }
 .cp-fail p { margin: 0; font-size: 14px; line-height: 20px; }
-.cp-fail a { display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 22px; background: var(--area); color: #0b0e13; font-size: 16px; font-weight: 600; text-decoration: none; }
-.cp-note { margin: 0; color: #9aa3ad; font-size: 16px; line-height: 24px; }
+.cp-fail a { display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 22px; background: var(--area); color: var(--clip-bg); font-size: 16px; font-weight: 600; text-decoration: none; }
+.cp-note { margin: 0; color: var(--clip-muted); font-size: 16px; line-height: 24px; }
 /* Feste Texte der Seite sind Englisch und bleiben auch auf arabischen Seiten linksläufig (sonst wandert der Punkt an den Anfang) */
 .cp-foot, .cp-open, .cp-fail p, .cp-fail a { direction: ltr; }

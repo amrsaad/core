@@ -5,27 +5,12 @@
 // Text-Moment, YouTube-Einbettung, Fehlertexte (unbekannte cid, Netzfehler, falsches Geheimnis).
 // Aufruf: node tests/e2e/clippage.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview). E2E_BROWSERS=webkit wählt einen Browser.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createHash, createHmac, hkdfSync, createCipheriv } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { writeClips } from './clipseal.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-clippage'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-
-// ---- Verfahren der Pipeline (core-content, pipeline/moments/clip-share.ts) nachgebaut, mit Prüfung gegen den festen Vektor ----
-const RAW = Buffer.from(Array.from({ length: 32 }, (_, i) => i + 1));
-const clipId = (id) => createHash('sha256').update(`clip-id:${id}`).digest().subarray(0, 5).toString('base64url');
-const clipSk = (id) => createHmac('sha256', RAW).update(`clip-sk:${id}`).digest().subarray(0, 12);
-const seal = (sk, rec) => {
-  const kb = Buffer.from(hkdfSync('sha256', sk, Buffer.alloc(0), 'core-clip-v2', 16));
-  const plain = Buffer.from(JSON.stringify(rec));
-  const iv = createHmac('sha256', kb).update(plain).digest().subarray(0, 12);
-  const c = createCipheriv('aes-128-gcm', kb, iv);
-  const ct = Buffer.concat([c.update(plain), c.final(), c.getAuthTag()]);
-  return Buffer.concat([iv, ct]).toString('base64url');
-};
-const VEC = seal(clipSk('pod-example:120'), { v: 2, f: 'audio', s: 'https://cdn.example.org/ep1.mp3', a: 120, b: 185.5, l: 'ar', d: 'rtl', h: 'العين لا تنام', c: 'Example Channel', e: 'Episode 1', u: 'https://podcast.example.org/ep1', r: 'brain', q: [[0, 'Line one'], [3.2, 'Line two']] });
-if (!VEC.startsWith('O5T5NApBm8XXH5dX0M4uT0TSbjfmnllInDTnnCJFXFGEfZgAaCS3CZzQJwLV37QYSNqcm1Uj3rRBprOnNdaK7a8UtKXb1')) throw new Error('Testverfahren weicht vom Vektor ab');
 
 const WAV_S = 10;
 const wav = (() => {
@@ -52,19 +37,10 @@ const REC = {
   fail: { v: 2, f: 'audio', s: 'https://nohost.test/ep.mp3', a: 3, b: 9, l: 'en', d: 'ltr', h: 'Failing source', c: 'Example Channel', e: 'Episode 9', u: 'https://podcast.example.org/ep9', r: 'beat' },
 };
 // Teildateien schreiben
-const shards = {};
-const link = {};
-for (const [k, rec] of Object.entries(REC)) {
-  const id = `pod-clippage-${k}:10`;
-  const cid = clipId(id);
-  const sk = clipSk(id);
-  const x = Buffer.from(cid, 'base64url')[0].toString(16).padStart(2, '0');
-  (shards[x] ??= {})[cid] = seal(sk, rec);
-  link[k] = { cid, sk: sk.toString('base64url'), hash: `s${cid}.${sk.toString('base64url')}` };
-}
+const ids = Object.fromEntries(Object.keys(REC).map((k) => [k, `pod-clippage-${k}:10`]));
+const written = writeClips('dist/moments/clips', Object.fromEntries(Object.entries(REC).map(([k, rec]) => [ids[k], rec])));
+const link = Object.fromEntries(Object.keys(REC).map((k) => [k, written[ids[k]]]));
 writeFileSync(`${out}/links.json`, JSON.stringify(Object.fromEntries(Object.entries(link).map(([k, v]) => [k, v.hash]))));
-mkdirSync('dist/moments/clips', { recursive: true });
-for (const [x, o] of Object.entries(shards)) writeFileSync(`dist/moments/clips/${x}.json`, JSON.stringify(Object.fromEntries(Object.entries(o).sort())) + '\n');
 
 const waitFor = async (page, fn, arg, timeout = 15000) => { try { await page.waitForFunction(fn, arg, { timeout }); return true; } catch { return false; } };
 const results = { at: new Date().toISOString(), runs: [] };
@@ -85,9 +61,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', onPageError(errors));
+    // Playwright-WebKit unter Linux meldet bei einer Navigation gelegentlich einen internen Fehler (Infrastruktur, nicht die Seite): einmal wiederholen
+    const go = async (u) => { try { await page.goto(u); } catch { await page.waitForTimeout(300); await page.goto(u); } };
     const open = async (k) => {
-      await page.goto('about:blank');
-      await page.goto(`${url}clip/#${link[k].hash}`);
+      await go('about:blank');
+      await go(`${url}clip/#${link[k].hash}`);
       return waitFor(page, () => !!document.querySelector('[data-testid=clip-view]'), undefined, 10000);
     };
     const snap = (n) => page.screenshot({ path: `${out}/${name}-${n}.png` });
@@ -182,6 +160,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     await snap('3-lat-ended');
     // Wiederholen springt auf den Anfang des Ausschnitts und spielt
     await page.click('[data-testid=clip-repeat]');
+    r.repeatSeries = [];
+    for (let k = 0; k < 4; k++) { r.repeatSeries.push(await page.evaluate(() => { const a = document.querySelector('[data-testid=clip-audio]'); return [document.querySelector('[data-testid=clip-player]').dataset.phase, a.currentTime, a.paused, a.seeking, a.ended, a.playbackRate]; })); await page.waitForTimeout(80); }
     c.latRepeat = await waitFor(page, () => document.querySelector('[data-testid=clip-player]')?.dataset.phase === 'playing', undefined, 5000);
     r.repeat = await page.evaluate(() => ({ t: document.querySelector('[data-testid=clip-audio]').currentTime, el: document.querySelector('[data-testid=clip-elapsed]').textContent }));
     // Spielt wieder ab dem Anfang des Ausschnitts (1 s), nicht vom Ende
@@ -261,38 +241,38 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
 
     // ---- Fehlertexte ----
     // Unbekannte cid: Datensatz nicht gefunden
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#sAAAAAAA.${link.lat.sk}`);
+    await go('about:blank');
+    await go(`${url}clip/#sAAAAAAA.${link.lat.sk}`);
     c.unknownCid = await waitFor(page, () => document.querySelector('[data-testid=clip-error]')?.dataset.error === 'notfound' && /no longer available/.test(document.body.innerText), undefined, 10000);
     c.unknownCidNoPlayer = !(await page.$('[data-testid=clip-player]'));
     await snap('11-notfound');
     // Falsches Geheimnis: Entschlüsselung schlägt fehl
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#s${link.lat.cid}.AAAAAAAAAAAAAAAA`);
+    await go('about:blank');
+    await go(`${url}clip/#s${link.lat.cid}.AAAAAAAAAAAAAAAA`);
     c.wrongSecret = await waitFor(page, () => document.querySelector('[data-testid=clip-error]')?.dataset.error === 'decrypt' && /could not be opened/.test(document.body.innerText), undefined, 10000);
     // Netzfehler
     await page.route(/moments\/clips\//, (x) => x.abort());
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#${link.lat.hash}`);
+    await go('about:blank');
+    await go(`${url}clip/#${link.lat.hash}`);
     c.networkError = await waitFor(page, () => document.querySelector('[data-testid=clip-error]')?.dataset.error === 'network' && /could not be loaded/.test(document.body.innerText), undefined, 10000);
     await snap('12-network');
     await page.unroute(/moments\/clips\//);
     // Alte Links (z, j, lang) öffnen weiter die Seite, ohne Hostname als Kopf
     const { deflateRawSync } = await import('node:zlib');
     const short = { v: 1, f: 'audio', s: SRC, a: 3, b: 7, l: 'en', d: 'ltr', h: 'Old link hook' };
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#z${deflateRawSync(Buffer.from(JSON.stringify(short))).toString('base64url')}`);
+    await go('about:blank');
+    await go(`${url}clip/#z${deflateRawSync(Buffer.from(JSON.stringify(short))).toString('base64url')}`);
     c.oldZ = await waitFor(page, () => document.querySelector('[data-testid=clip-hook]')?.textContent === 'Old link hook', undefined, 8000);
     const oz = await page.evaluate(() => ({ head: !!document.querySelector('[data-testid=clip-header]'), len: document.querySelector('[data-testid=clip-length]')?.textContent, text: document.body.innerText }));
     c.oldZNoHostname = !oz.head && oz.len === '0:04' && !/127\.0\.0\.1|localhost|\.wav/.test(oz.text);
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#j${Buffer.from(JSON.stringify(short)).toString('base64url')}`);
+    await go('about:blank');
+    await go(`${url}clip/#j${Buffer.from(JSON.stringify(short)).toString('base64url')}`);
     c.oldJ = await waitFor(page, () => document.querySelector('[data-testid=clip-hook]')?.textContent === 'Old link hook', undefined, 8000);
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#${Buffer.from(JSON.stringify({ v: 1, form: 'audio', src: SRC, start: 3, end: 7, hook: 'Old long hook', channel: 'Old Channel', episode: 'Old Episode', lang: 'en', dir: 'ltr' })).toString('base64url')}`);
+    await go('about:blank');
+    await go(`${url}clip/#${Buffer.from(JSON.stringify({ v: 1, form: 'audio', src: SRC, start: 3, end: 7, hook: 'Old long hook', channel: 'Old Channel', episode: 'Old Episode', lang: 'en', dir: 'ltr' })).toString('base64url')}`);
     c.oldLong = await waitFor(page, () => document.querySelector('[data-testid=clip-channel]')?.textContent === 'Old Channel' && document.querySelector('[data-testid=clip-hook]')?.textContent === 'Old long hook', undefined, 8000);
-    await page.goto('about:blank');
-    await page.goto(`${url}clip/#kaputt!`);
+    await go('about:blank');
+    await go(`${url}clip/#kaputt!`);
     c.badHash = await waitFor(page, () => !!document.querySelector('[data-testid=clip-empty]'), undefined, 5000);
 
     c.pageErrors = errors.length;

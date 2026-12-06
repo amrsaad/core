@@ -6,7 +6,7 @@ import { CLIP_ERRORS } from '../share/clipsec';
 import { cueAt, nextTempo, pageTitle, seekTo, tempoLabel, type ClipVM } from './vm';
 
 /**
- * Clip-Seite (Runde 66): öffentlich, ohne Login, ohne Pool. Eine Spalte, höchstens 560 px, feste Fläche #0B0E13.
+ * Clip-Seite (Runde 66): öffentlich, ohne Login, ohne Pool. Eine Spalte, höchstens 560 px, feste dunkle Fläche (--clip-bg).
  * Kopf mit Titelbild, Kanal und Folge, Bereich, Überschrift, Untertitel, Fortschritt nur des Ausschnitts, Bedienung, "Open full episode".
  * Das Medium bleibt beim Original-Host: Audio und eigene Videodateien über <audio> oder <video> ab start, Stopp bei end; YouTube über das IFrame
  * mit start und end (eigene Bedienelemente, dann entfallen Fortschritt und Bedienreihe); Text als Ausschnitt. Der erste Ton braucht eine Geste.
@@ -123,6 +123,8 @@ function ClipMedia({ clip }: { clip: ClipVM }) {
   // Position, ab der Play beginnt: start oder die per Tipp auf den Balken gewählte Stelle
   const from = useRef(start);
   const phaseRef = useRef<Phase>('idle');
+  // false vom Start eines Sprungs bis "seeked": davor kann currentTime (WebKit) noch den alten Wert vom Ende des Ausschnitts zeigen und die Wiedergabe sofort beenden
+  const settled = useRef(true);
   phaseRef.current = phase;
 
   useEffect(() => {
@@ -130,16 +132,24 @@ function ClipMedia({ clip }: { clip: ClipVM }) {
     if (!m) return;
     let raf = 0;
     const tick = () => {
+      raf = 0;
+      if (!settled.current) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       setT(m.currentTime);
       if (m.currentTime >= end) {
         m.pause();
         setT(end);
         setPhase('done');
+        raf = 0;
         return;
       }
       raf = requestAnimationFrame(tick);
     };
     const onPlaying = () => {
+      // Die Anzeige folgt dem Element: spielt es, steht die Phase auf "playing" (auch wenn das Versprechen von play() später oder gar nicht ankommt)
+      setPhase((p) => (p === 'failed' ? p : 'playing'));
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(tick);
     };
@@ -147,22 +157,35 @@ function ClipMedia({ clip }: { clip: ClipVM }) {
       // Sprung erst mit Metadaten, iOS ignoriert ihn sonst
       if (Math.abs(m.currentTime - from.current) > 0.5 && m.paused && phaseRef.current !== 'playing') m.currentTime = from.current;
     };
+    const onSeeked = () => {
+      settled.current = true;
+    };
     const onErr = () => setPhase('failed');
     const onPause = () => {
       cancelAnimationFrame(raf);
+      raf = 0;
       setPhase((p) => (p === 'playing' ? 'paused' : p));
     };
     m.addEventListener('playing', onPlaying);
     m.addEventListener('loadedmetadata', onMeta);
     m.addEventListener('error', onErr);
+    m.addEventListener('seeked', onSeeked);
     m.addEventListener('pause', onPause);
-    const onTimeUpdate = () => setT(m.currentTime);
+    const onTimeUpdate = () => {
+      setT(m.currentTime);
+      // Headless WebKit meldet nach einem Sprung manchmal weder "playing" noch löst play() auf, obwohl das Element läuft. Die Anzeige folgt dem Element.
+      if (!m.paused && !m.seeking && !m.ended) {
+        setPhase((p) => (p === 'failed' || p === 'playing' ? p : 'playing'));
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+    };
     m.addEventListener('timeupdate', onTimeUpdate);
     return () => {
       cancelAnimationFrame(raf);
       m.removeEventListener('playing', onPlaying);
       m.removeEventListener('loadedmetadata', onMeta);
       m.removeEventListener('error', onErr);
+      m.removeEventListener('seeked', onSeeked);
       m.removeEventListener('pause', onPause);
       m.removeEventListener('timeupdate', onTimeUpdate);
     };
@@ -171,6 +194,11 @@ function ClipMedia({ clip }: { clip: ClipVM }) {
   const play = (at: number) => {
     const m = el.current;
     if (!m || phaseRef.current === 'failed') return;
+    if (Math.abs(m.currentTime - at) > 0.05) {
+      settled.current = false;
+      // Kommt "seeked" nicht (Host ohne Sprung), gilt die Position nach einer Sekunde
+      window.setTimeout(() => { settled.current = true; }, 1000);
+    }
     m.currentTime = at;
     m.playbackRate = rate;
     m.play()

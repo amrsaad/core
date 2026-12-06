@@ -48,6 +48,15 @@
   --tab-off: #3a4651;
   color-scheme: dark;
 
+  /* Clip-Seite und Zitatkarte fürs Teilen (Runde 66): feste Farben, unabhängig von Stimmung und Gerät */
+  --clip-bg: #0b0e13;
+  --clip-fg: #ffffff;
+  --clip-body: #e3e7eb;
+  --clip-muted: #9aa3ad;
+  --clip-dim: #6b7480;
+  --clip-surface: #1a1f27;
+  --clip-line: #2a313b;
+
   /* Bereichsfarben, überall gleich (Punkt am Kanal, Zähler, Wochenkarte) */
   --c-beat: #d4a94c;
   --c-body: #4ade80;
