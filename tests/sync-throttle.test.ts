@@ -184,3 +184,75 @@ describe('Sync: Drossel der Uploads', () => {
     expect(t.api.puts).toBe(1);
   });
 });
+
+describe('Runde 65 B1: das Verdecken verbraucht seinen sofortigen Upload erst mit einem erfolgreichen PUT', () => {
+  const running: { stop(): void; status(): { running: boolean } }[] = [];
+  const advance = async (ms: number) => {
+    await vi.advanceTimersByTimeAsync(ms);
+    for (let i = 0; i < 30; i++) await tick();
+  };
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    vi.setSystemTime(new Date('2026-11-16T10:00:00Z'));
+  });
+  afterEach(() => {
+    running.forEach((s) => s.stop());
+    running.length = 0;
+    vi.useRealTimers();
+  });
+  function dev() {
+    const api = fakeApi();
+    const d = { state: { ...emptyState(), momentSeen: { m0: 1_700_000_000_000 } as Record<string, number> } };
+    const s = createSync({ getState: () => d.state, adopt: (fn) => (d.state = fn(d.state)), getKey: key, getToken: async () => TOKEN, fetchImpl: api.fetch, now: () => Date.now(), log: () => {}, weakNet: () => false });
+    running.push(s);
+    let i = 0;
+    const change = () => {
+      d.state = { ...d.state, momentSeen: { ...d.state.momentSeen, [`m${++i}`]: 1_700_000_000_000 + i } };
+      s.poke();
+    };
+    return { s, api, change };
+  }
+
+  it('(a) Verdecken mit Wartendem und Konflikt (409): zwei PUTs ohne 180 s Wartezeit', async () => {
+    const t = dev();
+    t.change();
+    await advance(WRITE_DELAY_MS + 100);
+    expect(t.api.puts).toBe(1);
+    t.change();
+    t.api.beforePut = () => {
+      t.api.file = { text: t.api.file!.text, sha: 'other-device-sha' };
+    };
+    t.s.visible(false);
+    await advance(5_000);
+    expect(t.api.puts).toBe(2);
+  });
+
+  it('(b) Verdecken ohne Wartendes, 10 s später eine Änderung: Upload nach WRITE_DELAY_MS', async () => {
+    const t = dev();
+    t.change();
+    await advance(WRITE_DELAY_MS + 100);
+    expect(t.api.puts).toBe(1);
+    await advance(UPLOAD_GAP_VISIBLE_MS);
+    t.s.visible(false);
+    await advance(2_000);
+    expect(t.api.puts).toBe(1);
+    await advance(10_000);
+    t.change();
+    await advance(WRITE_DELAY_MS + 200);
+    expect(t.api.puts).toBe(2);
+  });
+
+  it('(c) Verdecken, erster Versuch scheitert mit 500: die Wiederholung lädt ohne die 180-s-Lücke hoch', async () => {
+    const t = dev();
+    t.change();
+    await advance(WRITE_DELAY_MS + 100);
+    expect(t.api.puts).toBe(1);
+    t.change();
+    t.api.failNext.push(500);
+    t.s.visible(false);
+    await advance(1_000);
+    expect(t.api.puts).toBe(1);
+    await advance(UPLOAD_GAP_VISIBLE_MS - 20_000);
+    expect(t.api.puts).toBe(2);
+  });
+});

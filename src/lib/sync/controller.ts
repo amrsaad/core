@@ -15,8 +15,6 @@ import type { DigestLatest } from '../../moments/digest';
 import { diagLog, type DiagEntry } from '../diag';
 
 export const WRITE_DELAY_MS = 10_000;
-/** Runde 18: solange die App sichtbar ist, höchstens ein Upload in dieser Zeit (ms). Beim Verlassen der App und bei Sync now sofort. Im Mobilfunk nahm der Upload (190 kB, mehrfach je Minute) dem Ton die Bandbreite. */
-export const UPLOAD_GAP_MS = 60_000;
 /**
  * Runde 65 (Gerätediag 06.12.: 27 Uploads in 14 Minuten, je 312 kB, Audio-Momente luden 4,7 bis 19 s): Mindestabstand zwischen zwei Uploads bei sichtbarer App, immer, auch im guten Netz (ms).
  * Gilt auch verdeckt nach dem ersten Upload beim Verdecken. Verlassen der App und Sync now schreiben weiter sofort.
@@ -88,9 +86,9 @@ export interface SyncDeps {
   playGate?: () => number;
   /** Runde 18: ein Audio- oder Video-Moment lädt und spielt noch nicht. Solange das so ist, startet kein Upload (außer beim Verlassen der App und bei Sync now). */
   uploadBusy?: () => boolean;
-  /** Runde 18: Mindestabstand zwischen zwei Uploads bei sichtbarer App und schwachem Netz (ms), Standard UPLOAD_GAP_MS */
+  /** Runde 18: Mindestabstand zwischen zwei Uploads (ms), Standard UPLOAD_GAP_VISIBLE_MS (Runde 65: immer, auch im guten Netz und verdeckt nach dem ersten Upload) */
   uploadGapMs?: number;
-  /** Runde 18b: schwaches Netz (Merker aus Audio-Deck oder Video-Feed). Nur dann gelten Lücke und uploadBusy, sonst schreibt der Sync wie vor Runde 18. Ohne Angabe: gutes Netz. */
+  /** Runde 18b: schwaches Netz (Merker aus Audio-Deck oder Video-Feed). Seit Runde 65 gelten Lücke und uploadBusy immer, der Merker steuert sie nicht mehr. */
   weakNet?: () => boolean;
   fetchImpl?: typeof fetch;
   now?: () => number;
@@ -325,7 +323,7 @@ export function createSync(deps: SyncDeps): Sync {
         inFlight = false;
         setUnsynced(true);
       }
-      // Runde 18: sichtbar höchstens ein Upload je UPLOAD_GAP_MS und keiner, solange ein Moment lädt. Zurückgestellt bleibt pending stehen, ein Zeitgeber holt es nach.
+      // Runde 18: höchstens ein Upload je UPLOAD_GAP_VISIBLE_MS und keiner, solange ein Moment lädt. Zurückgestellt bleibt pending stehen, ein Zeitgeber holt es nach.
       const wait = uploadWait();
       if (wait > 0) {
         deferredUpload = true;
@@ -368,6 +366,7 @@ export function createSync(deps: SyncDeps): Sync {
         putBase = 0;
         lastDiagWrite = now();
         lastPut = now();
+        leaveNow = false;
         lastDiagT = Math.max(lastDiagT, newestT(lines));
         flushDiag = false;
         markSynced(merged);
@@ -418,7 +417,6 @@ export function createSync(deps: SyncDeps): Sync {
     // Sofort: Sync now, und der erste Upload nach dem Verdecken der App (leaveNow). Danach gilt der Abstand auch verdeckt, ein zurückgestellter Upload wird vom Zeitgeber nachgeholt.
     if (urgent || (hidden && leaveNow)) {
       busySince = 0;
-      if (hidden) leaveNow = false;
       deferNoted = false;
       return 0;
     }
@@ -544,6 +542,7 @@ export function createSync(deps: SyncDeps): Sync {
     visible(v) {
       if (stopped) return;
       hidden = !v;
+      if (v) leaveNow = false;
       if (v) putBase = putFails;
       // Zurück im Vordergrund gilt eine Offline-Pause nicht mehr: iOS meldet das online-Ereignis nicht immer, die Pause blieb dann für immer (Issue 45).
       // Ist das Netz wirklich weg, scheitert der Lauf und die Wiederholung (15 s, 1 min, 5 min) übernimmt.
