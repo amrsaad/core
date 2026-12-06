@@ -190,11 +190,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
 
     // Landet im Sync-Dokument, verschlüsselt, so wie extract.ts es liest
     const putsBefore = api.puts.length;
+    // Runde 65 (Z6): zwischen zwei Uploads liegen mindestens 180 s. Gesichert wird beim Verlassen der App, also verlässt die Prüfung die App kurz, wie es ein Nutzer tut. Danach gilt dieselbe Erwartung wie bisher.
+    await A.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
     c.tapsWritten = await poll(async () => {
       if (!api.file || api.puts.length <= putsBefore) return false;
       const d = await decryptFile(api.file.text);
       return d.state.digestTaps?.[A0]?.choice === 'drop';
     }, 25000);
+    await A.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
     const doc = await decryptFile(api.file.text);
     const taps = doc.state.digestTaps ?? {};
     c.tapShape = taps[A0]?.choice === 'drop' && taps[A1]?.choice === 'drop' && taps[C0]?.choice === 'b' && Object.values(taps).every((t) => Number.isFinite(t.at) && t.at > 1_700_000_000_000);
