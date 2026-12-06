@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cueAt, nextTempo, pageTitle, seekTo, tempoLabel, vmOfPayload, vmOfRecord } from '../src/clip/vm';
+import { cueAt, nextTempo, pageTitle, playRejectionFails, seekTo, tempoLabel, vmOfPayload, vmOfRecord } from '../src/clip/vm';
 import type { ClipRecord } from '../src/share/clipsec';
 
 // Regeln der Clip-Seite (Runde 66, Teil C). Die Gestaltung prüft tests/e2e/clippage.mjs in WebKit bei 393 x 852.
@@ -46,5 +46,15 @@ describe('Clip-Seite: Untertitel, Tempo, Springen', () => {
     expect(seekTo(0.5, 10, 20)).toBe(15);
     expect(seekTo(-1, 10, 20)).toBe(10);
     expect(seekTo(2, 10, 20)).toBe(20);
+  });
+});
+
+describe('Clip-Seite: abgelehnter Start', () => {
+  it('AbortError (pause kam dem Start zuvor) zeigt keinen Fehler, alles andere schon', () => {
+    expect(playRejectionFails(new DOMException('interrupted', 'AbortError'))).toBe(false);
+    expect(playRejectionFails({ name: 'AbortError' })).toBe(false);
+    expect(playRejectionFails(new DOMException('no source', 'NotSupportedError'))).toBe(true);
+    expect(playRejectionFails(new DOMException('gesture', 'NotAllowedError'))).toBe(true);
+    expect(playRejectionFails(undefined)).toBe(true);
   });
 });

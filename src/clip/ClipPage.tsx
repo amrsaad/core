@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon';
 import { atTime } from '../moments/hook';
 import { isYtId } from '../share/link';
 import { CLIP_ERRORS } from '../share/clipsec';
-import { cueAt, nextTempo, pageTitle, seekTo, tempoLabel, type ClipVM } from './vm';
+import { cueAt, nextTempo, pageTitle, playRejectionFails, seekTo, tempoLabel, type ClipVM } from './vm';
 
 /**
  * Clip-Seite (Runde 66): öffentlich, ohne Login, ohne Pool. Eine Spalte, höchstens 560 px, feste dunkle Fläche (--clip-bg).
@@ -204,7 +204,8 @@ function ClipMedia({ clip }: { clip: ClipVM }) {
     m.playbackRate = rate;
     m.play()
       .then(() => setPhase('playing'))
-      .catch(() => setPhase('failed'));
+      // AbortError heißt nur: ein pause() kam dem Start zuvor. Das ist kein Fehler der Quelle, die Anzeige folgt weiter dem Element.
+      .catch((e: unknown) => { if (playRejectionFails(e)) setPhase('failed'); });
   };
   const toggle = () => {
     const m = el.current;

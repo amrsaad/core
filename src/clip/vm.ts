@@ -75,3 +75,8 @@ export const seekTo = (frac: number, start: number, end: number): number => star
 
 /** Kopfzeile des Titels der Seite */
 export const pageTitle = (v: ClipVM): string => (v.channel ? `${v.hook} · ${v.channel}` : v.hook);
+
+// Abgelehntes play(): AbortError heißt nur, dass ein pause() dem Start zuvorkam. Das ist kein Fehler der Quelle. Alles andere (NotSupportedError, NotAllowedError, Netz) gilt als Fehler.
+export function playRejectionFails(e: unknown): boolean {
+  return (e as { name?: string } | null)?.name !== 'AbortError';
+}

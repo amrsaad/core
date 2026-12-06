@@ -161,7 +161,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     // Wiederholen springt auf den Anfang des Ausschnitts und spielt
     await page.click('[data-testid=clip-repeat]');
     r.repeatSeries = [];
-    for (let k = 0; k < 4; k++) { r.repeatSeries.push(await page.evaluate(() => { const a = document.querySelector('[data-testid=clip-audio]'); return [document.querySelector('[data-testid=clip-player]').dataset.phase, a.currentTime, a.paused, a.seeking, a.ended, a.playbackRate]; })); await page.waitForTimeout(80); }
+    { const dead = await page.evaluate(() => (document.querySelector('[data-testid=clip-player]') ? null : document.body.innerText.slice(0, 200))); if (dead) throw new Error('Spieler fehlt nach Wiederholen, Seite zeigt: ' + dead); }
+    for (let k = 0; k < 4; k++) { r.repeatSeries.push(await page.evaluate(() => { const a = document.querySelector('[data-testid=clip-audio]'); return [document.querySelector('[data-testid=clip-player]')?.dataset.phase ?? 'kein Spieler: ' + document.body.innerText.slice(0, 120), a?.currentTime, a.paused, a.seeking, a.ended, a.playbackRate]; })); await page.waitForTimeout(80); }
     c.latRepeat = await waitFor(page, () => document.querySelector('[data-testid=clip-player]')?.dataset.phase === 'playing', undefined, 5000);
     r.repeat = await page.evaluate(() => ({ t: document.querySelector('[data-testid=clip-audio]').currentTime, el: document.querySelector('[data-testid=clip-elapsed]').textContent }));
     // Spielt wieder ab dem Anfang des Ausschnitts (1 s), nicht vom Ende
@@ -175,7 +176,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
       a.dispatchEvent(new Event('timeupdate'));
       const pausedNow = a.paused; // synchron, vor jedem Animationsbild
       await new Promise((res) => setTimeout(res, 150));
-      const out = { was, pausedNow, phase: document.querySelector('[data-testid=clip-player]').dataset.phase, el: document.querySelector('[data-testid=clip-elapsed]').textContent, label: document.querySelector('[data-testid=clip-repeat]')?.textContent ?? null };
+      const out = { was, pausedNow, phase: document.querySelector('[data-testid=clip-player]')?.dataset.phase ?? 'kein Spieler', el: document.querySelector('[data-testid=clip-elapsed]')?.textContent, label: document.querySelector('[data-testid=clip-repeat]')?.textContent ?? null };
       delete a.currentTime;
       return out;
     });
