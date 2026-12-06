@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-06",
+ "records": [
+  {
+   "sourceId": "wiki:de:Daoismus",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Daoismus",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/06",
+    "status": 200
+   },
+   "title": "Daoismus",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Daoismus, gemäß anderen Umschriften auch Taoismus, ist eine chinesische Philosophie und Weltanschauung, die auch als Chinas eigene und authentische Religion angesehen wurde. Seine historisch gesicherten Ursprünge liegen vor dem 4. Jahrhundert v. Chr., als das Daodejing des Laozi entstand. Während der frühe Daoismus als 道家 (dàojiā) bezeichnet wird, wird der spätere 道教 (dàojiào) genannt. Dementsprechend gilt der frühe als „philosophischer“ und der späte als „religiöser“ Daoismus. Obwohl zwischen beiden teils gewichtige Unterschiede bestehen, halten viele Forscher auf diesem Gebiet diese Unterscheidung für künstlich, da beide nicht scharf voneinander abgrenzbar seien. Diese Unterscheidung liefert jedoch eine erste grobe Orientierung und ist nach wie vor im Gebrauch."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-06T04:02:27.943Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Daoismus": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:João Goulart",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Jo%C3%A3o_Goulart",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/06",
+    "status": 200
+   },
+   "title": "João Goulart",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "João Belchior Marques Goulart war von 1961 bis 1964 Präsident Brasiliens. Er ist auch unter seinem Spitznamen Jango bekannt."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-06T04:02:27.943Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Jo%C3%A3o_Goulart": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Olympische Sommerspiele 1956",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Olympische_Sommerspiele_1956",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/06",
+    "status": 200
+   },
+   "title": "Olympische Sommerspiele 1956",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Olympischen Sommerspiele 1956 fanden vom 22. November bis zum 8. Dezember 1956 in der australischen Stadt Melbourne statt. Es waren die ersten Olympischen Sommerspiele in der südlichen Hemisphäre. Wegen der strengen Quarantänebestimmungen für Pferde wurden die Reiterspiele jedoch fünf Monate früher vom 10. bis 17. Juni in Stockholm (Schweden) ausgetragen."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-06T04:02:27.943Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Olympische_Sommerspiele_1956": 200
+   }
+  }
+ ]
+}
