@@ -258,9 +258,8 @@ const gone = (pg, sel) => pg.waitForSelector(sel, { state: 'detached', timeout: 
 async function textChecks(pg, tag, vp, dir, { area, scheme }) {
   const suffix = scheme === 'light' ? '-hell' : '';
   const seen = { cut: null, ar: null, ar60: null, recall: null, readMore: false, overflow: [], bar: [], fills: [] };
-  // Runde 67: die erste Karte kommt nie von heute und ein Text zählt erst nach Lesezeit. Die Abrufseite wird darum über den Test-Hook nach zehn Texten geöffnet (Abstand und Lesezeit prüft recallqueue.mjs).
+  // Runde 67: die erste Karte kommt nie von heute und ein Text zählt erst nach Lesezeit. Die Abrufseite wird darum über den Test-Hook nach dem vierten Text geöffnet (Abstand und Lesezeit prüft recallqueue.mjs).
   for (let i = 0; i < 12; i++) {
-    if (i === 10) { await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await pg.waitForTimeout(500); }
     const r = await pg.evaluate(() => {
       const b = document.querySelector('[data-testid=text-body]');
       const col = document.querySelector('.vtext-col');
@@ -309,6 +308,8 @@ async function textChecks(pg, tag, vp, dir, { area, scheme }) {
       if (/^test0000066:/.test(r.id) && !seen.ar60) { seen.ar60 = r.text; await pg.screenshot({ path: `${dir}/text-arabisch-60-${area}-${vp.name}${suffix}.png` }); }
       if (typeof r.text.empty === 'number') seen.fills.push({ id: r.id, step: r.text.step, cut: r.text.cut, clamp: r.text.clamp, empty: Math.round(r.text.empty * 100) });
     }
+    // Die Abrufseite öffnet nach dem vierten Text (der Moment bleibt, die nächste Runde misst die Seite, schließt sie und misst den Text noch einmal)
+    if (i === 3 && !seen.recall) { await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await pg.waitForTimeout(500); continue; }
     await pg.evaluate(() => window.__core.next()); await pg.waitForTimeout(500);
   }
   if (seen.readMore) fail(`text kein Read more ${tag}`, 'Read more im Text-Reiter'); else ok(`text kein Read more ${tag}`);
@@ -356,7 +357,7 @@ async function textChecks(pg, tag, vp, dir, { area, scheme }) {
   // Issue 53: der arabische Moment mit etwa 60 Prozent Füllung bleibt in Stufe 0 und passt ganz
   if (!seen.ar60) fail(`text arabisch 60 Prozent in Stufe 0 ${tag}`, 'Moment test0000066 (60 Prozent Füllung) nicht gesehen');
   else if (seen.ar60.step !== '0' || seen.ar60.cut || seen.ar60.clamp || seen.ar60.overflow) fail(`text arabisch 60 Prozent in Stufe 0 ${tag}`, JSON.stringify({ step: seen.ar60.step, cut: seen.ar60.cut, clamp: seen.ar60.clamp, overflow: seen.ar60.overflow, empty: Math.round((seen.ar60.empty ?? 0) * 100) })); else ok(`text arabisch 60 Prozent in Stufe 0 ${tag}`);
-  if (!seen.recall) fail(`text Abrufseite ${tag}`, 'keine Abrufkarte im Text-Reiter nach 12 Momenten (Hook nach zehn Texten)');
+  if (!seen.recall) fail(`text Abrufseite ${tag}`, 'keine Abrufkarte im Text-Reiter nach 12 Momenten (Hook nach dem vierten Text)');
   else {
     const q = seen.recall;
     if (!q.card || !q.covers) fail(`text Abrufseite kein Overlay ${tag}`, JSON.stringify(q)); else ok(`text Abrufseite kein Overlay ${tag}`);
