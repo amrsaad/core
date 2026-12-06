@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T05:19:26.742Z",
+ "at": "2026-12-06T09:06:52.425Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "tf4e sync: first upload released (sync now) after 3.2 s",
-    "tf4e sync: packed 2 kB to 1 kB",
-    "tf4e sync: PUT ok 2 kB in 0.0 s",
-    "tf4e app: hidden"
+    "n0us sync: first upload released (sync now) after 3.2 s",
+    "n0us sync: packed 2 kB to 1 kB",
+    "n0us sync: PUT ok 2 kB in 0.0 s",
+    "n0us app: hidden"
    ],
-   "writeDelayMs": 10052,
+   "writeDelayMs": 10045,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 401,
+   "lastSyncShownMs": 402,
    "syncDisplay": [
     {
-     "at": 401,
+     "at": 402,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "yoxt sync: first upload released (sync now) after 3.1 s",
-    "yoxt sync: packed 2 kB to 1 kB",
-    "yoxt sync: PUT ok 2 kB in 0.0 s",
-    "yoxt app: hidden"
+    "82v3 sync: first upload released (sync now) after 3.1 s",
+    "82v3 sync: packed 2 kB to 1 kB",
+    "82v3 sync: PUT ok 2 kB in 0.0 s",
+    "82v3 app: hidden"
    ],
-   "writeDelayMs": 10021,
+   "writeDelayMs": 10026,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 136,
+   "lastSyncShownMs": 176,
    "syncDisplay": [
     {
-     "at": 136,
+     "at": 176,
      "t": "Last sync: just now"
     }
    ],
