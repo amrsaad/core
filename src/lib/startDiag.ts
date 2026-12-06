@@ -21,3 +21,18 @@ export function logStartup(): void {
   try { raw = window.localStorage.getItem(HEAD_TOP_KEY); } catch { raw = null; }
   diagLog.push(headStartLine(raw));
 }
+
+/** Z8: Zeile zu einer unbehandelten Ablehnung, Name und Meldung auf 120 Zeichen gekürzt */
+export function rejectionLine(reason: unknown): string {
+  const r = reason as { name?: unknown; message?: unknown } | null | undefined;
+  const name = typeof r?.name === 'string' && r.name ? r.name : typeof reason;
+  const msg = String(typeof r?.message === 'string' ? r.message : reason ?? '').replace(/\s+/g, ' ');
+  return `app: unhandled rejection ${name}: ${msg.length > 120 ? `${msg.slice(0, 117)}...` : msg}`;
+}
+
+/** Z8, nur Diagnose: schreibt je unbehandelter Ablehnung eine Zeile. Kein preventDefault, der Fehler bleibt sichtbar. */
+export function watchRejections(target: Pick<Window, 'addEventListener'> = window): void {
+  target.addEventListener('unhandledrejection', (e) => {
+    diagLog.push(rejectionLine((e as PromiseRejectionEvent).reason));
+  });
+}
