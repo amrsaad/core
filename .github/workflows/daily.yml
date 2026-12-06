@@ -162,7 +162,7 @@ jobs:
           - group: 2
             dirs: pipeline/out/e2e-digest pipeline/out/e2e-background pipeline/out/e2e-preload pipeline/out/e2e-endpage pipeline/out/e2e-swipe pipeline/out/e2e-recallfit
           - group: 3
-            dirs: pipeline/out/e2e-loudness pipeline/out/e2e-offline pipeline/out/e2e-tempo pipeline/out/e2e-tempoperf
+            dirs: pipeline/out/e2e-loudness pipeline/out/e2e-offline pipeline/out/e2e-tempo pipeline/out/e2e-tempoperf pipeline/out/e2e-videostart
           - group: 4
             dirs: pipeline/out/e2e-recallqueue pipeline/out/e2e-audiotab pipeline/out/e2e-startnoyt pipeline/out/e2e-startrace pipeline/out/e2e-focusend pipeline/out/e2e-deskview pipeline/out/e2e-phoneview pipeline/out/e2e-video4g pipeline/out/e2e-share pipeline/out/e2e-layout/run/results.json
     runs-on: ubuntu-latest
@@ -284,6 +284,13 @@ jobs:
           npx vite preview --host 127.0.0.1 --port 4186 --strictPort &
           node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4186/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}process.exit(1)})()"
           E2E_BROWSERS=chromium CHECK=1 node tests/e2e/tempoperf.mjs http://127.0.0.1:4186/core/ pipeline/out/e2e-tempoperf
+      - name: Video-Start testen (Runde 65, Vorladen nach 1 s, Wechsel nach 2,5 s, Ton nach dem automatischen Wechsel, Hintergrund nur wenn sichtbar und unter 50 ms; WebKit und Chromium)
+        if: always() && matrix.group == 3
+        timeout-minutes: 8
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4190 --strictPort &
+          node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4190/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}process.exit(1)})()"
+          node tests/e2e/videostart.mjs http://127.0.0.1:4190/core/ pipeline/out/e2e-videostart
       - name: Abrufkarten-Warteschlange testen (Settings, Saved, Feedback-Blatt, Hintergrund; WebKit und Chromium)
         if: matrix.group == 4
         timeout-minutes: 8

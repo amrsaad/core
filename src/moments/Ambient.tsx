@@ -5,6 +5,8 @@ import { diagLog } from '../lib/diag';
 // Größe des Bildes, das gezeichnet wird. Die Fläche skaliert es weich auf Bildschirmgröße, das ist der Weichzeichner.
 const W = 24;
 const H = 42;
+/** Runde 65: die Zeile "ambient skipped" steht einmal je Sitzung, nicht je Fläche */
+let skippedLogged = false;
 
 /**
  * Ambient hinter der Karte (Brief 06, Block 4): das Vorschaubild weich und dunkel.
@@ -27,11 +29,32 @@ export function Ambient({ src }: { src: string }) {
     window.addEventListener('online', on);
     return () => window.removeEventListener('online', on);
   }, [src]);
+  // Runde 65: die Fläche ist in der Handy-Ansicht und am Desktop ausgeblendet (display: none, phone.css, desk.css). Dann würde jedes Vorschaubild nur geladen, dekodiert und gezeichnet,
+  // ohne je zu erscheinen (Gerätediag 06.12.: drei Bilder und drei Zeichnungen im Moment des Reiterwechsels, 171 bis 230 ms). Wird sie sichtbar (Drehen, Fenstergrösse), zeichnet sie nach.
+  const skipped = useRef(false);
+  useEffect(() => {
+    const on = () => {
+      const cv = ref.current;
+      if (!skipped.current || !cv || getComputedStyle(cv).display === 'none') return;
+      skipped.current = false;
+      setK((x) => x + 1);
+    };
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
   useEffect(() => {
     const cv = ref.current;
     if (!cv || !src) return;
     const ctx = cv.getContext('2d');
     if (!ctx) return;
+    if (getComputedStyle(cv).display === 'none') {
+      if (!skippedLogged) {
+        skippedLogged = true;
+        diagLog.push('ui: ambient skipped, surface hidden (no load, no draw)');
+      }
+      skipped.current = true;
+      return;
+    }
     let dead = false;
     failed.current = false;
     // Neue Adresse: die Fläche des vorigen Moments sofort leeren, bis das neue Bild gezeichnet ist (bei Ladefehler bleibt sie neutral)
@@ -40,6 +63,8 @@ export function Ambient({ src }: { src: string }) {
     const img = new Image();
     img.onload = () => {
       if (dead || !img.naturalWidth) return;
+      // Runde 65: Laden des Bildes läuft davor ausserhalb des Haupt-Threads. "in N ms" in der Zeile unten umfasst das Laden (Gerätediag 06.12.: 171 bis 258 ms), die Zeichnung samt Dekodieren steht in der Zeile "ambient draw".
+      const d0 = performance.now();
       const fit = (iw: number, ih: number, w: number, h: number) => {
         const s = Math.max(w / iw, h / ih);
         return { dw: iw * s, dh: ih * s, dx: (w - iw * s) / 2, dy: (h - ih * s) / 2 };
@@ -72,6 +97,7 @@ export function Ambient({ src }: { src: string }) {
       if (loggedSrc.current !== src) {
         loggedSrc.current = src;
         diagLog.push(`ui: ambient drawn ${img.naturalWidth}x${img.naturalHeight} in ${Math.round(performance.now() - t0)} ms, cap ${AMBIENT_CAP ? AMBIENT_MAX : 'off'}`);
+        diagLog.push(`ui: ambient draw ${Math.round((performance.now() - d0) * 10) / 10} ms on main thread, load ${Math.round(d0 - t0)} ms`);
       }
     };
     img.onerror = () => {
