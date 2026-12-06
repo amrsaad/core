@@ -161,8 +161,24 @@ async function scenario(type, name, view) {
     await browser?.close();
   }
 }
-for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter(([n]) => targets.includes(n))) for (const view of VIEWS) await scenario(type, name, view);
+// Runde 65 (2. Nachbesserung): jede Ausgabe geht synchron nach stdout (writeSync), kein process.exit mit offenem Puffer, und jede Ausnahme oder rote Prüfung steht mit Messwerten im Protokoll.
+import { writeSync } from 'node:fs';
+const say = (t) => { try { writeSync(1, t + '\n'); } catch { /* stdout zu */ } };
+process.on('uncaughtException', (e) => { say(`videostart: Ausnahme ${e && e.stack ? e.stack : e}`); process.exitCode = 1; });
+process.on('unhandledRejection', (e) => { say(`videostart: unbehandelte Ablehnung ${e && e.stack ? e.stack : e}`); process.exitCode = 1; });
+say(`videostart: Start ${url} Browser ${targets.join(',')} Ausgabe ${out}`);
+try {
+  for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter(([n]) => targets.includes(n))) for (const view of VIEWS) await scenario(type, name, view);
+} catch (e) {
+  say(`videostart: Ausnahme im Ablauf ${e && e.stack ? e.stack : e}`);
+  results.runs.push({ browser: '?', view: '?', checks: {}, notes: {}, error: String(e) });
+}
 writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 1));
 const bad = results.runs.flatMap((r) => [...(r.error ? [`${r.browser}/${r.view}: ${r.error}`] : []), ...Object.entries(r.checks).filter(([, v]) => v !== true).map(([n]) => `${r.browser}/${r.view}: ${n}`)]);
-console.log(JSON.stringify({ ok: !bad.length, bad, runs: results.runs.map((r) => ({ browser: r.browser, view: r.view, notes: r.notes })) }, null, 1));
-process.exit(bad.length ? 1 : 0);
+for (const r of results.runs) {
+  const red = Object.entries(r.checks).filter(([, v]) => v !== true);
+  say(`${r.browser}/${r.view}: ${r.error ? 'FEHLER ' + r.error : red.length ? 'ROT ' + red.map(([n, v]) => `${n}=${v}`).join(', ') : 'grün'}`);
+  if (red.length || r.error) say(`  Messwerte ${JSON.stringify({ ...r.notes, diag: (r.notes.diag ?? []).slice(-40) })}`);
+}
+say(JSON.stringify({ ok: !bad.length, bad, runs: results.runs.map((r) => ({ browser: r.browser, view: r.view, notes: r.notes })) }, null, 1));
+process.exitCode = bad.length ? 1 : 0;
