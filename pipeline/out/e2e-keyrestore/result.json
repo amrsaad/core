@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T18:05:32.823Z",
+ "at": "2026-12-06T19:42:55.906Z",
  "runs": [
   {
    "browser": "webkit",
@@ -49,11 +49,13 @@
     "idbRewritten": true,
     "runsWithoutCache": true,
     "cacheRewritten": true,
-    "noPageErrors": true
+    "noPageErrors": false
    },
    "deleteIdb": "ok",
-   "errors": [],
-   "ok": true
+   "errors": [
+    "Unhandled Promise Rejection: NetworkError:  A network error occurred."
+   ],
+   "ok": false
   },
   {
    "browser": "chromium",
