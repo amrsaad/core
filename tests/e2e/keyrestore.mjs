@@ -56,6 +56,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const ctx = await browser.newContext({ ...devices['iPhone 15'] });
       await ctx.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
       await ctx.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
+      // Ab dem zweiten Seitenaufruf steht die Seite unter Kontrolle des Service Workers. In WebKit läuft die iframe_api dann an der Route vorbei und lädt die echte YouTube-Seite.
+      // Die lädt Roboto, die Route oben bricht die Schrift ab und WebKit meldet das als NetworkError der Seite (CI rot am 06.12., zweimal). Darum: nichts Echtes von YouTube laden.
+      // Den Service Worker hier nicht sperren: ohne ihn verliert WebKit unter Playwright den Cache-Eintrag zwischen den Seiten.
+      const ext = [];
+      await ctx.route(/youtube-nocookie\.com|youtube\.com\/(s|embed)\//, (x) => { ext.push(x.request().url().slice(0, 80)); return x.abort(); });
       const errors = [];
       ctx.on('weberror', (e) => errors.push(String(e.error())));
 
@@ -88,6 +93,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await p.close();
       c.noPageErrors = errors.length === 0;
       r.errors = errors.slice(0, 3);
+      r.blockedYoutube = ext.length;
     } catch (e) {
       r.error = String(e);
     }
