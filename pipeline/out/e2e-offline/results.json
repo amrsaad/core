@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T11:49:24.962Z",
+ "at": "2026-12-06T14:29:13.955Z",
  "runs": [
   {
    "browser": "webkit",
@@ -21,7 +21,7 @@
     "off5_captionMatchesMoment": true,
     "off5_tokenKept": true,
     "off5_lastSyncKept": true,
-    "off5_syncResumes": false,
+    "off5_syncResumes": true,
     "off5_gitHubReachedAgain": true,
     "off20_sameMoment": true,
     "off20_sameCover": true,
@@ -30,10 +30,10 @@
     "off20_playingAgain": true,
     "off20_positionKept": true,
     "off20_soundKept": true,
-    "off20_captionMatchesMoment": false,
+    "off20_captionMatchesMoment": true,
     "off20_tokenKept": true,
     "off20_lastSyncKept": true,
-    "off20_syncResumes": false,
+    "off20_syncResumes": true,
     "off20_gitHubReachedAgain": true,
     "off60_sameMoment": true,
     "off60_sameCover": true,
@@ -45,7 +45,7 @@
     "off60_captionMatchesMoment": true,
     "off60_tokenKept": true,
     "off60_lastSyncKept": true,
-    "off60_syncResumes": false,
+    "off60_syncResumes": true,
     "off60_gitHubReachedAgain": true,
     "settingsTokenField": true,
     "settingsLastSync": true,
@@ -80,7 +80,7 @@
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 100.29999999999998,
+      "t": 100.39999999999998,
       "neighbors": "1:,2:",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -101,14 +101,14 @@
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796557767721,
+      "lastSync": 1796567357463,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796557767721,
+      "lastSync": 1796567357463,
       "error": null,
       "running": false,
       "pending": true
@@ -126,7 +126,7 @@
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 125.89999999999853,
+      "t": 110.69999999999939,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -141,7 +141,7 @@
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 126.09999999999852,
+      "t": 110.79999999999939,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -150,29 +150,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 1,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 131.7999999999982,
+      "t": 116.59999999999906,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796557767721,
+      "lastSync": 1796567373379,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796557767721,
+      "lastSync": 1796567398538,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "off60": {
@@ -181,13 +181,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 1,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 151.69999999999706,
+      "t": 116.69999999999905,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -196,13 +196,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 3,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 151.69999999999706,
+      "t": 116.69999999999905,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -211,29 +211,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 1,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 157.59999999999673,
+      "t": 122.49999999999872,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796557767721,
+      "lastSync": 1796567398538,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796557767721,
+      "lastSync": 1796567464679,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "errors": []
@@ -259,7 +259,7 @@
     "off5_captionMatchesMoment": true,
     "off5_tokenKept": true,
     "off5_lastSyncKept": true,
-    "off5_syncResumes": false,
+    "off5_syncResumes": true,
     "off5_gitHubReachedAgain": true,
     "off20_sameMoment": true,
     "off20_sameCover": true,
@@ -268,10 +268,10 @@
     "off20_playingAgain": true,
     "off20_positionKept": true,
     "off20_soundKept": true,
-    "off20_captionMatchesMoment": false,
+    "off20_captionMatchesMoment": true,
     "off20_tokenKept": true,
     "off20_lastSyncKept": true,
-    "off20_syncResumes": false,
+    "off20_syncResumes": true,
     "off20_gitHubReachedAgain": true,
     "off60_sameMoment": true,
     "off60_sameCover": true,
@@ -283,7 +283,7 @@
     "off60_captionMatchesMoment": true,
     "off60_tokenKept": true,
     "off60_lastSyncKept": true,
-    "off60_syncResumes": false,
+    "off60_syncResumes": true,
     "off60_gitHubReachedAgain": true,
     "settingsTokenField": true,
     "settingsLastSync": true,
@@ -303,7 +303,7 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 100,
+      "t": 100.1,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -318,7 +318,7 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 100,
+      "t": 100.19999999999999,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -333,20 +333,20 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 105.89999999999966,
+      "t": 106.09999999999965,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796557949084,
+      "lastSync": 1796567477765,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796557949084,
+      "lastSync": 1796567477765,
       "error": null,
       "running": false,
       "pending": true
@@ -364,7 +364,7 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 125.79999999999853,
+      "t": 110.79999999999939,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -379,7 +379,7 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 125.89999999999853,
+      "t": 110.79999999999939,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -388,29 +388,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 1,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 131.7999999999982,
+      "t": 116.69999999999905,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796557949084,
+      "lastSync": 1796567493652,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796557949084,
+      "lastSync": 1796567518787,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "off60": {
@@ -419,13 +419,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 1,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 151.69999999999706,
+      "t": 116.79999999999905,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -434,13 +434,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 3,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 151.79999999999706,
+      "t": 116.79999999999905,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -449,29 +449,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 1,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 157.69999999999672,
+      "t": 122.69999999999871,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796557949084,
+      "lastSync": 1796567518787,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796557949084,
+      "lastSync": 1796567584873,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "errors": []
@@ -497,7 +497,7 @@
     "off5_captionMatchesMoment": true,
     "off5_tokenKept": true,
     "off5_lastSyncKept": true,
-    "off5_syncResumes": false,
+    "off5_syncResumes": true,
     "off5_gitHubReachedAgain": true,
     "off20_sameMoment": true,
     "off20_sameCover": true,
@@ -506,10 +506,10 @@
     "off20_playingAgain": true,
     "off20_positionKept": true,
     "off20_soundKept": true,
-    "off20_captionMatchesMoment": false,
+    "off20_captionMatchesMoment": true,
     "off20_tokenKept": true,
     "off20_lastSyncKept": true,
-    "off20_syncResumes": false,
+    "off20_syncResumes": true,
     "off20_gitHubReachedAgain": true,
     "off60_sameMoment": true,
     "off60_sameCover": true,
@@ -521,7 +521,7 @@
     "off60_captionMatchesMoment": true,
     "off60_tokenKept": true,
     "off60_lastSyncKept": true,
-    "off60_syncResumes": false,
+    "off60_syncResumes": true,
     "off60_gitHubReachedAgain": true,
     "settingsTokenField": true,
     "settingsLastSync": true,
@@ -571,20 +571,20 @@
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 105.89999999999966,
+      "t": 105.99999999999966,
       "neighbors": "1:of000000001:100,2:",
       "next2": "of000000001:100,of000000007:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796558130963,
+      "lastSync": 1796567598149,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796558130963,
+      "lastSync": 1796567598149,
       "error": null,
       "running": false,
       "pending": true
@@ -602,7 +602,7 @@
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 125.99999999999852,
+      "t": 110.89999999999938,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -617,7 +617,7 @@
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 126.09999999999852,
+      "t": 111.09999999999937,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -626,29 +626,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 1,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 131.99999999999818,
+      "t": 116.79999999999905,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796558130963,
+      "lastSync": 1796567614173,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796558130963,
+      "lastSync": 1796567639267,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "off60": {
@@ -657,13 +657,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 1,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 151.99999999999704,
+      "t": 116.89999999999904,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -672,13 +672,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 3,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 151.99999999999704,
+      "t": 116.89999999999904,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
@@ -687,29 +687,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=0",
       "coverOk": true,
-      "caption": "Zweite Zeile 0",
+      "caption": "Erste Zeile 0",
       "hook": "Offline 0",
       "st": 1,
       "sound": true,
       "mid": "of000000000:100",
       "muted": false,
-      "t": 157.9999999999967,
+      "t": 122.8999999999987,
       "neighbors": "1:of000000001:100,2:of000000007:100",
       "next2": "of000000001:100,of000000007:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796558130963,
+      "lastSync": 1796567639267,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796558130963,
+      "lastSync": 1796567705348,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "errors": []
@@ -735,7 +735,7 @@
     "off5_captionMatchesMoment": true,
     "off5_tokenKept": true,
     "off5_lastSyncKept": true,
-    "off5_syncResumes": false,
+    "off5_syncResumes": true,
     "off5_gitHubReachedAgain": true,
     "off20_sameMoment": true,
     "off20_sameCover": true,
@@ -744,10 +744,10 @@
     "off20_playingAgain": true,
     "off20_positionKept": true,
     "off20_soundKept": true,
-    "off20_captionMatchesMoment": false,
+    "off20_captionMatchesMoment": true,
     "off20_tokenKept": true,
     "off20_lastSyncKept": true,
-    "off20_syncResumes": false,
+    "off20_syncResumes": true,
     "off20_gitHubReachedAgain": true,
     "off60_sameMoment": true,
     "off60_sameCover": true,
@@ -759,7 +759,7 @@
     "off60_captionMatchesMoment": true,
     "off60_tokenKept": true,
     "off60_lastSyncKept": true,
-    "off60_syncResumes": false,
+    "off60_syncResumes": true,
     "off60_gitHubReachedAgain": true,
     "settingsTokenField": true,
     "settingsLastSync": true,
@@ -809,20 +809,20 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 105.99999999999966,
+      "t": 105.89999999999966,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796558311634,
+      "lastSync": 1796567717508,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796558311634,
+      "lastSync": 1796567717508,
       "error": null,
       "running": false,
       "pending": true
@@ -840,7 +840,7 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 125.99999999999852,
+      "t": 110.89999999999938,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -855,7 +855,7 @@
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 125.99999999999852,
+      "t": 110.89999999999938,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -864,29 +864,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 1,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 131.99999999999818,
+      "t": 116.79999999999905,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796558311634,
+      "lastSync": 1796567733513,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796558311634,
+      "lastSync": 1796567758614,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "off60": {
@@ -895,13 +895,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 1,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 151.99999999999704,
+      "t": 116.89999999999904,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -910,13 +910,13 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 3,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 151.99999999999704,
+      "t": 116.89999999999904,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
@@ -925,29 +925,29 @@
       "idx": 0,
       "cover": "http://127.0.0.1:4183/core/apple-touch-icon.png?m=100",
       "coverOk": true,
-      "caption": "Zweite Zeile 100",
+      "caption": "Erste Zeile 100",
       "hook": "Offline 100",
       "st": 1,
       "sound": true,
       "mid": "of000000100:100",
       "muted": false,
-      "t": 157.9999999999967,
+      "t": 122.8999999999987,
       "neighbors": "1:of000000101:100,2:of000000107:100",
       "next2": "of000000101:100,of000000107:100"
      },
      "syncBefore": {
       "hasToken": true,
-      "lastSync": 1796558311634,
+      "lastSync": 1796567758614,
       "error": null,
       "running": false,
       "pending": true
      },
      "syncAfter": {
       "hasToken": true,
-      "lastSync": 1796558311634,
+      "lastSync": 1796567824702,
       "error": null,
       "running": false,
-      "pending": true
+      "pending": false
      }
     },
     "errors": []
