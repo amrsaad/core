@@ -118,7 +118,7 @@ describe('gzip im Sync-Stand', () => {
     await s.start();
     s.stop();
     const packed = lines.filter((l) => l.startsWith('sync: packed'));
-    expect(packed).toEqual([expect.stringMatching(/^sync: packed \d+ kB to \d+ kB$/)]);
+    expect(packed).toEqual([expect.stringMatching(/^sync: packed \d+ kB to \d+ kB in \d+ ms$/)]);
     const [, raw, gz] = /packed (\d+) kB to (\d+) kB/.exec(packed[0])!.map(Number);
     expect(gz).toBeLessThan(raw);
     expect(lines.filter((l) => l.startsWith('sync: PUT ok'))).toEqual([expect.stringMatching(/^sync: PUT ok \d+ kB in \d+\.\d s$/)]);
