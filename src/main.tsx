@@ -14,6 +14,7 @@ import './components/settings.css';
 import './components/clip.css';
 import './components/desk.css';
 import './moments/phone/phone.css';
+import './components/landscape.css';
 import './index.css';
 
 registerSW({ immediate: true });

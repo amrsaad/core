@@ -1,0 +1,85 @@
+/*
+ * Querformat am Handy (Runde 68). Ab 768 px Breite gilt der Handy-Aufbau (data-phone) nicht mehr: ein iPhone 15 Pro quer (852 x 393) bekommt den Tablet-Aufbau
+ * (Karte unter der Kopfzeile, Leiste mit Beschriftung, Zähler). Das Desktop-Layout (ab 1181 px) greift dort nicht. Diese Regeln ersetzen nur Maße, kein Markup und kein Script:
+ * Drehen baut den Player nicht neu auf. Sie gelten nur bei Querformat mit höchstens 500 px Höhe und unter 1181 px Breite und nie im Handy-Aufbau (data-phone, unter 768 px).
+ * Video: das Bild füllt die Fensterhöhe (16:9, mittig, ohne Beschnitt), Reiter und Überschrift liegen mit dunklem Verlauf darüber, die Leiste steht rechts ohne Beschriftung.
+ * Audio und Text: Leiste als Reihe ohne Beschriftung, Kopfzeile kompakt, kein Zähler.
+ */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1180px) {
+  .vfeed:not([data-phone]) {
+    --head-h: 44px;
+    --rail-btn: 44px;
+    --rail-w: 56px;
+    --rail-label-lh: 0px;
+    --actions-h: var(--rail-btn);
+    --actions-top: calc(var(--safe-b) + var(--nav-h, 0px) + var(--s-3) + var(--actions-h));
+    --text-right: calc(var(--safe-r) + var(--s-2) + var(--rail-w) + var(--s-4));
+    --ls-bottom: calc(var(--safe-b) + var(--nav-h, 0px) + var(--s-3));
+    --ls-info-h: calc(var(--t-meta-lh) + var(--s-2) + 2 * var(--t-hook-lh));
+  }
+  /* Zähler "today N seen" und Beschriftungen der Leiste weg */
+  .vfeed:not([data-phone]) .vtoday,
+  .vfeed:not([data-phone]) .vlabel { display: none; }
+  .vfeed:not([data-phone]) .vactions { bottom: var(--ls-bottom); }
+
+  /* ---------- Video ---------- */
+  .vfeed[data-form='video']:not([data-phone]) {
+    --band-w: min(100vw, calc(100dvh * 16 / 9));
+    --band-h: calc(var(--band-w) * 9 / 16);
+    --band-top: calc((100dvh - var(--band-h)) / 2);
+  }
+  .vfeed[data-form='video']:not([data-phone]) .vframe > div,
+  .vfeed[data-form='video']:not([data-phone]) .vposter,
+  .vfeed[data-form='video']:not([data-phone]) .vcover { border-radius: 0; }
+  /* Dunkler Verlauf unter Reiterleiste und Text, damit weiße Schrift auf hellem Bild lesbar bleibt. Zwischen Bild (Bühne, Gestenfläche) und Bedienelementen, nimmt keine Zeiger an. */
+  .vfeed[data-form='video']:not([data-phone])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, var(--media-shade) 0, transparent 72px),
+      linear-gradient(to top, var(--media-shade-strong) 0, transparent 52%);
+  }
+  .vfeed[data-form='video']:not([data-phone]) .vsource { display: none; }
+  /* Fortschritt am unteren Fensterrand über dem Home-Balken, unter der Überschrift */
+  .vfeed[data-form='video']:not([data-phone]) .vtrack,
+  .vfeed[data-form='video']:not([data-phone]) .vprogress { top: calc(100dvh - var(--safe-b) - var(--s-1) - var(--progress-h)); }
+  /* Quellzeile und Überschrift unten links über dem Bild, rechts bis vor die Leiste */
+  .vfeed[data-form='video']:not([data-phone]) .vinfo { left: calc(var(--safe-l) + var(--margin)); right: var(--text-right); bottom: var(--ls-bottom); text-shadow: 0 1px 3px var(--media-shade-strong); }
+  .vfeed[data-form='video']:not([data-phone]) .vtitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  /* Untertitel (arabisch) direkt über der Überschrift, höchstens zwei Zeilen */
+  .vfeed[data-form='video']:not([data-phone]) .vcaption:not(.desk *) {
+    top: auto;
+    left: calc(var(--safe-l) + var(--margin));
+    right: var(--text-right);
+    width: auto;
+    bottom: calc(var(--ls-bottom) + var(--ls-info-h) + var(--s-2));
+  }
+  .vfeed[data-form='video']:not([data-phone]) .vcaption span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: var(--on-media); text-shadow: 0 1px 3px var(--media-shade-strong); }
+  /* Notiz-Blase unter der Reiterleiste links statt unter der Karte */
+  .vfeed[data-form='video']:not([data-phone]) .vnotes { top: calc(var(--top-c) + var(--head-h) + var(--s-2)); right: auto; left: calc(var(--safe-l) + var(--margin)); }
+  /* Kontext-Blatt: die Karte reicht bis zum unteren Rand, das Blatt beginnt wie die anderen bei 35 Prozent der Höhe */
+  .vfeed:not([data-phone]) .vcap-sheet { top: calc(100% - var(--thumb-h)); }
+
+  /* ---------- Audio und Text: Reihe unten ohne Beschriftung, Kopfzeile kompakt ---------- */
+  /* Audio: das Cover entfällt (64 px klein, die Spalte darunter braucht die Höhe), Titel höchstens eine Zeile, Abstände enger. Alles andere bleibt in der Spalte. */
+  .vfeed[data-form='audio']:not([data-phone]) { --art-top: calc(var(--top-c) + var(--head-h) + var(--s-1)); }
+  .vfeed[data-form='audio']:not([data-phone]) .vaudio-art { display: none; }
+  .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack { top: var(--art-top); bottom: calc(var(--actions-top) + var(--s-2)); gap: var(--s-1); }
+  .vfeed[data-form='audio']:not([data-phone]) .vctrl { bottom: calc(var(--actions-top) + var(--s-2)); }
+  .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack .vtitle { -webkit-line-clamp: 1; line-clamp: 1; }
+  .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack .vchannel { margin-bottom: var(--s-1); }
+  .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack .vinfo-tap { max-height: calc(var(--src-h) + var(--t-hook-lh)); }
+  .vfeed[data-form='audio']:not([data-phone]) .vactions,
+  .vfeed[data-form='text']:not([data-phone]) .vactions { bottom: var(--ls-bottom); }
+  .vfeed[data-form='text']:not([data-phone]) .vtext-col { top: calc(var(--top-c) + var(--head-h) + var(--s-1)); }
+
+  /* ---------- Abrufkarte: Seite beginnt oben im Fenster (kein Bildstreifen über ihr), Abstände enger, damit Antworten und "Next" in die Höhe passen ---------- */
+  .vfeed:not([data-phone]) .vrecall-page { top: 0; border-top: calc(var(--top-c) + var(--head-h)) solid transparent; }
+  /* Die Reiter bleiben über der Abrufseite bedienbar wie bisher */
+  .vfeed:not([data-phone]) .head { z-index: 35; }
+  .vfeed:not([data-phone]) .vrecall-page,
+  .vfeed:not([data-phone]) .vrecall-page[data-fit] { --rc-g-q: 6px; --rc-g-o: 6px; --rc-g-w: 6px; --rc-g-n: 8px; --rc-ogap: 6px; }
+}

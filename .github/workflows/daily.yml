@@ -158,7 +158,7 @@ jobs:
       matrix:
         include:
           - group: 1
-            dirs: pipeline/out/e2e-moments pipeline/out/e2e-desktop pipeline/out/e2e-keyrestore pipeline/out/e2e-sync
+            dirs: pipeline/out/e2e-moments pipeline/out/e2e-desktop pipeline/out/e2e-keyrestore pipeline/out/e2e-sync pipeline/out/e2e-landscape
           - group: 2
             dirs: pipeline/out/e2e-digest pipeline/out/e2e-background pipeline/out/e2e-preload pipeline/out/e2e-endpage pipeline/out/e2e-swipe pipeline/out/e2e-recallfit
           - group: 3
@@ -192,6 +192,13 @@ jobs:
           npx vite preview --host 127.0.0.1 --port 4175 --strictPort &
           node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4175/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}process.exit(1)})()"
           node tests/e2e/desktop.mjs http://127.0.0.1:4175/core/ pipeline/out/e2e-desktop
+      - name: Querformat testen (Runde 68, Video-Reiter bei 852x393 und 844x390 mit Sicherheitsrand, Audio, Text, Abrufkarte, Endseite, Drehen ohne Neuaufbau des Players; WebKit und Chromium)
+        if: always() && matrix.group == 1
+        timeout-minutes: 10
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4296 --strictPort > /tmp/preview-4296.log 2>&1 &
+          node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4296/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}console.log('landscape: Vorschau-Server auf Port 4296 antwortet nach 30 s nicht');process.exit(1)})()" || { cat /tmp/preview-4296.log; exit 1; }
+          node tests/e2e/landscape.mjs http://127.0.0.1:4296/core/ pipeline/out/e2e-landscape
       - name: Schlüsselsicherung testen (3 Läufe je Browser, alle müssen grün sein)
         if: always() && matrix.group == 1
         timeout-minutes: 8
