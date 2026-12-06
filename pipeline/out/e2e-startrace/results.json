@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06T05:24:48.518Z",
+  "at": "2026-12-06T09:11:38.787Z",
   "runs": [
     {
       "browser": "webkit",
@@ -73,7 +73,7 @@
         "noYtNoErrors": true
       },
       "notes": {
-        "raceMs": 5320,
+        "raceMs": 5323,
         "raceLoads": [
           {
             "id": "srau0",
@@ -96,97 +96,89 @@
             "d": 30
           }
         ],
-        "raceLine": "race: start n=4 first ready srau1 after 5002 ms (pool), losers 3",
+        "raceLine": "race: start n=4 first ready srau1 after 4997 ms (pool), losers 3",
         "raceDiag": [
           "deck: pool load srau1 src=net",
           "deck: src net srau0",
-          "hedge: srau0 active rs=0 after 3001 ms, second element loads the same source, active load kept (unlocked 6/6)",
+          "hedge: srau0 active rs=0 after 3002 ms, second element loads the same source, active load kept (unlocked 6/6)",
           "deck: pool load srau7 src=net",
-          "load: srau1 pool ls=- fb=- md=5021 cp=5031 sk=- total=5031 conc=1 result=ready",
-          "race: start n=4 first ready srau1 after 5002 ms (pool), losers 3",
-          "deck: pool ready srau1 after 5032 ms host=stream.test",
+          "load: srau1 pool ls=- fb=- md=5022 cp=5032 sk=- total=5033 conc=1 result=ready",
+          "race: start n=4 first ready srau1 after 4997 ms (pool), losers 3",
+          "deck: pool ready srau1 after 5034 ms host=stream.test",
           "deck: ready first srau1:0 over srau0:0 (rescue)",
-          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=2108 conc=3 result=dropped",
+          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=2085 conc=3 result=dropped",
           "hedge: released srau0 (moment changed)",
           "deck: swap srau1 ready=true pool=0",
           "deck: pool load srau3 src=net",
-          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5112 conc=2 result=dropped",
-          "start: srau1:0 first sound 5231 ms after tab open (yt api waited 0 ms)",
-          "load: srau3 pool ls=- fb=- md=- cp=- sk=- total=1 conc=2 result=lost",
+          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5093 conc=2 result=dropped",
+          "start: srau1:0 first sound 5246 ms after tab open (yt api waited 0 ms)",
+          "load: srau3 pool ls=- fb=- md=- cp=- sk=- total=2 conc=2 result=lost",
           "deck: pool load srau0 src=net"
         ],
-        "raceThirdMs": 8336,
-        "thirdOpenedAfterMs": 3022,
+        "raceThirdMs": 8387,
+        "thirdOpenedAfterMs": 3014,
         "thirdDiag": [
           "deck: pool fill deferred (active not playing)",
           "deck: pool load srau1 src=net",
           "deck: pool fill 1/5 (local 0, net 1)",
           "deck: src net srau0",
-          "hedge: srau0 active rs=0 after 3002 ms, second element loads the same source, active load kept (unlocked 6/6)",
+          "hedge: srau0 active rs=0 after 3004 ms, second element loads the same source, active load kept (unlocked 6/6)",
           "deck: pool load srau7 src=net",
           "deck: pool fill 2/5 (local 0, net 2)",
           "deck: pool slow srau1 8000 ms rs=0 meta=false",
-          "load: srau7 pool ls=- fb=- md=5021 cp=5032 sk=- total=5033 conc=4 result=ready",
-          "race: start n=4 first ready srau7 after 8054 ms (pool), losers 3",
-          "deck: pool ready srau7 after 5033 ms host=stream.test",
+          "load: srau7 pool ls=- fb=- md=5022 cp=5031 sk=- total=5032 conc=4 result=ready",
+          "race: start n=4 first ready srau7 after 8046 ms (pool), losers 3",
+          "deck: pool ready srau7 after 5032 ms host=stream.test",
           "deck: pool load srau3 src=net",
           "deck: pool fill 3/5 (local 0, net 3)",
-          "load: srau3 pool ls=- fb=- md=51 cp=62 sk=- total=62 conc=4 result=ready",
-          "deck: pool ready srau3 after 62 ms host=stream.test",
-          "deck: pool load srau9 src=net",
-          "deck: pool fill 4/5 (local 0, net 4)",
           "deck: ready first srau7:0 over srau0:0 (rescue)",
-          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=5117 conc=3 result=dropped",
+          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=5103 conc=3 result=dropped",
           "hedge: released srau0 (moment changed)",
-          "deck: swap srau7 ready=true pool=1",
-          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=8124 conc=2 result=lost",
+          "deck: swap srau7 ready=true pool=0",
+          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=8111 conc=2 result=lost",
           "deck: pool load srau0 src=net",
-          "deck: pool fill 4/5 (local 0, net 4)"
+          "deck: pool fill 3/5 (local 0, net 3)",
+          "load: srau3 pool ls=- fb=- md=51 cp=66 sk=- total=66 conc=4 result=ready",
+          "deck: pool ready srau3 after 66 ms host=stream.test"
         ],
         "thirdLoads": [
           {
             "id": "srau0",
             "off": 0,
             "d": 12000,
-            "at": 417
+            "at": 491
           },
           {
             "id": "srau1",
             "off": 1,
             "d": 12000,
-            "at": 387
+            "at": 455
           },
           {
             "id": "srau7",
             "off": 2,
             "d": 5000,
-            "at": 3439
+            "at": 3505
           },
           {
             "id": "srau3",
             "off": 3,
             "d": 30,
-            "at": 8471
-          },
-          {
-            "id": "srau9",
-            "off": 4,
-            "d": 30,
-            "at": 8534
+            "at": 8538
           }
         ],
-        "hedgeMs": 5234,
+        "hedgeMs": 5315,
         "hedgeDiag": [
           "deck: src net srau0",
           "hedge: srau0 active rs=0 after 3001 ms, second element loads the same source, active load kept (unlocked 6/6)",
-          "load: srau0 hedge ls=- fb=- md=2022 cp=2032 sk=- total=2033 conc=3 result=ready",
+          "load: srau0 hedge ls=- fb=- md=2022 cp=2031 sk=- total=2032 conc=3 result=ready",
           "race: start n=4 first ready srau0 after 5035 ms (hedge), losers 3",
-          "hedge: won srau0 after 2033 ms, active rs=0 released",
+          "hedge: won srau0 after 2032 ms, active rs=0 released",
           "deck: swap srau0 ready=true pool=0",
-          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5038 conc=2 result=lost"
+          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5039 conc=2 result=lost"
         ],
-        "syncPutAfterMs": 20003,
-        "syncLeftPutMs": 25,
+        "syncPutAfterMs": 20005,
+        "syncLeftPutMs": 35,
         "noYtRequests": [],
         "noYtDom": {
           "iframes": 0,
@@ -268,7 +260,7 @@
         "noYtNoErrors": true
       },
       "notes": {
-        "raceMs": 5175,
+        "raceMs": 5183,
         "raceLoads": [
           {
             "id": "srau0",
@@ -291,46 +283,46 @@
             "d": 30
           }
         ],
-        "raceLine": "race: start n=4 first ready srau1 after 5019 ms (pool), losers 3",
+        "raceLine": "race: start n=4 first ready srau1 after 5020 ms (pool), losers 3",
         "raceDiag": [
           "deck: pool load srau1 src=net",
           "deck: src net srau0",
           "hedge: srau0 active rs=0 after 3001 ms, second element loads the same source, active load kept (unlocked 6/6)",
           "deck: pool load srau7 src=net",
           "load: srau1 pool ls=- fb=- md=5023 cp=5033 sk=- total=5033 conc=1 result=ready",
-          "race: start n=4 first ready srau1 after 5019 ms (pool), losers 3",
+          "race: start n=4 first ready srau1 after 5020 ms (pool), losers 3",
           "deck: pool ready srau1 after 5033 ms host=stream.test",
           "deck: ready first srau1:0 over srau0:0 (rescue)",
-          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=2089 conc=3 result=dropped",
+          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=2090 conc=3 result=dropped",
           "hedge: released srau0 (moment changed)",
           "deck: swap srau1 ready=true pool=0",
           "deck: pool load srau3 src=net",
-          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5090 conc=2 result=dropped",
-          "start: srau1:0 first sound 5121 ms after tab open (yt api waited 0 ms)",
+          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5091 conc=2 result=dropped",
+          "start: srau1:0 first sound 5126 ms after tab open (yt api waited 0 ms)",
           "load: srau3 pool ls=- fb=- md=- cp=- sk=- total=1 conc=2 result=lost",
           "deck: pool load srau0 src=net"
         ],
-        "raceThirdMs": 8189,
-        "thirdOpenedAfterMs": 3042,
+        "raceThirdMs": 8186,
+        "thirdOpenedAfterMs": 3046,
         "thirdDiag": [
           "deck: pool fill deferred (active not playing)",
           "deck: pool load srau1 src=net",
           "deck: pool fill 1/5 (local 0, net 1)",
           "deck: src net srau0",
-          "hedge: srau0 active rs=0 after 3001 ms, second element loads the same source, active load kept (unlocked 6/6)",
+          "hedge: srau0 active rs=0 after 3005 ms, second element loads the same source, active load kept (unlocked 6/6)",
           "deck: pool load srau7 src=net",
           "deck: pool fill 2/5 (local 0, net 2)",
           "deck: pool slow srau1 8000 ms rs=0 meta=false",
           "load: srau7 pool ls=- fb=- md=5020 cp=5030 sk=- total=5030 conc=4 result=ready",
-          "race: start n=4 first ready srau7 after 8072 ms (pool), losers 3",
+          "race: start n=4 first ready srau7 after 8076 ms (pool), losers 3",
           "deck: pool ready srau7 after 5030 ms host=stream.test",
           "deck: pool load srau3 src=net",
           "deck: pool fill 3/5 (local 0, net 3)",
           "deck: ready first srau7:0 over srau0:0 (rescue)",
-          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=5091 conc=3 result=dropped",
+          "load: srau0 hedge ls=- fb=- md=- cp=- sk=- total=5083 conc=3 result=dropped",
           "hedge: released srau0 (moment changed)",
           "deck: swap srau7 ready=true pool=0",
-          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=8094 conc=2 result=lost",
+          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=8090 conc=2 result=lost",
           "deck: pool load srau0 src=net",
           "deck: pool fill 3/5 (local 0, net 3)"
         ],
@@ -339,39 +331,39 @@
             "id": "srau0",
             "off": 0,
             "d": 12000,
-            "at": 158
+            "at": 185
           },
           {
             "id": "srau1",
             "off": 1,
             "d": 12000,
-            "at": 148
+            "at": 172
           },
           {
             "id": "srau7",
             "off": 2,
             "d": 5000,
-            "at": 3200
+            "at": 3231
           },
           {
             "id": "srau3",
             "off": 3,
             "d": 30,
-            "at": 8231
+            "at": 8262
           }
         ],
-        "hedgeMs": 5111,
+        "hedgeMs": 5134,
         "hedgeDiag": [
           "deck: src net srau0",
-          "hedge: srau0 active rs=0 after 3005 ms, second element loads the same source, active load kept (unlocked 6/6)",
-          "load: srau0 hedge ls=- fb=- md=2021 cp=2031 sk=- total=2031 conc=3 result=ready",
-          "race: start n=4 first ready srau0 after 5037 ms (hedge), losers 3",
+          "hedge: srau0 active rs=0 after 3008 ms, second element loads the same source, active load kept (unlocked 6/6)",
+          "load: srau0 hedge ls=- fb=- md=2021 cp=2030 sk=- total=2031 conc=3 result=ready",
+          "race: start n=4 first ready srau0 after 5039 ms (hedge), losers 3",
           "hedge: won srau0 after 2031 ms, active rs=0 released",
           "deck: swap srau0 ready=true pool=0",
-          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5038 conc=2 result=lost"
+          "load: srau0 active ls=- fb=- md=- cp=- sk=- total=5041 conc=2 result=lost"
         ],
-        "syncPutAfterMs": 19996,
-        "syncLeftPutMs": 7,
+        "syncPutAfterMs": 20000,
+        "syncLeftPutMs": 13,
         "noYtRequests": [],
         "noYtDom": {
           "iframes": 0,
