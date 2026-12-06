@@ -9,11 +9,11 @@ describe('textfit: Leerzeichen nach Doppelpunkt im arabischen Text (Runde 53)', 
     expect(cleanText('قال؛فعل ذلك')).toBe('قال؛ فعل ذلك');
   });
   it('gilt auch innerhalb von { } Versklammern, ohne den Wortlaut zu ändern', () => {
-    expect(cleanText('قال:{وَالْعَصْرِ:إِنَّ}')).toBe('قال: {وَالْعَصْرِ: إِنَّ}');
+    expect(cleanText('قال:{الْكِتَابِ:جَدِيدٌ}')).toBe('قال: {الْكِتَابِ: جَدِيدٌ}');
   });
   it('Runde 53b: Zeichen davor (Buchstabe, Harakat, schließende Klammer, Anführungszeichen) und danach (Buchstabe oder {)', () => {
     expect(cleanText('قال:{')).toBe('قال: {');
-    expect(cleanText('الْعَصْرِ:إِنَّ')).toBe('الْعَصْرِ: إِنَّ');
+    expect(cleanText('الْكِتَابِ:جَدِيدٌ')).toBe('الْكِتَابِ: جَدِيدٌ');
     expect(cleanText('(قال):قد')).toBe('(قال): قد');
     expect(cleanText('[قال]:قد')).toBe('[قال]: قد');
     expect(cleanText('{قال}:قد')).toBe('{قال}: قد');
