@@ -333,6 +333,26 @@ describe('Zusammenführen: feste Fälle, in beide Richtungen', () => {
     expect(m.state.momentLog.every((e) => e.day === '2026-02-01' || e.day === '2026-01-01')).toBe(true);
     expect(m.state.momentLog.filter((e) => e.day === '2026-02-01').length).toBe(2000);
   });
+  it('Feld read im Protokoll (Runde 67): übersteht Zusammenführen in beide Richtungen, Kürzung und Speichern', () => {
+    const a = { ...log('t1', '2026-10-24', false, 5), read: true as const };
+    const b = log('t1', '2026-10-24', false, 9);
+    const c = log('t2', '2026-10-24', false, 3);
+    for (const [x, y] of [[a, b], [b, a]]) {
+      const m = mergeDocs(doc({ momentLog: [x, c] }), doc({ momentLog: [y] }));
+      expect(m.state.momentLog.find((e) => e.id === 't1')).toEqual({ id: 't1', day: '2026-10-24', ended: false, watched: 9, read: true });
+      expect(m.state.momentLog.find((e) => e.id === 't2')).toEqual(c);
+      expect('read' in m.state.momentLog.find((e) => e.id === 't2')!).toBe(false);
+    }
+    // Kürzung auf LOG_MAX: ein Eintrag mit read im behaltenen Teil behält das Feld
+    const big = Array.from({ length: 2999 }, (_, i) => log(`m${String(i).padStart(5, '0')}`, '2026-01-01', false, 1));
+    const keep = { ...log('keep', '2026-02-01', false, 1), read: true as const };
+    const cut = mergeDocs(doc({ momentLog: [...big, keep, { ...log('x', '2026-03-01', false, 1) }] }), emptyDoc());
+    expect(cut.state.momentLog.length).toBe(LOG_MAX);
+    expect(cut.state.momentLog.find((e) => e.id === 'keep')?.read).toBe(true);
+    // Speichern: Zustand zu Dokument und zurück
+    const st = { ...emptyState(), momentLog: [a, c] };
+    expect(applyDoc(emptyState(), toDoc(st)).momentLog.find((e) => e.id === 't1')?.read).toBe(true);
+  });
   it('mit dem leeren Dokument ändert sich nichts', () => {
     for (const c of CASES) same(mergeDocs(c.a, emptyDoc()), mergeDocs(c.a, c.a));
   });

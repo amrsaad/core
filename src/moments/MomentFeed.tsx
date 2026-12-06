@@ -34,7 +34,7 @@ import { addSample } from './latency';
 import { captionLines, captionsShown, hasCues } from './captions';
 import { CueClock, cueIndexAt } from './cueClock';
 import { countGotIt, countSeen, todayLine } from './today';
-import { answer, lastReadDay, pickRecall, RECALL_EVERY, recallQuiet, skipCard, type Recent } from './recall';
+import { answer, lastReadDay, pickRecall, ReadClock, readMinMs, recallQuiet, skipCard, wordCount } from './recall';
 import { RecallCard, RecallTag, RecallTextPeek, type RecallCtl } from './RecallCard';
 import { gateBack, gateLeave, gateShown, newGate, type Gate } from './recallgate';
 import { canShowRecall, type QueueEntry } from './recallqueue';
@@ -358,7 +358,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Paare aufeinanderfolgender Momente dieser Sitzung, die schon gezählt sind (mixClump) */
   const pairsSeen = useRef(new Set<string>());
   const counted = useRef(new Set<string>());
-  const recent = useRef<Recent[]>([]);
+  /** Zeit im Vordergrund, die der aktuelle Text offen war (Runde 67, recall.ts ReadClock): Hintergrund, Karte, Blatt und Einstellungen zählen nicht */
+  const readClk = useRef(new ReadClock());
   const forYouTimer = useRef(0);
   const feedMs = useRef(0);
   const dragEl = useRef<HTMLDivElement>(null);
@@ -1333,7 +1334,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     }
   }, []);
 
-  const log = (m: Moment, patch: { ended?: boolean; feedback?: Feedback }) =>
+  const log = (m: Moment, patch: { ended?: boolean; feedback?: Feedback; read?: true }) =>
     update((s) => {
       const watched = Math.round((Date.now() - since.current) / 1000);
       const entries = [...s.momentLog];
@@ -1444,6 +1445,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const closeRecall = () => {
     postponeOpen();
     recallRef.current = false;
+    readTick();
     recallAnswered.current = false;
     recallEntry.current = null;
     setRecall(null);
@@ -1698,14 +1700,25 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
   /** Darf jetzt eine Abrufkarte erscheinen? Feed-Reiter offen, Seite sichtbar, kein Blatt, keine Übersicht (Pfeiler 19) */
   const recallCtx = () => ({ active: activeRef.current, visible: !isBackground(document.visibilityState), note: !!noteRef.current, sheet: !!(deskRef.current?.help || deskRef.current?.sheet) });
+  /** Jüngster Lesetag vor heute (A4, Runde 67), nie heute. null: kein Datum auf der Karte. */
+  const readDayOf = (id: string) => lastReadDay(stateRef.current.momentLog, id, dayKey(clockNow()));
+  /** Kann der aktuelle Text jetzt gelesen werden: Text-Reiter, Feed offen, Seite sichtbar, keine Karte, kein Blatt */
+  const readRunning = () => textRef.current && activeRef.current && !isBackground(document.visibilityState) && !recallRef.current && !forYouRef.current && !noteRef.current;
+  const readTick = () => readClk.current.set(textRef.current ? queue.current[idxRef.current]?.id ?? null : null, readRunning(), Date.now());
+  useEffect(() => {
+    const t = window.setInterval(readTick, 250);
+    return () => window.clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const openRecall = (e: QueueEntry) => {
     const rm = findMoment(e.id);
     if (!rm) return false;
     recallRef.current = true;
+    readTick();
     recallAnswered.current = false;
     recallEntry.current = e;
     current().player?.pauseVideo();
-    setRecall({ m: rm, review: e.review, read: lastReadDay(stateRef.current.momentLog, stateRef.current.momentSeen, rm.id, (ms) => dayKey(new Date(ms))) });
+    setRecall({ m: rm, review: e.review, read: readDayOf(rm.id) });
     return true;
   };
   /**
@@ -1714,7 +1727,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    */
   const stepRecall = (pick: { id: string; review: boolean } | null) => {
     if (!pick || !canShowRecall(recallCtx()) || !findMoment(pick.id)) return;
-    diag.current.push(`recall: shown ${pick.id} after ${gate.current.played} played`);
+    diag.current.push(`recall: shown ${pick.id} after ${gate.current.played} played (${pick.review ? 'review' : 'first'}, read ${readDayOf(pick.id) ?? 'none'})`);
     gate.current = gateShown(gate.current);
     openRecall({ id: pick.id, review: pick.review, dueAt: clockNow().getTime() });
   };
@@ -1795,18 +1808,21 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       setLoading(false);
       // Für die Abrufkarte: geschauter Anteil des verlassenen Moments (Video: Position, Text: Ende erreicht)
       let recallNow: { id: string; review: boolean } | null = null;
+      // Text im Vordergrund lange genug offen (A2): Wortzahl des angezeigten Textes mal 125 ms, 4 bis 20 s
+      let readOk = false;
+      if (prevM && textRef.current) {
+        const t0 = Date.now();
+        readClk.current.set(prevM.id, readRunning(), t0);
+        const full = cleanText(momentText(prevM));
+        const shown = phoneRef.current && !deskRef.current && isTakeaway(prevM) ? cleanText(takeawayParts(prevM, full).body) : full;
+        readOk = readClk.current.ms(prevM.id, t0) >= readMinMs(wordCount(shown));
+      }
       if (next > prev && isBackground(document.visibilityState) && queue.current[next]) bgTouched.current.add(queue.current[next].id);
       if (next > prev && prevM) {
         // Zählt nur ein Moment, der im Vordergrund gehört wurde (Seite nie verdeckt): Video und Audio mit mindestens PLAYED_MIN_MS Spielzeit,
-        // Text, wenn das Textende erreicht wurde (wie die bestehende Regel für "gesehen")
-        const heard = !counted.current.has(prevM.id) && !bgTouched.current.has(prevM.id) && (textRef.current ? textSeen.current === prev : played.current.enough(prevM.id));
-        if (heard) {
-          counted.current.add(prevM.id);
-          const len = prevM.end - prevM.start;
-          const pos = (current().player?.getCurrentTime?.() ?? prevM.start) - prevM.start;
-          const watched = endedAt.current === prev ? 1 : textRef.current ? (textSeen.current === prev ? 1 : 0) : Math.max(0, Math.min(1, pos / len));
-          recent.current = [...recent.current, { id: prevM.id, watched }].slice(-RECALL_EVERY);
-        }
+        // Text nur, wenn er gelesen wurde (readOk: im Vordergrund mindestens readMinMs offen, Runde 67). Überflogene Texte zählen nicht.
+        const heard = !counted.current.has(prevM.id) && !bgTouched.current.has(prevM.id) && (textRef.current ? readOk : played.current.enough(prevM.id));
+        if (heard) counted.current.add(prevM.id);
         const g = gateLeave(gate.current, heard);
         gate.current = g.gate;
         if (g.held && !recallQuiet(rateRef.current, Date.now() - sessionT0.current)) {
@@ -1815,10 +1831,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         }
         if (g.due && !recallQuiet(rateRef.current, Date.now() - sessionT0.current)) {
           const s0 = stateRef.current;
-          recallNow = pickRecall(s0.recall ?? {}, recent.current, clockNow().getTime(), (id) => !s0.momentRejected?.[id] && !!findMoment(id)?.recall);
+          // Erste Karten nur zu Momenten vom Vortag oder früher (A1, Runde 67), nie von eben
+          recallNow = pickRecall(s0.recall ?? {}, s0.momentLog, clockNow().getTime(), dayKey(clockNow()), (id) => {
+            const fm = s0.momentRejected?.[id] ? undefined : findMoment(id);
+            return fm?.recall ? { text: formOf(fm) === 'text', len: fm.end - fm.start } : null;
+          });
         }
       }
-      if (prevM && endedAt.current !== prev) log(prevM, {});
+      if (prevM && endedAt.current !== prev) log(prevM, readOk ? { read: true } : {});
       current().player?.pauseVideo();
       idxRef.current = next;
       if (msOnRef.current) setMeta(queue.current[next]);
@@ -3860,6 +3880,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
   // Seite verlassen oder zurück (Entscheidung 13). Eigene Streams spielen weiter, YouTube und Text halten an.
   visRef.current = (vis) => {
+    readTick();
     if (!active) return;
     const m = queue.current[idxRef.current];
     if (!m) return;

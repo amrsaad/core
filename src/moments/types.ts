@@ -85,6 +85,8 @@ export interface MomentLogEntry {
   ended: boolean;
   /** Sekunden bis zum Weiterwischen */
   watched: number;
+  /** Text: im Vordergrund mindestens readMinMs offen (Runde 67). Nur dann gilt ein Text für die Abrufkarte als gelesen. */
+  read?: true;
   feedback?: Feedback;
 }
 

@@ -248,6 +248,7 @@ export function mergeLog(a: MomentLogEntry[], b: MomentLogEntry[]): MomentLogEnt
     const out: MomentLogEntry = { id: e.id, day: e.day, ended: x.ended || e.ended, watched: Math.max(x.watched, e.watched) };
     const fb = maxStr(x.feedback, e.feedback);
     if (fb !== undefined) out.feedback = fb as MomentLogEntry['feedback'];
+    if (x.read || e.read) out.read = true;
     m.set(k, out);
   }
   return [...m.values()].sort((p, q) => cmp(p.day, q.day) || cmp(p.id, q.id)).slice(-LOG_MAX);

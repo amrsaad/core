@@ -1,7 +1,8 @@
 /**
  * Abrufkarte (Bauliste Runde 1, Punkt 5, Fundament R7, R8, R9, R10, R22), neu am 27.10.2026 (Max):
- * Multiple Choice aus dem Feld recall des Moments. Runde 34: eine Karte nach je 10 im Vordergrund gespielten Momenten, Kandidat aus den
- * letzten 10 gespielten mit mindestens 80 % geschaut und mit Feld recall. Moment ohne recall bekommt nie eine Karte.
+ * Multiple Choice aus dem Feld recall des Moments. Runde 34: eine Karte nach je 10 im Vordergrund gespielten Momenten.
+ * Runde 67: eine erste Karte kommt nie am Tag, an dem der Moment gelesen, gehört oder gesehen wurde, frühestens am Folgetag, aus dem momentLog
+ * der letzten 7 Tage. Ein Text gilt nur als gelesen, wenn er lange genug im Vordergrund offen war (readMinMs). Moment ohne recall bekommt nie eine Karte.
  * Wiedervorlage: Fehler nach 2 Tagen, Treffer nach 7 Tagen, zweiter Treffer in Folge nach 21 Tagen, dritter beendet.
  * Wischen überspringt ohne Wertung, die Karte kommt dann frühestens 24 Stunden später wieder (skipCard), die Lernstufe bleibt. Keine Punkte, keine Streaks.
  * Reine Funktionen, gleiche Regeln für ios/Core.
@@ -33,10 +34,76 @@ export interface RecallItem {
 
 export type RecallState = Record<string, RecallItem>;
 
-export interface Recent {
+/** Eintrag des momentLog, soweit die Abrufkarte ihn braucht */
+export interface LogLike {
   id: string;
-  /** geschauter Anteil 0 bis 1 */
+  day: string;
+  ended: boolean;
+  /** Sekunden bis zum Weiterwischen */
   watched: number;
+  /** Text im Vordergrund lange genug offen (readMinMs). Alte Einträge haben das Feld nicht. */
+  read?: boolean;
+}
+
+/** Erste Karten nur zu Momenten der letzten 7 Tage (vor heute) */
+export const FRESH_MAX_DAYS = 7;
+/** Lesezeit je Wort, Untergrenze und Obergrenze (ms): ein Text zählt als gelesen, wenn er so lange im Vordergrund offen war */
+export const READ_MS_PER_WORD = 125;
+export const READ_MIN_FLOOR_MS = 4000;
+export const READ_MIN_CEIL_MS = 20_000;
+
+/** Wörter eines angezeigten Textes (durch Leerraum getrennt) */
+export const wordCount = (text: string): number => (text.trim() ? text.trim().split(/\s+/).length : 0);
+
+/** Mindestzeit im Vordergrund, damit ein Text als gelesen gilt: Wortzahl mal 125 ms, mindestens 4000, höchstens 20000 */
+export const readMinMs = (words: number): number => Math.min(READ_MIN_CEIL_MS, Math.max(READ_MIN_FLOOR_MS, Math.round(Math.max(0, words) * READ_MS_PER_WORD)));
+
+/**
+ * Zeit, die ein Text im Vordergrund offen war. set() meldet für den aktuellen Moment, ob er gerade gelesen werden kann
+ * (Reiter Text, Feed offen, Seite sichtbar, keine Karte, kein Blatt). Hintergrund und Pausen zählen nicht. Ein anderer Moment beginnt bei null.
+ */
+export class ReadClock {
+  private id: string | null = null;
+  private acc = 0;
+  private since: number | null = null;
+  set(id: string | null, running: boolean, now: number) {
+    if (id !== this.id) {
+      this.id = id;
+      this.acc = 0;
+      this.since = null;
+    }
+    if (id === null) return;
+    if (running && this.since === null) this.since = now;
+    else if (!running && this.since !== null) {
+      this.acc += Math.max(0, now - this.since);
+      this.since = null;
+    }
+  }
+  ms(id: string, now: number): number {
+    if (id !== this.id) return 0;
+    return this.acc + (this.since !== null ? Math.max(0, now - this.since) : 0);
+  }
+}
+
+/** Datum YYYY-MM-DD um n Tage verschoben (Kalenderrechnung, ohne Zeitzone) */
+export function shiftDay(day: string, n: number): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+  if (!m) return day;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + n));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Was die Abrufkarte über einen Moment wissen muss. null = nicht verfügbar (abgelehnt, nicht im Pool, im Fokus ausgeschlossen, kein recall). */
+export interface RecallInfo {
+  text: boolean;
+  /** Länge des Ausschnitts in Sekunden (Video, Audio) */
+  len: number;
+}
+
+/** Gilt der Logeintrag als wirklich gelesen, gehört oder gesehen? Text nur mit read, Video und Audio ab 80 % (Ende erreicht oder Sekunden mindestens 0,8 mal Länge). */
+export function isReadEntry(e: LogLike, info: RecallInfo): boolean {
+  if (info.text) return e.read === true;
+  return e.ended || (info.len > 0 && e.watched >= MIN_WATCHED * info.len);
 }
 
 /** Tempo 2x (Issue 26, Entscheidung 34): in den ersten 5 Minuten der Sitzung keine Abrufkarte */
@@ -48,19 +115,28 @@ export const recallQuiet = (rate: number, sessionMs: number): boolean => rate >=
 export const cardDue = (playedSinceCard: number) => playedSinceCard >= RECALL_EVERY;
 
 /**
- * Welcher Moment wird abgefragt. Zuerst eine fällige Wiedervorlage, sonst der zuletzt gesehene
- * der letzten 10 gespielten mit mindestens 80 % geschaut, der noch nie abgefragt wurde. null = keine Karte.
+ * Welcher Moment wird abgefragt. Zuerst eine fällige Wiedervorlage, sonst eine erste Karte aus dem momentLog: Tag vor heute (nie derselbe Kalendertag),
+ * höchstens FRESH_MAX_DAYS alt, wirklich gelesen (isReadEntry), noch nie abgefragt, verfügbar. Jüngster Tag zuerst, am Tag der zuletzt geloggte.
+ * Ein Moment, der heute noch einmal gelesen wurde, wartet bis morgen. today ist der lokale Kalendertag. null = keine Karte.
  */
-export function pickRecall(recall: RecallState, recent: Recent[], now: number, available: (id: string) => boolean): { id: string; review: boolean } | null {
+export function pickRecall(recall: RecallState, log: readonly LogLike[], now: number, today: string, info: (id: string) => RecallInfo | null): { id: string; review: boolean } | null {
   const due = Object.values(recall)
-    .filter((x) => x.due !== null && x.due <= now && available(x.id))
+    .filter((x) => x.due !== null && x.due <= now && info(x.id))
     .sort((a, b) => (a.due ?? 0) - (b.due ?? 0))[0];
   if (due) return { id: due.id, review: due.results.length > 0 };
-  const fresh = recent
-    .slice(-RECALL_EVERY)
-    .reverse()
-    .find((r) => r.watched >= MIN_WATCHED && !recall[r.id] && available(r.id));
-  return fresh ? { id: fresh.id, review: false } : null;
+  const oldest = shiftDay(today, -FRESH_MAX_DAYS);
+  const readToday = new Set<string>();
+  const cands: { id: string; day: string; i: number }[] = [];
+  for (let i = 0; i < log.length; i++) {
+    const e = log[i];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.day) || recall[e.id]) continue;
+    const meta = info(e.id);
+    if (!meta || !isReadEntry(e, meta)) continue;
+    if (e.day >= today) readToday.add(e.id);
+    else if (e.day >= oldest) cands.push({ id: e.id, day: e.day, i });
+  }
+  const best = cands.filter((c) => !readToday.has(c.id)).sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : b.i - a.i))[0];
+  return best ? { id: best.id, review: false } : null;
 }
 
 /**
@@ -109,13 +185,11 @@ export const isKnown = (recall: RecallState, id: string) => !!recall[id]?.result
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** Tag (YYYY-MM-DD), an dem der Moment zuletzt gelesen oder gesehen wurde: jüngster momentLog-Eintrag mit Wiedergabe, sonst momentSeen. null = unbekannt. */
-export function lastReadDay(log: { id: string; day: string; ended: boolean; watched: number }[], seen: Record<string, number> | undefined, id: string, dayOf: (ms: number) => string): string | null {
+/** Jüngster Tag (YYYY-MM-DD) vor heute, an dem der Moment gelesen, gehört oder gesehen wurde (momentLog mit Wiedergabe). null = keiner, dann entfällt das Datum. Nie heute. */
+export function lastReadDay(log: readonly LogLike[], id: string, today: string): string | null {
   let best: string | null = null;
-  for (const e of log) if (e.id === id && (e.watched > 0 || e.ended) && /^\d{4}-\d{2}-\d{2}$/.test(e.day) && (best === null || e.day > best)) best = e.day;
-  if (best) return best;
-  const at = seen?.[id];
-  return typeof at === 'number' && at > 0 ? dayOf(at) : null;
+  for (const e of log) if (e.id === id && (e.watched > 0 || e.ended || e.read) && /^\d{4}-\d{2}-\d{2}$/.test(e.day) && e.day < today && (best === null || e.day > best)) best = e.day;
+  return best;
 }
 
 /** "12 Nov" aus YYYY-MM-DD, sonst null */
@@ -126,7 +200,7 @@ export function formatReadDay(day: string | null | undefined): string | null {
   return mon ? `${Number(m[2])} ${mon}` : null;
 }
 
-/** Kennzeichnungszeile oben auf der Abrufkarte: "Recall · read 12 Nov", bei Wiederholung "Recall again · read 12 Nov", ohne Datum nur "Recall" */
+/** Kennzeile oben auf der Abrufkarte, die einzige Beschriftung: "Recall · read 12 Nov", bei Wiederholung "Recall again · read 12 Nov", ohne Datum nur "Recall" */
 export function recallTag(review: boolean, day: string | null | undefined): string {
   const head = review ? 'Recall again' : 'Recall';
   const d = formatReadDay(day);

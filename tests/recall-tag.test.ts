@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatReadDay, lastReadDay, recallTag } from '../src/moments/recall';
 
-const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
-
 describe('Kennzeichnungszeile der Abrufkarte', () => {
   it('Datum kurz formatiert, ohne führende Null', () => {
     expect(formatReadDay('2026-11-12')).toBe('12 Nov');
@@ -20,15 +18,19 @@ describe('Kennzeichnungszeile der Abrufkarte', () => {
     expect(recallTag(false, null)).toBe('Recall');
     expect(recallTag(true, undefined)).toBe('Recall again');
   });
-  it('lastReadDay nimmt den jüngsten Logeintrag mit Wiedergabe, sonst momentSeen, sonst null', () => {
+  it('lastReadDay nimmt den jüngsten Logeintrag mit Wiedergabe vor heute, nie heute, sonst null', () => {
     const log = [
       { id: 'a', day: '2026-11-03', ended: true, watched: 20 },
       { id: 'a', day: '2026-11-10', ended: false, watched: 5 },
       { id: 'a', day: '2026-11-12', ended: false, watched: 0 },
+      { id: 'a', day: '2026-11-16', ended: true, watched: 9 },
       { id: 'b', day: '2026-11-15', ended: true, watched: 9 },
+      { id: 'r', day: '2026-11-09', ended: false, watched: 0, read: true as const },
     ];
-    expect(lastReadDay(log, {}, 'a', dayOf)).toBe('2026-11-10');
-    expect(lastReadDay(log, { c: Date.UTC(2026, 10, 7, 12) }, 'c', dayOf)).toBe('2026-11-07');
-    expect(lastReadDay(log, {}, 'c', dayOf)).toBeNull();
+    expect(lastReadDay(log, 'a', '2026-11-16')).toBe('2026-11-10');
+    expect(lastReadDay(log, 'a', '2026-11-17')).toBe('2026-11-16');
+    expect(lastReadDay(log, 'r', '2026-11-16')).toBe('2026-11-09');
+    expect(lastReadDay(log, 'a', '2026-11-03')).toBeNull();
+    expect(lastReadDay(log, 'c', '2026-11-16')).toBeNull();
   });
 });
