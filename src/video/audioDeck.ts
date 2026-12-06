@@ -4706,7 +4706,11 @@ export class AudioDeck {
       const to = this.clip;
       const moved = !!to && to.key !== c.key && !this.done;
       this.diag(`deck: stall switch ${moved ? 'ok' : 'failed'} ${c.id}${moved && to ? ` to ${to.id}` : ''}`);
-      if (moved) this.stallSwitchedHidden = true;
+      if (moved) {
+        this.stallSwitchedHidden = true;
+        this.stallHoldReleased = false;
+        this.stallHoldAt = 0;
+      }
       return;
     }
     if (now - p.at < BG_STUCK_MS || !this.onAdvance) return;

@@ -670,6 +670,38 @@ describe('Runde 65: kein Durchwechseln, wenn die Ausgabe steht', () => {
     expect(t.adv.map((x) => x.to)).toEqual(['b', 'c']);
   });
 
+  async function sixReady(t: T) {
+    const a = await boot(t);
+    t.deck.fill(ALL.slice(1, 7));
+    for (const id of ['b', 'c', 'd', 'e', 'f', 'g']) withSrc(t, id)[0]?.ready(10);
+    await adv(10);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    return a;
+  }
+
+  it('(H2 Schleife) interrupted dauerhaft, 6 bereite Clips: nach 130 s ein Wechsel, nach 250 s höchstens 2', async () => {
+    fakeAs('interrupted');
+    const t = setup();
+    await sixReady(t);
+    await adv(130_000);
+    const n130 = t.adv.length;
+    await adv(120_000);
+    const n250 = t.adv.length;
+    console.log(`H2 interrupted: Wechsel nach 130 s = ${n130}, nach 250 s = ${n250}`);
+    expect(n130).toBe(1);
+    expect(n250).toBeLessThanOrEqual(2);
+  });
+
+  it('(H2 Schleife) ohne audioSession, alle Elemente readyState 4 mit stehender Zeit: nach 250 s höchstens 3 Wechsel', async () => {
+    const t = setup();
+    await sixReady(t);
+    await adv(250_000);
+    console.log(`H2 n/a: Wechsel nach 250 s = ${t.adv.length}`);
+    expect(t.adv.length).toBeLessThanOrEqual(3);
+  });
+
   it('(3) Zustand steht in den Seitenzeilen, ohne Schnittstelle "n/a" und eine Zeile je Seitenstart', async () => {
     const t = setup();
     const a = await bootHidden(t);
