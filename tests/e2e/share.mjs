@@ -23,10 +23,12 @@ const base = (i, extra) => ({
 });
 const moments = [];
 for (let i = 0; i < 6; i++) moments.push(base(i, {}));
-for (let i = 6; i < 12; i++) moments.push(base(i, { audio: true, form: 'audio', hls: `https://stream.test/ep${i}.mp3`, url: `https://podcast.test/ep${i}` }));
+for (let i = 6; i < 12; i++) moments.push(base(i, { audio: true, form: 'audio', hls: `${url}e2e/clip.wav?ep=${i}`, url: `https://podcast.test/ep${i}` }));
 // Arabische Audio-Momente: Hook und Kontext arabisch, Sprache ar
-for (let i = 12; i < 18; i++) moments.push(base(i, { audio: true, form: 'audio', hls: `https://stream.test/ep${i}.mp3`, url: `https://podcast.test/ep${i}`, lang: 'ar', hook: `العين لا تنام ${i}`, context: `الجملة الأولى ${i}.\nالجملة الثانية ${i}.`, channel: `قناة ${i}`, videoTitle: `الحلقة ${i}` }));
+for (let i = 12; i < 18; i++) moments.push(base(i, { audio: true, form: 'audio', hls: `${url}e2e/clip.wav?ep=${i}`, url: `https://podcast.test/ep${i}`, lang: 'ar', hook: `العين لا تنام ${i}`, context: `الجملة الأولى ${i}.\nالجملة الثانية ${i}.`, channel: `قناة ${i}`, videoTitle: `الحلقة ${i}` }));
 for (let i = 18; i < 22; i++) moments.push(base(i, { form: 'text', videoId: `txt-${String(i).padStart(7, '0')}`, sourceUrl: `https://example.org/source/${i}`, excerpt: `Satz eins ${i}.\nSatz zwei ${i}.` }));
+// Reserve: weitere englische Audio-Momente, damit der Feed bei den vielen Blatt-Öffnungen und Sprüngen nie auf der Endseite steht
+for (let i = 30; i < 60; i++) moments.push(base(i, { audio: true, form: 'audio', hls: `${url}e2e/clip.wav?ep=${i}`, url: `https://podcast.test/ep${i}` }));
 // Runde 66: ein lateinisches Audio mit langer Überschrift und ein arabisches mit langer Überschrift (für die Zitatkarte). Alle Audio-Momente haben ein sk (kurzer Link).
 moments[6].hook = 'A long example hook that runs over many words so that the quote card has to wrap it over several lines and use the smaller type size on the card';
 moments[13].hook = 'هذا عنوان تجريبي طويل لاختبار عدد الأسطر على بطاقة الاقتباس وكيف يلتف النص على عدة أسطر في المساحة المتاحة';
@@ -150,6 +152,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
         if (m && (await waitFor(page, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 2500))) return m;
         await page.waitForTimeout(150);
       }
+      r.openShareNowFailed = await page.evaluate(() => ({ m: window.__core.moment()?.id ?? null, btn: !!document.querySelector('[data-testid=share]'), dis: document.querySelector('[data-testid=share]')?.disabled ?? null, sheet: !!document.querySelector('[data-testid=share-sheet]'), tab: document.querySelector('[data-testid=form-switch] [aria-pressed=true], [data-testid=form-switch] [aria-selected=true]')?.textContent ?? null, url: location.href, body: document.body.innerText.slice(0, 200) }));
+      await page.screenshot({ path: `${out}/${name}-openShareNow-failed.png` });
       return null;
     };
     // Share-Link-Zeile ohne navigator.share: fällt auf die Zwischenablage zurück
@@ -163,9 +167,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     const openShareFor = async (momentId) => {
       let mm = null;
       let reached = false;
-      for (let k = 0; k < 6 && !mm; k++) {
+      await waitFor(page, () => !document.querySelector('[data-testid=share-sheet]'), undefined, 4000); // Blatt vom vorigen Schritt ist zu
+      for (let k = 0; k < 10 && !mm; k++) {
         await page.evaluate((i) => window.__core.arrange([i]), momentId);
-        await page.evaluate(() => window.__core.next?.());
+        // Steht der Feed schon hinter dem Ende (Endseite), liegt der Moment nach arrange() bereits auf dem aktuellen Platz: dann kein next()
+        await page.evaluate((i) => { if (window.__core.moment()?.id !== i) window.__core.next?.(); }, momentId);
         reached = await waitFor(page, (i) => window.__core.moment()?.id === i, momentId, 4000);
         mm = await page.evaluate((id) => {
           const m = window.__core.moment();
@@ -179,6 +185,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
         // Öffnet das Blatt nicht (der Feed war schon weiter), noch einmal
         if (mm && !(await waitFor(page, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 2500))) mm = null;
       }
+      if (!mm) r.openShareForFailed = await page.evaluate((id) => ({ want: id, m: window.__core.moment()?.id ?? null, btn: !!document.querySelector('[data-testid=share]'), dis: document.querySelector('[data-testid=share]')?.disabled ?? null, sheet: !!document.querySelector('[data-testid=share-sheet]'), form: window.__core.moment()?.form ?? null, q: window.__core.queue().length, inQ: window.__core.queue().includes(id), seen: [].concat(window.__core.seen?.() ?? []).length, rej: JSON.stringify(window.__core.rejected?.() ?? null).slice(0, 300) }), momentId);
       return { mm, reached };
     };
 
@@ -286,15 +293,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     }
     // Ohne Dateien (canShare falsch): nur Text, drei Zeilen mit Überschrift davor
     await page.evaluate(() => { Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true }); window.__shared = null; });
-    const hookNow = (await openShareNow())?.hook;
+    const hookNow = (await openShareFor(idOf(15))).mm?.hook;
     await page.waitForSelector('[data-testid=share-sheet]');
     await page.click('[data-testid=share-system]');
     c.noFilesFallsBackToText = await waitFor(page, () => !!window.__shared, undefined, 5000);
     const sh = await page.evaluate((hook) => ({ files: window.__shared?.files?.length ?? 0, text: window.__shared?.text ?? '', hook }), hookNow);
     c.noFilesThreeLines = sh.files === 0 && sh.text.split('\n').length === 3 && sh.text.startsWith(`${sh.hook}\n`);
     // Abbruch durch den Nutzer (AbortError): keine Fehlermeldung, kein Kopieren
+    await waitFor(page, () => !document.querySelector('[data-testid=share-sheet]'), undefined, 4000); // Blatt vom vorigen Schritt ist zu, bevor das nächste geöffnet wird
     await page.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'share', { value: () => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' })), configurable: true }); });
-    await openShareNow();
+    await openShareFor(idOf(16));
     await page.waitForSelector('[data-testid=share-sheet]');
     await page.click('[data-testid=share-system]');
     await page.waitForTimeout(500);
