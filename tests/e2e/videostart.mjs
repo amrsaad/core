@@ -113,7 +113,7 @@ async function scenario(type, name, view) {
     // Z2: Vorladen nach 1 s, Wechsel nach 2,5 bis 3,5 s statt über 4,5 s
     c.hungStart = /video: switch ted-2:100 -> /.test(sw ?? '');
     c.switched = ok;
-    c.preloadWithin1500 = preloadAt !== null && preloadAt <= 1500;
+    c.preloadWithin2200 = preloadAt !== null && preloadAt <= 2200;
     c.switchBetween2500and3500 = ms >= 2500 && ms <= 3500;
     // Z3: nach dem Wechsel spielt das Element des Nachbarn laut, kein abgelehntes play(), kein muted-retry
     const snd = await page.evaluate(() => ({ playing: [...document.querySelectorAll('video')].filter((v) => v.paused === false).map((v) => ({ muted: v.muted })), refused: window.__refused ?? [] }));

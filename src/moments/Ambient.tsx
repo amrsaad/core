@@ -33,11 +33,24 @@ export function Ambient({ src }: { src: string }) {
   // ohne je zu erscheinen (Gerätediag 06.12.: drei Bilder und drei Zeichnungen im Moment des Reiterwechsels, 171 bis 230 ms). Wird sie sichtbar (Drehen, Fenstergrösse), zeichnet sie nach.
   const skipped = useRef(false);
   useEffect(() => {
-    const on = () => {
-      const cv = ref.current;
-      if (!skipped.current || !cv || getComputedStyle(cv).display === 'none') return;
+    const cv = ref.current;
+    const redraw = () => {
+      if (!skipped.current) return;
       skipped.current = false;
       setK((x) => x + 1);
+    };
+    // Runde 65 (H3): ResizeObserver auf der Fläche, gezeichnet wird, wenn die Grösse von 0 auf mehr als 0 geht. Ohne ResizeObserver bleibt der Weg über das resize-Ereignis.
+    if (cv && typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver((es) => {
+        const r = es[es.length - 1]?.contentRect;
+        if (r && r.width > 0 && r.height > 0) redraw();
+      });
+      ro.observe(cv);
+      return () => ro.disconnect();
+    }
+    const on = () => {
+      if (!skipped.current || !cv || getComputedStyle(cv).display === 'none') return;
+      redraw();
     };
     window.addEventListener('resize', on);
     return () => window.removeEventListener('resize', on);

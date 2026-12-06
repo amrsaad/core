@@ -765,7 +765,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    * nach einem Reiterwechsel noch in diesem Fenster. Spätere Player kommen bei der nächsten Geste dran (Elemente ohne Quelle).
    */
   const unlockVideoEls = () => {
-    if (form !== 'video' || activationAgeMs() > UNLOCK_GESTURE_MS) return;
+    if (form !== 'video' || !activeRef.current || activationAgeMs() > UNLOCK_GESTURE_MS) return;
     const t = Date.now();
     const rs: Promise<UnlockResult>[] = [];
     for (const sl of slots.current) {
