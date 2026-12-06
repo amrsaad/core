@@ -91,6 +91,13 @@ describe('Runde 65: Stream ohne erstes Bild, Vorladen nach 1 s und Wechsel nach 
     expect(neighborCall(act({ sinceMs: PRELOAD_EARLY_MS - 1, deadlineMs: PRELOAD_EARLY_MS }), nb())).toEqual({ call: 'defer' });
     expect(neighborCall(act({ sinceMs: PRELOAD_EARLY_MS, deadlineMs: PRELOAD_EARLY_MS }), nb())).toEqual({ call: 'start', why: 'deadline' });
   });
+  it('H1: im schwachen Netz kein Vorladen vor 3 s, im guten Netz ab 1 s', () => {
+    const w = (ms: number) => neighborCall(act({ sinceMs: ms, deadlineMs: PRELOAD_EARLY_MS, weak: true }), nb());
+    expect(w(PRELOAD_EARLY_MS)).toEqual({ call: 'defer' });
+    expect(w(SWITCH_MS - 1)).toEqual({ call: 'defer' });
+    expect(w(SWITCH_MS)).toEqual({ call: 'start', why: 'deadline' });
+    expect(neighborCall(act({ sinceMs: PRELOAD_EARLY_MS, deadlineMs: PRELOAD_EARLY_MS, weak: false }), nb())).toEqual({ call: 'start', why: 'deadline' });
+  });
   it('Stream: ein Moment, der schon ein Bild hatte, bekommt die frühe Frist nicht (kein Nachbar-Ladevorgang mitten im Spiel)', () => {
     expect(neighborCall(act({ sinceMs: 1500, deadlineMs: PRELOAD_EARLY_MS, playedBefore: true, playing: true, playingMs: 100, rs: 3, ahead: 1 }), nb())).toEqual({ call: 'defer' });
   });

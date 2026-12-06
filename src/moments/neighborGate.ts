@@ -231,7 +231,9 @@ export function neighborCall(a: ActiveObs, n: NeighborObs): NeighborCall {
   if (n.started) return { call: 'keep' };
   if (a.userPaused) return { call: 'start', why: 'paused' };
   // Runde 41: ein aktiver Moment ohne erstes Bild lässt den nächsten Nachbarn nach deadlineMs laden, auch im schwachen Netz (sonst gäbe es nie einen bereiten Nachbarn zum Wechseln)
-  if (a.deadlineMs !== undefined && n.rank === 1 && !a.playedBefore && a.sinceMs >= a.deadlineMs) return { call: 'start', why: 'deadline' };
+  // Runde 65 (H1): im schwachen Netz gilt die frühe Frist nicht, dort bleibt es bei SWITCH_MS (ein früher zweiter Abruf nähme dem aktiven Moment die Bandbreite)
+  const dl = a.deadlineMs !== undefined && a.weak ? Math.max(a.deadlineMs, SWITCH_MS) : a.deadlineMs;
+  if (dl !== undefined && n.rank === 1 && !a.playedBefore && a.sinceMs >= dl) return { call: 'start', why: 'deadline' };
   // Runde 19: schwaches Netz: erst nach 3 s stabilem Spiel, keine Frist (ein hängender aktiver Moment bekäme sonst noch einen Konkurrenten)
   if (a.weak) return isWeakStable(a) ? { call: 'start', why: 'stable' } : { call: 'defer' };
   if (isStable(a)) return { call: 'start', why: 'stable' };
