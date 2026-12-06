@@ -29,7 +29,7 @@ for (let i = 12; i < 18; i++) moments.push(base(i, { audio: true, form: 'audio',
 for (let i = 18; i < 22; i++) moments.push(base(i, { form: 'text', videoId: `txt-${String(i).padStart(7, '0')}`, sourceUrl: `https://example.org/source/${i}`, excerpt: `Satz eins ${i}.\nSatz zwei ${i}.` }));
 // Runde 66: ein lateinisches Audio mit langer Überschrift und ein arabisches mit langer Überschrift (für die Zitatkarte). Alle Audio-Momente haben ein sk (kurzer Link).
 moments[6].hook = 'A long example hook that runs over many words so that the quote card has to wrap it over several lines and use the smaller type size on the card';
-moments[13].hook = 'العين لا تنام والقلب لا يغفل عن ذكر الله في كل وقت وحين وفي كل مكان يذهب إليه الإنسان في هذه الحياة الدنيا';
+moments[13].hook = 'هذا عنوان تجريبي طويل لاختبار عدد الأسطر على بطاقة الاقتباس وكيف يلتف النص على عدة أسطر في المساحة المتاحة';
 const clipRec = (m) => ({ v: 2, f: 'audio', s: m.hls, a: m.start, b: m.end, l: m.lang, d: m.lang === 'ar' ? 'rtl' : 'ltr', h: m.hook, c: m.channel, e: m.videoTitle, u: m.url, r: m.area, q: m.cues });
 const audioMoments = moments.filter((m) => m.form === 'audio');
 const written = writeClips('dist/moments/clips', Object.fromEntries(audioMoments.map((m) => [m.id, clipRec(m)])));
@@ -195,7 +195,6 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     const urlA = await page.evaluate(() => document.querySelector('[data-testid=share-url]')?.dataset.url ?? '');
     // Runde 66: mit sk der kurze Link (#s<cid>.<sk>), nichts aus dem Moment im Klartext
     c.audioPayload = new RegExp('^s[A-Za-z0-9_-]{7}\\.[A-Za-z0-9_-]{16}$').test(urlA.split('#')[1] ?? '') && !urlA.includes(ma.hls) && !urlA.includes(ma.id) && !urlA.includes(ma.hook);
-    c.arabicRtl = ma.lang === 'ar';
     r.linkLengthAudio = urlA.length;
     c.audioLinkShort = urlA.length <= 70 && urlA.startsWith(`${url}clip/#s`);
     await page.screenshot({ path: `${out}/${name}-2-share-audio.png` });
@@ -394,6 +393,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     // Der Link aus der App selbst öffnet die Seite mit dem Moment
     await clip.goto(clipFromApp);
     c.appLinkOpens = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-hook]')?.textContent === h, ma.hook, 10000);
+    // Arabischer Moment: die geöffnete Clip-Seite setzt Überschrift und Seite auf rtl
+    c.arabicRtl = ma.lang === 'ar' && await clip.evaluate(() => getComputedStyle(document.querySelector('[data-testid=clip-hook]')).direction === 'rtl' && document.documentElement.dir === 'rtl');
     await clip.screenshot({ path: `${out}/${name}-7-clip-from-app.png` });
 
     c.pageErrors = errors.length + clipErrors.length;

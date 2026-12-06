@@ -54,7 +54,7 @@ const EX_SHORT = 'Short passage that fits the first step. Two sentences are enou
 // Issue 53: arabischer Erklärtext, der in Stufe 0 etwa 60 Prozent der Lesefläche füllt (390x844), darf nicht in eine kleinere Stufe fallen
 const AREX60 = 'قال الشيخ السعدي في تفسير قوله تعالى {فَإِنَّ مَعَ الْعُسْرِ يُسْرًا}: أي إن العسر لا يخلو من يسر يصاحبه، وهذه قاعدة عظيمة في حياة المؤمن. ومن قواعد الفقه أن المشقة تجلب التيسير، فكلما ضاق الأمر اتسع. ثم قال تعالى {فَإِذَا فَرَغْتَ فَانصَبْ} أي إذا فرغت من أشغالك فاجتهد في العبادة والدعاء. وهذا يدل على أن المؤمن لا يكون فارغا أبدا، بل ينتقل من طاعة إلى طاعة.';
 // Issue 51: zweizeiliger arabischer Untertitel im Video-Reiter, läuft ohne rechten Freiraum unter die Leiste
-const ARCAP = 'لا تقصص رؤياك على إخوتك فيكيدوا لك كيدا إن الشيطان عدو مبين';
+const ARCAP = 'هذا نص تجريبي طويل قليلا لاختبار الأسطر على شاشة صغيرة مع عدة كلمات عربية';
 const AREX = 'قال الشيخ السعدي في تفسير قوله تعالى {فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا}: أي إن العسر لا يخلو من يسر يصاحبه، ولهذا قال النبي صلى الله عليه وسلم \\" لن يغلب عسر يسرين \\" وهذه قاعدة عظيمة. ومن قواعد الفقه \\" المشقة تجلب التيسير \\" فكلما ضاق الأمر اتسع. ثم قال تعالى {فَإِذَا فَرَغْتَ فَانصَبْ} أي إذا فرغت من أشغالك فاجتهد في العبادة والدعاء. وهذا يدل على أن المؤمن لا يكون فارغا أبدا، بل ينتقل من طاعة إلى طاعة.';
 const EX = Array.from({ length: 30 }, (_, i) => `Sentence ${i + 1} of the checked excerpt, long enough to wrap over several lines in the reading column.`).join('\n');
 const mk = (i, area, extra = {}) => ({
