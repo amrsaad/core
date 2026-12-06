@@ -49,13 +49,13 @@ const CASES = ['normal', 'long', 'arabic'];
 
 const L120 = (s) => `${s} ${'with a long continuation that keeps going '.repeat(4)}`.slice(0, 120).trim();
 const EX = Array.from({ length: 30 }, (_, i) => `Sentence ${i + 1} of the checked excerpt, long enough to wrap over several lines in the reading column.`).join('\n');
-const AR_Q = 'ما الذي يترتب على قول الله تعالى في هذه الآية الكريمة عن العسر واليسر؟';
-const AR_O = ['أن العسر لا يخلو من يسر يصاحبه ويأتي بعده', 'أن اليسر لا يأتي إلا بعد انقضاء العسر كله', 'أن العسر دائم لا ينقطع عن صاحبه أبدا'];
+const AR_Q = 'ما الذي يترتب على شرح المعلم في هذا الدرس عن حال الطقس اليوم؟';
+const AR_O = ['أن الطقس لا يبقى حارا ويأتي بعده برد', 'أن المطر لا يأتي إلا بعد مرور الغيوم كلها', 'أن الغيم دائم لا ينقطع عن المدينة أبدا'];
 const recallOf = (kind, i) =>
   kind === 'long'
     ? { question: L120(`What is the most accurate way to describe what follows from moment ${i}, including the exceptions`), options: [L120(`Right ${i}`), L120(`Wrong A ${i}`), L120(`Wrong B ${i}`)], correct: 0, why: `${L120(`Because ${i} says so`)} The reason in one more clause.`.slice(0, 135) }
     : kind === 'arabic'
-      ? { question: AR_Q, options: AR_O, correct: 0, why: 'لأن الله تعالى كرر الوعد باليسر مع العسر، فاليسر قريب من العسر ولا يفارقه.' }
+      ? { question: AR_Q, options: AR_O, correct: 0, why: 'لأن المعلم كرر الشرح مع المثال مرتين، فالمثال قريب من الشرح ولا يفارقه.' }
       : { question: `What follows from moment ${i}?`, options: [`Right ${i}`, `Wrong A ${i}`, `Wrong B ${i}`], correct: 0, why: `Because ${i} says so, and here is one more sentence of the reason.` };
 const hookOf = (kind, i) =>
   kind === 'long' ? `A very long hook that keeps going over several lines to test wrapping in the page, with many words and a clause or two ${i}`

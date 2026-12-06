@@ -123,11 +123,11 @@ const M82 = mk(82, 'brain', { form: 'audio', audio: true, hls: 'https://stream.t
 const QL = 'Welche Aussage über die beschriebene Abfolge der Schritte trifft zu, wenn man die Reihenfolge, die Bedingungen und die Ausnahmen aus dem Text gemeinsam berücksichtigt und dabei nichts hinzufügt?';
 const AL = 'Diese Antwort ist absichtlich lang und umbricht auf dem Handy über mehrere Zeilen, damit die Tasten hoch werden';
 const M76 = mk(76, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/76.m3u8', hook: 'Testmoment 76 brain, ein kurzer Satz', thumb: 'https://img.test/cover76.png', recall: { question: QL, options: [AL + ' (A)', AL + ' (richtig)', AL + ' (B)'], correct: 1, why: 'Weil die Reihenfolge zuerst kommt und dann die Bedingung gilt, die im Text genannt wird, und weil keine Ausnahme genannt ist.' } });
-// Runde 53: arabischer Textmoment (eigene Testtexte): Doppelpunkt ohne Leerzeichen vor dem arabischen Wort (wie ihn die Quelle liefert), Versangabe 103:2, Uhrzeit 10:30, lateinisches Wort, Ziffern, Schlusszeichen
-const AR_TXT = 'الخسار مراتب متعددة متفاوتة:قد يكون خسارًا مطلقًا، كحال من خسر الدنيا والآخرة. ونمجِّدك بكل صفات:الإيمان والعمل الصالح؛فهذا هو المطلوب في سورة العصر 103:2 عند الساعة 10:30 مع كلمة Core و2026 في السطر؟ نعم!';
+// Runde 53: arabischer Textmoment (eigene Testtexte): Doppelpunkt ohne Leerzeichen vor dem arabischen Wort (wie ihn die Quelle liefert), Seitenangabe 103:2, Uhrzeit 10:30, lateinisches Wort, Ziffern, Schlusszeichen
+const AR_TXT = 'الطقس أنواع متعددة متفاوتة:قد يكون حارًّا جدًّا، كحال من يمشي في الصيف الطويل. ونرتِّب أيامنا بكل صفات:الهدوء والعمل الجميل؛فهذا هو المطلوب في هذه الصفحة 103:2 عند الساعة 10:30 مع كلمة Core و2026 في السطر؟ نعم!';
 const M83 = mk(83, 'body', { form: 'text', videoId: 'texto00083', author: 'Author 83', ref: 'Ref 83', sourceUrl: 'https://example.org/s/83', license: 'CC BY 4.0', hook: 'هذا عنوان تجريبي لنص عربي', excerpt: AR_TXT });
 // Runde 53b: arabisches Audio-Moment (84) mit Doppelpunkt ohne Leerzeichen in Hook, Auszug, Kontext und Abrufkarte (eigene Testtexte)
-const M84 = mk(84, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/84.m3u8', hook: 'ونمجِّدك بكل صفات:الإيمان والعمل', excerpt: AR_TXT, context: 'قال:{وَالْعَصْرِ} ثم:قد يكون خسارًا', recall: { question: 'ما الذي يلي:هذا الكلام؟', options: ['خطأ:أولا', 'صحيح:ثانيا', 'خطأ:ثالثا'], correct: 1, why: 'لأن:هذا هو الجواب الصحيح' } });
+const M84 = mk(84, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/84.m3u8', hook: 'ونرتِّب أيامنا بكل صفات:الهدوء والعمل', excerpt: AR_TXT, context: 'قال:{الشَّمْسُ مُشْرِقَةٌ} ثم:قد يكون حارًّا', recall: { question: 'ما الذي يلي:هذا الكلام؟', options: ['خطأ:أولا', 'صحيح:ثانيا', 'خطأ:ثالثا'], correct: 1, why: 'لأن:هذا هو الجواب الصحيح' } });
 // Runde 57: arabischer Audio-Moment ohne Titelbild mit Zeilen ab 0 s (Gegenstück zu 58, Karte mit und ohne Bild über die ganze Folge messen)
 const M101 = mk(101, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/101.m3u8', hook: 'هذا عنوان تجريبي طويل قليلا للحظة الاختبار', cues: AR_CUES });
 // Runde 61: drei Audio-Momente mit Titelbild auf dem Testhost i1.sndcdn.com (im Test abgefangen, kein echter Server). 112: die kleine Variante fehlt (Fehler), das Original ist da.
@@ -1439,10 +1439,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const ch = await TXT('[data-testid=caption-hook]'); const ce = await TXT('[data-testid=caption-excerpt]'); const cc = await TXT('.vcap-ctx-text');
       await pg.screenshot({ path: `${out}/${name}-53b-untertitel-arabisch.png` });
       console.error(`53b Blatt: Hook ${JSON.stringify(ch?.text)}, Auszug ${JSON.stringify(ce?.text?.slice(0, 80))}, Kontext ${JSON.stringify(cc?.text)}, Hook im Feed ${JSON.stringify(hk?.text)} ls ${hk?.ls} ${ch?.ls}`);
-      c['53b Kontextblatt: Auszug mit Leerzeichen nach : und ؛ (cleanText), 103:2 und 10:30 unverändert'] = !!ce && ce.text.includes('متفاوتة: قد') && ce.text.includes('صفات: الإيمان') && ce.text.includes('الصالح؛ فهذا') && ce.text.includes('103:2') && ce.text.includes('10:30') && !/[:؛][ء-ي]/.test(ce.text);
+      c['53b Kontextblatt: Auszug mit Leerzeichen nach : und ؛ (cleanText), 103:2 und 10:30 unverändert'] = !!ce && ce.text.includes('متفاوتة: قد') && ce.text.includes('صفات: الهدوء') && ce.text.includes('الجميل؛ فهذا') && ce.text.includes('103:2') && ce.text.includes('10:30') && !/[:؛][ء-ي]/.test(ce.text);
       c['53b Kontextblatt: Kontext mit Leerzeichen (auch "قال:{" wird "قال: {")'] = !!cc && cc.text.includes('قال: {') && cc.text.includes('ثم: قد');
-      c['53b Kontextblatt: Hook mit Leerzeichen'] = !!ch && ch.text.includes('صفات: الإيمان');
-      c['53b Hook im Feed (Audio) mit Leerzeichen'] = !!hk && hk.text.includes('صفات: الإيمان');
+      c['53b Kontextblatt: Hook mit Leerzeichen'] = !!ch && ch.text.includes('صفات: الهدوء');
+      c['53b Hook im Feed (Audio) mit Leerzeichen'] = !!hk && hk.text.includes('صفات: الهدوء');
       c['53b Arabisch: kein Zeichenabstand (Hook im Feed, Hook im Blatt, Auszug)'] = !!hk && hk.ls === 0 && !!ch && ch.ls === 0 && !!ce && ce.ls === 0;
       await pg.evaluate(() => window.__core.closeCaption()); await pg.waitForTimeout(300);
       await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
@@ -1463,7 +1463,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const SV = await pg.evaluate(() => { const hs = [...document.querySelectorAll('.sv-hook')]; const h = hs.find((e) => e.getAttribute('lang') === 'ar'); if (!h) return { n: hs.length }; const hb = h.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(h); const rr = [...rg.getClientRects()]; const cs = getComputedStyle(h); return { n: hs.length, dir: h.getAttribute('dir'), ta: cs.textAlign, ls: parseFloat(cs.letterSpacing) || 0, boxL: hb.left, boxR: hb.right, txtL: Math.min(...rr.map((x) => x.left)), txtR: Math.max(...rr.map((x) => x.right)), text: h.textContent }; });
       await pg.screenshot({ path: `${out}/${name}-53b-saved-arabisch.png` });
       console.error(`53b Saved: ${JSON.stringify(SV)}`);
-      c['53b Saved-Liste: arabischer Eintrag dir rtl, lang ar, am rechten Rand der Textfläche, Leerzeichen nach :, kein Zeichenabstand'] = !!SV.dir && SV.dir === 'rtl' && SV.ta === 'start' && Math.abs(SV.txtR - SV.boxR) <= 2 && SV.txtL >= SV.boxL - 0.5 && SV.ls === 0 && SV.text.includes('صفات: الإيمان');
+      c['53b Saved-Liste: arabischer Eintrag dir rtl, lang ar, am rechten Rand der Textfläche, Leerzeichen nach :, kein Zeichenabstand'] = !!SV.dir && SV.dir === 'rtl' && SV.ta === 'start' && Math.abs(SV.txtR - SV.boxR) <= 2 && SV.txtL >= SV.boxL - 0.5 && SV.ls === 0 && SV.text.includes('صفات: الهدوء');
       c['53b keine Seitenfehler'] = o.errors.length === 0;
       await o.browser.close();
     }
@@ -2732,7 +2732,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`53 ${pn} Abstand Linie zu Text gleich wie bei Latein (0,5 px), gleiche Zitatbreite`] = !!L && !!A && Math.abs(gapL - gapA) <= 0.5 && Math.abs(L.ql - A.ql) <= 0.5 && Math.abs(L.qr - A.qr) <= 0.5;
         const tx = A?.text ?? '';
         console.error(`53 Arabisch Text: ${JSON.stringify(tx.slice(0, 120))}`);
-        c[`53 ${pn} arabisch: Leerzeichen nach Doppelpunkt und ؛ vor arabischem Buchstaben (beide Beispiele)`] = tx.includes('متفاوتة: قد') && tx.includes('صفات: الإيمان') && tx.includes('الصالح؛ فهذا') && !/[:؛][ء-ي]/.test(tx);
+        c[`53 ${pn} arabisch: Leerzeichen nach Doppelpunkt und ؛ vor arabischem Buchstaben (beide Beispiele)`] = tx.includes('متفاوتة: قد') && tx.includes('صفات: الهدوء') && tx.includes('الجميل؛ فهذا') && !/[:؛][ء-ي]/.test(tx);
         c[`53 ${pn} arabisch: 103:2 und 10:30 unverändert`] = tx.includes('103:2') && tx.includes('10:30');
         c[`53 ${pn} lateinisch: Text unverändert (kein ergänztes Leerzeichen)`] = !!L && !/\s{2}/.test(L.text);
         c[`53 ${pn} keine Seitenfehler`] = o.errors.length === 0;

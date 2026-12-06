@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { cleanText, cutText, fitCut, isTruncated, MAX_EMPTY, PHONE_TEXT_STEPS, phoneFitLine, pickCutStep, pickPhoneStep, pickStep, sentenceEnds, TEXT_STEPS, versePieces } from '../src/moments/textfit';
 
-// Brief 18 (Issues 41 und 43): Regeln für Text auf einem Bildschirm und arabische Verse, ohne DOM.
+// Brief 18 (Issues 41 und 43): Regeln für Text auf einem Bildschirm und arabische Passagen in Klammern, ohne DOM.
 describe('textfit: Leerzeichen nach Doppelpunkt im arabischen Text (Runde 53)', () => {
   it('ergänzt das Leerzeichen nach : und ؛ vor einem arabischen Buchstaben (die zwei Beispiele vom Gerät)', () => {
-    expect(cleanText('الخسار مراتب متعددة متفاوتة:قد يكون خسارًا')).toBe('الخسار مراتب متعددة متفاوتة: قد يكون خسارًا');
-    expect(cleanText('ونمجِّدك بكل صفات:الإيمان والعمل')).toBe('ونمجِّدك بكل صفات: الإيمان والعمل');
+    expect(cleanText('الطقس أنواع متعددة متفاوتة:قد يكون حارًّا')).toBe('الطقس أنواع متعددة متفاوتة: قد يكون حارًّا');
+    expect(cleanText('ونرتِّب أيامنا بكل صفات:الهدوء والعمل')).toBe('ونرتِّب أيامنا بكل صفات: الهدوء والعمل');
     expect(cleanText('قال؛فعل ذلك')).toBe('قال؛ فعل ذلك');
   });
-  it('gilt auch innerhalb von { } Versklammern, ohne den Wortlaut zu ändern', () => {
+  it('gilt auch innerhalb von { } Klammern, ohne den Wortlaut zu ändern', () => {
     expect(cleanText('قال:{الْكِتَابِ:جَدِيدٌ}')).toBe('قال: {الْكِتَابِ: جَدِيدٌ}');
   });
   it('Runde 53b: Zeichen davor (Buchstabe, Harakat, schließende Klammer, Anführungszeichen) und danach (Buchstabe oder {)', () => {
@@ -30,8 +30,8 @@ describe('textfit: Leerzeichen nach Doppelpunkt im arabischen Text (Runde 53)', 
     expect(cleanText('قال:123')).toBe('قال:123');
     expect(cleanText('قال:\nقد')).toBe('قال:\nقد');
   });
-  it('lässt Versangaben, Uhrzeiten, vorhandene Leerzeichen und lateinischen Text unberührt', () => {
-    expect(cleanText('سورة العصر 103:2 تفسير')).toBe('سورة العصر 103:2 تفسير');
+  it('lässt Seitenangaben, Uhrzeiten, vorhandene Leerzeichen und lateinischen Text unberührt', () => {
+    expect(cleanText('في الصفحة 103:2 شرح')).toBe('في الصفحة 103:2 شرح');
     expect(cleanText('في الساعة 10:30 صباحا')).toBe('في الساعة 10:30 صباحا');
     expect(cleanText('قال: قد')).toBe('قال: قد');
     expect(cleanText('a:b')).toBe('a:b');
@@ -45,7 +45,7 @@ describe('textfit: Leerzeichen nach Doppelpunkt im arabischen Text (Runde 53)', 
 });
 describe('textfit: Escapes aus der Pipeline', () => {
   it('Backslash-Anführungszeichen werden normale Anführungszeichen', () => {
-    expect(cleanText('قال: \\" المشقة تجلب التيسير \\" وهذا')).toBe('قال: " المشقة تجلب التيسير " وهذا');
+    expect(cleanText('قال: \\" القراءة تفيد الجميع \\" وهذا')).toBe('قال: " القراءة تفيد الجميع " وهذا');
     expect(cleanText("it\\'s")).toBe("it's");
   });
   it('Text ohne Escapes bleibt gleich', () => {
@@ -53,12 +53,12 @@ describe('textfit: Escapes aus der Pipeline', () => {
   });
 });
 
-describe('textfit: Verse in { }', () => {
-  it('trennt Vers und Erklärtext, zusammengesetzt wieder der Text', () => {
-    const t = 'قال تعالى {إِنَّ مَعَ الْعُسْرِ يُسْرًا} أي بعد الشدة فرج.';
+describe('textfit: Passagen in { }', () => {
+  it('trennt die Passage in Klammern und den Erklärtext, zusammengesetzt wieder der Text', () => {
+    const t = 'قال المعلم {الْكِتَابُ صَدِيقٌ مُفِيدٌ فِي الْبَيْتِ} أي أن القراءة تفيد.';
     const p = versePieces(t);
     expect(p.map((x) => x.verse)).toEqual([false, true, false]);
-    expect(p[1].text).toBe('{إِنَّ مَعَ الْعُسْرِ يُسْرًا}');
+    expect(p[1].text).toBe('{الْكِتَابُ صَدِيقٌ مُفِيدٌ فِي الْبَيْتِ}');
     expect(p.map((x) => x.text).join('')).toBe(t);
   });
   it('ohne Klammern ein Stück, Vers am Anfang oder Ende ohne leere Stücke', () => {

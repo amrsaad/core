@@ -5,7 +5,7 @@ import type { Moment } from '../src/moments/types';
 
 const NOW = new Date('2026-11-03T10:00:00').getTime();
 const mk = (id: string, o: Partial<Moment> = {}): Moment => ({ id, videoId: 'v' + id, start: 0, end: 40, channel: 'c' + id, videoTitle: '', area: 'brain', topic: 't' + id, hook: 'plain', kind: 'regel', createdAt: '', ...o });
-const AR = [[0, 'وما من قلب إلا وهو بين إصبعين من أصابع الرحمن']] as [number, string][];
+const AR = [[0, 'الجو جميل اليوم وأنا أحب أن أمشي ثم أقرأ كتابا']] as [number, string][];
 const DE_CUES = [[0, 'Das ist nicht der Fall, und wir sehen es mit dem Auge.'], [3, 'Die Netzhaut ist ein Teil von dem Auge für das Sehen.']] as [number, string][];
 const EN_CUES = [[0, 'This is the part of the eye that you need for the test.'], [3, 'It is what they said about the retina and the lens.']] as [number, string][];
 

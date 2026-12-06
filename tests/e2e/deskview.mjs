@@ -24,7 +24,7 @@ const LONG = ' und dazu ein langer zweiter Teil, der klar über drei Zeilen der 
 for (let i = 40; i < 46; i++) moments.push(mk(i, 'brain', { form: 'audio', audio: true, hls: `https://stream.test/${i}.m3u8`, ...(i === 42 || i === 44 ? { hook: `Testmoment ${i} brain, ein Satz${LONG}` } : {}) }));
 for (let i = 46; i < 56; i++) moments.push(mk(i, 'body', { form: 'text', videoId: `texto${String(i).padStart(5, '0')}`, author: `Author ${i}`, ref: `Ref ${i}`, sourceUrl: `https://example.org/s/${i}`, license: 'CC BY 4.0', ...(i === 46 ? { kind: 'takeaway', apply: 'Do the small thing today.', origin: 'Test entry 30' } : {}) }));
 // Runde 53: arabischer Textmoment (eigener Testtext), Doppelpunkt ohne Leerzeichen wie in der Quelle
-const AR_TXT = 'الخسار مراتب متعددة متفاوتة:قد يكون خسارًا مطلقًا، كحال من خسر الدنيا والآخرة. ونمجِّدك بكل صفات:الإيمان والعمل الصالح؛فهذا هو المطلوب في سورة العصر 103:2 عند الساعة 10:30.';
+const AR_TXT = 'الطقس أنواع متعددة متفاوتة:قد يكون حارًّا جدًّا، كحال من يمشي في الصيف الطويل. ونرتِّب أيامنا بكل صفات:الهدوء والعمل الجميل؛فهذا هو المطلوب في هذه الصفحة 103:2 عند الساعة 10:30.';
 moments.push(mk(56, 'body', { form: 'text', videoId: 'texto00056', author: 'Author 56', ref: 'Ref 56', sourceUrl: 'https://example.org/s/56', license: 'CC BY 4.0', hook: 'هذا عنوان تجريبي لنص عربي', excerpt: AR_TXT }));
 const raw = crypto.getRandomValues(new Uint8Array(32));
 const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
@@ -444,7 +444,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.quoteLatinLeft = !!L && L.dir === 'ltr' && L.bl === 2 && L.br === 0 && L.pl > 0 && L.pr === 0;
       c.quoteArabicRight = !!A && A.dir === 'rtl' && A.br === 2 && A.bl === 0 && A.pr > 0 && A.pl === 0 && Math.abs(A.pR - (A.qr - A.br - A.pr)) <= 0.5;
       c.quoteGapSame = !!L && !!A && Math.abs(gapL - gapA) <= 0.5 && Math.abs(L.ql - A.ql) <= 0.5 && Math.abs(L.qr - A.qr) <= 0.5;
-      c.arabicColonSpaced = !!A && A.text.includes('متفاوتة: قد') && A.text.includes('صفات: الإيمان') && A.text.includes('103:2') && A.text.includes('10:30') && !/[:؛][ء-ي]/.test(A.text);
+      c.arabicColonSpaced = !!A && A.text.includes('متفاوتة: قد') && A.text.includes('صفات: الهدوء') && A.text.includes('103:2') && A.text.includes('10:30') && !/[:؛][ء-ي]/.test(A.text);
       c.quoteNoErrors = o.errors.length === 0;
       await browser.close();
     }

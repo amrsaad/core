@@ -17,7 +17,7 @@ export function Preview({ which }: { which: string }) {
     );
   }
   if (which === 'clip-rtl') {
-    return <ClipView clip={{ form: 'audio', hook: 'بسم الله الرحمن الرحيم', channel: 'قناة', episode: 'الحلقة ١', dir: 'rtl', context: 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ\nٱلرَّحْمَـٰنِ ٱلرَّحِيمِ', episodeUrl: 'https://example.org/' }} onPlay={() => {}} />;
+    return <ClipView clip={{ form: 'audio', hook: 'الجو جميل هذا الصباح', channel: 'قناة', episode: 'الحلقة ١', dir: 'rtl', context: 'الشَّمْسُ مُشْرِقَةٌ فِي الْحَدِيقَةِ\nالنَّاسُ يَمْشُونَ', episodeUrl: 'https://example.org/' }} onPlay={() => {}} />;
   }
   if (which === 'clip-text') {
     return <ClipView clip={{ form: 'text', hook: LONG, channel: 'Channel Brain', episode: 'Episode 12', context: PASSAGE, episodeUrl: 'https://example.org/' }} />;

@@ -3,7 +3,7 @@ import { captionDefault, captionsShown } from '../src/moments/captions';
 import { DEFAULT_SETTINGS } from '../src/lib/state';
 
 const en: [number, string][] = [[0, 'The macula is the center of the retina.']];
-const ar: [number, string][] = [[0, 'وما من قلب إلا وهو بين إصبعين']];
+const ar: [number, string][] = [[0, 'الجو جميل اليوم وأنا أحب أن أمشي']];
 
 describe('Untertitel (Runde 1, Punkt 4)', () => {
   it('Standard ist auto', () => expect(DEFAULT_SETTINGS.captionMode).toBe('auto'));

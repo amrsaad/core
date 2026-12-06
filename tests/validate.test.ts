@@ -82,28 +82,28 @@ describe('Verifikations-Gate', () => {
     expect(checkCard(card({ body: 'y'.repeat(281) }), raw(), none)?.rule).toBe(4);
   });
 
-  const tafsir = 'Allah ist der Lebendige. Er schläft nicht und ihn überkommt kein Schlummer.';
+  const tafsir = 'Die Sonne scheint. Der Himmel ist klar und es weht kein Wind.';
   const verseRaw = raw({
-    sourceId: 'quran:2:255',
+    sourceId: 'quran:0:0',
     source: 'quran',
     area: 'beat',
     topic: 'koran',
-    url: 'https://quran.com/2/255',
-    content: { arabic: 'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ', translation: 'Allah, kein Gott ist da außer Ihm<sup foot_note="1">1</sup>, dem Lebendigen.', tafsir_muyassar: tafsir, tafsir_ibnkathir: 'This is the Ayat Al-Kursi.' },
+    url: 'https://quran.com/0/0',
+    content: { arabic: 'الشَّمْسُ مُشْرِقَةٌ وَالنَّاسُ يَمْشُونَ فِي الْحَدِيقَةِ', translation: 'Die Sonne scheint hell<sup foot_note="1">1</sup>, und die Leute gehen im Garten.', tafsir_muyassar: tafsir, tafsir_ibnkathir: 'This is a neutral test comment.' },
   });
   const verse = (over: Partial<Card> = {}) =>
     card(
-      { id: 'quran:2:255', area: 'beat', topic: 'koran', type: 'verse', headline: 'Allah, kein Gott ist da außer Ihm, dem Lebendigen.', arabic: 'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ', reflection: 'Was nimmst du heute aus diesem Vers mit?', ...over },
-      { id: 'quran:2:255', url: 'https://quran.com/2/255', excerpt: tafsir },
+      { id: 'quran:0:0', area: 'beat', topic: 'koran', type: 'verse', headline: 'Die Sonne scheint hell, und die Leute gehen im Garten.', arabic: 'الشَّمْسُ مُشْرِقَةٌ وَالنَّاسُ يَمْشُونَ فِي الْحَدِيقَةِ', reflection: 'Was nimmst du heute aus diesem Text mit?', ...over },
+      { id: 'quran:0:0', url: 'https://quran.com/0/0', excerpt: tafsir },
     );
 
   it('Regel 5: Beat-Karte mit wörtlichem Tafsir besteht', () => {
-    expect(checkCard(verse({ body: 'This is the Ayat Al-Kursi.' }), verseRaw, none)).toBeNull();
+    expect(checkCard(verse({ body: 'This is a neutral test comment.' }), verseRaw, none)).toBeNull();
   });
 
   it('Regel 5: Beat mit frei formuliertem Auslegungstext fliegt raus', () => {
-    expect(checkCard(verse({ body: 'Dieser Vers lehrt uns, dass Gott immer wacht.' }), verseRaw, none)?.rule).toBe(5);
-    expect(checkCard(verse({ forYou: 'Nimm dir heute Zeit für Stille.' }), verseRaw, none)?.rule).toBe(5);
+    expect(checkCard(verse({ body: 'Dieser Text lehrt uns, dass die Sonne immer scheint.' }), verseRaw, none)?.rule).toBe(5);
+    expect(checkCard(verse({ forYou: 'Nimm dir heute Zeit für einen Spaziergang.' }), verseRaw, none)?.rule).toBe(5);
   });
 
   it('Regel 5: Reflexion muss eine Frage sein', () => {

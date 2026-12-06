@@ -83,7 +83,7 @@ describe('Ask: Prompt', () => {
   });
 
   it('Arabisch: Prompt unter 1500 Zeichen und die Adresse bleibt kurz genug', () => {
-    const ar = 'وما من قلب إلا وهو بين إصبعين من أصابع الرحمن '.repeat(60);
+    const ar = 'الجو جميل اليوم وأنا أحب أن أمشي ثم أقرأ كتابا '.repeat(60);
     const m: Moment = { ...base, excerpt: ar, context: ar };
     const p = askPrompt(m);
     expect(p.length).toBeLessThan(ASK_MAX);
@@ -91,7 +91,7 @@ describe('Ask: Prompt', () => {
     // Der Ausschnitt ist der Kern: er bleibt voll (600 Zeichen), zuerst schrumpft der Kontext
     const ex = p.split('\n').find((l) => l.startsWith('Excerpt: '))!;
     expect(Array.from(ex.slice('Excerpt: '.length)).length).toBeGreaterThan(EXCERPT_MAX - 5);
-    expect(p).toContain('\nContext: وما من قلب');
+    expect(p).toContain('\nContext: الجو جميل');
     expect(p.endsWith('My question: ')).toBe(true);
   });
 

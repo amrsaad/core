@@ -35,8 +35,8 @@ describe('Wiedergabe', () => {
     expect(rateOf(other.settings)).toBe(2);
   });
   it('arabische Untertitel werden erkannt, lateinische nicht', () => {
-    expect(isArabic('وما من قلب إلا')).toBe(true);
-    expect(isArabic('Ali said the Prophet was recovering.')).toBe(false);
-    expect(isArabic('Gemischt: قال الإمام')).toBe(true);
+    expect(isArabic('الجو جميل اليوم وأنا')).toBe(true);
+    expect(isArabic('Ali said the teacher was recovering.')).toBe(false);
+    expect(isArabic('Gemischt: قال المعلم')).toBe(true);
   });
 });
