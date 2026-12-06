@@ -190,6 +190,9 @@ describe('Runde 65 B1: das Verdecken verbraucht seinen sofortigen Upload erst mi
   const advance = async (ms: number) => {
     await vi.advanceTimersByTimeAsync(ms);
     for (let i = 0; i < 30; i++) await tick();
+    const end = performance.now() + 300;
+    while (running.some((x) => x.status().running) && performance.now() < end) await tick();
+    for (let i = 0; i < 30; i++) await tick();
   };
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
