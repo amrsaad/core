@@ -542,3 +542,72 @@ describe('Stehende Zeit (STALL_SWITCH)', () => {
     expect(t.adv).toMatchObject([{ to: 'b', unseen: false }]);
   });
 });
+
+// Runde 65 (Gerätediag 06.12.: verdeckt stand die Zeit auf mehreren Elementen nacheinander, die App wechselte Momente durch, ohne dass einer hing)
+describe('Runde 65: kein Durchwechseln, wenn die Ausgabe steht', () => {
+  type AS = { state: string; type: string; addEventListener: (t: string, f: () => void) => void; set: (n: string) => void };
+  const fakeAs = (state: string): AS => {
+    const ls: (() => void)[] = [];
+    const o: AS = { state, type: 'playback', addEventListener: (_t, f) => ls.push(f), set: (n) => { o.state = n; ls.forEach((f) => f()); } };
+    Object.defineProperty(navigator, 'audioSession', { configurable: true, value: o });
+    return o;
+  };
+  afterEach(() => {
+    delete (navigator as unknown as { audioSession?: unknown }).audioSession;
+  });
+
+  it('(1) Zeit steht bei readyState 4 auf zwei Elementen in Folge verdeckt: genau ein Wechsel, dann eine Haltezeile', async () => {
+    const t = setup();
+    const a = await boot(t);
+    t.deck.fill([ALL[1], ALL[2]]);
+    withSrc(t, 'b')[0].ready(10);
+    withSrc(t, 'c')[0].ready(10);
+    await adv(10);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    await adv(STALL_SWITCH_MS + 2100);
+    expect(t.adv.map((x) => x.to)).toEqual(['b']);
+    expect(act(t).readyState).toBe(4);
+    await adv(STALL_SWITCH_MS * 4);
+    expect(t.adv.map((x) => x.to)).toEqual(['b']);
+    expect(has(t, /^deck: stall hold b output not advancing, no further switch \(hidden\)$/)).toBe(1);
+    expect(has(t, /^deck: stall switch ok b/)).toBe(0);
+  });
+
+  it('(2) audioSession interrupted: gar kein Wechsel, nach active ein play() auf dem aktiven Element', async () => {
+    const as = fakeAs('interrupted');
+    const t = setup();
+    const a = await boot(t);
+    t.deck.fill([ALL[1]]);
+    withSrc(t, 'b')[0].ready(10);
+    await adv(10);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    await adv(STALL_SWITCH_MS + BG_STUCK_MS + 5000);
+    expect(t.adv).toEqual([]);
+    expect(has(t, /^deck: stall hold a audioSession interrupted, no switch \(hidden\)$/)).toBe(1);
+    expect(has(t, /^bg: stuck /)).toBe(0);
+    const plays = () => a.log.filter((x) => x === 'play').length;
+    const before = plays();
+    as.set('active');
+    await adv(50);
+    expect(has(t, /^bg: audioSession state interrupted to active hidden=true$/)).toBe(1);
+    expect(plays()).toBe(before + 1);
+    expect(has(t, /^bg: resume after interruption a ok \(statechange\)$/)).toBe(1);
+    expect(t.adv).toEqual([]);
+  });
+
+  it('(3) Zustand steht in den Seitenzeilen, ohne Schnittstelle "n/a" und eine Zeile je Seitenstart', async () => {
+    const t = setup();
+    const a = await bootHidden(t);
+    a.tick(11.5);
+    await adv(1100);
+    expect(has(t, /^bg: audioSession state n\/a$/)).toBe(1);
+    expect(t.lines.some((l) => /page hidden.* as=n\/a/.test(l))).toBe(true);
+    const t2 = (fakeAs('active'), setup());
+    await bootHidden(t2);
+    expect(t2.lines.some((l) => /page hidden.* as=active/.test(l))).toBe(true);
+  });
+});

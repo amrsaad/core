@@ -1026,6 +1026,11 @@ export class AudioDeck {
   private stallOn: boolean;
   private stl: { el: DeckEl; key: string; t: number; at: number } | null = null;
   private stallDone = new Set<string>();
+  /** Runde 65: zuletzt gemeldeter Zustand von navigator.audioSession, ob die Überwachung steht, ob in dieser Hintergrundphase schon ein Stall-Wechsel geschah, schon gemeldete Halte (je Moment) */
+  private asPrev = 'n/a';
+  private asWatched = false;
+  private stallSwitchedHidden = false;
+  private holdNoted = new Set<string>();
   /** Letzter Wechsel im Hintergrund, bis das Element des Nachfolgers spielt (Diagnose) */
   private adv: { to: string; t0: number } | null = null;
   /** Ton und Wiedergabe des aktuellen Elements, getrieben von volumechange, playing und pause (Hinweis "Ton aus") */
@@ -4526,6 +4531,8 @@ export class AudioDeck {
     const el = this.el;
     const c = this.clip;
     if (!el || !c || this.done) return false;
+    // Runde 65: hat iOS die Tonausgabe der Seite unterbrochen, hilft kein Wechsel (der Nachfolger bekäme dieselbe stumme Ausgabe)
+    if (this.asState() === 'interrupted') return false;
     const ready = this.readyCount();
     const candidate = !!this.nextClips?.(4).some((x) => x.key !== c.key && !this.inlineTried.has(x.key));
     const call = deadNextCall({ on: this.bgDeadOn, hidden: this.hidden(), hasHost: !!this.onAdvance, tries: this.deadN, max: BG_DEAD_NEXT_MAX, silentMs, afterMs: BG_DEAD_NEXT_MS, errored, ready, candidate: candidate && this.bgInline && this.lane === 'plain' });
@@ -4601,6 +4608,8 @@ export class AudioDeck {
     this.deadStopNoted = false;
     this.deadTry = null;
     this.stl = null;
+    this.stallSwitchedHidden = false;
+    this.holdNoted.clear();
     if (!this.bgStuckOn) return;
     this.bgStuckDone = false;
     this.bgProg = null;
@@ -4646,6 +4655,22 @@ export class AudioDeck {
       this.bgProg = { el, key: c.key, t: cur, at: now };
       return;
     }
+    // Runde 65 (a): iOS hat die Tonausgabe unterbrochen (audioSession.state interrupted): kein Wechsel, der Nachfolger bekäme dieselbe stumme Ausgabe. Weiter geht es bei "active" (resumeAfterInterruption).
+    if (this.asState() === 'interrupted') {
+      if (!this.holdNoted.has(`as|${c.key}`)) {
+        this.holdNoted.add(`as|${c.key}`);
+        this.diag(`deck: stall hold ${c.id} audioSession interrupted, no switch (hidden)`);
+      }
+      return;
+    }
+    // Runde 65 (b): nach einem Stall-Wechsel in dieser Hintergrundphase steht auch das neue Element, obwohl es Daten hat (readyState 4): dann liegt es an der Ausgabe, nicht am Moment. Kein weiterer Wechsel.
+    if (this.stallSwitchedHidden && now - p.at >= STALL_SWITCH_MS && el.readyState >= 4) {
+      if (!this.holdNoted.has(`out|${c.key}`)) {
+        this.holdNoted.add(`out|${c.key}`);
+        this.diag(`deck: stall hold ${c.id} output not advancing, no further switch (hidden)`);
+      }
+      return;
+    }
     // Runde 43 (STALL_SWITCH): schon gespielt, die Zeit steht STALL_SWITCH_MS, ein Element ist bereit: Tausch mit "unseen" (der verlassene Moment bleibt ungesehen)
     if (this.stallOn && this.onAdvance && now - p.at >= STALL_SWITCH_MS && !this.stallDone.has(c.key) && stallSwitchCall({ on: true, played: this.played, want: this.want, paused: el.paused, stalledMs: now - p.at, afterMs: STALL_SWITCH_MS, ready: this.readyCount(), done: this.done })) {
       this.stallDone.add(c.key);
@@ -4659,6 +4684,7 @@ export class AudioDeck {
       const to = this.clip;
       const moved = !!to && to.key !== c.key && !this.done;
       this.diag(`deck: stall switch ${moved ? 'ok' : 'failed'} ${c.id}${moved && to ? ` to ${to.id}` : ''}`);
+      if (moved) this.stallSwitchedHidden = true;
       return;
     }
     if (now - p.at < BG_STUCK_MS || !this.onAdvance) return;
@@ -4685,8 +4711,10 @@ export class AudioDeck {
    */
   pageEvent(kind: string) {
     if (kind === 'visible') {
+      const frozenAtReturn = this.frozenNow();
       this.bgStuckStop();
       this.bgResume();
+      this.resumeAfterInterruption('visible', frozenAtReturn);
       this.enforceSingle('visible');
       // Runde 39: iOS setzt bei der Rückkehr Elemente auf "spielt", die verdeckt standen: sofort gehalten (oben), danach dreimal im Abstand von 150 ms nachgeprüft
       if (this.retSilOn) {
@@ -4706,7 +4734,7 @@ export class AudioDeck {
       const ms = typeof navigator !== 'undefined' && 'mediaSession' in navigator ? navigator.mediaSession.playbackState : 'n/a';
       const s = el.src ?? '';
       const src = !s ? 'none' : s.startsWith('data:') ? 'silence' : s.startsWith('blob:') ? 'storage' : 'net';
-      return `page ${kind}${tag}: paused=${el.paused} ended=${el.ended} t=${el.currentTime.toFixed(1)} rs=${el.readyState} rate=${el.playbackRate} src=${src} lane=${this.lane} want=${this.want} done=${this.done} mediaSession=${ms}`;
+      return `page ${kind}${tag}: paused=${el.paused} ended=${el.ended} t=${el.currentTime.toFixed(1)} rs=${el.readyState} rate=${el.playbackRate} src=${src} lane=${this.lane} want=${this.want} done=${this.done} mediaSession=${ms} as=${this.asState()}`;
     };
     this.note(line(''));
     if (kind === 'hidden') {
@@ -4724,8 +4752,69 @@ export class AudioDeck {
     }
   }
 
+  /** Runde 65: Zustand von navigator.audioSession (active, interrupted, inactive), "n/a" ohne die Schnittstelle (Safari vor 16.4) */
+  private asState(): string {
+    try {
+      const s = typeof navigator !== 'undefined' ? (navigator as unknown as { audioSession?: { state?: string } }).audioSession : undefined;
+      return s && typeof s.state === 'string' ? s.state : 'n/a';
+    } catch {
+      return 'n/a';
+    }
+  }
+
+  /** Runde 65: statechange der Audio-Sitzung protokollieren (einmal je Seitenstart anlegen). Zurück auf active: das stehende Element einmal anstossen. */
+  private watchAs() {
+    if (this.asWatched) return;
+    this.asWatched = true;
+    try {
+      const s = (navigator as unknown as { audioSession?: { state?: string; addEventListener?: (t: string, f: () => void) => void } }).audioSession;
+      if (!s || typeof s.state !== 'string' || !s.addEventListener) {
+        this.diag('bg: audioSession state n/a');
+        return;
+      }
+      this.asPrev = s.state;
+      s.addEventListener('statechange', () => {
+        const now = this.asState();
+        this.diag(`bg: audioSession state ${this.asPrev} to ${now} hidden=${this.hidden()}`);
+        this.asPrev = now;
+        if (now === 'active') this.resumeAfterInterruption('statechange', this.frozenNow());
+      });
+    } catch {
+      this.diag('bg: audioSession state n/a');
+    }
+  }
+
+  /** Runde 65: die Zeit des aktiven Elements steht seit mindestens 2 s (Messung der Hänge-Erkennung, nur verdeckt gepflegt) */
+  private frozenNow(): boolean {
+    const el = this.el;
+    const c = this.clip;
+    const p = this.bgProg;
+    return !!el && !!c && !!p && p.el === el && p.key === c.key && Date.now() - p.at >= 2000 && Math.abs(el.currentTime - p.t) <= FROZEN_EPS;
+  }
+
+  /**
+   * Runde 65: nach einer Unterbrechung der Tonausgabe (statechange auf active) und bei der Rückkehr: will der Host spielen und steht das aktive Element (angehalten oder stehende Zeit),
+   * einmal play() auf dem aktiven Element. Kein neues Laden, kein Wechsel.
+   */
+  private resumeAfterInterruption(why: string, frozen: boolean) {
+    const el = this.el;
+    const c = this.clip;
+    if (!el || !c || this.done || this.holding || !this.want || el.ended || !el.src || el.src.startsWith('data:')) return;
+    if (!el.paused && !frozen) return;
+    try {
+      const p = el.play();
+      p?.then?.(
+        () => this.diag(`bg: resume after interruption ${c.id} ok (${why})`),
+        (e: unknown) => this.diag(`bg: resume after interruption ${c.id} refused ${e instanceof Error ? e.name : String(e)} (${why})`),
+      );
+    } catch (e) {
+      this.diag(`bg: resume after interruption ${c.id} refused ${e instanceof Error ? e.name : String(e)} (${why})`);
+    }
+  }
+
   /** Audio-Sitzung auf playback: Ton läuft auch bei gesperrtem Bildschirm und mit Stumm-Schalter (iOS 17 und neuer) */
   private session() {
+    this.watchAs();
     try {
       const s = typeof navigator !== 'undefined' ? (navigator as unknown as { audioSession?: { type: string } }).audioSession : undefined;
       if (s && s.type !== 'playback') {
