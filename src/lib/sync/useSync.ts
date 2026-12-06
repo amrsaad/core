@@ -19,6 +19,21 @@ export interface SyncUi {
 
 const IDLE: SyncStatus = { hasToken: false, lastSync: null, error: null, running: false };
 
+/**
+ * Test-Hook wie ?now= (clock.ts): ?uploadgap=0 stellt den Mindestabstand der Uploads (UPLOAD_GAP_VISIBLE_MS) für die End-to-End-Prüfungen klein, wird in sessionStorage gemerkt.
+ * Ohne den Parameter gilt der Standard. Prüfungen zu Zusammenführen, Konflikt und Nachholen brauchen den Abstand nicht als Wartezeit.
+ */
+export function testUploadGap(): number | undefined {
+  try {
+    const p = new URLSearchParams(location.search).get('uploadgap') ?? sessionStorage.getItem('core-uploadgap');
+    if (p === null || !/^\d{1,6}$/.test(p)) return undefined;
+    sessionStorage.setItem('core-uploadgap', p);
+    return Number(p);
+  } catch {
+    return undefined;
+  }
+}
+
 /** Hängt den Sync an den App-Zustand. enabled erst, wenn Zustand und Pool-Schlüssel da sind. */
 export function useSync(state: AppState | null, access: SyncAccess, enabled: boolean, resolve?: (d: SyncDoc) => SyncDoc): SyncUi {
   const [status, setStatus] = useState<SyncStatus>(IDLE);
@@ -43,6 +58,7 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
       playGate: SYNC_AFTER_STABLE ? () => playGateNow() : undefined,
       uploadBusy: isFeedLoading,
       weakNet: isWeakNet,
+      uploadGapMs: testUploadGap(),
       diag: () => diagLog.entries(),
       adoptDigest: (l: DigestLatest) => access.adopt((st) => (st.digestLatest && canon(st.digestLatest) === canon(l) ? st : { ...st, digestLatest: l })),
       loadMeta: loadSyncMeta,

@@ -105,7 +105,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } }, configurable: true });
       });
       await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: poolBody }));
-      await page.goto(`${url}?now=2026-10-22&seed=3#k=${k}`);
+      // Runde 65 (Z6): uploadgap=0 (Test-Hook wie now) stellt den Mindestabstand von 180 s klein. Die Prüfung gilt der Erholung nach dem Netzabbruch, der Abstand wäre nur Wartezeit.
+      await page.goto(`${url}?now=2026-10-22&seed=3&uploadgap=0#k=${k}`);
       c.feedUp = await waitFor(page, () => !!window.__core?.moment());
       c.playing = await waitFor(page, () => window.__core.state() === 1);
       // Ton an: ein Tipp, danach bleibt er an

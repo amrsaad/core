@@ -75,7 +75,8 @@ function mockApi() {
   return api;
 }
 
-const APP = url + '?now=2026-10-22';
+// Runde 65 (Z6): uploadgap=0 stellt den Mindestabstand von 180 s für diese Prüfung klein (Test-Hook wie now). Sie prüft Entprellung, Konflikt und Nachholen, der Abstand wäre nur Wartezeit.
+const APP = url + '?now=2026-10-22&uploadgap=0';
 const waitFor = (page, fn, arg, timeout = 15000) => page.waitForFunction(fn, arg, { timeout }).then(() => true).catch(() => false);
 const readLocalState = (page) => page.evaluate(() => new Promise((res) => { const r = indexedDB.open('core'); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('state'); g.onsuccess = () => res(g.result ?? null); g.onerror = () => res(null); }; r.onerror = () => res(null); }));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
