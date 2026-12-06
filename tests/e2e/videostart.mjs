@@ -1,5 +1,5 @@
 // E2E Runde 65: Start im Video-Reiter, drei Prüfungen auf sichtbaren und hörbaren Zustand (nur nachgebaute Quellen, kein echtes Netz).
-// Pool: HLS-Momente (Form video). Der erste Moment (ted-2, seed=3) liefert nie ein Bild, die anderen sind nach 1,5 s bereit (nachgebauter Nachbar mit Ladezeit).
+// Pool: HLS-Momente (Form video). Der erste aktive Moment (Hänger folgt dem tatsächlich ersten, nicht einer festen Nummer) liefert nie ein Bild, die anderen sind nach 1,5 s bereit (nachgebauter Nachbar mit Ladezeit).
 // Z2 (Vorladen und Wechsel): der erste Nachbar lädt nach 1 s statt nach 3 s, der Wechsel ohne erstes Bild kommt nach 2,5 bis 3,5 s statt nach über 4,5 s.
 // Z3 (Ton nach dem automatischen Wechsel): das <video> des Nachbarn spielt laut. Der Nachbau lehnt play() mit Ton auf einem Element ab, das nie in einer Geste gespielt hat
 //    (iOS-Regel, die Geste gilt wie in WebKit für Zeitgeber unter 1 s nach dem Ereignis). Ohne Freischalten in der Geste: "refused NotAllowedError", "muted-retry", Element stumm.
@@ -69,7 +69,9 @@ async function scenario(type, name, view) {
         this.__rs = 0;
         const n = num(this);
         if (n < 0) return; // Stille zum Freischalten oder leeres Element
-        if (n !== 2) setTimeout(() => { this.__rs = 4; this.dispatchEvent(new Event('canplay')); }, readyMs);
+        // Der Hänger trifft den ersten Stream, den der Video-Reiter lädt (der aktive Moment), nicht eine feste Nummer: die Reihenfolge der Warteschlange ist nicht fest
+        if (window.__vidOn && window.__hangN === undefined) window.__hangN = n;
+        if (n !== window.__hangN) setTimeout(() => { this.__rs = 4; this.dispatchEvent(new Event('canplay')); }, readyMs);
         else setTimeout(() => { this.__rs = 1; }, 25);
       };
       const Pl = P.play;
@@ -78,7 +80,7 @@ async function scenario(type, name, view) {
         const gest = window.__ytInGesture() || performance.now() - window.__lastAct < 1000;
         if (gest) this.__unlocked = true;
         if (!this.muted && !this.__unlocked) { (window.__refused ??= []).push(this.__src || ''); return Promise.reject(new DOMException('play() needs a user gesture (nachgebaut)', 'NotAllowedError')); }
-        return num(this) === 2 ? new Promise(() => {}) : Pl.call(this);
+        return num(this) === window.__hangN ? new Promise(() => {}) : Pl.call(this);
       };
       Object.defineProperty(P, 'readyState', { configurable: true, get() { return this.__rs ?? 0; } });
     }, NEIGHBOR_READY_MS);
@@ -91,6 +93,7 @@ async function scenario(type, name, view) {
     // Reiterwechsel wie am Gerät: erst Audio, dann Video (der Video-Feed baut seine Player in der Geste des Tipps)
     await page.click('[data-testid=form-switch] >> text=Audio');
     await sleep(1500);
+    await page.evaluate(() => { window.__vidOn = true; });
     await page.click('[data-testid=form-switch] >> text=Video');
     const tTab = Date.now();
     // Beobachten: wann erscheint die Zeile "neighbor preload start" und der Wechsel (höchstens 25 s)
@@ -111,7 +114,9 @@ async function scenario(type, name, view) {
     const ms = Number(/after (\d+) ms/.exec(sw ?? '')?.[1] ?? 0);
     r.notes.switchMs = ms;
     // Z2: Vorladen nach 1 s, Wechsel nach 2,5 bis 3,5 s statt über 4,5 s
-    c.hungStart = /video: switch ted-2:100 -> /.test(sw ?? '');
+    const hung = await page.evaluate(() => window.__hangN);
+    r.notes.hungN = hung;
+    c.hungStart = hung !== undefined && new RegExp(`video: switch ted-${hung}:100 -> `).test(sw ?? '');
     c.switched = ok;
     c.preloadWithin2200 = preloadAt !== null && preloadAt <= 2200;
     c.switchBetween2500and3500 = ms >= 2500 && ms <= 3500;
@@ -119,7 +124,7 @@ async function scenario(type, name, view) {
     const snd = await page.evaluate(() => ({ playing: [...document.querySelectorAll('video')].filter((v) => v.paused === false).map((v) => ({ muted: v.muted })), refused: window.__refused ?? [] }));
     r.notes.sound = snd;
     c.neighborPlaysLoud = snd.playing.length === 1 && snd.playing[0].muted === false;
-    c.noRefusedPlay = !d.some((l) => /hls play#\d+ refused/.test(l)) && !snd.refused.some((u) => !/\/2\.m3u8$/.test(u));
+    c.noRefusedPlay = !d.some((l) => /hls play#\d+ refused/.test(l)) && !snd.refused.some((u) => !new RegExp(`/${hung}\\.m3u8$`).test(u));
     c.noMutedRetry = !d.some((l) => /muted-retry/.test(l));
     const un = d.find((l) => /^video: unlock \d+ elements/.test(l));
     const m = /unlock (\d+) elements ok=(\d+) rejected=0 timeout=0 skipped=\d+ after \d+ ms$/.exec(un ?? '');
