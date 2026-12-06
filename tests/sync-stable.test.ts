@@ -64,7 +64,7 @@ describe('Sync: erster Upload nach stabilem Spielen', () => {
     const api = fakeApi();
     const lines: string[] = [];
     const d = { state: { ...emptyState(), momentSeen: { m1: 1_700_000_000_000 } as Record<string, number> } };
-    const s = createSync({
+    const s = createSync({ uploadGapMs: 0,
       getState: () => d.state,
       adopt: (fn) => (d.state = fn(d.state)),
       getKey: key,
@@ -111,7 +111,7 @@ describe('Sync: erster Upload nach stabilem Spielen', () => {
     const adopted: string[] = [];
     const lines: string[] = [];
     const d = { state: { ...emptyState(), momentSeen: { m1: 1_700_000_000_000 } as Record<string, number> } };
-    const s = createSync({
+    const s = createSync({ uploadGapMs: 0,
       getState: () => d.state,
       adopt: (fn) => (d.state = fn(d.state)),
       adoptDigest: (l) => adopted.push(l.week),

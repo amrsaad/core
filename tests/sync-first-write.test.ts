@@ -33,7 +33,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     const api = fakeApi();
     const lines: string[] = [];
     const d = { state: { ...emptyState(), momentSeen: { m1: 1_700_000_000_000 } as Record<string, number> } };
-    const s = createSync({
+    const s = createSync({ uploadGapMs: 0,
       getState: () => d.state,
       adopt: (fn) => (d.state = fn(d.state)),
       getKey: key,
@@ -65,7 +65,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
 
   const mk = (t: ReturnType<typeof dev>, extra: Record<string, unknown> = {}, fetchImpl: typeof fetch = t.api.fetch) => {
     const seen: { running: boolean; pending?: boolean; lastSync: number | null; error: string | null }[] = [];
-    const s2 = createSync({
+    const s2 = createSync({ uploadGapMs: 0,
       getState: () => t.state.state,
       adopt: (fn) => (t.state.state = fn(t.state.state)),
       getKey: key,

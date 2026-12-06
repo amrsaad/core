@@ -24,7 +24,7 @@ function device(api: FakeApi, fill = 5, token: string | null = TOKEN): Dev {
     },
     sync: undefined as unknown as Sync,
   };
-  d.sync = createSync({
+  d.sync = createSync({ uploadGapMs: 0,
     getState: () => d.state,
     adopt: (fn) => (d.state = fn(d.state)),
     getKey: () => rawKey(fill),
@@ -295,7 +295,7 @@ describe('Netzabbruch (Issue 9)', () => {
   it('Ein Token, das kurz nicht lesbar ist, gilt nie als entfernt', async () => {
     const api = fakeApi();
     let tok: string | null = TOKEN;
-    const s = createSync({ getState: () => emptyState(), adopt: () => {}, getKey: () => rawKey(5), getToken: async () => tok, fetchImpl: api.fetch, now: () => Date.now() });
+    const s = createSync({ uploadGapMs: 0, getState: () => emptyState(), adopt: () => {}, getKey: () => rawKey(5), getToken: async () => tok, fetchImpl: api.fetch, now: () => Date.now() });
     running.push(s);
     await s.start();
     await advance(10);
@@ -318,7 +318,7 @@ describe('Sync-Fehler sind lesbar, ein fehlendes online-Ereignis sperrt nie (Iss
   function plain(fetchImpl: typeof fetch) {
     const lines: string[] = [];
     const d = { state: emptyState() };
-    const s = createSync({ getState: () => d.state, adopt: (fn) => (d.state = fn(d.state)), getKey: () => rawKey(5), getToken: async () => TOKEN, fetchImpl, now: () => Date.now(), log: (l) => lines.push(l) });
+    const s = createSync({ uploadGapMs: 0, getState: () => d.state, adopt: (fn) => (d.state = fn(d.state)), getKey: () => rawKey(5), getToken: async () => TOKEN, fetchImpl, now: () => Date.now(), log: (l) => lines.push(l) });
     running.push(s);
     return { s, d, lines };
   }
