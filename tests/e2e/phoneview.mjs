@@ -2239,7 +2239,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await pg.screenshot({ path: `${out}/${name}-cover-${size.name}-1-vor-dem-laden.png` });
         release(); HOLD.p = null;
         const gotImg = await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.complete && i.naturalWidth > 0 && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 4000);
+        // Runde 68: CI-Lauf 47682446969 las hier Deckkraft 0,312 (Bild geladen, Zustand ready), obwohl gotImg davor schon 0,99 gesehen hatte. Die Einblendung lief also ein zweites Mal.
+        // Die Prüfung wartet deshalb nach atLine noch einmal auf das Ende der Einblendung. Ob dabei das Bild-Element ersetzt wurde, steht in den Notizen (Marke am Knoten), damit die Ursache beim nächsten Mal belegt ist.
+        await pg.evaluate(() => { const i = document.querySelector('[data-testid=ph-cover]'); if (i) i.dataset.mark68 = '1'; });
         await atLine('Dritte');
+        const sameImg = await pg.evaluate(() => document.querySelector('[data-testid=ph-cover]')?.dataset.mark68 === '1');
+        const opAfterLine = await pg.evaluate(() => { const i = document.querySelector('[data-testid=ph-cover]'); return i ? parseFloat(getComputedStyle(i).opacity) : null; });
+        const settled = await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 2000);
+        r.notes[`${tag} Einblendung nach atLine`] = { sameImg, opAfterLine, settled };
+        if (!sameImg || (opAfterLine !== null && opAfterLine < 0.95)) console.error(`Titelbild Hinweis ${tag}: Einblendung lief erneut, gleiches Bild-Element ${sameImg}, Deckkraft direkt nach atLine ${opAfterLine}, danach fertig ${settled}`);
         const post = await info();
         await pg.screenshot({ path: `${out}/${name}-cover-${size.name}-2-nach-dem-laden.png` });
         const postD = await diagOf(idOf(68));

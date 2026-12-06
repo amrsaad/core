@@ -61,14 +61,14 @@
   /* Notiz-Blase unter der Reiterleiste links statt unter der Karte */
   .vfeed[data-form='video']:not([data-phone]) .vnotes { top: calc(var(--top-c) + var(--head-h) + var(--s-2)); right: auto; left: calc(var(--safe-l) + var(--margin)); }
   /* Kontext-Blatt: die Karte reicht bis zum unteren Rand, das Blatt beginnt wie die anderen bei 35 Prozent der Höhe */
-  .vfeed:not([data-phone]) .vcap-sheet { top: calc(100% - var(--thumb-h)); }
+  .vfeed:not([data-phone]):not([data-form='text']) .vcap-sheet { top: calc(100% - var(--thumb-h)); }
 
   /* ---------- Audio und Text: Reihe unten ohne Beschriftung, Kopfzeile kompakt ---------- */
   /* Audio: das Cover entfällt (64 px klein, die Spalte darunter braucht die Höhe), Titel höchstens eine Zeile, Abstände enger. Alles andere bleibt in der Spalte. */
   .vfeed[data-form='audio']:not([data-phone]) { --art-top: calc(var(--top-c) + var(--head-h) + var(--s-1)); }
   .vfeed[data-form='audio']:not([data-phone]) .vaudio-art { display: none; }
-  .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack { top: var(--art-top); bottom: calc(var(--actions-top) + var(--s-2)); gap: var(--s-1); }
-  .vfeed[data-form='audio']:not([data-phone]) .vctrl { bottom: calc(var(--actions-top) + var(--s-2)); }
+  .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack { top: var(--art-top); bottom: calc(var(--actions-top) + var(--s-2) + var(--notes-row, 0px)); gap: var(--s-1); }
+  .vfeed[data-form='audio']:not([data-phone]) .vctrl { bottom: calc(var(--actions-top) + var(--s-2) + var(--notes-row, 0px)); }
   .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack .vtitle { -webkit-line-clamp: 1; line-clamp: 1; }
   .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack .vchannel { margin-bottom: var(--s-1); }
   .vfeed[data-form='audio']:not([data-phone]) .vaudio-stack .vinfo-tap { max-height: calc(var(--src-h) + var(--t-hook-lh)); }

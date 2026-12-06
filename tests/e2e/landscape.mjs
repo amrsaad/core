@@ -258,6 +258,7 @@ async function runProfile(type, launched, prof, tag) {
       return { over, cut, scrollH: document.scrollingElement.scrollHeight, H, W, bar: br ? { t: br.top, b: br.bottom, l: br.left, r: br.right } : null, bodyOverflow: body ? body.scrollHeight > body.clientHeight + 1 : false, nBlocks: blocks.length };
     });
     await shot(`5-${form}`);
+    eq(lab(`A6 ${form} Messung hat Blöcke`), r.nBlocks >= 5, () => `${r.nBlocks} Blöcke`);
     eq(lab(`A6 ${form} keine Überlappung`), r.over.length === 0, () => r.over.slice(0, 5).join(' | '));
     eq(lab(`A6 ${form} nichts abgeschnitten`), r.cut.length === 0 && !r.bodyOverflow, () => r.cut.slice(0, 5).join(' | ') + (r.bodyOverflow ? ' Textkörper läuft über' : ''));
     eq(lab(`A6 ${form} Leiste im Fenster`), !!r.bar && r.bar.t >= -0.5 && r.bar.b <= r.H + 0.5 && r.bar.l >= -0.5 && r.bar.r <= r.W + 0.5, () => JSON.stringify(r.bar));
