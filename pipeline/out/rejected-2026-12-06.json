@@ -1,18 +1,79 @@
 {
  "date": "2026-12-06",
  "seed": false,
- "candidates": 131,
- "accepted": 131,
- "rejectedCount": 0,
- "passRate": 1,
- "selected": 16,
+ "candidates": 157,
+ "accepted": 147,
+ "rejectedCount": 10,
+ "passRate": 0.936,
+ "selected": 17,
  "selectedByArea": {
   "brain": 14,
-  "body": 0,
+  "body": 1,
   "beat": 2
  },
- "total": 3783,
- "rejected": [],
+ "total": 3800,
+ "rejected": [
+  {
+   "id": "pmid:42760929",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Ischemic stroke-specific cognitive dysfunction"
+  },
+  {
+   "id": "pmid:41291444",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Machine learning-based classification of carotid plaques via ultrasound"
+  },
+  {
+   "id": "pmid:42597999",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Scope, Prospects, and Limitations of Living Systematic Reviews in Medical Literature"
+  },
+  {
+   "id": "pmid:42358410",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Generative Artificial Intelligence and Large Language Models in Clinical Oncology"
+  },
+  {
+   "id": "pmid:41718098",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Diagnostic Performance of Angiography-Derived Quantitative Flow Ratio"
+  },
+  {
+   "id": "pmid:41647518",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Diabetes mellitus and mortality in patients admitted to ICU with sepsis: a meta-analysis"
+  },
+  {
+   "id": "pmid:41725851",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Efficacy and safety of desvenlafaxine in treating patients with major depressive disorder"
+  },
+  {
+   "id": "pmid:41354974",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Transforming Vitiligo Diagnosis and Treatment Through Artificial Intelligence: A Review"
+  },
+  {
+   "id": "pmid:42785050",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Artificial intelligence in clinical neurophysiology: IFCN handbook chapter"
+  },
+  {
+   "id": "pmid:42923220",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "From task-specific AI to multimodal foundation models in PET/CT"
+  }
+ ],
  "skippedByBuilder": [
   {
    "id": "arxiv:2612.06312",
@@ -2344,6 +2405,182 @@
   },
   {
    "id": "pmid:40691019",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38430990",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:36402656",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38574851",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:35063409",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37406879",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39167582",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41265720",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41106581",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40849032",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40850453",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43110401",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39739514",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42896642",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41954482",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:42673689",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41597313",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39058366",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42454074",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42311254",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42292214",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42088678",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41180563",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41124146",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42516197",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41221238",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39033340",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41393720",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42445506",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42870152",
+   "reason": "Sperrliste: abgeschnittener Ausblick"
+  },
+  {
+   "id": "pmid:42712574",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42724111",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42948079",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42825240",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:42914667",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42179182",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42857481",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42539830",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42986796",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42718774",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42991639",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42428916",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42099707",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42523574",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43094635",
    "reason": "Titel zu lang für Headline"
   }
  ]
