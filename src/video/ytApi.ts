@@ -16,6 +16,9 @@ import { aheadOf, skipsReload } from '../moments/neighborGate';
 /** gainDb: Anpassung der Lautheit des Moments in dB (Entscheidung 16), fehlt sie, bleibt der Moment unverändert */
 export type YTLoad = string | { videoId: string; startSeconds?: number; endSeconds?: number; gainDb?: number; suggestedQuality?: string };
 
+/** Runde 65: Ergebnis von unlockMedia je Slot. n = angespielte Elemente, skipped = nicht freigeschaltet, aber mit Quelle (bleiben unberührt) */
+export interface UnlockResult { n: number; ok: number; rejected: number; timeout: number; skipped: number }
+
 export interface YTPlayer {
   loadVideoById(arg: YTLoad): void;
   cueVideoById(arg: YTLoad): void;
@@ -73,6 +76,12 @@ export interface YTPlayer {
    * nicht der laufende Moment ist. true, wenn etwas freigegeben wurde. Der Slot muss danach neu geladen werden (cue).
    */
   unloadPreload?(): boolean;
+  /**
+   * Runde 65 (nur Stream-Player): die Elemente dieses Slots, die noch keine Quelle tragen und nie in einer Geste gespielt haben, werden jetzt (in der Geste) einmal stumm mit
+   * der Stille angespielt und wieder freigegeben. iOS erlaubt play() mit Ton ohne Geste nur Elementen, die schon durch eine Geste gespielt haben. Ohne das lehnt es den
+   * automatischen Wechsel auf einen Nachbarn ab ("refused NotAllowedError", dann stumm). Elemente mit Quelle bleiben unberührt (skipped).
+   */
+  unlockMedia?(): Promise<UnlockResult> | null;
   /**
    * Runde 15, nur Stream-Player: einmal behutsam nachhelfen, wenn der laufende Moment in waiting hängt. Pausiert: play() erneut,
    * sonst die Position um 0,1 s vorsetzen. Gibt die Art zurück, null wenn nichts getan wurde.
@@ -417,6 +426,10 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   const video = mkVideo(false);
   const videoL = mkVideo(true);
   const all = [video, videoL];
+  /** Runde 65: Elemente, die gerade die Stille zum Freischalten spielen: ihre Ereignisse (play, pause, waiting) sind kein Zustand des Moments */
+  const probing = new Set<HTMLMediaElement>();
+  /** Runde 65: Elemente, deren play() einmal in einer Geste angenommen wurde */
+  const unlockedEls = new WeakSet<HTMLMediaElement>();
   const isLevel = (e: HTMLMediaElement) => e === videoL;
   /** Das Element des laufenden HLS-Moments. Die anderen sind angehalten. */
   let media: HTMLMediaElement = video;
@@ -512,7 +525,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   };
   for (const el of all) {
     // Ereignisse der gerade nicht benutzten Elemente zählen nicht, im Audio-Reiter gehört der Ton dem audioDeck
-    const mine = () => !deckMode && el === media;
+    const mine = () => !probing.has(el) && !deckMode && el === media;
     // Messung für die Untertitel: Zeit des Elements, das Ton ausgibt (Video-Reiter: der Slot)
     const tick = () => {
       if (mine() && mode === 'hls') events.onTime?.(el.currentTime + offset, el.playbackRate || 1, !el.paused && el.readyState >= 3);
@@ -728,6 +741,43 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     if (e.playbackRate !== rate) e.playbackRate = rate;
   };
 
+  /**
+   * Runde 65: ein Element ohne Quelle einmal stumm mit der Stille anspielen (play in der Geste hebt auf iOS die Sperre für Ton auf), danach anhalten und Quelle wieder freigeben.
+   * Übernimmt prepareHls das Element währenddessen (dataset.src), bleibt dessen Quelle unberührt. Ereignisse des Elements gelten in dieser Zeit nicht als Zustand des Moments (probing).
+   */
+  const probeUnlock = (e: HTMLMediaElement): Promise<'ok' | 'rejected' | 'timeout'> =>
+    new Promise((resolve) => {
+      const wasMuted = e.muted;
+      let done = false;
+      let timer = 0;
+      const end = (r: 'ok' | 'rejected' | 'timeout') => {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        if (!e.dataset.src) {
+          try { e.pause(); } catch { /* kein Medium */ }
+          e.removeAttribute('src');
+          e.load();
+          e.muted = wasMuted;
+          // Die Ereignisse von pause und load kommen noch an: erst danach zählt das Element wieder
+          window.setTimeout(() => probing.delete(e), 150);
+        }
+        if (r === 'ok') unlockedEls.add(e);
+        resolve(r);
+      };
+      probing.add(e);
+      timer = window.setTimeout(() => end('timeout'), 1000);
+      try {
+        e.muted = true;
+        e.src = silentWav();
+        const p = e.play();
+        if (p) p.then(() => end('ok'), (err: unknown) => end((err instanceof Error ? err.name : '') === 'NotAllowedError' ? 'rejected' : 'timeout'));
+        else end('ok');
+      } catch {
+        end('timeout');
+      }
+    });
+
   const pending = new WeakMap<HTMLMediaElement, () => void>();
   /** Runde 15: Grund für ein gewolltes erneutes Laden des Moments (Netzfehler, Spurwechsel), gesetzt unmittelbar vor prepareHls, für die Zeile "hls reload" */
   let reloadWhy = '';
@@ -829,6 +879,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     pending.delete(el);
     if (el.dataset.src !== src) {
       el.dataset.src = src;
+      // Runde 65: ein laufendes Freischalten dieses Elements endet hier, ab jetzt gelten seine Ereignisse wieder
+      probing.delete(el);
       hlsProgress = 0;
       playingAt = 0;
       waitingAt = 0;
@@ -1083,6 +1135,18 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       } catch { /* kein buffered */ }
       const playing = !el.paused && playingAt > 0;
       return { rs: el.readyState, paused: el.paused, playing, playingMs: playing ? Math.round(now - playingAt) : 0, waitingMs: waitingAt ? Math.round(now - waitingAt) : 0, ahead, loaded: !!el.getAttribute('src') };
+    },
+    unlockMedia: () => {
+      if (deckMode) return null;
+      const todo: HTMLMediaElement[] = [];
+      let skipped = 0;
+      for (const e of all) {
+        if (unlockedEls.has(e) || probing.has(e)) continue;
+        if (e.dataset.src || e.getAttribute('src')) skipped++;
+        else todo.push(e);
+      }
+      if (!todo.length && !skipped) return null;
+      return Promise.all(todo.map((e) => probeUnlock(e))).then((rs) => ({ n: todo.length, ok: rs.filter((r) => r === 'ok').length, rejected: rs.filter((r) => r === 'rejected').length, timeout: rs.filter((r) => r === 'timeout').length, skipped }));
     },
     unloadPreload: () => {
       // Nur ein Element, das nicht spielt und nichts abspielen soll. Quelle freigeben (removeAttribute und load()) beendet die Anfragen sicher,

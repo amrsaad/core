@@ -8,10 +8,10 @@ import { createPortal, flushSync } from 'react-dom';
 import { dayKey, now as clockNow } from '../lib/clock';
 import { AREA_COLOR, AREA_LABEL, topicLabel } from '../lib/labels';
 import type { AppState } from '../lib/state';
-import { AUDIO_ONLY, audioDeck, createPlayer, deckClipOf, HLS, isIOS, LOCAL, lazyYT, loadYT, offlineYT, setDeckForm, STATE, type YTPlayer } from '../video/ytApi';
+import { AUDIO_ONLY, audioDeck, createPlayer, deckClipOf, HLS, isIOS, LOCAL, lazyYT, loadYT, offlineYT, setDeckForm, STATE, type UnlockResult, type YTPlayer } from '../video/ytApi';
 import { POOL, POOL_WINDOW, RESCUE_FAST, RESCUE_FAST_MS, RESCUE_RETRY_MAX, STALL_SWITCH_MS, type DeckClip } from '../video/audioDeck';
 import { canWarm, coverMs, onNonCurrentPlaying, roleOf, swipePlan, videoStats, WARM_MS, type SlotView, type WarmCtx, type WarmState } from '../video/warmup';
-import { clearFirstGesturePointer, firstGesturePointer, gestureSeen, isFlat, onGesture, tabAfterSwipe, tabSwipe, type Gesture } from './gesture';
+import { activationAgeMs, clearFirstGesturePointer, firstGesturePointer, gestureSeen, isFlat, onGesture, tabAfterSwipe, tabSwipe, type Gesture } from './gesture';
 import { hintVisible, SOUND_NONE } from './soundHint';
 import { errorAction, recoverDelay, resumePos } from './netrecover';
 import { isYtId } from './contract';
@@ -186,6 +186,8 @@ const newSlot = (): Slot => ({ host: null, el: null, player: null, lateMount: nu
 const IOS = isIOS();
 /** Zeitfenster, in dem ein Start im Wisch-Handler für den folgenden goTo gilt */
 const GESTURE_MS = 3000;
+/** Runde 65: so lange nach einer Geste gilt sie für das Freischalten der Video-Elemente noch (WebKit reicht sie an Zeitgeber unter einer Sekunde weiter) */
+const UNLOCK_GESTURE_MS = 900;
 /** Fremdpause so kurz nach dem eigenen Start zählt als Selbstpause des Players (Brief 23, Variante c: "innerhalb 2 s") */
 const SELF_PAUSE_MS = 2500;
 /** So lange darf der eine Weiterstart nach der Selbstpause brauchen, bis die Tippfläche kommt */
@@ -754,6 +756,33 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const applySound = (p: YTPlayer) => (soundOn.current ? p.unMute() : p.mute());
   /** Brief 23: YouTube-Moment auf iOS (nur cue, Start im Wisch-Handler) */
   const iosYt = (m: Moment | undefined): boolean => IOS && !!m && m.form !== 'text' && !m.audio && !ytStub.current && streamKind(m) === 'youtube';
+  const unlockLast = useRef('');
+  /**
+   * Runde 65: in der Geste alle Video-Elemente der Nachbar-Slots freischalten (stumm mit der Stille anspielen), wie es das Audio-Deck mit seinen Elementen tut. Ohne das lehnt iOS das
+   * play() mit Ton ab, das der automatische Wechsel auf einen Nachbarn ohne Geste schickt ("refused NotAllowedError", dann stumm gestartet, ein Tipp nur für den Ton).
+   * Der aktive Slot bleibt unberührt: sein Start läuft selbst in der Geste. Elemente mit Quelle auch (skipped).
+   * Läuft nur bis UNLOCK_GESTURE_MS nach einer Aktivierung (gesture.ts, activationAgeMs): WebKit reicht die Geste an Zeitgeber unter einer Sekunde weiter, der Feed baut seine Player
+   * nach einem Reiterwechsel noch in diesem Fenster. Spätere Player kommen bei der nächsten Geste dran (Elemente ohne Quelle).
+   */
+  const unlockVideoEls = () => {
+    if (form !== 'video' || activationAgeMs() > UNLOCK_GESTURE_MS) return;
+    const t = Date.now();
+    const rs: Promise<UnlockResult>[] = [];
+    for (const sl of slots.current) {
+      if (!sl.player || sl.index === idxRef.current) continue;
+      const r = sl.player.unlockMedia?.();
+      if (r) rs.push(r);
+    }
+    if (!rs.length) return;
+    void Promise.all(rs).then((all) => {
+      const sum = (k: keyof UnlockResult) => all.reduce((a, r) => a + r[k], 0);
+      const line = `video: unlock ${sum('n')} elements ok=${sum('ok')} rejected=${sum('rejected')} timeout=${sum('timeout')} skipped=${sum('skipped')}`;
+      // Eine Zeile je Änderung: Gesten ohne Neues (alles schon frei) bleiben still
+      if (line === unlockLast.current) return;
+      unlockLast.current = line;
+      diag.current.push(`${line} after ${Date.now() - t} ms`);
+    });
+  };
   /** Ein im Wisch-Handler gestarteter Moment, der nie aktuell wurde (Finger fängt die Feder, Seite federt zurück): anhalten, der aktuelle läuft weiter */
   const undoGesturePlay = (keep?: Slot) => {
     let undone = false;
@@ -2405,6 +2434,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           }
         }
         if (failedCurrent.length) goTo(idxRef.current + 1);
+        // Runde 65: die neuen Player haben ihre Elemente, die Geste (Reiterwechsel) ist höchstens UNLOCK_GESTURE_MS her: Nachbar-Elemente jetzt freischalten
+        unlockVideoEls();
         fillPoolRef.current();
     };
     void (async () => {
@@ -3913,6 +3944,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    *  erkennt daran, dass ihr Tipp die erste Geste war, auch bei langem Drücken, langsamem Gerät, reinem Klick oder touchend plus Klick. */
   const firstOpen = useRef(false);
   gestureRef.current = (g) => {
+    if (g.type !== 'pointerdown') unlockVideoEls();
     if (g.first) firstOpen.current = true;
     else if (g.type === 'pointerdown' || g.type === 'keydown') firstOpen.current = false;
     let first = g.first;

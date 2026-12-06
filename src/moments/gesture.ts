@@ -16,6 +16,10 @@ const subs = new Set<Listener>();
 let seen = false;
 let firstPointer = -1;
 let installed = false;
+/** Runde 65: Zeitpunkt der letzten Geste, die iOS als Aktivierung zählt (alles ausser pointerdown), über alle Feeds hinweg (ein neuer Feed kennt die Geste, die ihn gebaut hat) */
+let lastAct = -1e9;
+/** Runde 65: Millisekunden seit der letzten Aktivierung (sehr gross, wenn es noch keine gab) */
+export const activationAgeMs = (): number => performance.now() - lastAct;
 
 /** Hat es auf dieser Seite schon eine Geste gegeben? Ein neu gebauter Feed (Reiterwechsel) übernimmt den Ton daraus. */
 export const gestureSeen = (): boolean => seen;
@@ -36,6 +40,7 @@ export function onGesture(f: Listener): () => void {
 export function emitGesture(type: string, pointerId = -1): Gesture {
   const first = !seen;
   seen = true;
+  if (type !== 'pointerdown') lastAct = performance.now();
   if (first) firstPointer = pointerId;
   const g: Gesture = { first, type, pointerId };
   for (const f of [...subs]) {
@@ -64,6 +69,7 @@ export function installGestures(doc: Document = document): () => void {
 /** Nur Tests: Zustand zurücksetzen */
 export function resetGesturesForTest(): void {
   seen = false;
+  lastAct = -1e9;
   firstPointer = -1;
   subs.clear();
 }
