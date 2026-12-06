@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T12:44:51.251Z",
+ "at": "2026-12-06T15:25:01.633Z",
  "runs": [
   {
    "variant": "webkit",
@@ -22,16 +22,53 @@
     "audioTab": true,
     "arabicReached": true,
     "audioPayload": true,
-    "arabicRtl": true,
     "audioLinkShort": true,
     "arabicTextNotEnglish": true,
+    "card short geteilt": true,
+    "card short 1080x1080": true,
+    "card short text zwei Zeilen": true,
+    "card short innerhalb der Ränder": true,
+    "card short Zeilen": true,
+    "card short Ausrichtung": true,
+    "card short Bereichsfarbe": true,
+    "card short unten und oben": true,
+    "card short Erzeugungszeit": true,
+    "card long geteilt": true,
+    "card long 1080x1080": true,
+    "card long text zwei Zeilen": true,
+    "card long innerhalb der Ränder": true,
+    "card long Zeilen": true,
+    "card long Ausrichtung": true,
+    "card long Bereichsfarbe": true,
+    "card long unten und oben": true,
+    "card long Erzeugungszeit": true,
+    "card ar-short geteilt": true,
+    "card ar-short 1080x1080": true,
+    "card ar-short text zwei Zeilen": true,
+    "card ar-short innerhalb der Ränder": true,
+    "card ar-short Zeilen": true,
+    "card ar-short Ausrichtung": true,
+    "card ar-short Bereichsfarbe": true,
+    "card ar-short unten und oben": true,
+    "card ar-short Erzeugungszeit": true,
+    "card ar-long geteilt": true,
+    "card ar-long 1080x1080": true,
+    "card ar-long text zwei Zeilen": true,
+    "card ar-long innerhalb der Ränder": true,
+    "card ar-long Zeilen": true,
+    "card ar-long Ausrichtung": true,
+    "card ar-long Bereichsfarbe": true,
+    "card ar-long unten und oben": true,
+    "card ar-long Erzeugungszeit": true,
+    "noFilesFallsBackToText": true,
+    "noFilesThreeLines": true,
+    "abortSilent": true,
     "clipRenders": true,
     "clipHook": true,
     "clipChannelEpisode": true,
-    "clipCaption": true,
     "clipEpisodeLink": true,
     "clipAudioElement": true,
-    "clipLightDiffers": true,
+    "clipFixedDark": true,
     "audioJumpsToStart": true,
     "audioStopsAtEnd": true,
     "audioNeverBeforeStart": true,
@@ -46,6 +83,7 @@
     "clipJRenders": true,
     "clipBadZ": true,
     "appLinkOpens": true,
+    "arabicRtl": true,
     "pageErrors": 0
    },
    "column": {
@@ -102,39 +140,160 @@
     "h": "Share hook 0"
    },
    "linkLength": 134,
-   "copied": "Share hook 0\n\nContext one 0. Context two 0.\n\nKanal 0 · Folge 0 · 1:40\n\nhttp://127.0.0.1:4191/core/clip/#zq1YqU7Iy1FFKU7JSKstMSc1X0lEqBrKLMxKLDCAAKJIIVGNgoKOUBKTNgHQOUEVqHlAiBcjIKSkCsjKArGCgplSFjPz8bAUDpVoA",
-   "arId": "shar0000013:100",
-   "payloadAudio": {
-    "v": 1,
-    "f": "audio",
-    "s": "https://stream.test/ep13.mp3",
-    "a": 100,
-    "b": 160,
-    "l": "ar",
-    "d": "rtl",
-    "h": "العين لا تنام 13"
+   "copied": "Share hook 0\nKanal 0 · Folge 0\nhttp://127.0.0.1:4191/core/clip/#zq1YqU7Iy1FFKU7JSKstMSc1X0lEqBrKLMxKLDCAAKJIIVGNgoKOUBKTNgHQOUEVqHlAiBcjIKSkCsjKArGCgplSFjPz8bAUDpVoA",
+   "arId": "shar0000015:100",
+   "linkLengthAudio": 58,
+   "cards": {
+    "short": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "Kanal 7 · Folge 7\nhttp://127.0.0.1:4191/core/clip/#sjqWVmWw.2ns90_xc-4c8MZbt",
+     "outside": 0,
+     "bands": 1,
+     "inkTop": 348,
+     "inkBottom": 403,
+     "minX": 97,
+     "maxX": 538,
+     "dot": {
+      "l": [
+       165,
+       148,
+       255
+      ],
+      "r": [
+       11,
+       14,
+       19
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      49
+     ],
+     "estLines": 1
+    },
+    "long": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "Kanal 6 · Folge 6\nhttp://127.0.0.1:4191/core/clip/#sjNbRDsY.MQIeDbbBB6w07e8j",
+     "outside": 0,
+     "bands": 4,
+     "inkTop": 248,
+     "inkBottom": 507,
+     "minX": 96,
+     "maxX": 967,
+     "dot": {
+      "l": [
+       212,
+       169,
+       76
+      ],
+      "r": [
+       11,
+       14,
+       19
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      71
+     ],
+     "estLines": 4
+    },
+    "ar-short": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "قناة 12 · الحلقة 12\nhttp://127.0.0.1:4191/core/clip/#siz0vRgg.raJ_HNzcGqeSxZmz",
+     "outside": 0,
+     "bands": 1,
+     "inkTop": 377,
+     "inkBottom": 462,
+     "minX": 494,
+     "maxX": 979,
+     "dot": {
+      "l": [
+       11,
+       14,
+       19
+      ],
+      "r": [
+       212,
+       169,
+       76
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      45
+     ],
+     "estLines": 1
+    },
+    "ar-long": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "قناة 13 · الحلقة 13\nhttp://127.0.0.1:4191/core/clip/#sqSHrECI.J7JlxLZZUnkfTJ5V",
+     "outside": 0,
+     "bands": 2,
+     "inkTop": 268,
+     "inkBottom": 512,
+     "minX": 186,
+     "maxX": 981,
+     "dot": {
+      "l": [
+       11,
+       14,
+       19
+      ],
+      "r": [
+       165,
+       148,
+       255
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      53.00000000000091
+     ],
+     "estLines": 4
+    }
    },
-   "linkLengthAudio": 182,
    "clip": {
     "form": "audio",
     "dir": "ltr",
     "title": "Clip hook from the hash · Clip channel",
-    "kicker": "Clip channel · Episode 7",
+    "channel": "Clip channel",
+    "episode": "Episode 7",
     "hook": "Clip hook from the hash",
-    "caption": [
-     "Caption line one.",
-     "Caption line two."
-    ],
     "link": "https://podcast.test/ep7",
     "audio": true,
     "start": "3",
     "play": true,
-    "bg": "rgb(10, 14, 18)",
+    "bg": "rgb(11, 14, 19)",
     "fg": "rgb(255, 255, 255)",
     "nothingLocked": true
    },
-   "audioT0": 3.0148295,
-   "audioT1": 5.010895939,
+   "audioT0": 3.008634787,
+   "audioT1": 5.008456686,
    "ar": {
     "dir": "rtl",
     "html": "rtl",
@@ -148,11 +307,10 @@
    },
    "clipZ": {
     "hook": "Clip hook from the hash",
-    "kicker": "127.0.0.1",
-    "caption": 0,
+    "header": false,
     "link": "http://127.0.0.1:4191/core/e2e/clip.wav#t=3",
     "start": "3",
-    "title": "Clip hook from the hash · 127.0.0.1"
+    "title": "Clip hook from the hash"
    },
    "errors": [],
    "ok": true
@@ -178,16 +336,53 @@
     "audioTab": true,
     "arabicReached": true,
     "audioPayload": true,
-    "arabicRtl": true,
     "audioLinkShort": true,
     "arabicTextNotEnglish": true,
+    "card short geteilt": true,
+    "card short 1080x1080": true,
+    "card short text zwei Zeilen": true,
+    "card short innerhalb der Ränder": true,
+    "card short Zeilen": true,
+    "card short Ausrichtung": true,
+    "card short Bereichsfarbe": true,
+    "card short unten und oben": true,
+    "card short Erzeugungszeit": true,
+    "card long geteilt": true,
+    "card long 1080x1080": true,
+    "card long text zwei Zeilen": true,
+    "card long innerhalb der Ränder": true,
+    "card long Zeilen": true,
+    "card long Ausrichtung": true,
+    "card long Bereichsfarbe": true,
+    "card long unten und oben": true,
+    "card long Erzeugungszeit": true,
+    "card ar-short geteilt": true,
+    "card ar-short 1080x1080": true,
+    "card ar-short text zwei Zeilen": true,
+    "card ar-short innerhalb der Ränder": true,
+    "card ar-short Zeilen": true,
+    "card ar-short Ausrichtung": true,
+    "card ar-short Bereichsfarbe": true,
+    "card ar-short unten und oben": true,
+    "card ar-short Erzeugungszeit": true,
+    "card ar-long geteilt": true,
+    "card ar-long 1080x1080": true,
+    "card ar-long text zwei Zeilen": true,
+    "card ar-long innerhalb der Ränder": true,
+    "card ar-long Zeilen": true,
+    "card ar-long Ausrichtung": true,
+    "card ar-long Bereichsfarbe": true,
+    "card ar-long unten und oben": true,
+    "card ar-long Erzeugungszeit": true,
+    "noFilesFallsBackToText": true,
+    "noFilesThreeLines": true,
+    "abortSilent": true,
     "clipRenders": true,
     "clipHook": true,
     "clipChannelEpisode": true,
-    "clipCaption": true,
     "clipEpisodeLink": true,
     "clipAudioElement": true,
-    "clipLightDiffers": true,
+    "clipFixedDark": true,
     "audioJumpsToStart": true,
     "audioStopsAtEnd": true,
     "audioNeverBeforeStart": true,
@@ -202,6 +397,7 @@
     "clipJRenders": true,
     "clipBadZ": true,
     "appLinkOpens": true,
+    "arabicRtl": true,
     "pageErrors": 0
    },
    "column": {
@@ -258,39 +454,160 @@
     "h": "Share hook 0"
    },
    "linkLength": 134,
-   "copied": "Share hook 0\n\nContext one 0. Context two 0.\n\nKanal 0 · Folge 0 · 1:40\n\nhttp://127.0.0.1:4191/core/clip/#zJcExDoAgDEDRq5A_dyiLQ6_hCTBgaiSSgGEx3t3B9x4mFoUdYx65NISBMTx1_SEkLKoKGxYXFSpGuRAyRr07gmOsnnoJ3toZlPcD",
-   "arId": "shar0000013:100",
-   "payloadAudio": {
-    "v": 1,
-    "f": "audio",
-    "s": "https://stream.test/ep13.mp3",
-    "a": 100,
-    "b": 160,
-    "l": "ar",
-    "d": "rtl",
-    "h": "العين لا تنام 13"
+   "copied": "Share hook 0\nKanal 0 · Folge 0\nhttp://127.0.0.1:4191/core/clip/#zJcExDoAgDEDRq5A_dyiLQ6_hCTBgaiSSgGEx3t3B9x4mFoUdYx65NISBMTx1_SEkLKoKGxYXFSpGuRAyRr07gmOsnnoJ3toZlPcD",
+   "arId": "shar0000015:100",
+   "linkLengthAudio": 58,
+   "cards": {
+    "short": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "Kanal 7 · Folge 7\nhttp://127.0.0.1:4191/core/clip/#sjqWVmWw.2ns90_xc-4c8MZbt",
+     "outside": 0,
+     "bands": 1,
+     "inkTop": 336,
+     "inkBottom": 389,
+     "minX": 99,
+     "maxX": 537,
+     "dot": {
+      "l": [
+       165,
+       148,
+       255
+      ],
+      "r": [
+       11,
+       14,
+       19
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      18.399999999906868
+     ],
+     "estLines": 1
+    },
+    "long": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "Kanal 6 · Folge 6\nhttp://127.0.0.1:4191/core/clip/#sjNbRDsY.MQIeDbbBB6w07e8j",
+     "outside": 0,
+     "bands": 4,
+     "inkTop": 240,
+     "inkBottom": 497,
+     "minX": 96,
+     "maxX": 967,
+     "dot": {
+      "l": [
+       212,
+       169,
+       76
+      ],
+      "r": [
+       11,
+       14,
+       19
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      20.600000000093132
+     ],
+     "estLines": 4
+    },
+    "ar-short": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "قناة 12 · الحلقة 12\nhttp://127.0.0.1:4191/core/clip/#siz0vRgg.raJ_HNzcGqeSxZmz",
+     "outside": 0,
+     "bands": 1,
+     "inkTop": 333,
+     "inkBottom": 418,
+     "minX": 495,
+     "maxX": 979,
+     "dot": {
+      "l": [
+       11,
+       14,
+       19
+      ],
+      "r": [
+       212,
+       169,
+       76
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      14.900000000372529
+     ],
+     "estLines": 1
+    },
+    "ar-long": {
+     "w": 1080,
+     "h": 1080,
+     "type": "image/png",
+     "name": "core-clip.png",
+     "files": 1,
+     "text": "قناة 13 · الحلقة 13\nhttp://127.0.0.1:4191/core/clip/#sqSHrECI.J7JlxLZZUnkfTJ5V",
+     "outside": 0,
+     "bands": 1,
+     "inkTop": 237,
+     "inkBottom": 488,
+     "minX": 189,
+     "maxX": 981,
+     "dot": {
+      "l": [
+       11,
+       14,
+       19
+      ],
+      "r": [
+       165,
+       148,
+       255
+      ]
+     },
+     "whiteBottom": true,
+     "mutedBottom": true,
+     "mutedTop": true,
+     "ms": [
+      19.899999999906868
+     ],
+     "estLines": 4
+    }
    },
-   "linkLengthAudio": 185,
    "clip": {
     "form": "audio",
     "dir": "ltr",
     "title": "Clip hook from the hash · Clip channel",
-    "kicker": "Clip channel · Episode 7",
+    "channel": "Clip channel",
+    "episode": "Episode 7",
     "hook": "Clip hook from the hash",
-    "caption": [
-     "Caption line one.",
-     "Caption line two."
-    ],
     "link": "https://podcast.test/ep7",
     "audio": true,
     "start": "3",
     "play": true,
-    "bg": "rgb(10, 14, 18)",
+    "bg": "rgb(11, 14, 19)",
     "fg": "rgb(255, 255, 255)",
     "nothingLocked": true
    },
    "audioT0": 3,
-   "audioT1": 5.034651,
+   "audioT1": 5.008061,
    "ar": {
     "dir": "rtl",
     "html": "rtl",
@@ -304,11 +621,10 @@
    },
    "clipZ": {
     "hook": "Clip hook from the hash",
-    "kicker": "127.0.0.1",
-    "caption": 0,
+    "header": false,
     "link": "http://127.0.0.1:4191/core/e2e/clip.wav#t=3",
     "start": "3",
-    "title": "Clip hook from the hash · 127.0.0.1"
+    "title": "Clip hook from the hash"
    },
    "errors": [],
    "ok": true
