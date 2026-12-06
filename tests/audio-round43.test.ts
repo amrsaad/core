@@ -1,6 +1,6 @@
 // Runde 43 (Gerätelog 26.11.2026 11:43 bis 12:04, sehr schwaches Mobilnetz): A) verdeckt bleibt eine stumme Quelle nicht länger als BG_DEAD_NEXT_MS ohne nächsten Kandidaten (BG_DEAD_NEXT),
 // B) die Zeit des laufenden Moments steht STALL_SWITCH_MS und ein Element ist bereit: Wechsel darauf (STALL_SWITCH). Entscheidungslogik als reine Funktionen, dazu das Deck mit nachgebautem Element.
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AudioDeck,
   BG_DEAD_NEXT,
@@ -553,6 +553,18 @@ describe('Runde 65: kein Durchwechseln, wenn die Ausgabe steht', () => {
     Object.defineProperty(navigator, 'audioSession', { configurable: true, value: o });
     return o;
   };
+  // Node 20 (CI) kennt kein globales navigator, Node 22 schon: für diesen Block ein leeres Objekt bereitstellen, wenn es fehlt
+  const g = globalThis as unknown as { navigator?: unknown };
+  let ownNavigator = false;
+  beforeAll(() => {
+    if (typeof g.navigator === 'undefined') {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, writable: true, value: {} });
+      ownNavigator = true;
+    }
+  });
+  afterAll(() => {
+    if (ownNavigator) delete g.navigator;
+  });
   afterEach(() => {
     delete (navigator as unknown as { audioSession?: unknown }).audioSession;
   });
