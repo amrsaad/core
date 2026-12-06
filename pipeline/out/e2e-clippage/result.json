@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T15:26:07.650Z",
+ "at": "2026-12-06T16:42:14.584Z",
  "runs": [
   {
    "variant": "webkit",
@@ -29,7 +29,44 @@
     "latTempo": true,
     "latEnds": true,
     "latEndState": true,
-    "latRepeat": true
+    "latRepeat": true,
+    "latEndByTimeupdate": true,
+    "noimgOpens": true,
+    "noimgLetter": true,
+    "noimgNoOverlap": true,
+    "arOpens": true,
+    "arMirrored": true,
+    "arFont": true,
+    "arTimes": true,
+    "arFootLtr": true,
+    "arNoHostname": true,
+    "arNoOverlap": true,
+    "arNoScroll": true,
+    "arHookRight": true,
+    "arCueChanges": true,
+    "textOpens": true,
+    "textBlock": true,
+    "textNoOverlap": true,
+    "videoOpens": true,
+    "videoBlock": true,
+    "videoNoOverlap": true,
+    "videoNoScroll": true,
+    "ytOpens": true,
+    "ytEmbed": true,
+    "ytNoOverlap": true,
+    "ytNoScroll": true,
+    "failOpens": true,
+    "failShowsLink": true,
+    "unknownCid": true,
+    "unknownCidNoPlayer": true,
+    "wrongSecret": true,
+    "networkError": true,
+    "oldZ": true,
+    "oldZNoHostname": true,
+    "oldJ": true,
+    "oldLong": true,
+    "badHash": true,
+    "pageErrors": 0
    },
    "lat": {
     "channel": "Example Channel",
@@ -147,13 +184,13 @@
    },
    "mid": {
     "el": "0:01",
-    "w": 24.471735,
+    "w": 24.77199,
     "nxt": "Third subtitle line",
     "h": 120,
-    "t": 2.979315113
+    "t": 2.988148953
    },
    "seek": {
-    "t": 5.231986386,
+    "t": 5.231741779,
     "el": "0:04"
    },
    "tempo": [
@@ -172,7 +209,7 @@
    ],
    "end": {
     "paused": true,
-    "t": 9.025214206,
+    "t": 9.010989134,
     "el": "0:08",
     "len": "0:08",
     "label": "Replay"
@@ -188,7 +225,7 @@
     ],
     [
      "playing",
-     1.160786076,
+     1.163961032,
      false,
      false,
      false,
@@ -196,7 +233,7 @@
     ],
     [
      "playing",
-     1.326364524,
+     1.332768264,
      false,
      false,
      false,
@@ -204,7 +241,7 @@
     ],
     [
      "playing",
-     1.488288926,
+     1.499664196,
      false,
      false,
      false,
@@ -212,11 +249,212 @@
     ]
    ],
    "repeat": {
-    "t": 1.65577754,
+    "t": 1.687434774,
     "el": "0:00"
    },
-   "error": "Error: page.evaluate: TypeError: null is not an object (evaluating 'document.querySelector('[data-testid=clip-player]').dataset')",
-   "ok": false
+   "endByEvent": {
+    "was": false,
+    "pausedNow": true,
+    "phase": "done",
+    "el": "0:08",
+    "label": ""
+   },
+   "noimg": {
+    "t": "Z",
+    "w": 56,
+    "h": 56,
+    "bg": "rgb(26, 31, 39)",
+    "rad": "12px",
+    "img": false,
+    "chip": "Body",
+    "dot": "rgb(74, 222, 128)",
+    "play": "rgb(74, 222, 128)"
+   },
+   "ar": {
+    "dir": "rtl",
+    "lang": "ar",
+    "thumbX": 321,
+    "chX": 16,
+    "thumbR": 377,
+    "hookAlign": "start",
+    "hookSize": "28px",
+    "hookFont": "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+    "hookDir": "rtl",
+    "chip": "Brain",
+    "chipDot": 369,
+    "chipText": 16,
+    "epCut": true,
+    "cueDir": "rtl",
+    "now": "هذا سطر تجريبي أول لاختبار العرض",
+    "len": "0:08",
+    "elapsed": "0:00"
+   },
+   "arLayout": {
+    "rects": [
+     {
+      "s": "[data-testid=clip-header]",
+      "x": 16,
+      "y": 16,
+      "r": 377,
+      "b": 72
+     },
+     {
+      "s": "[data-testid=clip-chip]",
+      "x": 16,
+      "y": 88,
+      "r": 377,
+      "b": 104
+     },
+     {
+      "s": "[data-testid=clip-hook]",
+      "x": 16,
+      "y": 112,
+      "r": 377,
+      "b": 238
+     },
+     {
+      "s": "[data-testid=clip-cues]",
+      "x": 16,
+      "y": 254,
+      "r": 377,
+      "b": 390
+     },
+     {
+      "s": ".cp-progress",
+      "x": 16,
+      "y": 406,
+      "r": 377,
+      "b": 446
+     },
+     {
+      "s": ".cp-controls",
+      "x": 16,
+      "y": 462,
+      "r": 377,
+      "b": 526
+     },
+     {
+      "s": "[data-testid=clip-open]",
+      "x": 16,
+      "y": 542,
+      "r": 377,
+      "b": 590
+     },
+     {
+      "s": "[data-testid=clip-foot]",
+      "x": 16,
+      "y": 820,
+      "r": 377,
+      "b": 836
+     }
+    ],
+    "hits": [],
+    "scrollH": 852,
+    "innerH": 852,
+    "scrollW": 393,
+    "innerW": 393,
+    "outside": []
+   },
+   "text": {
+    "n": 3,
+    "size": "18px",
+    "lh": "28.799999px",
+    "player": false,
+    "bar": false,
+    "media": false,
+    "open": "Open the source",
+    "href": "https://example.org/article"
+   },
+   "video": {
+    "ratio": 1.7777777777777777,
+    "video": true,
+    "controls": false,
+    "play": true
+   },
+   "videoLayout": {
+    "rects": [
+     {
+      "s": "[data-testid=clip-header]",
+      "x": 16,
+      "y": 16,
+      "r": 377,
+      "b": 72
+     },
+     {
+      "s": "[data-testid=clip-media]",
+      "x": 16,
+      "y": 161,
+      "r": 377,
+      "b": 364.0625
+     },
+     {
+      "s": "[data-testid=clip-chip]",
+      "x": 16,
+      "y": 88,
+      "r": 377,
+      "b": 104
+     },
+     {
+      "s": "[data-testid=clip-hook]",
+      "x": 16,
+      "y": 112,
+      "r": 377,
+      "b": 145
+     },
+     {
+      "s": "[data-testid=clip-cues]",
+      "x": 16,
+      "y": 380.0625,
+      "r": 377,
+      "b": 500.0625
+     },
+     {
+      "s": ".cp-progress",
+      "x": 16,
+      "y": 516.0625,
+      "r": 377,
+      "b": 556.0625
+     },
+     {
+      "s": ".cp-controls",
+      "x": 16,
+      "y": 572.0625,
+      "r": 377,
+      "b": 636.0625
+     },
+     {
+      "s": "[data-testid=clip-open]",
+      "x": 16,
+      "y": 652.0625,
+      "r": 377,
+      "b": 700.0625
+     },
+     {
+      "s": "[data-testid=clip-foot]",
+      "x": 16,
+      "y": 820,
+      "r": 377,
+      "b": 836
+     }
+    ],
+    "hits": [],
+    "scrollH": 852,
+    "innerH": 852,
+    "scrollW": 393,
+    "innerW": 393,
+    "outside": []
+   },
+   "yt": {
+    "src": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?start=61&end=95&rel=0&playsinline=1&modestbranding=1",
+    "ratio": 1.7777777777777777,
+    "above": true,
+    "bar": false,
+    "controls": false,
+    "open": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=61",
+    "cues": false
+   },
+   "errors": [],
+   "ok": true
   },
   {
    "variant": "chromium",
@@ -401,13 +639,13 @@
    },
    "mid": {
     "el": "0:01",
-    "w": 24.6283,
+    "w": 24.6334,
     "nxt": "Third subtitle line",
     "h": 120,
-    "t": 2.972249
+    "t": 2.972546
    },
    "seek": {
-    "t": 5.127404,
+    "t": 5.149871,
     "el": "0:04"
    },
    "tempo": [
@@ -426,7 +664,7 @@
    ],
    "end": {
     "paused": true,
-    "t": 9.005632,
+    "t": 9.006586,
     "el": "0:08",
     "len": "0:08",
     "label": "Replay"
@@ -442,7 +680,7 @@
     ],
     [
      "playing",
-     1.0613,
+     1.057892,
      false,
      false,
      false,
@@ -450,7 +688,7 @@
     ],
     [
      "playing",
-     1.078001,
+     1.112689,
      false,
      false,
      false,
@@ -458,7 +696,7 @@
     ],
     [
      "playing",
-     1.229229,
+     1.265793,
      false,
      false,
      false,
@@ -466,7 +704,7 @@
     ]
    ],
    "repeat": {
-    "t": 1.405059,
+    "t": 1.441323,
     "el": "0:00"
    },
    "endByEvent": {
