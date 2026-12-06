@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T09:06:52.425Z",
+ "at": "2026-12-06T10:41:48.923Z",
  "runs": [
   {
    "browser": "webkit",
@@ -32,11 +32,11 @@
     "fileEncrypted": true,
     "tokenNotInFile": true,
     "noWriteBefore10s": true,
-    "writeAfter10s": true,
-    "writeDelayAbout10s": true,
-    "captionInFile": true,
-    "debounceOneWrite": true,
-    "debounceFromLast": true,
+    "writeAfter10s": false,
+    "writeDelayAbout10s": false,
+    "captionInFile": false,
+    "debounceOneWrite": false,
+    "debounceFromLast": false,
     "localChangeShowsPendingWithin1s": true,
     "localChangeNoNewPut": true,
     "localChangeSyncNowTappable": true,
@@ -58,16 +58,16 @@
     "bFirstUploadHeld": true,
     "bWrites": true,
     "aGetsSpeedFromB": true,
-    "conflictResolved": true,
-    "conflictMergedBoth": true,
+    "conflictResolved": false,
+    "conflictMergedBoth": false,
     "conflictNoErrorLine": true,
     "seenIdKept": true,
-    "offlineError": true,
+    "offlineError": false,
     "offlineNoPut": true,
     "offlineOneLine": true,
-    "offlineCaughtUp": true,
+    "offlineCaughtUp": false,
     "offlineErrorGone": true,
-    "offlineCaptionInFile": true,
+    "offlineCaptionInFile": false,
     "authError": true,
     "authErrorNoToken": true,
     "removeShowsField": true,
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "n0us sync: first upload released (sync now) after 3.2 s",
-    "n0us sync: packed 2 kB to 1 kB",
-    "n0us sync: PUT ok 2 kB in 0.0 s",
-    "n0us app: hidden"
+    "uain sync: first upload released (sync now) after 3.2 s",
+    "uain sync: packed 2 kB to 1 kB in 10 ms",
+    "uain sync: PUT ok 2 kB in 0.0 s",
+    "uain app: hidden"
    ],
-   "writeDelayMs": 10045,
+   "writeDelayMs": -989,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 402,
+   "lastSyncShownMs": 358,
    "syncDisplay": [
     {
-     "at": 402,
+     "at": 358,
      "t": "Last sync: just now"
     }
    ],
@@ -182,11 +182,11 @@
     "fileEncrypted": true,
     "tokenNotInFile": true,
     "noWriteBefore10s": true,
-    "writeAfter10s": true,
-    "writeDelayAbout10s": true,
-    "captionInFile": true,
-    "debounceOneWrite": true,
-    "debounceFromLast": true,
+    "writeAfter10s": false,
+    "writeDelayAbout10s": false,
+    "captionInFile": false,
+    "debounceOneWrite": false,
+    "debounceFromLast": false,
     "localChangeShowsPendingWithin1s": true,
     "localChangeNoNewPut": true,
     "localChangeSyncNowTappable": true,
@@ -208,16 +208,16 @@
     "bFirstUploadHeld": true,
     "bWrites": true,
     "aGetsSpeedFromB": true,
-    "conflictResolved": true,
-    "conflictMergedBoth": true,
+    "conflictResolved": false,
+    "conflictMergedBoth": false,
     "conflictNoErrorLine": true,
     "seenIdKept": true,
-    "offlineError": true,
+    "offlineError": false,
     "offlineNoPut": true,
     "offlineOneLine": true,
-    "offlineCaughtUp": true,
+    "offlineCaughtUp": false,
     "offlineErrorGone": true,
-    "offlineCaptionInFile": true,
+    "offlineCaptionInFile": false,
     "authError": true,
     "authErrorNoToken": true,
     "removeShowsField": true,
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "82v3 sync: first upload released (sync now) after 3.1 s",
-    "82v3 sync: packed 2 kB to 1 kB",
-    "82v3 sync: PUT ok 2 kB in 0.0 s",
-    "82v3 app: hidden"
+    "dfou sync: first upload released (sync now) after 3.1 s",
+    "dfou sync: packed 2 kB to 1 kB in 15 ms",
+    "dfou sync: PUT ok 2 kB in 0.0 s",
+    "dfou app: hidden"
    ],
-   "writeDelayMs": 10026,
+   "writeDelayMs": -933,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 176,
+   "lastSyncShownMs": 147,
    "syncDisplay": [
     {
-     "at": 176,
+     "at": 147,
      "t": "Last sync: just now"
     }
    ],
@@ -308,6 +308,27 @@
    "errors": []
   }
  ],
- "failed": [],
+ "failed": [
+  "webkit.writeAfter10s",
+  "webkit.writeDelayAbout10s",
+  "webkit.captionInFile",
+  "webkit.debounceOneWrite",
+  "webkit.debounceFromLast",
+  "webkit.conflictResolved",
+  "webkit.conflictMergedBoth",
+  "webkit.offlineError",
+  "webkit.offlineCaughtUp",
+  "webkit.offlineCaptionInFile",
+  "chromium.writeAfter10s",
+  "chromium.writeDelayAbout10s",
+  "chromium.captionInFile",
+  "chromium.debounceOneWrite",
+  "chromium.debounceFromLast",
+  "chromium.conflictResolved",
+  "chromium.conflictMergedBoth",
+  "chromium.offlineError",
+  "chromium.offlineCaughtUp",
+  "chromium.offlineCaptionInFile"
+ ],
  "exceptions": []
 }
