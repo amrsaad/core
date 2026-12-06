@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T19:42:55.906Z",
+ "at": "2026-12-06T21:04:12.018Z",
  "runs": [
   {
    "browser": "webkit",
@@ -17,6 +17,7 @@
    },
    "deleteIdb": "ok",
    "errors": [],
+   "blockedYoutube": 3,
    "ok": true
   },
   {
@@ -35,6 +36,7 @@
    },
    "deleteIdb": "ok",
    "errors": [],
+   "blockedYoutube": 0,
    "ok": true
   },
   {
@@ -49,13 +51,12 @@
     "idbRewritten": true,
     "runsWithoutCache": true,
     "cacheRewritten": true,
-    "noPageErrors": false
+    "noPageErrors": true
    },
    "deleteIdb": "ok",
-   "errors": [
-    "Unhandled Promise Rejection: NetworkError:  A network error occurred."
-   ],
-   "ok": false
+   "errors": [],
+   "blockedYoutube": 0,
+   "ok": true
   },
   {
    "browser": "chromium",
@@ -73,6 +74,7 @@
    },
    "deleteIdb": "ok",
    "errors": [],
+   "blockedYoutube": 0,
    "ok": true
   },
   {
@@ -91,6 +93,7 @@
    },
    "deleteIdb": "ok",
    "errors": [],
+   "blockedYoutube": 0,
    "ok": true
   },
   {
@@ -109,6 +112,7 @@
    },
    "deleteIdb": "ok",
    "errors": [],
+   "blockedYoutube": 0,
    "ok": true
   }
  ]
