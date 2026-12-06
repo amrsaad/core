@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06T05:21:40.245Z",
+  "at": "2026-12-06T09:09:03.673Z",
   "delayMs": 1500,
   "runs": [
     {
@@ -21,7 +21,7 @@
         "pageErrors": true
       },
       "numbers": {
-        "coldStartMs": 1636,
+        "coldStartMs": 1610,
         "rangeFetchesAfterStart": 0,
         "requestsAfterStart": 6,
         "stockLines": [],
