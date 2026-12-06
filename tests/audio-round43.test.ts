@@ -9,6 +9,7 @@ import {
   BG_STUCK_MS,
   STALL_SWITCH,
   STALL_SWITCH_MS,
+  STALL_HOLD_MAX_MS,
   deadNextCall,
   stallSwitchCall,
   type DeckClip,
@@ -629,6 +630,44 @@ describe('Runde 65: kein Durchwechseln, wenn die Ausgabe steht', () => {
     as.set('active');
     await adv(50);
     expect(a.log.filter((x) => x === 'play').length).toBe(before);
+  });
+
+  it('(H2) nach 120 s Halt bei interrupted wechselt die App wieder, Zeile "stall hold released"', async () => {
+    fakeAs('interrupted');
+    const t = setup();
+    const a = await boot(t);
+    t.deck.fill([ALL[1]]);
+    withSrc(t, 'b')[0].ready(10);
+    await adv(10);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    await adv(STALL_HOLD_MAX_MS - 20_000);
+    expect(t.adv).toEqual([]);
+    await adv(STALL_HOLD_MAX_MS);
+    expect(has(t, /^deck: stall hold released a after \d+ s \(hidden\)$/)).toBe(1);
+    expect(t.adv.length).toBeGreaterThan(0);
+  });
+
+  it('(H2) läuft die Zeit wieder, darf ein neuer echter Hänger erneut wechseln', async () => {
+    const t = setup();
+    const a = await boot(t);
+    t.deck.fill([ALL[1], ALL[2]]);
+    withSrc(t, 'b')[0].ready(10);
+    withSrc(t, 'c')[0].ready(10);
+    await adv(10);
+    t.hid.v = true;
+    t.deck.pageEvent('hidden');
+    a.tick(11.5);
+    await adv(STALL_SWITCH_MS + 2100);
+    expect(t.adv.map((x) => x.to)).toEqual(['b']);
+    // Zeit des neuen aktiven Elements läuft, dann hängt es wirklich
+    act(t).tick(1);
+    await adv(2100);
+    act(t).tick(2);
+    await adv(2100);
+    await adv(STALL_SWITCH_MS + 2100);
+    expect(t.adv.map((x) => x.to)).toEqual(['b', 'c']);
   });
 
   it('(3) Zustand steht in den Seitenzeilen, ohne Schnittstelle "n/a" und eine Zeile je Seitenstart', async () => {

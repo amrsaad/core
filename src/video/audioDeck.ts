@@ -476,6 +476,8 @@ export const BG_DEAD_NEXT_MAX = 3;
  */
 export const STALL_SWITCH = true;
 export const STALL_SWITCH_MS = 8000;
+/** Runde 65 (H2): die Haltezeiten bei stehender Ausgabe und bei "interrupted" gelten höchstens so lange am Stück je Hintergrundphase, danach gilt das Verhalten vor Runde 65 (ms) */
+export const STALL_HOLD_MAX_MS = 120_000;
 
 /**
  * Runde 43: Entscheidung des verdeckten Weiterwechselns einer stummen Quelle.
@@ -1030,6 +1032,8 @@ export class AudioDeck {
   private asPrev = 'n/a';
   private asWatched = false;
   private stallSwitchedHidden = false;
+  private stallHoldAt = 0;
+  private stallHoldReleased = false;
   private holdNoted = new Set<string>();
   /** Letzter Wechsel im Hintergrund, bis das Element des Nachfolgers spielt (Diagnose) */
   private adv: { to: string; t0: number } | null = null;
@@ -4532,7 +4536,7 @@ export class AudioDeck {
     const c = this.clip;
     if (!el || !c || this.done) return false;
     // Runde 65: hat iOS die Tonausgabe der Seite unterbrochen, hilft kein Wechsel (der Nachfolger bekäme dieselbe stumme Ausgabe)
-    if (this.asState() === 'interrupted') return false;
+    if (this.asState() === 'interrupted' && this.holdApplies(c.id)) return false;
     const ready = this.readyCount();
     const candidate = !!this.nextClips?.(4).some((x) => x.key !== c.key && !this.inlineTried.has(x.key));
     const call = deadNextCall({ on: this.bgDeadOn, hidden: this.hidden(), hasHost: !!this.onAdvance, tries: this.deadN, max: BG_DEAD_NEXT_MAX, silentMs, afterMs: BG_DEAD_NEXT_MS, errored, ready, candidate: candidate && this.bgInline && this.lane === 'plain' });
@@ -4609,6 +4613,8 @@ export class AudioDeck {
     this.deadTry = null;
     this.stl = null;
     this.stallSwitchedHidden = false;
+    this.stallHoldAt = 0;
+    this.stallHoldReleased = false;
     this.holdNoted.clear();
     if (!this.bgStuckOn) return;
     this.bgStuckDone = false;
@@ -4634,6 +4640,17 @@ export class AudioDeck {
   }
 
   /** Runde 36: eine Messung. Zeit des aktiven Elements bewegt sich nicht, obwohl es spielen soll: nach BG_STUCK_MS einmal je Phase weiter (clipEnd, die bestehende Fortsetzung). */
+  /** Runde 65 (H2): gilt die Haltezeit noch? Beginnt mit dem ersten Halt, endet nach STALL_HOLD_MAX_MS am Stück (Zeile einmal), bis die Zeit wieder läuft */
+  private holdApplies(id: string): boolean {
+    if (this.stallHoldReleased) return false;
+    const now = Date.now();
+    if (!this.stallHoldAt) this.stallHoldAt = now;
+    if (now - this.stallHoldAt < STALL_HOLD_MAX_MS) return true;
+    this.stallHoldReleased = true;
+    this.diag(`deck: stall hold released ${id} after ${Math.round((now - this.stallHoldAt) / 1000)} s (hidden)`);
+    return false;
+  }
+
   private bgStuckWatch() {
     const el = this.el;
     const c = this.clip;
@@ -4651,12 +4668,17 @@ export class AudioDeck {
       if (p && p.el === el && p.key === c.key) {
         this.deadN = 0;
         this.deadStopNoted = false;
+        // Runde 65 (H2): die Zeit läuft wieder, der nächste echte Hänger darf wieder wechseln
+        this.stallSwitchedHidden = false;
+        this.stallHoldAt = 0;
+        this.stallHoldReleased = false;
+        this.holdNoted.clear();
       }
       this.bgProg = { el, key: c.key, t: cur, at: now };
       return;
     }
     // Runde 65 (a): iOS hat die Tonausgabe unterbrochen (audioSession.state interrupted): kein Wechsel, der Nachfolger bekäme dieselbe stumme Ausgabe. Weiter geht es bei "active" (resumeAfterInterruption).
-    if (this.asState() === 'interrupted') {
+    if (this.asState() === 'interrupted' && this.holdApplies(c.id)) {
       if (!this.holdNoted.has(`as|${c.key}`)) {
         this.holdNoted.add(`as|${c.key}`);
         this.diag(`deck: stall hold ${c.id} audioSession interrupted, no switch (hidden)`);
@@ -4664,7 +4686,7 @@ export class AudioDeck {
       return;
     }
     // Runde 65 (b): nach einem Stall-Wechsel in dieser Hintergrundphase steht auch das neue Element, obwohl es Daten hat (readyState 4): dann liegt es an der Ausgabe, nicht am Moment. Kein weiterer Wechsel.
-    if (this.stallSwitchedHidden && now - p.at >= STALL_SWITCH_MS && el.readyState >= 4) {
+    if (this.stallSwitchedHidden && now - p.at >= STALL_SWITCH_MS && el.readyState >= 4 && this.holdApplies(c.id)) {
       if (!this.holdNoted.has(`out|${c.key}`)) {
         this.holdNoted.add(`out|${c.key}`);
         this.diag(`deck: stall hold ${c.id} output not advancing, no further switch (hidden)`);
