@@ -1,8 +1,8 @@
 import { formOf, type Form } from '../moments/form';
-import { atTime } from '../moments/hook';
 import type { Moment } from '../moments/types';
 import { langOf, type Lang } from '../moments/focus';
 import { clipIdOf, shortHash } from './clipsec';
+import { renderCard } from './card';
 
 /**
  * Share (Brief 05, Entscheidung 27, Issue 21, Issue 52): Text plus Link zur öffentlichen Clip-Seite.
@@ -226,30 +226,57 @@ export function shortLink(url: string): string {
   return hash.length > 12 ? `${h}#${hash.slice(0, 12)}…` : `${h}${hash ? `#${hash}` : ''}`;
 }
 
+/** Kürzt auf höchstens max Zeichen an einer Wortgrenze, mit "…" (Folgentitel in der Nachricht: 80) */
+export function clipTitle(t: string, max = 80): string {
+  const s = t.replace(/\s+/g, ' ').trim();
+  if (Array.from(s).length <= max) return s;
+  const cut = Array.from(s).slice(0, max - 1).join('');
+  const atWord = cut.replace(/\s+\S*$/, '');
+  return `${(atWord && atWord.length > max / 2 ? atWord : cut).replace(/[\s,;:.\-–]+$/, '')}…`;
+}
+
 /**
- * Geteilter Text in der Sprache des Tracks (Entscheidung 23): nur Inhalte des Moments, kein englisches Etikett.
- * Hook, Kontext, dann Kanal, Folge und Zeitstempel in einer Zeile. Der Link kommt getrennt (navigator.share url), beim Kopieren als letzte Zeile.
+ * Nachricht (Runde 66): zwei Zeilen, wenn die Karte mitgeht (Zeile 1 "<Kanal> · <Folgentitel>", Zeile 2 der Link), sonst drei (die Überschrift steht davor).
+ * Keine Zeitmarke, keine Kontextsätze. Sprache des Tracks, nur Inhalte des Moments.
  */
-export function shareText(p: ClipPayload): string {
-  const where = [p.channel, p.episode, p.form === 'text' ? '' : atTime(p.start)].filter(Boolean).join(' · ');
-  // Bei Text ist der Kontext die Passage selbst, sie steht schon auf der Seite und wäre in der Nachricht doppelt so lang wie nötig
-  const ctx = p.form === 'text' ? '' : (p.context ?? '').replace(/\n+/g, ' ').trim();
-  return [p.hook, ctx, where].filter(Boolean).join('\n\n');
+export function shareMessage(p: ClipPayload, url: string, withCard: boolean): string {
+  const where = [p.channel?.trim(), p.episode ? clipTitle(p.episode) : ''].filter(Boolean).join(' · ');
+  return [withCard ? '' : p.hook, where, url].filter(Boolean).join('\n');
 }
 
 export interface ShareBundle {
   title: string;
+  /** Nachricht mit Karte: zwei Zeilen, der Link ist die zweite */
   text: string;
+  /** Nachricht ohne Karte (Fallback, Kopieren): drei Zeilen, die Überschrift steht vorn */
+  textPlain: string;
   url: string;
+  /** Zitatkarte als PNG, null wenn sie sich nicht zeichnen ließ */
+  card: File | null;
 }
 
-/** Text und Link zu einem Moment. Asynchron wegen der Kompression des Links. */
+/** Was navigator.share bekommt: Karte plus Text, wenn das System Dateien teilen kann, sonst nur der Text mit Überschrift */
+export function shareData(b: ShareBundle): ShareData {
+  if (b.card && typeof navigator !== 'undefined' && typeof navigator.canShare === 'function') {
+    try {
+      if (navigator.canShare({ files: [b.card] })) return { files: [b.card], text: b.text };
+    } catch {
+      /* Fallback auf Text */
+    }
+  }
+  return { title: b.title, text: b.textPlain };
+}
+
+/** Text, Link und Karte zu einem Moment. Asynchron wegen Kompression (langer Link) und Karte, beides entsteht schon beim Öffnen des Blatts. */
 export async function shareOf(m: Moment, origin: string, base: string): Promise<ShareBundle | null> {
   const p = payloadOf(m);
   if (!p) return null;
   // Runde 66: mit Geheimnis (sk) der kurze Link, der Inhalt liegt verschlüsselt in moments/clips/<xx>.json. Sonst wie bisher der lange.
-  const url = m.sk && /^[A-Za-z0-9_-]{16}$/.test(m.sk) ? shortClipUrl(await clipIdOf(m.id), m.sk, origin, base) : await clipUrl(p, origin, base);
-  return { title: p.hook, text: shareText(p), url };
+  const [url, card] = await Promise.all([
+    m.sk && /^[A-Za-z0-9_-]{16}$/.test(m.sk) ? clipIdOf(m.id).then((cid) => shortClipUrl(cid, m.sk!, origin, base)) : clipUrl(p, origin, base),
+    renderCard({ hook: p.hook, channel: p.channel ?? '', area: m.area, seconds: Math.max(0, m.end - m.start), rtl: p.dir === 'rtl' }),
+  ]);
+  return { title: p.hook, text: shareMessage(p, url, true), textPlain: shareMessage(p, url, false), url, card };
 }
 
 /** Link zur ganzen Folge beim Original-Host, für die Clip-Seite */

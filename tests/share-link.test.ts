@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { b64urlEncode, clipUrl, decodePayload, encodePayload, encodePayloadPlain, episodeUrlOf, linkPayload, packLink, payloadOf, shareOf, shareText, sourceLabel } from '../src/share/link';
+import { b64urlEncode, clipTitle, clipUrl, decodePayload, encodePayload, encodePayloadPlain, episodeUrlOf, linkPayload, packLink, payloadOf, shareMessage, shareOf, sourceLabel } from '../src/share/link';
 import type { Moment } from '../src/moments/types';
 
 // Brief 05 (Entscheidung 27, Issue 21, Issue 52): Text in der Sprache des Tracks, Link mit komprimiertem base64url-JSON (acht Felder, kurze Schlüssel), nichts aus dem Pool im Link.
@@ -48,10 +48,25 @@ describe('share: Inhalt des Links', () => {
 });
 
 describe('share: Text und Link', () => {
-  it('Text nur aus dem Moment, kein englisches Etikett, Zeit als m:ss', () => {
-    const t = shareText(payloadOf(base)!);
-    expect(t).toBe('العين لا تنام\n\nالجملة الأولى. الجملة الثانية.\n\nقناة الطب · الحلقة ٣ · 2:00');
-    expect(t).not.toMatch(/channel|episode|at /i);
+  it('Nachricht: mit Karte zwei Zeilen (Kanal · Folge, Link), ohne Karte drei (Überschrift davor), keine Zeitmarke, kein Kontext', () => {
+    const p = payloadOf(base)!;
+    const withCard = shareMessage(p, 'https://example.org/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa', true);
+    expect(withCard).toBe('قناة الطب · الحلقة ٣\nhttps://example.org/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa');
+    expect(withCard.split('\n')).toHaveLength(2);
+    const plain = shareMessage(p, 'https://example.org/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa', false);
+    expect(plain.split('\n')).toHaveLength(3);
+    expect(plain.split('\n')[0]).toBe('العين لا تنام');
+    for (const t of [withCard, plain]) expect(t).not.toMatch(/2:00|الجملة|channel|episode|at /i);
+  });
+  it('langer Folgentitel wird auf 80 Zeichen gekürzt, ganze Wörter, mit "…"', () => {
+    const long = 'Episode 12 with a very long title that goes on and on about many different things until it is far too long for one line';
+    const t = clipTitle(long);
+    expect(Array.from(t).length).toBeLessThanOrEqual(80);
+    expect(t.endsWith('…')).toBe(true);
+    expect(long.startsWith(t.slice(0, -1))).toBe(true);
+    expect(long[t.length - 1]).toBe(' ');
+    expect(clipTitle('Short title')).toBe('Short title');
+    expect(shareMessage({ ...payloadOf(base)!, episode: long }, 'u', true).split('\n')[0]).toBe(`قناة الطب · ${t}`);
   });
   it('Link unter dem Basis-Pfad, Hash komprimiert ("z") und base64url, trägt nur die acht Felder und lässt sich zurücklesen', async () => {
     const p = payloadOf(base)!;

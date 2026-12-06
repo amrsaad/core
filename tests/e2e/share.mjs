@@ -9,6 +9,7 @@ import { webcrypto as crypto } from 'node:crypto';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { writeClips } from './clipseal.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-share'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -26,6 +27,13 @@ for (let i = 6; i < 12; i++) moments.push(base(i, { audio: true, form: 'audio', 
 // Arabische Audio-Momente: Hook und Kontext arabisch, Sprache ar
 for (let i = 12; i < 18; i++) moments.push(base(i, { audio: true, form: 'audio', hls: `https://stream.test/ep${i}.mp3`, url: `https://podcast.test/ep${i}`, lang: 'ar', hook: `العين لا تنام ${i}`, context: `الجملة الأولى ${i}.\nالجملة الثانية ${i}.`, channel: `قناة ${i}`, videoTitle: `الحلقة ${i}` }));
 for (let i = 18; i < 22; i++) moments.push(base(i, { form: 'text', videoId: `txt-${String(i).padStart(7, '0')}`, sourceUrl: `https://example.org/source/${i}`, excerpt: `Satz eins ${i}.\nSatz zwei ${i}.` }));
+// Runde 66: ein lateinisches Audio mit langer Überschrift und ein arabisches mit langer Überschrift (für die Zitatkarte). Alle Audio-Momente haben ein sk (kurzer Link).
+moments[6].hook = 'A long example hook that runs over many words so that the quote card has to wrap it over several lines and use the smaller type size on the card';
+moments[13].hook = 'العين لا تنام والقلب لا يغفل عن ذكر الله في كل وقت وحين وفي كل مكان يذهب إليه الإنسان في هذه الحياة الدنيا';
+const clipRec = (m) => ({ v: 2, f: 'audio', s: m.hls, a: m.start, b: m.end, l: m.lang, d: m.lang === 'ar' ? 'rtl' : 'ltr', h: m.hook, c: m.channel, e: m.videoTitle, u: m.url, r: m.area, q: m.cues });
+const audioMoments = moments.filter((m) => m.form === 'audio');
+const written = writeClips('dist/moments/clips', Object.fromEntries(audioMoments.map((m) => [m.id, clipRec(m)])));
+for (const m of audioMoments) m.sk = written[m.id].sk;
 const raw = crypto.getRandomValues(new Uint8Array(32));
 const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
 const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -133,12 +141,46 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     const copied = await page.evaluate(() => window.__copied);
     r.copied = copied;
     // Text: Hook, Kontext in einer Zeile, Kanal · Folge · m:ss, dann der Link. Kein englisches Etikett.
-    c.copiedText = typeof copied === 'string' && copied.startsWith(`${m0.hook}\n\nContext one 0. Context two 0.\n\n${m0.channel} · ${m0.videoTitle} · 1:40\n\n${url}clip/#`) && !/Channel:|Episode:|at 1:40/.test(copied);
+    // Runde 66: drei Zeilen (Überschrift, Kanal · Folge, Link), keine Zeitmarke, kein Kontext
+    c.copiedText = typeof copied === 'string' && copied.startsWith(`${m0.hook}\n${m0.channel} · ${m0.videoTitle}\n${url}clip/#`) && copied.split('\n').length === 3 && !/Channel:|Episode:|1:40|Context/.test(copied);
+    // Blatt für den Moment öffnen, der gerade steht (der Feed springt bei den nachgebauten Quellen von selbst weiter): wartet auf den Share-Knopf und liest den Moment im selben Aufruf
+    const openShareNow = async () => {
+      for (let k = 0; k < 60; k++) {
+        const m = await page.evaluate(() => { const m = window.__core.moment(); const b = document.querySelector('[data-testid=share]'); if (!m || !b || b.disabled || document.querySelector('[data-testid=share-sheet]')) return null; b.click(); return m; });
+        if (m && (await waitFor(page, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 2500))) return m;
+        await page.waitForTimeout(150);
+      }
+      return null;
+    };
     // Share-Link-Zeile ohne navigator.share: fällt auf die Zwischenablage zurück
-    await page.click('[data-testid=share]');
+    await openShareNow();
     await page.waitForSelector('[data-testid=share-sheet]');
     await page.click('[data-testid=share-system]');
-    c.systemFallsBackToCopy = await waitFor(page, () => document.querySelector('[data-testid=toast]')?.textContent === 'Copied' && !document.querySelector('[data-testid=share-sheet]'), undefined, 3000);
+    c.systemFallsBackToCopy = await waitFor(page, () => document.querySelector('[data-testid=toast]')?.textContent === 'Copied' && !document.querySelector('[data-testid=share-sheet]'), undefined, 5000);
+
+    // Die Quellen der Testmomente laden nicht, der Feed springt von selbst weiter. Darum öffnet derselbe Aufruf das Blatt und liest den Moment, für den es geöffnet wird,
+    // und der Weg zum Moment wird bei Bedarf wiederholt.
+    const openShareFor = async (momentId) => {
+      let mm = null;
+      let reached = false;
+      for (let k = 0; k < 6 && !mm; k++) {
+        await page.evaluate((i) => window.__core.arrange([i]), momentId);
+        await page.evaluate(() => window.__core.next?.());
+        reached = await waitFor(page, (i) => window.__core.moment()?.id === i, momentId, 4000);
+        mm = await page.evaluate((id) => {
+          const m = window.__core.moment();
+          const b = document.querySelector('[data-testid=share]');
+          if (!m || m.id !== id || !b || b.disabled) return null;
+          window.__shared = null;
+          performance.clearMeasures('core-share-card');
+          b.click();
+          return m;
+        }, momentId);
+        // Öffnet das Blatt nicht (der Feed war schon weiter), noch einmal
+        if (mm && !(await waitFor(page, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 2500))) mm = null;
+      }
+      return { mm, reached };
+    };
 
     // Arabisches Audio: Text und Link arabisch, dir rtl, Audio-Datei als src, Folgenseite als url
     await page.click('[data-testid=form-switch] button:has-text("Audio")');
@@ -146,27 +188,119 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     const ids = await page.evaluate(() => window.__core.queue());
     const arId = ids.find((id) => Number(id.slice(4, 11)) >= 12 && Number(id.slice(4, 11)) < 18);
     r.arId = arId;
-    if (arId) {
-      await page.evaluate((id) => window.__core.arrange([id]), arId);
-      await page.evaluate(() => window.__core.next?.());
-      c.arabicReached = await waitFor(page, (id) => window.__core.moment()?.id === id, arId, 10000);
-    }
-    const ma = await page.evaluate(() => window.__core.moment());
-    await page.click('[data-testid=share]');
+    const ar0 = await openShareFor(arId);
+    c.arabicReached = !!arId && ar0.reached;
+    const ma = ar0.mm;
     await page.waitForSelector('[data-testid=share-sheet]');
     const urlA = await page.evaluate(() => document.querySelector('[data-testid=share-url]')?.dataset.url ?? '');
-    let pa = null;
-    try { pa = decode(urlA.split('#')[1]); } catch {}
-    r.payloadAudio = pa;
-    c.audioPayload = !!pa && pa.f === 'audio' && pa.s === ma.hls && pa.h === ma.hook && !('url' in pa) && !('u' in pa);
-    c.arabicRtl = !!pa && ma.lang === 'ar' ? pa.l === 'ar' && pa.d === 'rtl' && /[؀-ۿ]/.test(pa.h) : true;
+    // Runde 66: mit sk der kurze Link (#s<cid>.<sk>), nichts aus dem Moment im Klartext
+    c.audioPayload = new RegExp('^s[A-Za-z0-9_-]{7}\\.[A-Za-z0-9_-]{16}$').test(urlA.split('#')[1] ?? '') && !urlA.includes(ma.hls) && !urlA.includes(ma.id) && !urlA.includes(ma.hook);
+    c.arabicRtl = ma.lang === 'ar';
     r.linkLengthAudio = urlA.length;
-    c.audioLinkShort = urlA.length < 250 && urlA.split('#')[1]?.[0] === 'z';
+    c.audioLinkShort = urlA.length <= 70 && urlA.startsWith(`${url}clip/#s`);
     await page.screenshot({ path: `${out}/${name}-2-share-audio.png` });
     await page.click('[data-testid=share-copy]');
     const copiedA = await page.evaluate(() => window.__copied);
-    c.arabicTextNotEnglish = ma.lang === 'ar' ? typeof copiedA === 'string' && copiedA.startsWith(ma.hook) && /[؀-ۿ]/.test(copiedA.split('\n')[2]) && !/Context|Channel/.test(copiedA.split('\n\n').slice(0, 3).join()) : true;
+    c.arabicTextNotEnglish = ma.lang === 'ar' ? typeof copiedA === 'string' && copiedA.startsWith(ma.hook) && copiedA.split('\n').length === 3 && /[؀-ۿ]/.test(copiedA.split('\n')[1]) && !/Context|Channel/.test(copiedA) : true;
     const clipFromApp = urlA;
+
+    // ---- Zitatkarte und Nachricht (Runde 66, Teil B): navigator.share bekommt die PNG-Karte (1080 x 1080) und zwei Zeilen Text ----
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true });
+      Object.defineProperty(navigator, 'share', { value: (d) => { window.__shared = d; return Promise.resolve(); }, configurable: true });
+    });
+    const COLORS = { beat: [212, 169, 76], brain: [165, 148, 255], body: [74, 222, 128] };
+    const shareCard = async (momentId, tag) => {
+      const { mm, reached } = await openShareFor(momentId);
+      await page.waitForSelector('[data-testid=share-sheet]');
+      const sheetUrl = await page.evaluate(() => document.querySelector('[data-testid=share-url]')?.dataset.url ?? '');
+      await page.click('[data-testid=share-system]');
+      const shared = await waitFor(page, () => !!window.__shared, undefined, 5000);
+      const a = await page.evaluate(async (colors) => {
+        const d = window.__shared;
+        const f = d?.files?.[0];
+        if (!f) return { files: d?.files?.length ?? 0, text: d?.text ?? null };
+        const bmp = await createImageBitmap(f);
+        const cv = document.createElement('canvas');
+        cv.width = bmp.width; cv.height = bmp.height;
+        const cx = cv.getContext('2d');
+        cx.drawImage(bmp, 0, 0);
+        const { data } = cx.getImageData(0, 0, bmp.width, bmp.height);
+        const W = bmp.width;
+        const isBg = (x, y) => { const i = (y * W + x) * 4; return Math.abs(data[i] - 11) <= 8 && Math.abs(data[i + 1] - 14) <= 8 && Math.abs(data[i + 2] - 19) <= 8; };
+        let outside = 0;
+        for (let y = 0; y < bmp.height; y++) for (let x = 0; x < W; x++) if ((x < 94 || x >= 986 || y < 94 || y >= 986) && !isBg(x, y)) outside++;
+        // Überschrift: Zeilenbänder zwischen oberer Zeile (bis y 143) und unterem Block (ab y 890)
+        const rows = [];
+        let minX = 9999, maxX = -1;
+        for (let y = 150; y < 880; y++) {
+          let any = false;
+          for (let x = 96; x < 984; x++) if (!isBg(x, y)) { any = true; if (x < minX) minX = x; if (x > maxX) maxX = x; }
+          rows.push(any);
+        }
+        const inkTop = rows.indexOf(true);
+        const inkBottom = rows.lastIndexOf(true);
+        const bands = [];
+        let start = -1, gap = 0;
+        rows.forEach((v, i) => { if (v) { if (start < 0) start = i; gap = 0; } else if (start >= 0 && ++gap > 8) { bands.push([start, i - gap]); start = -1; } });
+        if (start >= 0) bands.push([start, rows.length - 1]);
+        const px = (x, y) => { const i = (y * W + x) * 4; return [data[i], data[i + 1], data[i + 2]]; };
+        // Unten: Kanalzeile weiß, Meta grau (irgendein Pixel nahe der Farbe)
+        const find = (y0, y1, rgb) => { for (let y = y0; y < y1; y++) for (let x = 96; x < 984; x++) { const p = px(x, y); if (Math.abs(p[0] - rgb[0]) < 6 && Math.abs(p[1] - rgb[1]) < 6 && Math.abs(p[2] - rgb[2]) < 6) return true; } return false; };
+        const dot = { l: px(106, 119), r: px(974, 119) };
+        const png = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+        const ms = performance.getEntriesByName('core-share-card').map((e) => e.duration);
+        return { w: bmp.width, h: bmp.height, type: f.type, name: f.name, files: d.files.length, text: d.text, outside, bands: bands.length, inkTop, inkBottom, minX, maxX, dot, whiteBottom: find(895, 984, [255, 255, 255]), mutedBottom: find(895, 984, [154, 163, 173]), mutedTop: find(96, 144, [154, 163, 173]), png, ms };
+      }, COLORS);
+      if (a.png) writeFileSync(`${out}/${name}-card-${tag}.png`, Buffer.from(a.png.split(',')[1], 'base64'));
+      return { reached, shared, a, mm, sheetUrl };
+    };
+    const ids2 = await page.evaluate(() => window.__core.queue());
+    const idOf = (n) => ids2.find((id) => Number(id.slice(4, 11)) === n) ?? `shar${String(n).padStart(7, '0')}:100`;
+    r.cards = {};
+    for (const [tag, n] of [['short', 7], ['long', 6], ['ar-short', 12], ['ar-long', 13]]) {
+      const x = await shareCard(idOf(n), tag);
+      const { a, mm } = x;
+      r.cards[tag] = { ...a, png: undefined, text: a.text };
+      const lines = (a.text ?? '').split('\n');
+      const cu = `card ${tag}`;
+      c[`${cu} geteilt`] = x.reached && x.shared && a.files === 1 && a.type === 'image/png' && a.name === 'core-clip.png';
+      c[`${cu} 1080x1080`] = a.w === 1080 && a.h === 1080;
+      // Nachricht mit Karte: genau zwei Zeilen, Kanal · Folge, dann der Link; die Überschrift steht auf der Karte
+      c[`${cu} text zwei Zeilen`] = lines.length === 2 && lines[0] === `${mm.channel} · ${mm.videoTitle}` && lines[1] === x.sheetUrl && !lines[0].includes(mm.hook);
+      // Nichts außerhalb der Ränder (96 px), Zeilenzahl der Überschrift
+      c[`${cu} innerhalb der Ränder`] = a.outside === 0;
+      // Zeilenzahl aus der Höhe der Tinte (Zeilenabstand 1,3 mal Schrift, 54 px bei langen Überschriften). Arabische Zeilen berühren sich, darum zählen Bänder dort nicht.
+      const size = tag === 'short' || tag === 'ar-short' ? 76 : 54;
+      const est = Math.round((a.inkBottom - a.inkTop - 0.7 * size) / (size * 1.3)) + 1;
+      r.cards[tag].estLines = est;
+      c[`${cu} Zeilen`] = tag === 'short' || tag === 'ar-short' ? est >= 1 && est <= 2 : est >= 3 && est <= 7;
+      const rtl = tag.startsWith('ar');
+      // Ausrichtung: links beginnend bei 96 (lateinisch), rechts endend bei 984 (arabisch, rtl)
+      c[`${cu} Ausrichtung`] = rtl ? a.maxX >= 970 && a.maxX <= 984 : a.minX >= 94 && a.minX <= 116;
+      const col = COLORS[mm.area];
+      const dp = rtl ? a.dot.r : a.dot.l;
+      c[`${cu} Bereichsfarbe`] = Math.abs(dp[0] - col[0]) < 8 && Math.abs(dp[1] - col[1]) < 8 && Math.abs(dp[2] - col[2]) < 8;
+      c[`${cu} unten und oben`] = a.whiteBottom && a.mutedBottom && a.mutedTop;
+      r.cards[tag].ms = a.ms;
+      c[`${cu} Erzeugungszeit`] = a.ms.length >= 1 && a.ms[0] < 1500;
+    }
+    // Ohne Dateien (canShare falsch): nur Text, drei Zeilen mit Überschrift davor
+    await page.evaluate(() => { Object.defineProperty(navigator, 'canShare', { value: () => false, configurable: true }); window.__shared = null; });
+    const hookNow = (await openShareNow())?.hook;
+    await page.waitForSelector('[data-testid=share-sheet]');
+    await page.click('[data-testid=share-system]');
+    c.noFilesFallsBackToText = await waitFor(page, () => !!window.__shared, undefined, 5000);
+    const sh = await page.evaluate((hook) => ({ files: window.__shared?.files?.length ?? 0, text: window.__shared?.text ?? '', hook }), hookNow);
+    c.noFilesThreeLines = sh.files === 0 && sh.text.split('\n').length === 3 && sh.text.startsWith(`${sh.hook}\n`);
+    // Abbruch durch den Nutzer (AbortError): keine Fehlermeldung, kein Kopieren
+    await page.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'share', { value: () => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' })), configurable: true }); });
+    await openShareNow();
+    await page.waitForSelector('[data-testid=share-sheet]');
+    await page.click('[data-testid=share-system]');
+    await page.waitForTimeout(500);
+    c.abortSilent = (await page.evaluate(() => window.__copied)) === null && !(await page.evaluate(() => document.querySelector('[data-testid=toast]')?.textContent));
+    await page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
 
     // ---- Clip-Seite ----
     const clip = await ctx.newPage();

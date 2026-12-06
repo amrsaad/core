@@ -83,7 +83,7 @@ import { auditCovers, isCover, measureLayers } from '../lib/overlayAudit';
 import { coverKey, coverStart, coverStep } from './coverState';
 import { fullVideoUrl, isArabic, thumbOf, type Feedback, type Moment } from './types';
 import { ShareSheet } from '../components/ShareSheet';
-import { payloadOf, shareOf, type ShareBundle } from '../share/link';
+import { payloadOf, shareData, shareOf, type ShareBundle } from '../share/link';
 
 /** Desktop-Modus ab 1181 px: Panel rechts, Übersicht, Seitenblatt. Fehlt das Feld, gilt das mobile Verhalten unverändert. */
 export interface DeskProps {
@@ -3233,7 +3233,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const copyShare = async () => {
     if (!shareBundle) return;
     try {
-      await navigator.clipboard.writeText(`${shareBundle.text}\n\n${shareBundle.url}`);
+      await navigator.clipboard.writeText(shareBundle.textPlain);
       show('Copied');
       setShare(null);
     } catch {
@@ -3244,7 +3244,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (!shareBundle) return;
     if (typeof navigator.share !== 'function') return copyShare();
     try {
-      await navigator.share({ title: shareBundle.title, text: shareBundle.text, url: shareBundle.url });
+      await navigator.share(shareData(shareBundle));
       setShare(null);
     } catch (e) {
       // Abbruch durch den Nutzer ist kein Fehler, alles andere fällt auf die Zwischenablage zurück
