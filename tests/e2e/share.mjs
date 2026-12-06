@@ -175,18 +175,18 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     await clip.emulateMedia({ colorScheme: 'dark' });
     await clip.goto(`${url}clip/#${b64url(clipAudio)}`);
     // Issue 55: der Inhalt kommt asynchron aus dem Hash (Issue 52). Gewartet wird, bis Hook und Titel da sind, nicht nur bis das Element steht.
-    c.clipRenders = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-view] .clip-hook')?.textContent === h && document.title.startsWith(h), clipAudio.hook, 10000);
+    c.clipRenders = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-view] [data-testid=clip-hook]')?.textContent === h && document.title.startsWith(h), clipAudio.hook, 10000);
     const cv = await clip.evaluate(() => ({
       form: document.querySelector('[data-testid=clip-view]')?.dataset.form, dir: document.documentElement.dir, title: document.title,
-      kicker: document.querySelector('.clip-kicker')?.textContent, hook: document.querySelector('.clip-hook')?.textContent,
-      caption: [...document.querySelectorAll('.clip-caption p')].map((p) => p.textContent), link: document.querySelector('.clip-link')?.getAttribute('href'),
+      channel: document.querySelector('[data-testid=clip-channel]')?.textContent, episode: document.querySelector('[data-testid=clip-episode]')?.textContent, hook: document.querySelector('[data-testid=clip-hook]')?.textContent,
+      link: document.querySelector('[data-testid=clip-open]')?.getAttribute('href'),
       audio: !!document.querySelector('[data-testid=clip-audio]'), start: document.querySelector('[data-testid=clip-audio]')?.dataset.start, play: !!document.querySelector('[data-testid=clip-play]'),
       bg: getComputedStyle(document.body).backgroundColor, fg: getComputedStyle(document.body).color, nothingLocked: !document.body.innerText.includes('locked'),
     }));
     r.clip = cv;
     c.clipHook = cv.hook === clipAudio.hook && cv.title.startsWith(clipAudio.hook);
-    c.clipChannelEpisode = cv.kicker === `${clipAudio.channel} · ${clipAudio.episode}`;
-    c.clipCaption = cv.caption.join('|') === 'Caption line one.|Caption line two.';
+    // Runde 66: Kopf mit Kanal und Folge (alter Link trägt sie noch), keine Caption mehr
+    c.clipChannelEpisode = cv.channel === clipAudio.channel && cv.episode === clipAudio.episode;
     c.clipEpisodeLink = cv.link === clipAudio.url;
     c.clipAudioElement = cv.audio && cv.start === '3' && cv.play && cv.form === 'audio' && cv.dir === 'ltr' && cv.nothingLocked;
     await clip.screenshot({ path: `${out}/${name}-3-clip-dark.png` });
@@ -194,7 +194,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     // Die Farben blenden über (Tokens mit @property, 400 ms), darum erst nach der Überblendung lesen
     await clip.waitForTimeout(700);
     const light = await clip.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, fg: getComputedStyle(document.body).color }));
-    c.clipLightDiffers = light.bg !== cv.bg && light.fg !== cv.fg;
+    // Runde 66: die Clip-Seite hat eine feste dunkle Fläche (#0B0E13), auch bei hellem Gerät
+    c.clipFixedDark = light.bg === 'rgb(11, 14, 19)' && cv.bg === 'rgb(11, 14, 19)';
     await clip.screenshot({ path: `${out}/${name}-3-clip-light.png` });
     await clip.emulateMedia({ colorScheme: 'dark' });
     // Play: Audio springt auf start und hält bei end
@@ -209,7 +210,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     // Arabisch: rechtsläufig, arabische Schrift
     await clip.goto(`${url}clip/#${b64url(clipAr)}`);
     await clip.waitForSelector('[data-testid=clip-view]');
-    const ar = await clip.evaluate(() => ({ dir: document.querySelector('[data-testid=clip-view]')?.getAttribute('dir'), html: document.documentElement.dir, lang: document.documentElement.lang, font: getComputedStyle(document.querySelector('.clip-caption p')).fontFamily, phase: document.querySelector('[data-testid=clip-player]')?.dataset.phase }));
+    const ar = await clip.evaluate(() => ({ dir: document.querySelector('[data-testid=clip-view]')?.getAttribute('dir'), html: document.documentElement.dir, lang: document.documentElement.lang, font: getComputedStyle(document.querySelector('[data-testid=clip-hook]')).fontFamily, phase: document.querySelector('[data-testid=clip-player]')?.dataset.phase }));
     r.ar = ar;
     c.clipRtl = ar.dir === 'rtl' && ar.html === 'rtl' && ar.lang === 'ar' && /Arabic|Geeza/.test(ar.font);
     // Neuer Link in derselben Seite: der Player beginnt frisch, nicht am Ende des vorigen Clips
@@ -219,14 +220,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     // YouTube: IFrame mit start und end, ohne Cookies
     await clip.goto(`${url}clip/#${b64url(clipYt)}`);
     await clip.waitForSelector('[data-testid=clip-view]');
-    const yt = await clip.evaluate(() => ({ src: document.querySelector('[data-testid=clip-youtube]')?.getAttribute('src'), link: document.querySelector('.clip-link')?.getAttribute('href') }));
+    const yt = await clip.evaluate(() => ({ src: document.querySelector('[data-testid=clip-youtube]')?.getAttribute('src'), link: document.querySelector('[data-testid=clip-open]')?.getAttribute('href') }));
     r.yt = yt;
     c.clipYoutube = !!yt.src && yt.src.startsWith('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?') && yt.src.includes('start=61') && yt.src.includes('end=95') && yt.link === 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=61';
 
     // Text: Passage, kein Medium
     await clip.goto(`${url}clip/#${b64url(clipText)}`);
     await clip.waitForSelector('[data-testid=clip-view]');
-    const tx = await clip.evaluate(() => ({ n: document.querySelectorAll('.clip-passage p').length, media: !!document.querySelector('.clip-media'), link: document.querySelector('.clip-link')?.getAttribute('href') }));
+    const tx = await clip.evaluate(() => ({ n: document.querySelectorAll('[data-testid=clip-text] p').length, media: !!document.querySelector('[data-testid=clip-media], audio, video'), link: document.querySelector('[data-testid=clip-open]')?.getAttribute('href') }));
     c.clipText = tx.n === 3 && !tx.media && tx.link === clipText.src;
     await clip.screenshot({ path: `${out}/${name}-5-clip-text.png` });
 
@@ -243,21 +244,22 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
 
     // Issue 52: neues komprimiertes Format ("z") ohne Kanal, Folge, Caption. Kopfzeile zeigt den Host der Quelle, der Link führt zur Quelle ab Start.
     await clip.goto(`${url}clip/#${zHash(clipAudio)}`);
-    c.clipZRenders = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-view] .clip-hook')?.textContent === h && document.title.startsWith(h), clipAudio.hook, 10000);
-    const zv = await clip.evaluate(() => ({ hook: document.querySelector('.clip-hook')?.textContent, kicker: document.querySelector('.clip-kicker')?.textContent, caption: document.querySelectorAll('.clip-caption p').length, link: document.querySelector('.clip-link')?.getAttribute('href'), start: document.querySelector('[data-testid=clip-audio]')?.dataset.start, title: document.title }));
-    r.clipZ = zv;
-    c.clipZContent = zv.hook === clipAudio.hook && zv.kicker === new URL(url).hostname && zv.caption === 0 && zv.link === `${clipAudio.src}#t=3` && zv.start === '3' && zv.title.startsWith(clipAudio.hook);
+    c.clipZRenders = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-view] [data-testid=clip-hook]')?.textContent === h && document.title.startsWith(h), clipAudio.hook, 10000);
+    const zv = await clip.evaluate(() => ({ hook: document.querySelector('[data-testid=clip-hook]')?.textContent, header: !!document.querySelector('[data-testid=clip-header]'), link: document.querySelector('[data-testid=clip-open]')?.getAttribute('href'), start: document.querySelector('[data-testid=clip-audio]')?.dataset.start, title: document.title, text: document.body.innerText }));
+    r.clipZ = { ...zv, text: undefined };
+    // Neue Links tragen keinen Kanal: kein Kopf, und der Hostname der Quelle steht nirgends als Etikett
+    c.clipZContent = zv.hook === clipAudio.hook && !zv.header && !zv.text.includes(new URL(url).hostname) && zv.link === `${clipAudio.src}#t=3` && zv.start === '3' && zv.title.startsWith(clipAudio.hook);
     await clip.screenshot({ path: `${out}/${name}-8-clip-kurzlink.png` });
     // Unkomprimierter Fallback ("j", Browser ohne CompressionStream)
     await clip.goto(`${url}clip/#${jHash(clipAr)}`);
-    c.clipJRenders = await waitFor(clip, (h) => document.querySelector('.clip-hook')?.textContent === h && document.documentElement.dir === 'rtl', clipAr.hook, 10000);
+    c.clipJRenders = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-hook]')?.textContent === h && document.documentElement.dir === 'rtl', clipAr.hook, 10000);
     // Kaputte Kompression
     await clip.goto(`${url}clip/#zAAAA`);
     c.clipBadZ = await waitFor(clip, () => !!document.querySelector('[data-testid=clip-empty]'), undefined, 5000);
 
     // Der Link aus der App selbst öffnet die Seite mit dem Moment
     await clip.goto(clipFromApp);
-    c.appLinkOpens = await waitFor(clip, (h) => document.querySelector('.clip-hook')?.textContent === h, ma.hook, 10000);
+    c.appLinkOpens = await waitFor(clip, (h) => document.querySelector('[data-testid=clip-hook]')?.textContent === h, ma.hook, 10000);
     await clip.screenshot({ path: `${out}/${name}-7-clip-from-app.png` });
 
     c.pageErrors = errors.length + clipErrors.length;

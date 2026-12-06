@@ -2,11 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ClipPage } from './ClipPage';
 import { decodePayload } from '../share/link';
-import { loadClip, parseShortHash, payloadOfRecord } from '../share/clipsec';
+import { loadClip, parseShortHash } from '../share/clipsec';
+import { vmOfPayload, vmOfRecord } from './vm';
 import '../design/fonts.css';
 import '../design/tokens.css';
 import '../components/components.css';
-import '../components/clip.css';
 import './clip-page.css';
 import '../index.css';
 
@@ -22,12 +22,12 @@ const render = async () => {
   if (parseShortHash(hash)) {
     const r = await loadClip(hash, import.meta.env.BASE_URL);
     if (n !== seq) return;
-    root.render(<StrictMode><ClipPage key={hash} clip={r?.ok ? payloadOfRecord(r.rec) : null} error={r && !r.ok ? r.error : undefined} /></StrictMode>);
+    root.render(<StrictMode><ClipPage key={hash} clip={r?.ok ? vmOfRecord(r.rec) : null} error={r && !r.ok ? r.error : undefined} /></StrictMode>);
     return;
   }
   const clip = await decodePayload(hash);
   if (n !== seq) return;
-  root.render(<StrictMode><ClipPage key={hash} clip={clip} /></StrictMode>);
+  root.render(<StrictMode><ClipPage key={hash} clip={clip ? vmOfPayload(clip) : null} /></StrictMode>);
 };
 void render();
 window.addEventListener('hashchange', () => void render());

@@ -114,7 +114,8 @@ export async function loadClip(hash: string, base: string, doFetch: typeof fetch
     const res = await doFetch(`${b}moments/clips/${shardName(p.cid)}.json`, { cache: 'no-cache' });
     if (res.status === 404) return { ok: false, error: 'notfound' };
     if (!res.ok) return { ok: false, error: 'network' };
-    shard = await res.json();
+    // Ohne die Datei liefert ein Server mit Weiterleitung auf die Startseite HTML statt JSON: kein Datensatz, nicht "Netzfehler"
+    shard = await res.json().catch(() => null);
   } catch {
     return { ok: false, error: 'network' };
   }

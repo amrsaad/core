@@ -79,6 +79,7 @@ describe('clip-share (App): Laden', () => {
     expect(await loadClip(hash, '/core/', (async () => { throw new TypeError('offline'); }) as unknown as typeof fetch)).toEqual({ ok: false, error: 'network' });
     expect(await loadClip(hash, '/core/', shardRes({}, 500) as unknown as typeof fetch)).toEqual({ ok: false, error: 'network' });
     expect(await loadClip(`#${shortHash(VECTOR.cid, 'AAAAAAAAAAAAAAAA')}`, '/core/', shardRes({ [VECTOR.cid]: VECTOR.sealed }) as unknown as typeof fetch)).toEqual({ ok: false, error: 'decrypt' });
+    expect(await loadClip(hash, '/core/', (async () => new Response('<!doctype html>')) as unknown as typeof fetch)).toEqual({ ok: false, error: 'notfound' });
     expect(await loadClip('#zabc', '/core/')).toBeNull();
   });
 });

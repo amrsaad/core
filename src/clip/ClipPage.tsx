@@ -1,112 +1,182 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ClipView } from '../components/ClipView';
 import { Icon } from '../components/Icon';
 import { atTime } from '../moments/hook';
+import { isYtId } from '../share/link';
 import { CLIP_ERRORS } from '../share/clipsec';
-import { episodeUrlOf, isYtId, sourceLabel, type ClipPayload } from '../share/link';
+import { cueAt, nextTempo, pageTitle, seekTo, tempoLabel, type ClipVM } from './vm';
 
 /**
- * Clip-Seite (Brief 05, Entscheidung 27): öffentlich, ohne Login, ohne Pool. Alles kommt aus dem Hash des Links.
- * Das Medium bleibt beim Original-Host: Audio und eigene Streams über <audio> oder <video> ab start, Stopp bei end;
- * YouTube über das IFrame mit start und end; Text als Passage. Spielt ein Host im Browser nicht, steht der Link zur Folge mit Zeitstempel.
- * Issue 52: Neue Links tragen nur noch Hook, Quelle, Zeiten, Sprache. Kanal, Folge und Caption fehlen dann, die Kopfzeile zeigt den Host der Quelle,
- * "Open the original" führt zur Quelle ab Start. Alte Links mit allen Feldern werden weiter voll gezeigt.
+ * Clip-Seite (Runde 66): öffentlich, ohne Login, ohne Pool. Eine Spalte, höchstens 560 px, feste Fläche #0B0E13.
+ * Kopf mit Titelbild, Kanal und Folge, Bereich, Überschrift, Untertitel, Fortschritt nur des Ausschnitts, Bedienung, "Open full episode".
+ * Das Medium bleibt beim Original-Host: Audio und eigene Videodateien über <audio> oder <video> ab start, Stopp bei end; YouTube über das IFrame
+ * mit start und end (eigene Bedienelemente, dann entfallen Fortschritt und Bedienreihe); Text als Ausschnitt. Der erste Ton braucht eine Geste.
  */
-export function ClipPage({ clip, error }: { clip: ClipPayload | null; error?: 'notfound' | 'network' | 'decrypt' }) {
-  // Issue 55: Schreibrichtung, Sprache und Titel stehen, bevor die Seite gezeichnet wird (Layout-Effekt). Seit Issue 52 kommt der Inhalt asynchron,
-  // ein Effekt nach dem Zeichnen ließ ein Bild lang die Vorgaben (dir leer, Titel "Clip") stehen, und Tests lasen genau dieses Bild.
+const AREA_NAME = { beat: 'Beat', body: 'Body', brain: 'Brain' } as const;
+const AREA_VAR = { beat: 'var(--c-beat-dk)', body: 'var(--c-body-dk)', brain: 'var(--c-brain-dk)' } as const;
+
+export function ClipPage({ clip, error }: { clip: ClipVM | null; error?: 'notfound' | 'network' | 'decrypt' }) {
+  // Issue 55: Schreibrichtung, Sprache und Titel stehen, bevor die Seite gezeichnet wird (Layout-Effekt).
   useLayoutEffect(() => {
     const html = document.documentElement;
     html.dir = clip?.dir ?? 'ltr';
     html.lang = clip?.lang ?? 'en';
-    document.title = clip ? `${clip.hook} · ${sourceLabel(clip)}` : 'Clip';
+    document.title = clip ? pageTitle(clip) : 'Core clip';
   }, [clip]);
 
-  if (!clip && error) {
-    return (
-      <main className="clip" data-testid="clip-error" data-error={error}>
-        <div className="clip-col">
-          <p className="clip-kicker">Clip</p>
-          <h1 className="clip-hook">{CLIP_ERRORS[error].title}</h1>
-          <p className="clip-note">{CLIP_ERRORS[error].note}</p>
-        </div>
-      </main>
-    );
-  }
   if (!clip) {
+    const e = error ? CLIP_ERRORS[error] : { title: 'This link is incomplete.', note: 'Ask the sender to share the moment again.' };
     return (
-      <main className="clip" data-testid="clip-empty">
-        <div className="clip-col">
-          <p className="clip-kicker">Clip</p>
-          <h1 className="clip-hook">This link is incomplete.</h1>
-          <p className="clip-note">Ask the sender to share the moment again.</p>
+      <main className="cp" data-testid={error ? 'clip-error' : 'clip-empty'} data-error={error}>
+        <div className="cp-col">
+          <h1 className="cp-hook">{e.title}</h1>
+          <p className="cp-note">{e.note}</p>
         </div>
       </main>
     );
   }
 
-  const episodeUrl = episodeUrlOf(clip);
-  const view = { form: clip.form, hook: clip.hook, channel: sourceLabel(clip), episode: clip.episode, context: clip.context, dir: clip.dir, episodeUrl };
-  if (clip.form === 'text') return <ClipView clip={view} />;
-  if (clip.form === 'video' && isYtId(clip.src)) return <ClipView clip={view} media={<YouTubeClip id={clip.src} start={clip.start} end={clip.end} />} />;
-  return <ClipView clip={view} media={<MediaClip kind={clip.form} src={clip.src} start={clip.start} end={clip.end} episodeUrl={episodeUrl} />} />;
+  const rtl = clip.dir === 'rtl';
+  const yt = clip.form === 'video' && isYtId(clip.src);
+  const area = clip.area ?? 'body';
+  return (
+    <main className="cp" dir={clip.dir} data-testid="clip-view" data-form={clip.form} data-area={clip.area ?? ''} style={{ ['--area' as string]: AREA_VAR[area] }}>
+      <div className="cp-col">
+        {clip.channel && <Head clip={clip} />}
+        {clip.form === 'video' && (yt ? <YouTubeClip id={clip.src} start={clip.start} end={clip.end} /> : null)}
+        {clip.area && (
+          <p className="cp-chip" data-testid="clip-chip">
+            <span className="cp-dot" aria-hidden="true" />
+            {AREA_NAME[clip.area]}
+          </p>
+        )}
+        <h1 className="cp-hook" data-testid="clip-hook" lang={rtl ? 'ar' : undefined}>{clip.hook}</h1>
+        {clip.form === 'text' ? (
+          clip.text && (
+            <div className="cp-text" data-testid="clip-text" lang={rtl ? 'ar' : undefined}>
+              {clip.text.split('\n').map((l, i) => (
+                <p key={i}>{l}</p>
+              ))}
+            </div>
+          )
+        ) : !yt ? (
+          <ClipMedia clip={clip} />
+        ) : null}
+        <a className="cp-open" data-testid="clip-open" href={clip.openUrl} target="_blank" rel="noopener noreferrer">
+          {clip.form === 'text' ? 'Open the source' : 'Open full episode'}
+        </a>
+        <p className="cp-foot" data-testid="clip-foot">Plays from the original source.</p>
+      </div>
+    </main>
+  );
 }
 
-/** YouTube-IFrame mit Start und Ende, ohne Verwandte, ohne Cookies. Der Start braucht einen Tipp (iOS). */
-function YouTubeClip({ id, start, end }: { id: string; start: number; end: number }) {
-  const q = new URLSearchParams({ start: String(start), end: String(end), rel: '0', playsinline: '1', modestbranding: '1' });
+/** Kopf: Titelbild 56 px (fehlt es, Quadrat mit dem ersten Buchstaben des Kanals), Kanal, Folge */
+function Head({ clip }: { clip: ClipVM }) {
+  const [broken, setBroken] = useState(false);
+  const letter = Array.from(clip.channel ?? '')[0]?.toUpperCase() ?? '';
   return (
-    <iframe
-      data-testid="clip-youtube"
-      src={`https://www.youtube-nocookie.com/embed/${id}?${q}`}
-      title="Clip"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowFullScreen
-      referrerPolicy="strict-origin-when-cross-origin"
-    />
+    <header className="cp-head" data-testid="clip-header">
+      {clip.thumb && !broken ? (
+        <img className="cp-thumb" data-testid="clip-thumb" src={clip.thumb} alt="" width={56} height={56} referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+      ) : (
+        <span className="cp-thumb cp-thumb-letter" data-testid="clip-thumb-letter" aria-hidden="true">{letter}</span>
+      )}
+      <span className="cp-head-text">
+        <span className="cp-channel" data-testid="clip-channel">{clip.channel}</span>
+        {clip.episode && <span className="cp-episode" data-testid="clip-episode">{clip.episode}</span>}
+      </span>
+    </header>
+  );
+}
+
+/** YouTube-IFrame mit Start und Ende, ohne Verwandte, ohne Cookies. Der Start braucht einen Tipp (iOS). 16:9 über der Überschrift. */
+function YouTubeClip({ id, start, end }: { id: string; start: number; end: number }) {
+  const q = new URLSearchParams({ start: String(Math.floor(start)), end: String(Math.ceil(end)), rel: '0', playsinline: '1', modestbranding: '1' });
+  return (
+    <div className="cp-media" data-testid="clip-media">
+      <iframe
+        data-testid="clip-youtube"
+        src={`https://www.youtube-nocookie.com/embed/${id}?${q}`}
+        title="Clip"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </div>
   );
 }
 
 type Phase = 'idle' | 'playing' | 'paused' | 'done' | 'failed';
 
 /**
- * Audio oder eigener Stream vom Original-Host. Play setzt currentTime auf start (vor den Metadaten als Startposition gemerkt, sonst als Sprung)
- * und hält bei end an. Lädt der Host im Browser nicht (CORS spielt für <audio> keine Rolle, Fehler kommen von Formaten wie HLS in Chromium),
- * zeigt die Fläche den Link zur Folge mit Zeitstempel.
+ * Audio oder eigene Videodatei vom Original-Host. Play setzt currentTime auf start (vor den Metadaten als Startposition gemerkt, sonst als Sprung)
+ * und hält bei end an, danach zeigt der Knopf Wiederholen. Der Balken zeigt nur den Ausschnitt und ist antippbar. Lädt der Host im Browser nicht,
+ * steht der Hinweis mit Link zur Folge.
  */
-function MediaClip({ kind, src, start, end, episodeUrl }: { kind: 'audio' | 'video'; src: string; start: number; end: number; episodeUrl: string }) {
+function ClipMedia({ clip }: { clip: ClipVM }) {
+  const { src, start, end, form } = clip;
+  const len = Math.max(1, end - start);
   const el = useRef<HTMLMediaElement | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   const [t, setT] = useState(start);
+  const [rate, setRate] = useState(1);
+  // Position, ab der Play beginnt: start oder die per Tipp auf den Balken gewählte Stelle
+  const from = useRef(start);
+  const phaseRef = useRef<Phase>('idle');
+  phaseRef.current = phase;
 
   useEffect(() => {
     const m = el.current;
     if (!m) return;
-    const onTime = () => {
+    let raf = 0;
+    const tick = () => {
       setT(m.currentTime);
       if (m.currentTime >= end) {
         m.pause();
+        setT(end);
         setPhase('done');
+        return;
       }
+      raf = requestAnimationFrame(tick);
+    };
+    const onPlaying = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
     };
     const onMeta = () => {
       // Sprung erst mit Metadaten, iOS ignoriert ihn sonst
-      if (Math.abs(m.currentTime - start) > 0.5 && m.paused && phase === 'idle') m.currentTime = start;
+      if (Math.abs(m.currentTime - from.current) > 0.5 && m.paused && phaseRef.current !== 'playing') m.currentTime = from.current;
     };
     const onErr = () => setPhase('failed');
-    const onPause = () => setPhase((p) => (p === 'playing' ? 'paused' : p));
-    m.addEventListener('timeupdate', onTime);
+    const onPause = () => {
+      cancelAnimationFrame(raf);
+      setPhase((p) => (p === 'playing' ? 'paused' : p));
+    };
+    m.addEventListener('playing', onPlaying);
     m.addEventListener('loadedmetadata', onMeta);
     m.addEventListener('error', onErr);
     m.addEventListener('pause', onPause);
+    const onTimeUpdate = () => setT(m.currentTime);
+    m.addEventListener('timeupdate', onTimeUpdate);
     return () => {
-      m.removeEventListener('timeupdate', onTime);
+      cancelAnimationFrame(raf);
+      m.removeEventListener('playing', onPlaying);
       m.removeEventListener('loadedmetadata', onMeta);
       m.removeEventListener('error', onErr);
       m.removeEventListener('pause', onPause);
+      m.removeEventListener('timeupdate', onTimeUpdate);
     };
-  }, [start, end, phase]);
+  }, [end]);
 
+  const play = (at: number) => {
+    const m = el.current;
+    if (!m || phaseRef.current === 'failed') return;
+    m.currentTime = at;
+    m.playbackRate = rate;
+    m.play()
+      .then(() => setPhase('playing'))
+      .catch(() => setPhase('failed'));
+  };
   const toggle = () => {
     const m = el.current;
     if (!m || phase === 'failed') return;
@@ -114,41 +184,81 @@ function MediaClip({ kind, src, start, end, episodeUrl }: { kind: 'audio' | 'vid
       m.pause();
       return;
     }
-    if (phase !== 'paused') m.currentTime = start;
-    m.play()
-      .then(() => setPhase('playing'))
-      .catch(() => setPhase('failed'));
+    if (phase === 'paused') return play(m.currentTime);
+    play(phase === 'done' ? start : from.current);
+  };
+  const repeat = () => {
+    from.current = start;
+    setT(start);
+    play(start);
+  };
+  const cycleTempo = () => {
+    const r = nextTempo(rate);
+    setRate(r);
+    if (el.current) el.current.playbackRate = r;
+  };
+  const onBar = (e: React.PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const at = seekTo((e.clientX - r.left) / r.width, start, end);
+    from.current = at;
+    setT(at);
+    const m = el.current;
+    if (!m) return;
+    if (phase === 'done') setPhase('paused');
+    if (m.readyState >= 1) m.currentTime = at;
   };
 
   const media =
-    kind === 'video' ? (
-      <video ref={el as React.RefObject<HTMLVideoElement>} data-testid="clip-video" src={src} preload="metadata" playsInline data-start={start} data-end={end} />
+    form === 'video' ? (
+      <video ref={el as React.RefObject<HTMLVideoElement>} className="cp-video" data-testid="clip-video" src={src} preload="metadata" playsInline data-start={start} data-end={end} />
     ) : (
       <audio ref={el as React.RefObject<HTMLAudioElement>} data-testid="clip-audio" src={src} preload="metadata" data-start={start} data-end={end} />
     );
 
   if (phase === 'failed') {
     return (
-      <div className="clip-fail" data-testid="clip-fail">
+      <div className="cp-fail" data-testid="clip-fail">
         {media}
         <Icon name="warning" />
         <p>This source does not play here.</p>
-        <a href={episodeUrl} target="_blank" rel="noopener noreferrer">
+        <a href={clip.openUrl} target="_blank" rel="noopener noreferrer">
           Open at {atTime(start)}
         </a>
       </div>
     );
   }
+  const elapsed = Math.min(len, Math.max(0, t - start));
+  const cues = clip.cues && clip.cues.length ? cueAt(clip.cues, elapsed) : null;
   const icon = phase === 'playing' ? 'pause' : phase === 'done' ? 'arrow-clockwise' : 'play';
   return (
-    <div className="clip-player" data-testid="clip-player" data-phase={phase}>
-      {media}
-      <button type="button" className="clip-play" data-testid="clip-play" onClick={toggle} aria-label={phase === 'playing' ? 'Pause' : 'Play'}>
-        <Icon name={icon} size="var(--s-8)" />
-      </button>
-      <p className="clip-time" data-testid="clip-time">
-        {atTime(Math.min(Math.max(t, start), end))} / {atTime(end)}
-      </p>
+    <div className="cp-player" data-testid="clip-player" data-phase={phase} data-form={form}>
+      {form === 'video' ? <div className="cp-media" data-testid="clip-media">{media}</div> : media}
+      {cues && (
+        <div className="cp-cues" data-testid="clip-cues" lang={clip.dir === 'rtl' ? 'ar' : undefined}>
+          <p className="cp-cue cp-cue-now" data-testid="clip-cue-now">{cues.now}</p>
+          <p className="cp-cue cp-cue-next" data-testid="clip-cue-next">{cues.next}</p>
+        </div>
+      )}
+      <div className="cp-progress" dir="ltr">
+        <div className="cp-bar-hit" data-testid="clip-bar" role="slider" aria-label="Position in the clip" aria-valuemin={0} aria-valuemax={Math.round(len)} aria-valuenow={Math.round(elapsed)} onPointerDown={onBar}>
+          <div className="cp-bar"><div className="cp-bar-fill" data-testid="clip-bar-fill" style={{ width: `${(elapsed / len) * 100}%` }} /></div>
+        </div>
+        <div className="cp-times">
+          <span data-testid="clip-elapsed">{atTime(elapsed)}</span>
+          <span data-testid="clip-length">{atTime(len)}</span>
+        </div>
+      </div>
+      <div className="cp-controls" dir="ltr">
+        <button type="button" className="cp-btn cp-tempo" data-testid="clip-tempo" onClick={cycleTempo} aria-label={`Speed ${tempoLabel(rate)}`}>
+          {tempoLabel(rate)}
+        </button>
+        <button type="button" className="cp-play" data-testid="clip-play" onClick={toggle} aria-label={phase === 'playing' ? 'Pause' : phase === 'done' ? 'Replay' : 'Play'}>
+          <Icon name={icon} size="28px" />
+        </button>
+        <button type="button" className="cp-btn" data-testid="clip-repeat" onClick={repeat} aria-label="Repeat from the start of the clip">
+          <Icon name="arrow-clockwise" size="24px" />
+        </button>
+      </div>
     </div>
   );
 }
