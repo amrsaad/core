@@ -4733,18 +4733,13 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
       {recall && !desk && (() => {
         // Ergänzung 35 (Issue 42), Runde 24: in allen drei Reitern (Text, Video, Audio) ist die Abrufkarte ein eigener Vollbild-Moment unter der Reiterleiste, nie ein Overlay über dem Lesetext oder dem Bild.
-        // Oben Kennzeile, Bereich und Quelle des Ursprungs-Moments, darunter Frage und Antworten, der Hook erst nach der Antwort (Runde 28). Vor der Antwort schließt nur "Skip", nach der Antwort "Next" oder ein Wisch nach oben auf der Karte.
-        const src = sourceLine(recall.m);
+        // Oben genau eine Kennzeile (Runde 67, keine zweite Beschriftung), darunter Frage und Antworten als Block senkrecht mittig, der Hook erscheint auf dem Handy nie (Runde 28, 35). Vor der Antwort schließt nur "Skip", nach der Antwort "Next" oder ein Wisch nach oben auf der Karte.
         const peek = formOf(recall.m) === 'text' ? cleanText(momentText(recall.m)) : '';
         return (
           <div className="vrecall-page" data-testid="recall-page" data-area={recall.m.area} style={{ ['--area' as string]: AREA_COLOR[recall.m.area] }}>
             <div className="vrecall-head">
               <RecallTag review={recall.review} day={recall.read} dir={isArabic(recall.m.recall?.question ?? '') ? 'rtl' : 'ltr'} />
               {peek && <RecallTextPeek key={recall.m.id} text={peek} dir={isArabic(peek) ? 'rtl' : 'ltr'} />}
-            </div>
-            <div className="vrecall-origin" data-testid="recall-origin">
-              <div className="vkicker">{AREA_LABEL[recall.m.area]} · {topicLabel(recall.m.topic)}</div>
-              {src && <p className="vtext-source" dir="auto">{src.prefix}{src.text}</p>}
             </div>
             {recallEl}
           </div>

@@ -1,12 +1,15 @@
 // E2E Abrufkarten-Abstand (Pfeiler 19, Runde 34). Eine Karte kommt nach je 10 im Vordergrund gespielten Momenten. Eine fällige Karte erscheint nie,
 // solange der Feed nicht im Vordergrund und sichtbar ist (Settings, Saved, Feedback-Blatt, Hintergrund) und wird nicht vorgemerkt.
 // Hintergrund-Momente zählen nicht, bei der Rückkehr aus dem Hintergrund kommt keine Karte. Weggewischt: erst am nächsten Tag wieder.
+// Runde 67: die erste Karte zu einem Moment kommt nie am selben Tag (Kandidaten aus dem momentLog vom Vortag, Testzustand per seedLog), Kopfzeile ohne heutiges Datum.
+// Ohne Kandidaten keine Karte, der Zähler bleibt stehen. Ein Text zählt für den Zähler nur nach Lesezeit (Wortzahl mal 125 ms, mindestens 4 s), überflogene Texte lösen keine Karte aus.
 // Aufruf: node tests/e2e/recallqueue.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
 import { navTo } from './phonenav.mjs';
+import { seedLog } from './recallseed.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-recallqueue'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -26,6 +29,16 @@ const mk = (i) => ({
   recall: { question: `Question for ${i}?`, options: [`Right ${i}`, `Wrong A ${i}`, `Wrong B ${i}`], correct: 0, why: `Because ${i}.` },
 });
 const POOL = await encPool(Array.from({ length: 30 }, (_, i) => mk(i)));
+const YESTERDAY = '2026-10-21';
+/** Alle 30 Momente am Vortag ganz gesehen: gültige Kandidaten für eine erste Karte */
+const SEED = Array.from({ length: 30 }, (_, i) => ({ id: `rq${String(i).padStart(9, '0')}:100`, day: YESTERDAY, ended: true, watched: 60 }));
+const mkText = (i) => ({
+  id: `rt${String(i).padStart(9, '0')}:100`, videoId: `rt${String(i).padStart(9, '0')}`, start: 100, end: 160, channel: `Kanal ${i}`, videoTitle: 'Testtext', form: 'text',
+  area: 'brain', topic: ['augen', 'retina', 'linse', 'lid', 'glaukom', 'kornea'][i % 6], hook: `Text ${i}`, kind: 'regel', createdAt: '2026-10-20T00:00:00Z',
+  excerpt: `Ein kurzer Satz mit wenigen Wörtern ${i}.`, recall: { question: `Question for text ${i}?`, options: [`Right ${i}`, `Wrong A ${i}`, `Wrong B ${i}`], correct: 0, why: `Because ${i}.` },
+});
+const TEXTPOOL = await encPool(Array.from({ length: 30 }, (_, i) => mkText(i)));
+const TEXTSEED = Array.from({ length: 30 }, (_, i) => ({ id: `rt${String(i).padStart(9, '0')}:100`, day: YESTERDAY, ended: false, watched: 20, read: true }));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const waitFor = (page, fn, arg, timeout = 10000) => page.waitForFunction(fn, arg, { timeout }).then(() => true).catch(() => false);
@@ -65,6 +78,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       page.on('pageerror', onPageError(errors));
       await page.addInitScript(() => { window.__ytSlow = true; });
       await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: POOL }));
+      await seedLog(page, url, SEED);
       await page.goto(`${url}?now=2026-10-22&seed=3#k=${k}`);
       c.feedUp = await waitFor(page, () => !!window.__core?.moment() && window.__core.state() === 1);
       // Neun Momente im Vordergrund gespielt, keine Karte, der Zähler steht auf 9
@@ -102,9 +116,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       } else {
         c.cardAfterTenForeground = await waitFor(page, () => !!document.querySelector('[data-testid=recall-card]'), null, 4000);
       }
-      const shown = (await page.evaluate(() => window.__core.diag())).filter((x) => /^recall: shown \S+ after \d+ played$/.test(x));
+      const shown = (await page.evaluate(() => window.__core.diag())).filter((x) => /^recall: shown \S+ after \d+ played \(first, read 2026-10-21\)$/.test(x));
       r.notes.shown = shown;
       c.diagShown = shown.length === 1 && Number(/after (\d+) played/.exec(shown[0])[1]) >= 10;
+      // Runde 67: genau eine Kopfzeile mit dem Vortag als Lesetag, nie heute (22 Oct), keine zweite Beschriftung
+      const head = await page.evaluate(() => ({ tag: document.querySelector('[data-testid=recall-tag]')?.textContent ?? null, kicker: !!document.querySelector('.vrecall-page .vkicker, .vrecall-origin'), tags: document.querySelectorAll('[data-testid=recall-tag]').length }));
+      c.tagYesterdayNotToday = head.tag === 'Recall · read 21 Oct' && head.tags === 1 && !head.kicker;
+      const shownId = /^recall: shown (\S+) after/.exec(shown[0] ?? '')?.[1];
+      const todayLog = await page.evaluate((i) => window.__core.probe(i).log.filter((e) => e.day === '2026-10-22').length, shownId);
+      c.notPlayedToday = !!shownId && todayLog === 0;
       c.counterReset = (await page.evaluate(() => window.__core.recall().played)) === 0;
       await page.screenshot({ path: `${out}/${name}-${scn}-karte.png` });
       // Wegwischen (Skip): keine Wertung, morgen wieder
@@ -127,6 +147,88 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     }
   }
 }
+// Runde 67 (A5): ohne Kandidaten (kein Logeintrag vor heute) und ohne fällige Wiedervorlage keine Karte, der Zähler bleibt stehen, nichts wird vorgemerkt
+for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter(([n]) => targets.includes(n))) {
+  const r = { browser: name, scenario: 'nocandidate', checks: {}, notes: {} };
+  results.runs.push(r);
+  const c = r.checks;
+  let browser;
+  try {
+    browser = await type.launch(process.env.E2E_CHROME && type === chromium ? { executablePath: process.env.E2E_CHROME } : {});
+    const ctx = await browser.newContext({ ...devices['iPhone 15'], serviceWorkers: 'block' });
+    await ctx.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
+    await ctx.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', onPageError(errors));
+    await page.addInitScript(() => { window.__ytSlow = true; });
+    await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: POOL }));
+    await page.goto(`${url}?now=2026-10-22&seed=3#k=${k}`);
+    c.feedUp = await waitFor(page, () => !!window.__core?.moment() && window.__core.state() === 1);
+    for (let i = 0; i < 12; i++) await watchAndNext(page);
+    c.noCardWithoutCandidate = !(await cardUp(page)) && !(await page.evaluate(() => window.__core.diag())).some((x) => x.startsWith('recall: shown'));
+    c.counterStaysUp = (await page.evaluate(() => window.__core.recall().played)) >= 12;
+    c.nothingQueued = (await page.evaluate(() => window.__core.recallQueue())).length === 0;
+    c.noErrors = errors.length === 0;
+  } catch (e) {
+    r.error = String(e);
+  } finally {
+    await browser?.close();
+  }
+}
+// Runde 67 (A2, A3): Text-Reiter. Überflogene Texte (kurz offen) zählen nicht und tragen kein read im Log, gelesene (mindestens 4 s offen) zählen und lösen nach 10 die Karte aus
+for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter(([n]) => targets.includes(n))) {
+  const r = { browser: name, scenario: 'text', checks: {}, notes: {} };
+  results.runs.push(r);
+  const c = r.checks;
+  let browser;
+  try {
+    browser = await type.launch(process.env.E2E_CHROME && type === chromium ? { executablePath: process.env.E2E_CHROME } : {});
+    const ctx = await browser.newContext({ ...devices['iPhone 15'], serviceWorkers: 'block' });
+    await ctx.route('https://www.youtube.com/iframe_api', (x) => x.fulfill({ contentType: 'text/javascript', body: FAKE }));
+    await ctx.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', onPageError(errors));
+    await page.addInitScript(() => { window.__ytSlow = true; });
+    await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: TEXTPOOL }));
+    await seedLog(page, url, TEXTSEED, { settings: { form: 'text' } });
+    await page.goto(`${url}?now=2026-10-22&seed=3#k=${k}`);
+    c.feedUp = await waitFor(page, () => !!window.__core?.moment() && document.querySelector('.vfeed')?.dataset.form === 'text');
+    // Zehn Texte in 2 Sekunden überflogen: nichts zählt, keine Karte
+    const skimmed = [];
+    for (let i = 0; i < 10; i++) {
+      skimmed.push(await page.evaluate(() => window.__core.moment().id));
+      await sleep(200);
+      await page.evaluate(() => window.__core.next());
+      await sleep(250);
+    }
+    c.skimmedNotCounted = (await page.evaluate(() => window.__core.recall().played)) === 0;
+    c.skimmedNoCard = !(await cardUp(page));
+    c.skimmedNoReadFlag = (await page.evaluate((ids) => ids.every((i) => window.__core.probe(i).log.filter((e) => e.day === '2026-10-22').every((e) => !e.read)), skimmed));
+    // Zehn Texte je 4,4 Sekunden im Vordergrund gelesen: Zähler 10, die Karte kommt nach dem zehnten
+    const readIds = [];
+    for (let i = 0; i < 10; i++) {
+      readIds.push(await page.evaluate(() => window.__core.moment().id));
+      await sleep(4400);
+      await page.evaluate(() => window.__core.next());
+      await sleep(350);
+    }
+    c.readFlagSet = await page.evaluate((ids) => ids.every((i) => window.__core.probe(i).log.some((e) => e.day === '2026-10-22' && e.read === true)), readIds);
+    c.cardAfterTenRead = await waitFor(page, () => !!document.querySelector('[data-testid=recall-card]'), null, 4000);
+    const shown = (await page.evaluate(() => window.__core.diag())).filter((x) => /^recall: shown rt\d+:100 after 10 played \(first, read 2026-10-21\)$/.test(x));
+    r.notes.shown = shown;
+    c.diagShownText = shown.length === 1;
+    const todayIds = new Set([...skimmed, ...readIds]);
+    const sid = /^recall: shown (\S+) after/.exec(shown[0] ?? '')?.[1];
+    c.notFromToday = !!sid && !todayIds.has(sid);
+    c.noErrors = errors.length === 0;
+  } catch (e) {
+    r.error = String(e);
+  } finally {
+    await browser?.close();
+  }
+}
 // Abstand schon erreicht, dann Hintergrund und Rückkehr: keine Karte bei der Rückkehr (Diag "held"), erst nach einem im Vordergrund gehörten Moment
 for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter(([n]) => targets.includes(n))) {
   const r = { browser: name, scenario: 'held', checks: {}, notes: {} };
@@ -143,6 +245,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     page.on('pageerror', onPageError(errors));
     await page.addInitScript(() => { window.__ytSlow = true; });
     await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: POOL }));
+    await seedLog(page, url, SEED);
     await page.goto(`${url}?now=2026-10-22&seed=3#k=${k}`);
     c.feedUp = await waitFor(page, () => !!window.__core?.moment() && window.__core.state() === 1);
     for (let i = 0; i < 3; i++) await watchAndNext(page);

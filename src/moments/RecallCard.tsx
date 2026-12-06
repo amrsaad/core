@@ -66,8 +66,8 @@ function blockBox(root: HTMLElement): { top: number; bottom: number } {
 function doneHeight(root: HTMLElement, askBox: { top: number; bottom: number }): number {
   const probe = root.querySelector<HTMLElement>('.recall-probe');
   if (!probe) return askBox.bottom - askBox.top;
-  const opts = Array.from(root.querySelectorAll<HTMLElement>('[data-testid=recall-option]'));
-  const lastOpt = opts.length ? opts[opts.length - 1].getBoundingClientRect().bottom : askBox.bottom;
+  const optBox = root.querySelector<HTMLElement>('.recall-options');
+  const lastOpt = optBox ? optBox.getBoundingClientRect().bottom : askBox.bottom;
   let h = lastOpt - askBox.top;
   for (const el of Array.from(probe.children) as HTMLElement[]) h += parseFloat(getComputedStyle(el).marginTop) + el.getBoundingClientRect().height;
   return h;
@@ -81,25 +81,42 @@ function doneHeight(root: HTMLElement, askBox: { top: number; bottom: number }):
 export function fitRoot(root: HTMLElement, answered = false, from = 0, top: number | null = null): { level: number; top: number } {
   const ask: number[] = [];
   const done: number[] = [];
+  const head: number[] = [];
   const cs = getComputedStyle(root);
   const room = root.clientHeight - parseFloat(cs.paddingBottom);
+  const phone = !!root.closest('.vfeed[data-phone]');
+  const rec = root.querySelector<HTMLElement>('.recall');
+  // Handy (Runde 67): Kopfzeile fest oben, Frage und Antworten als Block senkrecht mittig im freien Bereich darunter (--rc-mt am Block). Gemessen wird mit mt 0.
+  if (phone) root.style.setProperty('--rc-mt', '0px');
   for (let lv = 0; lv < FIT_LEVELS; lv++) {
     root.dataset.fit = String(lv);
     const box = blockBox(root);
     ask.push(box.bottom - box.top);
     done.push(doneHeight(root, box));
+    head.push(phone && rec ? Math.max(0, rec.getBoundingClientRect().top - box.top) : 0);
   }
   // Nach der Antwort zählt nur noch der Block nach der Antwort (die Oberkante ist schon festgelegt), samt 8 px Mindestabstand oben
-  // Runde 51: auf dem Handy sitzt die Oberkante fest 16 px unter der Seitenkante (24 pt unter der Reiterleiste, wie der Chip der anderen Reiter), vor und nach der Antwort. Der Block nach der Antwort braucht dann 16 statt 8 px oben.
-  const phone = !!root.closest('.vfeed[data-phone]');
+  // Handy: die Seite hat 16 px Rand oben (24 pt unter der Reiterleiste, wie der Chip der anderen Reiter), der Block nach der Antwort braucht dann 16 statt 8 px oben.
   const level = pickRecallFit(answered ? [] : ask, phone ? done.map((d) => d + RECALL_TOP_MIN - RECALL_TOP_MIN_DONE) : done, room, from);
   root.dataset.fit = String(level);
-  const t0 = phone ? RECALL_TOP_MIN : answered && top !== null ? top : recallTop(room, ask[level]);
-  const t = phone ? RECALL_TOP_MIN : answered ? recallTopDone(t0, room, done[level]) : t0;
   if (answered) root.setAttribute('data-answered', '');
+  if (phone) {
+    // Freier Bereich unter der Kopfzeile, Block mittig. Nach der Antwort bleibt er stehen und rückt nur so weit nach oben, wie der längere Block es braucht.
+    const areaH = room - RECALL_TOP_MIN - head[level];
+    const mt0 = Math.round(Math.max(0, (areaH - (ask[level] - head[level])) / 2));
+    const mt = answered ? recallTopDone(top ?? mt0, areaH, done[level] - head[level]) : mt0;
+    root.style.setProperty('--rc-top', `${RECALL_TOP_MIN}px`);
+    root.style.setProperty('--rc-mt', `${mt}px`);
+    return { level, top: top ?? mt0 };
+  }
+  const t0 = answered && top !== null ? top : recallTop(room, ask[level]);
+  const t = answered ? recallTopDone(t0, room, done[level]) : t0;
   root.style.setProperty('--rc-top', `${t}px`);
   return { level, top: t0 };
 }
+
+/** Wahl "Don't know" unter den Antworten (B3, Runde 67) */
+export const DONT_KNOW = -1;
 
 /** Steuerung von außen, nur im Desktop-Modus: Antwort nach angezeigter Stelle (0 bis 2) wählen */
 export interface RecallCtl {
@@ -134,9 +151,11 @@ export function RecallCard({ m, review, read, rng, onAnswer, onClose, onSkip, on
   const ar = isArabic(r.question);
   const dir = ar ? 'rtl' : 'ltr';
   const answered = chosen !== null;
+  /** i = Index in options, DONT_KNOW = "Don't know": zählt als nicht gewusst (wie eine falsche Antwort), zeigt die richtige Antwort */
   const pick = (i: number) => {
     if (chosen !== null) return;
     setChosen(i);
+    if (i === DONT_KNOW) diagRef.current?.(`recall: dontknow ${m.id}`);
     onAnswer(i === r.correct);
   };
   useEffect(() => {
@@ -240,11 +259,15 @@ export function RecallCard({ m, review, read, rng, onAnswer, onClose, onSkip, on
             <button key={i} className={`recall-option ${state}`} data-testid="recall-option" data-correct={i === r.correct ? '1' : '0'} data-state={state} disabled={chosen !== null && state === 'rest' ? true : undefined} aria-pressed={chosen === i} onClick={() => pick(i)}>
               <span>{cleanText(r.options[i])}</span>
               {/* Runde 24: jede Option hält den Platz des Hakens frei, damit der Text nach der Antwort nicht anders umbricht und die Antworten nicht springen */}
-              {state === 'right' ? <Icon name="check" size="var(--icon-sm)" /> : !keys && <span className="recall-tick" aria-hidden="true" />}
+              {state === 'right' ? <Icon name="check" size="var(--icon-sm)" /> : state === 'wrong' ? <Icon name="x" size="var(--icon-sm)" /> : !keys && <span className="recall-tick" aria-hidden="true" />}
               {keys && <kbd className="recall-key" aria-hidden="true">{shown + 1}</kbd>}
             </button>
           );
         })}
+        {/* B3: vierte, zurückgenommene Wahl. Zählt als nicht gewusst, zeigt die richtige Antwort. */}
+        <button type="button" className={`recall-dontknow${chosen === DONT_KNOW ? ' picked' : ''}`} data-testid="recall-dontknow" data-state={chosen === null ? '' : chosen === DONT_KNOW ? 'picked' : 'rest'} lang="en" aria-pressed={chosen === DONT_KNOW} disabled={chosen !== null && chosen !== DONT_KNOW ? true : undefined} onClick={() => pick(DONT_KNOW)}>
+          {"Don't know"}
+        </button>
       </div>
       {/* Runde 28: kein Platzhalter im Fluss. Die Messkopie hat keine Höhe und liegt nicht im Fluss, sie dient nur der Stufenwahl (Erklärung und "Next" nach der Antwort). */}
       {chosen === null && !keys && (

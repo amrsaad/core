@@ -79,6 +79,10 @@ html {
 .recall-option.right { background: var(--ok-bg); border-color: var(--ok); }
 .recall-option.wrong { background: var(--danger-bg); border-color: var(--danger); }
 .recall-option.rest { opacity: 0.55; }
+/* "Don't know" (Runde 67): vierte Wahl unter den Antworten, zurückgenommen: kein Fülltón, nur ein feiner Rand und gedämpfte Schrift. Gewählt wird der Rand kräftiger. */
+.recall-dontknow { width: 100%; min-height: var(--rc-o-minh); padding: 0 var(--s-4); background: none; border: 1px solid var(--hairline); border-radius: var(--r-btn); color: var(--muted); font-size: var(--t-body); line-height: var(--t-body-lh); font-weight: var(--w-row); text-align: center; transition: border-color var(--dur-cut) var(--ease), color var(--dur-cut) var(--ease); }
+.recall-dontknow.picked { border-color: var(--muted); color: var(--text); }
+.recall-dontknow[data-state='rest'] { opacity: 0.55; }
 .recall-why { margin: var(--s-1) 0 0; font-size: var(--t-body); line-height: var(--rc-why-lh); color: var(--body); overflow-wrap: anywhere; }
 .recall-tick { flex: none; width: var(--icon-sm); height: var(--icon-sm); }
 .recall-primary {

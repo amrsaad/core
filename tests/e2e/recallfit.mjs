@@ -1,4 +1,7 @@
-// E2E Abrufkarte auf jede iPhone-Höhe. Runde 28: kein Kasten, ein Block auf der Seite unter der Reiterleiste (Kennzeile, Bereich, Quelle, Frage, Antworten, "Skip").
+// E2E Abrufkarte auf jede iPhone-Höhe. Runde 28: kein Kasten, ein Block auf der Seite unter der Reiterleiste.
+// Runde 67: genau eine Kopfzeile (Recall, Lesetag vom Vortag, nie heute, ohne Logeintrag nur "Recall"), keine zweite Beschriftung (kein Bereich, kein Thema, keine Quelle). Die Kopfzeile sitzt fest 16 px unter der Seitenkante,
+// Frage und Antworten (mit "Don't know" und "Skip") stehen als Block senkrecht mittig im freien Bereich darunter (Toleranz 2 px). Nach der Antwort bleibt der Block stehen und rückt nur nach oben, wenn er sonst überstünde.
+// Antwortarten je Fall: normal richtig, long falsch (gewählte rot mit Kreuz, richtige grün mit Haken), arabic "Don't know" (richtige grün, nichts rot, Ergebnis nicht gewusst).
 // Runde 35: nach der Antwort steht nur die Erklärung, der Hook erscheint auf dem Handy nie. Für alle Prüfhöhen (sichtbarer Bereich, innerHeight) und beide Breiten, in Text, Video und Audio:
 //  - kein Kasten (kein Rahmen, kein eigener Hintergrund, kein Schatten, kein Innenabstand an der Karte), kein Platzhalter (.recall-ghost), Seitenrand 24 px,
 //  - Hook weder vor noch nach der Antwort sichtbar, kein .recall-hook-after im DOM, nach der Antwort genau eine Erklärung,
@@ -17,6 +20,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { seedLog } from './recallseed.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-recallfit'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -101,6 +105,7 @@ const probe = ({ phase, hookTxt }) => {
   add('hook', q('[data-testid=recall-hook]'), false);
   add('source', q('.vtext-source'), false);
   add('showtext', q('[data-testid=recall-showtext]'), false);
+  add('dontknow', q('[data-testid=recall-dontknow]'), true);
   add('question', q('[data-testid=recall-question]'), true);
   [...document.querySelectorAll('[data-testid=recall-option]')].forEach((o, i) => add(`option${i}`, o, true));
   add('why', q('[data-testid=recall-why]'), phase === 'done');
@@ -142,10 +147,15 @@ const probe = ({ phase, hookTxt }) => {
   const ext = {
     boxed, ghost: !!root.querySelector('.recall-ghost'),
     pageTop: rb0(root).top, areaBottom: rb0(root).bottom - padB, tagTop: headEl ? headEl.getBoundingClientRect().top : null, lastBottom: lastEl ? lastEl.getBoundingClientRect().bottom : null,
-    skipGap: skipEl && lastOpt && vis(skipEl) ? skipEl.getBoundingClientRect().top - lastOpt.getBoundingClientRect().bottom : null,
+    skipGap: skipEl && q('[data-testid=recall-dontknow]') && vis(skipEl) ? skipEl.getBoundingClientRect().top - q('[data-testid=recall-dontknow]').getBoundingClientRect().bottom : null,
+    headBottom: headEl ? headEl.getBoundingClientRect().bottom : null, recTop: card.getBoundingClientRect().top, recBottom: lastEl ? lastEl.getBoundingClientRect().bottom : null,
+    tagText: q('[data-testid=recall-tag]')?.textContent ?? null, tagCount: root.querySelectorAll('[data-testid=recall-tag]').length,
+    extraLabels: [...root.querySelectorAll('.vkicker, .vrecall-origin, .vtext-source, .recall-source, .recall-area, .recall-speaker')].filter(vis).map((e) => e.className),
+    dk: (() => { const d = q('[data-testid=recall-dontknow]'); return d ? { text: d.textContent, state: d.dataset.state, pressed: d.getAttribute('aria-pressed'), bg: getComputedStyle(d).backgroundColor, border: getComputedStyle(d).borderTopColor, w: d.getBoundingClientRect().width, h: d.getBoundingClientRect().height, optBg: getComputedStyle(opts[0]).backgroundColor } : null; })(),
+    marks: opts.map((o) => ({ correct: o.dataset.correct, state: o.dataset.state, icon: !!o.querySelector('svg') })),
     qLines: qEl ? qEl.getBoundingClientRect().height / parseFloat(getComputedStyle(qEl).lineHeight) : null, qText: qEl?.textContent ?? '', optTexts: opts.map((o) => o.textContent),
     qSize: qEl ? parseFloat(getComputedStyle(qEl).fontSize) : null, qLh: qEl ? parseFloat(getComputedStyle(qEl).lineHeight) : null, qW: qEl ? getComputedStyle(qEl).fontWeight : null,
-    gaps: { qTop: qEl && q('.vrecall-origin') ? qEl.getBoundingClientRect().top - (q('.vtext-source') && vis(q('.vtext-source')) ? q('.vtext-source') : q('.vkicker')).getBoundingClientRect().bottom : null, qOpt: opts[0] && qEl ? opts[0].getBoundingClientRect().top - qEl.getBoundingClientRect().bottom : null, optGap: opts.length > 1 ? opts[1].getBoundingClientRect().top - opts[0].getBoundingClientRect().bottom : null, srcKick: q('.vtext-source') && vis(q('.vtext-source')) ? q('.vtext-source').getBoundingClientRect().top - q('.vkicker').getBoundingClientRect().bottom : null },
+    gaps: { qOpt: opts[0] && qEl ? opts[0].getBoundingClientRect().top - qEl.getBoundingClientRect().bottom : null, optGap: opts.length > 1 ? opts[1].getBoundingClientRect().top - opts[0].getBoundingClientRect().bottom : null },
     opt0: opts[0] ? { size: parseFloat(getComputedStyle(opts[0]).fontSize), lh: parseFloat(getComputedStyle(opts[0]).lineHeight), pt: parseFloat(getComputedStyle(opts[0]).paddingTop) + parseFloat(getComputedStyle(opts[0]).borderTopWidth), px: parseFloat(getComputedStyle(opts[0]).paddingLeft) + parseFloat(getComputedStyle(opts[0]).borderLeftWidth), r: getComputedStyle(opts[0]).borderTopLeftRadius, w: opts[0].getBoundingClientRect().width } : null,
     colW: root.getBoundingClientRect().width - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight), sideL: opts[0] ? opts[0].getBoundingClientRect().left - rb0(root).left : null, sideR: opts[0] ? rb0(root).right - opts[0].getBoundingClientRect().right : null,
     whyEl: q('[data-testid=recall-why]') ? { size: parseFloat(getComputedStyle(q('[data-testid=recall-why]')).fontSize), lh: parseFloat(getComputedStyle(q('[data-testid=recall-why]')).lineHeight), top: q('[data-testid=recall-why]').getBoundingClientRect().top } : null,
@@ -163,7 +173,7 @@ const probe = ({ phase, hookTxt }) => {
   return {
     H, W, limit, fit: root.dataset.fit, root: page ? 'page' : 'card', dir: card.getAttribute('dir'),
     outside: need.filter((x) => x.missing || x.top < -0.5 || x.bottom > limit + 0.5 || x.left < -0.5 || x.right > W + 0.5 || x.bottom > inner.bottom + 1).map((x) => x.name + (x.missing ? ' fehlt' : ` ${Math.round(x.top)}-${Math.round(x.bottom)}`)),
-    small: items.filter((x) => !x.missing && /^(option|next|skip|showtext)/.test(x.name) && x.h < 43.5).map((x) => `${x.name} ${Math.round(x.h)}`),
+    small: items.filter((x) => !x.missing && /^(option|next|skip|showtext|dontknow)/.test(x.name) && x.h < 43.5).map((x) => `${x.name} ${Math.round(x.h)}`),
     fonts: items.filter((x) => /^(question|option)/.test(x.name) && x.size < 14).map((x) => `${x.name} ${x.size}`),
     overlaps, clipped, hookInfo, scrollers, free: Math.round((limit - last) * 10) / 10, last: Math.round(last),
     optTops: [...document.querySelectorAll('[data-testid=recall-option]')].map((o) => Math.round(o.getBoundingClientRect().top)),
@@ -230,6 +240,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     page.on('pageerror', onPageError(errors));
     await page.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: POOL }));
     try {
+      // Lesetag der Kopfzeile (Runde 67): die Momente des Falls normal wurden am Vortag gesehen, die anderen nie. Mehr nicht, sonst fehlt dem kleinen Pool der Verlauf für die Wahl.
+      await seedLog(page, url, moments.filter(({ c }) => c === 'normal').map(({ m }) => ({ id: m.id, day: '2026-10-21', ended: true, watched: 60 })));
       await page.goto(`${url}?now=2026-10-22&seed=3#k=${k}`);
       if (!(await waitFor(page, () => !!window.__core?.moment(), undefined, 20000))) throw new Error('Feed startet nicht');
       for (const form of FORMS) {
@@ -282,19 +294,21 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             if (e.opt0.size !== W.o || e.opt0.lh !== W.olh || e.opt0.pt !== W.py || e.opt0.px !== W.py * 0 + (16) || e.opt0.r !== '14px') fail(`${t} Antworten Maße Stufe ${lv}`, JSON.stringify(e.opt0)); else ok(`${t} Antworten Maße Stufe ${lv}`);
             if (Math.abs(e.opt0.w - e.colW) > 1) fail(`${t} Antworten volle Blockbreite`, `${e.opt0.w} von ${e.colW}`); else ok(`${t} Antworten volle Blockbreite`);
             if (e.gaps.optGap !== null && Math.abs(e.gaps.optGap - W.og) > 0.6) fail(`${t} Tastenabstand ${W.og}`, `${e.gaps.optGap}`); else ok(`${t} Tastenabstand ${W.og}`);
-            if (Math.abs(e.gaps.qTop - W.gq) > 0.6 || Math.abs(e.gaps.qOpt - W.go) > 0.6) fail(`${t} Abstände Frage ${W.gq}/${W.go}`, `${e.gaps.qTop}/${e.gaps.qOpt}`); else ok(`${t} Abstände Frage ${W.gq}/${W.go}`);
-            if (e.gaps.srcKick !== null && Math.abs(e.gaps.srcKick - 6) > 0.6) fail(`${t} Quelle 6 px unter Bereich`, `${e.gaps.srcKick}`); else ok(`${t} Quelle 6 px unter Bereich`);
-            if (lv === 3 && e.srcVisible) fail(`${t} Stufe 3 ohne Quelle`, 'Quelle sichtbar'); else ok(`${t} Stufe 3 ohne Quelle`);
+            if (Math.abs(e.gaps.qOpt - W.go) > 0.6) fail(`${t} Abstand Frage zu Antworten ${W.go}`, `${e.gaps.qOpt}`); else ok(`${t} Abstand Frage zu Antworten ${W.go}`);
+            // Runde 67 (B1): genau eine Kopfzeile "Recall · read 21 Oct", der Lesetag ist der Vortag und nie heute (22 Oct), keine zweite Beschriftung
+            if (e.tagCount !== 1 || e.extraLabels.length || e.tagText !== (c === 'normal' ? 'Recall · read 21 Oct' : 'Recall') || /22 Oct/.test(e.tagText ?? '')) fail(`${t} genau eine Kopfzeile ohne heutiges Datum`, JSON.stringify({ tag: e.tagText, n: e.tagCount, extra: e.extraLabels })); else ok(`${t} genau eine Kopfzeile ohne heutiges Datum`);
+            // Runde 67 (B3): "Don't know" da, volle Blockbreite, zurückgenommen (kein Fülltón wie eine Antwort), 44 px hoch
+            if (!e.dk || e.dk.text !== "Don't know" || Math.abs(e.dk.w - e.colW) > 1 || e.dk.h < 43.5 || e.dk.bg === e.dk.optBg) fail(`${t} Don't know da und zurückgenommen`, JSON.stringify(e.dk)); else ok(`${t} Don't know da und zurückgenommen`);
             if (ph === 'vor der Antwort') {
               // Hook vor der Antwort nicht sichtbar, Skip dicht unter den Antworten (höchstens 20 px), 40/60-Verteilung
               if (e.visibleHookText || p.hookInfo) fail(`${t} Hook nicht sichtbar`, 'Hook steht vor der Antwort'); else ok(`${t} Hook nicht sichtbar`);
-              if (e.skipGap === null || e.skipGap > 20.5) fail(`${t} Skip höchstens 20 px unter den Antworten`, `${e.skipGap}`); else ok(`${t} Skip höchstens 20 px unter den Antworten`);
-              const above = e.tagTop - e.pageTop;
-              const below = e.areaBottom - e.lastBottom;
-              const free = above + below;
-              // Runde 51: die Oberkante sitzt fest 16 px unter der Seitenkante (24 pt unter der Reiterleiste), nicht mehr bei 40 Prozent
-              const want = 16;
-              if (Math.abs(above - want) > 1) fail(`${t} Oberkante fest 16 px`, `oben ${above.toFixed(1)}, unten ${below.toFixed(1)}, erwartet oben ${want.toFixed(1)}`); else ok(`${t} Oberkante fest 16 px`);
+              if (e.skipGap === null || e.skipGap > 20.5) fail(`${t} Skip höchstens 20 px unter Don't know`, `${e.skipGap}`); else ok(`${t} Skip höchstens 20 px unter Don't know`);
+              // Runde 67 (B2): Kopfzeile fest 16 px unter der Seitenkante, der Block darunter senkrecht mittig im freien Bereich (Abstand über und unter gleich, 2 px)
+              const headTop = e.tagTop - e.pageTop;
+              if (Math.abs(headTop - 16) > 1) fail(`${t} Kopfzeile fest 16 px oben`, `${headTop.toFixed(1)}`); else ok(`${t} Kopfzeile fest 16 px oben`);
+              const above = e.recTop - e.headBottom;
+              const below = e.areaBottom - e.recBottom;
+              if (Math.abs(above - below) > 2) edge(`${t} Block senkrecht mittig`, `über dem Block ${above.toFixed(1)}, darunter ${below.toFixed(1)} (Stufe ${p.fit})`); else ok(`${t} Block senkrecht mittig`);
             } else {
               // Nach der Antwort genau eine Erklärung (recall-why), kein Hook auf dem Handy, Abstände Erklärung zu Next, Next so hoch wie eine Antwort
               if (e.hookAfterInDom || p.hookInfo || e.visibleHookText) fail(`${t} kein Hook nach der Antwort`, 'recall-hook-after oder Hook-Text vorhanden'); else ok(`${t} kein Hook nach der Antwort`);
@@ -339,20 +353,36 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             await sleep(150);
             if (await page.locator('[data-testid=recall-peekov]').count()) fail(`${where} Close schließt die Überlagerung`, 'bleibt offen'); else ok(`${where} Close schließt die Überlagerung`);
           }
-          // Antwort (die erste ist die richtige, die Reihenfolge ist gemischt)
-          await page.locator('[data-testid=recall-option][data-correct="1"]').click();
+          // Antwort je Fall: normal richtig (die Reihenfolge ist gemischt), long falsch, arabic "Don't know"
+          const mode = c === 'normal' ? 'right' : c === 'long' ? 'wrong' : 'dk';
+          if (mode === 'right') await page.locator('[data-testid=recall-option][data-correct="1"]').click();
+          else if (mode === 'wrong') await page.locator('[data-testid=recall-option][data-correct="0"]').first().click();
+          else await page.locator('[data-testid=recall-dontknow]').click();
           await sleep(450);
           const after = await page.evaluate(probe, { phase: 'done', hookTxt: m.hook });
           r.cards.push({ form, case: c, phase: 'done', fit: after.fit, free: after.free, scrollers: after.scrollers });
           await shot('done');
           verify(after, 'nach der Antwort');
-          // Position von Kennzeile, Frage und Antworten vor und nach der Antwort gleich (höchstens 1 px), wenn der Block nicht nach oben rücken musste.
+          // Runde 67 (B3, B4): Markierung nach der Antwort und Wertung
+          {
+            const mk = after.ext.marks;
+            const rights = mk.filter((x) => x.state === 'right');
+            const wrongs = mk.filter((x) => x.state === 'wrong');
+            const okMarks = rights.length === 1 && rights[0].correct === '1' && rights[0].icon && (mode === 'wrong' ? wrongs.length === 1 && wrongs[0].correct === '0' && wrongs[0].icon : wrongs.length === 0)
+              && (mode === 'wrong' ? mk.filter((x) => x.state === 'rest').length === 1 : mk.filter((x) => x.state === 'rest').length === 2);
+            if (!okMarks) fail(`${where} Lösung markiert, falsche Wahl anders`, JSON.stringify(mk)); else ok(`${where} Lösung markiert, falsche Wahl anders`);
+            if (mode === 'dk' && (after.ext.dk?.state !== 'picked' || after.ext.dk?.pressed !== 'true')) fail(`${where} Don't know als gewählt markiert`, JSON.stringify(after.ext.dk)); else ok(`${where} Don't know als gewählt markiert`);
+            const last = await page.evaluate((i) => (window.__core.recall().state[i]?.results ?? []).slice(-1)[0] ?? null, id);
+            if (!last || last.got !== (mode === 'right')) fail(`${where} Wertung ${mode === 'right' ? 'gewusst' : 'nicht gewusst'}`, JSON.stringify(last)); else ok(`${where} Wertung ${mode === 'right' ? 'gewusst' : 'nicht gewusst'}`);
+          }
+          if (mode === 'dk') await shot('dontknow'); else if (mode === 'wrong') await shot('wrong');
+          // Position von Frage und Antworten vor und nach der Antwort gleich (höchstens 1 px), wenn der Block nicht nach oben rücken musste.
           // Rückte er, dann nur, weil er unverschoben unten über die Fläche hinausginge, und alles verschiebt sich um denselben Betrag.
           {
-            const shift = after.ext.tagTop - before.ext.tagTop;
+            const shift = after.qTop - before.qTop;
             const same = after.fit === before.fit;
             const unmovedBottom = after.ext.lastBottom - shift;
-            const vOf = (x) => [x.ext.tagTop, x.qTop, ...x.optTops];
+            const vOf = (x) => [x.qTop, ...x.optTops];
             if (!same) fail(`${where} Stufe bleibt nach der Antwort`, `${before.fit} -> ${after.fit}`); else ok(`${where} Stufe bleibt nach der Antwort`);
             if (Math.abs(shift) <= 1) {
               if (vOf(after).some((v, i) => Math.abs(v - vOf(before)[i]) > 1)) fail(`${where} Position vor und nach der Antwort gleich`, `${vOf(before)} -> ${vOf(after)}`); else ok(`${where} Position vor und nach der Antwort gleich`);
@@ -372,7 +402,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           }
           const dg = await page.evaluate((i) => window.__core.diag().filter((x) => x.startsWith('recall:') && x.includes(i)), id);
           if (!dg.some((x) => new RegExp(`^recall: shown ${id} fit=\\d h=${vh.h}$`).test(x))) fail(`${where} Diag shown`, JSON.stringify(dg)); else ok(`${where} Diag shown`);
-          if (!dg.some((x) => x === `recall: answered ${id} ok=true`)) fail(`${where} Diag answered`, JSON.stringify(dg)); else ok(`${where} Diag answered`);
+          if (!dg.some((x) => x === `recall: answered ${id} ok=${mode === 'right'}`)) fail(`${where} Diag answered`, JSON.stringify(dg)); else ok(`${where} Diag answered`);
+          if (mode === 'dk' && !dg.some((x) => x === `recall: dontknow ${id}`)) fail(`${where} Diag dontknow`, JSON.stringify(dg)); else ok(`${where} Diag dontknow`);
           await sleep(200);
         }
         // Skip (Runde 34): schließt ohne Wertung, Ergebnisse unverändert, die Karte ist frühestens morgen wieder fällig (Wiedervorlage mit due, Diag "skipped <id>, back <Datum>")

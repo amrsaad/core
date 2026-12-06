@@ -434,21 +434,17 @@ a.vtext-source { text-decoration: underline; text-underline-offset: 3px; }
   overflow: hidden;
 }
 /* Nach der Antwort rückt der Block nur dann nach oben, wenn der längere Inhalt es braucht: weiche Bewegung, höchstens 150 ms */
-.vrecall-page[data-answered] { transition: padding-top 150ms var(--ease); }
+.vrecall-page[data-answered] .recall { transition: margin-top 150ms var(--ease); }
 .vrecall-page > * { flex: none; }
 /* Video und Audio liegen auf dunkler Bühne (Text-Token dort hell, --bg des hellen Geräts nicht), die Seite deckt das Bild mit der Bühne ab */
 .vfeed:not([data-surface='page']) .vrecall-page { background: var(--stage); }
-.vrecall-page > .vrecall-head, .vrecall-page > .vrecall-origin, .vrecall-page > .recall { width: 100%; max-width: var(--desk-read); margin-inline: auto; }
+.vrecall-page > .vrecall-head, .vrecall-page > .recall { width: 100%; max-width: var(--desk-read); margin-inline: auto; }
 /* Kennzeile und (Text-Reiter) "Show text" in einer Zeile */
 .vrecall-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--t-meta-lh); }
 .vrecall-head .recall-tag { margin: 0; }
-.vrecall-origin { display: flex; flex-direction: column; margin-top: var(--s-1); }
-.vrecall-origin .vkicker { margin: 0; width: fit-content; max-width: 100%; }
-.vrecall-origin .vtext-source { min-height: 0; margin: 6px 0 0; }
-.vrecall-page[data-fit='3'] .vtext-source { display: none; }
 .vrecall-head .recall-peek { margin: 0; display: block; }
 .vrecall-head .recall-showtext { margin-block: calc((var(--t-meta-lh) - var(--hit)) / 2); padding: 0 var(--s-2); }
-/* Stufen (recallfit.ts): 1 Frage 20/26, Antworten 15/20 mit 12. 2 Frage 18/23, Antworten 14/19 mit 10, Abstände je 4 px kleiner. 3 Quelle aus, Tastenabstand 8. */
+/* Stufen (recallfit.ts): 1 Frage 20/26, Antworten 15/20 mit 12. 2 Frage 18/23, Antworten 14/19 mit 10, Abstände je 4 px kleiner. 3 Tastenabstand 8. */
 .vrecall-page[data-fit='1'] { --rc-q: 20px; --rc-q-lh: 26px; --rc-o: 15px; --rc-o-lh: 20px; --rc-o-py: 12px; }
 .vrecall-page:is([data-fit='2'], [data-fit='3']) {
   --rc-q: 18px; --rc-q-lh: 23px; --rc-o: 14px; --rc-o-lh: 19px; --rc-o-py: 10px; --rc-ogap: 6px;
@@ -456,13 +452,14 @@ a.vtext-source { text-decoration: underline; text-underline-offset: 3px; }
 }
 .vrecall-page[data-fit='3'] { --rc-ogap: 8px; }
 /* Karte: kein Kasten, kein Rahmen, kein eigener Hintergrund, kein Schatten */
-.vrecall-page .recall { position: relative; inset: auto; flex: none; min-height: 0; width: 100%; animation: none; overflow: visible; background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; gap: 0; }
+.vrecall-page .recall { position: relative; inset: auto; flex: none; min-height: 0; width: 100%; animation: none; overflow: visible; background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; gap: 0; margin-top: var(--rc-mt, 0px); }
+.vrecall-page .recall-dontknow { min-height: var(--hit); border-radius: var(--r-card); font-size: var(--rc-o); line-height: var(--rc-o-lh); }
 .vrecall-page .recall-q { margin: var(--rc-g-q) 0 var(--rc-g-o); }
 .vrecall-page .recall-option { min-height: var(--hit); border-radius: var(--r-card); padding: calc(var(--rc-o-py) - 1px) calc(var(--rc-o-px) - 1px); }
 .vrecall-page .recall-skip { margin-top: var(--rc-g-w); min-height: var(--hit); font-size: var(--t-body); line-height: var(--t-body-lh); }
 .vrecall-page .recall-why { margin: var(--rc-g-w) 0 0; }
 .vrecall-page .recall-primary { margin-top: var(--rc-g-n); min-height: max(var(--hit), calc(2 * var(--rc-o-py) + var(--rc-o-lh))); border-radius: var(--r-card); width: 100%; }
-/* Messkopie für die Stufenwahl: Erklärung, Hook und "Next" nach der Antwort, nicht sichtbar, ohne Höhe, nicht im Fluss */
+/* Messkopie für die Stufenwahl: Erklärung und "Next" nach der Antwort, nicht sichtbar, ohne Höhe, nicht im Fluss */
 .recall-probe { position: absolute; left: 0; right: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 .recall-peek { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); }
 .recall-showtext { min-height: var(--hit); padding: 0; background: none; border: 0; color: var(--muted); font-size: var(--t-meta); line-height: var(--t-meta-lh); text-decoration: underline; text-underline-offset: 3px; }

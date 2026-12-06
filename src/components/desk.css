@@ -220,6 +220,7 @@ a.ds-title { display: flex; align-items: center; min-height: var(--hit); text-de
 .desk .recall { position: static; inset: auto; z-index: auto; overflow: visible; background: transparent; padding: 4px 0 0; gap: var(--s-3); }
 .desk .recall-q { margin: 4px 0 0; font-size: 20px; line-height: 27px; }
 .desk .recall-option, .desk .recall-primary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--s-12); font-size: var(--t-tab); line-height: var(--t-tab-lh); }
+.desk .recall-dontknow { min-height: var(--s-12); font-size: var(--t-tab); line-height: var(--t-tab-lh); }
 .desk .recall-why { font-size: var(--t-body); line-height: 23px; }
 
 /* Seitenblatt (Settings, Saved) und Übersicht */
