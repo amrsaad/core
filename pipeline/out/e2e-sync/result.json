@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T04:08:30.925Z",
+ "at": "2026-12-06T05:19:26.742Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 24,
+   "diagLines": 25,
    "diagSample": [
-    "iz76 sync: first upload released (sync now) after 3.1 s",
-    "iz76 sync: packed 2 kB to 1 kB",
-    "iz76 sync: PUT ok 2 kB in 0.0 s",
-    "iz76 app: hidden"
+    "tf4e sync: first upload released (sync now) after 3.2 s",
+    "tf4e sync: packed 2 kB to 1 kB",
+    "tf4e sync: PUT ok 2 kB in 0.0 s",
+    "tf4e app: hidden"
    ],
-   "writeDelayMs": 10037,
+   "writeDelayMs": 10052,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 339,
+   "lastSyncShownMs": 401,
    "syncDisplay": [
     {
-     "at": 339,
+     "at": 401,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "zwrt sync: first upload released (sync now) after 3.1 s",
-    "zwrt sync: packed 2 kB to 1 kB",
-    "zwrt sync: PUT ok 2 kB in 0.0 s",
-    "zwrt app: hidden"
+    "yoxt sync: first upload released (sync now) after 3.1 s",
+    "yoxt sync: packed 2 kB to 1 kB",
+    "yoxt sync: PUT ok 2 kB in 0.0 s",
+    "yoxt app: hidden"
    ],
-   "writeDelayMs": 10020,
+   "writeDelayMs": 10021,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 109,
+   "lastSyncShownMs": 136,
    "syncDisplay": [
     {
-     "at": 109,
+     "at": 136,
      "t": "Last sync: just now"
     }
    ],
