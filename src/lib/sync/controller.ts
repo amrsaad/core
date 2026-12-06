@@ -17,6 +17,11 @@ import { diagLog, type DiagEntry } from '../diag';
 export const WRITE_DELAY_MS = 10_000;
 /** Runde 18: solange die App sichtbar ist, höchstens ein Upload in dieser Zeit (ms). Beim Verlassen der App und bei Sync now sofort. Im Mobilfunk nahm der Upload (190 kB, mehrfach je Minute) dem Ton die Bandbreite. */
 export const UPLOAD_GAP_MS = 60_000;
+/**
+ * Runde 65 (Gerätediag 06.12.: 27 Uploads in 14 Minuten, je 312 kB, Audio-Momente luden 4,7 bis 19 s): Mindestabstand zwischen zwei Uploads bei sichtbarer App, immer, auch im guten Netz (ms).
+ * Gilt auch verdeckt nach dem ersten Upload beim Verdecken. Verlassen der App und Sync now schreiben weiter sofort.
+ */
+export const UPLOAD_GAP_VISIBLE_MS = 180_000;
 /** Runde 18: läuft ein Audio- oder Video-Moment noch nicht (lädt), prüft der Sync nach dieser Zeit erneut, ob er schreiben darf (ms) */
 export const UPLOAD_BUSY_RECHECK_MS = 5_000;
 /** Runde 18b: hält ein ladender Moment einen fälligen Upload länger als das zurück, läuft er trotzdem (ein hängender Moment darf den Abgleich nicht blockieren) */
@@ -352,8 +357,10 @@ export function createSync(deps: SyncDeps): Sync {
         set({ pending: pendingNow() });
         const stats = { bytes: 0 };
         const pack: PackStats = { raw: 0, packed: 0, compressed: false };
+        const pk0 = performance.now();
         const body = await encryptDoc(key, merged, pack);
-        log(pack.compressed ? `sync: packed ${Math.round(pack.raw / 1000)} kB to ${Math.round(pack.packed / 1000)} kB` : `sync: not packed ${Math.round(pack.raw / 1000)} kB (no gzip here)`);
+        const packMs = Math.round(performance.now() - pk0);
+        log(pack.compressed ? `sync: packed ${Math.round(pack.raw / 1000)} kB to ${Math.round(pack.packed / 1000)} kB in ${packMs} ms` : `sync: not packed ${Math.round(pack.raw / 1000)} kB (no gzip here)`);
         const t0 = now();
         await writeRemote(token, body, remote?.sha ?? null, `core state ${new Date(now()).toISOString()}`, deps.fetchImpl, stats);
         log(`sync: PUT ok ${Math.round(stats.bytes / 1000)} kB in ${((now() - t0) / 1000).toFixed(1)} s${putFails > 0 ? ` (try ${putFails + 1})` : ''}`);
@@ -393,6 +400,10 @@ export function createSync(deps: SyncDeps): Sync {
 
   /** Runde 18: wie lange ein Upload jetzt noch warten muss (0: darf). Beim Verlassen der App und bei Sync now nie, ein ladender Moment hält ihn zurück. */
   let busySince = 0;
+  /** Runde 65: die App wurde gerade verdeckt, der nächste Upload geht sofort. Danach gilt der Abstand. */
+  let leaveNow = false;
+  /** Runde 65: die Zeile "upload deferred" steht einmal je Wartephase */
+  let deferNoted = false;
   let gateSince = 0;
   const uploadWait = () => {
     // Runde 46: ein Moment, der noch keine 5 s spielt oder stockt, bekommt das Netz für sich (höchstens UPLOAD_BUSY_MAX_MS am Stück, danach läuft der Upload trotzdem)
@@ -403,16 +414,26 @@ export function createSync(deps: SyncDeps): Sync {
         if (now() - gateSince < UPLOAD_BUSY_MAX_MS) return g;
       } else gateSince = 0;
     } else gateSince = 0;
-    // Runde 18b: nur im schwachen Netz. Sonst gilt das alte Verhalten (10 s nach der Änderung).
-    if (urgent || hidden || !deps.weakNet?.()) {
+    // Runde 65: Mindestabstand und Sperre durch ladende Momente gelten immer (vorher nur im schwachen Netz, sonst ging nach fast jedem Moment ein Upload raus).
+    // Sofort: Sync now, und der erste Upload nach dem Verdecken der App (leaveNow). Danach gilt der Abstand auch verdeckt, ein zurückgestellter Upload wird vom Zeitgeber nachgeholt.
+    if (urgent || (hidden && leaveNow)) {
       busySince = 0;
+      if (hidden) leaveNow = false;
+      deferNoted = false;
       return 0;
     }
-    if (deps.uploadBusy?.()) {
+    if (!hidden && deps.uploadBusy?.()) {
       busySince ||= now();
       if (now() - busySince < UPLOAD_BUSY_MAX_MS) return UPLOAD_BUSY_RECHECK_MS;
     } else busySince = 0;
-    return Math.max(0, lastPut + (deps.uploadGapMs ?? UPLOAD_GAP_MS) - now());
+    const gap = deps.uploadGapMs ?? UPLOAD_GAP_VISIBLE_MS;
+    const left = Math.max(0, lastPut + gap - now());
+    if (left > 0 && !deferNoted) {
+      deferNoted = true;
+      log(`sync: upload deferred ${Math.round(left / 1000)} s (gap)`);
+    }
+    if (left === 0) deferNoted = false;
+    return left;
   };
 
   async function run(force = false, fromTimer = false): Promise<void> {
@@ -534,11 +555,13 @@ export function createSync(deps: SyncDeps): Sync {
       }
       // Beim Verlassen sofort schreiben, was noch wartet. Beim Zurückkommen laden, was das andere Gerät geschrieben hat.
       if (!v && !pending && !timer && !diagUnsynced()) {
+        leaveNow = true;
         openFirstWrite('app left');
         return;
       }
       if (!v) {
         flushDiag = true;
+        leaveNow = true;
         openFirstWrite('app left');
       }
       // Runde 18: verdeckt gilt die Drossel nicht (hidden ist oben gesetzt), nichts geht verloren
