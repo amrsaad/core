@@ -196,7 +196,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const d = await pg.evaluate((i) => ({ diag: window.__core.diag().slice(-60), probe: window.__core.probe(i) }), id);
       console.log(`DUMP ${name} ${label} ${JSON.stringify(d.probe)}\n${d.diag.join('\n')}`.split('\n').slice(0, 80).join('\n'));
     };
-    const diagHas = (pg, line) => pg.evaluate((l) => window.__core.diag().some((x) => x === l), line);
+    // Die Endseite steht im DOM, bevor der Effekt mit dem Test-Hook gelaufen ist (CI 07.12.: WebKit las __core direkt nach dem Neuladen als undefined). Erst auf den Hook warten.
+    const diagHas = async (pg, line) => { await waitFor(pg, () => !!window.__core?.diag, undefined, 5000); return pg.evaluate((l) => window.__core.diag().some((x) => x === l), line); };
     await p2.goto(`${url}?now=2026-10-23&seed=3#k=${k}`);
     c.b24FeedLoaded = await waitFor(p2, () => !!window.__core?.moment());
     await playThrough(p2);
