@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T02:06:06.803Z",
+ "at": "2026-12-07T03:41:03.207Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "krau sync: first upload released (sync now) after 3.1 s",
-    "krau sync: packed 2 kB to 1 kB in 7 ms",
-    "krau sync: PUT ok 2 kB in 0.0 s",
-    "krau app: hidden"
+    "e8qc sync: first upload released (sync now) after 3.1 s",
+    "e8qc sync: packed 2 kB to 1 kB in 8 ms",
+    "e8qc sync: PUT ok 2 kB in 0.0 s",
+    "e8qc app: hidden"
    ],
-   "writeDelayMs": 10024,
+   "writeDelayMs": 10031,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 297,
+   "lastSyncShownMs": 309,
    "syncDisplay": [
     {
-     "at": 297,
+     "at": 309,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "lq94 sync: first upload released (sync now) after 3.1 s",
-    "lq94 sync: packed 2 kB to 1 kB in 16 ms",
-    "lq94 sync: PUT ok 2 kB in 0.0 s",
-    "lq94 app: hidden"
+    "3nu4 sync: first upload released (sync now) after 3.1 s",
+    "3nu4 sync: packed 2 kB to 1 kB in 16 ms",
+    "3nu4 sync: PUT ok 2 kB in 0.0 s",
+    "3nu4 app: hidden"
    ],
-   "writeDelayMs": 10018,
+   "writeDelayMs": 10024,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -294,7 +294,7 @@
    "lastSyncShownMs": 112,
    "syncDisplay": [
     {
-     "at": 111,
+     "at": 112,
      "t": "Last sync: just now"
     }
    ],
