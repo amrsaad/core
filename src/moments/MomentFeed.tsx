@@ -861,8 +861,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     let tries = 0;
     let lastTryAt = 0;
     // Runde 19: der Slot bleibt in der Geste noch Nachbar, bis die Feder endet (goTo). Das ist kein Hängen, die Überwachung wartet darauf.
-    const pendingIdx = () => sl.index !== idxRef.current && performance.now() - t0 < GESTURE_MS;
-    const stuck = () => sl.mid === mid && (sl.index === idxRef.current || pendingIdx()) && sl.st !== STATE.PLAYING && sl.st !== STATE.PAUSED && sl.st !== STATE.ENDED && !userPaused.current && !sl.broken && !textRef.current && !forYouRef.current && !recallRef.current;
+    // Runde 72: ohne Geste gibt es dieses Warten nicht. Wurde der Moment weggewischt, endet die Überwachung sofort (keine Tippfläche für einen nicht mehr aktuellen Moment).
+    const pendingIdx = () => !noGesture && sl.index !== idxRef.current && performance.now() - t0 < GESTURE_MS;
+    // Runde 72: ohne Geste zählt eine Fremdpause (Zustand 2, kein eigener Pausebefehl, Selbstpause-Pfad nicht zuständig) als hängend, sonst bleibt nur der 25-s-Skip
+    const pausedStuck = () => noGesture && sl.st === STATE.PAUSED && !sl.ownPause && sl.selfPauses === 0;
+    const stuck = () => sl.mid === mid && (sl.index === idxRef.current || pendingIdx()) && sl.st !== STATE.PLAYING && (sl.st !== STATE.PAUSED || pausedStuck()) && sl.st !== STATE.ENDED && !userPaused.current && !sl.broken && !textRef.current && !forYouRef.current && !recallRef.current;
     const step = () => {
       sl.startTimer = 0;
       if (!stuck()) return;

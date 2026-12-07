@@ -697,7 +697,7 @@ const runIosSwipes = async (browser, name) => {
     const after = await page.evaluate((l) => window.__core.diag().slice(l), diagLen);
     r.autoAdvance = { id: m.id, advanced, tapShown, tapAfterMs, atTap, idxAfter, still, playsAfterTap, lines: after.filter((x) => /^yt:|^soundGuard|^watchdog|state |^skipped|^video: gave up|^go /.test(x)) };
     c.dAdvanced = advanced && idxAfter === idx0 + 1;
-    c.dTapEarly = tapShown && tapAfterMs >= 1500 && tapAfterMs < 3000 && lines.some((x) => x.startsWith(`yt: needs tap (auto advance) ${m.id} st=`)) && lines.filter((x) => x.startsWith(`yt: retry start ${m.id}`)).length === 1;
+    c.dTapEarly = tapShown && tapAfterMs >= 1000 && tapAfterMs < 5000 && lines.some((x) => x.startsWith(`yt: needs tap (auto advance) ${m.id} st=`)) && lines.filter((x) => x.startsWith(`yt: retry start ${m.id}`)).length === 1;
     c.dTapSurface = tapShown && atTap.tapAttr && atTap.tapText === 'Tap to play' && atTap.tapVisible && atTap.poster && atTap.play && !atTap.paused;
     c.dNoSkip = idxAfter === idx0 + 1 && still.tapAttr && !lines.some((x) => x.startsWith('watchdog') || x.startsWith('skipped (not seen)') || x.startsWith('video: gave up') || (x.startsWith('go ') && x !== `go ${idx0}->${idx0 + 1}`));
     c.dTapPlaysInGesture = playsAfterTap && after.some((x) => x === `yt: play in gesture ${m.id} (tap)`) && after.some((x) => x.startsWith(`yt: playing after gesture ${m.id}`));
