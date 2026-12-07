@@ -1,42 +1,18 @@
 {
  "date": "2026-12-07",
  "seed": false,
- "candidates": 165,
- "accepted": 155,
- "rejectedCount": 10,
- "passRate": 0.939,
+ "candidates": 196,
+ "accepted": 178,
+ "rejectedCount": 18,
+ "passRate": 0.908,
  "selected": 16,
  "selectedByArea": {
   "brain": 14,
   "body": 0,
   "beat": 2
  },
- "total": 3864,
+ "total": 3880,
  "rejected": [
-  {
-   "id": "pmid:42940732",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Telemedicine in Retinopathy of Prematurity"
-  },
-  {
-   "id": "pmid:41754841",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Rethinking Nature's Pharmacy: AI Era and Natural Product Drug Discovery"
-  },
-  {
-   "id": "pmid:42194270",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Explainable Agentic Artificial Intelligence in Healthcare: A Scoping Review"
-  },
-  {
-   "id": "pmid:42646965",
-   "rule": 1,
-   "reason": "source.url lieferte HTTP 203",
-   "headline": "Applications of Machine Learning in the Research of Heavy Metal(loid)s-Related Risk"
-  },
   {
    "id": "pmid:42039896",
    "rule": 1,
@@ -62,16 +38,88 @@
    "headline": "The impact of mobile health interventions on patients with schizophrenia: a meta-analysis"
   },
   {
-   "id": "pmid:42171997",
+   "id": "pmid:41265569",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "AI-enhanced CT reconstruction for texture preservation in clinical imaging"
+   "headline": "Artificial intelligence for fall detection in older adults"
   },
   {
-   "id": "pmid:42022330",
+   "id": "pmid:41976406",
    "rule": 1,
    "reason": "source.url lieferte HTTP 203",
-   "headline": "Risk for second primary malignancies in patients with multiple myeloma"
+   "headline": "Integrating Artificial Intelligence into Breast Cancer Histopathology"
+  },
+  {
+   "id": "pmid:41927287",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Utilisation of brain MRI for the diagnosis of dementia in low and middle-income countries"
+  },
+  {
+   "id": "pmid:41313816",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Maximizing impact of explainable artificial intelligence in radiotherapy"
+  },
+  {
+   "id": "pmid:40745629",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Intraoperative hypotension prediction in cardiac and noncardiac procedures"
+  },
+  {
+   "id": "pmid:40782250",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Diagnostic accuracy of machine learning approaches to identify psoriatic arthritis"
+  },
+  {
+   "id": "pmid:42185820",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Artificial Intelligence-based predictive models for adverse blood donor reactions"
+  },
+  {
+   "id": "pmid:42939460",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "From Mechanistic Models to AI Synergy: A Roadmap for Predictive and Personalized Biology"
+  },
+  {
+   "id": "pmid:42898317",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Efficacy and safety of intravenous immunoglobulin in systemic sclerosis"
+  },
+  {
+   "id": "pmid:42158925",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Artificial intelligence in periodontics and peri-implant medicine"
+  },
+  {
+   "id": "pmid:43032703",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "AI Applications in Aortic and Peripheral Artery Disease"
+  },
+  {
+   "id": "pmid:42939064",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Artificial Intelligence in the Assessment and Management of Spasticity: A Scoping Review"
+  },
+  {
+   "id": "pmid:41907011",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "Artificial Intelligence in Periodontology: A Systematic Review"
+  },
+  {
+   "id": "pmid:42870973",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 203",
+   "headline": "The association between serum uric acid and prognosis of nasopharyngeal carcinoma"
   }
  ],
  "skippedByBuilder": [
@@ -2333,6 +2381,270 @@
   },
   {
    "id": "pmid:35700439",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40174717",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37634759",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:34942113",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43144764",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41490810",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40850453",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39715562",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40280278",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42537978",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42600884",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36269802",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35576609",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35357410",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36375591",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41868832",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42994822",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:42649810",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40830902",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41728623",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41883799",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41908134",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41533159",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41265570",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41376109",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42796312",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42212979",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41221538",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41965719",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42434022",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41255539",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41338157",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41725752",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41680316",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42430226",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41668697",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42523910",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42732410",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40604844",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43115262",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42856947",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42706539",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43101141",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42164496",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42592487",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:42620997",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41736658",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42712527",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43005608",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42795682",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42568559",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42688083",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42738832",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:42573518",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42522798",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42180219",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42694168",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42625944",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42539429",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42488668",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42171506",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42302183",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41740126",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42017984",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36623867",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36287182",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36730979",
    "reason": "Titel zu lang für Headline"
   }
  ]
