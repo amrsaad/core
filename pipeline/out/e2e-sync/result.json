@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T10:15:36.279Z",
+ "at": "2026-12-07T13:28:19.410Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "r8wd sync: first upload released (sync now) after 3.1 s",
-    "r8wd sync: packed 2 kB to 1 kB in 9 ms",
-    "r8wd sync: PUT ok 2 kB in 0.0 s",
-    "r8wd app: hidden"
+    "10kq sync: first upload released (sync now) after 3.2 s",
+    "10kq sync: packed 2 kB to 1 kB in 12 ms",
+    "10kq sync: PUT ok 2 kB in 0.0 s",
+    "10kq app: hidden"
    ],
-   "writeDelayMs": 10039,
+   "writeDelayMs": 10046,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 307,
+   "lastSyncShownMs": 370,
    "syncDisplay": [
     {
-     "at": 307,
+     "at": 370,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "fpq4 sync: first upload released (sync now) after 3.1 s",
-    "fpq4 sync: packed 2 kB to 1 kB in 15 ms",
-    "fpq4 sync: PUT ok 2 kB in 0.0 s",
-    "fpq4 app: hidden"
+    "yere sync: first upload released (sync now) after 3.1 s",
+    "yere sync: packed 2 kB to 1 kB in 15 ms",
+    "yere sync: PUT ok 2 kB in 0.0 s",
+    "yere app: hidden"
    ],
-   "writeDelayMs": 10019,
+   "writeDelayMs": 10024,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 168,
+   "lastSyncShownMs": 135,
    "syncDisplay": [
     {
-     "at": 168,
+     "at": 135,
      "t": "Last sync: just now"
     }
    ],
