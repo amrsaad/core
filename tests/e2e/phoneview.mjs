@@ -2242,11 +2242,29 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         // Runde 68: CI-Lauf 47682446969 las hier Deckkraft 0,312 (Bild geladen, Zustand ready), obwohl gotImg davor schon 0,99 gesehen hatte. Die Einblendung lief also ein zweites Mal.
         // Die Prüfung wartet deshalb nach atLine noch einmal auf das Ende der Einblendung. Ob dabei das Bild-Element ersetzt wurde, steht in den Notizen (Marke am Knoten), damit die Ursache beim nächsten Mal belegt ist.
         await pg.evaluate(() => { const i = document.querySelector('[data-testid=ph-cover]'); if (i) i.dataset.mark68 = '1'; });
+        // Runde 70: reine Messung, ändert die Prüfung nicht. Der Abfall der Deckkraft trat nur in der CI auf (2 von 4 Läufen), lokal in 60 Läufen nie.
+        // Mitschrift je Frame (Deckkraft, data-ready, Anzeige und Breite des Quadrats, laufende Übergänge) und jede Änderung an Bild, Quadrat und Karte. Ausgabe nur bei einem Abfall.
+        await pg.evaluate(() => {
+          const W = (window.__cov70 = { t0: performance.now(), frames: [], muts: [], on: true });
+          const q = (x) => document.querySelector(`[data-testid=${x}]`);
+          const snap = () => {
+            const i = q('ph-cover'); const sl = q('ph-cover-slot'); const ly = q('ph-lyrics');
+            W.frames.push([Math.round(performance.now() - W.t0), i ? Number(parseFloat(getComputedStyle(i).opacity).toFixed(3)) : -1, i?.dataset.ready ?? '-', i?.dataset.mark68 ?? '-', sl ? getComputedStyle(sl).display : '-', sl ? Math.round(sl.getBoundingClientRect().width) : -1, sl?.dataset.where ?? '-', sl?.dataset.state ?? '-', ly?.dataset.art ?? '-', i?.getAnimations?.().map((a) => (a.transitionProperty ?? a.animationName ?? '') + ':' + Math.round(Number(a.currentTime ?? -1))).join('|') ?? '-', i?.complete ? 1 : 0]);
+            if (W.frames.length > 1200) W.frames.shift(); if (W.on) requestAnimationFrame(snap);
+          };
+          const mo = new MutationObserver((list) => { for (const m of list) { if (W.muts.length >= 80) W.muts.shift(); W.muts.push([Math.round(performance.now() - W.t0), m.type, m.target.nodeName + '.' + String(m.target.className ?? '').slice(0, 24), m.attributeName ?? '', m.type === 'attributes' ? String(m.target.getAttribute(m.attributeName)).slice(0, 40) : `+${m.addedNodes.length}-${m.removedNodes.length}`]); } });
+          const root = q('ph-audio');
+          if (root) mo.observe(root, { attributes: true, attributeFilter: ['data-ready','data-state','data-where','data-art','style','class','hidden'], childList: true, subtree: true });
+          W.stop = () => { W.on = false; mo.disconnect(); };
+          snap();
+        });
         await atLine('Dritte');
         const sameImg = await pg.evaluate(() => document.querySelector('[data-testid=ph-cover]')?.dataset.mark68 === '1');
         const opAfterLine = await pg.evaluate(() => { const i = document.querySelector('[data-testid=ph-cover]'); return i ? parseFloat(getComputedStyle(i).opacity) : null; });
         const settled = await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 2000);
         r.notes[`${tag} Einblendung nach atLine`] = { sameImg, opAfterLine, settled };
+        const cov70 = await pg.evaluate(() => { const W = window.__cov70; if (!W) return null; W.stop(); const dip = W.frames.findIndex((f) => f[1] >= 0 && f[1] < 0.99); return { n: W.frames.length, dip, frames: dip < 0 ? [] : W.frames.slice(Math.max(0, dip - 6), dip + 14), muts: dip < 0 ? [] : W.muts }; });
+        if (cov70 && cov70.dip >= 0) console.error(`Titelbild Messung ${tag}: Abfall in Frame ${cov70.dip} von ${cov70.n}. Frames [ms, Deckkraft, ready, Marke, Anzeige, Breite, Ort, Zustand, art, Übergänge, complete]: ${JSON.stringify(cov70.frames)} Änderungen [ms, Art, Knoten, Attribut, Wert]: ${JSON.stringify(cov70.muts)}`);
         if (!sameImg || (opAfterLine !== null && opAfterLine < 0.95)) console.error(`Titelbild Hinweis ${tag}: Einblendung lief erneut, gleiches Bild-Element ${sameImg}, Deckkraft direkt nach atLine ${opAfterLine}, danach fertig ${settled}`);
         const post = await info();
         await pg.screenshot({ path: `${out}/${name}-cover-${size.name}-2-nach-dem-laden.png` });
