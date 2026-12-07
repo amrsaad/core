@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T00:47:35.755Z",
+  "at": "2026-12-07T02:04:15.449Z",
   "runs": [
     {
       "browser": "webkit",
@@ -50,6 +50,8 @@
         "A6 audio nichts abgeschnitten webkit 852x393": true,
         "A6 audio Leiste im Fenster webkit 852x393": true,
         "A6 audio kein Scrollen webkit 852x393": true,
+        "A6 audio Play-Taste Kontrast light webkit 852x393": true,
+        "A6 audio Play-Taste Kontrast dark webkit 852x393": true,
         "A6 text Messung hat Blöcke webkit 852x393": true,
         "A6 text keine Überlappung webkit 852x393": true,
         "A6 text nichts abgeschnitten webkit 852x393": true,
@@ -109,6 +111,8 @@
         "A6 audio nichts abgeschnitten webkit 844x390": true,
         "A6 audio Leiste im Fenster webkit 844x390": true,
         "A6 audio kein Scrollen webkit 844x390": true,
+        "A6 audio Play-Taste Kontrast light webkit 844x390": true,
+        "A6 audio Play-Taste Kontrast dark webkit 844x390": true,
         "A6 text Messung hat Blöcke webkit 844x390": true,
         "A6 text keine Überlappung webkit 844x390": true,
         "A6 text nichts abgeschnitten webkit 844x390": true,
@@ -124,7 +128,7 @@
         "keine Seitenfehler webkit 844x390": true
       },
       "failures": [],
-      "green": 118,
+      "green": 122,
       "red": 0
     },
     {
@@ -176,6 +180,8 @@
         "A6 audio nichts abgeschnitten chromium 852x393": true,
         "A6 audio Leiste im Fenster chromium 852x393": true,
         "A6 audio kein Scrollen chromium 852x393": true,
+        "A6 audio Play-Taste Kontrast light chromium 852x393": true,
+        "A6 audio Play-Taste Kontrast dark chromium 852x393": true,
         "A6 text Messung hat Blöcke chromium 852x393": true,
         "A6 text keine Überlappung chromium 852x393": true,
         "A6 text nichts abgeschnitten chromium 852x393": true,
@@ -235,6 +241,8 @@
         "A6 audio nichts abgeschnitten chromium 844x390": true,
         "A6 audio Leiste im Fenster chromium 844x390": true,
         "A6 audio kein Scrollen chromium 844x390": true,
+        "A6 audio Play-Taste Kontrast light chromium 844x390": true,
+        "A6 audio Play-Taste Kontrast dark chromium 844x390": true,
         "A6 text Messung hat Blöcke chromium 844x390": true,
         "A6 text keine Überlappung chromium 844x390": true,
         "A6 text nichts abgeschnitten chromium 844x390": true,
@@ -250,7 +258,7 @@
         "keine Seitenfehler chromium 844x390": true
       },
       "failures": [],
-      "green": 118,
+      "green": 122,
       "red": 0
     }
   ]
