@@ -140,27 +140,41 @@ export const START_RETRY_MAX = 2;
 export const START_GIVEUP_MS = 6000;
 /** Prüftakt, solange ein Versuch am Zustand 3 scheitert (ms) */
 export const START_POLL_MS = 250;
+/**
+ * Runde 72: Start ohne Geste (automatisches Weiterschalten am Clip-Ende, iOS lässt dort oft kein Abspielen zu). Steht der Player nach einem Wiederholungsversuch
+ * so lange noch in -1, 5 oder 2, kommt die Tippfläche sofort, ohne die restlichen Sekunden bis START_GIVEUP_MS (ms). Ein zweiter Versuch ohne Geste hilft dort nicht.
+ */
+export const START_AUTO_TAP_MS = 1000;
 
 export type StartCall =
   /** Noch nichts tun, in waitMs erneut prüfen */
   | { call: 'wait'; waitMs: number }
   /** playVideo erneut senden (try = laufende Nummer ab 1) */
   | { call: 'retry'; try: number }
-  /** Tippfläche zeigen */
-  | { call: 'tap' };
+  /** Tippfläche zeigen (auto: Start ohne Geste, Runde 72) */
+  | { call: 'tap'; auto?: boolean };
 
 /**
  * Was die Startüberwachung jetzt tut. st = Zustand des Players, tries = bisherige Wiederholungen, sinceCmdMs = Zeit seit dem Startbefehl in der Geste,
  * sinceTryMs = Zeit seit dem letzten Wiederholungsversuch (egal bei tries 0). Zustand 3 (puffert) und 1 (spielt) bekommen nie einen Versuch (Regel aus Runde 17).
  * Versuche nur bei -1, 5 oder 2. Die Tippfläche kommt nach START_GIVEUP_MS, auch wenn der Player puffert (wie bisher).
+ * Runde 72: noGesture (Start ohne Geste durch automatisches Weiterschalten): steht der Player in -1, 5 oder 2, nachdem ein Wiederholungsversuch START_AUTO_TAP_MS
+ * zurückliegt, kommt die Tippfläche sofort (auto: true). Im Zustand 3 gilt unverändert die Grenze START_GIVEUP_MS, und auch dort kommt sie mit auto: true.
  */
-export function startWatchCall(o: { st: number; tries: number; sinceCmdMs: number; sinceTryMs: number }): StartCall {
-  if (o.sinceCmdMs >= START_GIVEUP_MS) return { call: 'tap' };
+export function startWatchCall(o: { st: number; tries: number; sinceCmdMs: number; sinceTryMs: number; noGesture?: boolean }): StartCall {
+  const auto = !!o.noGesture;
+  if (o.sinceCmdMs >= START_GIVEUP_MS) return auto ? { call: 'tap', auto } : { call: 'tap' };
   const giveIn = START_GIVEUP_MS - o.sinceCmdMs;
+  const retryable = o.st === -1 || o.st === 5 || o.st === 2;
+  if (auto && o.tries >= 1 && retryable) {
+    const tapIn = START_AUTO_TAP_MS - o.sinceTryMs;
+    return tapIn <= 0 ? { call: 'tap', auto } : { call: 'wait', waitMs: Math.max(1, Math.min(tapIn, giveIn)) };
+  }
+  // Nach einem Versuch ohne Geste im Zustand 3: im Prüftakt weiter beobachten, damit ein Rückfall auf -1, 5 oder 2 sofort zur Tippfläche führt
+  if (auto && o.tries >= 1) return { call: 'wait', waitMs: Math.max(1, Math.min(START_POLL_MS, giveIn)) };
   if (o.tries >= START_RETRY_MAX) return { call: 'wait', waitMs: Math.max(1, giveIn) };
   const dueIn = o.tries === 0 ? START_RETRY_FIRST_MS - o.sinceCmdMs : START_RETRY_NEXT_MS - o.sinceTryMs;
   if (dueIn > 0) return { call: 'wait', waitMs: Math.min(dueIn, giveIn) };
-  const retryable = o.st === -1 || o.st === 5 || o.st === 2;
   if (!retryable) return { call: 'wait', waitMs: Math.min(START_POLL_MS, giveIn) };
   return { call: 'retry', try: o.tries + 1 };
 }

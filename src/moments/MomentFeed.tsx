@@ -445,6 +445,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const pendingRender = useRef(false);
   /** Wechsel mit Feder, auch aus Code, der vor der Definition von navigate steht (useCallback) */
   const navRef = useRef<(next: number) => void>(() => {});
+  /** Runde 72: Index, auf den finish() automatisch weiterschaltet (Clip-Ende, keine Geste). goTo liest ihn einmal und setzt ihn zurück. -1: keiner */
+  const autoNext = useRef(-1);
   const upRef = useRef<(e: React.PointerEvent) => void>(() => {});
   const meter = useRef({ on: false, raf: 0, last: 0, deltas: [] as number[], tail: 0 });
   /** Während Ziehen und Auslaufen keine React-Arbeit: keine Neuzeichnung, kein Speichern, kein Polling */
@@ -848,7 +850,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    * weitere playVideo ab (ohne Tonänderung, nie im Zustand 3, Runde 19: nach 800 ms und 2000 ms später), nach 6 s ohne PLAYING steht die Tippfläche "Tap to play" (Weg aus Brief 23).
    * Ein Nachbar, der nie aktuell wurde (Feder zurück), wird von undoGesturePlay abgeräumt, die Überwachung endet dort mit.
    */
-  const watchStart = (sl: Slot) => {
+  /**
+   * Runde 72: noGesture = der Start kam vom automatischen Weiterschalten am Clip-Ende (keine Geste). iOS lässt dort oft kein Abspielen zu: nach einem Wiederholungsversuch
+   * ohne Erfolg steht früh die Tippfläche (Zeile "yt: needs tap (auto advance)"), der Moment wird nie übersprungen.
+   */
+  const watchStart = (sl: Slot, noGesture = false) => {
     clearStartWatch(sl);
     const mid = sl.mid;
     const t0 = performance.now();
@@ -861,9 +867,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       sl.startTimer = 0;
       if (!stuck()) return;
       const now = performance.now();
-      const c = startWatchCall({ st: sl.st, tries, sinceCmdMs: now - t0, sinceTryMs: lastTryAt ? now - lastTryAt : 0 });
+      const c = startWatchCall({ st: sl.st, tries, sinceCmdMs: now - t0, sinceTryMs: lastTryAt ? now - lastTryAt : 0, noGesture });
       if (c.call === 'tap') {
-        diag.current.push(`yt: no start ${mid} st=${sl.st} after ${Math.round(now - t0)} ms`);
+        diag.current.push(c.auto ? `yt: needs tap (auto advance) ${mid} st=${sl.st} after ${Math.round(now - t0)} ms` : `yt: no start ${mid} st=${sl.st} after ${Math.round(now - t0)} ms`);
         showTapPlay(sl);
         return;
       }
@@ -1738,6 +1744,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // fromEnd (Runde 47): die Warteschlange wurde hinter der Endseite neu aufgebaut, der Moment an idx ist neu. Es gibt keinen verlassenen Moment, nichts wird gewertet.
     (next: number, fromEnd = false) => {
       if (next < 0 || (next === idxRef.current && !fromEnd)) return;
+      // Runde 72: kam der Wechsel vom automatischen Weiterschalten am Clip-Ende (keine Geste)?
+      const autoAdvance = autoNext.current === next;
+      autoNext.current = -1;
       // Ein abgelaufener Fokus endet bei jedem Wechsel (Entscheidung 39)
       if (focusRef.current && !focusActive(focusRef.current, clockNow().getTime())) clearFocus();
       closeForYou();
@@ -1900,6 +1909,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       textSeen.current = -1;
       if (textBox.current) textBox.current.scrollTop = 0;
       if (!textRef.current) soundGuard(next);
+      // Runde 72 (iOS): automatisches Weiterschalten ohne Geste auf einen YouTube-Moment, der nicht anspielt: eigene Startüberwachung, früh die Tippfläche, nie ein Skip
+      if (autoAdvance && !gesture && play && iosYt(nm)) watchStart(slotFor(next), true);
       // Runde 34: nie eine Karte, solange der Feed nicht im Vordergrund und sichtbar ist, nichts wird vorgemerkt
       if (next > prev && prevM) stepRecall(recallNow);
       fillPoolRef.current();
@@ -1966,8 +1977,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     } else if (m.forYou) {
       forYouRef.current = true;
       setForYou(m);
-      forYouTimer.current = window.setTimeout(() => navRef.current(idxRef.current + 1), FOR_YOU_MS);
-    } else navRef.current(idxRef.current + 1);
+      forYouTimer.current = window.setTimeout(() => {
+        autoNext.current = idxRef.current + 1;
+        navRef.current(idxRef.current + 1);
+      }, FOR_YOU_MS);
+    } else {
+      autoNext.current = idxRef.current + 1;
+      navRef.current(idxRef.current + 1);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [goTo]);
   const finishRef = useRef(finish);

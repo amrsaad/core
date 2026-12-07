@@ -1,6 +1,6 @@
 // Runde 19 (Diag 16.11., Mobilfunk): Video im schwachen Netz. Merker, ein Nachbar, erst nach 3 s stabilem Spiel, früher gestaffelter Wiederholungsstart bei YouTube.
 import { describe, expect, it } from 'vitest';
-import { isWeakNet, isWeakStable, neighborBudget, neighborCall, slowStart, startWatchCall, weakUntil, START_GIVEUP_MS, START_RETRY_FIRST_MS, START_RETRY_NEXT_MS, SLOW_START_MS, WEAK_STABLE_MS, WEAK_VIDEO_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
+import { isWeakNet, isWeakStable, neighborBudget, neighborCall, slowStart, startWatchCall, weakUntil, START_AUTO_TAP_MS, START_GIVEUP_MS, START_RETRY_FIRST_MS, START_RETRY_NEXT_MS, SLOW_START_MS, WEAK_STABLE_MS, WEAK_VIDEO_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
 
 const act = (o: Partial<ActiveObs> = {}): ActiveObs => ({ playedBefore: true, playing: false, playingMs: 0, waitingMs: 0, rs: 0, ahead: 0, userPaused: false, sinceMs: 0, weak: true, ...o });
 const nb = (o: Partial<NeighborObs> = {}): NeighborObs => ({ rank: 1, started: false, canplay: false, prevCanplay: true, prevStartedMs: 0, ...o });
@@ -111,5 +111,50 @@ describe('startWatchCall (YouTube, Start in der Geste)', () => {
   });
   it('höchstens zwei Versuche', () => {
     expect(call(-1, 2, 5000, 5000).call).toBe('wait');
+  });
+});
+
+describe('startWatchCall (Runde 72: Start ohne Geste durch automatisches Weiterschalten)', () => {
+  const auto = (st: number, tries: number, sinceCmdMs: number, sinceTryMs = 0) => startWatchCall({ st, tries, sinceCmdMs, sinceTryMs, noGesture: true });
+  const gest = (st: number, tries: number, sinceCmdMs: number, sinceTryMs = 0) => startWatchCall({ st, tries, sinceCmdMs, sinceTryMs });
+  it('der erste Versuch kommt wie bisher nach 800 ms, in -1, 5 und 2', () => {
+    for (const st of [-1, 5, 2]) {
+      expect(auto(st, 0, 100)).toEqual({ call: 'wait', waitMs: START_RETRY_FIRST_MS - 100 });
+      expect(auto(st, 0, START_RETRY_FIRST_MS)).toEqual({ call: 'retry', try: 1 });
+    }
+  });
+  it('nach einem Versuch ohne Erfolg in -1, 5 oder 2 kommt die Tippfläche START_AUTO_TAP_MS später, lange vor 6 s', () => {
+    for (const st of [-1, 5, 2]) {
+      expect(auto(st, 1, 1000, 200)).toEqual({ call: 'wait', waitMs: START_AUTO_TAP_MS - 200 });
+      expect(auto(st, 1, 1799, 999)).toEqual({ call: 'wait', waitMs: 1 });
+      expect(auto(st, 1, 1800, START_AUTO_TAP_MS)).toEqual({ call: 'tap', auto: true });
+    }
+    expect(START_AUTO_TAP_MS + START_RETRY_FIRST_MS).toBeLessThan(START_GIVEUP_MS);
+  });
+  it('nie ein zweiter Versuch ohne Geste, die Tippfläche geht vor', () => {
+    expect(auto(-1, 1, 2800, 2000)).toEqual({ call: 'tap', auto: true });
+  });
+  it('Zustand 3 (puffert): kein Versuch, keine frühere Tippfläche, die Grenze bleibt bei 6 s', () => {
+    expect(auto(3, 0, 800)).toEqual({ call: 'wait', waitMs: 250 });
+    expect(auto(3, 1, 4000, 3000)).toEqual({ call: 'wait', waitMs: 250 });
+    expect(auto(3, 1, START_GIVEUP_MS - 1, 3000)).toEqual({ call: 'wait', waitMs: 1 });
+    expect(auto(3, 0, START_GIVEUP_MS)).toEqual({ call: 'tap', auto: true });
+  });
+  it('Zustand 3 nach einem Versuch: fällt der Player danach auf -1, kommt die Tippfläche nach START_AUTO_TAP_MS seit dem Versuch', () => {
+    expect(auto(3, 1, 1500, 700)).toEqual({ call: 'wait', waitMs: 250 });
+    expect(auto(-1, 1, 2000, 1200)).toEqual({ call: 'tap', auto: true });
+  });
+  it('Zustand 1 (spielt): nichts, weder Versuch noch Tippfläche', () => {
+    expect(auto(1, 0, 900).call).toBe('wait');
+    expect(auto(1, 1, 3000, START_AUTO_TAP_MS + 500).call).toBe('wait');
+  });
+  it('die Frist START_GIVEUP_MS gilt weiter als äußere Grenze', () => {
+    expect(auto(-1, 0, START_GIVEUP_MS)).toEqual({ call: 'tap', auto: true });
+  });
+  it('Start in der Geste: Verhalten unverändert (kein früher Tipp, zwei Versuche, Tippfläche nach 6 s ohne auto)', () => {
+    expect(gest(-1, 1, 1800, START_AUTO_TAP_MS)).toEqual({ call: 'wait', waitMs: START_RETRY_NEXT_MS - START_AUTO_TAP_MS });
+    expect(gest(-1, 1, 2800, 2000)).toEqual({ call: 'retry', try: 2 });
+    expect(gest(-1, 2, START_GIVEUP_MS, 3000)).toEqual({ call: 'tap' });
+    expect(startWatchCall({ st: -1, tries: 1, sinceCmdMs: 1800, sinceTryMs: START_AUTO_TAP_MS, noGesture: false })).toEqual(gest(-1, 1, 1800, START_AUTO_TAP_MS));
   });
 });

@@ -670,6 +670,38 @@ const runIosSwipes = async (browser, name) => {
     c.hNeverPlayingWhileHung = !lines.some((x) => x.startsWith(`yt: playing after gesture ${m.id}`));
     c.hTapPlaysInGesture = playsAfterTap && after.some((x) => x === `yt: play in gesture ${m.id} (tap)`) && after.some((x) => x.startsWith(`yt: playing after gesture ${m.id}`));
   }
+  // Teil 4 (Runde 72): automatisches Weiterschalten am Clip-Ende (keine Geste), der nächste Moment kommt nicht auf PLAYING (window.__ytStartHang).
+  // Erwartet: früh die Tippfläche auf demselben Moment (Zeile "yt: needs tap (auto advance)", nach dem einen Wiederholungsversuch, lange vor 6 s), kein Wechsel zum
+  // übernächsten Moment in 8 s, kein watchdog, danach startet der Tipp die Wiedergabe. Die Zeit des Clips läuft per window.__ytStep schnell zum Ende.
+  {
+    await page.waitForTimeout(1500);
+    const idx0 = await page.evaluate(() => window.__core.idx());
+    const diagLen = await page.evaluate(() => window.__core.diag().length);
+    await page.evaluate(() => { window.__ytStartHang = true; window.__ytStep = 8; });
+    const advanced = await waitFor(page, (i0) => window.__core.idx() === i0 + 1, idx0, 20_000);
+    const tAdv = Date.now();
+    await page.evaluate(() => { window.__ytStep = undefined; });
+    const m = await page.evaluate(() => window.__core.moment());
+    const tapShown = await waitFor(page, () => !!document.querySelector('.vslot[aria-hidden=false][data-tap]'), null, 8000);
+    const tapAfterMs = Date.now() - tAdv;
+    const atTap = await cur();
+    await page.screenshot({ path: `${out}/${name}-auto-advance-tap.png` });
+    await page.waitForTimeout(8000);
+    const idxAfter = await page.evaluate(() => window.__core.idx());
+    const lines = await page.evaluate((l) => window.__core.diag().slice(l), diagLen);
+    const still = await cur();
+    await page.evaluate(() => { window.__ytStartHang = false; });
+    await page.mouse.click(vp.width / 2, vp.height / 2);
+    const playsAfterTap = await waitFor(page, () => window.__core.state() === 1 && !document.querySelector('.vslot[aria-hidden=false]').hasAttribute('data-tap'), null, 5000);
+    await page.waitForTimeout(1500);
+    const after = await page.evaluate((l) => window.__core.diag().slice(l), diagLen);
+    r.autoAdvance = { id: m.id, advanced, tapShown, tapAfterMs, atTap, idxAfter, still, playsAfterTap, lines: after.filter((x) => /^yt:|^soundGuard|^watchdog|state |^skipped|^video: gave up|^go /.test(x)) };
+    c.dAdvanced = advanced && idxAfter === idx0 + 1;
+    c.dTapEarly = tapShown && tapAfterMs >= 1500 && tapAfterMs < 3000 && lines.some((x) => x.startsWith(`yt: needs tap (auto advance) ${m.id} st=`)) && lines.filter((x) => x.startsWith(`yt: retry start ${m.id}`)).length === 1;
+    c.dTapSurface = tapShown && atTap.tapAttr && atTap.tapText === 'Tap to play' && atTap.tapVisible && atTap.poster && atTap.play && !atTap.paused;
+    c.dNoSkip = idxAfter === idx0 + 1 && still.tapAttr && !lines.some((x) => x.startsWith('watchdog') || x.startsWith('skipped (not seen)') || x.startsWith('video: gave up') || (x.startsWith('go ') && x !== `go ${idx0}->${idx0 + 1}`));
+    c.dTapPlaysInGesture = playsAfterTap && after.some((x) => x === `yt: play in gesture ${m.id} (tap)`) && after.some((x) => x.startsWith(`yt: playing after gesture ${m.id}`));
+  }
   r.diagTail = await page.evaluate(() => window.__core.diag().filter((x) => /^yt:|^soundGuard|^watchdog|state 2$/.test(x)).slice(-40));
   c.pageErrors = errors.length === 0;
   r.errors = errors.slice(0, 3);
