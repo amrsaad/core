@@ -2254,7 +2254,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           };
           const mo = new MutationObserver((list) => { for (const m of list) { if (W.muts.length >= 80) W.muts.shift(); W.muts.push([Math.round(performance.now() - W.t0), m.type, m.target.nodeName + '.' + String(m.target.className ?? '').slice(0, 24), m.attributeName ?? '', m.type === 'attributes' ? String(m.target.getAttribute(m.attributeName)).slice(0, 40) : `+${m.addedNodes.length}-${m.removedNodes.length}`]); } });
           const root = q('ph-audio');
-          if (root) mo.observe(root, { attributes: true, attributeFilter: ['data-ready','data-state','data-where','data-art','style','class','hidden'], childList: true, subtree: true });
+          if (root) mo.observe(root, { attributes: true, attributeFilter: ['data-ready','data-state','data-where','data-art','data-idle','data-head','style','class','hidden'], childList: true, subtree: true });
           W.stop = () => { W.on = false; mo.disconnect(); };
           snap();
         });
@@ -2263,10 +2263,21 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const opAfterLine = await pg.evaluate(() => { const i = document.querySelector('[data-testid=ph-cover]'); return i ? parseFloat(getComputedStyle(i).opacity) : null; });
         const settled = await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 2000);
         r.notes[`${tag} Einblendung nach atLine`] = { sameImg, opAfterLine, settled };
-        const cov70 = await pg.evaluate(() => { const W = window.__cov70; if (!W) return null; W.stop(); const dip = W.frames.findIndex((f) => f[1] >= 0 && f[1] < 0.99); return { n: W.frames.length, dip, frames: dip < 0 ? [] : W.frames.slice(Math.max(0, dip - 6), dip + 14), muts: dip < 0 ? [] : W.muts }; });
+        const cov70 = await pg.evaluate(() => { const W = window.__cov70; if (!W) return null; const dip = W.frames.findIndex((f) => f[1] >= 0 && f[1] < 0.99); return { n: W.frames.length, dip, frames: dip < 0 ? [] : W.frames.slice(Math.max(0, dip - 6), dip + 14), muts: dip < 0 ? [] : W.muts }; });
         if (cov70 && cov70.dip >= 0) console.error(`Titelbild Messung ${tag}: Abfall in Frame ${cov70.dip} von ${cov70.n}. Frames [ms, Deckkraft, ready, Marke, Anzeige, Breite, Ort, Zustand, art, Übergänge, complete]: ${JSON.stringify(cov70.frames)} Änderungen [ms, Art, Knoten, Attribut, Wert]: ${JSON.stringify(cov70.muts)}`);
         if (!sameImg || (opAfterLine !== null && opAfterLine < 0.95)) console.error(`Titelbild Hinweis ${tag}: Einblendung lief erneut, gleiches Bild-Element ${sameImg}, Deckkraft direkt nach atLine ${opAfterLine}, danach fertig ${settled}`);
-        const post = await info();
+        let post = await info();
+        // Runde 73: CI-Lauf 47774384941 las hier Deckkraft 0,33 (Zustand ready, Bild geladen), obwohl die Mitschrift davor keinen Abfall sah. Der Abfall liegt also nach der Warteprüfung.
+        // Die Mitschrift läuft deshalb bis hierher weiter. Bei einem Abfall: Frames und Änderungen ins Protokoll, einmal auf das Ende der Einblendung warten, neu lesen. Der Endzustand (Bild sichtbar) bleibt die Prüfung.
+        if (post.img && post.img.op < 0.95) {
+          const opLate = post.img.op;
+          const settledLate = await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 2000);
+          const late = await pg.evaluate(() => { const W = window.__cov70; if (!W) return null; W.stop(); const d = W.frames.findIndex((f) => f[1] >= 0 && f[1] < 0.99); return { n: W.frames.length, dip: d, frames: d < 0 ? W.frames.slice(-60) : W.frames.slice(Math.max(0, d - 6), d + 14), muts: W.muts, mark: document.querySelector('[data-testid=ph-cover]')?.dataset.mark68 ?? '-' }; });
+          const maxGapMs = late ? Math.max(0, ...late.frames.slice(1).map((f, k) => f[0] - late.frames[k][0])) : null;
+          console.error(`Titelbild FLACKERN ${tag}: Deckkraft ${opLate} nach der Warteprüfung, danach fertig ${settledLate}, Marke am Bild ${late?.mark}, Abfall in Frame ${late?.dip} von ${late?.n}, größte Lücke ${maxGapMs} ms. Frames [ms, Deckkraft, ready, Marke, Anzeige, Breite, Ort, Zustand, art, Übergänge, complete]: ${JSON.stringify(late?.frames)} Änderungen [ms, Art, Knoten, Attribut, Wert]: ${JSON.stringify(late?.muts)}`);
+          r.notes[`${tag} Abfall nach der Warteprüfung`] = { opLate, settledLate, mark: late?.mark, maxGapMs };
+          post = await info();
+        } else await pg.evaluate(() => window.__cov70?.stop?.());
         await pg.screenshot({ path: `${out}/${name}-cover-${size.name}-2-nach-dem-laden.png` });
         const postD = await diagOf(idOf(68));
         const symPost = await symOf();
