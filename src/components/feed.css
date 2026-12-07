@@ -327,7 +327,8 @@ html {
   border-radius: var(--r-pill);
   color: var(--text);
 }
-.vtransport button.vplaybtn { width: var(--s-16); height: var(--s-16); background: var(--text); color: var(--bg); }
+/* Runde 71: Symbol in der Farbe der Bühne wie .ph-play. Mit --bg war es im hellen Farbschema hell auf heller Taste (Bühne bleibt dunkel, --bg wird hell). */
+.vtransport button.vplaybtn { width: var(--s-16); height: var(--s-16); background: var(--text); color: var(--stage); }
 
 /* Audio und Text: Leiste als Reihe unten (Beat- und Brain-Board), Video behält die Spalte rechts */
 .vfeed[data-form='audio'] .vactions,

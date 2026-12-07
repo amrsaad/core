@@ -263,6 +263,23 @@ async function runProfile(type, launched, prof, tag) {
     eq(lab(`A6 ${form} nichts abgeschnitten`), r.cut.length === 0 && !r.bodyOverflow, () => r.cut.slice(0, 5).join(' | ') + (r.bodyOverflow ? ' Textkörper läuft über' : ''));
     eq(lab(`A6 ${form} Leiste im Fenster`), !!r.bar && r.bar.t >= -0.5 && r.bar.b <= r.H + 0.5 && r.bar.l >= -0.5 && r.bar.r <= r.W + 0.5, () => JSON.stringify(r.bar));
     eq(lab(`A6 ${form} kein Scrollen`), r.scrollH <= r.H + 1, () => `${r.scrollH} > ${r.H}`);
+    // Runde 71: Symbol der Play-Taste hebt sich in beiden Farbschemata von der Taste ab (Kontrast ab 4,5). Vorher war es im hellen Schema hell auf hell.
+    if (form === 'audio') {
+      for (const scheme of ['light', 'dark']) {
+        await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(450);
+        const k = await pg.evaluate(() => {
+          const b = document.querySelector('[data-testid=ctl-play]'); const sv = b?.querySelector('svg');
+          if (!b || !sv) return null;
+          const rgb = (x) => (x.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+          const lum = (c) => { const [r, g, bl] = c.map((v) => { const u = v / 255; return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+          const fg = getComputedStyle(sv).color; const bg = getComputedStyle(b).backgroundColor;
+          const a = lum(rgb(fg)); const c = lum(rgb(bg));
+          return { fg, bg, ratio: (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05) };
+        });
+        eq(lab(`A6 audio Play-Taste Kontrast ${scheme}`), !!k && k.ratio >= 4.5, () => JSON.stringify(k));
+      }
+      await pg.emulateMedia({ colorScheme: null });
+    }
   }
 
   // A7: Abrufkarte (im Video-Reiter) und Endseite
