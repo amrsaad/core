@@ -105,7 +105,7 @@
     "kind": "fresh",
     "published": "2026-12-08T17:22:37Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z"
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
   },
   {
    "sourceId": "arxiv:2612.13544",
@@ -156,7 +156,7 @@
     "kind": "fresh",
     "published": "2026-12-08T17:20:20Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13543": 200
    }
@@ -183,7 +183,7 @@
     "kind": "fresh",
     "published": "2026-12-08T17:12:32Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13531": 200
    }
@@ -210,7 +210,7 @@
     "kind": "fresh",
     "published": "2026-12-08T17:09:08Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z"
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
   },
   {
    "sourceId": "arxiv:2612.13520",
@@ -234,7 +234,7 @@
     "kind": "fresh",
     "published": "2026-12-08T17:09:03Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13520": 200
    }
@@ -261,7 +261,7 @@
     "kind": "fresh",
     "published": "2026-12-08T17:00:26Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13505": 200
    }
@@ -288,7 +288,7 @@
     "kind": "fresh",
     "published": "2026-12-08T16:59:29Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13504": 200
    }
@@ -315,7 +315,7 @@
     "kind": "fresh",
     "published": "2026-12-08T16:58:42Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z"
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
   },
   {
    "sourceId": "arxiv:2612.13497",
@@ -339,7 +339,7 @@
     "kind": "fresh",
     "published": "2026-12-08T16:56:09Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z"
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
   },
   {
    "sourceId": "arxiv:2612.13471",
@@ -363,7 +363,7 @@
     "kind": "fresh",
     "published": "2026-12-08T16:30:08Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z"
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
   },
   {
    "sourceId": "arxiv:2612.13449",
@@ -387,7 +387,7 @@
     "kind": "fresh",
     "published": "2026-12-08T16:17:27Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z"
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
   },
   {
    "sourceId": "arxiv:2612.13448",
@@ -411,7 +411,7 @@
     "kind": "fresh",
     "published": "2026-12-08T16:15:42Z"
    },
-   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13448": 200
    }
@@ -710,7 +710,7 @@
    "area": "brain",
    "topic": "ki-allgemein",
    "url": "https://arxiv.org/abs/2612.13369",
-   "urlStatus": 404,
+   "urlStatus": 200,
    "api": {
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
     "status": 200
@@ -728,7 +728,7 @@
    },
    "fetchedAt": "2026-12-09T04:05:50.534Z",
    "urlChecks": {
-    "https://arxiv.org/abs/2612.13369": 404
+    "https://arxiv.org/abs/2612.13369": 200
    }
   },
   {
@@ -783,6 +783,378 @@
    "fetchedAt": "2026-12-09T04:05:50.534Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.13362": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13684",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13684",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+    "abstract": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:56:50Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13684": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13678",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13678",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+    "abstract": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:55:21Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13678": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13675",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13675",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+    "abstract": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual observation, so their targets carry redundant feedback and cover only one transition of a long-horizon task. We propose OSCP (Ordered State-Change Prediction), an auxiliary prediction method for RL of foundation model agents. In each policy update iteration, OSCP reuses the rollouts collected by the current policy, extracts task-relevant state changes from successful trajectories, and orders them in time to form auxiliary prediction targets. At multiple interaction steps, the interaction history and a prediction instruction form an auxiliary query, and the ordered state changes from that step until successful task termination serve as its target. The shared policy model learns to predict these targets with an autoregressive cross-entropy loss that is optimized jointly with the RL objective, so action learning also receives supervision from multi-step state evolution. With Qwen2.5-7B-Instruct, OSCP reaches average task success rates of 84.6% on ALFWorld and 73.9% on WebShop, outperforming GRPO by 9.5 and 5.8 percentage points and PaW by 6.5 and 3.4 percentage points, respectively. On ScienceWorld, it needs 40.6% fewer collected rollouts than GRPO to reach a 40% training success rate. OSCP requires no additional environment interaction or separate world model, and it adds no inference-time cost."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:54:25Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13675": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13673",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13673",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+    "abstract": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition for studying whether it supports a person's agency or exploits them. Large language model (LLM) judges can score the behavior, but agreement with human raters, their standard validation, shows that the judge scores as a rater would, not that what it scores corresponds to the actual outcome. We ask what recorded outcomes alone can establish about such a judge, using one simple test: given a theory-grounded rubric, do an LLM judge's reply-level and trajectory-level scores predict the final decision, at each stage of the interaction? In negotiation, under a strong reasoning judge, our rubric's scores cut held-out prediction error by 39.3% in the final quartile of the interaction. A generic natural-language-generation quality rubric, scored by the same judge, cuts it by 4.3%, and adds nothing beyond explicitly stated agreements and refusals, where ours still does. The behaviors our rubric scores predict success early in the interaction and failure late, an effect that whole-conversation scoring averages away. Human raters applying the same rubric agree with a lower-cost judge as closely as they agree with each other, and their scores predict the decisions comparably. With only the rubric swapped, the instrument transfers to persuasion for charitable donation, where the outcome is a human's decision to donate, cutting prediction error by 27.0% in the final quartile while the generic rubric under that same judge does no better than the base rate. The instrument gives developers behavior-level feedback and researchers a measure of how an agent's behavior relates to the decisions people make."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:53:15Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13673": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13667",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13667",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+    "abstract": "Does a language model contain a representation of the correct answer to a causal question even when it does not give that answer? Studies have shown that the hidden states of a model encode information that the model does not necessarily output. We test this gap on the Corr2Cause benchmark for two instruction-tuned models, by comparing what linear probes can recover from the hidden states against the models' own answers. From each model's final layer, we extract one hidden state after the premise, the hypothesis, and at the last token of the prompt. A linear probe is trained on 4,000 balanced training examples to predict the label. On the test set, hypothesis-end balanced accuracy is 91.2% for Llama-3.1-8B-Instruct and 88.3% for Qwen2.5-7B-Instruct. Both results exceed the performance of the models' behavioral answers. Llama itself predicts No for every test item (50.0% balanced accuracy), providing a dissociation between the behavior and the representation. This is also seen with Qwen, as its answers are near chance (53%, 95% interval 50.6-55.4%). These findings show that the answer is available to a linear decoder in both models, even when it is not reflected in their answers."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:46:57Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13667": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13658",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13658",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
+    "abstract": "Coordinated communication between cortical regions relies on white matter (WM) structural connectivity, which makes up half of human brain volume and is vital for understanding development, aging, and disease. Advances in diffusion MRI (dMRI) and tractography allow in vivo mapping of major WM tracts across individuals. However, rapid literature growth and a lack of standardized reporting hinder automated information extraction. To address this, we developed a schema-based, LLM-driven WM extraction framework featuring a harmonized tract vocabulary derived from atlases, pipelines (e.g., TractSeg), and biomedical ontologies (Uberon, SNOMED CT). Evaluated on a manually annotated dataset of PubMed articles on dementia, our framework significantly improved tract extraction F1 scores by up to 18% across four of five LLMs (all q < 0.001). This demonstrates that vocabulary-guided LLM extraction can scale WM research synthesis, advancing large-scale meta-analysis."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:40:24Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13658": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13645",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13645",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+    "abstract": "Vision Language Action (VLA) models map multimodal inputs to robot actions, yet their interpretability remains critically underexplored (unlike in LLMs and VLMs) despite the direct physical consequences of failures. Furthermore, the scarcity of robotics data constrains conventional interpretability methods. We address both challenges via inference-time steering. We apply a Sparse Autoencoder (SAE) based steering method that operates directly on weight vectors rather than activations, disentangling polysemantic features to precisely amplify target concepts without additional training data. Using OpenVLA-Libero10 on long-horizon tasks, we first benchmark prompt based and prior weight space steering baselines. Our proposed SAE based steering reduces execution time by 0.5-1.42 seconds and improves task success at certain steering strengths on LIBERO-10 for the concept \"fast\". Our work establishes the effectiveness of SAE-based weight-space steering framework for VLA models and surfaces fundamental asymmetries in concept controllability, offering key insights for safe, interpretable robot deployment. Code: https://github.com/sweta-98/RSAI_VLA_interp"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:28:55Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13645": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13637",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13637",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+    "abstract": "Recent advances in text-image-to-video (TI2V) generation have transformed unrealistic outputs into visually convincing videos. Existing benchmarks primarily assess visual quality, temporal consistency, and physical plausibility. However, industrial task fidelity, structural integrity, and operational compliance remain under-evaluated by current benchmarks. To bridge this gap, we introduce FORGE-Bench, a benchmark for evaluating the industrial functional fidelity of video generation models. FORGE-Bench spans five industrial domains and evaluates six complementary dimensions: industrial logic and fact alignment, geometric integrity, physical plausibility, temporal consistency, reference and motion fidelity, and application usefulness. It comprises 500 carefully constructed text-image pairs and evaluates ten video generation models on the same tasks. Our evaluation uses evidence-grounded, axis-specific score caps for detected failures and scales the six-axis mean once by required-event coverage, accounting for missing essential events while preserving diagnostic scores. We further introduce weakness targets to support targeted analysis of model failure modes. Reaggregating complete cached judgments, the best-performing model achieves an event-gated overall score of 34.23 out of 100, averaged across its 500 tasks. Models struggle particularly with industrial logic and physical constraints, with mean event-gated axis scores of only 12.61 and 19.70 for industrial logic and fact alignment and physical plausibility, respectively."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:24:07Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13633",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13633",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Safe Deployment-Time Learning from Untrusted Users",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Safe Deployment-Time Learning from Untrusted Users",
+    "abstract": "An agent learning after deployment must get labels for novel classes from users. A practical pipeline, which we call DTL, checks each label against a vision-language model (VLM) and the agent's classifier, and asks a large language model (LLM) whether a new word is a synonym of a known one. These checks open two attack channels. An adversary who names a new class first and steers the LLM gets it absorbed by an existing one without a wrong label, misnaming up to 89.1% of its test images. One that shows only images the VLM accepts under a wrong name gets almost all false labels learned. We propose SafeDTL, where the agent's visual evidence decides: the learner consents before a label joins a known class, an LLM synonym verdict stays a proposal until images under both names look alike, and repeatedly refuted claims are removed. Given the best of several attacker strings in full, a real LLM (GPT-5.6 Terra) proves as steerable as our worst case, and prompt hardening leaves the channel open. Across four benchmarks, SafeDTL holds the first attack to at most 2.2% and camouflaged false labels to at most 26.2% (DTL: 95.0-100.0%), changing clean accuracy by -1.1 to +2.0 points."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:23:03Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13633": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13634",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13634",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Noise Schedule Tuning for Flow Matching",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Noise Schedule Tuning for Flow Matching",
+    "abstract": "Flow matching is a major framework for generative modeling in AI, where the goal is to generate new data samples from the same distribution as training data. At a high level, flow matching generates data by transforming a Gaussian distribution into the data distribution through an ordinary differential equation (ODE). A key design choice is the noise schedule, which specifies the path of this transformation, and has a significant effect on performance. While there has been a growing body of work recently on how the noise schedule affects the error incurred by the numerical solver of the ODE, much less is understood about its interaction with training. In this paper, we study an emerging training approach for flow matching that we call train and tune. Under this approach, one first trains a model without committing to a particular noise schedule, and then uses separate tuning data to select a schedule on which the trained model performs well. We propose the first theoretical formulation of this tuning procedure as a statistical learning problem, which allows us to isolate the statistical complexity of noise schedule tuning from other sources of complexity in the flow matching pipeline. We focus on the following fundamental question: how much tuning data is needed to learn a near-optimal noise schedule? Our main result gives an upper bound on this sample complexity, establishing a first statistical foundation for noise schedule tuning. Our analysis brings together tools from reproducing kernel Hilbert space analysis, algebraic geometry, and statistical learning theory."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:23:03Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13634": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13623",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13623",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "The Mismeasure of Toxicity: Most Published Scores Cannot Be Identified, Reproduced, or Validated",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "The Mismeasure of Toxicity: Most Published Scores Cannot Be Identified, Reproduced, or Validated",
+    "abstract": "Researchers increasingly use automated toxicity scores from Perspective API, moderation endpoints, guard models, open classifiers, and LLM judges to evaluate language models and measure harmful speech. Each score depends on a tool, its version, and its configuration, yet published studies mostly present scores as a property of the text. As Perspective shuts down at the end of 2026 and researchers move to other instruments, we ask under which conditions published results can still be validated. We argue that a score must be identifiable (named at the version, checkpoint, or query date) and reproducible (obtainable again, or archived with its text) before its validity can be assessed. We test these conditions in three studies. First, a census of 8,215 papers with 21,729 instrument uses shows that only 11.3% of uses are identifiable and 6.8% also report the configuration needed to reproduce them; excluding in-house models, only 24% are identifiable. Second, rescoring 52 datasets with archived scores shows that proprietary instruments drift without having a version (Perspective's German scores fell by 0.32 since 2024) and that instruments hardly separate the constructs they claim to measure. Third, a survey of 177 authors shows that most recorded instrument versions but did not report them, only 37% can still reproduce their own measurements, 53% assume scores from the same instrument are comparable over time, and 23% knew of Perspective's shutdown. These findings inform ToxTrace, a reporting schema that links every score to its instrument, version or query date, configuration, and construct, and converts to existing evaluation metadata formats. We release 386 million scores on 17 million texts from 520 datasets in this schema. We discuss the results in light of AI evaluation validity, claims of measurement universality, and corporate power over evaluation infrastructure."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:12:27Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13623": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13614",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13614",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Heimdal: A PII Masking Model That Outperforms OpenAI's Privacy Filter and GLiNER2",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Heimdal: A PII Masking Model That Outperforms OpenAI's Privacy Filter and GLiNER2",
+    "abstract": "We present Bineric Heimdal, a model that masks personal data (PII) in text before it reaches any LLM, and puts the real values back in the answer, in 25 European languages. On REDACT, a third-party benchmark, in its 13 European languages, Heimdal leaves 7.9% of personal-data characters visible, against 12.9% for GLiNER2 and 16.0% for OpenAI privacy-filter, and it is the lowest of all six models we tested in every one of the 13 languages. On every benchmark we used, it leaks less than GLiNER2 and at most half as much as OpenAI privacy-filter, including on Gretel multilingual and on nor-check, a new Norwegian benchmark. It is not best everywhere: bardsai v3 wins on Gretel English, its own training distribution, and all benchmarks are synthetic. We describe a fair evaluation protocol, report paired confidence intervals, and show where Heimdal still loses."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T18:04:59Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13589",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13589",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Not All Errors Are Final: Hallucination Mitigation as Trajectory Search in Diffusion Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Not All Errors Are Final: Hallucination Mitigation as Trajectory Search in Diffusion Language Models",
+    "abstract": "Diffusion large language models (dLLMs) generate answers through iterative denoising, where an incorrect answer along one trajectory does not necessarily preclude a correct answer along another. A phrase-level reachability analysis on Dream shows that the reference answer remains latently reachable for 15.04\\% of default errors on SimpleQA at a candidate depth of 20. However, we observe a temporal asymmetry: factual errors are easier to detect late in denoising, when corrective interventions have already become less effective. Motivated by these findings, we formulate hallucination mitigation as a selective trajectory search problem and introduce ReTrace, a framework that uses late-stage evidence from previous trajectories to guide early interventions in subsequent runs. ReTrace reassesses alternative trajectories without access to gold answers and uses Learn Then Test (LTT) to select search policies under constraints on detection misses among recoverable errors and harm to originally correct answers. On SimpleQA with Dream, ReTrace corrects 60 default errors while damaging only two correct responses, raising accuracy from 2.66\\% to 9.35\\%. Experiments across multiple dLLM backbones and factual question answering benchmarks demonstrate the potential of trajectory search for hallucination mitigation without updating backbone parameters or accessing external knowledge at inference time."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:48:11Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13589": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13587",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13587",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+    "abstract": "Skill-based self-evolution offers a promising way for agents to learn from their experience, but existing methods largely rely on external verifiers to identify successful and failed trajectories. This assumption breaks down for many real-world professional tasks, where success is qualitative, implicit, and difficult to verify. In this paper, we study whether skill evolution can succeed in this non-verifiable setting. We adapt SkillOpt into SkillOpt-GDP, a fully reference-free pipeline that uses LLMs to critique trajectories, generate skills, and validate proposed updates without ground-truth verifiers or rubrics. On GDPval, SkillOpt-GDP improves weighted rubric scores by up to 5.0 absolute points, with learned skills transferring to unseen JobBench tasks for gains of up to 4.3 points. To understand when skill evolution succeeds, we introduce GDPJudgeBench, a diagnostic benchmark for trajectory critique and validation. Our analysis shows that critique quality determines the usefulness of candidate skill updates, and validation determines whether the updates are retained correctly. In short, our results establish the feasibility of reference-free skill evolution while identifying LLM self-verification as a key bottleneck for scalable agent self-evolution."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:45:43Z"
+   },
+   "fetchedAt": "2026-12-09T17:21:04.958Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13587": 200
    }
   }
  ]
