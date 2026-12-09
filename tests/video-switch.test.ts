@@ -114,3 +114,18 @@ describe('Runde 65: Stream ohne erstes Bild, Vorladen nach 1 s und Wechsel nach 
     expect(switchCall({ ...base, stream: true, userPaused: true })).toEqual({ call: 'none' });
   });
 });
+
+describe('Runde 73: ein angetippter Moment wird nie ersetzt (switchCall, tapped)', () => {
+  const rest = { playedBefore: false, userPaused: false, ready1: true, ready2: false, stream: false };
+  it('Tipp auf diesen Moment, 6839 ms und auch 60 s, Nachbar bereit: kein Wechsel', () => {
+    expect(switchCall({ ...rest, waitedMs: 6839, tapped: true })).toEqual({ call: 'none' });
+    expect(switchCall({ ...rest, waitedMs: 60_000, tapped: true })).toEqual({ call: 'none' });
+    expect(switchCall({ ...rest, waitedMs: 60_000, tapped: true, stream: true })).toEqual({ call: 'none' });
+  });
+  it('Tipp nur auf einen früheren Moment (tapped false): Wechsel wie bisher', () => {
+    expect(switchCall({ ...rest, waitedMs: 6839, tapped: false })).toEqual({ call: 'go', offset: 1 });
+  });
+  it('ohne Tipp, 6839 ms, Nachbar bereit: Wechsel wie bisher', () => {
+    expect(switchCall({ ...rest, waitedMs: 6839 })).toEqual({ call: 'go', offset: 1 });
+  });
+});

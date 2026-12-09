@@ -896,6 +896,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Brief 23 (Variante c): Tippfläche "Tap to play" für den aktuellen YouTube-Moment, der sich zweimal selbst angehalten hat. Leer: keine. */
   const [tapPlay, setTapPlay] = useState('');
   const tapRef = useRef('');
+  /** Runde 73: ID des Moments, dessen Tippfläche der Nutzer zuletzt angetippt hat. Er hat ihn gewählt: weder Wechsel "ohne erstes Bild" noch Rettung ersetzen ihn. Ein anderer Moment vergleicht ungleich, die Ref braucht kein Zurücksetzen. */
+  const tappedMid = useRef('');
   /** line: Diag-Zeile dazu (null: der Aufrufer hat sie schon geschrieben) */
   const showTapMoment = (mid: string, line: string | null) => {
     if (!mid || tapRef.current === mid) return;
@@ -1857,6 +1859,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       idxRef.current = next;
       if (msOnRef.current) setMeta(queue.current[next]);
       since.current = Date.now();
+      // Runde 73: der Tipp gilt nur für den Moment, auf dem er erfolgte, ein späterer Besuch beginnt ohne Ausnahme
+      tappedMid.current = '';
       endedAt.current = -1;
       userPaused.current = false;
       setPaused(false);
@@ -2704,7 +2708,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         }
         const hidden = isBackground(document.visibilityState);
         // Runde 8: Rettung nach kaltem Start. Spielt der Moment nach 6 s nicht und steht ein anderer bereit im Vorrat, wechselt die App auf den bereiten.
-        if (!hidden && waited > RESCUE_MS && readyFirst(idxRef.current, 'rescue')) return;
+        // Runde 73: ein angetippter Moment wird nicht gerettet (der Nutzer hat ihn gewählt)
+        if (!hidden && tappedMid.current !== sl.mid && waited > RESCUE_MS && readyFirst(idxRef.current, 'rescue')) return;
         // Runde 41 (VIDEO_SWITCH): Video wartet nicht länger als SWITCH_MS auf einen Moment, der kein erstes Bild bekommt. Ist der nächste (oder übernächste) HLS-Moment bereit,
         // wechselt die App auf ihn (ohne Wertung als Skip, der verlassene Moment bleibt ungesehen). Ist keiner bereit, steht eine Zeile in der Diag, und der nächste Nachbar lädt (neighborTick).
         if (!hidden && form !== 'audio' && !m.audio && m.form !== 'text') {
@@ -2714,7 +2719,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             const ns = slotFor(k);
             return !!nm && nm.form !== 'text' && !nm.audio && !AUDIO_ONLY.has(nm.videoId) && HLS.has(nm.videoId) && !bad.current.has(nm.videoId) && ns.index === k && ns.mid === nm.id && ns.ready && !ns.broken && (ns.preloadLogged || !!ns.player?.isBuffered?.());
           };
-          const sw = switchCall({ waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2), stream: streamKind(m) !== 'youtube' });
+          const sw = switchCall({ tapped: tappedMid.current === sl.mid, waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2), stream: streamKind(m) !== 'youtube' });
           if (sw.call === 'go') {
             const to = queue.current[idxRef.current + sw.offset];
             diag.current.push(`video: switch ${m.id} -> ${to.id} after ${waitedSw} ms without first frame (${streamKind(m)}, next+${sw.offset} ready, net ${netType()})`);
@@ -3377,6 +3382,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     }
     diag.current.push(au ? `audio: play in gesture ${sl.mid} (tap)` : `yt: play in gesture ${sl.mid} (tap)`);
     clearTapPlay();
+    // Runde 73: der Nutzer hat diesen Moment gewählt, der Wechsel "ohne erstes Bild" ersetzt ihn nicht mehr (nur Video, Audio bleibt unverändert)
+    if (!au) tappedMid.current = sl.mid;
     startWait(queue.current[idxRef.current]);
     // Issue 54: auch dieser Start wird überwacht (ein Wiederholungsstart, dann wieder die Tippfläche), nie ein Watchdog-Skip.
     // Audio: lehnt das Element den Start ab, meldet das Deck es sofort wieder und die Tippfläche steht erneut.

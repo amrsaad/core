@@ -81,8 +81,8 @@ export type SwitchCall =
  * mitten im Spiel ist kein nie startender Moment). ready1, ready2: der nächste und der übernächste Moment haben ihr erstes Bild (HLS mit Daten). Der nächste hat Vorrang.
  * Ein Moment, den der Nutzer angehalten hat, bleibt stehen.
  */
-export function switchCall(o: { enabled?: boolean; waitedMs: number; playedBefore: boolean; userPaused: boolean; ready1: boolean; ready2: boolean; /** Runde 65: der aktive Moment ist ein Stream (nicht YouTube): Frist SWITCH_STREAM_MS statt SWITCH_MS */ stream?: boolean }): SwitchCall {
-  if (!(o.enabled ?? VIDEO_SWITCH) || o.playedBefore || o.userPaused || o.waitedMs < (o.stream ? SWITCH_STREAM_MS : SWITCH_MS)) return { call: 'none' };
+export function switchCall(o: { enabled?: boolean; waitedMs: number; playedBefore: boolean; userPaused: boolean; ready1: boolean; ready2: boolean; /** Runde 65: der aktive Moment ist ein Stream (nicht YouTube): Frist SWITCH_STREAM_MS statt SWITCH_MS */ stream?: boolean; /** Runde 73: der Nutzer hat die Tippfläche dieses Moments angetippt, er hat ihn gewählt: nie ersetzen */ tapped?: boolean }): SwitchCall {
+  if (!(o.enabled ?? VIDEO_SWITCH) || o.tapped || o.playedBefore || o.userPaused || o.waitedMs < (o.stream ? SWITCH_STREAM_MS : SWITCH_MS)) return { call: 'none' };
   if (o.ready1) return { call: 'go', offset: 1 };
   if (o.ready2) return { call: 'go', offset: 2 };
   return { call: 'no-ready' };
