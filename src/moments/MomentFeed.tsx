@@ -778,8 +778,12 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     }
     if (!rs.length) return;
     void Promise.all(rs).then((all) => {
-      const sum = (k: keyof UnlockResult) => all.reduce((a, r) => a + r[k], 0);
-      const line = `video: unlock ${sum('n')} elements ok=${sum('ok')} rejected=${sum('rejected')} timeout=${sum('timeout')} skipped=${sum('skipped')}`;
+      const sum = (k: Exclude<keyof UnlockResult, 'errs'>) => all.reduce((a, r) => a + r[k], 0);
+      // Runde 73b: Namen der als timeout gezählten Fehler, nur wenn es welche gab
+      const errs: Record<string, number> = {};
+      for (const r of all) for (const [k, c] of Object.entries(r.errs)) errs[k] = (errs[k] ?? 0) + c;
+      const errsTxt = Object.entries(errs).map(([k, c]) => `${k}x${c}`).join(',');
+      const line = `video: unlock ${sum('n')} elements ok=${sum('ok')} rejected=${sum('rejected')} timeout=${sum('timeout')} skipped=${sum('skipped')}${errsTxt ? ` errs=${errsTxt}` : ''}`;
       // Eine Zeile je Änderung: Gesten ohne Neues (alles schon frei) bleiben still
       if (line === unlockLast.current) return;
       unlockLast.current = line;

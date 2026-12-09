@@ -17,7 +17,7 @@ import { aheadOf, skipsReload } from '../moments/neighborGate';
 export type YTLoad = string | { videoId: string; startSeconds?: number; endSeconds?: number; gainDb?: number; suggestedQuality?: string };
 
 /** Runde 65: Ergebnis von unlockMedia je Slot. n = angespielte Elemente, skipped = nicht freigeschaltet, aber mit Quelle (bleiben unberührt) */
-export interface UnlockResult { n: number; ok: number; rejected: number; timeout: number; skipped: number }
+export interface UnlockResult { n: number; ok: number; rejected: number; timeout: number; skipped: number; errs: Record<string, number> }
 
 export interface YTPlayer {
   loadVideoById(arg: YTLoad): void;
@@ -688,6 +688,11 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         playInflightAt = 0;
         const name = e instanceof Error ? e.name : String(e);
         diag(`hls play#${n} refused ${name} ${vstate()}`);
+        // Runde 73b: Umfeld der Verweigerung für die Ursachenklärung (war das Element freigeschaltet, in der Probe, gab es eine Geste?)
+        try {
+          const ua = (navigator as Navigator & { userActivation?: { isActive?: boolean } }).userActivation;
+          diag(`hls refused ctx unlocked=${unlockedEls.has(media)} probing=${probing.has(media)} activation=${ua?.isActive ?? 'n/a'}`);
+        } catch { /* reine Diagnose darf den Ablauf nicht stören */ }
         if (name === 'NotAllowedError') {
           hlsSnd = reduceSound(hlsSnd, 'refused', media);
           soundChanged();
@@ -745,14 +750,16 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
    * Runde 65: ein Element ohne Quelle einmal stumm mit der Stille anspielen (play in der Geste hebt auf iOS die Sperre für Ton auf), danach anhalten und Quelle wieder freigeben.
    * Übernimmt prepareHls das Element währenddessen (dataset.src), bleibt dessen Quelle unberührt. Ereignisse des Elements gelten in dieser Zeit nicht als Zustand des Moments (probing).
    */
-  const probeUnlock = (e: HTMLMediaElement): Promise<'ok' | 'rejected' | 'timeout'> =>
+  const probeUnlock = (e: HTMLMediaElement, errNames: string[]): Promise<'ok' | 'rejected' | 'timeout'> =>
     new Promise((resolve) => {
       const wasMuted = e.muted;
       let done = false;
       let timer = 0;
-      const end = (r: 'ok' | 'rejected' | 'timeout') => {
+      // Runde 73b: Name dessen, was als "timeout" zählt (alles außer NotAllowedError, die 1000-ms-Uhr als 'timer', ein synchroner Wurf), nur der erste Ausgang zählt
+      const end = (r: 'ok' | 'rejected' | 'timeout', why?: string) => {
         if (done) return;
         done = true;
+        if (r === 'timeout') errNames.push((why || 'unknown').replace(/[^\w-]/g, '_').slice(0, 40));
         window.clearTimeout(timer);
         if (!e.dataset.src) {
           try { e.pause(); } catch { /* kein Medium */ }
@@ -766,15 +773,15 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         resolve(r);
       };
       probing.add(e);
-      timer = window.setTimeout(() => end('timeout'), 1000);
+      timer = window.setTimeout(() => end('timeout', 'timer'), 1000);
       try {
         e.muted = true;
         e.src = silentWav();
         const p = e.play();
-        if (p) p.then(() => end('ok'), (err: unknown) => end((err instanceof Error ? err.name : '') === 'NotAllowedError' ? 'rejected' : 'timeout'));
+        if (p) p.then(() => end('ok'), (err: unknown) => end((err instanceof Error ? err.name : '') === 'NotAllowedError' ? 'rejected' : 'timeout', err instanceof Error && err.name ? err.name : 'nonerror'));
         else end('ok');
-      } catch {
-        end('timeout');
+      } catch (err) {
+        end('timeout', err instanceof Error && err.name ? `sync-${err.name}` : 'sync-nonerror');
       }
     });
 
@@ -1146,7 +1153,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         else todo.push(e);
       }
       if (!todo.length && !skipped) return null;
-      return Promise.all(todo.map((e) => probeUnlock(e))).then((rs) => ({ n: todo.length, ok: rs.filter((r) => r === 'ok').length, rejected: rs.filter((r) => r === 'rejected').length, timeout: rs.filter((r) => r === 'timeout').length, skipped }));
+      const errNames: string[] = [];
+      return Promise.all(todo.map((e) => probeUnlock(e, errNames))).then((rs) => ({ errs: errNames.reduce<Record<string, number>>((a, k) => ({ ...a, [k]: (a[k] ?? 0) + 1 }), {}), n: todo.length, ok: rs.filter((r) => r === 'ok').length, rejected: rs.filter((r) => r === 'rejected').length, timeout: rs.filter((r) => r === 'timeout').length, skipped }));
     },
     unloadPreload: () => {
       // Nur ein Element, das nicht spielt und nichts abspielen soll. Quelle freigeben (removeAttribute und load()) beendet die Anfragen sicher,

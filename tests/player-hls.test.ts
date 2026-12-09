@@ -262,4 +262,23 @@ describe('Runde 65: Freischalten je Element höchstens einmal', () => {
     expect(made.reduce((a, m) => a + m.playCalls, 0)).toBe(plays);
     expect(made.map((m) => m.ls.length)).toEqual(loads);
   });
+  it('Runde 73b: Fehlernamen außer NotAllowedError landen in errs, die Uhr als timer', async () => {
+    const p = mk([]);
+    const els = made.slice();
+    els.forEach((m, i) => {
+      m.play = function (this: FakeMedia) {
+        this.playCalls++;
+        if (i === 0) return Promise.reject(Object.assign(new Error('x'), { name: 'NotSupportedError' }));
+        if (i === 1) return Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' }));
+        return new Promise<void>(() => {});
+      };
+    });
+    const pr = p.unlockMedia!()!;
+    await vi.advanceTimersByTimeAsync(1100);
+    const r = await pr;
+    expect(r.rejected).toBe(1);
+    expect(r.errs.NotSupportedError).toBe(1);
+    expect(r.errs.NotAllowedError).toBeUndefined();
+    expect(r.errs.timer ?? 0).toBe(r.timeout - 1);
+  });
 });
