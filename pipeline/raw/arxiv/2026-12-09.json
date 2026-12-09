@@ -1,0 +1,789 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-09",
+ "records": [
+  {
+   "sourceId": "arxiv:2612.13575",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13575",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+    "abstract": "The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow parameters to be off-loaded from accelerator memory are thus valuable and have been extensively studied. Among these, the work on adding embeddings to modern LLM architectures has reached production models. Here we introduce N-gram PLE, a per-layer embedding that indexes its tables by local n-grams and reads them through per-layer, context-dependent gates. We show that it is more scalable than prior solutions, raising the 11-task downstream average by 5.4 points over a dense 1B-parameter base model vs. only 0.7 points for an equally sized Engram module. On a 1B MoE model with 4B of tables, N-gram PLE raises the average by 3.5 points vs. 1.3 for Engram with the same table size. Controlled ablations show that three choices matter: reading the tables at many layers, gating them channel by channel with the hidden state, and keying them by n-grams. A prototype serving implementation suggests the tables can live on SSD: the table lookups overlap with the first layers of the forward pass and use only a small fraction of SSD bandwidth."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:40:04Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13575": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13565",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13565",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "WüNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "WüNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation and the Cost of Romanization",
+    "abstract": "We present our submission to the COILD-INDIC-MT 2026 shared task, which focuses on direct translation across six pairs of Indian languages, facilitating machine translation for under-resourced Indian languages. Specifically, we participate in the unconstrained track, which permits fine-tuning of pretrained models. Within this setting, we evaluate open-source decoder-only large language models (LLMs) using zero-shot and few-shot prompting, as well as LoRA-based fine-tuning approaches. Our submitted systems are based on Sarvam-30B and Gemma-3-12B, fine-tuned jointly across 12 translation directions using native scripts. Our team, WüNLP, secured first place in the unconstrained track, achieving the best performance across all 12 translation directions. The code for our experiments is publicly available at https://github.com/formallinguist/Icon_2026."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:33:00Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13565": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13552",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13552",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Training Language Models to Orchestrate Their Own Exploration",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Training Language Models to Orchestrate Their Own Exploration",
+    "abstract": "LLMs have become increasingly capable of solving difficult problems, with much of this progress driven by scaling test-time compute through chain-of-thought (CoT) reasoning. However, we find that as generated CoT grows longer, an increasing fraction of computation is spent developing and refining approaches already pursued earlier in the same CoT, rather than exploring new directions. We call this phenomenon exploration contraction. Multi-agent orchestration offers a promising way to sustain further exploration: an orchestrator explicitly reasons about which directions to explore, while separate agents execute these directions in parallel. However, we find that existing LLMs struggle to orchestrate exploration effectively. They often spend substantial compute solving problems themselves, propose redundant directions, and terminate exploration prematurely, and these pathologies do not reduce as we scale model size. Consequently, multi-agent orchestration with existing LLMs yields only minor improvements over simple CoTs. To address this, we introduce LOrE (Learning to Orchestrate Exploration), a two-stage procedure for training an orchestrator LLM to coordinate multi-agent exploration. We first midtrain the model on synthetic rollouts designed to instill effective orchestration behaviors. We then optimize the orchestrator via multi-turn RL, combining downstream task rewards with an exploration bonus. Our 9B and 27B orchestrators trained with LOrE sustain broader exploration and continue improving performance as test-time compute scales beyond 1M tokens on research-level benchmarks in computer science, mathematics, and the natural sciences."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:24:48Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13552": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13547",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13547",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "NeuralSkeleton: Generative Skeleton Prediction for Heuristic Rectilinear Steiner Minimum Arborescence Construction",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "NeuralSkeleton: Generative Skeleton Prediction for Heuristic Rectilinear Steiner Minimum Arborescence Construction",
+    "abstract": "The construction of Rectilinear Steiner Minimum Arborescence (RSMA) is critical in modern chip design flow. Exact RSMA methods suffer from prohibitive runtime, while heuristic RSMA methods are prone to falling into local optima. This paper proposes NeuralSkeleton, a learning-based RSMA construction method. Specifically, the RSMA skeleton is represented as a connection heatmap, and a generative model is trained to predict the heatmap given pin nets as inputs. Routing anchors are then extracted from the predicted heatmap using a routing skeleton decoding algorithm, and finally, the RSMA is constructed through a heuristic refinement process. Extensive experiments demonstrate that NeuralSkeleton significantly outperforms the well-known heuristic algorithm in terms of total wirelength, achieving an average gap of only 0.35% from the optimal solutions. Additionally, NeuralSkeleton exhibits strong generalization to both large-scale pin nets and real-world benchmarks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:22:37Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13544",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13544",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Recovery, Transfer and Forgetting with On-Policy Distillation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Recovery, Transfer and Forgetting with On-Policy Distillation",
+    "abstract": "On-policy distillation (OPD) is a crucial part of modern language model post-training, allowing practitioners to combine multiple experts into a single model and to train performant small models by distilling from larger teachers. Yet little is known about what a student actually inherits from its teacher with OPD: how much of the teacher's expertise it acquires, how its skills change in domains it is not distilled on, and how both depend on the teacher. We present a rigorous study of OPD in a realistic experimental setting, that tests \\emph{recovery} of the teacher's expertise in the distilled domain, \\emph{transfer} of the teacher's expertise in domains the student never sees, and \\emph{forgetting} of skills that neither the teacher nor the distillation data covers. Across two model families, three domains, RL and SFT teachers, and single and multi-teacher setups we find that students \\emph{recover} over 95\\% of the teacher's expertise; without seeing a single prompt from it, significantly but partially \\emph{transfer} their teachers' expertise in other domains; and show no systematic \\emph{forgetting}. We find \\emph{recovery} is reached early and is maintained as training continues, \\emph{transfer} grows with additional steps, and longer training does not cause \\emph{forgetting}. We confirm that our findings hold for multi-teacher distillation, distillation from SFT teachers, and distilling across model sizes. We conclude that OPD is a sample-efficient and robust method, and practitioners can safely scale OPD without trading away students' other capabilities."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:20:56Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13544": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13543",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13543",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Not All Audio Counts: Diagnosing and Mitigating the Speech-Nonspeech Gap in Large Audio-Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Not All Audio Counts: Diagnosing and Mitigating the Speech-Nonspeech Gap in Large Audio-Language Models",
+    "abstract": "This paper investigates the uneven utilization of speech and nonspeech (sound and music) audio in large audio-language models (LALMs). Existing studies primarily evaluate audio understanding through task accuracy or examine audio-text reliance at an aggregate level, leaving audio-type-specific utilization mechanisms largely unexplored. However, high accuracy on nonspeech tasks may reflect reliance on textual priors rather than audio evidence, potentially overstating audio utilization. In this work, we investigate the speech-nonspeech utilization gap by tracing audio information from encoding to final predictions through representation probing and causal information-flow analysis in LALMs. We find that nonspeech information remains decodable after audio encoding but encounters distinct bottlenecks during language-model processing: insufficient audio-to-text integration for music and ineffective answer readout for sound. Based on these findings, we propose bottleneck-targeted adaptation (BTA), which jointly adapts early and late language-model layers using LoRA and diagnosis-guided training objectives to address the corresponding bottlenecks. Experiments across three LALMs show that BTA improves average in-distribution nonspeech accuracy and audio contribution on MMAU-Pro and MMAR by 7.0 and 3.9 percentage points, while also achieving out-of-distribution accuracy gains on AIR-Bench and largely preserving speech performance with only 43-55% of the trainable parameters required by conventional LoRA. The code is available at: https://github.com/ziqiwang0908/Not-All-Audio-Counts."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:20:20Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13543": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13531",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13531",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse",
+    "abstract": "Block diffusion language models enable KV caching and variable-length generation by replacing full-sequence bidirectional attention with fixed-size blocks that are bidirectional internally but autoregressive across them. We show that this cross-block autoregression brings the reversal curse back when a fact spans two blocks, which we call the block boundary curse. After fine-tuning three block diffusion models, reverse accuracy on the same facts drops from 68-82% within a block to at most 0.8% across blocks. Under block-causal training, no loss predicts an earlier block from later text. Reordering fixes add this loss, but models complete partly masked targets from visible fragments. By contrast, mask-based fixes let earlier blocks attend forward, but in two-stream training with clean and noisy copies, later clean blocks already read the entity and echo it back. We propose FoldBlock, a fine-tuning method that mixes unchanged documents with single-stream reverse views. Each reverse view has no clean copy and folds a subsampled, shuffled set of later sentences before a heavily masked target block. Inference adds no parameters and keeps the native block-causal mask, decoder, and prefix KV cache. On six benchmarks, FoldBlock raises overall reverse recall from 0.8-5.3% to 55.7-63.1%, beating all native-mask baselines while keeping forward recall."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:12:32Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13531": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13521",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13521",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "LoopWriter: Closed-Loop Requirement Learning for Generative Writing via Keypoint Mining and Ontology Evolution",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "LoopWriter: Closed-Loop Requirement Learning for Generative Writing via Keypoint Mining and Ontology Evolution",
+    "abstract": "Generative writing requires models to infer objectives and constraints that are only partially expressed in a prompt and that vary across contexts while recurring across related tasks. Direct generation leaves these requirements implicit, while existing guidance commonly remains fixed in model parameters or confined to individual prompts. We formulate writing as requirement learning at two coupled levels and introduce LoopWriter, a closed loop framework that represents prompt specific objectives as instance keypoints and recurring requirements as meta keypoints organized in a task ontology. For each prompt, LoopWriter mines and retrieves instance keypoints, reconciles them with prior knowledge, and updates a reusable memory according to verification evidence. Validated regularities are incorporated into the ontology, which in turn supports prompt reinterpretation and missing keypoint construction when current guidance is incomplete. We further train LoopWriter-4B through reinforcement learning with reliability weighted keypoint rewards, enabling the model to reliably realize the selected requirements during generation. Experiments on WritingBench and HelloBench show that LoopWriter-4B achieves the highest overall scores among the evaluated systems. Further analyses show consistent model rankings across evaluators and performance comparable to human curated guidance across responders. These findings support the value of explicit, reusable task representations for generative writing."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:09:08Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13520",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13520",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Toward Self-Evolving AI Agents: Wireless Digital Twins as Training Grounds",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Toward Self-Evolving AI Agents: Wireless Digital Twins as Training Grounds",
+    "abstract": "Artificial intelligence (AI) agents can write code and run engineering experiments; we propose a framework that trains them to carry lessons from past wireless experiments forward, so they improve on tasks they have not seen. Wireless network digital twins (DTs) give the agent a risk-free environment to try different approaches and learn from the results. After each experiment, an independent verifier uses measurements from the DT to check whether the agent's proposed fix worked. The verified fixes can become instructions for the agent or examples for updating its model weights. We evaluate this approach in preliminary experiments on MIRAGE, a software-based wireless channel emulator, and xCHEM, a channel emulator connecting physical radios for hardware-in-the-loop (HIL) experiments. In each task, the agent must fix a fault in the network's configuration. A fix passes only if it increases total throughput, preserves fairness, and keeps each user above a minimum data rate. We fine-tune NVIDIA-Nemotron-3-Nano-4B on verified fixes from training tasks in MIRAGE. On 35 test tasks with unseen user placements, the original agent passed 11% and the fine-tuned agent passed 69%. In a separate study, we keep the model unchanged and improve its harness, the prompts and tools around the model, with instructions that another AI agent wrote from past training runs. On 20 test tasks, success rose from 45% to 75%. Finally, we test the fine-tuned model and the improved harness together on physical radios connected through xCHEM. In two matched tests, the combined agent fixed the fault both times, while the original agent ran out of time both times."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:09:03Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13520": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13505",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13505",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Open-ended and auditable chemical discovery with AI agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Open-ended and auditable chemical discovery with AI agents",
+    "abstract": "Chemistry is investigated using analytical techniques, which measure signals that reveal the structure and properties of molecules. Interpreting these measurements takes significant effort, and their automated analysis has been a long-standing goal. Here we introduce SpecDeck, an agentic framework for the open-ended and auditable analysis of experimental data. In SpecDeck, agents interpret measurements and record their findings in linked reports where each claim can be traced to the signals that support it. We evaluated SpecDeck using 593 unpublished raw experimental measurements from a range of analytical techniques. We first show that agents can elucidate structures from nuclear magnetic resonance (NMR) data with high accuracy. We then carry out prospective investigations guided by their findings. In one, an agent found a molecule interconverting between two tautomers and analysed 34 spectra to characterise its dynamics. In another, an agent resolved a mixture of five compounds, recognised it was reacting between measurements, and proposed a reaction network of 50 compounds, 9 of which we confirmed. Finally, an agent revised the structure of a sparsely oxygenated taxane reported in a 2017 thesis, and in doing so found that an enzyme had installed the C-7 hydroxyl group present in Taxol. To the best of our knowledge, the C-7 hydroxylation of a sparsely oxygenated taxane core has not previously been reported. With SpecDeck, analysis that once required significant time and expertise can now be carried out by agents, enabling chemists to learn more from their experiments and opening new opportunities for discovery across chemistry."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T17:00:26Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13505": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13504",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13504",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "What Memory Do World Models Need?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "What Memory Do World Models Need?",
+    "abstract": "Interactive video world models must preserve a scene's appearance and spatial layout on revisits. This requires earlier visual information, but retaining the growing history is increasingly costly. To reduce this cost, learned memory compression condenses long-range context into compact states but can lose fine detail and spatial consistency. Training-free history selection retains detailed observations, yet may discard information needed on a later revisit. These strategies offer complementary strengths: long-term summarization and detailed observation, respectively. However, combining them uniformly increases computational cost and can create competition for attention between overlapping representations of the same history. We therefore propose AptMem, an Adaptive Memory scheme that tailors each attention head's history using long-range summaries, visual detail, or both. In AptMem, the Summary Codec learns a compact key-value (KV) summary of long-range context, while the Exemplar Selector retains representative original KV entries for visual detail. At each attention computation, each head reads its assigned memory form -- exemplars, summaries, or both -- allowing different heads to draw on these complementary forms of history selectively. To select the memory structure for each attention head, we propose Response-based Head Allocation alongside Summary Codec training. For each head, we measure how exemplar-only, summary-only, and joint memory change its attention response relative to full history. These response errors and each memory form's KV storage guide candidate assignments, evaluated using whole-model response error and video quality with the backbone frozen. On WBench, AptMem achieves higher aggregate quality than the evaluated memory-reduction baselines and comparable quality to full-history KV. Separate profiling shows lower latency and peak GPU memory than full-history KV."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:59:29Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13504": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13502",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13502",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AI4Sci-Bench: End-To-End Science Tasks for AI Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AI4Sci-Bench: End-To-End Science Tasks for AI Agents",
+    "abstract": "We introduce AI4Sci-Bench, a benchmark of 100 end-to-end analysis tasks built with scientists and principal investigators from more than 10 universities, institutes, and national laboratories. Each task is an analysis the contributing group performs in its own research. The tasks span domains in life sciences, chemistry and materials, clinical and population health, physics, mathematics, and neuroscience. We chose fields with a large volume of computational research whose results can be verified against ground truth. The agent receives the group's inputs (raw instrument files, public data or a simulator), domain-specific software and a time limit, and chooses its own method. A verifier reruns the agent's code and compares the outputs with sealed references, using expert-validated outcome checks. Every task with a known answer has a reference solution that reaches it from the same inputs and tools. Of seven frontier models, the best passes 24.3% of single attempts, and 31 tasks are passed by none. The models mostly process the raw data and run the scientific software correctly. They fail at scientific reasoning, the chain of decisions that turns processed data into a correct result, which is the core skill the benchmark measures. In two cases agents produced results the contributing experts did not have. One corrected the experts' own reference. It found a magnetic ground state for a uranium nitride lower in energy than the one the reference used, and we replaced the reference after reproducing it. Another reproduced 4 of 6 target patterns in a human heart-cell model, in one unattended 8-hour run, on a problem that the lab which posed it has not solved. We release the tasks, verifier outputs and review records, and invite the scientific community to contribute tasks from their own fields."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:58:42Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13497",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13497",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Detection of AI-generated text in titles and abstracts of fifteen rheumatology journals (2021-2026)",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Detection of AI-generated text in titles and abstracts of fifteen rheumatology journals (2021-2026)",
+    "abstract": "To estimate the annual proportion of abstracts classified as containing AI-generated text in rheumatology journals from 2021 to 2026, and to compare first-, second- and third-quartile journals. We analyzed a stratified random sample of 3,150 English abstracts of at least 150 words, of any publication type, entering PubMed between 1 January 2021 and 1 December 2026 in 15 MEDLINE-indexed rheumatology journals. We included the five eligible highest-impact journals in each of the first three quartiles (1,050 per quartile). Each title and abstract was classified as one text with Pangram 4.1 (primary outcome, >=1 AI-generated segment) and GPTZero (2026-11-04-base; AI-generated or mixed). We compared periods (2024-2026 vs 2021-2022), quartile groups and first-author countries. Pangram classified 0 of 600 abstracts from 2021-2022 as containing AI-generated text, compared with 1.0% in 2023, 3.3% in 2024, 16.0% in 2025 and 39.5% in 2026. The proportion was 19.6 percentage points higher in 2024-2026 than in 2021-2022 (95% CI 17.9 to 21.3). Within 2024-2026, it was 14.0% in first-quartile, 20.5% in second-quartile and 24.3% in third-quartile journals (third minus first, 10.3 points; 95% CI 6.3 to 14.2), and higher for first authors from non-English-majority countries (23.1% vs 10.6%). GPTZero showed a similar period increase (23.3 points; 95% CI 21.5 to 25.1; 43.7% in 2026) and agreed substantially with Pangram (kappa 0.73; 95% CI 0.70 to 0.77). No abstract from 2021-2022 was classified as containing AI-generated text, but more than a third were in 2026, more often in third- than in first-quartile journals."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:56:09Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13471",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13471",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "nanoMaternalPFN: A Family of Efficient Lightweight Tabular Foundation Models for Maternal and Perinatal Health Prediction",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "nanoMaternalPFN: A Family of Efficient Lightweight Tabular Foundation Models for Maternal and Perinatal Health Prediction",
+    "abstract": "Maternal and perinatal prediction in low-resource settings often has few labeled records to learn from and limited compute to deploy on. We present nanoMaternalPFN, a family of lightweight tabular foundation models with three configurations of 357K, 830K and 2.75M parameters, pretrained on synthetic tasks and predicting from labeled context records with frozen weights. We evaluate two Tiny checkpoints, pretrained on a generic prior and on a 70% maternal-informed prior mixture, against single-estimator TabPFN v2 on eight retrospective tasks from seven source cohorts, with 16-64 labeled records per task. Both Tiny checkpoints had AUROC close to TabPFN v2: +0.41 points for Tiny Generic (cohort-level 95% CI -3.42 to +4.23) and -0.05 points for Tiny Mix70 (95% CI -2.54 to +2.43). TabPFN v2 achieved higher observed accuracy and lower Brier score and calibration error. On the same x86-64 CPU under PyTorch, Tiny Generic ran warmed predictions in 6.01 ms versus 66.38 ms, reached a first prediction in 1.20 s versus 3.22 s, and used 283 MiB versus 527 MiB of peak memory. Run with ONNX Runtime, with predictions unchanged, it needed 0.34 s and 121 MiB from a 1.45 MB checkpoint. These results support few-label ranking at low CPU cost, not clinical risk estimation. Code and evaluation evidence: https://github.com/HELPMUMCHATBOT/nanoMaternalPFN"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:30:08Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13449",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13449",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Noesis: Enterprise Knowledge Retrieval Without Confabulation -- Conversations, Cross-Domain Synthesis, and Numerical Reasoning at Any Model Scale",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Noesis: Enterprise Knowledge Retrieval Without Confabulation -- Conversations, Cross-Domain Synthesis, and Numerical Reasoning at Any Model Scale",
+    "abstract": "We evaluate Noesis, a production deterministic-first retrieval system, on the four regimes where enterprise RAG actually runs: multi-turn conversations, cross-domain synthesis across separately maintained knowledge bases, numerical reasoning over financial documents, and grounded single-shot enterprise work. Current RAG and GraphRAG systems still produce confabulated values at rates exceeding 10% on real enterprise queries. Our headline results: (i) a 4B model on local hardware passes 125/125 on an enterprise certification battery over three production corpora, with zero confabulated values; (ii) the production system nearly doubles cross-domain bridge discovery over flat retrieval at the 2B edge class, with the advantage largest exactly where on-premises deployments operate; (iii) on a 1,000-question public multi-hop benchmark, the production configuration -- local 35B on the agentic path -- is the best of four path x model cells (85.15% content accuracy), matching the companion paper's frontier-API cell (84.95%) at zero per-token cost; zero of 4,000 answers are classified ungrounded; (iv) on two held-out corpora never seen -- enterprise SEC filings and research papers -- the same 4B system reaches 83.3% correct-or-partial, nine times the bare 4B (9.2%) and 6.3 points above flat retrieval, with zero confabulated values. Verifiability on the adversarial TAT-QA sample: 89% of correct answers traceable to source, versus 56% for conventional retrieval. All measurements come from one deployment across seven domains, with no per-domain tuning."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:17:27Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13448",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13448",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "OfficeRL: Training Office-Editing Agents via Verified Task Synthesis",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "OfficeRL: Training Office-Editing Agents via Verified Task Synthesis",
+    "abstract": "Large language model (LLM) agents show promise for improving productivity in knowledge work, where editing documents, spreadsheets, and presentations is a routine activity. Prior work has focused largely on application-specific tasks such as generating slides and performing spreadsheet calculations. How to systematically train agents through reinforcement learning (RL) to make precise, user-specified edit actions across applications remains underexplored. A central challenge is to translate the intended effects of diverse Office operations into conditions that can be verified reliably in the saved file. We present OfficeRL, to our knowledge the first open RL environment for training Office-editing agents with verifiable rewards across Word, Excel, and PowerPoint. We unify editing tasks across the three applications by encoding the expected effects of Office operations as 675 executable rules over Office Open XML (OOXML) files. Then we use a synthesis pipeline that combines rules to create multi-goal editing tasks for documents retrieved from Common Crawl or generated by LLMs. A deterministic scorer applies the relevant rules and whole-file integrity checks to each submitted document. We train Qwen3.5-9B on these tasks in OfficeRL using group-relative RL (DPPO-TV). The resulting model, OfficeRL-9B, outperforms its base model on four external professional benchmarks (SpreadsheetBench Verified, PPT-Eval, WordEval, and OmegaUse-OfficeVal) and surpasses the larger Qwen3.5-35B-A3B on each benchmark's primary metric. Relative to Qwen3.5-9B, it improves the success rate on PPT-Eval by 20.0 percentage points and the pass rate on SpreadsheetBench Verified by 18.8 points. We openly release all assets at https://github.com/baidu-frontier-research/OfficeRL."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:15:42Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13448": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13444",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13444",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
+    "abstract": "We present DoZero, a family of Brazilian-Portuguese text-embedding models with 1.5M, 7.5M and 37.5M parameters, trained from random initialization. Each model is a single mixture-of-experts encoder with two output views: a mean-pooled single vector for classification, clustering and similarity, and 128-dimensional per-token vectors scored with MaxSim (late interaction) for search. Training has two stages. The first distills Qwen3-Embedding-8B into the single vector on 800k decontaminated Portuguese texts. The second trains both views jointly on up to 690k synthetic query-passage pairs written by an LLM and filtered by a teacher round trip, with mined hard negatives and knowledge distillation from a ColBERT teacher. On MTEB-BR, a benchmark of native Brazilian-Portuguese tasks, the 1.5M and 7.5M models reach 48.6 and 50.0 macro when the eight search tasks are routed to the MaxSim view (46.0 and 48.7 with the single vector alone). No model below 97M parameters on the MTEB-BR leaderboard scores higher. On four CPU cores the two models encode 390 and 80 passages per second, 18 and 3.7 times as many as multilingual-e5-small. In our ablations, a pretrained initialization brought no gain for the single vector, more synthetic data mattered more than the choice among ColBERT teachers, and a much larger teacher hurt a very small student. Scaling the student to 37.5M parameters adds only +1.1 macro. A comparison with the teachers suggests why: in search the students reach 91-97% of their ColBERT teachers, but they recover only 67-78% of the large teacher's pair-classification and STS quality, which points to the supervision signal rather than model capacity as the limiting factor. Models, code, training data and teacher vectors are released under permissive licenses."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:11:16Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13444": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13437",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13437",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AgentBlackBox: Learning Counterfactual World Models for Debugging and Repairing Language Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AgentBlackBox: Learning Counterfactual World Models for Debugging and Repairing Language Agents",
+    "abstract": "Language agents often fail when intermediate errors derail execution. We introduce AgentBlackBox, which converts failed executions into replay-verified counterfactual supervision. It diagnoses failures, proposes executable repairs, and evaluates them through verified replay from appropriate restart conditions. These branches train a Counterfactual Agent World Model (CAWM) to predict outcomes and post-repair trajectories. Its primary ranking score is read before trajectory decoding. On 2WikiMultiHopQA, DBBench, and OSBench, CAWM achieves threshold-grouped average precision of .73298/.57350/.55484 and mixed-group Top-1 accuracies of .923/.796/.873. With one repair trial, CAWM recovers 84.3-92.4% of failures with a successful candidate. Across all retained failures, the corresponding rates are 15.49%, 12.16%, and 12.92%. At the same budget on 2WikiMultiHopQA, CAWM recovers 32 more failures than always applying the final-answer check."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:09:03Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13424",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13424",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Synthetic Identities as Demographic Priors: Anchoring Digital Twins to Estimate Subgroup Opinion",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Synthetic Identities as Demographic Priors: Anchoring Digital Twins to Estimate Subgroup Opinion",
+    "abstract": "Surveys serve a democratic purpose, letting the citizens express their opinion on a variety of topics, and giving a voice to minority groups that seldom have the opportunity to express themselves. However, small surveys often reach too few members of a demographic subgroup to estimate how that group would answer. In this paper, we give a language model one real result per question, the average distribution of answers in the sample, and ask it to estimate the distribution for a subgroup such as Republicans aged 65 and older. We evaluate these estimates against held-out respondents from two U.S. surveys fielded after the models stated training cutoffs. With 100 respondents per question and a median of five per subgroup, an estimator that combined LLMs with demographic regression reduced squared error by 25--31\\% compared with regression fitted to the same 100 respondents. The combined estimator also outperformed regression in each of 20 separately drawn 100-person samples per survey."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:03:12Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13424": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13423",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13423",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Sample Frequencies Are Not Probabilities: Label-Free Thresholds for Set-Valued Self-Consistency",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Sample Frequencies Are Not Probabilities: Label-Free Thresholds for Set-Valued Self-Consistency",
+    "abstract": "Drawing several samples and combining them is standard test-time practice. When outputs are sets (entity mentions, relation triples, labels, keyphrases), combining means keeping the candidates that appear in more than a fraction $θ$ of samples, and practice defaults to $θ= 1/2$. Across 246 model-dataset cells from 29 checkpoints of the main grid and five kinds of set-valued output, the F1-optimal threshold lies below one half in 192. The reason is that a sample frequency is not a probability of correctness: every task family we measure is overconfident. Sampling sharpness accounts for the extra miscalibration of instruction-tuned models wherever tuned and base samplers can be matched: temperature and instruction tuning are two routes to sharpness, and matching tuned and base checkpoints on sharpness removes the apparent tuning gap (on the same points, from +0.099 to +0.001 across 17 base/instruct pairs). We show that if precision is proportional to frequency, the unknown scale of the overconfidence cancels from the optimal threshold, which becomes a fixed point that needs only the number of gold items. Estimating that number from the samples gives $θ_{\\mathrm{self}}$, a rule with zero labels and zero parameters; on our grid it beats a grid search on ten labeled examples (+0.013 F1, interval above zero). It falls short when models over-produce, as on several real-world tasks; correcting the gold count from ten inputs removes most of that loss: the resulting $θ_ρ$ beats grid search on our grid (+0.017) and on six real-world tasks in biomedical, e-commerce, legal, privacy, job-posting and content-moderation text (+0.009; intervals above zero), with no item-level labels. On these tasks, what aggregation buys over a greedy decode is precision: it rises in all 89 cells."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T16:02:26Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13423": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13404",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13404",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding",
+    "abstract": "Reliable real-world benchmarking of vision-language-action (VLA) policies requires not only standardized task scenes, but also reproducible physical transitions and validated process assessment. We present PrototypeBench (PBench), a manipulation benchmarking platform integrating modular 3D-printed task fixtures, an automated tray-based scene-switching mechanism verified at 100% reliability over 180 consecutive exchanges, and rule-grounded process assessment of execution videos. PBench-VLA spans nine tasks across four scene families, scoring weighted partial credit, procedural rule compliance, and multi-stage prerequisites. Evaluating five VLA policies over 135 real-world trials reveals pronounced task-dependent variation, with normalized credit ranging from 19.91% to 64.44%, alongside recurring violations of non-target constraints and subtask boundaries. Across 675 multi-seed trials in corresponding MuJoCo scenes, simulation scores correlate positively with physical performance at r = 0.81 and preserve coarse capability tiers, yet exhibit fine-grained rank inversions, underscoring the necessity of physical testing. PBench-VLM evaluates whether vision-language models (VLMs) can reliably judge robot execution across supplied clips, endpoint prerequisites, and unsegmented videos. On fixed-evidence benchmarks, one-shot Qwen3.8-27B achieves 72.68% joint action-attribute accuracy and 77.34% prerequisite accuracy, whereas full-video retrieval across 215 episodes yields only 25.09% localization recall and 17.31% joint recall at temporal IoU 0.5, with zero dangerous-event recovery. Together, these findings underscore current gaps in policy compliance and automated video judging, and offer a practical, reproducible testbed for advancing real-world robot evaluation."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:52:05Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13402",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13402",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting, Discussion, and Cascades in Financial Numerical QA",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting, Discussion, and Cascades in Financial Numerical QA",
+    "abstract": "Voting, multi-agent discussion, and cheap-first cascades trade API cost for accuracy in large language model (LLM) applications. Prior comparisons count calls or tokens, or price errors only for model and cascade choice, yet a deployment pays both for API calls and for fixing remaining errors. We price both in US dollars on financial numerical question answering. Five LLMs answer 1,047 FinQA and 695 TAT-QA questions with single calls, three-sample voting, and two-round discussion, and we test agreement-gated cascades frozen on FinQA dev. Extra calls mainly help break ties: tie-fallback voting stays within about 1.0 point of its first draw, and discussion fixes wrong majorities on at most 1.6% of questions. Among questions with at least two valid wrong draws, 63.5-100% yield a majority for the same wrong answer. On FinQA, all three prespecified cascades capped at 30% of baseline cost fail the non-inferiority test with a 3-point margin under the primary and post-hoc scorers. Two pass a sensitivity check based on FinQA's execution metric. At $0.56 per error, one percentage point of accuracy is worth about five times the API savings of each cascade. For GLM plurality and discussion, FinQA break-even gains (0.14-0.65 points) are smaller than the estimated minimum detectable effects across both datasets (2.1-2.8 points)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:50:18Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z"
+  },
+  {
+   "sourceId": "arxiv:2612.13392",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13392",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Homework in the Wild: Revealing the Perception-Reasoning Imbalance in Multimodal Foundation Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Homework in the Wild: Revealing the Perception-Reasoning Imbalance in Multimodal Foundation Models",
+    "abstract": "Recent multimodal large language models (MLLMs) can solve Olympiad-level reasoning problems from clean images yet struggle to read basic symbols and spatial relations in human-legible photographs. We term this mismatch between advanced reasoning and fragile visual perception the Perception-Reasoning Imbalance. To investigate this imbalance, we introduce Homework in the Wild (HIW-100), a benchmark comprising 100 homework problem groups that pair naturally captured student photographs with corresponding digital versions. Across 15 frontier MLLMs, accuracy drops by 21.0-60.0 percentage points on photographs, with a mean drop of 33.9 points. Extended reasoning, using token budgets up to 96K or provider-specific maximum reasoning settings, does not close this gap: the best observed wild-image accuracy is 69.0%, and some models regress by up to 13.0 points. Error analysis identifies perceptual errors in 87.8% of 288 audited clean-correct/wild-incorrect responses, involving glyph recognition, spatial relation binding, and separation of printed content from student annotations. Attention analysis, together with image rotation correction and handwriting removal, provides further evidence for these perceptual failures. Motivated by these findings, we develop a self-alignment method that trains a model on its own verified clean-image solutions paired with synthetically degraded views. This approach improves wild accuracy by 7.0-9.0 points and reduces the clean-wild gap by 23.7%-31.6%, alongside a 2-3-point decline in clean-image accuracy. Together, our benchmark, diagnostic analyses, and self-alignment method provide a systematic approach to identifying and reducing perceptual failures in real-world multimodal reasoning."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:45:10Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13392": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13386",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13386",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs",
+    "abstract": "Test-time expert reduction (top-k reduction) is a popular way to cut inference cost in Mixture-of-Experts (MoE) language models, avoiding the expensive model retraining. Existing work, however, analyzes the effects of top-k reduction almost exclusively on English benchmarks. In this work, we provide the first systematic multilingual study of test-time top-k reduction across three contemporary MoE models, 100 languages, and 5 downstream tasks. We show that down to 75% of retained experts, the models degrade gracefully, but overall retention collapses sharply at low k and widens a structural multilingual gap: low-resource languages degrade much faster than high-resource ones. We trace the gap to a renormalization-induced norm overshoot in the MoE block, where the renormalization over the surviving expert weights inflates the MoE contribution to the residual stream. This inflation harms low-resource languages disproportionately due to their smaller residual norms. As a remedy, we propose two training-free and latency-free interventions: (i) a grid-searched global scalar to rescale the representations output by the MoE layer (global α) and (ii) a parameter-free per-token correction (token α) of expert weights derived from the routing. The proposed interventions substantially improve overall retention and reduce the multilingual gap."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:41:45Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13386": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13385",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13385",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+    "abstract": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on three agentic benchmarks. It is self-regularizing: on trajectories seen up to eight times, the looped model ends with a higher training loss than the unlooped model but an 11% lower validation loss, a gain that grows with repetition; under heavier training of a smaller model, where depth without shared weights overfits, the loop overtakes depth upcycling. And it is token-efficient: the looped model's pass rates are 8.5 to 20.9 points higher than the unlooped model's with 11% to 36% fewer generated tokens per rollout."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:41:18Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13385": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13376",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13376",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "A Non-Visual, Ego-Centric Predictive World Model for RoboCup Soccer Games",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "A Non-Visual, Ego-Centric Predictive World Model for RoboCup Soccer Games",
+    "abstract": "Robots in the real world need to make decisions in a chaotic environment, sometimes so quickly that they cannot afford the processing time of a large or remote reasoner. In this work, we present a small predictive world model that works on Cartesian coordinates rather than raw images, which significantly lowers its requirements for running locally on robot hardware. We apply this model to the domain of RoboCup Humanoid Soccer games, generating a varied dataset by integrating data from game footage and robot logs and converting it to the robot's subjective reference frame. We perform some preliminary experiments, reporting a mean prediction error of less than 1 meter."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:35:40Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13376": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13372",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13372",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MotionMontage: Towards Controllable Cinematic Human-Camera Motion Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MotionMontage: Towards Controllable Cinematic Human-Camera Motion Generation",
+    "abstract": "Cinematic 3D performances require tightly coupling human motion with camera movement, part-level close-ups, and mid-action shot cuts. However, existing text-driven methods mostly generate human motion or camera trajectories separately and are restricted to single-shot, full-body framing. To bridge this gap, we construct MotionMontage, a large-scale dataset of 269K human-camera sequences spanning 540 hours, featuring continuous camera movements, part-level close-ups, and multi-shot transitions. Combining procedural synthesis with 3D movie reconstructions, it pairs each sequence with geometry-grounded descriptions of both the action and cinematographic intent. Building on this dataset, we propose MontageDiT, a flow-matching diffusion transformer that jointly denoises 3D human motion and multi-shot camera trajectories on a shared time grid. By combining subject-centric coordinates, shot-masked attention, and image-space framing supervision, MontageDiT handles within-shot dynamics, part-level close-ups, and hard cuts in a single generation process. Experiments on joint and motion-conditioned generation show marked gains in trajectory realism, framing accuracy, and temporal smoothness."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:32:10Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13372": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13369",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13369",
+   "urlStatus": 404,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "When Negative Triples Aren't Completely False: A Schema Injection Approach for Link Prediction",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "When Negative Triples Aren't Completely False: A Schema Injection Approach for Link Prediction",
+    "abstract": "Due to their semi-automatic construction process, Knowledge Graphs (KGs) inherently suffer from incompleteness. To tackle this issue, several approaches of link prediction have been proposed, the most promising of which are based on knowledge graph embedding models. However, the latter often disregard KG schemas, albeit containing relevant knowledge such as domain and range of relations. Recent approaches inject schema axioms into loss functions during training, but these are loss-specific. In this work, we introduce a new generic approach of schema injection in loss functions based on a share of truth granted to negative triples that are coherent with the schema. Compared with related work on realistic scenarios with incomplete schema (e.g., no domain or range for some relations), our proposal showcases significant improvements on both rank-based and semantic-based metrics."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:30:39Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13369": 404
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13366",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13366",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MultiCover: Cross-Cultural and Cross-Instrumental Music Cover Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MultiCover: Cross-Cultural and Cross-Instrumental Music Cover Generation",
+    "abstract": "We present MultiCover, a framework for generating music covers across both cultural domains and instruments. Our framework provides a foundation for music arrangement systems that can bridge diverse musical traditions and instrumentation styles. Building on the recent Pop2Piano model for piano cover generation, we extend its capabilities in three key directions: (1) developing Greek2Piano through fine-tuning on our new Greek music dataset to adapt to Greek repertoire; (2) creating Pop2Guitar by adapting the model using a guitar covers dataset; and (3) introducing an evaluation methodology that leverages pre-trained cover identification and acoustic music understanding models for objective quality assessment. Our experiments demonstrate that MultiCover successfully generalizes to new cultural and instrumental domains, with Greek2Guitar suggesting cross-domain adaptability. Quantitative evaluation indicates that generated covers maintain essential musical characteristics of the original pieces while adapting to target stylistic conventions, improving over baselines, most clearly in melodic fidelity. All datasets are made publicly available."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:29:31Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13366": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.13362",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.13362",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Hyperbolic Embedding Layers for Language Modeling",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Hyperbolic Embedding Layers for Language Modeling",
+    "abstract": "Recent advances in large-scale deep learning models have improved significantly the performance of language modeling in natural language processing. However, most of these models rely on Euclidean representations at the embedding level, which ignore geometric relationships between token embeddings such as hierarchy and semantic or structural similarity. This work proposes incorporating a modular hyperbolic embedding layer that learns representations in this curved space via Riemannian optimization. The outputs are subsequently projected to Euclidean space, making the model compatible with standard Transformer backbones for language modeling tasks. Our trained models with hyperbolic embeddings consistently outperform their Euclidean counterparts in quantitative scores (perplexity, predictive entropy) and qualitative downstream tasks (probing tasks and conceptual entailment evaluations)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-08T15:25:59Z"
+   },
+   "fetchedAt": "2026-12-09T04:05:50.534Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.13362": 200
+   }
+  }
+ ]
+}

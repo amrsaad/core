@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-09",
+ "records": [
+  {
+   "sourceId": "wiki:de:Schenkelhalsfraktur",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Schenkelhalsfraktur",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/09",
+    "status": 200
+   },
+   "title": "Schenkelhalsfraktur",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Schenkelhalsfraktur (SHF) oder der Schenkelhalsbruch, Kurzform für Oberschenkelhalsbruch oder Oberschenkelhalsfraktur, ist ein hüftgelenksnaher Knochenbruch (Fraktur) des Halses (Collum) vom Oberschenkelknochen (Femur). Diese Fraktur entsteht meist durch Sturz auf die Seite. Sie tritt besonders im hohen Lebensalter auf und ist dann, bedingt durch Osteoporose, häufiger bei Frauen als bei Männern."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-09T04:05:56.579Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Schenkelhalsfraktur": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Schweiz",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Schweiz",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/09",
+    "status": 200
+   },
+   "title": "Schweiz",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Schweiz, amtlich Schweizerische Eidgenossenschaft, ist ein föderalistischer, demokratischer Staat in Mitteleuropa. Er grenzt im Norden an Deutschland, im Osten an Österreich und Liechtenstein, im Süden an Italien und im Westen an Frankreich."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-09T04:05:56.579Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Schweiz": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Volksabstimmung über die Neugliederung Südwestdeutschlands 1951",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Volksabstimmung_%C3%BCber_die_Neugliederung_S%C3%BCdwestdeutschlands_1951",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/09",
+    "status": 200
+   },
+   "title": "Volksabstimmung über die Neugliederung Südwestdeutschlands 1951",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Volksabstimmung über die Neugliederung Südwestdeutschlands vom 9. Dezember 1951 war ein Referendum nach Artikel 118 des Grundgesetzes für die Bundesrepublik Deutschland."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-09T04:05:56.579Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Volksabstimmung_%C3%BCber_die_Neugliederung_S%C3%BCdwestdeutschlands_1951": 200
+   }
+  }
+ ]
+}
