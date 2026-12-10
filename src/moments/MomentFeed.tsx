@@ -2907,7 +2907,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx, form]);
 
-  const setForm = (f: Form) => {
+  const setForm = (f: Form, via: 'tap' | 'swipe' | 'key' = 'tap') => {
+    // Runde 74a: Herkunft des Wechsels ins Protokoll, rein diagnostisch (Tipp, Wisch oder Taste)
+    if (f !== form) diag.current.push(`ui: tab switch ${form} to ${f} via ${via}`);
     // Der Tipp auf den Reiter ist die Geste, die das Audio-Element für späteres play() ohne Geste freischaltet (Hintergrund, Sperrbildschirm)
     if (f === 'audio') audioDeck.unlock();
     update((s) => ({ ...s, settings: { ...s.settings, form: f } }));
@@ -3605,7 +3607,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     const f = tabAfterSwipe(FORMS, form, sw);
     if (f) {
       navigator.vibrate?.(10);
-      setForm(f);
+      setForm(f, 'swipe');
     }
     return true;
   };
@@ -3771,7 +3773,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (!d) return;
     if (a.startsWith('tab')) {
       const f = TAB_KEYS[Number(a.slice(3)) - 1];
-      if (f && f !== form) setForm(f);
+      if (f && f !== form) setForm(f, 'key');
       return;
     }
     if (a.startsWith('chip')) return noteCtl.current?.chip(Number(a.slice(4)) - 1);

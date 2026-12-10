@@ -3753,8 +3753,16 @@ export class AudioDeck {
     if (name === 'NotAllowedError' && this.el) {
       // Runde 37: Stand der Freischaltung beim Ablehnen (vor dem Löschen unten): beantwortet, ob ein "freigeschaltetes" Element trotzdem abgelehnt wird
       const all = this.all();
+      // Runde 74a: letzter Gestentyp, Alter der letzten aktivierenden Geste und userActivation, nur zur Diagnose (darf nie werfen)
+      let tail = '';
+      try {
+        const ua = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { userActivation?: { isActive?: boolean; hasBeenActive?: boolean } }).userActivation;
+        tail = ` lastGesture=${this.lastGesture || 'none'} actAge=${this.actAt ? Date.now() - this.actAt : 'n/a'} ua=${ua?.isActive ?? 'n/a'}/${ua?.hasBeenActive ?? 'n/a'}`;
+      } catch {
+        tail = '';
+      }
       this.diag(
-        `deck: refusal element ${this.idOf(this.el)} unlocked=${this.unlockedEls.has(this.el) ? 1 : 0} via=${this.unlockWho.get(this.el) ?? 'none'} unlockedAll=${all.filter((e) => this.unlockedEls.has(e)).length}/${all.length} probing=${this.probes.has(this.el) ? 1 : 0} sinceGesture=${this.gestAt ? Date.now() - this.gestAt : 'none'} ms hidden=${this.hidden() ? 1 : 0} why=${why}`,
+        `deck: refusal element ${this.idOf(this.el)} unlocked=${this.unlockedEls.has(this.el) ? 1 : 0} via=${this.unlockWho.get(this.el) ?? 'none'} unlockedAll=${all.filter((e) => this.unlockedEls.has(e)).length}/${all.length} probing=${this.probes.has(this.el) ? 1 : 0} sinceGesture=${this.gestAt ? Date.now() - this.gestAt : 'none'} ms hidden=${this.hidden() ? 1 : 0} why=${why}${tail}`,
       );
       this.snd = reduceSound(this.snd, 'refused', this.soundView(this.el));
       this.sink?.sound?.();

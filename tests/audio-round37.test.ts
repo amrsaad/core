@@ -403,7 +403,7 @@ describe('B: kein Tausch auf nicht freigeschaltetes Element (Runde 37)', () => {
     refuse.v = true;
     t.deck.load(ALL[1], t.sink, { play: true, muted: false });
     await adv(10);
-    expect(has(t, /^deck: refusal element b unlocked=1 via=\S+ unlockedAll=\d\/\d probing=0 sinceGesture=\d+ ms hidden=0 why=swap$/)).toBe(1);
+    expect(has(t, /^deck: refusal element b unlocked=1 via=\S+ unlockedAll=\d\/\d probing=0 sinceGesture=\d+ ms hidden=0 why=swap lastGesture=\S+ actAge=(\d+|n\/a) ua=\S+\/\S+$/)).toBe(1);
     expect(has(t, /^audio: needs tap b|deck play refused NotAllowedError \(swap\)/)).toBeGreaterThanOrEqual(1);
   });
 
