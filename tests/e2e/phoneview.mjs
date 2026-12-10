@@ -2056,7 +2056,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c[`${tag} quadratisches Bild: cover, nicht beschnitten`] = !!a.img && a.img.fit === 'cover' && a.img.dfit === 'cover' && Math.abs(a.img.nw / a.img.nh - 1) <= 0.02 && /^(50% 50%|center center|center)$/.test(a.img.pos);
       c[`${tag} Abrufregeln`] = !!a.img && a.img.alt === '' && !a.img.lazy && a.img.dec === 'async' && a.img.ref === 'no-referrer' && a.img.src === COVER && !!a.img.aw && !!a.img.hh && a.count === 1;
       c[`${tag} Untertitel in der Karte, unter dem Bild, ohne Überlappung`] = linesOk(a, true);
-      c[`${tag} Meta-Zeile: bei Untertiteln genau ein Bild (das 48-px-Quadrat), bei CC aus keines, Zeilenhöhe höchstens 60 px`] = (a.slot.where === 'head' ? a.small === 1 : a.small === 0) && a.row.h <= 60;
+      c[`${tag} Meta-Zeile: bei Untertiteln genau ein Bild (das 48-px-Quadrat), bei CC aus keines, Zeilenhöhe höchstens 64 px (48 plus Innenabstand)`] = (a.slot.where === 'head' ? a.small === 1 : a.small === 0) && a.row.h <= 64.5;
       // Der Hook wird wegen des Bildes nicht kleiner als ohne Bild (gleicher Text: Moment 61 gegen 41, siehe unten für die Stufen)
       r50[`${size.name} Hook mit Bild kurz`] = a.hook.step;
       await atLine('Zweite');
@@ -3258,8 +3258,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await showMoment(pg, idOf(40));
       await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.complete; }, undefined, 4000);
       await pg.waitForTimeout(500);
-      const one = await pg.evaluate(() => ({ n: document.querySelectorAll('[data-testid=ph-cover]').length + document.querySelectorAll('.ph-art').length - 1, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src'), inCard: !!document.querySelector('.ph-chiprow > .ph-art > [data-testid=ph-cover]'), https: /^https:/.test(document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') ?? '') }));
-      c['Titelbild ein Element in der Zeile mit Chip und Kanal (im Quadrat), aus dem Feld thumb, https'] = one.n === 1 && one.src === COVER && one.inCard && one.https;
+      const one = await pg.evaluate(() => ({ n: document.querySelectorAll('[data-testid=ph-cover]').length + document.querySelectorAll('.ph-art').length - 1, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src'), inCard: !!document.querySelector('.pa-meta > .ph-art > [data-testid=ph-cover]'), https: /^https:/.test(document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') ?? '') }));
+      c['Titelbild ein Element in der Meta-Zeile (im Quadrat), aus dem Feld thumb, https'] = one.n === 1 && one.src === COVER && one.inCard && one.https;
       r.notes['Titelbild Abrufe'] = { asked, one };
       await o.browser.close();
     }
@@ -3277,7 +3277,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.startOhneGesteWartet = await waitFor(pg, () => !!document.querySelector('[data-testid=tap-to-play]'), undefined, 4000);
       c.startOhneGesteKeinTon = await pg.evaluate(() => [...document.querySelectorAll('audio')].every((e) => e.paused));
       c.startPlayTasteZeigtPlay = (await pg.locator('[data-testid=ctl-play]').getAttribute('aria-label')) === 'Play';
-      c.startZeitleisteSteht = (await pg.locator('[data-testid=ph-time-now]').textContent()).trim() === '0:00';
+      c.startZeitleisteSteht = ((await pg.locator('[data-testid=ph-timeline]').getAttribute('aria-valuetext')) ?? '').startsWith('0:00') // Runde 75: die Zeit steht nur noch im Wert des Fortschrittsstrichs;
       // Die allererste Geste dieser Seite ist der Tipp auf die Play-Taste (nichts davor berührt)
       await pg.locator('[data-testid=ctl-play]').click();
       c.ersteGesteStartetTon = await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
@@ -3296,7 +3296,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       r.notes.ersteGeste = d.filter((x) => !/probe done/.test(x)).slice(-14);
       // Danach spielen Voriger, Nächster und Pause wie sonst, ohne weiteren Tipp
       const i0 = await idx(pg);
-      await pg.locator('[data-testid=ctl-next]').click();
+      await pg.locator('[data-testid=more]').click(); await pg.locator('[data-testid=sheet-next]').click(); // Runde 75: Nächster liegt im Blatt hinter den drei Punkten
       c.nachErsterGesteNaechster = await waitFor(pg, (i) => window.__core.idx() === i + 1 && window.__core.state() === 1, i0, 5000);
       c.nachErsterGesteKeinTippNoetig = !(await pg.evaluate(() => window.__core.diag())).slice(-30).some((x) => /needs tap|deck play refused/.test(x));
       c['Erste Geste keine Seitenfehler'] = o.errors.length === 0;
@@ -3334,7 +3334,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c[`ersteGeste ${mode} keine Seitenfehler`] = o.errors.length === 0;
       await o.browser.close();
     }
-    // Zweiter Fall: eine erste Geste auf Nächster (nicht auf Play) schaltet ebenfalls frei und der Ton läuft
+    // Zweiter Fall: Nächster (nicht Play), Runde 75 über das Blatt hinter den drei Punkten schaltet ebenfalls frei und der Ton läuft
     {
       const o = await open(type, SIZES[0], { init: IOS_RULE });
       const pg = o.pg;
@@ -3343,7 +3343,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await pg.reload();
       await waitFor(pg, () => !!window.__core?.moment()?.audio, undefined, 10000);
       await waitFor(pg, () => !!document.querySelector('[data-testid=tap-to-play]'), undefined, 4000);
-      await pg.locator('[data-testid=ctl-next]').click();
+      await pg.locator('[data-testid=more]').click(); await pg.locator('[data-testid=sheet-next]').click(); // Runde 75: Nächster liegt im Blatt hinter den drei Punkten
       c.ersteGesteNaechsterSpielt = await waitFor(pg, () => window.__core.idx() === 1 && window.__core.state() === 1, undefined, 6000);
       await o.browser.close();
     }
