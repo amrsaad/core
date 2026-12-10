@@ -23,6 +23,11 @@ class IosEl implements DeckEl {
   played = false;
   /** Nur Test: lehnt jedes play() ab (iOS verweigert trotz früherem Start) */
   refuse = false;
+  /** Nur Test: Ereignistypen, in denen play() grundsätzlich verweigert wird, auch wenn sie sonst aktivierend sind */
+  refuseOn = new Set<string>();
+  /** Nur Test: die Verweigerung kommt erst, wenn der Test sie auflöst (Promise bleibt offen, paused ist wie im Browser sofort false) */
+  defer: { rej: () => void } | null = null;
+  deferOn = '';
   /** play() auf einer Netzquelle (die stillen Proben der Freischaltung zählen nicht) */
   playCalls = 0;
   private tok = 0;
@@ -35,7 +40,22 @@ class IosEl implements DeckEl {
   }
   play() {
     if (this.src.startsWith('https://')) this.playCalls++;
-    if (this.refuse || (!this.played && !ACTIVATING.has(ev))) {
+    if (this.deferOn && ev === this.deferOn) {
+      this.deferOn = '';
+      this.paused = false;
+      return new Promise<void>((_, reject) => {
+        this.defer = {
+          rej: () => {
+            this.paused = true;
+            this.defer = null;
+            const e = new Error('not allowed');
+            e.name = 'NotAllowedError';
+            reject(e);
+          },
+        };
+      });
+    }
+    if (this.refuse || this.refuseOn.has(ev) || (!this.played && !ACTIVATING.has(ev))) {
       const e = new Error('not allowed');
       e.name = 'NotAllowedError';
       return Promise.reject(e);
@@ -290,5 +310,57 @@ describe('Runde 76: Wisch ohne früheren Start versucht kein play()', () => {
     t.deck.load(clip('c'), t.sink, { play: true, muted: false });
     await flush();
     expect(t.lines.find((l) => l.startsWith('deck: start ctx'))).toMatch(/via=tap /);
+  });
+});
+
+describe('Runde 76: Geräte, auf denen pointerup nicht gilt', () => {
+  it('(f) pointerup wird grundsätzlich verweigert, touchend gilt: der Start gelingt im touchend, genau ein angenommener play, Tippfläche weg, Freischaltung gesetzt', async () => {
+    const t = setup();
+    t.deck.unlock('swipe');
+    t.deck.load(clip('a'), t.sink, { play: true, muted: false });
+    await flush();
+    const a = active(t);
+    a.refuseOn.add('pointerup');
+    expect(netCalls(t)).toBe(0);
+    expect(t.refused).toEqual(['a:tap (start)']);
+    await fire(t, 'pointerdown');
+    expect(a.playCalls).toBe(0);
+    await fire(t, 'pointerup');
+    expect(a.playCalls).toBe(1);
+    expect(a.paused).toBe(true);
+    await fire(t, 'touchend');
+    expect(a.playCalls).toBe(2);
+    expect(a.paused).toBe(false);
+    expect(a.played).toBe(true);
+    await fire(t, 'click');
+    expect(a.playCalls).toBe(2);
+    expect(unlockedHas(t, a)).toBe(true);
+    // Die Tippfläche steht nicht mehr: der Wunsch ist erfüllt, keine offene Verweigerung
+    expect((t.deck as unknown as { needTapKey: string }).needTapKey).toBe('');
+  });
+
+  it('(g) touchend kommt, bevor die Ablehnung des pointerup-play aufgelöst ist: der click des Tipps startet', async () => {
+    const t = setup();
+    t.deck.unlock('swipe');
+    t.deck.load(clip('a'), t.sink, { play: true, muted: false });
+    await flush();
+    const a = active(t);
+    a.deferOn = 'pointerup';
+    await fire(t, 'pointerdown');
+    await fire(t, 'pointerup');
+    expect(a.playCalls).toBe(1);
+    expect(a.defer).not.toBeNull();
+    // touchend, Ablehnung noch offen
+    await fire(t, 'touchend');
+    const afterTouchend = a.playCalls;
+    t.lines.push(`# nach touchend: playCalls=${afterTouchend} paused=${a.paused}`);
+    // jetzt löst sich die Ablehnung auf, danach kommt der click
+    a.refuseOn.add('pointerup');
+    a.defer?.rej();
+    await flush();
+    await fire(t, 'click');
+    // Befund: wie viele Versuche und ob der Tipp im Ganzen gestartet hat
+    expect({ calls: a.playCalls, paused: a.paused, played: a.played }).toEqual({ calls: 2, paused: false, played: true });
+    expect(afterTouchend).toBe(1);
   });
 });

@@ -539,6 +539,21 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       }
     }
 
+    // Runde 76 (Auflage 3): Wisch mit der MAUS in den Audio-Reiter (Video nach Audio, kalte Sitzung) gilt wie bisher als Aktivierung: Ton startet ohne Tippfläche, das Protokoll meldet weiter "via swipe"
+    {
+      const o = await open(type, { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 });
+      const pg = o.pg;
+      await pg.mouse.move(300, 420); await pg.mouse.down();
+      for (let i = 1; i <= 8; i++) { await pg.mouse.move(300 - i * 30, 420); await pg.waitForTimeout(16); }
+      await pg.mouse.up();
+      c['76 Maus-Wisch: Audio-Reiter steht'] = await waitFor(pg, () => window.__core.moment()?.audio === true, undefined, 6000);
+      c['76 Maus-Wisch: Ton läuft ohne Tippfläche'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 6000) && !(await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]')));
+      const dm = await pg.evaluate(() => window.__core.diag());
+      c['76 Maus-Wisch: Protokoll meldet via swipe, start ctx via=swipe'] = dm.includes('ui: tab switch video to audio via swipe') && dm.some((l) => /^deck: start ctx via=tap gestSeen=1 /.test(l) || /^deck: start ctx via=swipe gestSeen=1 /.test(l));
+      c['76 Maus-Wisch: keine Verweigerung'] = !dm.some((l) => /deck play refused|waiting for tap/.test(l));
+      r.notes['76 Maus-Wisch'] = dm.filter((l) => /start ctx|tab switch|refused|waiting|play#/.test(l));
+      await o.browser.close();
+    }
     if (process.env.PV_ONLY === '76') throw new Error('PV_ONLY');
 
     // ---------- Runde 75: Audio-Reiter, Farbwelt, Leiste, Zeile, Menü ----------

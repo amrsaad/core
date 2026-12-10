@@ -2907,12 +2907,13 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx, form]);
 
-  const setForm = (f: Form, via: 'tap' | 'swipe' | 'key' = 'tap') => {
+  const setForm = (f: Form, via: 'tap' | 'swipe' | 'key' = 'tap', mouse = false) => {
     // Runde 74a: Herkunft des Wechsels ins Protokoll, rein diagnostisch (Tipp, Wisch oder Taste)
     if (f !== form) diag.current.push(`ui: tab switch ${form} to ${f} via ${via}`);
     // Der Tipp auf den Reiter ist die Geste, die das Audio-Element für späteres play() ohne Geste freischaltet (Hintergrund, Sperrbildschirm)
+    // Runde 76: mouse (Wisch mit der Maus): ein Mausdruck ist am Desktop eine Aktivierung, das Deck bekommt wie vor Runde 76 'click', das Protokoll meldet weiter via swipe.
     // Runde 76: ein Wisch ist auf iOS keine Aktivierung. Er gibt dem Deck keine vor ('swipe'): ohne früher angenommenen Start wartet es mit der Tippfläche, statt ein play() zu versuchen, das iOS ablehnen muss. Die Taste ist ein keydown (aktivierend).
-    if (f === 'audio') audioDeck.unlock(via === 'swipe' ? 'swipe' : via === 'key' ? 'keydown' : 'click');
+    if (f === 'audio') audioDeck.unlock(via === 'swipe' && !mouse ? 'swipe' : via === 'key' ? 'keydown' : 'click');
     update((s) => ({ ...s, settings: { ...s.settings, form: f } }));
   };
   // Text: Wischen wechselt erst am Textende (oben am Anfang zurück), sonst scrollt der Text
@@ -3524,7 +3525,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (r.moved) {
       stopMeter(false);
       // Waagerecht (Entscheidung 54, Brief 16): links nächster Reiter, rechts voriger. Das Blatt More kommt über die Leiste, nicht mehr per Wisch.
-      if (swipeTab(r.dx, r.dy)) return;
+      // Runde 76: nur ein Zeiger vom Typ mouse gilt als Aktivierung, Touch, Stift und unbekannt bleiben 'swipe'
+      if (swipeTab(r.dx, r.dy, e.pointerType === 'mouse')) return;
       const sw = swipeOf(r.dx, r.dy);
       if (sw === 'next') goTo(idxRef.current + 1);
       else if (sw === 'prev') goTo(idxRef.current - 1);
@@ -3604,14 +3606,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    * Ab 60 px und flacher als 30 Grad. Am Rand der Reihe passiert nichts. Der Wechsel läuft über setForm, also mit derselben Überblendung wie der Tipp oben.
    * Gibt true zurück, wenn der Wisch waagerecht war (auch am Rand), damit kein senkrechter Wisch daraus wird.
    */
-  const swipeTab = (dx: number, dy: number): boolean => {
+  const swipeTab = (dx: number, dy: number, mouse = false): boolean => {
     const sw = tabSwipe(dx, dy);
     if (!sw) return false;
     if (forYouRef.current || recallRef.current) return true;
     const f = tabAfterSwipe(FORMS, form, sw);
     if (f) {
       navigator.vibrate?.(10);
-      setForm(f, 'swipe');
+      setForm(f, 'swipe', mouse);
     }
     return true;
   };

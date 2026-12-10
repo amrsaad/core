@@ -4241,7 +4241,6 @@ export class AudioDeck {
     return !!this.el && this.clip?.key === key && !this.done;
   }
 
-  /** Ausschnitt laden und spielen (oder, wenn er schon im Element läuft, nur den Besitz übernehmen) */
   /** Runde 76: eine Zeile je Start mit dem Umfeld (Herkunft des Reiterwechsels, Aktivierung, Freischaltung), nur Diagnose, wirft nie */
   private startCtx() {
     try {
@@ -4256,6 +4255,7 @@ export class AudioDeck {
     }
   }
 
+  /** Ausschnitt laden und spielen (oder, wenn er schon im Element läuft, nur den Besitz übernehmen) */
   load(clip: DeckClip, sink: DeckSink, opts: { play: boolean; muted: boolean }) {
     const el = this.element;
     this.sink = sink;
@@ -4907,7 +4907,7 @@ export class AudioDeck {
     this.noteEnv();
     this.session();
     const now = Date.now();
-    // Runde 76: Das Loslassen des Wischs, der den Reiter gewechselt hat, kommt als pointerup und touchend NACH dem Wechsel an (der Audio-Reiter ist dann schon offen).
+    // Runde 76: Bei einem Wisch mit dem Zeiger (Video nach Audio) kommt das Loslassen als pointerup und touchend NACH dem Wechsel an (der Audio-Reiter ist dann schon offen). Beim Wisch aus dem Text-Reiter kommen beide davor, das Deck sieht sie dort nicht (ytApi deckGesture, nur im Audio-Reiter).
     // iOS zählt ein Loslassen nach einer Bewegung nicht als Aktivierung. Bis zum nächsten pointerdown oder keydown gelten diese Ereignisse darum nicht.
     if (type === 'swipe') {
       this.swipeGuardAt = now;
