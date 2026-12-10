@@ -185,6 +185,15 @@ const HOLD = { p: null };
 const E = (pg, id) => pg.locator(`[data-testid="${id}"]`);
 const has = async (pg, id) => (await E(pg, id).count()) > 0;
 const idx = (pg) => pg.evaluate(() => window.__core.idx());
+/** Runde 75: Untertitel im Audio-Reiter umschalten (Zeile Captions im Blatt hinter den drei Punkten, dann das Blatt schließen). Es gibt keine CC-Taste mehr. */
+const ccToggle = async (pg) => {
+  await pg.locator('[data-testid=more]').click();
+  await pg.locator('[data-testid=sheet-cc]').click();
+  await pg.waitForTimeout(150);
+  await pg.mouse.click(200, 30);
+  await pg.waitForFunction(() => !document.querySelector('[data-testid=note-sheet]'), undefined, { timeout: 3000 }).catch(() => {});
+  await pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await pg.waitForTimeout(250);
+};
 const st = (pg) => pg.evaluate(() => window.__core.state());
 
 /** Geräte: Breite, Höhe, Profil, Sicherheitsrand oben und unten (iPhone 14 und 15 Pro Max mit Dynamic Island und Home-Balken, iPhone SE ohne beides, nur die Statusleiste) */
@@ -325,7 +334,9 @@ const BOTTOM = () => {
   const solid = (c) => !!c && !/^rgba\(.*,\s*0\)$/.test(c) && c !== 'transparent';
   const colorAt = (x, y) => { for (let n = document.elementFromPoint(x, y); n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (solid(c)) return { c, html: n.outerHTML.slice(0, 160), tag: `${n.tagName}.${String(n.className).slice(0, 40)}${n.dataset?.testid ? '#' + n.dataset.testid : ''}` }; } return { c: null, tag: null }; };
   const bar = document.querySelector('[data-testid=ph-bar]');
-  const barC = bar ? getComputedStyle(bar).backgroundColor : null;
+  // Runde 75: im Audio-Reiter schwebt die Leiste, unter und neben ihr liegt die Farbwelt (Hintergrund des Feeds)
+  const feed = document.querySelector('.vfeed[data-form=audio][data-area]');
+  const barC = feed ? getComputedStyle(feed).backgroundColor : bar ? getComputedStyle(bar).backgroundColor : null;
   const a = colorAt(W / 2, H - 2), b = colorAt(8, H - 2), t = colorAt(W / 2, H - 20);
   return { barC, bottom: a, left: b, above: t, same: a.c === barC && b.c === barC };
 };
@@ -334,7 +345,7 @@ const CONTRAST = () => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   const parse = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(parseFloat); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
   const blend = (fg, bg) => [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3]), 1];
-  const backdrop = (el) => { const stack = []; for (let n = el; n; n = n.parentElement) { let c = parse(getComputedStyle(n).backgroundColor); if ((!c || c[3] === 0) && n.tagName === 'BUTTON' && n.closest('.ph-tabs')) c = parse(getComputedStyle(n, '::before').backgroundColor); if (c && c[3] > 0) { stack.push(c); if (c[3] >= 1) break; } } let b = [0, 0, 0, 1]; for (const c of stack.reverse()) b = blend(c, b); return b; };
+  const backdrop = (el) => { const stack = []; for (let n = el; n; n = n.parentElement) { let c = parse(getComputedStyle(n).backgroundColor); if ((!c || c[3] === 0) && n.tagName === 'BUTTON' && n.closest('.ph-tabs') && getComputedStyle(n, '::before').display !== 'none') c = parse(getComputedStyle(n, '::before').backgroundColor); if (c && c[3] > 0) { stack.push(c); if (c[3] >= 1) break; } } let b = [0, 0, 0, 1]; for (const c of stack.reverse()) b = blend(c, b); return b; };
   const bad = [];
   for (const el of document.querySelectorAll('.ph-head *, .ph-actions *, .ph-bar *, .ph-audio *, .ph-video *, .vtext *, .status')) {
     const r = el.getBoundingClientRect();
@@ -1982,8 +1993,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           out: lineInfo('ph-lyric-out'), cur: lineInfo('caption'), next: lineInfo('ph-lyric-next'), next2: lineInfo(`.ph-row[data-i='${curI + 2}']`), next3: lineInfo(`.ph-row[data-i='${curI + 3}']`), note: note ? R(note) : null, noteText: note?.textContent ?? null,
           slot: slot ? { ...R(slot), state: slot.dataset.state, where: slot.dataset.where, bg: scs.backgroundColor, vis: scs.display !== 'none' && slot.getBoundingClientRect().height > 0 } : null,
           count: document.querySelectorAll('[data-testid=ph-cover]').length, small: document.querySelectorAll('.ph-chiprow img, .ph-cover, .ph-chiprow [data-cover]').length,
-          hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-actions]')), row: R(q('.ph-chiprow')), src: R(q('[data-testid=source]')), chips: R(q('[data-testid=speaker-line]')), iw: innerWidth, ih: innerHeight, contentBox: R(q('[data-testid=ph-audio]')),
-          cc: q('[data-testid=cc]')?.getAttribute('aria-pressed') ?? null,
+          hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-actions]') ?? q('[data-testid=ph-bar]')), row: R(q('.pa-meta')), src: R(q('[data-testid=source]')), chips: R(q('[data-testid=speaker-line]')), iw: innerWidth, ih: innerHeight, contentBox: R(q('[data-testid=ph-audio]')),
+          cc: null /* Runde 75: kein CC-Knopf mehr */,
         };
       });
       const loaded = async () => { const ok = await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.complete && i.naturalWidth > 0 && i.dataset.ready === 'yes' && parseFloat(getComputedStyle(i).opacity) >= 0.99; }, undefined, 4000); return ok; };
@@ -2067,14 +2078,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       if (size.name === '390x844') await pg.screenshot({ path: `${out}/${name}-390-audio-cover.png` });
       if (size.name === '375x667') await pg.screenshot({ path: `${out}/${name}-375-audio-cover.png` });
       // CC aus: das Bild steht als größtmögliches Quadrat mittig in der Karte
-      await pg.locator('[data-testid=cc]').click();
+      await ccToggle(pg);
       await waitFor(pg, () => document.querySelector('[data-testid=ph-lyrics]').dataset.art === 'fill', undefined, 3000);
       const f = await info();
       r.notes[`${tag} cc aus`] = f;
       const side = Math.min(f.content.r - f.content.l, f.content.b - f.content.t);
       c[`${tag} CC aus: Quadrat, mittig, so groß wie möglich, ganz sichtbar, kein Hinweistext`] = !!f.img && f.img.vis && f.art === 'fill' && Math.abs(f.img.w - f.img.h) <= 1 && Math.abs(f.img.w - side) <= 1.5 && Math.abs((f.img.l + f.img.r) / 2 - (f.cardInner.l + f.cardInner.r) / 2) <= 1 && Math.abs((f.img.t + f.img.b) / 2 - (f.cardInner.t + f.cardInner.b) / 2) <= 1 && f.img.l >= f.cardInner.l && f.img.r <= f.cardInner.r && f.img.t >= f.cardInner.t && f.img.b <= f.cardInner.b && !f.note && !f.cur && f.count === 1 && f.cc === 'false' && f.img.fit === 'cover';
       if (size.name === '390x844' || size.name === GER.name) await pg.screenshot({ path: `${out}/${name}-${size.name === GER.name ? 'geraet' : '390'}-audio-cc-aus.png` });
-      await pg.locator('[data-testid=cc]').click();
+      await ccToggle(pg);
       await waitFor(pg, () => document.querySelector('[data-testid=ph-lyrics]').dataset.art === 'top', undefined, 3000);
       c[`${tag} CC wieder an: Bild oben, Untertitel zurück`] = linesOk(await info(), true);
       // Wechsel von einem Moment mit Bild zu einem ohne Bild (Moment 44): kein altes Bild bleibt stehen
@@ -2263,7 +2274,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await showMoment(ps, idOf(58)); await ps.evaluate(async () => { await document.fonts.ready; }); await waitFor(ps, () => document.querySelector('[data-testid=caption]')?.textContent.startsWith('هذا سطر تجريبي ثان') && !!document.querySelector('[data-testid=ph-lyric-next]'), undefined, 9000); await ps.waitForTimeout(300);
         await ps.screenshot({ path: `${out}/${name}-geraet-audio-arabisch.png` });
         await showMoment(ps, idOf(40));
-        await ps.locator('[data-testid=cc]').click(); await waitFor(ps, () => document.querySelector('[data-testid=ph-lyrics]').dataset.art === 'fill', undefined, 3000);
+        await ccToggle(ps); await waitFor(ps, () => document.querySelector('[data-testid=ph-lyrics]').dataset.art === 'fill', undefined, 3000);
         await ps.screenshot({ path: `${out}/${name}-geraet-audio-cc-aus.png` });
         await gotoTab(ps, 'text'); await showMoment(ps, idOf(56)); await ps.waitForTimeout(300);
         await ps.screenshot({ path: `${out}/${name}-geraet-text.png` });
