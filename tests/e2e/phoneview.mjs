@@ -2582,11 +2582,12 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c['Gerät Feed endet am Fenster (0 bis 793)'] = !!A.feed && Math.abs(A.feed.t) <= 0.5 && Math.abs(A.feed.b - A.ih) <= 0.5 && Math.abs(A.feed.w - 393) <= 0.5;
       c['Gerät kurzes Fenster: schwebende Leiste endet 16 px über innerHeight (Runde 75, keine Aktionsreihe mehr)'] = !!A.bar && Math.abs(A.bar.b - (A.ih - 16)) <= 0.5 && !A.actions;
       c['Gerät kurzes Fenster: alle Tasten ganz im Fenster, keine angeschnitten'] = A.btns.length >= 5 && A.btns.every((x) => x.b <= A.ih + 0.01 && x.t >= 0 && x.l >= 0 && x.r <= 393.01 && x.b - x.t >= 43.5);
-      c['Gerät kurzes Fenster: Abstand der Tasten zur Unterkante gleich s-4 (16 px)'] = A.phPb === '16px' && Math.abs(A.ih - Math.max(...A.btns.filter((x) => A.bar && x.t >= A.bar.t).map((x) => x.b)) - 16) <= 0.5;
+      // Runde 75: die Tasten enden 12 px über dem Leistenrand (Leiste 68 px, Tasten von 4 bis 56 px), gemessen wird darum die Unterkante der Leiste
+      c['Gerät kurzes Fenster: Abstand der Leiste zur Unterkante gleich s-4 (16 px)'] = A.phPb === '16px' && Math.abs(A.ih - A.bar.b - 16) <= 0.5;
       c['Gerät kurzes Fenster: Leiste 18 px tiefer, Karte 18 px höher als mit Home-Rand, aber 53 px niedriger durch die Kopfleiste bei 112 (Gegenprobe B, Runde 58b)'] = !!A.lyrics && !!B.lyrics && Math.abs(A.lyrics.h - B.lyrics.h - (18 - 53)) <= 1 && Math.abs((A.bar.b - B.bar.b) - 18) <= 0.5;
       c['Gerät html-Hintergrund gleich der Farbe der Leiste (der Streifen darunter wirkt wie ihre Fortsetzung)'] = /^rgb\(/.test(A.htmlBg) && A.htmlBg === A.barBg;
-      c['Gerät Gegenprobe ohne Standalone: Leiste schwebt 34 px über 793, Home-Rand 34 bleibt'] = !!B.bar && Math.abs(B.bar.b - (793 - 34)) <= 0.5 && B.phPb === '34px' && Math.abs(B.ih - Math.max(...B.btns.filter((x) => x.t >= B.bar.t).map((x) => x.b)) - 34) <= 0.5;
-      c['Gerät normales Standalone-Profil 393x852: Leiste endet bei 852 minus 34, Tasten oberhalb davon'] = !!C.bar && Math.abs(C.bar.b - (852 - 34)) <= 0.5 && C.phPb === '34px' && Math.abs(852 - Math.max(...C.btns.filter((x) => x.t >= C.bar.t).map((x) => x.b)) - 34) <= 0.5 && C.btns.length >= 5 && C.btns.filter((x) => x.t >= C.bar.t).every((x) => x.b <= 852 - 34 + 0.5);
+      c['Gerät Gegenprobe ohne Standalone: Leiste schwebt 34 px über 793, Home-Rand 34 bleibt'] = !!B.bar && Math.abs(B.bar.b - (793 - 34)) <= 0.5 && B.phPb === '34px' && Math.abs(B.ih - B.bar.b - 34) <= 0.5;
+      c['Gerät normales Standalone-Profil 393x852: Leiste endet bei 852 minus 34, Tasten oberhalb davon'] = !!C.bar && Math.abs(C.bar.b - (852 - 34)) <= 0.5 && C.phPb === '34px' && Math.abs(852 - C.bar.b - 34) <= 0.5 && C.btns.length >= 5 && C.btns.filter((x) => x.t >= C.bar.t).every((x) => x.b <= 852 - 34 + 0.5);
       c['Gerät html min-height-Regel für die Standalone-App im Stylesheet (WebKit 301108)'] = A.minRule === true;
       c['Gerät kein Seitenscroll durch die Überhöhe'] = A.scrollY <= A.ih + 1;
       const vpA = A.vp[0] ?? '';
