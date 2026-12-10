@@ -212,7 +212,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c[`${T}: ganz im Fenster`] = a.slotVis && a.slot.l >= 0 && a.slot.t >= 0 && a.slot.r <= a.iw && a.slot.b <= a.ih;
       c[`${T}: keine Überschneidung mit den Untertitelzeilen und der Karte`] = a.slotVis && a.rows.every((r) => !hit(a.slot, r)) && !hit(a.slot, a.card);
       c[`${T}: echte Sichtbarkeit (Deckkraft der Ahnen 1, kein Beschnitt)`] = a.chain >= 0.99 && !a.clipped;
-      if (n === 200 || n === 205) c[`${T}: langer Kanalname wird gekürzt (Auslassung), das Quadrat bleibt frei`] = a.speakerTrunc && a.speaker.r <= a.slot.l + 0.5;
+// Runde 75: der Kanalname steht rechts neben dem Quadrat (Text-Spalte) und endet vor dem Quellsymbol. Er wird nur gekürzt, wenn er nicht passt (bei 393 passt er).
+      if (n === 200 || n === 205) c[`${T}: langer Kanalname bleibt neben dem Quadrat und vor dem Quellsymbol (Auslassung nur wenn nötig)`] = a.speaker.l >= a.slot.r - 0.5 && a.speaker.r <= a.src.l + 0.5 && (size.width > 380 || a.speakerTrunc);
       if (big) c[`${T}: Titel höchstens zwei Zeilen (Auslassung), ${Math.min(2, wantLines)} Zeilen`] = a.hookLines === Math.min(2, wantLines);
       c[`${T}: Untertitel an, die Karte hat ihre Fläche (Zeilen da, oberster Rand der Karte frei)`] = a.rows.length >= 2 && a.card.h > 80;
       if (big) c[`${T}: mindestens 2 Untertitelzeilen sichtbar`] = a.rows.reduce((s, r) => s + Math.max(0, r.vis), 0) >= 2 * a.lineH - 1;
