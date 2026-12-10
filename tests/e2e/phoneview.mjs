@@ -509,8 +509,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} (b) aktuelle Zeile mindestens 30 px, Space Grotesk`] = a.curSize >= 30 && /Space Grotesk/.test(a.curFont ?? '');
           c[`${T} (c) genau eine Leiste mit fünf Tasten, keine alten Reihen`] = a.bars === 1 && a.keys.length === 5 && a.oldRows === 0 && a.keys.map((k) => k.id).join() === 'like,save,ctl-play,share,more' && a.keys.every((k) => !!k.label);
           c[`${T} (c) jede Taste mindestens 44x44, im Fenster, über der unteren sicheren Zone`] = a.keys.every((k) => k.w >= 44 && k.h >= 44 && k.l >= 0 && k.r <= a.W && k.t >= 0 && k.b <= a.H - a.safeB + 0.5);
-          c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 60, Play 52 px rund`] = !!a.barR && Math.abs(a.barR.w - (a.W - 48)) <= 0.5 && Math.abs(a.barR.h - 60) <= 0.5 && a.keys.some((k) => k.id === 'ctl-play' && Math.abs(k.w - 52) <= 0.5 && Math.abs(k.h - 52) <= 0.5);
-          c[`${T} Fortschritt: Spur und Füllung liegen ganz in der Leiste (3 px, 30 px eingerückt), nichts am unteren Bildschirmrand`] = !!a.line && !!a.barR && Math.abs(a.line.h - 3) <= 0.5 && Math.abs(a.line.l - (a.barR.l + 30)) <= 0.5 && Math.abs(a.line.r - (a.barR.r - 30)) <= 0.5 && a.line.t >= a.barR.t && a.line.b <= a.barR.b + 0.5 && a.line.b <= a.H - Math.max(16, a.safeB) + 0.5 && a.fillW !== null && a.fillW <= a.line.w + 0.5;
+          c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 68, Play 52 px rund`] = !!a.barR && Math.abs(a.barR.w - (a.W - 48)) <= 0.5 && Math.abs(a.barR.h - 68) <= 0.5 && a.keys.some((k) => k.id === 'ctl-play' && Math.abs(k.w - 52) <= 0.5 && Math.abs(k.h - 52) <= 0.5);
+          c[`${T} Fortschritt: Spur und Füllung liegen ganz in der Leiste (3 px, 34 px eingerückt), nichts am unteren Bildschirmrand`] = !!a.line && !!a.barR && Math.abs(a.line.h - 3) <= 0.5 && Math.abs(a.line.l - (a.barR.l + 34)) <= 0.5 && Math.abs(a.line.r - (a.barR.r - 34)) <= 0.5 && a.line.t >= a.barR.t && a.line.b <= a.barR.b + 0.5 && a.line.b <= a.H - Math.max(16, a.safeB) + 0.5 && a.fillW !== null && a.fillW <= a.line.w + 0.5;
+          {
+            const pk = a.keys.find((k) => k.id === 'ctl-play');
+            const gapY = pk && a.line ? a.line.t - pk.b : null;
+            r.notes[`${T} Kreis und Linie`] = { kreis: pk ? { t: pk.t - a.barR.t, b: pk.b - a.barR.t } : null, linie: a.line ? { t: a.line.t - a.barR.t, b: a.line.b - a.barR.t } : null, gapY };
+            c[`${T} Leiste: Kreis von 4 bis 56 px, Linie von 59 bis 62 px von oben, Kreis und Linie schneiden sich nicht (Abstand mindestens 2 px)`] = !!pk && !!a.line && Math.abs(pk.t - a.barR.t - 4) <= 0.5 && Math.abs(pk.b - a.barR.t - 56) <= 0.5 && Math.abs(a.line.t - a.barR.t - 59) <= 0.5 && Math.abs(a.line.b - a.barR.t - 62) <= 0.5 && gapY >= 2;
+            c[`${T} Leiste: alle Tasten mindestens 44x44, Linie vollständig in der Leiste`] = a.keys.every((k) => k.w >= 44 - 0.5 && k.h >= 44 - 0.5) && a.line.l >= a.barR.l && a.line.r <= a.barR.r && a.line.t >= a.barR.t && a.line.b <= a.barR.b;
+          }
           c[`${T} (d) keine sichtbare border in der Audio-Ansicht`] = a.borders.length === 0;
           if (a.borders.length) r.notes[`${T} (d) keine sichtbare border in der Audio-Ansicht`] = a.borders.slice(0, 6);
           c[`${T} (e) Kopf, Meta-Zeile, Zeilenbereich und Leiste überlappen nicht, die aktuelle Zeile liegt im Zeilenbereich`] = a.overlaps.length === 0 && a.curInLyr;
@@ -675,10 +682,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const act = rows.filter((x) => !x.dis);
           return { n: rows.length, min: act.length ? Math.min(...act.map((x) => x.r)) : null, worst: act.sort((p, q) => p.r - q.r).slice(0, 3) };
         };
-        // Farbwelt weg in Settings und Saved, zurück im Feed
+        // Runde 75: Farbwelt weg in Settings und Saved, zurück im Feed
         {
           const T = 'R75 Auflagen 393x852';
-          // Vergleichswert: Settings und Saved, ohne dass je ein Audio-Moment gezeigt wurde
+          // Runde 75: Vergleichswert: Settings und Saved, ohne dass je ein Audio-Moment gezeigt wurde
           const oRef = await open(type, S, {}); const pr = oRef.pg;
           await E(pr, 'today').click(); await waitFor(pr, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pr.waitForTimeout(900);
           const refS = await pr.evaluate(SNAP);
@@ -703,7 +710,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.locator('nav [aria-label=Feed]').click(); await waitFor(pg, () => document.querySelector('.vfeed')?.dataset.area === 'body', undefined, 4000); await pg.waitForTimeout(900);
           const f1 = await pg.evaluate(SNAP);
           c[`${T} zurück im Feed: Farbwelt kehrt zurück (html, body, #root, Band, theme-color)`] = [f1.html, f1.body, f1.root, f1.band].every((x) => x === 'rgb(6, 52, 43)') && f1.theme === f0.theme && f1.coreBase === base;
-          // Abrufkarte offen, dann Text-Reiter: theme-color ist der Ausgangswert, weder Farbwelt noch Schwarz der Karte
+          // Runde 75: Abrufkarte offen, dann Text-Reiter: theme-color ist der Ausgangswert, weder Farbwelt noch Schwarz der Karte
           await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000); await pg.waitForTimeout(700);
           const rc = await pg.evaluate(SNAP);
           c[`${T} Abrufkarte: theme-color ist das Schwarz der Karte, Ausgangswert bleibt gemerkt`] = rc.theme === '#0B0B0D' && rc.coreBase === base;
@@ -714,7 +721,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();
         }
-        // Blatt mit Bestätigung: Höhe gleich, Voriger und Nächster gesperrt; Leiste: fünf Tasten gleich verteilt, Linie 6 px über der Innenkante
+        // Runde 75: Blatt mit Bestätigung: Höhe gleich, Voriger und Nächster gesperrt; Leiste: fünf Tasten gleich verteilt, Linie 6 px über der Innenkante
         {
           const T = 'R75 Auflagen 393x852 Blatt';
           const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
@@ -748,7 +755,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();
         }
-        // Abrufkarte: linke Kante von Beschriftung und Antwortfeldern gleich der Kante von "Video" in der Kopfzeile
+        // Runde 75: Abrufkarte: linke Kante von Beschriftung und Antwortfeldern gleich der Kante von "Video" in der Kopfzeile
         {
           const T = 'R75 Auflagen 393x852 Abrufkarte Kanten';
           const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
@@ -770,7 +777,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.screenshot({ path: `${out}/${name}-r75-auflagen-abrufkarte.png` });
           await o.browser.close();
         }
-        // Weitere Flächen aus dem Audio-Reiter (Überschreibung von --stage und --ink in der Farbwelt)
+        // Runde 75: Weitere Flächen aus dem Audio-Reiter (Überschreibung von --stage und --ink in der Farbwelt)
         {
           const T = 'R75 Auflagen 393x852 Flächen';
           const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
@@ -792,7 +799,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();
         }
-        // Für-dich-Karte
+        // Runde 75: Für-dich-Karte
         {
           const T = 'R75 Auflagen 393x852 Für dich';
           const o = await open(type, S, { pool: POOL_FY, tab: 'audio' }); const pg = o.pg;
@@ -807,7 +814,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.screenshot({ path: `${out}/${name}-r75-auflagen-fuer-dich.png` });
           await o.browser.close();
         }
-        // Endseite
+        // Runde 75: Endseite
         {
           const T = 'R75 Auflagen 393x852 Endseite';
           const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
@@ -826,16 +833,84 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.screenshot({ path: `${out}/${name}-r75-auflagen-endseite.png` });
           await o.browser.close();
         }
-        // Unterkante der Zeilenfläche: Foto mit sehr langen Zeilen, die nächste Zeile darf keine Reste der Oberkanten zeigen
+        // Runde 75: Leiste bei rund 50 Prozent in allen drei Bereichen: die Linie liegt frei unter dem Kreis
         {
-          const o = await open(type, S, { pool: POOL_G, tab: 'audio' }); const pg = o.pg;
-          await showMoment(pg, idOf(59)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(900);
-          const b = await pg.evaluate(() => { const e = document.querySelector('.ph-lyr-body').getBoundingClientRect(); return { b: e.bottom, mask: getComputedStyle(document.querySelector('.ph-lyr-body.ph-list')).webkitMaskImage || getComputedStyle(document.querySelector('.ph-lyr-body.ph-list')).maskImage }; });
-          r.notes['R75 Auflagen Unterkante Zeilen'] = b;
-          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-zeilen-unterkante.png`, clip: { x: 0, y: Math.max(0, b.b - 220), width: 393, height: 260 } });
+          const T = 'R75 Auflagen 2 393x852 Leiste 50 Prozent';
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          for (const [id, area] of [[130, 'body'], [131, 'beat'], [132, 'brain']]) {
+            await showMoment(pg, idOf(id)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000);
+            const seeked = await pg.evaluate(() => { const tl = document.querySelector('[data-testid=ph-timeline]'); const len = +tl.getAttribute('aria-valuemax'); const now = +tl.getAttribute('aria-valuenow'); for (const a of document.querySelectorAll('audio')) if (!a.paused) { a.currentTime += 0.5 * len - now; return true; } return false; });
+            await pg.waitForTimeout(800);
+            const m = await pg.evaluate(() => { const R = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; }; const tl = document.querySelector('[data-testid=ph-timeline]'); const bar = R(document.querySelector('[data-testid=ph-bar]')); const play = R(document.querySelector('[data-testid=ctl-play]')); const line = R(tl); const f = R(document.querySelector('[data-testid=ph-fill]')); return { frac: +tl.getAttribute('aria-valuenow') / +tl.getAttribute('aria-valuemax'), fill: f.w / line.w, bar, play, line, gap: line.t - play.b }; });
+            r.notes[`${T} ${area}`] = { seeked, ...m };
+            c[`${T} ${area}: Linie bei rund 50 Prozent, Kreis und Linie schneiden sich nicht (Abstand mindestens 2 px)`] = seeked && m.frac > 0.4 && m.frac < 0.6 && Math.abs(m.fill - m.frac) <= 0.02 && m.gap >= 2;
+            await pg.screenshot({ path: `${out}/${name}-r75-auflagen2-leiste50-${area}.png`, clip: { x: 0, y: m.bar.t - 24, width: 393, height: m.bar.h + 48 } });
+          }
           await o.browser.close();
         }
-        // Untertitel aus bei 375x667: großes Bild und Titel an derselben linken Kante
+        // Runde 75: Unterkante der Zeilen, beide Größen, lateinisch und arabisch: Maske 72 px voll, bis 32 px auslaufend, letzte 32 px durchsichtig
+        for (const sz of [S, SIZES[1]]) for (const [lang, id] of [['lat', 59], ['ar', 58]]) {
+          const T = `R75 Auflagen 2 ${sz.name} Unterkante ${lang}`;
+          const o = await open(type, sz, { pool: POOL_G, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(id)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(300);
+          const samples = [];
+          let shot = false;
+          for (let n = 0; n < 34; n++) {
+            const m = await pg.evaluate(() => {
+              const body = document.querySelector('.ph-lyr-body.ph-list'); const bb = body.getBoundingClientRect(); const cs = getComputedStyle(body);
+              const mk = cs.webkitMaskImage && cs.webkitMaskImage !== 'none' ? cs.webkitMaskImage : cs.maskImage;
+              const px = [...(mk.match(/100% - (\d+)px/g) ?? [])].map((x) => +x.match(/(\d+)px/)[1]);
+              const busy = document.getAnimations().filter((x) => x.effect?.target?.closest?.('.ph-row, .ph-col')).length;
+              const rows = [...document.querySelectorAll('.ph-row')].map((e) => { const b = e.getBoundingClientRect(); return { role: e.dataset.role, t: b.top - bb.top, b: b.bottom - bb.top, h: b.height }; });
+              return { H: bb.height, mk, px, busy, rows, cur: document.querySelector('[data-testid=caption]')?.textContent.slice(0, 14) };
+            });
+            if (!shot && m.busy === 0 && m.rows.some((x) => x.role === 'cur')) { shot = true; const bb = await pg.evaluate(() => { const b = document.querySelector('.ph-lyr-body.ph-list').getBoundingClientRect(); return { b: b.bottom }; }); await pg.screenshot({ path: `${out}/${name}-r75-auflagen2-unterkante-${sz.name}-${lang}.png`, clip: { x: 0, y: Math.max(0, bb.b - 200), width: sz.width, height: 240 } }); }
+            if (m.busy === 0) samples.push(m);
+            await pg.waitForTimeout(300);
+          }
+          const op = (m, y) => { const [a, b] = m.px.length === 2 ? [m.H - m.px[0], m.H - m.px[1]] : [NaN, NaN]; return y <= a ? 1 : y >= b ? 0 : 1 - (y - a) / (b - a); };
+          const curs = samples.map((m) => ({ m, cur: m.rows.find((x) => x.role === 'cur') })).filter((x) => x.cur);
+          const reach = curs.map((x) => Math.round((x.cur.b - (x.m.H - x.m.px[0])) * 10) / 10);
+          const reach72 = curs.map((x) => Math.round((x.cur.b - (x.m.H - 72)) * 10) / 10);
+          const worstReach = reach.length ? Math.max(...reach) : null;
+          const topsIn32 = samples.flatMap((m) => m.rows.filter((x) => x.t >= m.H - (sz.height < 740 ? 12 : 52) && x.t < m.H + 200).map((x) => op(m, x.t)));
+          const tops32to72 = samples.flatMap((m) => m.rows.filter((x) => x.t > m.H - 72 && x.t < m.H - 32).map((x) => Math.round(op(m, x.t) * 100) / 100));
+          r.notes[T] = { H: samples[0]?.H, mask: samples[0]?.mk, px: samples[0]?.px, samples: samples.length, curs: curs.length, worstReach, reach: [...new Set(reach)].slice(0, 8), worstReach72: reach72.length ? Math.max(...reach72) : null, topsIn32: topsIn32.length, tops32to72: [...new Set(tops32to72)].slice(0, 6) };
+          const want = sz.height < 740 ? [34, 12] : [88, 52]; // Runde 75: im kleinen Fenster reicht die aktuelle Zeile bis 35 px an den Rand, dort beginnt die Maske später
+          c[`${T}: Maske voll bis ${want[0]} px und bis ${want[1]} px auslaufend (Computed Style)`] = !!samples[0] && samples[0].px.length === 2 && samples[0].px[0] === want[0] && samples[0].px[1] === want[1];
+          c[`${T}: jede Zeile mit Oberkante im durchsichtigen Endstück (393x852: letzte 52 px, 375x667: letzte 12 px) hat an der Oberkante Deckkraft 0`] = samples.length > 5 && topsIn32.every((v) => v === 0);
+          c[`${T}: die aktuelle Zeile liegt vollständig über der Ausblendzone (Unterkante über dem Beginn des Verlaufs)`] = curs.length > 5 && worstReach <= 0.5;
+          await o.browser.close();
+        }
+        // Runde 75: Blatt mit Rückgängig: Taste und Zeile Speed schneiden sich nicht, der Bestätigungstext endet links von der Taste
+        {
+          const T = 'R75 Auflagen 2 393x852 Rückgängig';
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(131)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(500);
+          await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 4000);
+          await waitFor(pg, () => new Promise((res) => { const el = document.querySelector('[data-testid=note-sheet] .sheet'); let last = -1, same = 0; const tick = () => { const t = el.getBoundingClientRect().top; same = t === last ? same + 1 : 0; last = t; if (same >= 2) res(true); else requestAnimationFrame(tick); }; tick(); }), undefined, 4000); await pg.waitForTimeout(150);
+          const h0 = await pg.evaluate(() => document.querySelector('[data-testid=note-sheet] .sheet').getBoundingClientRect().height);
+          await pg.locator('[data-testid="note-chip-Mute speaker"]').click();
+          const got = await waitFor(pg, () => !!document.querySelector('[data-testid=note-undo]') && document.querySelector('[data-testid=note-confirm]')?.textContent.trim().length > 0, undefined, 3000, true);
+          await pg.waitForTimeout(150);
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen2-blatt-undo.png` });
+          const u = await pg.evaluate(() => {
+            const R = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+            const undo = document.querySelector('[data-testid=note-undo]'); const rate = document.querySelector('[data-testid=sheet-rate]'); const cf = document.querySelector('[data-testid=note-confirm]'); const x = document.querySelector('[data-testid=note-sheet-close]');
+            const ur = R(undo), rr = R(rate), xr = R(x);
+            const inter = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+            const textEnd = (e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); const t = w.nextNode(); const rg = document.createRange(); rg.selectNodeContents(t); const rr2 = rg.getBoundingClientRect(); const cr = e.getBoundingClientRect(); const pr = parseFloat(getComputedStyle(e).paddingRight); return Math.min(rr2.right, cr.right - pr); };
+            const short = textEnd(cf); const orig = cf.textContent; cf.textContent = 'A much longer confirmation text that would run far past the middle of the sheet and under the undo button if it had no padding at all, again and again'; const long = textEnd(cf); const longSw = cf.scrollWidth > cf.clientWidth; cf.textContent = orig;
+            return { undo: ur, rate: rr, x: xr, undoRate: inter(ur, rr), undoX: inter(ur, xr), textEndShort: short, textEndLong: long, longOverflowEllipsis: longSw && getComputedStyle(cf).textOverflow === 'ellipsis', margin: getComputedStyle(undo).margin, h: document.querySelector('[data-testid=note-sheet] .sheet').getBoundingClientRect().height };
+          });
+          r.notes[T] = { h0, ...u };
+          c[`${T}: Rückgängig erscheint nach Mute speaker`] = got;
+          c[`${T}: Rechteck von Rückgängig schneidet weder sheet-rate noch die Schließen-Taste, kein negativer Außenabstand`] = got && !u.undoRate && !u.undoX && /^0px/.test(u.margin) && u.undo.h >= 44 - 0.5 && u.undo.w >= 44 - 0.5;
+          c[`${T}: Bestätigungstext endet links von Rückgängig (kurz und lang, langer Text mit Auslassung)`] = got && u.textEndShort <= u.undo.l + 0.5 && u.textEndLong <= u.undo.l + 0.5 && u.longOverflowEllipsis;
+          c[`${T}: Blatthöhe mit Rückgängig gleich der Höhe ohne Bestätigung (höchstens 1 px)`] = got && Math.abs(u.h - h0) <= 1;
+          await o.browser.close();
+        }
+        // Runde 75: Untertitel aus bei 375x667: großes Bild und Titel an derselben linken Kante
         {
           const T = 'R75 Auflagen 375x667 Untertitel aus';
           const o = await open(type, SIZES[1], { pool: POOL_Q, tab: 'audio' }); const pg = o.pg;
@@ -3691,6 +3766,6 @@ for (const run of results.runs) {
 // Runde 75: ein Teil-Lauf (PV_FROM) darf nie als vollständig grün durchgehen
 if (process.env.PV_FROM) {
   console.log(`UEBERSPRUNGEN: Abschnitte vor ${process.env.PV_FROM} nicht gelaufen`);
-  process.exit(3);
+  process.exit(bad ? 1 : 3);
 }
 process.exit(bad ? 1 : 0);

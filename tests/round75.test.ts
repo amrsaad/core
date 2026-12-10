@@ -58,11 +58,11 @@ describe('Runde 75: Farbwelt', () => {
 });
 
 describe('Runde 75: Leiste und Zeile', () => {
-  it('Leiste: Breite Bildschirm minus 48 px, 60 px hoch, Radius 30 px, Abstand unten wie die alte unterste Reihe (--ph-pb)', () => {
-    expect(css).toMatch(/\.pb-bar \{[^}]*left: 24px;[^}]*right: 24px;[^}]*bottom: var\(--ph-pb\);[^}]*height: 60px;[^}]*border-radius: 30px;/s);
+  it('Leiste: Breite Bildschirm minus 48 px, 68 px hoch, Radius 34 px, Abstand unten wie die alte unterste Reihe (--ph-pb)', () => {
+    expect(css).toMatch(/\.pb-bar \{[^}]*left: 24px;[^}]*right: 24px;[^}]*bottom: var\(--ph-pb\);[^}]*height: 68px;[^}]*border-radius: 34px;/s);
   });
-  it('Fortschritt: 3 px Linie in der Leiste, 30 px eingerückt, Spur gedimmt bei halber Deckkraft, Füllung Akzent, nur Anzeige', () => {
-    expect(css).toMatch(/\.pb-line \{[^}]*left: 30px; right: 30px; bottom: 6px; height: 3px;[^}]*var\(--w-dim\) 50%[^}]*pointer-events: none;/);
+  it('Fortschritt: 3 px Linie in der Leiste, 34 px eingerückt, Spur gedimmt bei halber Deckkraft, Füllung Akzent, nur Anzeige', () => {
+    expect(css).toMatch(/\.pb-line \{[^}]*left: 34px; right: 34px; bottom: 6px; height: 3px;[^}]*var\(--w-dim\) 50%[^}]*pointer-events: none;/);
     expect(css).toMatch(/\.pb-fill \{ height: 100%; border-radius: 2px; background: var\(--w-acc\); \}/);
     expect(bar.indexOf('pb-line')).toBeLessThan(bar.lastIndexOf('</div>'));
     expect(bar.indexOf('pb-line')).toBeGreaterThan(bar.indexOf('testid="more"'));
@@ -130,5 +130,11 @@ describe('Runde 75 Auflagen', () => {
   it('Leiste fuenf gleiche Spalten, Abrufkarte 24 px', () => {
     expect(css).toMatch(/\.pb-bar \{[^}]*repeat\(5, minmax\(0, 1fr\)\)/);
     expect(css).toMatch(/\[data-recall\] \.vrecall-page \{ padding-left: 24px; padding-right: 24px; \}/);
+  });
+  it('Unterkante, Leiste 68 px, Rückgängig ohne negativen Außenabstand', () => {
+    expect(css).toMatch(/\.ph-lyr-body\.ph-list \{[^}]*black calc\(100% - 88px\), transparent calc\(100% - 52px\)\); mask-image: linear-gradient\(to bottom, black calc\(100% - 88px\), transparent calc\(100% - 52px\)\)/);
+    expect(css).toMatch(/max-height: 740px\) \{\s*\.ph-lyr-body\.ph-list \{[^}]*black calc\(100% - 34px\), transparent calc\(100% - 12px\)/);
+    expect(css).toMatch(/\.pb-bar \{[^}]*grid-template-rows: 52px;/);
+    expect(css).toMatch(/\.note-undo \{[^}]*margin: 0;/);
   });
 });
