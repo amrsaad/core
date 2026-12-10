@@ -1,28 +1,9 @@
 {
- "at": "2026-12-10T18:21:01.999Z",
+ "at": "2026-12-10T20:05:38.445Z",
  "runs": [
   {
    "browser": "webkit",
    "run": 1,
-   "checks": {
-    "unlocked": true,
-    "savedInCache": true,
-    "savedInIdb": true,
-    "idbDeleted": true,
-    "restoredFromCache": true,
-    "idbRewritten": true,
-    "runsWithoutCache": true,
-    "cacheRewritten": true,
-    "noPageErrors": true
-   },
-   "deleteIdb": "ok",
-   "errors": [],
-   "blockedYoutube": 3,
-   "ok": true
-  },
-  {
-   "browser": "webkit",
-   "run": 2,
    "checks": {
     "unlocked": true,
     "savedInCache": true,
@@ -41,7 +22,7 @@
   },
   {
    "browser": "webkit",
-   "run": 3,
+   "run": 2,
    "checks": {
     "unlocked": true,
     "savedInCache": true,
@@ -56,6 +37,25 @@
    "deleteIdb": "ok",
    "errors": [],
    "blockedYoutube": 3,
+   "ok": true
+  },
+  {
+   "browser": "webkit",
+   "run": 3,
+   "checks": {
+    "unlocked": true,
+    "savedInCache": true,
+    "savedInIdb": true,
+    "idbDeleted": true,
+    "restoredFromCache": true,
+    "idbRewritten": true,
+    "runsWithoutCache": true,
+    "cacheRewritten": true,
+    "noPageErrors": true
+   },
+   "deleteIdb": "ok",
+   "errors": [],
+   "blockedYoutube": 6,
    "ok": true
   },
   {
