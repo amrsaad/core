@@ -46,6 +46,11 @@ export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel
   useEffect(() => {
     if (mode) inputField.current?.focus();
   }, [mode]);
+  const slot = useRef<HTMLDivElement>(null);
+  // Runde 75: im Audio-Blatt (Zeilen für Tempo usw.) wird der Inhalt wegen der Tippfläche oft um ein paar Pixel verschoben, die Bestätigung stünde dann außerhalb. Beim Erscheinen nach oben holen (Blatt selbst bleibt gleich hoch).
+  useEffect(() => {
+    if (confirm && playback) slot.current?.closest('.sheet-body')?.scrollTo({ top: 0 });
+  }, [confirm, playback]);
   const submit = () => {
     if (!mode || confirm || !value.trim()) return;
     onInput(mode, value);
@@ -59,16 +64,18 @@ export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel
   });
   return (
     <Sheet testid="note-sheet" label="More" onClose={onCancel}>
-        <div className="sheet-head">
-          <span className="vdot" style={{ background: AREA_COLOR[m.area] }} aria-hidden="true" />
-          <span>{speaker}</span>
+        <div className="note-headslot" ref={slot} data-confirming={confirm ? '' : undefined}>
+          <div className="sheet-head">
+            <span className="vdot" style={{ background: AREA_COLOR[m.area] }} aria-hidden="true" />
+            <span>{speaker}</span>
+          </div>
+          <div className="note-confirm" data-testid="note-confirm" role="status" aria-live="polite">{confirm ?? ''}</div>
+          {confirm && onUndo && (
+            <button type="button" className="note-chip note-undo" data-testid="note-undo" onClick={onUndo}>
+              Undo
+            </button>
+          )}
         </div>
-        <div className="note-confirm" data-testid="note-confirm" role="status" aria-live="polite">{confirm ?? ''}</div>
-        {confirm && onUndo && (
-          <button type="button" className="note-chip" data-testid="note-undo" onClick={onUndo}>
-            Undo
-          </button>
-        )}
         {mode ? (
           <div className="note-input" data-testid="note-input-panel">
             <div className="note-input-label" data-testid="note-input-label">{INPUT_LABEL[mode]}</div>
@@ -115,11 +122,11 @@ export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel
                   <span className="note-value" data-testid="sheet-cc-value">{playback.cc.on ? 'On' : 'Off'}</span>
                 </button>
               )}
-              <button type="button" className="note-chip" data-testid="sheet-prev" disabled={!playback.canPrev} onClick={playback.onPrev}>
+              <button type="button" className="note-chip" data-testid="sheet-prev" disabled={!playback.canPrev || !!confirm} onClick={playback.onPrev}>
                 <Icon name="skip-back" size="var(--icon)" />
                 <span>Previous moment</span>
               </button>
-              <button type="button" className="note-chip" data-testid="sheet-next" onClick={playback.onNext}>
+              <button type="button" className="note-chip" data-testid="sheet-next" disabled={!!confirm} onClick={playback.onNext}>
                 <Icon name="skip-forward" size="var(--icon)" />
                 <span>Next moment</span>
               </button>

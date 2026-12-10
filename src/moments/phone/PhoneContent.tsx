@@ -12,32 +12,48 @@ import { coverSmall } from '../coverSmall';
  */
 export const worldBg = (area: string): string => (typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(`--world-${area}-bg`).trim());
 
-/** Runde 75: setzt die Meta-Angabe theme-color auf den Grundton und stellt beim Verlassen den vorigen Wert wieder her (nur Audio-Ansicht) */
-function useThemeColor(area: string) {
+/**
+ * Runde 75: theme-color. Der Ausgangswert steht genau einmal in meta.dataset.coreBase (nur gesetzt, wenn leer). Farbwelt (Stufe 1) und Abrufkarte (Stufe 2) tragen sich mit einer Marke ein,
+ * die höchste Stufe gewinnt. Räumen beide auf, ist die Liste leer: der Ausgangswert kommt zurück und das dataset wird gelöscht (kein Rennen zwischen den beiden Aufräumschritten).
+ */
+const themeUsers = new Map<symbol, { level: number; color: string }>();
+function paintTheme() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  if (themeUsers.size === 0) {
+    const base = (meta as HTMLElement).dataset.coreBase;
+    if (base !== undefined) meta.setAttribute('content', base);
+    delete (meta as HTMLElement).dataset.coreBase;
+    return;
+  }
+  if ((meta as HTMLElement).dataset.coreBase === undefined) (meta as HTMLElement).dataset.coreBase = meta.getAttribute('content') ?? '';
+  let top: { level: number; color: string } | null = null;
+  for (const u of themeUsers.values()) if (!top || u.level >= top.level) top = u;
+  if (top) meta.setAttribute('content', top.color);
+}
+function useThemeUser(level: number, color: () => string, live: boolean, key: string) {
   useLayoutEffect(() => {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const color = worldBg(area);
-    if (!meta || !color) return;
-    const before = meta.getAttribute('content');
-    meta.setAttribute('content', color);
+    if (!live) return;
+    const c = color();
+    if (!c) return;
+    const id = Symbol('theme');
+    themeUsers.set(id, { level, color: c });
+    paintTheme();
     return () => {
-      if (before !== null) meta.setAttribute('content', before);
+      themeUsers.delete(id);
+      paintTheme();
     };
-  }, [area]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live, key, level]);
+}
+/** Runde 75: Grundton des Bereichs, nur solange dieser Feed der sichtbare Reiter der App ist (live) */
+function useThemeColor(area: string, live: boolean) {
+  useThemeUser(1, () => worldBg(area), live, area);
 }
 
-/** Runde 75: solange die Abrufkarte im Audio-Reiter steht, ist theme-color das Schwarz der Karte (stellt beim Schließen den Wert der Farbwelt wieder her) */
+/** Runde 75: solange die Abrufkarte im Audio-Reiter steht, ist theme-color das Schwarz der Karte */
 export function RecallThemeColor() {
-  useLayoutEffect(() => {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const color = getComputedStyle(document.documentElement).getPropertyValue('--world-recall-bg').trim();
-    if (!meta || !color) return;
-    const before = meta.getAttribute('content');
-    meta.setAttribute('content', color);
-    return () => {
-      if (before !== null) meta.setAttribute('content', before);
-    };
-  }, []);
+  useThemeUser(2, () => getComputedStyle(document.documentElement).getPropertyValue('--world-recall-bg').trim(), true, 'recall');
   return null;
 }
 
@@ -142,6 +158,8 @@ export function PhoneInfo({ m, speaker, info, onSource, hookRef, cover }: { m: M
 
 export interface PhoneAudioProps {
   m: Moment;
+  /** Runde 75: dieser Feed ist der sichtbare Reiter der App (sonst bleibt theme-color unberührt) */
+  live?: boolean;
   speaker: string;
   info: PhoneInfoHandlers;
   onSource?: () => void;
@@ -166,7 +184,7 @@ type CoverPhase = 'wait' | 'ready' | 'error';
 
 /** Audio: Chip, Kanal, Hook, darunter das Feld mit dem mitlaufenden Text (durchgehende Liste, siehe PhoneLyrics) */
 export function PhoneAudio(p: PhoneAudioProps) {
-  useThemeColor(p.m.area);
+  useThemeColor(p.m.area, p.live !== false);
   // Titelbild nur im aktiven Moment (diese Ansicht steht nur für ihn). Das Quadrat ist immer da (Runde 55, die Karte ist nie leer; Runde 50c: keine Layoutverschiebung):
   // solange kein Bild sichtbar ist (lädt ohne Zeitgrenze, fehlt oder Ladefehler) steht dort das Kopfhörer-Symbol auf der ruhigen Fläche in der Bereichsfarbe, das Bild blendet in 200 ms darüber ein.
   const thumb = coverUrl(p.m.thumb);

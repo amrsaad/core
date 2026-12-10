@@ -158,8 +158,10 @@ ALL.push(M101);
 const M130 = mk(130, 'body', { form: 'audio', audio: true, hls: 'https://stream.test/130.m3u8', hook: 'Testmoment 130 body, ein Satz mit etwas mehr Text damit der Titel auf zwei Zeilen kommt und gekürzt wird', thumb: 'https://img.test/cover130.png' });
 const M131 = mk(131, 'beat', { form: 'audio', audio: true, hls: 'https://stream.test/131.m3u8', thumb: 'https://img.test/cover131.png' });
 const M132 = mk(132, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/132.m3u8', thumb: 'https://img.test/cover132.png' });
-ALL.push(M130, M131, M132);
+const M133 = mk(133, 'brain', { end: 105, form: 'audio', audio: true, hls: 'https://stream.test/133.m3u8', thumb: 'https://img.test/cover133.png', forYou: 'Neutral blind text for the for-you card, short and plain.' });
+ALL.push(M130, M131, M132, M133);
 const POOL_W = await poolOf([130, 131, 132]);
+const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
 const POOL_G = await poolOf([40, 58, 59]);
 const POOL_T = await poolOf([40], [48, 63, 64]);
@@ -644,6 +646,210 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${T} Höhe höchstens 2 mal 16 mal 1,6 plus 2 px`] = h.h <= 2 * 16 * 1.6 + 2;
         await pg.screenshot({ path: `${out}/${name}-r75-${size.name}-arabisch-meta.png` });
         await o.browser.close();
+      }
+      // Runde 75 Auflagen: Farbwelt nur im Audio-Reiter, theme-color, Blatt mit Bestätigung, Leiste, Abrufkarte, weitere Flächen in der Farbwelt
+      {
+        const S = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 };
+        const SNAP = () => {
+          const probe = document.createElement('div'); document.body.appendChild(probe);
+          const norm = (v) => { probe.style.background = ''; probe.style.background = v; return getComputedStyle(probe).backgroundColor; };
+          const band = document.getElementById('ios-edge-band'); const meta = document.querySelector('meta[name=theme-color]');
+          const o = { html: getComputedStyle(document.documentElement).backgroundColor, body: getComputedStyle(document.body).backgroundColor, root: getComputedStyle(document.getElementById('root')).backgroundColor, band: band ? norm(getComputedStyle(band).getPropertyValue('--edge-base').trim()) : null, theme: meta?.content, coreBase: meta?.dataset.coreBase ?? null, bgTok: norm('var(--bg)'), edgeRaw: band ? getComputedStyle(band).getPropertyValue('--edge-base') : null, bandBg: band ? getComputedStyle(band).backgroundColor : null, rootVar: getComputedStyle(document.documentElement).getPropertyValue('--bg'), scrVar: document.querySelector('.scr') ? getComputedStyle(document.querySelector('.scr')).getPropertyValue('--bg') : null, stage: getComputedStyle(document.documentElement).getPropertyValue('--stage'), area: document.querySelector('.vfeed')?.dataset.area ?? null };
+          probe.remove(); return o;
+        };
+        const SCAN = (sel) => {
+          const root = document.querySelector(sel); if (!root) return null;
+          const col = (cs) => (cs.match(/[\d.]+/g) || [0, 0, 0]).map(Number);
+          const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+          const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, r) => r - p); return (x + 0.05) / (y + 0.05); };
+          const under = (e) => { const stack = []; for (let n = e; n; n = n.parentElement) stack.push(n); stack.reverse(); let bg = [0, 0, 0]; for (const n of stack) { const c = col(getComputedStyle(n).backgroundColor); const a = c[3] ?? 1; if (a > 0) bg = bg.map((v, i) => c[i] * a + v * (1 - a)); } return bg; };
+          const rows = [];
+          const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let t = w.nextNode(); t; t = w.nextNode()) {
+            if (!t.textContent.trim()) continue; const e = t.parentElement; const cs = getComputedStyle(e);
+            if (cs.visibility === 'hidden' || cs.display === 'none') continue; const b = e.getBoundingClientRect(); if (b.width < 1 || b.height < 1) continue;
+            let op = 1; for (let n = e; n; n = n.parentElement) op *= parseFloat(getComputedStyle(n).opacity);
+            const bg = under(e); const c = col(cs.color); const a = (c[3] ?? 1) * op; const fg = c.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a));
+            rows.push({ t: t.textContent.trim().slice(0, 24), r: Math.round(ratio(fg, bg) * 100) / 100, dis: !!e.closest(':disabled') });
+          }
+          const act = rows.filter((x) => !x.dis);
+          return { n: rows.length, min: act.length ? Math.min(...act.map((x) => x.r)) : null, worst: act.sort((p, q) => p.r - q.r).slice(0, 3) };
+        };
+        // Farbwelt weg in Settings und Saved, zurück im Feed
+        {
+          const T = 'R75 Auflagen 393x852';
+          // Vergleichswert: Settings und Saved, ohne dass je ein Audio-Moment gezeigt wurde
+          const oRef = await open(type, S, {}); const pr = oRef.pg;
+          await E(pr, 'today').click(); await waitFor(pr, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pr.waitForTimeout(900);
+          const refS = await pr.evaluate(SNAP);
+          await pr.locator('nav [aria-label=Saved]').click(); await waitFor(pr, () => !!document.querySelector('[data-testid=saved-items]') || !!document.querySelector('.scr-empty'), undefined, 3000); await pr.waitForTimeout(900);
+          const refV = await pr.evaluate(SNAP);
+          await oRef.browser.close();
+          const same = (x, y) => ['html', 'body', 'root', 'edgeRaw', 'band', 'theme'].every((k) => x[k] === y[k]) && x.area === null;
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(130)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(900);
+          const base = await pg.evaluate(async () => { const t = await (await fetch(location.pathname)).text(); return new DOMParser().parseFromString(t, 'text/html').querySelector('meta[name=theme-color]')?.content ?? null; });
+          const f0 = await pg.evaluate(SNAP);
+          c[`${T} Farbwelt im Feed: html, body, #root und Band tragen die Farbe des Bereichs, theme-color nicht der Ausgangswert`] = [f0.html, f0.body, f0.root, f0.band].every((x) => x === 'rgb(6, 52, 43)') && f0.theme !== base && f0.coreBase === base;
+          await E(pg, 'today').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pg.waitForTimeout(900);
+          const s1 = await pg.evaluate(SNAP);
+          r.notes[`${T} Settings nach Audio`] = { base, f0, s1, refS, refV };
+          c[`${T} Settings nach Audio: html, body, #root und Band haben den Settings-Wert, nicht die Farbe des Bereichs`] = same(s1, refS) && s1.html !== 'rgb(6, 52, 43)' && s1.edgeRaw !== f0.edgeRaw;
+          c[`${T} Settings nach Audio: theme-color ist der Ausgangswert, kein Rest in meta.dataset.coreBase`] = refS.theme === base && s1.theme === base && s1.coreBase === null;
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-settings-nach-audio.png` });
+          await pg.locator('nav [aria-label=Saved]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=saved-items]') || !!document.querySelector('.scr-empty'), undefined, 3000); await pg.waitForTimeout(900);
+          const s2 = await pg.evaluate(SNAP);
+          c[`${T} Saved nach Audio: html, body, #root, Band und theme-color wie im Ausgangszustand`] = same(s2, refV) && s2.theme === base && s2.coreBase === null;
+          await pg.locator('nav [aria-label=Feed]').click(); await waitFor(pg, () => document.querySelector('.vfeed')?.dataset.area === 'body', undefined, 4000); await pg.waitForTimeout(900);
+          const f1 = await pg.evaluate(SNAP);
+          c[`${T} zurück im Feed: Farbwelt kehrt zurück (html, body, #root, Band, theme-color)`] = [f1.html, f1.body, f1.root, f1.band].every((x) => x === 'rgb(6, 52, 43)') && f1.theme === f0.theme && f1.coreBase === base;
+          // Abrufkarte offen, dann Text-Reiter: theme-color ist der Ausgangswert, weder Farbwelt noch Schwarz der Karte
+          await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000); await pg.waitForTimeout(700);
+          const rc = await pg.evaluate(SNAP);
+          c[`${T} Abrufkarte: theme-color ist das Schwarz der Karte, Ausgangswert bleibt gemerkt`] = rc.theme === '#0B0B0D' && rc.coreBase === base;
+          await pg.locator('[data-testid=form-switch] button:has-text("Text")').click(); await waitFor(pg, () => document.querySelector('.vfeed')?.dataset.form === 'text', undefined, 6000); await pg.waitForTimeout(1000);
+          const tx = await pg.evaluate(SNAP);
+          r.notes[`${T} Abrufkarte dann Text`] = { rc, tx };
+          c[`${T} Abrufkarte offen, dann Text-Reiter: theme-color hat den Ausgangswert (nicht Farbwelt, nicht Schwarz)`] = tx.theme === base && tx.theme !== '#0B0B0D' && tx.coreBase === null && tx.area === null;
+          c[`${T} keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+        // Blatt mit Bestätigung: Höhe gleich, Voriger und Nächster gesperrt; Leiste: fünf Tasten gleich verteilt, Linie 6 px über der Innenkante
+        {
+          const T = 'R75 Auflagen 393x852 Blatt';
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(131)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(700);
+          const bar = await pg.evaluate(() => {
+            const R = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width }; };
+            const bar = document.querySelector('[data-testid=ph-bar]'); const bb = R(bar); const cs = getComputedStyle(bar);
+            const ids = ['like', 'save', 'ctl-play', 'share', 'more']; const cx = ids.map((i) => { const r = R(document.querySelector(`[data-testid=${i}]`)); return (r.l + r.r) / 2; });
+            const gaps = cx.slice(1).map((x, i) => x - cx[i]);
+            const ln = R(document.querySelector('[data-testid=ph-timeline]'));
+            const inner = bb.b - parseFloat(cs.borderBottomWidth);
+            return { cx, gaps, spread: Math.max(...gaps) - Math.min(...gaps), lineB: ln.b, inner, off: inner - ln.b, bar: bb };
+          });
+          r.notes[`${T} Leiste`] = bar;
+          c[`${T} Leiste: Mittelpunkte der fünf Tasten gleich verteilt (Abweichung höchstens 1 px)`] = bar.spread <= 1;
+          c[`${T} Leiste: Fortschrittslinie 6 px über der Innenkante der Leiste (höchstens 0,5 px Abweichung)`] = Math.abs(bar.off - 6) <= 0.5;
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-leiste.png`, clip: { x: 0, y: bar.bar.t - 40, width: 393, height: 852 - (bar.bar.t - 40) } });
+          await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 4000);
+          await waitFor(pg, () => new Promise((res) => { const el = document.querySelector('[data-testid=note-sheet] .sheet'); let last = -1, same = 0; const tick = () => { const t = el.getBoundingClientRect().top; same = t === last ? same + 1 : 0; last = t; if (same >= 2) res(true); else requestAnimationFrame(tick); }; tick(); }), undefined, 4000); await pg.waitForTimeout(150);
+          const H = () => pg.evaluate(() => { const s = document.querySelector('[data-testid=note-sheet] .sheet').getBoundingClientRect(); const cf = document.querySelector('[data-testid=note-confirm]'); const hd = document.querySelector('.sheet-head'); const hs = document.querySelector('.note-headslot').getBoundingClientRect(); const cr = cf.getBoundingClientRect(); return { h: s.height, t: s.top, confirm: cf.textContent, role: cf.getAttribute('role'), live: cf.getAttribute('aria-live'), headVis: getComputedStyle(hd).visibility, cfVis: getComputedStyle(cf).visibility, slotH: hs.height, rateT: document.querySelector('[data-testid=sheet-rate]').getBoundingClientRect().top, scrollTops: [...document.querySelectorAll('[data-testid=note-sheet] *')].filter((e) => e.scrollTop > 0).map((e) => `${e.className}:${e.scrollTop}`), cfColor: getComputedStyle(cf).color, cfOp: getComputedStyle(cf).opacity, cfRect: [cr.left, cr.top, cr.width, cr.height], slotRect: [hs.left, hs.top, hs.width, hs.height], cfInSlot: cr.top >= hs.top - 0.5 && cr.bottom <= hs.bottom + 0.5, prevDis: document.querySelector('[data-testid=sheet-prev]').disabled, nextDis: document.querySelector('[data-testid=sheet-next]').disabled }; });
+          const before = await H();
+          await pg.locator('[data-testid=note-chip-Wrong]').click();
+          const got = await waitFor(pg, () => document.querySelector('[data-testid=note-confirm]')?.textContent.trim().length > 0, undefined, 3000, true);
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-blatt-bestaetigung.png` });
+          const after = await H();
+          r.notes[`${T} Bestätigung`] = { before, after };
+          c[`${T} Bestätigung erscheint (role status, aria-live polite, im Kopfplatz)`] = got && after.role === 'status' && after.live === 'polite' && after.cfInSlot && after.cfVis === 'visible' && after.headVis === 'hidden';
+          c[`${T} Bestätigung: Höhe des Blatts vorher und nachher gleich (höchstens 1 px), Oberkante gleich`] = got && Math.abs(after.h - before.h) <= 1 && Math.abs(after.t - before.t) <= 1 && Math.abs(after.slotH - before.slotH) <= 1;
+          c[`${T} Bestätigung: Voriger und Nächster gesperrt`] = got && after.prevDis && after.nextDis;
+          c[`${T} ohne Bestätigung: Kopfzeile sichtbar, Bestätigung unsichtbar, kein leeres Band`] = before.headVis === 'visible' && before.cfVis === 'hidden' && before.confirm.trim() === '';
+          c[`${T} keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+        // Abrufkarte: linke Kante von Beschriftung und Antwortfeldern gleich der Kante von "Video" in der Kopfzeile
+        {
+          const T = 'R75 Auflagen 393x852 Abrufkarte Kanten';
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(130)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(500);
+          await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000); await pg.waitForTimeout(900);
+          const ed = await pg.evaluate(() => {
+            const tl = (e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); const t = w.nextNode(); const rg = document.createRange(); rg.selectNodeContents(t); return rg.getBoundingClientRect().left; };
+            const btn = [...document.querySelectorAll('[data-testid=form-switch] button')].find((b) => b.textContent.trim() === 'Video');
+            const page = document.querySelector('[data-testid=recall-page]'); const pr = page.getBoundingClientRect();
+            const q = document.querySelector('[data-testid=recall-question]'); const lab = page.querySelector('.vrecall-label, [class*=label], h2, h3, p');
+            const opts = [...document.querySelectorAll('[data-testid=recall-option]')].map((e) => e.getBoundingClientRect());
+            const right = opts.map((b) => 393 - b.right);
+            return { video: tl(btn), videoBox: btn.getBoundingClientRect().left, q: tl(q), lab: lab ? tl(lab) : null, optsL: opts.map((b) => b.left), right, pageL: pr.left, padL: parseFloat(getComputedStyle(page).paddingLeft) };
+          });
+          r.notes[T] = ed;
+          c[`${T}: Antwortfelder links bündig mit "Video" (höchstens 1 px)`] = ed.optsL.length >= 2 && ed.optsL.every((x) => Math.abs(x - ed.video) <= 1);
+          c[`${T}: Frage und Beschriftung links bündig mit "Video" (höchstens 1 px)`] = Math.abs(ed.q - ed.video) <= 1 && (ed.lab === null || Math.abs(ed.lab - ed.video) <= 1);
+          c[`${T}: Antwortfelder rechts 24 px vom Rand`] = ed.right.every((x) => Math.abs(x - 24) <= 1);
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-abrufkarte.png` });
+          await o.browser.close();
+        }
+        // Weitere Flächen aus dem Audio-Reiter (Überschreibung von --stage und --ink in der Farbwelt)
+        {
+          const T = 'R75 Auflagen 393x852 Flächen';
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(132)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(700);
+          await E(pg, 'share').click(); const sh = await waitFor(pg, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 3000, true); await pg.waitForTimeout(600);
+          const scs = await pg.evaluate(SCAN, '[data-testid=share-sheet] .sheet');
+          r.notes[`${T} Share-Blatt`] = scs;
+          c[`${T} Share-Blatt aus dem Audio-Reiter erreichbar, Text mindestens 4,5`] = sh && !!scs && scs.n > 0 && scs.min >= 4.5;
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-share-blatt.png` });
+          await pg.evaluate(() => document.querySelector('[data-testid=share-sheet-close]')?.click()); await waitFor(pg, () => !document.querySelector('[data-testid=share-sheet]'), undefined, 3000, true); await pg.waitForTimeout(400);
+          const tab = await pg.locator('[data-testid=form-switch] button:has-text("Video")').boundingBox();
+          await pg.mouse.move(tab.x + tab.width / 2, tab.y + tab.height / 2); await pg.mouse.down(); await pg.waitForTimeout(650); await pg.mouse.up();
+          const fo = await waitFor(pg, () => !!document.querySelector('[data-testid=focus-sheet]'), undefined, 3000, true); await pg.waitForTimeout(600);
+          const fcs = fo ? await pg.evaluate(SCAN, '[data-testid=focus-sheet]') : null;
+          r.notes[`${T} Fokus-Blatt`] = fcs;
+          c[`${T} Fokus-Blatt aus dem Audio-Reiter erreichbar, Text mindestens 4,5`] = fo && !!fcs && fcs.n > 0 && fcs.min >= 4.5;
+          if (fo) await pg.screenshot({ path: `${out}/${name}-r75-auflagen-fokus-blatt.png` });
+          await pg.evaluate(() => document.querySelector('[data-testid=focus-sheet-close]')?.click()); await pg.waitForTimeout(400);
+          c[`${T} keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+        // Für-dich-Karte
+        {
+          const T = 'R75 Auflagen 393x852 Für dich';
+          const o = await open(type, S, { pool: POOL_FY, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(133)); await waitFor(pg, () => window.__core.forYou() && !!document.querySelector('[data-testid=foryou]'), undefined, 14000, true);
+          await pg.waitForTimeout(500);
+          const info = await pg.evaluate(() => ({ forYou: window.__core.forYou(), sel: [...document.querySelectorAll('.vfeed *')].filter((e) => /foryou|for-you|vfy/i.test(`${e.className?.toString?.() ?? ''} ${e.dataset?.testid ?? ''}`)).map((e) => `${e.tagName}.${e.className}[${e.dataset.testid ?? ''}]`).slice(0, 6) }));
+          r.notes[`${T} Info`] = info;
+          const sel = await pg.evaluate(() => { const e = document.querySelector('[data-testid=foryou], [data-testid=for-you], .vforyou, .vfy'); return e ? (e.dataset.testid ? `[data-testid=${e.dataset.testid}]` : `.${e.className.split(' ')[0]}`) : null; });
+          const sc = sel ? await pg.evaluate(SCAN, sel) : null;
+          r.notes[`${T} Kontrast`] = { sel, sc };
+          c[`${T} Karte aus dem Audio-Reiter erreichbar, Text mindestens 4,5`] = !!info.forYou && !!sc && sc.n > 0 && sc.min >= 4.5;
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-fuer-dich.png` });
+          await o.browser.close();
+        }
+        // Endseite
+        {
+          const T = 'R75 Auflagen 393x852 Endseite';
+          const o = await open(type, S, { pool: POOL_W, tab: 'audio' }); const pg = o.pg;
+          let gotE = false;
+          for (let n = 0; n < 40 && !gotE; n++) {
+            gotE = await pg.evaluate(() => !!document.querySelector('[data-testid=end-page]') && !document.querySelector('[data-testid=recall-card]'));
+            if (gotE) break;
+            if (await pg.locator('[data-testid=recall-option][data-correct="1"]').count()) { await pg.locator('[data-testid=recall-option][data-correct="1"]').first().click().catch(() => {}); await pg.waitForTimeout(250); await pg.locator('[data-testid=recall-next]').first().click().catch(() => {}); } else await pg.evaluate(() => window.__core.next());
+            await pg.waitForTimeout(450);
+          }
+          await pg.waitForTimeout(800);
+          const sc = gotE ? await pg.evaluate(SCAN, '[data-testid=end-page]') : null;
+          const sn = gotE ? await pg.evaluate(SNAP) : null;
+          r.notes[`${T} Kontrast`] = { sc, sn };
+          c[`${T} Endseite aus dem Audio-Reiter erreichbar, Text mindestens 4,5`] = gotE && !!sc && sc.n > 0 && sc.min >= 4.5;
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-endseite.png` });
+          await o.browser.close();
+        }
+        // Unterkante der Zeilenfläche: Foto mit sehr langen Zeilen, die nächste Zeile darf keine Reste der Oberkanten zeigen
+        {
+          const o = await open(type, S, { pool: POOL_G, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(59)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(900);
+          const b = await pg.evaluate(() => { const e = document.querySelector('.ph-lyr-body').getBoundingClientRect(); return { b: e.bottom, mask: getComputedStyle(document.querySelector('.ph-lyr-body.ph-list')).webkitMaskImage || getComputedStyle(document.querySelector('.ph-lyr-body.ph-list')).maskImage }; });
+          r.notes['R75 Auflagen Unterkante Zeilen'] = b;
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-zeilen-unterkante.png`, clip: { x: 0, y: Math.max(0, b.b - 220), width: 393, height: 260 } });
+          await o.browser.close();
+        }
+        // Untertitel aus bei 375x667: großes Bild und Titel an derselben linken Kante
+        {
+          const T = 'R75 Auflagen 375x667 Untertitel aus';
+          const o = await open(type, SIZES[1], { pool: POOL_Q, tab: 'audio' }); const pg = o.pg;
+          await showMoment(pg, idOf(76)); await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000); await pg.waitForTimeout(500);
+          await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-cc]'), undefined, 4000); await E(pg, 'sheet-cc').click(); await pg.evaluate(() => document.querySelector('[data-testid=note-sheet-close]')?.click());
+          await waitFor(pg, () => document.querySelectorAll('.ph-row').length === 0 && !document.querySelector('[data-testid=note-sheet]'), undefined, 4000); await pg.waitForTimeout(700);
+          const g = await pg.evaluate(() => { const R = (s) => document.querySelector(s)?.getBoundingClientRect(); const img = R('[data-testid=ph-cover]'); const h = document.querySelector('[data-testid=hook]'); const hb = h.getBoundingClientRect(); const cs = getComputedStyle(h); const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); const rg = document.createRange(); rg.selectNodeContents(w.nextNode()); const tb = rg.getBoundingClientRect(); return { img: img ? { l: img.left, r: img.right, w: img.width } : null, hook: { l: hb.left, r: hb.right, w: hb.width }, textL: tb.left, textR: tb.right, align: cs.textAlign, cc: document.querySelector('.ph-lyrics')?.dataset.art }; });
+          r.notes[T] = g;
+          const leftOk = g.img && Math.abs(g.textL - g.img.l) <= 1;
+          const centerOk = g.img && Math.abs((g.textL + g.textR) / 2 - (g.img.l + g.img.r) / 2) <= 1;
+          c[`${T}: Titel und großes Bild an derselben linken Kante oder beide mittig, kein Versatz`] = !!g.img && (leftOk || centerOk);
+          await pg.screenshot({ path: `${out}/${name}-r75-auflagen-untertitel-aus-375.png` });
+          await o.browser.close();
+        }
       }
     }
     if (process.env.PV_ONLY === '75') throw new Error('PV_ONLY');
@@ -2877,7 +3083,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${nm} b: Layoutabstände benachbarter Zeilen in jedem Bild 16 px (Runde 75, vorher 12; höchstens 1 px Abweichung), Überlappung 0, keine Zeile mit eigener Transformation (auch Doppel- und Dreifachwechsel)`] = R.bl <= 1 && R.ol <= 0 && R.rowTr === 0;
         if (!(R.bl <= 1 && R.ol <= 0 && R.rowTr === 0)) console.error(`51e b ROT ${tag}: größte Abweichung ${R.b.toFixed(4)} px, kleinster Abstand ${R.minGap.toFixed(4)} px (Soll 16), Überlappung ${Math.max(0, R.overlap).toFixed(4)} px, ${JSON.stringify(R.bw)}`);
                 c[`${nm} c: Anker in Ruhe vor und nach dem Wechsel gleich (0,5 px)`] = R.c <= 0.5;
-        // Runde 75: Zeilen 40 px statt der kleineren Schrift und Abstand 16 statt 12, bei gleicher Dauer ist der Weg je Wechsel länger, die Spitzengeschwindigkeit steigt im Verhältnis (gemessen bis 2,7 px/ms bei 4-facher CPU-Drossel). Grenze 3,2 px je ms = 51 px je Bild bei 60 Hz.
+        // Runde 75: Zeilen 40 px statt der kleineren Schrift und Abstand 16 statt 12, bei gleicher Dauer ist der Weg je Wechsel länger, die Spitzengeschwindigkeit steigt im Verhältnis (gemessen je drei Läufe mit Höchstwerten WebKit 2,94 und Chromium 2,936 px/ms, Chromium bei 4-facher CPU-Drossel). Grenze 3,2 px je ms = 51 px je Bild bei 60 Hz.
         c[`${nm} d: Tempo der Spalte höchstens 3,2 px je ms (51 px je Bild bei 60 Hz), Bildabstand 8 bis 50 ms`] = R.v <= 3.2;
         if (!(R.v <= 3.2)) console.error(`51e d ROT ${tag}: größter Schritt ${R.d.toFixed(2)} px (Grenze 51), ${JSON.stringify(R.dw)}, ungefiltert ${R.dRaw.toFixed(2)} px`);
         c[`${nm} e: davor und danach sichtbare Zeile nie unter Deckkraft 0,4`] = R.e >= 0.4;
@@ -3480,5 +3686,10 @@ for (const run of results.runs) {
   if (run.error || fails.length) bad++;
   console.log(JSON.stringify({ browser: run.browser, ok: !run.error && !fails.length, checks: Object.keys(run.checks).length, fails, error: run.error }));
   for (const f of fails) if (run.notes[f]) console.log('  ', f, JSON.stringify(run.notes[f]).slice(0, 400));
+}
+// Runde 75: ein Teil-Lauf (PV_FROM) darf nie als vollständig grün durchgehen
+if (process.env.PV_FROM) {
+  console.log(`UEBERSPRUNGEN: Abschnitte vor ${process.env.PV_FROM} nicht gelaufen`);
+  process.exit(3);
 }
 process.exit(bad ? 1 : 0);

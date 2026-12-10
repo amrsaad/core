@@ -185,7 +185,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 }
 .ph-lyr-body { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
 /* Runde 51e: starre Spalte. Oben schneidet die Fläche hart am Anker ab (overflow hidden), unten endet eine angeschnittene Zeile weich (Maske über 28 px). */
-.ph-lyr-body.ph-list { display: block; -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); }
+.ph-lyr-body.ph-list { display: block; /* Runde 75: Ausblendzone 28 px wie bisher (die aktuelle Zeile endet nie darin), die letzten 3 px sind ganz durchsichtig, damit keine Oberkanten der angeschnittenen nächsten Zeile als Punkte stehen bleiben */ -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent calc(100% - 3px)); mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent calc(100% - 3px)); }
 .ph-col { position: relative; display: flex; flex-direction: column; gap: var(--lyr-gap); will-change: transform; transition-property: transform; transition-timing-function: var(--ease-lyr); transition-duration: 0ms; }
 .ph-row {
   flex: none; margin: 0; padding: 0;
@@ -207,7 +207,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-lyric-note { font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--w-soft); text-align: start; }
 /* Langer Auszug: der Rest läuft unten weich aus */
 .ph-lyr-body:has(> .ph-lyric-text)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--s-8); background: linear-gradient(to bottom, transparent, var(--w-bg)); pointer-events: none; }
-/* Arabisch in Amiri wie in der alten Ansicht (Amiri wirkt bei gleicher Größe kleiner). Gewicht 400, 600 gäbe künstliches Fett. Zeilenhöhe 1,85 lässt Vokalzeichen frei. */
+/* Arabisch in Amiri wie in der alten Ansicht (Amiri wirkt bei gleicher Größe kleiner). Gewicht 400, 600 gäbe künstliches Fett. Die Zeilenhöhe steht weiter unten (Runde 75: 62 px bei 38 px, also über 1,6) und lässt Vokalzeichen frei. */
 .ph-lyrics [lang='ar'] { font-family: var(--font-verse); font-weight: 400; }
 /* Runde 75: arabisch Amiri 38 px (Amiri wirkt bei gleicher Größe kleiner als Space Grotesk, Verhältnis wie vorher 25 zu 22), Zeilenhöhe 62 px (über 1,6), rechtsbündig */
 .ph-row[lang='ar'] { font-size: 38px; line-height: 62px; letter-spacing: 0; text-align: right; }
@@ -251,6 +251,9 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-lyrics[data-art='fill'] > .ph-art { justify-self: center; width: min(100cqw, calc(100cqh - 100px)); height: min(100cqw, calc(100cqh - 100px)); }
 .ph-lyrics[data-art='fill'] .ph-hooktap { min-width: 0; }
 .ph-lyrics[data-art='fill'] .pa-hook { font-size: 22px; line-height: 28px; -webkit-line-clamp: 3; line-clamp: 3; }
+/* Runde 75: der Titel ist so breit wie das große Bild und steht mittig unter ihm, Text am Anfang der Spalte: Bild und Titel haben immer dieselbe Startkante (bei voller Breite 24 px, sonst beide mittig) */
+.ph-lyrics[data-art='fill'] .ph-hooktap { justify-self: center; width: min(100cqw, calc(100cqh - 100px)); }
+.ph-lyrics[data-art='fill'] .pa-hook { text-align: start; }
 
 
 /* ---------- Aktionsreihe ---------- */
@@ -482,19 +485,22 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --ed
   bottom: var(--ph-pb);
   height: 60px;
   box-sizing: border-box;
-  display: flex;
+  /* fünf gleich breite Spalten, die Mitten der Tasten haben gleichen Abstand */
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  padding: 0 4px;
+  justify-items: center;
+  padding: 0;
   border-radius: 30px;
   background: var(--w-bar);
   pointer-events: none;
 }
-.pb-key { pointer-events: auto; flex: 1 1 0; min-width: 44px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 30px; color: var(--w-ink); }
+.pb-key { position: relative; z-index: 1; pointer-events: auto; width: 100%; min-width: 44px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 30px; color: var(--w-ink); }
 .pb-key[data-on] { color: var(--w-acc); }
 .pb-key[data-on] .icon { animation: vpop var(--dur-cut) var(--ease); }
-.pb-play { flex: none; width: 52px; height: 52px; min-width: 52px; margin: 0 4px; border-radius: 50%; background: var(--w-ink); color: var(--w-bg); }
+.pb-play { width: 52px; height: 52px; min-width: 52px; margin: 0; border-radius: 50%; background: var(--w-ink); color: var(--w-bg); }
 /* Fortschritt (Nachbesserung): 3 px hohe Linie IN der Leiste am unteren Innenrand, um den Radius (30 px) eingerückt, durchgehende Spur in gedimmt bei halber Deckkraft, Füllung in Akzent, runde Enden. Nur Anzeige (die alte Zeitleiste war nie antippbar, kein Spulen). */
-.pb-line { position: absolute; left: 30px; right: 30px; bottom: 0; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--w-dim) 50%, transparent); pointer-events: none; }
+.pb-line { position: absolute; left: 30px; right: 30px; bottom: 6px; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--w-dim) 50%, transparent); pointer-events: none; }
 .pb-fill { height: 100%; border-radius: 2px; background: var(--w-acc); }
 
 /* ---------- Runde 75 Nachbesserung: Blatt hinter den drei Punkten in der Farbwelt (nur Audio-Reiter, nur dieses Blatt) ----------
@@ -504,9 +510,15 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sh
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-grip { background: var(--w-soft); opacity: 0.6; }
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-x { color: var(--w-soft); }
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-x:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-head { color: var(--w-soft); margin-bottom: var(--s-1); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-confirm { color: var(--w-ink); min-height: 0; margin-bottom: 0; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-confirm:not(:empty) { min-height: var(--s-6); margin-bottom: var(--s-2); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-head { color: var(--w-soft); }
+/* Bestätigung statt leerem Band: Kanalzeile und Bestätigung teilen sich ein Rasterfeld (Höhe 24 px, ändert sich nie), es ist nur eines sichtbar. Die Live-Region bleibt im DOM. */
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot { display: grid; margin-bottom: var(--s-1); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot > * { grid-area: 1 / 1; min-height: var(--s-6); margin: 0; display: flex; align-items: center; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-confirm { color: var(--w-ink); visibility: hidden; }
+/* Rückgängig sitzt rechts in demselben Feld (volle 44 px Trefferfläche über die Zeilenhöhe hinaus), das Blatt wird dadurch nicht höher */
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot > .note-undo { width: auto; min-height: 44px; margin: -10px 0; padding: 0 var(--s-3); justify-self: end; position: relative; z-index: 1; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot[data-confirming] .note-confirm { visibility: visible; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot[data-confirming] .sheet-head { visibility: hidden; }
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask,
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip { color: var(--w-ink); }
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask .icon,
@@ -523,3 +535,6 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sh
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-input-label,
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-back { color: var(--w-soft); }
 html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-done { background: var(--w-acc); color: var(--w-bg); }
+
+/* Runde 75: Abrufkarte im Audio-Reiter: linke und rechte Kante 24 px wie die Kopfzeile (sonst 20 px) */
+.vfeed[data-phone][data-form='audio'][data-area][data-recall] .vrecall-page { padding-left: 24px; padding-right: 24px; }

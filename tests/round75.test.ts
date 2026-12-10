@@ -62,7 +62,7 @@ describe('Runde 75: Leiste und Zeile', () => {
     expect(css).toMatch(/\.pb-bar \{[^}]*left: 24px;[^}]*right: 24px;[^}]*bottom: var\(--ph-pb\);[^}]*height: 60px;[^}]*border-radius: 30px;/s);
   });
   it('Fortschritt: 3 px Linie in der Leiste, 30 px eingerückt, Spur gedimmt bei halber Deckkraft, Füllung Akzent, nur Anzeige', () => {
-    expect(css).toMatch(/\.pb-line \{[^}]*left: 30px; right: 30px; bottom: 0; height: 3px;[^}]*var\(--w-dim\) 50%[^}]*pointer-events: none;/);
+    expect(css).toMatch(/\.pb-line \{[^}]*left: 30px; right: 30px; bottom: 6px; height: 3px;[^}]*var\(--w-dim\) 50%[^}]*pointer-events: none;/);
     expect(css).toMatch(/\.pb-fill \{ height: 100%; border-radius: 2px; background: var\(--w-acc\); \}/);
     expect(bar.indexOf('pb-line')).toBeLessThan(bar.lastIndexOf('</div>'));
     expect(bar.indexOf('pb-line')).toBeGreaterThan(bar.indexOf('testid="more"'));
@@ -105,5 +105,30 @@ describe('Runde 75: Schrift', () => {
   });
   it('der Precache der PWA erfasst woff2 (vite.config.ts), die neue Datei geht also ohne weitere Liste mit', () => {
     expect(readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')).toContain('woff2}');
+  });
+});
+
+describe('Runde 75 Auflagen', () => {
+  const rd = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const feed = rd('../src/moments/MomentFeed.tsx');
+  const content = rd('../src/moments/phone/PhoneContent.tsx');
+  const sheet = rd('../src/moments/NoteSheet.tsx');
+  const css = rd('../src/moments/phone/phone.css');
+  it('Farbwelt nur im aktiven Audio-Reiter', () => {
+    expect(feed).toContain("data-area={ph && active && form === 'audio' && m ? m.area : undefined}");
+    expect(feed).toContain('live={active}');
+    expect(content).toContain('p.live !== false');
+    expect(content).toContain('coreBase');
+  });
+  it('Blatt: Bestaetigung im Kopfplatz, Zurueck und Weiter gesperrt', () => {
+    expect(sheet).toContain('note-headslot');
+    expect(sheet).toContain('disabled={!playback.canPrev || !!confirm}');
+    expect(sheet).toContain('data-testid="sheet-next" disabled={!!confirm}');
+    expect(sheet).toContain("closest('.sheet-body')?.scrollTo({ top: 0 })");
+    expect(css).toMatch(/\.note-headslot \{[^}]*display: grid/);
+  });
+  it('Leiste fuenf gleiche Spalten, Abrufkarte 24 px', () => {
+    expect(css).toMatch(/\.pb-bar \{[^}]*repeat\(5, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/\[data-recall\] \.vrecall-page \{ padding-left: 24px; padding-right: 24px; \}/);
   });
 });
