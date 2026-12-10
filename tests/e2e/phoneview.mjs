@@ -1992,7 +1992,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           img: img ? { ...R(img), vis, fit: ics.objectFit, dfit: img.dataset.fit, pos: ics.objectPosition, filter: ics.filter, bf: ics.backdropFilter, anim: ics.animationName, trans: ics.transitionDuration, bgi: ics.backgroundImage, alt: img.getAttribute('alt'), lazy: img.getAttribute('loading'), dec: img.getAttribute('decoding'), ref: img.getAttribute('referrerpolicy'), aw: img.getAttribute('width'), hh: img.getAttribute('height'), src: img.getAttribute('src'), done: img.complete && img.naturalWidth > 0, nw: img.naturalWidth, nh: img.naturalHeight, radius: scs.borderTopLeftRadius, bw: sas.borderTopWidth, bs: sas.borderTopStyle, bc: sas.borderTopColor, inCard: !!slot && img.parentElement === slot && slot.parentElement === card, op: parseFloat(ics.opacity) } : null,
           out: lineInfo('ph-lyric-out'), cur: lineInfo('caption'), next: lineInfo('ph-lyric-next'), next2: lineInfo(`.ph-row[data-i='${curI + 2}']`), next3: lineInfo(`.ph-row[data-i='${curI + 3}']`), note: note ? R(note) : null, noteText: note?.textContent ?? null,
           slot: slot ? { ...R(slot), state: slot.dataset.state, where: slot.dataset.where, bg: scs.backgroundColor, vis: scs.display !== 'none' && slot.getBoundingClientRect().height > 0 } : null,
-          count: document.querySelectorAll('[data-testid=ph-cover]').length, small: document.querySelectorAll('.ph-chiprow img, .ph-cover, .ph-chiprow [data-cover]').length,
+          count: document.querySelectorAll('[data-testid=ph-cover]').length, small: document.querySelectorAll('.pa-meta img, .pa-meta .ph-cover, .pa-meta [data-cover]').length,
           hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-actions]') ?? q('[data-testid=ph-bar]')), row: R(q('.pa-meta')), src: R(q('[data-testid=source]')), chips: R(q('[data-testid=speaker-line]')), iw: innerWidth, ih: innerHeight, contentBox: R(q('[data-testid=ph-audio]')),
           cc: null /* Runde 75: kein CC-Knopf mehr */,
         };
@@ -2386,7 +2386,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const symPre = await symOf();
         r.notes[`${tag} vor dem Laden`] = { slot: pre.slot, img: pre.img ? { op: pre.img.op, done: pre.img.done } : null, cur: pre.cur, d: preD };
         const alpha = (col) => { const m = /\/\s*([\d.]+)\s*\)/.exec(col ?? '') ?? /rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(col ?? ''); return m ? parseFloat(m[1]) : /^(rgb|color)\(/.test(col ?? '') ? 1 : null; };
-        c[`${tag} vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)`] = !!pre.slot && pre.slot.vis && pre.slot.state === 'wait' && Math.abs(pre.slot.w - pre.slot.h) <= 1 && Math.round(pre.slot.w) === 40 && pre.art === 'top';
+        c[`${tag} vor dem Laden: Quadrat reserviert (Fläche sichtbar, quadratisch, Zustand wait)`] = !!pre.slot && pre.slot.vis && pre.slot.state === 'wait' && Math.abs(pre.slot.w - pre.slot.h) <= 1 && Math.round(pre.slot.w) === 48 && pre.art === 'top';
         c[`${tag} vor dem Laden: Fläche in der Bereichsfarbe mit niedriger Deckkraft (Alpha unter 0,3, über 0)`] = !!pre.slot && alpha(pre.slot.bg) > 0 && alpha(pre.slot.bg) < 0.3;
         c[`${tag} vor dem Laden: Bild nicht geladen, unsichtbar (Deckkraft 0), keine Zeitgrenze (Diag late nach 600 ms, Quadrat bleibt)`] = !!pre.img && !pre.img.done && pre.img.op === 0 && preD.length === 1 && preD[0] === `cover: ${idOf(68)} late 600ms`;
         c[`${tag} vor dem Laden: Zeilen unter dem Quadrat, nichts überlappt`] = !!pre.slot && linesOk({ ...pre, img: pre.slot }, true);
@@ -2606,7 +2606,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         r.notes[`${tag} Sprung`] = { back, jump };
         await rest();
         const backTop = Math.round((await info()).cur.t * 10) / 10;
-        c[`${tag}: Sprung zurück erreicht die Zeile, in Ruhe am Anker, keine Bewegung bleibt hängen`] = back && Math.abs(backTop - tops[0]) <= 1 && await pg.evaluate(() => document.getAnimations().filter((x) => x.transitionProperty === 'transform').length === 0);
+        // Runde 75: Messwerte des Hubs (Hinweis zu Chromium) immer ausgeben, Toleranz unverändert
+        const hang = await pg.evaluate(() => document.getAnimations().filter((x) => x.transitionProperty === 'transform').length);
+        r.notes[`${tag} Sprung zurück Messwerte`] = { back, backTop, top0: tops[0], hangendeTransformUebergaenge: hang };
+        console.error(`Sprung zurück ${tag} (${prog.browser}): back ${back}, backTop ${backTop}, tops[0] ${tops[0]}, hängende transform-Übergänge ${hang}`);
+        c[`${tag}: Sprung zurück erreicht die Zeile, in Ruhe am Anker, keine Bewegung bleibt hängen`] = back && Math.abs(backTop - tops[0]) <= 1 && hang === 0;
         c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
         await o.browser.close();
       }
@@ -2812,7 +2816,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const fr = await pg.evaluate(() => { window.__ov.on = false; return window.__ov.f; });
         const fin = await pg.evaluate(() => { const col = document.querySelector('.ph-col'); const cur = document.querySelector('.ph-row[data-role=cur]'); const m = getComputedStyle(col).transform; return { y: m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0, want: -cur.offsetTop, anims: document.getAnimations().length, rowsStyled: [...document.querySelectorAll('.ph-row')].filter((e) => e.hasAttribute('style')).length }; });
         let bigStep = 0; let bigVisible = 0; let minCo = 1; let b2 = 0;
-        for (let f = 1; f < fr.length; f++) { const st = Math.abs(fr[f].y - fr[f - 1].y); minCo = Math.min(minCo, fr[f].co); if (st > 38) { bigStep++; if (fr[f].co > 0.05) bigVisible++; } for (let k = 1; k < fr[f].rows.length; k++) b2 = Math.max(b2, Math.abs(fr[f].rows[k][1] - fr[f].rows[k - 1][2] - 12)); }
+        for (let f = 1; f < fr.length; f++) { const st = Math.abs(fr[f].y - fr[f - 1].y); minCo = Math.min(minCo, fr[f].co); if (st > 51) { bigStep++; if (fr[f].co > 0.05) bigVisible++; } for (let k = 1; k < fr[f].rows.length; k++) b2 = Math.max(b2, Math.abs(fr[f].rows[k][1] - fr[f].rows[k - 1][2] - 16)); }
         r.notes['51e Sprung'] = { c0, c1, frames: fr.length, bigStep, bigVisible, minCo, b2, fin };
         c['51e h: Sprung über 8 Zeilen vor und zurück ausgeführt'] = c1 >= c0 + 8 && fr.length > 20;
         c['51e h: während des Sprungs wird die Spalte nur unsichtbar umgesetzt (kein Bild mit großem Schritt bei sichtbarer Spalte), sie blendet aus (unter 0,05)'] = bigStep >= 2 && bigVisible === 0 && minCo < 0.05;
@@ -3216,7 +3220,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const q = (x) => document.querySelector(x);
           const st = q('.status'); const sp = st?.querySelector('span'); const cs = st ? getComputedStyle(st) : null;
           const others = {};
-          for (const [n, sel] of [['chip', '.ph-chips'], ['kanal', '.ph-speaker'], ['hook', '[data-testid=hook]'], ['text', '[data-testid=text-view]'], ['audio', '[data-testid=ph-audio]'], ['video', '[data-testid=ph-video]'], ['karte', '[data-testid=ph-lyrics]'], ['zeilen', '.ph-lyr-body'], ['symbol', '[data-testid=ph-idle-sym] svg'], ['quadrat', '.ph-art'], ['zitat', '.dtx-quote'], ['meta', '[data-testid=ph-origin]'], ['apply', '[data-testid=ph-apply]'], ['aktionen', '[data-testid=ph-actions]'], ['leiste', '[data-testid=ph-bar]'], ['kopf', '.ph-head'], ['band', '.vslot[aria-hidden=false] .vframe > div'], ['quelle', '.ph-src']]) { const e = q(sel); if (e) others[n] = R(e); }
+          for (const [n, sel] of [['chip', '.ph-chips'], ['kanal', '.ph-speaker'], ['hook', '[data-testid=hook]'], ['text', '[data-testid=text-view]'], ['audio', '[data-testid=ph-audio]'], ['video', '[data-testid=ph-video]'], ['karte', '[data-testid=ph-lyrics]'], ['zeilen', '.ph-lyr-body'], ['symbol', '[data-testid=ph-idle-sym] svg'], ['quadrat', '.ph-art'], ['zitat', '.dtx-quote'], ['meta', '[data-testid=ph-origin]'], ['apply', '[data-testid=ph-apply]'], ['aktionen', '[data-testid=ph-actions]'], ['leiste', '[data-testid=ph-bar]'], ['leiste', '[data-testid=ph-bar]'], ['kopf', '.ph-head'], ['band', '.vslot[aria-hidden=false] .vframe > div'], ['quelle', '.ph-src']]) { const e = q(sel); if (e) others[n] = R(e); }
           // Kinder des Inhalts (Texte und Tasten)
           const kids = [...document.querySelectorAll('.ph-audio *, .ph-video *, [data-testid=text-view] *, .ph-actions button, .ph-bar button, .ph-head button')].filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e.closest('.ph-row') ?? e).opacity !== '0' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() || e.tagName === 'BUTTON' || e.tagName === 'IMG')).map((e) => { const x = R(e); const ar = e.closest('.ph-lyr-body'); if (ar) { const ab = ar.getBoundingClientRect(); x.t = Math.max(x.t, ab.top); x.b = Math.min(x.b, ab.bottom); x.h = Math.max(0, x.b - x.t); } return x; }).filter((x) => x.h > 0);
           return { st: R(st), kind: st?.getAttribute('data-status'), text: st?.textContent.trim(), bg: cs?.backgroundColor, lh: parseFloat(getComputedStyle(sp).lineHeight), sh: sp.scrollHeight, ch: sp.clientHeight, spanH: sp.getBoundingClientRect().height, others, kids, count: document.querySelectorAll('.status').length, content: R(q('[data-testid=text-view], [data-testid=ph-audio], [data-testid=ph-video]')), row: q('.vfeed').hasAttribute('data-statusrow') };
@@ -3228,7 +3232,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         r.notes[kk] = { st: S.st, kind: S.kind, content: S.content, before };
         c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= S.lh - 0.5 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
         c[`${kk}: schneidet kein Rechteck von Chip, Kanal, Überschrift, Inhalt, Karte, Aktionsreihe, Leiste, Kopf`] = !!S.st && Object.entries(S.others).every(([n, rr]) => skip.has(n) || !hitR(S.st, rr)) && S.kids.every((rr) => !hitR(S.st, rr));
-        c[`${kk}: direkt über der Aktionsreihe, Inhalt endet darüber`] = !!S.st && (form === 'audio' ? S.others.aktionen.t - S.st.b >= 1 && S.st.b <= S.others.karte.b - 0.5 && S.st.l >= S.others.karte.l && S.st.r <= S.others.karte.r && S.st.t >= S.others.zeilen.b - 0.5 : Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5);
+        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5);
         // Meldung ohne Rest: Text wird bei sehr langer Meldung einzeilig mit Auslassung (Sync-Fehler und jede andere Art)
         await pg2.evaluate(() => { const sp = document.querySelector('.status > span'); sp.textContent = 'Sync failed, will retry, the server did not answer in time and the next attempt starts in a minute or so'; });
         const L = await stat();
