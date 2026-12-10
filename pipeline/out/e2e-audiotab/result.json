@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T17:03:50.710Z",
+ "at": "2026-12-10T18:21:36.589Z",
  "runs": [
   {
    "browser": "webkit",
@@ -93,7 +93,7 @@
     "openCardNotBackOnReturn": true
    },
    "notes": {
-    "iosTapMs": 2,
+    "iosTapMs": 6,
     "iosGestureLines": [
      "deck: waiting for tap atshort1 (no gesture or sound off)",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
@@ -101,7 +101,7 @@
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
-     "deck: gesture unlock 5 elements ok=0 rejected=5 timeout=0 after 1 ms",
+     "deck: gesture unlock 5 elements ok=0 rejected=5 timeout=0 after 0 ms",
      "deck: gesture pointerdown unlocked 1/6",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
@@ -125,7 +125,7 @@
      ],
      "n": 56
     },
-    "rfSwipeMs": 409,
+    "rfSwipeMs": 411,
     "bgLines": [
      "bg: mediasession none to playing (feed paused=false) hidden=false",
      "bg: deck page hidden: paused=false ended=false t=0.1 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
@@ -158,7 +158,7 @@
      "bg: started atshort9:0",
      "bg: next atshort9:0",
      "bg: refill atshort8 (pool 1/0, target 2)",
-     "bg: refill ready atshort8 after 32 ms",
+     "bg: refill ready atshort8 after 31 ms",
      "bg: deck advance to atshort9: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
      "bg: deck advance atshort9 to atshort2: swap and play() in this handler, new element true, next from storage false, readyState 0",
@@ -170,47 +170,47 @@
     "tempoWaiting": 0,
     "tempoPaused": 9,
     "cue": {
-     "worst": 0,
-     "n": 257,
+     "worst": 1,
+     "n": 252,
      "shownLate": 0,
      "shownNow": 0,
      "gaps": [
       [
-       "0.12",
+       "0.11",
        2,
        2
       ],
       [
-       "3.32",
+       "3.31",
        34,
        34
       ],
       [
-       "6.23",
-       63,
-       63
+       "6.52",
+       66,
+       66
       ],
       [
-       "9.35",
-       94,
-       94
+       "9.70",
+       98,
+       98
       ],
       [
-       "12.54",
-       126,
-       126
+       "12.84",
+       129,
+       129
       ],
       [
-       "15.66",
-       157,
-       157
+       "15.95",
+       160,
+       160
       ]
      ],
      "rate": 2
     },
     "cueTempo": {
      "worst": 0,
-     "n": 221,
+     "n": 229,
      "rates": [
       1,
       1.5,
@@ -223,10 +223,10 @@
      "played": 10,
      "lines": [
       "bg: mediasession none to playing (feed paused=false) hidden=false",
-      "bg: deck page hidden: paused=false ended=false t=0.0 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
+      "bg: deck page hidden: paused=false ended=false t=0.1 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
       "bg: left atrecall0:0",
-      "bg: deck page hidden +1 s: paused=false ended=false t=1.0 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
-      "bg: deck clip end via timeupdate hidden=true pool=3 onAdvance=true advance=yes rs=0 muted=false t=4.0",
+      "bg: deck page hidden +1 s: paused=false ended=false t=1.1 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
+      "bg: deck clip end via timeupdate hidden=true pool=5 onAdvance=true advance=yes rs=0 muted=false t=4.0",
       "bg: ms playbackState playing (swap)",
       "bg: deck advance atrecall0 to atrecall1: swap and play() in this handler, new element true, next from storage false, readyState 0",
       "bg: ended atrecall0:0",
@@ -234,21 +234,17 @@
       "bg: next atrecall1:0",
       "bg: deck page hidden +5 s: paused=true ended=false t=4.0 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
       "bg: deck advance to atrecall1: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
-      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
+      "bg: deck clip end via timeupdate hidden=true pool=4 onAdvance=true advance=yes rs=0 muted=false t=4.0",
       "bg: deck advance atrecall1 to atrecall7: swap and play() in this handler, new element true, next from storage false, readyState 0",
       "bg: ended atrecall1:0",
       "bg: started atrecall7:0",
       "bg: next atrecall7:0",
-      "bg: refill atrecall8 (pool 1/0, target 2)",
-      "bg: refill ready atrecall8 after 31 ms",
       "bg: deck advance to atrecall7: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
-      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
+      "bg: deck clip end via timeupdate hidden=true pool=3 onAdvance=true advance=yes rs=0 muted=false t=4.0",
       "bg: deck advance atrecall7 to atrecall3: swap and play() in this handler, new element true, next from storage false, readyState 0",
       "bg: ended atrecall7:0",
       "bg: started atrecall3:0",
-      "bg: next atrecall3:0",
-      "bg: refill atrecall2 (pool 1/0, target 2)",
-      "bg: refill ready atrecall2 after 30 ms"
+      "bg: next atrecall3:0"
      ]
     }
    },
@@ -410,7 +406,7 @@
      "bg: started atshort9:0",
      "bg: next atshort9:0",
      "bg: refill atshort8 (pool 1/0, target 2)",
-     "bg: refill ready atshort8 after 30 ms",
+     "bg: refill ready atshort8 after 31 ms",
      "bg: deck advance to atshort9: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
      "bg: deck advance atshort9 to atshort2: swap and play() in this handler, new element true, next from storage false, readyState 0",
@@ -439,7 +435,7 @@
        47
       ],
       [
-       "0.94",
+       "0.93",
        10,
        10
       ],
@@ -450,11 +446,11 @@
       ],
       [
        "3.60",
-       37,
-       37
+       36,
+       36
       ],
       [
-       "4.94",
+       "4.93",
        50,
        50
       ],
@@ -465,11 +461,11 @@
       ],
       [
        "7.60",
-       77,
-       77
+       76,
+       76
       ],
       [
-       "8.94",
+       "8.93",
        90,
        90
       ],
@@ -480,11 +476,11 @@
       ],
       [
        "11.60",
-       117,
-       117
+       116,
+       116
       ],
       [
-       "12.94",
+       "12.93",
        130,
        130
       ]
@@ -579,7 +575,7 @@
     "pillCountedInSignals": true
    },
    "notes": {
-    "firstSoundMs": 2706,
+    "firstSoundMs": 2703,
     "diag": [
      "deck: start order none first=pod-0006:82 heads=6 usable=6 stock=0",
      "deck: src net pod-0006",
@@ -618,7 +614,7 @@
      "want": "https://i.ytimg.com/vi/pod-0013/hqdefault.jpg",
      "id": "pod-0013:82"
     },
-    "lockNextMs": 15,
+    "lockNextMs": 18,
     "lockNextLines": [
      "deck: swap pod-0013 ready=true pool=1",
      "deck play#3 swap rs=4 muted=false t=82.0",
