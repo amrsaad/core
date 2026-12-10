@@ -248,7 +248,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-lyrics[data-art='top'][data-head] > .ph-idle-sym { display: flex; }
 /* Runde 75: ohne Untertitel ist das große Titelbild die Hauptsache (auf der Grundfarbe, ohne Rahmen), der Titel steht darunter (bis zu drei Zeilen, 100 px Reserve) */
 .ph-lyrics[data-art='fill'] { display: grid; grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 16px; }
-.ph-lyrics[data-art='fill'] > .ph-art { width: min(100cqw, calc(100cqh - 100px)); height: min(100cqw, calc(100cqh - 100px)); }
+.ph-lyrics[data-art='fill'] > .ph-art { justify-self: center; width: min(100cqw, calc(100cqh - 100px)); height: min(100cqw, calc(100cqh - 100px)); }
 .ph-lyrics[data-art='fill'] .ph-hooktap { min-width: 0; }
 .ph-lyrics[data-art='fill'] .pa-hook { font-size: 22px; line-height: 28px; -webkit-line-clamp: 3; line-clamp: 3; }
 

@@ -154,6 +154,12 @@ const POOL_N = await poolOf([90, 91]);
 const POOL_61 = await poolOf([110, 111, 112]);
 const POOL_62 = await poolOf([120, 121, 122, 123, 124, 125, 126, 127]);
 ALL.push(M101);
+// Runde 75: je ein Audio-Moment der Bereiche body, beat und brain für die Farbwelt (frei erfundene Testtexte)
+const M130 = mk(130, 'body', { form: 'audio', audio: true, hls: 'https://stream.test/130.m3u8', hook: 'Testmoment 130 body, ein Satz mit etwas mehr Text damit der Titel auf zwei Zeilen kommt und gekürzt wird', thumb: 'https://img.test/cover130.png' });
+const M131 = mk(131, 'beat', { form: 'audio', audio: true, hls: 'https://stream.test/131.m3u8', thumb: 'https://img.test/cover131.png' });
+const M132 = mk(132, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/132.m3u8', thumb: 'https://img.test/cover132.png' });
+ALL.push(M130, M131, M132);
+const POOL_W = await poolOf([130, 131, 132]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
 const POOL_G = await poolOf([40, 58, 59]);
 const POOL_T = await poolOf([40], [48, 63, 64]);
@@ -279,7 +285,7 @@ const GEOM = () => {
   const hook = hookEl ? { ...R(hookEl), sh: hookEl.scrollHeight, ch: hookEl.clientHeight, size: parseFloat(getComputedStyle(hookEl).fontSize), step: hookEl.dataset.step ?? null } : null;
   const lyrics = R(q('[data-testid=ph-lyrics]'));
   // Alle Tasten (Kopf, Aktionsreihe, Leiste, Source) und ihre Größe
-  const btns = [...document.querySelectorAll('.ph-head button, .ph-actions button, .ph-bar button, .ph-src, [data-testid=source]')].filter(vis).map((e) => { const r = R(e); return { id: e.dataset.testid ?? e.getAttribute('aria-label') ?? e.textContent.trim(), w: r.w, h: r.h, b: r.b, t: r.t, l: r.l, r: r.r }; });
+  const btns = [...document.querySelectorAll('.ph-head button, .ph-actions button, .ph-bar button, .pb-bar button, .ph-src, [data-testid=source]')].filter(vis).map((e) => { const r = R(e); return { id: e.dataset.testid ?? e.getAttribute('aria-label') ?? e.textContent.trim(), w: r.w, h: r.h, b: r.b, t: r.t, l: r.l, r: r.r }; });
   const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
   // Inhalt als Fläche zwischen Kopf und Aktionsreihe: alles Sichtbare des Inhalts liegt darin
   const inner = [R(q('[data-testid=ph-audio]')), R(q('[data-testid=ph-video]')), form === 'text' ? R(q('[data-testid=text-view]')) : null, form === 'video' ? band : null].filter(Boolean);
@@ -289,7 +295,7 @@ const GEOM = () => {
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) if (hit(parts[names[i]], parts[names[j]])) overlaps.push(`${names[i]} x ${names[j]}`);
   for (const [n, c] of [['content', content], ['band', form === 'video' ? band : null]]) for (const nm of names) if (c && hit(c, parts[nm])) overlaps.push(`${n} x ${nm}`);
   // Text im Inhalt (Kinder) liegt ganz zwischen Kopf und Aktionsreihe
-  const lo = head ? head.b : 0, hi = actions ? actions.t : H;
+  const lo = head ? head.b : 0, hi = actions ? actions.t : form === 'audio' && bar ? bar.t : H;
   const outside = inner.some((r) => r.t < lo - 0.5 || r.b > hi + 0.5);
   // Der Hook liegt ganz im Inhaltsblock (nichts verdeckt, nichts darunter geschnitten)
   const hookInside = !hook || !content || (hook.t >= content.t - 0.5 && hook.b <= content.b + 0.5);
@@ -297,13 +303,15 @@ const GEOM = () => {
   const chips = R(q('[data-testid=speaker-line]'));
   const stack = [chips, hook, lyrics].filter(Boolean);
   let stackOverlap = false;
-  for (let i = 0; i < stack.length; i++) for (let j = i + 1; j < stack.length; j++) if (hit(stack[i], stack[j])) stackOverlap = true;
+  // Runde 75: ohne Untertitel steht der Titel unter dem großen Titelbild in der Fläche selbst (Kind der Fläche), das ist keine Überschneidung
+  const hookInLyrics = !!hookEl?.closest('[data-testid=ph-lyrics]');
+  for (let i = 0; i < stack.length; i++) for (let j = i + 1; j < stack.length; j++) if (hit(stack[i], stack[j]) && !(hookInLyrics && (stack[i] === lyrics || stack[j] === lyrics))) stackOverlap = true;
   return {
     W, H, safeB, safeT, form, head, actions, bar, band, content, hook, lyrics, btns, overlaps, outside, hookInside, stackOverlap,
     scrollX: document.documentElement.scrollWidth > W + 1, scrollY: document.scrollingElement.scrollHeight > H + 1,
-    outsideWindow: [head, actions, bar].some((r) => !r || r.l < -0.5 || r.r > W + 0.5 || r.t < -0.5 || r.b > H + 0.5),
+    outsideWindow: (form === 'audio' ? [head, bar] : [head, actions, bar]).some((r) => !r || r.l < -0.5 || r.r > W + 0.5 || r.t < -0.5 || r.b > H + 0.5),
     // Unterkante der letzten Taste der Leiste über der sicheren Unterkante
-    lowest: Math.max(...[...document.querySelectorAll('.ph-bar button')].filter(vis).map((e) => e.getBoundingClientRect().bottom)),
+    lowest: Math.max(...[...document.querySelectorAll('.ph-bar button, .pb-bar button')].filter(vis).map((e) => e.getBoundingClientRect().bottom)),
   };
 };
 /** Runde 48: Was liegt am Punkt (Breite/2, Höhe-2)? Erste nicht durchsichtige Hintergrundfarbe von dort nach oben, verglichen mit der Farbe der unteren Leiste */
@@ -349,13 +357,17 @@ const CONTRAST = () => {
 const geomOk = (g, tag, c, notes) => {
   const must = (name, ok, detail) => { c[`${tag} ${name}`] = !!ok; if (!ok) notes[`${tag} ${name}`] = detail; };
   must('Leiste im Fenster', !g.outsideWindow && g.scrollX === false && g.scrollY === false, { head: g.head, actions: g.actions, bar: g.bar });
-  must('Leiste über der sicheren Unterkante', g.bar && Math.abs(g.bar.b - g.H) <= 0.5 && g.lowest <= g.H - g.safeB + 1.5, { lowest: g.lowest, H: g.H, safeB: g.safeB, bar: g.bar });
-  must('Aktionsreihe direkt über der Leiste', g.actions && g.bar && Math.abs(g.actions.b - g.bar.t) <= 1, { actions: g.actions, bar: g.bar });
+  // Runde 75: im Audio-Reiter schwebt die Leiste (60 px) im Abstand --ph-pb über der Unterkante, es gibt keine Aktionsreihe mehr
+  const audio = g.form === 'audio';
+  must('Leiste über der sicheren Unterkante', g.bar && (audio ? g.bar.b <= g.H - g.safeB + 0.5 && g.bar.b >= g.H - Math.max(16, g.safeB) - 0.5 : Math.abs(g.bar.b - g.H) <= 0.5) && g.lowest <= g.H - g.safeB + 1.5, { lowest: g.lowest, H: g.H, safeB: g.safeB, bar: g.bar });
+  if (!audio) must('Aktionsreihe direkt über der Leiste', g.actions && g.bar && Math.abs(g.actions.b - g.bar.t) <= 1, { actions: g.actions, bar: g.bar });
   must('Kopf unter der Statusleiste', g.head && g.head.b - g.safeT >= 43.5 && g.head.b - g.safeT <= 44.5, { head: g.head, safeT: g.safeT });
   must('keine Überschneidung', g.overlaps.length === 0 && !g.outside && !g.stackOverlap, { overlaps: g.overlaps, outside: g.outside, stack: g.stackOverlap });
-  must('alle Tasten mindestens 44 px', g.btns.length >= 7 && g.btns.every((b) => b.w >= 43.5 && b.h >= 43.5), g.btns.filter((b) => b.w < 43.5 || b.h < 43.5));
+  must('alle Tasten mindestens 44 px', g.btns.length >= (audio ? 9 : 7) && g.btns.every((b) => b.w >= 43.5 && b.h >= 43.5), g.btns.filter((b) => b.w < 43.5 || b.h < 43.5));
   must('Tasten im Fenster', g.btns.every((b) => b.l >= -0.5 && b.r <= g.W + 0.5 && b.t >= 0 && b.b <= g.H + 0.5), g.btns);
-  if (g.hook) must('Hook nicht abgeschnitten', g.hook.sh <= g.hook.ch + 3 && g.hookInside, g.hook);
+  if (g.hook && !audio) must('Hook nicht abgeschnitten', g.hook.sh <= g.hook.ch + 3 && g.hookInside, g.hook);
+  // Runde 75: im Audio ist der Titel auf zwei Zeilen begrenzt (Auslassung), er liegt ganz im Inhaltsblock
+  if (g.hook && audio) must('Titel höchstens zwei Zeilen und im Inhalt', g.hook.ch <= 2 * 30 + 1 && g.hookInside, g.hook);
 };
 const mkRect = (r) => (r ? `${Math.round(r.l)},${Math.round(r.t)} ${Math.round(r.w)}x${Math.round(r.h)}` : null);
 
@@ -425,6 +437,119 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     process.exit(1);
   }, 35 * 60 * 1000);
   try {
+    // ---------- Runde 75: Audio-Reiter, Farbwelt, Leiste, Zeile, Menü ----------
+    sec('Runde 75: Audio-Reiter, Farbwelt, schwebende Leiste, Zeile, Menü hinter den drei Punkten');
+    {
+      const WORLD = { brain: { bg: [27, 22, 80], bar: [44, 37, 128] }, body: { bg: [6, 52, 43], bar: [12, 84, 69] }, beat: { bg: [61, 31, 5], bar: [94, 50, 9] } };
+      const SZ75 = [{ name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 }, SIZES[1]];
+      const R75 = () => {
+        const q = (x) => document.querySelector(x);
+        const feed = q('.vfeed');
+        const col = (cs) => { const m = cs.match(/[\d.]+/g).map(Number); return m.slice(0, 3); };
+        const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, r) => r - p); return (x + 0.05) / (y + 0.05); };
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+        const bg = col(getComputedStyle(feed).backgroundColor);
+        const cur = q('.ph-row[data-role=cur]');
+        const kick = q('.pa-kicker');
+        const bar = q('[data-testid=ph-bar]');
+        const keys = bar ? [...bar.querySelectorAll('button')].map((b) => ({ id: b.dataset.testid, label: b.getAttribute('aria-label'), ...R(b) })) : [];
+        const roots = [q('.head.ph-head'), q('.ph-audio'), q('.pb-bar'), q('.pb-line'), q('.status')].filter(Boolean);
+        const borders = [];
+        for (const root of roots) for (const e of [root, ...root.querySelectorAll('*')]) {
+          const cs = getComputedStyle(e);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+            const w = parseFloat(cs[`border${side}Width`]);
+            const c = cs[`border${side}Color`];
+            const a = c.startsWith('rgba') ? parseFloat(c.split(',')[3]) : 1;
+            if (w > 0 && cs[`border${side}Style`] !== 'none' && a > 0) borders.push(`${e.tagName.toLowerCase()}.${String(e.className).slice(0, 30)} ${side} ${w}px ${c}`);
+          }
+        }
+        const meta = R(q('.pa-meta')), lyr = R(q('[data-testid=ph-lyrics]')), head = R(q('.ph-head')), barR = R(bar);
+        const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
+        return {
+          area: feed.dataset.area, bg, htmlBg: col(getComputedStyle(document.documentElement).backgroundColor), bodyBg: col(getComputedStyle(document.body).backgroundColor), theme: q('meta[name=theme-color]')?.content ?? null,
+          curSize: cur ? parseFloat(getComputedStyle(cur).fontSize) : null, curColor: cur ? col(getComputedStyle(cur).color) : null, curFont: cur ? getComputedStyle(cur).fontFamily : null,
+          inkRatio: cur ? ratio(col(getComputedStyle(cur).color), bg) : 0, softRatio: kick ? ratio(col(getComputedStyle(kick).color), bg) : 0,
+          bars: document.querySelectorAll('[data-testid=ph-bar]').length, oldRows: document.querySelectorAll('.ph-actions, .ph-act, .ph-pill, .ph-time').length, keys, barR, W: innerWidth, H: innerHeight,
+          safeB: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0,
+          borders, meta, lyr, head, overlaps: [hit(head, meta) && 'head x meta', hit(meta, lyr) && 'meta x lyrics', hit(lyr, barR) && 'lyrics x bar', hit(meta, barR) && 'meta x bar', hit(head, lyr) && 'head x lyrics'].filter(Boolean),
+          curInLyr: cur ? (R(cur).t >= lyr.t - 0.5 && R(cur).b <= lyr.b + 0.5) : false,
+          line: R(q('[data-testid=ph-timeline]')), fillW: R(q('[data-testid=ph-fill]'))?.w ?? null,
+        };
+      };
+      const dismiss = async (pg) => { await pg.mouse.click(200, 30); await waitFor(pg, () => !document.querySelector('[data-testid=note-sheet]'), undefined, 3000); await settle(pg); };
+      for (const size of SZ75) {
+        const o = await open(type, size, { pool: POOL_W, tab: 'audio' });
+        const pg = o.pg;
+        for (const [n, area] of [[130, 'body'], [131, 'beat'], [132, 'brain']]) {
+          const T = `R75 ${size.name} ${area}`;
+          await showMoment(pg, idOf(n));
+          await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0, undefined, 6000);
+          await pg.waitForTimeout(900);
+          const a = await pg.evaluate(R75);
+          const W = WORLD[area];
+          const eq = (x, y) => x.every((v, i) => Math.abs(v - y[i]) <= 1);
+          c[`${T} (a) Hintergrund des Wurzelelements ist die Farbwelt des Bereichs`] = a.area === area && eq(a.bg, W.bg);
+          c[`${T} (a) Seite hinter dem Feed (html, body) und theme-color zeigen die Grundfarbe`] = eq(a.htmlBg, W.bg) && eq(a.bodyBg, W.bg) && typeof a.theme === 'string' && a.theme.length === 7 && eq([1, 3, 5].map((i) => parseInt(a.theme.slice(i, i + 2), 16)), W.bg);
+          c[`${T} (b) aktuelle Zeile mindestens 30 px, Space Grotesk`] = a.curSize >= 30 && /Space Grotesk/.test(a.curFont ?? '');
+          c[`${T} (c) genau eine Leiste mit fünf Tasten, keine alten Reihen`] = a.bars === 1 && a.keys.length === 5 && a.oldRows === 0 && a.keys.map((k) => k.id).join() === 'like,save,ctl-play,share,more' && a.keys.every((k) => !!k.label);
+          c[`${T} (c) jede Taste mindestens 44x44, im Fenster, über der unteren sicheren Zone`] = a.keys.every((k) => k.w >= 44 && k.h >= 44 && k.l >= 0 && k.r <= a.W && k.t >= 0 && k.b <= a.H - a.safeB + 0.5);
+          c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 60, Play 52 px rund`] = !!a.barR && Math.abs(a.barR.w - (a.W - 48)) <= 0.5 && Math.abs(a.barR.h - 60) <= 0.5 && a.keys.some((k) => k.id === 'ctl-play' && Math.abs(k.w - 52) <= 0.5 && Math.abs(k.h - 52) <= 0.5);
+          c[`${T} Fortschrittsstrich 4 px an der Unterkante`] = !!a.line && Math.abs(a.line.h - 4) <= 0.5 && Math.abs(a.line.b - a.H) <= 0.5 && a.fillW !== null;
+          c[`${T} (d) keine sichtbare border in der Audio-Ansicht`] = a.borders.length === 0;
+          if (a.borders.length) r.notes[`${T} (d) keine sichtbare border in der Audio-Ansicht`] = a.borders.slice(0, 6);
+          c[`${T} (e) Kopf, Meta-Zeile, Zeilenbereich und Leiste überlappen nicht, die aktuelle Zeile liegt im Zeilenbereich`] = a.overlaps.length === 0 && a.curInLyr;
+          if (a.overlaps.length) r.notes[`${T} (e) Kopf, Meta-Zeile, Zeilenbereich und Leiste überlappen nicht, die aktuelle Zeile liegt im Zeilenbereich`] = a.overlaps;
+          c[`${T} (g) Kontrast Tinte zu Grund mindestens 7, weich zu Grund mindestens 4,5`] = a.inkRatio >= 7 && a.softRatio >= 4.5;
+          r.notes[`${T} Kontrast`] = [a.inkRatio.toFixed(1), a.softRatio.toFixed(1)];
+          await pg.screenshot({ path: `${out}/${name}-r75-${size.name}-${area}.png` });
+        }
+        // (f) Menü hinter den drei Punkten: Tempo und Untertitel, beide wirken
+        {
+          const T = `R75 ${size.name} Menü`;
+          await pg.locator('[data-testid=more]').click();
+          const open1 = await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]') && !!document.querySelector('[data-testid=sheet-cc]'), undefined, 4000);
+          c[`${T} (f) enthält Tempo, Untertitel, Voriger und Nächster`] = open1 && (await has(pg, 'sheet-prev')) && (await has(pg, 'sheet-next'));
+          await pg.screenshot({ path: `${out}/${name}-r75-${size.name}-menu.png` });
+          const v0 = await E(pg, 'sheet-rate-value').innerText();
+          await E(pg, 'sheet-rate').click();
+          await pg.waitForTimeout(200);
+          const v1 = await E(pg, 'sheet-rate-value').innerText();
+          c[`${T} (f) Tempo ändert den angezeigten Wert (${v0} nach ${v1}) und den Wert im Zustand`] = v0 === '1x' && v1 === '1.5x' && (await pg.evaluate(() => window.__core.rate())) === 1.5;
+          await E(pg, 'sheet-rate').click(); await E(pg, 'sheet-rate').click();
+          await pg.waitForTimeout(150);
+          c[`${T} (f) Tempo läuft im Kreis zurück auf 1x`] = (await E(pg, 'sheet-rate-value').innerText()) === '1x';
+          c[`${T} (f) Untertitel stehen auf An`] = (await E(pg, 'sheet-cc').getAttribute('aria-pressed')) === 'true' && (await E(pg, 'sheet-cc-value').innerText()) === 'On';
+          await E(pg, 'sheet-cc').click();
+          await pg.waitForTimeout(200);
+          c[`${T} (f) Untertitel aus: Zeile im Blatt zeigt Off`] = (await E(pg, 'sheet-cc-value').innerText()) === 'Off';
+          await dismiss(pg);
+          await pg.waitForTimeout(400);
+          const big = await pg.evaluate(() => { const s = document.querySelector('[data-testid=ph-cover-slot]'); const b = s?.getBoundingClientRect(); return { where: s?.dataset.where, w: b?.width ?? 0, rows: document.querySelectorAll('.ph-row').length }; });
+          c[`${T} (f) Untertitel aus zeigt das große Titelbild (statt der Zeilen)`] = big.where === 'card' && big.w >= 150 && big.rows === 0;
+          r.notes[`${T} großes Bild`] = big;
+          await pg.screenshot({ path: `${out}/${name}-r75-${size.name}-untertitel-aus.png` });
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-cc]'), undefined, 4000);
+          await E(pg, 'sheet-cc').click();
+          await dismiss(pg);
+          c[`${T} (f) Untertitel wieder an: Zeilen und kleines Titelbild`] = await waitFor(pg, () => document.querySelectorAll('.ph-row').length > 0 && document.querySelector('[data-testid=ph-cover-slot]')?.dataset.where === 'head', undefined, 4000);
+          // Voriger und Nächster aus dem Blatt: Wechsel im selben Klick, Blatt schließt
+          const i0 = await idx(pg);
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-next]'), undefined, 4000);
+          await E(pg, 'sheet-next').click();
+          c[`${T} Nächster im Blatt wechselt den Moment und schließt das Blatt`] = (await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 4000)) && (await waitFor(pg, () => !document.querySelector('[data-testid=note-sheet]'), undefined, 3000));
+        }
+        c[`${size.name} R75 keine Seitenfehler`] = o.errors.length === 0;
+        if (o.errors.length) r.notes[`R75 ${size.name} Fehler`] = o.errors.slice(0, 3);
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '75') throw new Error('PV_ONLY');
+
     // ---------- Runde 54: Profil D (393x793, Sicherheitsrand oben 0, unten 34, Standalone nachgebildet): Statusleiste über dem Fenster (ohne black-translucent) ----------
     sec('Runde 54: Profil D, Statusleiste über dem Fenster (Sicherheitsrand oben 0)');
     {
@@ -3184,6 +3309,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.ersteGesteNaechsterSpielt = await waitFor(pg, () => window.__core.idx() === 1 && window.__core.state() === 1, undefined, 6000);
       await o.browser.close();
     }
+
 
     // ---------- Schalter aus: der alte Aufbau ----------
     sec('Schalter aus: der alte Aufbau');
