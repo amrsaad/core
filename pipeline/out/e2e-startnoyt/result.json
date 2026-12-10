@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T18:26:23.403Z",
+ "at": "2026-12-10T20:10:58.414Z",
  "runs": [
   {
    "browser": "webkit",
@@ -31,20 +31,21 @@
     "ytNoErrors": true
    },
    "notes": {
-    "audioWallMs": 177,
-    "audioStartLine": "start: snaudio0:0 first sound 96 ms after tab open (yt api waited 0 ms)",
-    "audioFirstSoundMs": 96,
+    "audioWallMs": 175,
+    "audioStartLine": "start: snaudio0:0 first sound 102 ms after tab open (yt api waited 0 ms)",
+    "audioFirstSoundMs": 102,
     "audioDiag": [
      "deck: start order none first=snaudio0:0 heads=0 usable=0 stock=0",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=click actAge=100",
      "deck: src net snaudio0",
-     "start: snaudio0:0 first sound 96 ms after tab open (yt api waited 0 ms)",
+     "start: snaudio0:0 first sound 102 ms after tab open (yt api waited 0 ms)",
      "deck: src net snaudio0"
     ],
-    "hlsWallMs": 30,
-    "hlsStartLine": "start: snhls0:0 first sound 159 ms after tab open (yt api waited 0 ms)",
-    "hlsFirstSoundMs": 159,
-    "ytLateMs": 3018,
-    "ytStartLine": "start: snyt00000ab:0 first sound 6170 ms after tab open (yt api waited 3001 ms)"
+    "hlsWallMs": 72,
+    "hlsStartLine": "start: snhls0:0 first sound 171 ms after tab open (yt api waited 0 ms)",
+    "hlsFirstSoundMs": 171,
+    "ytLateMs": 3048,
+    "ytStartLine": "start: snyt00000ab:0 first sound 6173 ms after tab open (yt api waited 3002 ms)"
    },
    "ok": true
   },
@@ -78,20 +79,21 @@
     "ytNoErrors": true
    },
    "notes": {
-    "audioWallMs": 91,
+    "audioWallMs": 85,
     "audioStartLine": "start: snaudio0:0 first sound 30 ms after tab open (yt api waited 0 ms)",
     "audioFirstSoundMs": 30,
     "audioDiag": [
      "deck: start order none first=snaudio0:0 heads=0 usable=0 stock=0",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=click actAge=31",
      "deck: src net snaudio0",
      "start: snaudio0:0 first sound 30 ms after tab open (yt api waited 0 ms)",
      "deck: src net snaudio0"
     ],
-    "hlsWallMs": 17,
-    "hlsStartLine": "start: snhls0:0 first sound 57 ms after tab open (yt api waited 0 ms)",
-    "hlsFirstSoundMs": 57,
+    "hlsWallMs": 16,
+    "hlsStartLine": "start: snhls0:0 first sound 60 ms after tab open (yt api waited 0 ms)",
+    "hlsFirstSoundMs": 60,
     "ytLateMs": 3020,
-    "ytStartLine": "start: snyt00000ab:0 first sound 6058 ms after tab open (yt api waited 3000 ms)"
+    "ytStartLine": "start: snyt00000ab:0 first sound 6062 ms after tab open (yt api waited 3000 ms)"
    },
    "ok": true
   }

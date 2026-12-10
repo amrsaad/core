@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T19:09:34.240Z",
+ "at": "2026-12-10T20:54:09.730Z",
  "url": "http://127.0.0.1:4188/core/",
  "model": "Nachbau der IFrame-API mit Latenzmodell, kein echtes YouTube",
  "swipes": 20,
@@ -7,6 +7,1124 @@
   {
    "name": "mobile-390x844-dwell4500",
    "dwellMs": 4500,
+   "checks": {
+    "feedLoaded": true,
+    "coldStartPlays": true,
+    "coldStartCurrentLoadsFirst": true,
+    "coldStartNoOverlay": true,
+    "neighborPreloadedMostSwipes": true,
+    "neighborFirstFrameUnder300": true,
+    "secondSwipeUnder1s": true,
+    "secondSwipeNoReload": true,
+    "allSwipesPlayed": true,
+    "medianUnder1s": true,
+    "noReloadOnSwipe": true,
+    "noOverlayFirst3s": true,
+    "overlayWasMeasured": true,
+    "iframeIgnoresPointer": true,
+    "iframeVisiblePlaying": true,
+    "iframeHiddenWhilePaused": true,
+    "tapGoesToOurSurface": true,
+    "pauseOwnStill": true,
+    "pauseHookShown": true,
+    "pausePlayIcon": true,
+    "pauseNoYoutubeView": true,
+    "pauseOverlayMeasured": true,
+    "band16by9": true,
+    "noOverlayWhenPaused": true,
+    "iframeVisibleAfterResume": true,
+    "pageErrors": true
+   },
+   "ms": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "appMs": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "exposed": [
+    {
+     "n": 0,
+     "idx0": 0,
+     "idx1": 1,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 8,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 1,
+     "idx0": 1,
+     "idx1": 2,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 2,
+     "idx0": 2,
+     "idx1": 3,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 3,
+     "idx0": 3,
+     "idx1": 4,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 8,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 4,
+     "idx0": 4,
+     "idx1": 5,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 5,
+     "idx0": 5,
+     "idx1": 6,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 8,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 6,
+     "idx0": 6,
+     "idx1": 7,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 7,
+     "idx0": 7,
+     "idx1": 8,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 8,
+     "idx0": 8,
+     "idx1": 9,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 9,
+     "idx0": 9,
+     "idx1": 10,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 10,
+     "idx0": 10,
+     "idx1": 11,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 11,
+     "idx0": 11,
+     "idx1": 12,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 12,
+     "idx0": 12,
+     "idx1": 13,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 13,
+     "idx0": 13,
+     "idx1": 14,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 14,
+     "idx0": 14,
+     "idx1": 15,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 15,
+     "idx0": 15,
+     "idx1": 16,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 16,
+     "idx0": 16,
+     "idx1": 17,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 8,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 17,
+     "idx0": 17,
+     "idx1": 18,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 18,
+     "idx0": 18,
+     "idx1": 19,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 8,
+     "reloaded": false,
+     "ms": 0
+    },
+    {
+     "n": 19,
+     "idx0": 19,
+     "idx1": 20,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 10,
+     "reloaded": false,
+     "ms": 0
+    }
+   ],
+   "reloads": 0,
+   "log": {
+    "videoLines": [
+     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
+     "video: preload test0000040:100 canplay after 8991 ms",
+     "video: cover on test0000040:100 3300 ms",
+     "first-frame 0ms buffered",
+     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
+     "video: preload test0000053:100 canplay after 8974 ms",
+     "video: cover on test0000053:100 3300 ms",
+     "first-frame 0ms buffered",
+     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
+     "video: preload test0000039:100 canplay after 9008 ms",
+     "video: cover on test0000039:100 3300 ms",
+     "first-frame 0ms buffered",
+     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
+     "video: median 0ms, p90 0ms over last 20 swipes"
+    ]
+   },
+   "firstLoads": [
+    "load test0000000 100-160"
+   ],
+   "coldStartProbes": [
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    }
+   ],
+   "video": {
+    "frames": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gate": true,
+    "slots": [
+     {
+      "index": 21,
+      "mid": "test0000022:100",
+      "warm": "idle",
+      "st": 5,
+      "cover": "hidden"
+     },
+     {
+      "index": 22,
+      "mid": "test0000041:100",
+      "warm": "idle",
+      "st": 5,
+      "cover": "hidden"
+     },
+     {
+      "index": 20,
+      "mid": "test0000039:100",
+      "warm": "done",
+      "st": 1,
+      "cover": "visible"
+     }
+    ]
+   },
+   "firstFrames": {
+    "n": 19,
+    "buffered": 19,
+    "medianBuffered": 0
+   },
+   "median": 0,
+   "p90": 0,
+   "n": 20,
+   "appMedian": 0,
+   "appP90": 0,
+   "exposedSwipes": 0,
+   "probesChecked": 190,
+   "iframePaused": {
+    "vis": "hidden",
+    "tapTarget": "vgesture no-callout",
+    "held": true,
+    "paused": true
+   },
+   "pause": {
+    "poster": true,
+    "live": false,
+    "hook": true,
+    "play": true,
+    "exposed": 0,
+    "checked": 2,
+    "band": [
+     390,
+     219
+    ],
+    "left": 0,
+    "vw": 390
+   },
+   "noOverlay": {
+    "paused": true,
+    "poster": true,
+    "covers": true,
+    "exposed": 0,
+    "checked": 2,
+    "playAbove": true,
+    "w": 390,
+    "h": 219,
+    "x": 0,
+    "vw": 390
+   },
+   "iframeResumed": {
+    "vis": "visible",
+    "held": false,
+    "paused": false
+   },
+   "errors": []
+  },
+  {
+   "name": "desktop-1440x900-dwell4500",
+   "dwellMs": 4500,
+   "checks": {
+    "feedLoaded": true,
+    "coldStartPlays": true,
+    "coldStartCurrentLoadsFirst": true,
+    "coldStartNoOverlay": true,
+    "neighborPreloadedMostSwipes": true,
+    "neighborFirstFrameUnder300": true,
+    "secondSwipeUnder1s": true,
+    "secondSwipeNoReload": true,
+    "allSwipesPlayed": true,
+    "medianUnder1s": true,
+    "noReloadOnSwipe": true,
+    "noOverlayFirst3s": true,
+    "overlayWasMeasured": true,
+    "iframeIgnoresPointer": true,
+    "iframeVisiblePlaying": true,
+    "iframeHiddenWhilePaused": true,
+    "tapGoesToOurSurface": true,
+    "pauseOwnStill": true,
+    "pauseHookShown": true,
+    "pausePlayIcon": true,
+    "pauseNoYoutubeView": true,
+    "pauseOverlayMeasured": true,
+    "band16by9": true,
+    "iframeVisibleAfterResume": true,
+    "pageErrors": true
+   },
+   "ms": [
+    32,
+    20,
+    59,
+    68,
+    75,
+    72,
+    56,
+    54,
+    89,
+    59,
+    37,
+    51,
+    79,
+    77,
+    53,
+    55,
+    61,
+    70,
+    59,
+    59
+   ],
+   "appMs": [
+    50,
+    46,
+    71,
+    88,
+    94,
+    93,
+    79,
+    63,
+    98,
+    84,
+    62,
+    71,
+    100,
+    91,
+    65,
+    79,
+    76,
+    98,
+    84,
+    84
+   ],
+   "exposed": [
+    {
+     "n": 0,
+     "idx0": 0,
+     "idx1": 1,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 32
+    },
+    {
+     "n": 1,
+     "idx0": 1,
+     "idx1": 2,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 20
+    },
+    {
+     "n": 2,
+     "idx0": 2,
+     "idx1": 3,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 59
+    },
+    {
+     "n": 3,
+     "idx0": 3,
+     "idx1": 4,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 68
+    },
+    {
+     "n": 4,
+     "idx0": 4,
+     "idx1": 5,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 75
+    },
+    {
+     "n": 5,
+     "idx0": 5,
+     "idx1": 6,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 72
+    },
+    {
+     "n": 6,
+     "idx0": 6,
+     "idx1": 7,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 56
+    },
+    {
+     "n": 7,
+     "idx0": 7,
+     "idx1": 8,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 54
+    },
+    {
+     "n": 8,
+     "idx0": 8,
+     "idx1": 9,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 89
+    },
+    {
+     "n": 9,
+     "idx0": 9,
+     "idx1": 10,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 59
+    },
+    {
+     "n": 10,
+     "idx0": 10,
+     "idx1": 11,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 37
+    },
+    {
+     "n": 11,
+     "idx0": 11,
+     "idx1": 12,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 51
+    },
+    {
+     "n": 12,
+     "idx0": 12,
+     "idx1": 13,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 79
+    },
+    {
+     "n": 13,
+     "idx0": 13,
+     "idx1": 14,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 77
+    },
+    {
+     "n": 14,
+     "idx0": 14,
+     "idx1": 15,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 53
+    },
+    {
+     "n": 15,
+     "idx0": 15,
+     "idx1": 16,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 55
+    },
+    {
+     "n": 16,
+     "idx0": 16,
+     "idx1": 17,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 0,
+     "reloaded": false,
+     "ms": 61
+    },
+    {
+     "n": 17,
+     "idx0": 17,
+     "idx1": 18,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 70
+    },
+    {
+     "n": 18,
+     "idx0": 18,
+     "idx1": 19,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 59
+    },
+    {
+     "n": 19,
+     "idx0": 19,
+     "idx1": 20,
+     "by": [],
+     "probes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "checked": 2,
+     "reloaded": false,
+     "ms": 59
+    }
+   ],
+   "reloads": 0,
+   "log": {
+    "videoLines": [
+     "first-frame 98ms buffered",
+     "video: swipe→ready 0ms, →playing 98ms, net 4g, warm",
+     "video: preload test0000039:100 canplay after 1175 ms",
+     "video: warm done slot1 test0000053:100 played 3.8s net 4g",
+     "video: warm start slot2 test0000039:100 st=2",
+     "first-frame 84ms buffered",
+     "video: swipe→ready 0ms, →playing 84ms, net 4g, warm",
+     "video: preload test0000022:100 canplay after 622 ms",
+     "video: warm done slot2 test0000039:100 played 4.1s net 4g",
+     "video: warm start slot0 test0000022:100 st=2",
+     "first-frame 84ms buffered",
+     "video: swipe→ready 0ms, →playing 84ms, net 4g, warm",
+     "video: median 79ms, p90 98ms over last 20 swipes",
+     "video: preload test0000041:100 canplay after 1162 ms"
+    ]
+   },
+   "firstLoads": [
+    "load test0000000 100-160",
+    "load test0000004 100-180"
+   ],
+   "coldStartProbes": [
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    },
+    {
+     "n": 0,
+     "checked": 2,
+     "by": []
+    }
+   ],
+   "video": {
+    "frames": [
+     50,
+     46,
+     71,
+     88,
+     94,
+     93,
+     79,
+     63,
+     98,
+     84,
+     62,
+     71,
+     100,
+     91,
+     65,
+     79,
+     76,
+     98,
+     84,
+     84
+    ],
+    "gate": true,
+    "slots": [
+     {
+      "index": 21,
+      "mid": "test0000022:100",
+      "warm": "running",
+      "st": 1,
+      "cover": "hidden"
+     },
+     {
+      "index": 22,
+      "mid": "test0000041:100",
+      "warm": "idle",
+      "st": 2,
+      "cover": "hidden"
+     },
+     {
+      "index": 20,
+      "mid": "test0000039:100",
+      "warm": "done",
+      "st": 1,
+      "cover": "hidden"
+     }
+    ]
+   },
+   "firstFrames": {
+    "n": 19,
+    "buffered": 19,
+    "medianBuffered": 84
+   },
+   "median": 59,
+   "p90": 77,
+   "n": 20,
+   "appMedian": 79,
+   "appP90": 98,
+   "exposedSwipes": 0,
+   "probesChecked": 20,
+   "iframePaused": {
+    "vis": "hidden",
+    "tapTarget": "vgesture no-callout",
+    "held": true,
+    "paused": false
+   },
+   "pause": {
+    "poster": true,
+    "live": false,
+    "hook": true,
+    "play": true,
+    "exposed": 0,
+    "checked": 2,
+    "band": [
+     760,
+     428
+    ],
+    "left": 311,
+    "vw": 1440
+   },
+   "iframeResumed": {
+    "vis": "visible",
+    "held": false,
+    "paused": false
+   },
+   "errors": []
+  },
+  {
+   "name": "mobile-390x844-dwell1800",
+   "dwellMs": 1800,
    "checks": {
     "feedLoaded": true,
     "coldStartPlays": true,
@@ -89,11 +1207,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -106,11 +1222,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -123,11 +1237,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -140,11 +1252,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -157,11 +1267,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -174,11 +1282,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -191,11 +1297,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -208,11 +1312,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 8,
+     "checked": 4,
      "reloaded": false,
      "ms": 0
     },
@@ -225,11 +1327,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -242,11 +1342,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -259,11 +1357,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -276,11 +1372,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -293,11 +1387,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -310,11 +1402,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -327,11 +1417,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 8,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -344,11 +1432,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -361,11 +1447,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -378,11 +1462,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -395,11 +1477,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     },
@@ -412,11 +1492,9 @@
       0,
       0,
       0,
-      0,
-      0,
       0
      ],
-     "checked": 10,
+     "checked": 6,
      "reloaded": false,
      "ms": 0
     }
@@ -425,16 +1503,16 @@
    "log": {
     "videoLines": [
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000040:100 canplay after 8989 ms",
-     "video: cover on test0000040:100 3300 ms",
+     "video: preload test0000043:100 canplay after 3606 ms",
+     "video: cover on test0000043:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000053:100 canplay after 8977 ms",
-     "video: cover on test0000053:100 3300 ms",
+     "video: preload test0000029:100 canplay after 3594 ms",
+     "video: cover on test0000029:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000039:100 canplay after 9009 ms",
-     "video: cover on test0000039:100 3300 ms",
+     "video: preload test0000042:100 canplay after 3606 ms",
+     "video: cover on test0000042:100 3300 ms",
      "first-frame 0ms buffered",
      "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
      "video: median 0ms, p90 0ms over last 20 swipes"
@@ -497,1084 +1575,6 @@
     "slots": [
      {
       "index": 21,
-      "mid": "test0000022:100",
-      "warm": "idle",
-      "st": 5,
-      "cover": "hidden"
-     },
-     {
-      "index": 22,
-      "mid": "test0000041:100",
-      "warm": "idle",
-      "st": 5,
-      "cover": "hidden"
-     },
-     {
-      "index": 20,
-      "mid": "test0000039:100",
-      "warm": "done",
-      "st": 1,
-      "cover": "visible"
-     }
-    ]
-   },
-   "firstFrames": {
-    "n": 19,
-    "buffered": 19,
-    "medianBuffered": 0
-   },
-   "median": 0,
-   "p90": 0,
-   "n": 20,
-   "appMedian": 0,
-   "appP90": 0,
-   "exposedSwipes": 0,
-   "probesChecked": 196,
-   "iframePaused": {
-    "vis": "hidden",
-    "tapTarget": "vgesture no-callout",
-    "held": true,
-    "paused": true
-   },
-   "pause": {
-    "poster": true,
-    "live": false,
-    "hook": true,
-    "play": true,
-    "exposed": 0,
-    "checked": 2,
-    "band": [
-     390,
-     219
-    ],
-    "left": 0,
-    "vw": 390
-   },
-   "noOverlay": {
-    "paused": true,
-    "poster": true,
-    "covers": true,
-    "exposed": 0,
-    "checked": 2,
-    "playAbove": true,
-    "w": 390,
-    "h": 219,
-    "x": 0,
-    "vw": 390
-   },
-   "iframeResumed": {
-    "vis": "visible",
-    "held": false,
-    "paused": false
-   },
-   "errors": []
-  },
-  {
-   "name": "desktop-1440x900-dwell4500",
-   "dwellMs": 4500,
-   "checks": {
-    "feedLoaded": true,
-    "coldStartPlays": true,
-    "coldStartCurrentLoadsFirst": true,
-    "coldStartNoOverlay": true,
-    "neighborPreloadedMostSwipes": true,
-    "neighborFirstFrameUnder300": true,
-    "secondSwipeUnder1s": true,
-    "secondSwipeNoReload": true,
-    "allSwipesPlayed": true,
-    "medianUnder1s": true,
-    "noReloadOnSwipe": true,
-    "noOverlayFirst3s": true,
-    "overlayWasMeasured": true,
-    "iframeIgnoresPointer": true,
-    "iframeVisiblePlaying": true,
-    "iframeHiddenWhilePaused": true,
-    "tapGoesToOurSurface": true,
-    "pauseOwnStill": true,
-    "pauseHookShown": true,
-    "pausePlayIcon": true,
-    "pauseNoYoutubeView": true,
-    "pauseOverlayMeasured": true,
-    "band16by9": true,
-    "iframeVisibleAfterResume": true,
-    "pageErrors": true
-   },
-   "ms": [
-    25,
-    41,
-    55,
-    76,
-    87,
-    71,
-    57,
-    40,
-    83,
-    59,
-    41,
-    52,
-    85,
-    78,
-    33,
-    56,
-    53,
-    70,
-    58,
-    62
-   ],
-   "appMs": [
-    47,
-    47,
-    66,
-    87,
-    91,
-    99,
-    81,
-    61,
-    91,
-    86,
-    67,
-    71,
-    101,
-    89,
-    59,
-    82,
-    72,
-    92,
-    80,
-    84
-   ],
-   "exposed": [
-    {
-     "n": 0,
-     "idx0": 0,
-     "idx1": 1,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 25
-    },
-    {
-     "n": 1,
-     "idx0": 1,
-     "idx1": 2,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 41
-    },
-    {
-     "n": 2,
-     "idx0": 2,
-     "idx1": 3,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 55
-    },
-    {
-     "n": 3,
-     "idx0": 3,
-     "idx1": 4,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 76
-    },
-    {
-     "n": 4,
-     "idx0": 4,
-     "idx1": 5,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 87
-    },
-    {
-     "n": 5,
-     "idx0": 5,
-     "idx1": 6,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 71
-    },
-    {
-     "n": 6,
-     "idx0": 6,
-     "idx1": 7,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 57
-    },
-    {
-     "n": 7,
-     "idx0": 7,
-     "idx1": 8,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 40
-    },
-    {
-     "n": 8,
-     "idx0": 8,
-     "idx1": 9,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 83
-    },
-    {
-     "n": 9,
-     "idx0": 9,
-     "idx1": 10,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 59
-    },
-    {
-     "n": 10,
-     "idx0": 10,
-     "idx1": 11,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 41
-    },
-    {
-     "n": 11,
-     "idx0": 11,
-     "idx1": 12,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 52
-    },
-    {
-     "n": 12,
-     "idx0": 12,
-     "idx1": 13,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 85
-    },
-    {
-     "n": 13,
-     "idx0": 13,
-     "idx1": 14,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 78
-    },
-    {
-     "n": 14,
-     "idx0": 14,
-     "idx1": 15,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 33
-    },
-    {
-     "n": 15,
-     "idx0": 15,
-     "idx1": 16,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 56
-    },
-    {
-     "n": 16,
-     "idx0": 16,
-     "idx1": 17,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 0,
-     "reloaded": false,
-     "ms": 53
-    },
-    {
-     "n": 17,
-     "idx0": 17,
-     "idx1": 18,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 70
-    },
-    {
-     "n": 18,
-     "idx0": 18,
-     "idx1": 19,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 58
-    },
-    {
-     "n": 19,
-     "idx0": 19,
-     "idx1": 20,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 2,
-     "reloaded": false,
-     "ms": 62
-    }
-   ],
-   "reloads": 0,
-   "log": {
-    "videoLines": [
-     "first-frame 92ms buffered",
-     "video: swipe→ready 0ms, →playing 92ms, net 4g, warm",
-     "video: preload test0000039:100 canplay after 1175 ms",
-     "video: warm done slot1 test0000053:100 played 3.8s net 4g",
-     "video: warm start slot2 test0000039:100 st=2",
-     "first-frame 80ms buffered",
-     "video: swipe→ready 0ms, →playing 80ms, net 4g, warm",
-     "video: preload test0000022:100 canplay after 622 ms",
-     "video: warm done slot2 test0000039:100 played 4.1s net 4g",
-     "video: warm start slot0 test0000022:100 st=2",
-     "first-frame 84ms buffered",
-     "video: swipe→ready 0ms, →playing 84ms, net 4g, warm",
-     "video: median 81ms, p90 92ms over last 20 swipes",
-     "video: preload test0000041:100 canplay after 1162 ms"
-    ]
-   },
-   "firstLoads": [
-    "load test0000000 100-160",
-    "load test0000004 100-180"
-   ],
-   "coldStartProbes": [
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    }
-   ],
-   "video": {
-    "frames": [
-     47,
-     47,
-     66,
-     87,
-     91,
-     99,
-     81,
-     61,
-     91,
-     86,
-     67,
-     71,
-     101,
-     89,
-     59,
-     82,
-     72,
-     92,
-     80,
-     84
-    ],
-    "gate": true,
-    "slots": [
-     {
-      "index": 21,
-      "mid": "test0000022:100",
-      "warm": "running",
-      "st": 1,
-      "cover": "hidden"
-     },
-     {
-      "index": 22,
-      "mid": "test0000041:100",
-      "warm": "idle",
-      "st": 2,
-      "cover": "hidden"
-     },
-     {
-      "index": 20,
-      "mid": "test0000039:100",
-      "warm": "done",
-      "st": 1,
-      "cover": "hidden"
-     }
-    ]
-   },
-   "firstFrames": {
-    "n": 19,
-    "buffered": 19,
-    "medianBuffered": 82
-   },
-   "median": 57,
-   "p90": 83,
-   "n": 20,
-   "appMedian": 81,
-   "appP90": 92,
-   "exposedSwipes": 0,
-   "probesChecked": 24,
-   "iframePaused": {
-    "vis": "hidden",
-    "tapTarget": "vgesture no-callout",
-    "held": true,
-    "paused": false
-   },
-   "pause": {
-    "poster": true,
-    "live": false,
-    "hook": true,
-    "play": true,
-    "exposed": 0,
-    "checked": 2,
-    "band": [
-     760,
-     428
-    ],
-    "left": 311,
-    "vw": 1440
-   },
-   "iframeResumed": {
-    "vis": "visible",
-    "held": false,
-    "paused": false
-   },
-   "errors": []
-  },
-  {
-   "name": "mobile-390x844-dwell1800",
-   "dwellMs": 1800,
-   "checks": {
-    "feedLoaded": true,
-    "coldStartPlays": true,
-    "coldStartCurrentLoadsFirst": true,
-    "coldStartNoOverlay": true,
-    "neighborPreloadedMostSwipes": true,
-    "neighborFirstFrameUnder300": true,
-    "secondSwipeUnder1s": true,
-    "secondSwipeNoReload": true,
-    "allSwipesPlayed": true,
-    "medianUnder1s": true,
-    "noReloadOnSwipe": true,
-    "noOverlayFirst3s": true,
-    "overlayWasMeasured": true,
-    "iframeIgnoresPointer": true,
-    "iframeVisiblePlaying": true,
-    "iframeHiddenWhilePaused": true,
-    "tapGoesToOurSurface": true,
-    "pauseOwnStill": true,
-    "pauseHookShown": true,
-    "pausePlayIcon": true,
-    "pauseNoYoutubeView": true,
-    "pauseOverlayMeasured": true,
-    "band16by9": true,
-    "noOverlayWhenPaused": true,
-    "iframeVisibleAfterResume": true,
-    "pageErrors": true
-   },
-   "ms": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "appMs": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "exposed": [
-    {
-     "n": 0,
-     "idx0": 0,
-     "idx1": 1,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 1,
-     "idx0": 1,
-     "idx1": 2,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 2,
-     "idx0": 2,
-     "idx1": 3,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 3,
-     "idx0": 3,
-     "idx1": 4,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 4,
-     "idx0": 4,
-     "idx1": 5,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 5,
-     "idx0": 5,
-     "idx1": 6,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 6,
-     "idx0": 6,
-     "idx1": 7,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 7,
-     "idx0": 7,
-     "idx1": 8,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 8,
-     "idx0": 8,
-     "idx1": 9,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 9,
-     "idx0": 9,
-     "idx1": 10,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 10,
-     "idx0": 10,
-     "idx1": 11,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 11,
-     "idx0": 11,
-     "idx1": 12,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 12,
-     "idx0": 12,
-     "idx1": 13,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 13,
-     "idx0": 13,
-     "idx1": 14,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 14,
-     "idx0": 14,
-     "idx1": 15,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 15,
-     "idx0": 15,
-     "idx1": 16,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 16,
-     "idx0": 16,
-     "idx1": 17,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 17,
-     "idx0": 17,
-     "idx1": 18,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 18,
-     "idx0": 18,
-     "idx1": 19,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 4,
-     "reloaded": false,
-     "ms": 0
-    },
-    {
-     "n": 19,
-     "idx0": 19,
-     "idx1": 20,
-     "by": [],
-     "probes": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "checked": 6,
-     "reloaded": false,
-     "ms": 0
-    }
-   ],
-   "reloads": 0,
-   "log": {
-    "videoLines": [
-     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000043:100 canplay after 3595 ms",
-     "video: cover on test0000043:100 3300 ms",
-     "first-frame 0ms buffered",
-     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000029:100 canplay after 3577 ms",
-     "video: cover on test0000029:100 3300 ms",
-     "first-frame 0ms buffered",
-     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: preload test0000042:100 canplay after 3605 ms",
-     "video: cover on test0000042:100 3300 ms",
-     "first-frame 0ms buffered",
-     "video: swipe→ready 0ms, →playing 0ms, net 4g, gesture",
-     "video: median 0ms, p90 0ms over last 20 swipes"
-    ]
-   },
-   "firstLoads": [
-    "load test0000000 100-160"
-   ],
-   "coldStartProbes": [
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    },
-    {
-     "n": 0,
-     "checked": 2,
-     "by": []
-    }
-   ],
-   "video": {
-    "frames": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "gate": true,
-    "slots": [
-     {
-      "index": 21,
       "mid": "test0000016:100",
       "warm": "idle",
       "st": 5,
@@ -1607,7 +1607,7 @@
    "appMedian": 0,
    "appP90": 0,
    "exposedSwipes": 0,
-   "probesChecked": 106,
+   "probesChecked": 114,
    "iframePaused": {
     "vis": "hidden",
     "tapTarget": "vgesture no-callout",
@@ -1678,48 +1678,48 @@
     "pageErrors": true
    },
    "ms": [
-    22,
+    18,
+    35,
+    70,
+    70,
     38,
-    69,
-    72,
-    51,
-    38,
+    29,
+    70,
+    20,
+    24,
     83,
-    20,
-    20,
+    69,
+    57,
+    58,
+    79,
+    65,
     74,
-    57,
-    57,
-    57,
-    88,
-    56,
-    71,
-    70,
-    59,
-    70,
-    46
+    58,
+    42,
+    53,
+    34
    ],
    "appMs": [
-    46,
-    57,
-    83,
-    92,
-    66,
+    45,
+    51,
+    86,
+    98,
+    63,
+    51,
+    90,
     49,
-    92,
-    48,
-    46,
-    100,
+    47,
+    99,
     80,
-    79,
+    83,
+    82,
+    99,
     74,
-    107,
-    71,
-    88,
-    77,
-    69,
-    75,
-    56
+    87,
+    79,
+    67,
+    81,
+    51
    ],
    "exposed": [
     {
@@ -1735,7 +1735,7 @@
      ],
      "checked": 0,
      "reloaded": false,
-     "ms": 22
+     "ms": 18
     },
     {
      "n": 1,
@@ -1750,7 +1750,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 38
+     "ms": 35
     },
     {
      "n": 2,
@@ -1765,7 +1765,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 69
+     "ms": 70
     },
     {
      "n": 3,
@@ -1780,7 +1780,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 72
+     "ms": 70
     },
     {
      "n": 4,
@@ -1795,7 +1795,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 51
+     "ms": 38
     },
     {
      "n": 5,
@@ -1810,7 +1810,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 38
+     "ms": 29
     },
     {
      "n": 6,
@@ -1825,7 +1825,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 83
+     "ms": 70
     },
     {
      "n": 7,
@@ -1855,7 +1855,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 20
+     "ms": 24
     },
     {
      "n": 9,
@@ -1870,7 +1870,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 74
+     "ms": 83
     },
     {
      "n": 10,
@@ -1885,7 +1885,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 57
+     "ms": 69
     },
     {
      "n": 11,
@@ -1915,7 +1915,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 57
+     "ms": 58
     },
     {
      "n": 13,
@@ -1930,7 +1930,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 88
+     "ms": 79
     },
     {
      "n": 14,
@@ -1945,7 +1945,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 56
+     "ms": 65
     },
     {
      "n": 15,
@@ -1960,7 +1960,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 71
+     "ms": 74
     },
     {
      "n": 16,
@@ -1975,7 +1975,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 70
+     "ms": 58
     },
     {
      "n": 17,
@@ -1990,7 +1990,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 59
+     "ms": 42
     },
     {
      "n": 18,
@@ -2005,7 +2005,7 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 70
+     "ms": 53
     },
     {
      "n": 19,
@@ -2020,26 +2020,26 @@
      ],
      "checked": 6,
      "reloaded": false,
-     "ms": 46
+     "ms": 34
     }
    ],
    "reloads": 0,
    "log": {
     "videoLines": [
-     "first-frame 69ms buffered",
-     "video: swipe→ready 0ms, →playing 69ms, net 4g, warming",
+     "first-frame 67ms buffered",
+     "video: swipe→ready 0ms, →playing 67ms, net 4g, warming",
      "video: preload test0000042:100 canplay after 938 ms",
      "video: warm start slot2 test0000042:100 st=2",
-     "video: cover on test0000029:100 1552 ms",
-     "first-frame 75ms buffered",
-     "video: swipe→ready 0ms, →playing 75ms, net 4g, warming",
-     "video: preload test0000016:100 canplay after 1014 ms",
+     "video: cover on test0000029:100 1546 ms",
+     "first-frame 81ms buffered",
+     "video: swipe→ready 0ms, →playing 81ms, net 4g, warming",
+     "video: preload test0000016:100 canplay after 1019 ms",
      "video: warm start slot0 test0000016:100 st=2",
-     "video: cover on test0000042:100 1556 ms",
-     "first-frame 56ms buffered",
-     "video: swipe→ready 0ms, →playing 56ms, net 4g, warming",
-     "video: median 74ms, p90 92ms over last 20 swipes",
-     "video: preload test0000038:100 canplay after 914 ms"
+     "video: cover on test0000042:100 1548 ms",
+     "first-frame 51ms buffered",
+     "video: swipe→ready 0ms, →playing 51ms, net 4g, warming",
+     "video: median 79ms, p90 98ms over last 20 swipes",
+     "video: preload test0000038:100 canplay after 924 ms"
     ]
    },
    "firstLoads": [
@@ -2075,26 +2075,26 @@
    ],
    "video": {
     "frames": [
-     46,
-     57,
-     83,
-     92,
-     66,
+     45,
+     51,
+     86,
+     98,
+     63,
+     51,
+     90,
      49,
-     92,
-     48,
-     46,
-     100,
+     47,
+     99,
      80,
-     79,
+     83,
+     82,
+     99,
      74,
-     107,
-     71,
-     88,
-     77,
-     69,
-     75,
-     56
+     87,
+     79,
+     67,
+     81,
+     51
     ],
     "gate": true,
     "slots": [
@@ -2124,13 +2124,13 @@
    "firstFrames": {
     "n": 19,
     "buffered": 19,
-    "medianBuffered": 75
+    "medianBuffered": 80
    },
    "median": 57,
    "p90": 74,
    "n": 20,
-   "appMedian": 74,
-   "appP90": 92,
+   "appMedian": 79,
+   "appP90": 98,
    "exposedSwipes": 0,
    "probesChecked": 114,
    "iframePaused": {
@@ -2185,7 +2185,7 @@
     "visited": 20,
     "hungVisited": 9,
     "played1s": 12,
-    "watchdogAfterMs": 24757
+    "watchdogAfterMs": 24878
    },
    "errors": []
   },
@@ -2248,7 +2248,7 @@
    "diagTail": [
     "skipped (not seen) test0000003:100",
     "first-frame 919ms cold",
-    "first-frame 86ms cold",
+    "first-frame 82ms cold",
     "video: slow net, showing still test0000040:100, net 3g, bytes arriving"
    ],
    "errors": []
@@ -2316,7 +2316,7 @@
    "diagTail": [
     "skipped (not seen) test0000003:100",
     "video: preload gate open (first playing), 2 waiting",
-    "first-frame 918ms cold",
+    "first-frame 919ms cold",
     "video: preload test0000059:100 canplay after 964 ms",
     "first-frame 85ms buffered",
     "video: preload test0000017:100 canplay after 908 ms",
@@ -2325,7 +2325,7 @@
     "video: tap on next ready, leaving test0000040:100",
     "skipped (not seen) test0000040:100",
     "video: preload test0000016:100 deferred (weak net)",
-    "first-frame 53ms buffered"
+    "first-frame 51ms buffered"
    ],
    "errors": []
   },
@@ -2510,16 +2510,16 @@
      "slot2 test0000009:100 state 2",
      "yt: play in gesture test0000025:100",
      "yt: warm cue slot2 test0000042:100",
-     "yt: retry start test0000025:100 st=5 after 802 ms (try 1)",
+     "yt: retry start test0000025:100 st=5 after 800 ms (try 1)",
      "slot0 test0000025:100 state 1",
-     "yt: playing after gesture test0000025:100 1142 ms (after retry)",
+     "yt: playing after gesture test0000025:100 1134 ms (after retry)",
      "slot0 test0000025:100 state 2",
      "yt: self-pause test0000025:100 after 700 ms (started in gesture)",
      "yt: resume after self-pause test0000025:100",
      "yt: tap to play test0000025:100",
      "yt: play in gesture test0000025:100 (tap)",
      "slot0 test0000025:100 state 1",
-     "yt: playing after gesture test0000025:100 78 ms"
+     "yt: playing after gesture test0000025:100 86 ms"
     ]
    },
    "startHang": {
@@ -2527,9 +2527,9 @@
     "cuedBefore": 5,
     "moved": true,
     "retried": true,
-    "retryAfterMs": 961,
+    "retryAfterMs": 977,
     "tapShown": true,
-    "tapAfterMs": 6161,
+    "tapAfterMs": 6177,
     "atTap": {
      "paused": false,
      "held": false,
@@ -2560,25 +2560,25 @@
      "slot1 test0000056:100 state -1",
      "slot0 test0000049:100 state 5",
      "yt: warm cue slot0 test0000049:100",
-     "yt: retry start test0000056:100 st=-1 after 800 ms (try 1)",
+     "yt: retry start test0000056:100 st=-1 after 806 ms (try 1)",
      "slot1 test0000056:100 state 3",
      "slot1 test0000056:100 state -1",
-     "yt: retry start test0000056:100 st=-1 after 2800 ms (try 2)",
+     "yt: retry start test0000056:100 st=-1 after 2806 ms (try 2)",
      "slot1 test0000056:100 state 3",
      "slot1 test0000056:100 state -1",
-     "yt: no start test0000056:100 st=-1 after 6000 ms",
+     "yt: no start test0000056:100 st=-1 after 6006 ms",
      "yt: tap to play test0000056:100",
      "yt: play in gesture test0000056:100 (tap)",
-     "yt: retry start test0000056:100 st=-1 after 807 ms (try 1)",
+     "yt: retry start test0000056:100 st=-1 after 800 ms (try 1)",
      "slot1 test0000056:100 state 1",
-     "yt: playing after gesture test0000056:100 893 ms (after retry)"
+     "yt: playing after gesture test0000056:100 892 ms (after retry)"
     ]
    },
    "autoAdvance": {
     "id": "test0000042:100",
     "advanced": true,
     "tapShown": true,
-    "tapAfterMs": 1797,
+    "tapAfterMs": 1798,
     "atTap": {
      "paused": false,
      "held": false,
@@ -2608,15 +2608,15 @@
      "slot1 test0000050:100 state 5",
      "yt: warm cue slot1 test0000050:100",
      "slot2 test0000042:100 state -1",
-     "yt: retry start test0000042:100 st=-1 after 800 ms (try 1)",
+     "yt: retry start test0000042:100 st=-1 after 806 ms (try 1)",
      "slot2 test0000042:100 state 3",
      "slot2 test0000042:100 state -1",
-     "yt: needs tap (auto advance) test0000042:100 st=-1 after 1801 ms",
+     "yt: needs tap (auto advance) test0000042:100 st=-1 after 1806 ms",
      "yt: tap to play test0000042:100",
      "yt: play in gesture test0000042:100 (tap)",
      "yt: retry start test0000042:100 st=-1 after 800 ms (try 1)",
      "slot2 test0000042:100 state 1",
-     "yt: playing after gesture test0000042:100 899 ms (after retry)"
+     "yt: playing after gesture test0000042:100 895 ms (after retry)"
     ]
    },
    "diagTail": [
@@ -2625,7 +2625,7 @@
     "slot0 test0000013:100 state 2",
     "yt: play in gesture test0000032:100",
     "yt: warm cue slot0 test0000025:100",
-    "yt: playing after gesture test0000032:100 701 ms",
+    "yt: playing after gesture test0000032:100 697 ms",
     "slot1 test0000032:100 state 2",
     "yt: play in gesture test0000009:100",
     "yt: warm cue slot1 test0000056:100",
@@ -2634,32 +2634,32 @@
     "slot2 test0000009:100 state 2",
     "yt: play in gesture test0000025:100",
     "yt: warm cue slot2 test0000042:100",
-    "yt: retry start test0000025:100 st=5 after 802 ms (try 1)",
-    "yt: playing after gesture test0000025:100 1142 ms (after retry)",
+    "yt: retry start test0000025:100 st=5 after 800 ms (try 1)",
+    "yt: playing after gesture test0000025:100 1134 ms (after retry)",
     "slot0 test0000025:100 state 2",
     "yt: self-pause test0000025:100 after 700 ms (started in gesture)",
     "yt: resume after self-pause test0000025:100",
     "yt: tap to play test0000025:100",
     "yt: play in gesture test0000025:100 (tap)",
-    "yt: playing after gesture test0000025:100 78 ms",
+    "yt: playing after gesture test0000025:100 86 ms",
     "slot0 test0000025:100 state 2",
     "yt: play in gesture test0000056:100",
     "yt: warm cue slot0 test0000049:100",
-    "yt: retry start test0000056:100 st=-1 after 800 ms (try 1)",
-    "yt: retry start test0000056:100 st=-1 after 2800 ms (try 2)",
-    "yt: no start test0000056:100 st=-1 after 6000 ms",
+    "yt: retry start test0000056:100 st=-1 after 806 ms (try 1)",
+    "yt: retry start test0000056:100 st=-1 after 2806 ms (try 2)",
+    "yt: no start test0000056:100 st=-1 after 6006 ms",
     "yt: tap to play test0000056:100",
     "yt: play in gesture test0000056:100 (tap)",
-    "yt: retry start test0000056:100 st=-1 after 807 ms (try 1)",
-    "yt: playing after gesture test0000056:100 893 ms (after retry)",
+    "yt: retry start test0000056:100 st=-1 after 800 ms (try 1)",
+    "yt: playing after gesture test0000056:100 892 ms (after retry)",
     "slot1 test0000056:100 state 2",
     "yt: warm cue slot1 test0000050:100",
-    "yt: retry start test0000042:100 st=-1 after 800 ms (try 1)",
-    "yt: needs tap (auto advance) test0000042:100 st=-1 after 1801 ms",
+    "yt: retry start test0000042:100 st=-1 after 806 ms (try 1)",
+    "yt: needs tap (auto advance) test0000042:100 st=-1 after 1806 ms",
     "yt: tap to play test0000042:100",
     "yt: play in gesture test0000042:100 (tap)",
     "yt: retry start test0000042:100 st=-1 after 800 ms (try 1)",
-    "yt: playing after gesture test0000042:100 899 ms (after retry)"
+    "yt: playing after gesture test0000042:100 895 ms (after retry)"
    ],
    "errors": []
   }
