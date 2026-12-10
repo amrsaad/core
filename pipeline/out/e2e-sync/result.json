@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T17:03:34.647Z",
+ "at": "2026-12-10T18:21:13.520Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "fvwk sync: first upload released (sync now) after 3.2 s",
-    "fvwk sync: packed 2 kB to 1 kB in 10 ms",
-    "fvwk sync: PUT ok 2 kB in 0.0 s",
-    "fvwk app: hidden"
+    "hlhj sync: first upload released (sync now) after 3.2 s",
+    "hlhj sync: packed 2 kB to 1 kB in 9 ms",
+    "hlhj sync: PUT ok 2 kB in 0.0 s",
+    "hlhj app: hidden"
    ],
-   "writeDelayMs": 10043,
+   "writeDelayMs": 10033,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 377,
+   "lastSyncShownMs": 323,
    "syncDisplay": [
     {
-     "at": 377,
+     "at": 323,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "ycqn sync: first upload released (sync now) after 3.1 s",
-    "ycqn sync: packed 2 kB to 1 kB in 15 ms",
-    "ycqn sync: PUT ok 2 kB in 0.0 s",
-    "ycqn app: hidden"
+    "zj61 sync: first upload released (sync now) after 3.1 s",
+    "zj61 sync: packed 2 kB to 1 kB in 15 ms",
+    "zj61 sync: PUT ok 2 kB in 0.0 s",
+    "zj61 app: hidden"
    ],
-   "writeDelayMs": 10021,
+   "writeDelayMs": 10017,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 139,
+   "lastSyncShownMs": 108,
    "syncDisplay": [
     {
-     "at": 139,
+     "at": 108,
      "t": "Last sync: just now"
     }
    ],
