@@ -9,8 +9,8 @@ const css = readFileSync(new URL('../src/moments/phone/phone.css', import.meta.u
 const tsx = readFileSync(new URL('../src/moments/phone/PhoneContent.tsx', import.meta.url), 'utf8');
 
 describe('Runde 63: Titelbild bei Untertiteln fest in der Kopfzeile', () => {
-  it('das Quadrat in der Kopfzeile ist 40 px und macht die Zeile nicht höher (negativer Außenabstand)', () => {
-    expect(css).toMatch(/\.ph-art\.ph-art-head \{ width: 40px; height: 40px; margin: -8px 0 -8px auto;/);
+  it('das Quadrat in der Meta-Zeile ist seit Runde 75 48 px mit Radius 12 (vorher 40 px mit negativem Außenabstand), die Zeile richtet sich nach dem Bild', () => {
+    expect(css).toMatch(/\.ph-art\.ph-art-head \{ width: 48px; height: 48px; margin: 0; border-radius: 12px;/);
   });
   it('keine Messung und keine Umschaltung der Stelle (kein ResizeObserver auf der Karte für das Titelbild)', () => {
     expect(tsx).not.toMatch(/setInHead|useState\(false\)[^\n]*head/i);

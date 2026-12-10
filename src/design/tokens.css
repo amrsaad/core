@@ -30,6 +30,13 @@
 @property --kicker { syntax: '<color>'; inherits: true; initial-value: #4ade80; }
 @property --hairline { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.08); }
 @property --tab-off { syntax: '<color>'; inherits: true; initial-value: #3a4651; }
+/* Runde 75: Farbwelt je Bereich im Audio-Reiter der Handy-Ansicht (phone.css), Übergang 600 ms in der Liste von :root */
+@property --w-bg { syntax: '<color>'; inherits: true; initial-value: #1B1650; }
+@property --w-bar { syntax: '<color>'; inherits: true; initial-value: #2C2580; }
+@property --w-dim { syntax: '<color>'; inherits: true; initial-value: #6F66C9; }
+@property --w-soft { syntax: '<color>'; inherits: true; initial-value: #A79FF0; }
+@property --w-acc { syntax: '<color>'; inherits: true; initial-value: #B8B0FF; }
+@property --w-ink { syntax: '<color>'; inherits: true; initial-value: #F1EEFF; }
 
 :root {
   /* ---------- Neutral (Body-Palette): Saved, Settings, Unlock. Dunkel zuerst. ---------- */
@@ -98,6 +105,26 @@
   --font-ar: 'Noto Sans Arabic', 'Geeza Pro', var(--font-ui);
   --font-verse: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', serif;
   --font-brain: 'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-lyric: 'Space Grotesk', var(--font-ui);
+  /* Runde 75: Farbwelt je Bereich, feste Werte (Grund, Leiste, gedimmt nur für Text ab 24 px, weich, Akzent, Tinte), gleich im hellen und dunklen Schema */
+  --world-brain-bg: #1B1650;
+  --world-brain-bar: #2C2580;
+  --world-brain-dim: #6F66C9;
+  --world-brain-soft: #A79FF0;
+  --world-brain-acc: #B8B0FF;
+  --world-brain-ink: #F1EEFF;
+  --world-body-bg: #06342B;
+  --world-body-bar: #0C5445;
+  --world-body-dim: #2E8F74;
+  --world-body-soft: #8FE3C8;
+  --world-body-acc: #6FE3BD;
+  --world-body-ink: #E8FFF7;
+  --world-beat-bg: #3D1F05;
+  --world-beat-bar: #5E3209;
+  --world-beat-dim: #A8671C;
+  --world-beat-soft: #FFCB7D;
+  --world-beat-acc: #FFC56B;
+  --world-beat-ink: #FFF3DE;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --tracking: 0;
   --tracking-title: -0.01em;
@@ -307,7 +334,13 @@
     --on-accent var(--dur-mood) var(--ease),
     --kicker var(--dur-mood) var(--ease),
     --hairline var(--dur-mood) var(--ease),
-    --tab-off var(--dur-mood) var(--ease);
+    --tab-off var(--dur-mood) var(--ease),
+    --w-bg 600ms var(--ease),
+    --w-bar 600ms var(--ease),
+    --w-dim 600ms var(--ease),
+    --w-soft 600ms var(--ease),
+    --w-acc 600ms var(--ease),
+    --w-ink 600ms var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {

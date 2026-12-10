@@ -178,6 +178,7 @@ html {
 .note-chip .icon, .note-ask .icon { color: var(--muted); }
 .note-ask:active, .note-chip:active { background: var(--surface-2); }
 .note-ask:disabled, .note-chip:disabled { opacity: 0.35; }
+.note-chip .note-value { margin-inline-start: auto; color: var(--muted); font-weight: var(--w-tab); font-variant-numeric: tabular-nums; }
 .note-chips { display: flex; flex-direction: column; margin-bottom: var(--s-3); border-top: 1px solid var(--hairline); padding-top: var(--s-1); }
 .note-text {
   width: 100%;

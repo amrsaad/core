@@ -46,7 +46,7 @@ import { createWheel, deskKey, TAB_KEYS, wheelPx, type DeskAction } from './desk
 import { DeskCenter, DeskTextFoot, DeskTextHead } from './desk/DeskCenter';
 import { DeskQueue } from './desk/DeskQueue';
 import { PhoneActions } from './phone/PhoneActions';
-import { PhoneTransport, PhoneTextBar } from './phone/PhoneTransport';
+import { PhoneTransport, PhoneTextBar, PhoneAudioBar } from './phone/PhoneTransport';
 import { PhoneAudio, PhoneVideo, coverUrl } from './phone/PhoneContent';
 import { coverSmall } from './coverSmall';
 import { preloadCover } from './coverPreload';
@@ -4472,7 +4472,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const phNotes = ph && notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length);
 
   return (
-    <div className="vfeed" ref={dragEl} data-form={form} data-phone={ph ? '' : undefined} data-statusrow={ph && statusKind ? '' : undefined} data-rtl={audioRtl ? '' : undefined} data-notes={notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length) ? '' : undefined} data-surface={form === 'text' && !ph ? 'page' : 'media'} style={{ ['--area' as string]: m ? AREA_COLOR[m.area] : 'var(--on-media)' }}>
+    <div className="vfeed" ref={dragEl} data-form={form} data-phone={ph ? '' : undefined} data-area={ph && form === 'audio' && m ? m.area : undefined} data-statusrow={ph && statusKind ? '' : undefined} data-rtl={audioRtl ? '' : undefined} data-notes={notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length) ? '' : undefined} data-surface={form === 'text' && !ph ? 'page' : 'media'} style={{ ['--area' as string]: m ? AREA_COLOR[m.area] : 'var(--on-media)' }}>
       <div className="vstage" ref={stageEl}>
       {slots.current.slice(0, SLOTS).map((slot, s) => {
         const j = slot.index;
@@ -4727,7 +4727,23 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       )}
       </div>
 
-      {ph && m && !forYou && (
+      {ph && m && !forYou && form === 'audio' && (
+        <PhoneAudioBar
+          m={m}
+          frac={progress}
+          paused={paused || !!tapPlay}
+          liked={liked}
+          saved={!!saved}
+          shared={!!share}
+          onLike={(e) => { const t0 = e.timeStamp; like('button'); recordTap(t0); }}
+          onSave={(e) => { const t0 = e.timeStamp; toggleSave(); recordTap(t0); }}
+          onShare={(e) => { const t0 = e.timeStamp; openShare(); recordTap(t0); }}
+          onMore={() => openNote()}
+          onPlay={phonePlay}
+          onPlayDown={phonePlayDown}
+        />
+      )}
+      {ph && m && !forYou && form !== 'audio' && (
         <>
           <PhoneActions
             liked={liked}
@@ -4837,7 +4853,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
       {share && shareBundle && <ShareSheet info={{ hook: share.hook, channel: share.channel, url: shareBundle.url }} onShare={() => void systemShare()} onCopy={() => void copyShare()} onClose={() => setShare(null)} />}
       {focusSheet && <FocusSheet current={focus} now={clockNow().getTime()} onClose={() => setFocusSheet(false)} />}
-      {note && <NoteSheet key={note.id} m={note} speaker={speakerLine(note.channel)} onChip={(c, t) => saveNote(note, c, t)} onInput={(c, v) => saveInput(note, c, v)} onDone={(t) => saveNote(note, null, t)} onAsk={() => ask(note)} onCancel={cancelNote} confirm={confirmText} onUndo={undoChannel ? undoMute : null} keys={!!desk} ctl={noteCtl} />}
+      {note && <NoteSheet key={note.id} m={note} speaker={speakerLine(note.channel)} onChip={(c, t) => saveNote(note, c, t)} onInput={(c, v) => saveInput(note, c, v)} onDone={(t) => saveNote(note, null, t)} onAsk={() => ask(note)} onCancel={cancelNote} confirm={confirmText} onUndo={undoChannel ? undoMute : null} keys={!!desk} ctl={noteCtl} playback={ph && form === 'audio' ? { rate: rateOf(state.settings), onRate: cycleRate, cc: hasCues(note) ? { on: captionsOn, onToggle: toggleCaps } : undefined, canPrev: idx > 0, onPrev: () => { cancelNote(); phoneGo(idxRef.current - 1); }, onNext: () => { cancelNote(); phoneGo(idxRef.current + 1); } } : undefined} />}
     </div>
   );
 }

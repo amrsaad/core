@@ -22,7 +22,21 @@ export interface NoteCtl {
  * Source und Topic (Entscheidung 20): zwei weitere Chips. Ein Tipp öffnet ein einzeiliges Textfeld (Link oder Name bzw. Thema), Add (oder Enter) speichert
  * die Notiz mit dem Präfix "source:" bzw. "topic:", die Bestätigungszeile steht wie bei den anderen Chips. Back kehrt zu den Chips zurück.
  */
-export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel, confirm, onUndo, keys, ctl }: { m: Moment; speaker: string; onChip: (chip: Chip, text: string) => void; /** Source oder Topic: Wert aus dem Textfeld */ onInput: (chip: InputChip, value: string) => void; onDone: (text: string) => void; /** Ask: öffnet Claude mit vorausgefülltem Prompt, schließt das Blatt */ onAsk: () => void; onCancel: () => void; /** Bestätigungszeile nach einem Chip (z.B. "Less Barbell Medicine"), solange sie steht sind die Chips gesperrt */ confirm?: string | null; /** Rückgängig zur Bestätigungszeile (Mute speaker, 5 s) */ onUndo?: (() => void) | null; keys?: boolean; ctl?: MutableRefObject<NoteCtl | null> }) {
+/**
+ * Runde 75: Zeilen für das Selten-Gebrauchte des Audio-Reiters (Handy), oben im Blatt: Tempo, Untertitel, Voriger, Nächster.
+ * Tempo und Untertitel lassen das Blatt offen (der Wert in der Zeile ändert sich sofort), Voriger und Nächster schließen es und wechseln den Moment im selben Klick.
+ */
+export interface NotePlayback {
+  rate: number;
+  onRate: () => void;
+  /** nur, wenn der Moment Untertitel hat */
+  cc?: { on: boolean; onToggle: () => void };
+  canPrev: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+}
+
+export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel, confirm, onUndo, keys, ctl, playback }: { m: Moment; speaker: string; onChip: (chip: Chip, text: string) => void; /** Source oder Topic: Wert aus dem Textfeld */ onInput: (chip: InputChip, value: string) => void; onDone: (text: string) => void; /** Ask: öffnet Claude mit vorausgefülltem Prompt, schließt das Blatt */ onAsk: () => void; onCancel: () => void; /** Bestätigungszeile nach einem Chip (z.B. "Less Barbell Medicine"), solange sie steht sind die Chips gesperrt */ confirm?: string | null; /** Rückgängig zur Bestätigungszeile (Mute speaker, 5 s) */ onUndo?: (() => void) | null; keys?: boolean; ctl?: MutableRefObject<NoteCtl | null>; /** Handy, Audio-Reiter */ playback?: NotePlayback }) {
   const [text, setText] = useState('');
   /** Source oder Topic: Textfeld statt Chips */
   const [mode, setMode] = useState<InputChip | null>(null);
@@ -87,6 +101,30 @@ export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel
           </div>
         ) : (
           <>
+          {playback && (
+            <div className="note-chips note-playback" role="group" aria-label="Playback" data-testid="note-playback">
+              <button type="button" className="note-chip" data-testid="sheet-rate" aria-label={`Speed ${playback.rate}x, tap to change`} onClick={playback.onRate}>
+                <Icon name="timer" size="var(--icon)" />
+                <span>Speed</span>
+                <span className="note-value" data-testid="sheet-rate-value">{playback.rate}x</span>
+              </button>
+              {playback.cc && (
+                <button type="button" className="note-chip" data-testid="sheet-cc" aria-label="Captions" aria-pressed={playback.cc.on} onClick={playback.cc.onToggle}>
+                  <Icon name="text-align-left" size="var(--icon)" />
+                  <span>Captions</span>
+                  <span className="note-value" data-testid="sheet-cc-value">{playback.cc.on ? 'On' : 'Off'}</span>
+                </button>
+              )}
+              <button type="button" className="note-chip" data-testid="sheet-prev" disabled={!playback.canPrev} onClick={playback.onPrev}>
+                <Icon name="skip-back" size="var(--icon)" />
+                <span>Previous moment</span>
+              </button>
+              <button type="button" className="note-chip" data-testid="sheet-next" onClick={playback.onNext}>
+                <Icon name="skip-forward" size="var(--icon)" />
+                <span>Next moment</span>
+              </button>
+            </div>
+          )}
           <button type="button" className="note-ask" data-testid="note-ask" disabled={!!confirm} onClick={onAsk}>
             <Icon name="chat-circle" size="var(--icon)" />
             <span>Ask</span>

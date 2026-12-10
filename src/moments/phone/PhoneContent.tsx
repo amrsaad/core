@@ -7,6 +7,26 @@ import { cleanText } from '../textfit';
 import { coverSmall } from '../coverSmall';
 
 /**
+ * Runde 75: Farbwelt je Bereich im Audio-Reiter der Handy-Ansicht. Die Werte stehen in tokens.css (--world-<bereich>-bg und Verwandte), phone.css reicht sie an --w-bg weiter.
+ * Hier nur der Grundton für die Statusleisten-Farbe (theme-color), gelesen aus dem festen Wert (nicht aus --w-bg, der beim Wechsel 600 ms überblendet).
+ */
+export const worldBg = (area: string): string => (typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(`--world-${area}-bg`).trim());
+
+/** Runde 75: setzt die Meta-Angabe theme-color auf den Grundton und stellt beim Verlassen den vorigen Wert wieder her (nur Audio-Ansicht) */
+function useThemeColor(area: string) {
+  useLayoutEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const color = worldBg(area);
+    if (!meta || !color) return;
+    const before = meta.getAttribute('content');
+    meta.setAttribute('content', color);
+    return () => {
+      if (before !== null) meta.setAttribute('content', before);
+    };
+  }, [area]);
+}
+
+/**
  * Runde 45: Inhalt der iPhone-Ansicht zwischen Reiterleiste und Aktionsreihe (Audio und Video). Chip, Kanal, Hook, im Audio das Feld mit dem mitlaufenden Text.
  * Reine Anzeige. Die Berührung des Kopfs (Tipp öffnet den Kontext) steuert der Feed über info.
  */
@@ -131,8 +151,7 @@ type CoverPhase = 'wait' | 'ready' | 'error';
 
 /** Audio: Chip, Kanal, Hook, darunter das Feld mit dem mitlaufenden Text (durchgehende Liste, siehe PhoneLyrics) */
 export function PhoneAudio(p: PhoneAudioProps) {
-  const box = useRef<HTMLDivElement>(null);
-  const hook = useRef<HTMLHeadingElement>(null);
+  useThemeColor(p.m.area);
   // Titelbild nur im aktiven Moment (diese Ansicht steht nur für ihn). Das Quadrat ist immer da (Runde 55, die Karte ist nie leer; Runde 50c: keine Layoutverschiebung):
   // solange kein Bild sichtbar ist (lädt ohne Zeitgrenze, fehlt oder Ladefehler) steht dort das Kopfhörer-Symbol auf der ruhigen Fläche in der Bereichsfarbe, das Bild blendet in 200 ms darüber ein.
   const thumb = coverUrl(p.m.thumb);
@@ -203,12 +222,9 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const idle = p.hasCaptions && p.captionsOn && p.cueIdx < 0;
   // Nicht quadratisches Bild: ganz sichtbar (contain) auf der Quadratfläche statt beschnitten (cover)
   const [wide, setWide] = useState('');
-  // Reserve unter dem Hook: wie ohne Bild. Der Hook wird wegen des Bildes nicht kleiner (Runde 50, gemessen): das Bild nimmt nur Platz, der übrig ist, und entfällt sonst.
   const cues = p.m.cues ?? [];
-  // Runde 57: die Richtung der Karte (Zeilenhöhe, Platzbedarf, ob das Quadrat Platz bekommt) folgt der ersten Zeile des Moments und wechselt nicht mit der laufenden Zeile
+  // Runde 57: die Richtung der Zeilenfläche (Zeilenhöhe, Platzbedarf, ob das Quadrat Platz bekommt) folgt der ersten Zeile des Moments und wechselt nicht mit der laufenden Zeile
   const sample = cues[0]?.[1] || p.fallbackText || p.m.hook;
-  // Mindesthöhe der Karte ohne Bild: drei Zeilen der aktuellen Zeile samt Innenabstand und Rand (arabisch höhere Zeilen)
-  useHookFit(box, hook, lineProps(sample).dir === 'rtl' ? 180 : 132, p.m.id, undefined, true);
   const head = p.hasCaptions && p.captionsOn;
   const lines =
     !p.hasCaptions && !p.fallbackText ? (
@@ -220,7 +236,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
         </p>
       </div>
     ) : !p.captionsOn ? (
-      <div className="ph-lyr-body"><p className="ph-lyric-note">Captions are off. Tap CC to show them.</p></div>
+      <div className="ph-lyr-body"><p className="ph-lyric-note">Captions are off. Turn them on in the menu.</p></div>
     ) : (
       <PhoneLyrics key={`l${p.m.id}`} id={p.m.id} cues={cues} idx={p.cueIdx} />
     );
@@ -228,7 +244,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
   // Sonst (CC aus, kein Text) wie vorher: Quadrat in der Karte (siehe phone.css).
   const art = (
     <div className={head ? 'ph-art ph-art-head' : 'ph-art'} data-testid="ph-cover-slot" data-state={phase} data-where={head ? 'head' : 'card'}>
-      <Icon name="headphones" size={head ? '22px' : '40px'} className="ph-art-sym" />
+      <Icon name="headphones" size={head ? '24px' : '40px'} className="ph-art-sym" />
       {src && (
         <img
           key={`c${p.m.id}${orig ? 'o' : ''}`}
@@ -249,11 +265,39 @@ export function PhoneAudio(p: PhoneAudioProps) {
       )}
     </div>
   );
+  // Runde 75: Meta-Zeile (Bereich, Kanal, Hook), Zeilenfläche. Der Hook steht in der Meta-Zeile, ohne Untertitel (fill) unter dem großen Titelbild. Er wird nie gekürzt außer auf zwei Zeilen mit Auslassung (CSS).
+  const hookEl = (
+    <div className="ph-tap ph-hooktap" {...p.info}>
+      <h1 className="ph-hook pa-hook" data-testid="hook" dir="auto">
+        {cleanText(p.m.hook)}
+      </h1>
+    </div>
+  );
   return (
-    <div className="ph-audio" ref={box} data-testid="ph-audio" data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
-      <PhoneInfo m={p.m} speaker={p.speaker} info={p.info} onSource={p.onSource} hookRef={hook} cover={head ? art : undefined} />
+    <div className="ph-audio" data-testid="ph-audio" data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
+      <div className="pa-meta" data-testid="pa-meta" data-fill={fill ? '' : undefined}>
+        {head && art}
+        <div className="pa-text">
+          <div className="ph-tap" data-testid="info-tap" {...p.info}>
+            <div className="pa-kicker" data-testid="speaker-line">
+              <span className="pa-area">{AREA_LABEL[p.m.area]}</span>
+              <span className="pa-sep" aria-hidden="true"> · </span>
+              <span className="ph-speaker" dir="auto">
+                {p.speaker}
+              </span>
+            </div>
+          </div>
+          {!fill && hookEl}
+        </div>
+        {p.onSource && (
+          <button type="button" className="ph-src" data-testid="source" data-primary="true" aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={p.onSource}>
+            <Icon name="arrow-square-out" size="var(--icon)" />
+          </button>
+        )}
+      </div>
       <section className="ph-lyrics" data-testid="ph-lyrics" aria-label="Captions" aria-live="off" data-art={fill ? 'fill' : 'top'} data-head={head ? '' : undefined} data-idle={idle ? '' : undefined} data-dir={lineProps(sample).dir}>
         {!head && art}
+        {fill && hookEl}
         {!fill && (
           <span className="ph-idle-sym" data-testid="ph-idle-sym" aria-hidden="true">
             <Icon name="headphones" size="40px" />
