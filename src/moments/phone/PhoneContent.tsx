@@ -26,6 +26,21 @@ function useThemeColor(area: string) {
   }, [area]);
 }
 
+/** Runde 75: solange die Abrufkarte im Audio-Reiter steht, ist theme-color das Schwarz der Karte (stellt beim Schließen den Wert der Farbwelt wieder her) */
+export function RecallThemeColor() {
+  useLayoutEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--world-recall-bg').trim();
+    if (!meta || !color) return;
+    const before = meta.getAttribute('content');
+    meta.setAttribute('content', color);
+    return () => {
+      if (before !== null) meta.setAttribute('content', before);
+    };
+  }, []);
+  return null;
+}
+
 /**
  * Runde 45: Inhalt der iPhone-Ansicht zwischen Reiterleiste und Aktionsreihe (Audio und Video). Chip, Kanal, Hook, im Audio das Feld mit dem mitlaufenden Text.
  * Reine Anzeige. Die Berührung des Kopfs (Tipp öffnet den Kontext) steuert der Feed über info.

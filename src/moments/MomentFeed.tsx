@@ -47,7 +47,7 @@ import { DeskCenter, DeskTextFoot, DeskTextHead } from './desk/DeskCenter';
 import { DeskQueue } from './desk/DeskQueue';
 import { PhoneActions } from './phone/PhoneActions';
 import { PhoneTransport, PhoneTextBar, PhoneAudioBar } from './phone/PhoneTransport';
-import { PhoneAudio, PhoneVideo, coverUrl } from './phone/PhoneContent';
+import { PhoneAudio, PhoneVideo, RecallThemeColor, coverUrl } from './phone/PhoneContent';
 import { coverSmall } from './coverSmall';
 import { preloadCover } from './coverPreload';
 import { coverAheadPlan } from './coverAhead';
@@ -4472,7 +4472,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const phNotes = ph && notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length);
 
   return (
-    <div className="vfeed" ref={dragEl} data-form={form} data-phone={ph ? '' : undefined} data-area={ph && form === 'audio' && m ? m.area : undefined} data-statusrow={ph && statusKind ? '' : undefined} data-rtl={audioRtl ? '' : undefined} data-notes={notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length) ? '' : undefined} data-surface={form === 'text' && !ph ? 'page' : 'media'} style={{ ['--area' as string]: m ? AREA_COLOR[m.area] : 'var(--on-media)' }}>
+    <div className="vfeed" ref={dragEl} data-form={form} data-phone={ph ? '' : undefined} data-area={ph && form === 'audio' && m ? m.area : undefined} data-recall={ph && form === 'audio' && m && recall && !desk ? '' : undefined} data-statusrow={ph && statusKind ? '' : undefined} data-rtl={audioRtl ? '' : undefined} data-notes={notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length) ? '' : undefined} data-surface={form === 'text' && !ph ? 'page' : 'media'} style={{ ['--area' as string]: m ? AREA_COLOR[m.area] : 'var(--on-media)' }}>
       <div className="vstage" ref={stageEl}>
       {slots.current.slice(0, SLOTS).map((slot, s) => {
         const j = slot.index;
@@ -4782,6 +4782,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         </svg>
       )}
 
+      {ph && form === 'audio' && m && recall && !desk && <RecallThemeColor />}
       {recall && !desk && (() => {
         // Ergänzung 35 (Issue 42), Runde 24: in allen drei Reitern (Text, Video, Audio) ist die Abrufkarte ein eigener Vollbild-Moment unter der Reiterleiste, nie ein Overlay über dem Lesetext oder dem Bild.
         // Oben genau eine Kennzeile (Runde 67, keine zweite Beschriftung), darunter Frage und Antworten als Block senkrecht mittig, der Hook erscheint auf dem Handy nie (Runde 28, 35). Vor der Antwort schließt nur "Skip", nach der Antwort "Next" oder ein Wisch nach oben auf der Karte.

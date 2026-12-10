@@ -125,6 +125,16 @@
   --world-beat-soft: #FFCB7D;
   --world-beat-acc: #FFC56B;
   --world-beat-ink: #FFF3DE;
+  /* Runde 75: solange die Abrufkarte im Audio-Reiter steht, ist sie die einzige schwarze Fläche (Grund, Kopfzeile in neutralem Hellgrau) */
+  --world-recall-bg: #0B0B0D;
+  --world-recall-bar: #1A1A1E;
+  --world-recall-dim: #6B6B75;
+  --world-recall-soft: #A3A3AD;
+  --world-recall-acc: #D4D4DC;
+  --world-recall-ink: #F5F5F7;
+  --world-recall-surface: #17171B;
+  --world-recall-surface-2: #202026;
+  --world-recall-hairline: rgba(255, 255, 255, 0.1);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --tracking: 0;
   --tracking-title: -0.01em;

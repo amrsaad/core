@@ -420,6 +420,10 @@ html:has(.vfeed[data-phone]) .sheet-body { padding-bottom: calc(max(var(--safe-b
 html:has(.vfeed[data-phone][data-form='audio'][data-area='brain']) { --w-bg: var(--world-brain-bg); --w-bar: var(--world-brain-bar); --w-dim: var(--world-brain-dim); --w-soft: var(--world-brain-soft); --w-acc: var(--world-brain-acc); --w-ink: var(--world-brain-ink); }
 html:has(.vfeed[data-phone][data-form='audio'][data-area='body']) { --w-bg: var(--world-body-bg); --w-bar: var(--world-body-bar); --w-dim: var(--world-body-dim); --w-soft: var(--world-body-soft); --w-acc: var(--world-body-acc); --w-ink: var(--world-body-ink); }
 html:has(.vfeed[data-phone][data-form='audio'][data-area='beat']) { --w-bg: var(--world-beat-bg); --w-bar: var(--world-beat-bar); --w-dim: var(--world-beat-dim); --w-soft: var(--world-beat-soft); --w-acc: var(--world-beat-acc); --w-ink: var(--world-beat-ink); }
+/* Runde 75: Abrufkarte im Audio-Reiter: Grund schwarz (#0B0B0D) über den ganzen Bildschirm, Kopfzeile neutral hellgrau. Die Variablen laufen wie beim Bereichswechsel mit 0,6 s über. */
+html:has(.vfeed[data-phone][data-form='audio'][data-area][data-recall]) { --w-bg: var(--world-recall-bg); --w-bar: var(--world-recall-bar); --w-dim: var(--world-recall-dim); --w-soft: var(--world-recall-soft); --w-acc: var(--world-recall-acc); --w-ink: var(--world-recall-ink); }
+/* Die Karte selbst behält ihren Aufbau, ihre Farben laufen im Schwarz über feste neutrale Werte (sonst hingen sie an Bereich und Hell/Dunkel des Geräts, helle Karte auf schwarzem Grund) */
+.vfeed[data-phone][data-form='audio'][data-area][data-recall] .vrecall-page { --text: var(--w-ink); --body: var(--w-soft); --muted: var(--w-soft); --soft: var(--w-dim); --surface: var(--world-recall-surface); --surface-2: var(--world-recall-surface-2); --hairline: var(--world-recall-hairline); }
 /* Seite hinter dem Feed (auch hinter Abrufkarte): Grundfarbe, kein schwarzer Balken oben oder unten */
 html:has(.vfeed[data-phone][data-form='audio'][data-area]), html:has(.vfeed[data-phone][data-form='audio'][data-area]) body, html:has(.vfeed[data-phone][data-form='audio'][data-area]) #root { background: var(--w-bg); }
 
@@ -458,7 +462,9 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --ed
 .pa-sep { white-space: pre; }
 .pa-kicker .ph-speaker { flex: 0 1 auto; min-width: 0; }
 .ph-audio .pa-hook { font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0; color: var(--w-ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-.ph-audio .pa-hook:dir(rtl), .ph-audio .pa-hook[lang='ar'] { font-size: 19px; line-height: 30px; font-weight: 700; }
+/* Nachbesserung: arabischer Titel in der arabischen UI-Schrift (Noto Sans Arabic), 16 px, Gewicht 600, Zeilenhöhe 1,6, rechtsbündig. Die großen Zeilen bleiben in Amiri. */
+.ph-audio .pa-hook:dir(rtl), .ph-audio .pa-hook[lang='ar'] { font-family: var(--font-ar); font-size: 16px; line-height: 1.6; font-weight: 600; text-align: right; }
+.ph-lyrics[data-art='fill'] .pa-hook:dir(rtl), .ph-lyrics[data-art='fill'] .pa-hook[lang='ar'] { font-size: 22px; line-height: 1.6; }
 .pa-meta .ph-src { margin: 0 -12px 0 0; color: var(--w-soft); }
 
 /* Zustände auf der Farbwelt */
@@ -487,6 +493,33 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --ed
 .pb-key[data-on] { color: var(--w-acc); }
 .pb-key[data-on] .icon { animation: vpop var(--dur-cut) var(--ease); }
 .pb-play { flex: none; width: 52px; height: 52px; min-width: 52px; margin: 0 4px; border-radius: 50%; background: var(--w-ink); color: var(--w-bg); }
-/* Fortschritt: 4 px hoher Strich an der Unterkante des Bildschirms, nur Anzeige (die alte Zeitleiste war nie antippbar, kein Spulen) */
-.pb-line { position: absolute; z-index: calc(var(--z-ui) + 1); left: 0; right: 0; bottom: 0; height: 4px; pointer-events: none; }
-.pb-fill { height: 100%; background: var(--w-acc); }
+/* Fortschritt (Nachbesserung): 3 px hohe Linie IN der Leiste am unteren Innenrand, um den Radius (30 px) eingerückt, durchgehende Spur in gedimmt bei halber Deckkraft, Füllung in Akzent, runde Enden. Nur Anzeige (die alte Zeitleiste war nie antippbar, kein Spulen). */
+.pb-line { position: absolute; left: 30px; right: 30px; bottom: 0; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--w-dim) 50%, transparent); pointer-events: none; }
+.pb-fill { height: 100%; border-radius: 2px; background: var(--w-acc); }
+
+/* ---------- Runde 75 Nachbesserung: Blatt hinter den drei Punkten in der Farbwelt (nur Audio-Reiter, nur dieses Blatt) ----------
+   Grund "Leiste", Text "Tinte", Werte und deaktivierte Zeilen "weich", Trennlinie in gedimmt mit geringer Deckkraft, Griff und Schließen-Symbol "weich".
+   Das leere Band zwischen Kopf und erster Zeile war die Meldungszeile (.note-confirm, min-height 24 px plus Abstand): ohne Meldung hat sie keine Höhe (bleibt für Screenreader im DOM). */
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet { background: var(--w-bar); color: var(--w-ink); box-shadow: none; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-grip { background: var(--w-soft); opacity: 0.6; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-x { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-x:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-head { color: var(--w-soft); margin-bottom: var(--s-1); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-confirm { color: var(--w-ink); min-height: 0; margin-bottom: 0; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-confirm:not(:empty) { min-height: var(--s-6); margin-bottom: var(--s-2); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask,
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip { color: var(--w-ink); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask .icon,
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip .icon { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip .note-value { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask:active,
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask:disabled,
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip:disabled { opacity: 0.6; color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chips { border-top: 0; padding-top: 0; }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chips.note-playback { border-bottom: 1px solid color-mix(in srgb, var(--w-dim) 35%, transparent); padding-bottom: var(--s-1); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-text { background: color-mix(in srgb, var(--w-bg) 40%, transparent); border: 0; color: var(--w-ink); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-text::placeholder { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-input-label,
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-back { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-done { background: var(--w-acc); color: var(--w-bg); }

@@ -163,9 +163,9 @@ export function PhoneAudioBar(p: PhoneAudioBarProps) {
         </button>
         <Key testid="share" label="Share" icon="export" on={p.shared} onClick={p.onShare} />
         <Key testid="more" label="More options" icon="dots-three-circle" onClick={() => p.onMore()} />
-      </div>
-      <div className="pb-line" data-testid="ph-timeline" role="progressbar" aria-label="Position in this clip" aria-valuemin={0} aria-valuemax={Math.round(len)} aria-valuenow={now} aria-valuetext={`${atTime(now)} of ${atTime(len)}`}>
-        <div className="pb-fill" data-testid="ph-fill" style={{ width: pct }} />
+        <div className="pb-line" data-testid="ph-timeline" role="progressbar" aria-label="Position in this clip" aria-valuemin={0} aria-valuemax={Math.round(len)} aria-valuenow={now} aria-valuetext={`${atTime(now)} of ${atTime(len)}`}>
+          <div className="pb-fill" data-testid="ph-fill" style={{ width: pct }} />
+        </div>
       </div>
     </>
   );

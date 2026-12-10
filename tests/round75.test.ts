@@ -61,9 +61,22 @@ describe('Runde 75: Leiste und Zeile', () => {
   it('Leiste: Breite Bildschirm minus 48 px, 60 px hoch, Radius 30 px, Abstand unten wie die alte unterste Reihe (--ph-pb)', () => {
     expect(css).toMatch(/\.pb-bar \{[^}]*left: 24px;[^}]*right: 24px;[^}]*bottom: var\(--ph-pb\);[^}]*height: 60px;[^}]*border-radius: 30px;/s);
   });
-  it('Fortschritt: 4 px Strich an der Unterkante in Akzent, nur Anzeige', () => {
-    expect(css).toMatch(/\.pb-line \{[^}]*bottom: 0; height: 4px; pointer-events: none;/);
-    expect(css).toMatch(/\.pb-fill \{ height: 100%; background: var\(--w-acc\); \}/);
+  it('Fortschritt: 3 px Linie in der Leiste, 30 px eingerückt, Spur gedimmt bei halber Deckkraft, Füllung Akzent, nur Anzeige', () => {
+    expect(css).toMatch(/\.pb-line \{[^}]*left: 30px; right: 30px; bottom: 0; height: 3px;[^}]*var\(--w-dim\) 50%[^}]*pointer-events: none;/);
+    expect(css).toMatch(/\.pb-fill \{ height: 100%; border-radius: 2px; background: var\(--w-acc\); \}/);
+    expect(bar.indexOf('pb-line')).toBeLessThan(bar.lastIndexOf('</div>'));
+    expect(bar.indexOf('pb-line')).toBeGreaterThan(bar.indexOf('testid="more"'));
+  });
+  it('Abrufkarte im Audio: Grund #0B0B0D, Variablen und theme-color', () => {
+    expect(tokens).toMatch(/--world-recall-bg: #0B0B0D;/);
+    expect(tokens).toMatch(/--world-recall-ink: #F5F5F7;/);
+    expect(tokens).toMatch(/--world-recall-soft: #A3A3AD;/);
+    expect(css).toMatch(/\[data-recall\]\) \{ --w-bg: var\(--world-recall-bg\)/);
+    expect(feed).toContain('data-recall=');
+    expect(feed).toContain('<RecallThemeColor />');
+  });
+  it('arabischer Titel in der Meta-Zeile: Noto Sans Arabic, 16 px, 600, Zeilenhöhe 1,6', () => {
+    expect(css).toMatch(/\.ph-audio \.pa-hook:dir\(rtl\), \.ph-audio \.pa-hook\[lang='ar'\] \{ font-family: var\(--font-ar\); font-size: 16px; line-height: 1\.6; font-weight: 600;/);
   });
   it('fünf Tasten, jede mit aria-label, Handler unverändert (phonePlay, phonePlayDown, like, toggleSave, openShare, openNote)', () => {
     for (const t of ['like', 'save', 'ctl-play', 'share', 'more']) expect(bar).toContain(`testid="${t}"`);
