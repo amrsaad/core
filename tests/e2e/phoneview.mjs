@@ -450,6 +450,97 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     process.exit(1);
   }, 35 * 60 * 1000);
   try {
+    // ---------- Runde 76: Reiterwechsel per Wisch gibt dem Deck keine Aktivierung vor ----------
+    sec('Runde 76: Wisch in den Audio-Reiter ohne vorherigen Tipp wartet mit der Tippfläche, Tipp startet, danach Wisch ohne Tipp');
+    {
+      const S76 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 };
+      /** Waagerechter Wisch per Touch-Ereignissen im Text-Reiter (dort gelten onTouchStart und onTouchEnd), rechts heißt voriger Reiter */
+      const touchSwipeH = (pg, sel, x0, x1, y) => pg.evaluate(([q, a, b, py]) => {
+        const el = document.querySelector(q);
+        const pt = (x) => ({ identifier: 1, target: el, clientX: x, clientY: py, pageX: x, pageY: py, screenX: x, screenY: py });
+        const fire = (type, touches, changed) => {
+          const ev = new Event(type, { bubbles: true, cancelable: true });
+          Object.defineProperty(ev, 'touches', { value: touches });
+          Object.defineProperty(ev, 'targetTouches', { value: touches });
+          Object.defineProperty(ev, 'changedTouches', { value: changed });
+          el.dispatchEvent(ev);
+        };
+        fire('touchstart', [pt(a)], [pt(a)]);
+        fire('touchmove', [pt(b)], [pt(b)]);
+        fire('touchend', [], [pt(b)]);
+      }, [sel, x0, x1, y]);
+      /** Neustart im Text-Reiter ohne jede Geste auf der neuen Seite (der Reiter wird vorher per Tipp gewählt und gespeichert) */
+      const coldText = async () => {
+        const o = await open(type, S76, { init: IOS_RULE });
+        const pg = o.pg;
+        await gotoTab(pg, 'text');
+        await pg.waitForTimeout(2000);
+        await pg.reload();
+        await waitFor(pg, () => !!window.__core?.moment() && !!document.querySelector('[data-testid=text-view]'), undefined, 10000);
+        await settle(pg);
+        return o;
+      };
+      const diagOf = (pg) => pg.evaluate(() => window.__core.diag());
+      {
+        const o = await coldText();
+        const pg = o.pg;
+        const x = S76.width / 2;
+        await touchSwipeH(pg, '[data-testid=text-view]', 100, 320, 400);
+        c['76 Wisch: Audio-Reiter steht'] = await waitFor(pg, () => window.__core.moment()?.audio === true, undefined, 5000);
+        const t0 = Date.now();
+        c['76 Wisch: Tippfläche "Tap to play" innerhalb von 1 s nach dem Moment'] = await waitFor(pg, () => !!document.querySelector('[data-testid=tap-to-play]'), undefined, 1000) && Date.now() - t0 <= 1500;
+        c['76 Wisch: Play-Taste zeigt Play'] = (await pg.locator('[data-testid=ctl-play]').getAttribute('aria-label')) === 'Play';
+        c['76 Wisch: kein Ton'] = await pg.evaluate(() => window.__core.state() !== 1 && [...document.querySelectorAll('audio')].filter((e) => (e.src || '').startsWith('https://')).every((e) => e.paused));
+        r.notes['76 Wisch: kein Ton'] = await pg.evaluate(() => ({ st: window.__core.state(), au: [...document.querySelectorAll('audio')].map((e) => [e.paused, (e.src || '').slice(0, 20)]) }));
+        const tapVis = await pg.evaluate(() => { const e = document.querySelector('[data-testid=tap-to-play]'); if (!e) return null; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return { w: b.width, h: b.height, t: b.top, b: b.bottom, vis: cs.visibility, op: Number(cs.opacity) }; });
+        c['76 Wisch: Tippfläche sichtbar (Größe, Deckkraft)'] = !!tapVis && tapVis.w > 20 && tapVis.h > 8 && tapVis.vis === 'visible' && tapVis.op > 0.5 && tapVis.t >= 0 && tapVis.b <= S76.height;
+        const d1 = await diagOf(pg);
+        c['76 Wisch: keine Zeile "deck play refused"'] = !d1.some((l) => /deck play refused/.test(l));
+        c['76 Wisch: Zeile "ui: tab switch text to audio via swipe"'] = d1.includes('ui: tab switch text to audio via swipe');
+        c['76 Wisch: Zeile "deck: start ctx via=swipe"'] = d1.some((l) => /^deck: start ctx via=swipe gestSeen=0 /.test(l));
+        r.notes['76 Wisch Diag'] = { tapVis, diag: d1.filter((l) => /start ctx|tab switch|waiting for tap|refused|needs tap|play#/.test(l)) };
+        // Tipp auf die Tippfläche (irgendwo auf den Moment): der Ton läuft, Tippfläche weg, keine Verweigerung
+        await pg.mouse.click(x, 300);
+        c['76 Tipp: Ton läuft'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
+        c['76 Tipp: Tippfläche weg'] = await waitFor(pg, () => !document.querySelector('[data-testid=tap-to-play]'), undefined, 3000);
+        await pg.waitForTimeout(500);
+        const d2 = await diagOf(pg);
+        c['76 Tipp: keine Zeile "refusal" oder "needs tap"'] = !d2.some((l) => /deck: refusal|deck play refused|audio: needs tap/.test(l));
+        c['76 Tipp: Play-Taste zeigt Pause'] = await waitFor(pg, () => document.querySelector('[data-testid=ctl-play]')?.getAttribute('aria-label') === 'Pause', undefined, 2000);
+        r.notes['76 Tipp: Play-Taste zeigt Pause'] = await pg.evaluate(() => ({ lab: document.querySelector('[data-testid=ctl-play]')?.getAttribute('aria-label'), st: window.__core.state(), d: window.__core.diag().filter((x) => !/probe done|pool|cover/.test(x)).slice(-25) }));
+        // Wisch nach Text (Audio-Reiter: Zeigerereignisse) und zurück (Text-Reiter: Touch): startet ohne Tipp, der Versuch wird gemacht
+        await pg.mouse.move(300, 400); await pg.mouse.down();
+        for (let i = 1; i <= 8; i++) { await pg.mouse.move(300 - i * 30, 400); await pg.waitForTimeout(16); }
+        await pg.mouse.up();
+        c['76 Rückweg: Wisch nach Text'] = await waitFor(pg, () => !!document.querySelector('[data-testid=text-view]'), undefined, 5000);
+        await pg.waitForTimeout(300);
+        const n0 = (await diagOf(pg)).length;
+        await touchSwipeH(pg, '[data-testid=text-view]', 100, 320, 400);
+        c['76 Rückweg: Audio-Reiter steht wieder'] = await waitFor(pg, () => window.__core.moment()?.audio === true && !document.querySelector('[data-testid=text-view]'), undefined, 5000);
+        c['76 Rückweg: spielt ohne Tipp'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
+        c['76 Rückweg: keine Tippfläche'] = !(await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]')));
+        const d3 = (await diagOf(pg)).slice(n0);
+        c['76 Rückweg: Versuch gemacht, keine Verweigerung, kein Warten auf Tipp'] = d3.some((l) => /^deck play#\d+ /.test(l)) && !d3.some((l) => /deck play refused|waiting for tap|needs tap/.test(l));
+        r.notes['76 Rückweg Diag'] = d3.filter((l) => /start ctx|tab switch|waiting for tap|refused|needs tap|play#/.test(l));
+        c['76 keine Seitenfehler'] = o.errors.length === 0;
+        await o.browser.close();
+      }
+      // Gegenprobe: Wechsel per Tipp auf die Reiter-Taste startet wie bisher, ohne Tippfläche
+      {
+        const o = await coldText();
+        const pg = o.pg;
+        await pg.locator('[data-testid=form-switch] button:has-text("Audio")').click();
+        c['76 Tipp auf Reiter-Taste: Ton läuft ohne Tippfläche'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 6000) && !(await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]')));
+        const d = await diagOf(pg);
+        c['76 Tipp auf Reiter-Taste: Zeile "ui: tab switch text to audio via tap" und "start ctx via=tap"'] = d.includes('ui: tab switch text to audio via tap') && d.some((l) => /^deck: start ctx via=tap gestSeen=1 /.test(l));
+        c['76 Tipp auf Reiter-Taste: keine Verweigerung'] = !d.some((l) => /deck play refused|needs tap|waiting for tap/.test(l));
+        if (!c['76 Tipp auf Reiter-Taste: keine Verweigerung']) r.notes['76 Reiter-Taste Diag'] = d.filter((l) => /start ctx|tab switch|waiting for tap|refused|needs tap|play#/.test(l));
+        await o.browser.close();
+      }
+    }
+
+    if (process.env.PV_ONLY === '76') throw new Error('PV_ONLY');
+
     // ---------- Runde 75: Audio-Reiter, Farbwelt, Leiste, Zeile, Menü ----------
     sec('Runde 75: Audio-Reiter, Farbwelt, schwebende Leiste, Zeile, Menü hinter den drei Punkten');
     {
