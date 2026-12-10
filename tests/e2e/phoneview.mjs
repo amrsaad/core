@@ -2016,16 +2016,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       };
       /** Das Quadrat: Seite gleich Höhe (1 px), Größe nach der Regel clamp(72, Innenhöhe minus Zeilenreserve, 128) oder ganz weg, wenn der Platz nicht reicht */
       const squareOk = (a, rtl) => {
-        // Runde 63: bei Untertiteln genau 40 px, quadratisch, in der Zeile mit Chip und Kanal, nie weg. Bei CC aus gilt die Größenregel unverändert.
-        if (a.slot?.where === 'head') return !!a.img && a.img.vis && Math.abs(a.img.w - a.img.h) <= 1 && Math.abs(a.img.w - 40) <= 0.5 && a.img.t >= a.row.t - 8.5 && a.img.b <= a.row.b + 8.5;
-        const reserve = rtl ? 212 : 148;
-        const innerH = a.content.b - a.content.t;
-        const want = Math.min(128, innerH - reserve);
-        if (want < 72) return !a.img || !a.img.vis;
+        // Runde 75: bei Untertiteln genau 48 px, quadratisch, in der Meta-Zeile, nie weg. Bei CC aus ist das Bild das größte Quadrat der Fläche: Seite gleich min(Breite, Höhe minus 100), der Titel steht darunter.
+        if (a.slot?.where === 'head') return !!a.img && a.img.vis && Math.abs(a.img.w - a.img.h) <= 1 && Math.abs(a.img.w - 48) <= 0.5 && a.img.t >= a.row.t - 8.5 && a.img.b <= a.row.b + 8.5;
+        const want = Math.min(a.card.r - a.card.l, a.card.b - a.card.t - 100);
         return !!a.img && a.img.vis && Math.abs(a.img.w - a.img.h) <= 1 && Math.abs(a.img.w - want) <= 1.5;
       };
       /** Bündig mit der Startkante der Untertitel: links bei lateinisch, rechts bei arabisch */
-      const flushOk = (a, rtl) => { if (a.slot?.where === 'head') return !!a.img && !!a.src && !!a.chips && a.img.r <= a.src.l + 0.5 && a.img.l >= a.chips.r - 0.5 && a.img.l >= 0 && a.img.r <= a.iw; const L = [a.cur, a.next, a.next2, a.next3].filter((x) => x && x.w > 0); return !!a.img && L.length > 0 && L.every((x) => (rtl ? Math.abs(x.r - a.img.r) <= 1 : Math.abs(x.l - a.img.l) <= 1)); };
+      const flushOk = (a, rtl) => { if (a.slot?.where === 'head') return !!a.img && !!a.src && !!a.chips && a.img.r <= a.chips.l + 0.5 && a.src.l >= a.chips.r - 0.5 && a.img.l >= 0 && a.img.r <= a.iw; const L = [a.cur, a.next, a.next2, a.next3].filter((x) => x && x.w > 0); return !!a.img && L.length > 0 && L.every((x) => (rtl ? Math.abs(x.r - a.img.r) <= 1 : Math.abs(x.l - a.img.l) <= 1)); };
       /** Vorige und nächste Zeile: genau eine Zeilenhöhe (2 px), nichts von einer zweiten Zeile (scrollHeight höchstens clientHeight plus 1), einzeilig mit Auslassung */
       /** Nachbarzeile (Runde 50): vollständig, bis zu zwei Zeilen, nie angeschnitten: Höhe ein ganzes Vielfaches der Zeilenhöhe, höchstens zwei, kein Innenabstand, Überlauf hidden (also kein Pixel einer dritten Zeile). Verdeckte Zeile (Deckkraft 0) zählt nicht. */
       const nbOk = (x, want) => !x || x.op === 0 || x.hidden || (x.pt === 0 && x.pb === 0 && x.ov === 'hidden' && Math.abs(x.h - Math.round(x.h / x.lh) * x.lh) <= 1 && x.h <= x.k * x.lh + 2 && (want === undefined || Math.abs(x.h / x.lh - want) <= 0.1));
@@ -2052,14 +2049,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       r.notes[`${tag} lateinisch`] = a;
       c[`${tag} Moment mit Bild steht`] = a.id === idOf(40);
       c[`${tag} Bild ist ein Quadrat (bei Untertiteln 40 px in der Zeile mit Chip und Kanal, bei CC aus nach der Größenregel 72 bis 128 px)`] = a.art === 'top' && squareOk(a, false) && !!a.img && (!a.img.vis || a.img.done);
-      c[`${tag} Bild mit normalem Karten-Innenabstand oben (in der Karte) oder mittig in der Zeile mit Chip und Kanal`] = !!a.img && (a.slot.where === 'head' ? Math.abs((a.img.t + a.img.b) / 2 - (a.row.t + a.row.b) / 2) <= 1 : !a.img.vis || (Math.abs(a.img.t - a.content.t) <= 1 && Math.abs(a.img.l - a.content.l) <= 1)) && a.padTop === '20px';
+      c[`${tag} Bild mit normalem Karten-Innenabstand oben (in der Karte) oder mittig in der Zeile mit Chip und Kanal`] = !!a.img && (a.slot.where === 'head' ? Math.abs((a.img.t + a.img.b) / 2 - (a.row.t + a.row.b) / 2) <= 1 : !a.img.vis || (Math.abs(a.img.t - a.content.t) <= 1 && Math.abs(a.img.l - a.content.l) <= 1)) && a.padTop === '0px';
       c[`${tag} Bild bündig mit der Startkante der Untertitel (links)`] = !a.img.vis || flushOk(a, false);
-      c[`${tag} Bild ganz in der Karte (bei Untertiteln ganz im Inhalt, in der Zeile über dem Hook)`] = !!a.img && (!a.img.vis || true) && (a.slot.where === 'head' ? a.img.l >= a.contentBox.l - 0.5 && a.img.r <= a.contentBox.r + 0.5 && a.img.t >= a.contentBox.t - 0.5 && a.img.b <= a.hook.t : !a.img.vis || a.img.l >= a.cardInner.l - 0.5 && a.img.r <= a.cardInner.r + 0.5 && a.img.t >= a.cardInner.t - 0.5 && a.img.b <= a.cardInner.b + 0.5) && (a.slot.where === 'head' || a.img.inCard);
-      c[`${tag} Bild Radius 6 (40-px-Quadrat bei Untertiteln) oder 12 (CC aus), Rand 1 px aus 8 Prozent Weiß, ohne Filter und Animation`] = !!a.img && a.img.radius === (a.slot.where === 'head' ? '6px' : '12px') && a.img.bw === '1px' && a.img.bs === 'solid' && /0\.08/.test(a.img.bc) && a.img.filter === 'none' && a.img.bf === 'none' && a.img.anim === 'none' && a.img.bgi === 'none' && /^0\.2s/.test(a.img.trans);
+      c[`${tag} Bild ganz in der Karte (bei Untertiteln ganz im Inhalt, in der Zeile über dem Hook)`] = !!a.img && (!a.img.vis || true) && (a.slot.where === 'head' ? a.img.l >= a.contentBox.l - 0.5 && a.img.r <= a.contentBox.r + 0.5 && a.img.t >= a.contentBox.t - 0.5 && a.img.r <= a.hook.l + 0.5 : !a.img.vis || a.img.l >= a.cardInner.l - 0.5 && a.img.r <= a.cardInner.r + 0.5 && a.img.t >= a.cardInner.t - 0.5 && a.img.b <= a.cardInner.b + 0.5) && (a.slot.where === 'head' || a.img.inCard);
+      c[`${tag} Bild Radius 12, ohne Rand (Runde 75: keine Rahmen), ohne Filter und Animation`] = !!a.img && a.img.radius === '12px' && a.img.bw === '0px' && a.img.filter === 'none' && a.img.bf === 'none' && a.img.anim === 'none' && a.img.bgi === 'none' && /^0\.2s/.test(a.img.trans);
       c[`${tag} quadratisches Bild: cover, nicht beschnitten`] = !!a.img && a.img.fit === 'cover' && a.img.dfit === 'cover' && Math.abs(a.img.nw / a.img.nh - 1) <= 0.02 && /^(50% 50%|center center|center)$/.test(a.img.pos);
       c[`${tag} Abrufregeln`] = !!a.img && a.img.alt === '' && !a.img.lazy && a.img.dec === 'async' && a.img.ref === 'no-referrer' && a.img.src === COVER && !!a.img.aw && !!a.img.hh && a.count === 1;
       c[`${tag} Untertitel in der Karte, unter dem Bild, ohne Überlappung`] = linesOk(a, true);
-      c[`${tag} Chip-Zeile: bei Untertiteln genau ein Bild (das 40-px-Quadrat), bei CC aus keines, Zeilenhöhe höchstens 30 px`] = (a.slot.where === 'head' ? a.small === 1 : a.small === 0) && a.row.h <= 30;
+      c[`${tag} Meta-Zeile: bei Untertiteln genau ein Bild (das 48-px-Quadrat), bei CC aus keines, Zeilenhöhe höchstens 60 px`] = (a.slot.where === 'head' ? a.small === 1 : a.small === 0) && a.row.h <= 60;
       // Der Hook wird wegen des Bildes nicht kleiner als ohne Bild (gleicher Text: Moment 61 gegen 41, siehe unten für die Stufen)
       r50[`${size.name} Hook mit Bild kurz`] = a.hook.step;
       await atLine('Zweite');
@@ -2082,8 +2079,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await waitFor(pg, () => document.querySelector('[data-testid=ph-lyrics]').dataset.art === 'fill', undefined, 3000);
       const f = await info();
       r.notes[`${tag} cc aus`] = f;
-      const side = Math.min(f.content.r - f.content.l, f.content.b - f.content.t);
-      c[`${tag} CC aus: Quadrat, mittig, so groß wie möglich, ganz sichtbar, kein Hinweistext`] = !!f.img && f.img.vis && f.art === 'fill' && Math.abs(f.img.w - f.img.h) <= 1 && Math.abs(f.img.w - side) <= 1.5 && Math.abs((f.img.l + f.img.r) / 2 - (f.cardInner.l + f.cardInner.r) / 2) <= 1 && Math.abs((f.img.t + f.img.b) / 2 - (f.cardInner.t + f.cardInner.b) / 2) <= 1 && f.img.l >= f.cardInner.l && f.img.r <= f.cardInner.r && f.img.t >= f.cardInner.t && f.img.b <= f.cardInner.b && !f.note && !f.cur && f.count === 1 && f.cc === 'false' && f.img.fit === 'cover';
+      const side = Math.min(f.cardInner.r - f.cardInner.l, f.cardInner.b - f.cardInner.t - 100);
+      c[`${tag} CC aus: Quadrat, waagerecht mittig, Seite gleich min(Breite, Höhe minus 100), ganz sichtbar, Titel darunter, kein Untertitel`] = !!f.img && f.img.vis && f.art === 'fill' && Math.abs(f.img.w - f.img.h) <= 1 && Math.abs(f.img.w - side) <= 1.5 && Math.abs((f.img.l + f.img.r) / 2 - (f.cardInner.l + f.cardInner.r) / 2) <= 1 && f.img.l >= f.cardInner.l - 0.5 && f.img.r <= f.cardInner.r + 0.5 && f.img.t >= f.cardInner.t - 0.5 && f.hook.t >= f.img.b - 0.5 && f.hook.b <= f.cardInner.b + 0.5 && !f.cur && f.count === 1 && f.img.fit === 'cover';
       if (size.name === '390x844' || size.name === GER.name) await pg.screenshot({ path: `${out}/${name}-${size.name === GER.name ? 'geraet' : '390'}-audio-cc-aus.png` });
       await ccToggle(pg);
       await waitFor(pg, () => document.querySelector('[data-testid=ph-lyrics]').dataset.art === 'top', undefined, 3000);
@@ -2105,7 +2102,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await pg.waitForTimeout(250);
       const lh = await info();
       r.notes[`${tag} langer Hook`] = lh;
-      c[`${tag} langer Hook: Bild nach der Größenregel oder ganz weg, Zeilen ohne Überlappung, Hook ganz`] = lh.id === idOf(42) && linesOk(lh, !!lh.img && lh.img.vis) && squareOk(lh, false) && lh.hook.sh <= lh.hook.ch + 1;
+      c[`${tag} langer Hook: Bild nach der Größenregel oder ganz weg, Zeilen ohne Überlappung, Hook ganz`] = lh.id === idOf(42) && linesOk(lh, !!lh.img && lh.img.vis) && squareOk(lh, false) && lh.hook.ch <= 3 * 28 + 1 && lh.hook.b <= lh.cardInner.b + 0.5;
       // Arabisch mit Titelbild: Amiri, rechtsbündig, Bild rechts bündig, nichts abgeschnitten
       await showMoment(pg, idOf(58));
       await loaded();
@@ -2118,7 +2115,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c[`${tag} arabisch: Untertitel in Amiri`] = [af.prev, af.cur, af.next].filter(Boolean).every((x) => /^Amiri\b|^"?Amiri"?/.test(x.fam) && x.dir === 'rtl' && x.weight === '400');
       c[`${tag} arabisch: Überschrift in Amiri 700`] = !!af.hook && /^"?Amiri"?/.test(af.hook.fam) && af.hook.weight === '700' && af.hook.dir === 'rtl';
       c[`${tag} arabisch: Amiri geladen (document.fonts.check)`] = af.check4 && af.check7;
-      c[`${tag} arabisch: Zeilenhöhe mindestens 1,8, Überschrift 1,5`] = af.cur.lh / af.cur.size >= 1.8 && af.hook.lh / af.hook.size >= 1.5;
+      c[`${tag} arabisch: Zeilenhöhe mindestens 1,6 (Runde 75), Überschrift 1,5`] = af.cur.lh / af.cur.size >= 1.6 && af.hook.lh / af.hook.size >= 1.5;
       c[`${tag} arabisch: Überschrift nicht abgeschnitten`] = af.hookSh;
       // Runde 64: arabische Überschrift höchstens so groß wie die lateinische (28 px)
       c[`${tag} arabisch: Überschrift höchstens 28 px`] = !!af.hook && af.hook.size <= 28;
@@ -2155,7 +2152,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       r.notes[`${tag} Zeilen (nächste 1, 2, 3)`] = [nl(w.next), w.next2 ? nl(w.next2) : 0, w.next3 ? nl(w.next3) : 0, !!w.img && w.img.vis];
       c[`${tag} langer nächster Satz: höchstens K Zeilen (eine Klemme für alle), nichts von einer weiteren Zeile`] = nbOk(w.next) && nbOk(w.next2) && nbOk(w.next3) && linesOk(w, !!w.img && w.img.vis);
       c[`${tag} großer Platz: langer Nachbar auf genau 2 Zeilen begrenzt`] = size.height < 800 || Math.abs(w.next.h - 2 * w.next.lh) <= 2;
-      c[`${tag} Abstufung: Deckkraft nach unten abnehmend`] = !w.next2 || w.next2.op === 0 || w.next.op > w.next2.op;
+      c[`${tag} Abstufung: Deckkraft nach unten nie zunehmend (Runde 75: die Abstufung läuft über die Farbe, alle sichtbaren Zeilen Deckkraft 1)`] = !w.next2 || w.next2.op === 0 || w.next.op >= w.next2.op;
       c[`${tag} lange Sätze: Bild bündig mit der Textkante`] = !w.img || !w.img.vis || flushOk(w, false);
       if (size.name === '390x844') await pg.screenshot({ path: `${out}/${name}-390-audio-langer-satz.png` });
       // Breites Bild (Moment 62): ganz sichtbar (contain) auf der Quadratfläche
@@ -2171,8 +2168,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await loaded();
       const z = await info();
       r.notes[`${tag} ohne Untertitel`] = z;
-      const zs = Math.min(z.content.r - z.content.l, z.content.b - z.content.t);
-      c[`${tag} kein Untertitel: Quadrat mittig und so groß wie möglich`] = z.art === 'fill' && !!z.img && z.img.vis && Math.abs(z.img.w - z.img.h) <= 1 && Math.abs(z.img.w - zs) <= 1.5 && Math.abs((z.img.l + z.img.r) / 2 - (z.cardInner.l + z.cardInner.r) / 2) <= 1 && Math.abs((z.img.t + z.img.b) / 2 - (z.cardInner.t + z.cardInner.b) / 2) <= 1;
+      const zs = Math.min(z.cardInner.r - z.cardInner.l, z.cardInner.b - z.cardInner.t - 100);
+      c[`${tag} kein Untertitel: Quadrat waagerecht mittig und so groß wie möglich (Höhe minus 100 für den Titel)`] = z.art === 'fill' && !!z.img && z.img.vis && Math.abs(z.img.w - z.img.h) <= 1 && Math.abs(z.img.w - zs) <= 1.5 && Math.abs((z.img.l + z.img.r) / 2 - (z.cardInner.l + z.cardInner.r) / 2) <= 1;
       c[`${tag} Szenario B keine Seitenfehler`] = o.errors.length === 0;
       await o.browser.close();
     }
@@ -2187,7 +2184,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const q = (s) => document.querySelector(s);
         const feed = q('.vfeed[data-phone]'); const head = q('.ph-head'); const hs = head ? getComputedStyle(head) : null;
         return {
-          ih: innerHeight, sh: screen.height, short: document.documentElement.hasAttribute('data-ph-short'), phPb: q('[data-testid=ph-bar]') ? getComputedStyle(q('[data-testid=ph-bar]')).paddingBottom : null, htmlBg: getComputedStyle(document.documentElement).backgroundColor, barBg: q('[data-testid=ph-bar]') ? getComputedStyle(q('[data-testid=ph-bar]')).backgroundColor : null, minRule: [...document.styleSheets].some((ss) => { try { return [...ss.cssRules].some((x) => x.media && /display-mode:\s*standalone/.test(x.media.mediaText) && /min-height/.test(x.cssText) && /100lvh/.test(x.cssText)); } catch { return false; } }), phH: document.documentElement.style.getPropertyValue('--ph-h') + (feed ? getComputedStyle(feed).getPropertyValue('--ph-h').trim() : ''),
+          ih: innerHeight, sh: screen.height, short: document.documentElement.hasAttribute('data-ph-short'), phPb: q('.pb-bar') ? getComputedStyle(q('.pb-bar')).bottom : q('[data-testid=ph-bar]') ? getComputedStyle(q('[data-testid=ph-bar]')).paddingBottom : null, htmlBg: getComputedStyle(document.documentElement).backgroundColor, barBg: q('.pb-bar') ? getComputedStyle(q('.vfeed')).backgroundColor : q('[data-testid=ph-bar]') ? getComputedStyle(q('[data-testid=ph-bar]')).backgroundColor : null, minRule: [...document.styleSheets].some((ss) => { try { return [...ss.cssRules].some((x) => x.media && /display-mode:\s*standalone/.test(x.media.mediaText) && /min-height/.test(x.cssText) && /100lvh/.test(x.cssText)); } catch { return false; } }), phH: document.documentElement.style.getPropertyValue('--ph-h') + (feed ? getComputedStyle(feed).getPropertyValue('--ph-h').trim() : ''),
           btns: [...document.querySelectorAll('[data-testid=ph-bar] button, [data-testid=ph-actions] button')].map((e) => { const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right, id: e.dataset.testid ?? e.getAttribute('aria-label') ?? '' }; }),
           feed: R(feed), head: R(head), tabs: R(q('.ph-tabs')), actions: R(q('[data-testid=ph-actions]')), bar: R(q('[data-testid=ph-bar]')), lyrics: R(q('[data-testid=ph-lyrics]')), audio: R(q('[data-testid=ph-audio]')), hook: R(q('[data-testid=hook]')),
           pos: hs?.position, bg: hs?.backgroundColor, inStage: !!head?.closest('.vstage'), vstage: getComputedStyle(q('.vstage')).transform,
@@ -2209,20 +2206,20 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c['Gerät kein --ph-h mehr (weder am Wurzelelement noch im Feed)'] = A.phH === '' && B.phH === '' && C.phH === '';
       c['Gerät Rückfall data-ph-short gesetzt (Fenster 793, Bildschirm 852, Sicherheitsrand 59)'] = A.short === true && B.short === false && C.short === false;
       c['Gerät Feed endet am Fenster (0 bis 793)'] = !!A.feed && Math.abs(A.feed.t) <= 0.5 && Math.abs(A.feed.b - A.ih) <= 0.5 && Math.abs(A.feed.w - 393) <= 0.5;
-      c['Gerät kurzes Fenster: Abspielleiste endet bei innerHeight, Aktionsreihe direkt darüber'] = !!A.bar && A.bar.b <= A.ih + 0.01 && Math.abs(A.bar.b - A.ih) <= 0.5 && Math.abs(A.actions.b - A.bar.t) <= 1;
-      c['Gerät kurzes Fenster: alle Tasten ganz im Fenster, keine angeschnitten'] = A.btns.length >= 8 && A.btns.every((x) => x.b <= A.ih + 0.01 && x.t >= 0 && x.l >= 0 && x.r <= 393.01 && x.b - x.t >= 43.5);
+      c['Gerät kurzes Fenster: schwebende Leiste endet 16 px über innerHeight (Runde 75, keine Aktionsreihe mehr)'] = !!A.bar && Math.abs(A.bar.b - (A.ih - 16)) <= 0.5 && !A.actions;
+      c['Gerät kurzes Fenster: alle Tasten ganz im Fenster, keine angeschnitten'] = A.btns.length >= 5 && A.btns.every((x) => x.b <= A.ih + 0.01 && x.t >= 0 && x.l >= 0 && x.r <= 393.01 && x.b - x.t >= 43.5);
       c['Gerät kurzes Fenster: Abstand der Tasten zur Unterkante gleich s-4 (16 px)'] = A.phPb === '16px' && Math.abs(A.ih - Math.max(...A.btns.filter((x) => A.bar && x.t >= A.bar.t).map((x) => x.b)) - 16) <= 0.5;
-      c['Gerät kurzes Fenster: Leiste 18 px niedriger, Karte 18 px höher als mit Home-Rand, aber 53 px niedriger durch die Kopfleiste bei 112 (Gegenprobe B, Runde 58b)'] = !!A.lyrics && !!B.lyrics && Math.abs(A.lyrics.h - B.lyrics.h - (18 - 53)) <= 1 && Math.abs((B.bar.h - A.bar.h) - 18) <= 0.5;
+      c['Gerät kurzes Fenster: Leiste 18 px tiefer, Karte 18 px höher als mit Home-Rand, aber 53 px niedriger durch die Kopfleiste bei 112 (Gegenprobe B, Runde 58b)'] = !!A.lyrics && !!B.lyrics && Math.abs(A.lyrics.h - B.lyrics.h - (18 - 53)) <= 1 && Math.abs((A.bar.b - B.bar.b) - 18) <= 0.5;
       c['Gerät html-Hintergrund gleich der Farbe der Leiste (der Streifen darunter wirkt wie ihre Fortsetzung)'] = /^rgb\(/.test(A.htmlBg) && A.htmlBg === A.barBg;
-      c['Gerät Gegenprobe ohne Standalone: Leiste endet bei 793, Home-Rand 34 bleibt'] = !!B.bar && Math.abs(B.bar.b - 793) <= 0.5 && B.phPb === '34px' && Math.abs(B.ih - Math.max(...B.btns.filter((x) => x.t >= B.bar.t).map((x) => x.b)) - 34) <= 0.5;
-      c['Gerät normales Standalone-Profil 393x852: Leiste bis 852, Tasten oberhalb von 852 minus 34'] = !!C.bar && Math.abs(C.bar.b - 852) <= 0.5 && C.phPb === '34px' && Math.abs(852 - Math.max(...C.btns.filter((x) => x.t >= C.bar.t).map((x) => x.b)) - 34) <= 0.5 && C.btns.length >= 8 && C.btns.filter((x) => x.t >= C.bar.t).every((x) => x.b <= 852 - 34 + 0.5);
+      c['Gerät Gegenprobe ohne Standalone: Leiste schwebt 34 px über 793, Home-Rand 34 bleibt'] = !!B.bar && Math.abs(B.bar.b - (793 - 34)) <= 0.5 && B.phPb === '34px' && Math.abs(B.ih - Math.max(...B.btns.filter((x) => x.t >= B.bar.t).map((x) => x.b)) - 34) <= 0.5;
+      c['Gerät normales Standalone-Profil 393x852: Leiste endet bei 852 minus 34, Tasten oberhalb davon'] = !!C.bar && Math.abs(C.bar.b - (852 - 34)) <= 0.5 && C.phPb === '34px' && Math.abs(852 - Math.max(...C.btns.filter((x) => x.t >= C.bar.t).map((x) => x.b)) - 34) <= 0.5 && C.btns.length >= 5 && C.btns.filter((x) => x.t >= C.bar.t).every((x) => x.b <= 852 - 34 + 0.5);
       c['Gerät html min-height-Regel für die Standalone-App im Stylesheet (WebKit 301108)'] = A.minRule === true;
       c['Gerät kein Seitenscroll durch die Überhöhe'] = A.scrollY <= A.ih + 1;
       const vpA = A.vp[0] ?? '';
       c['Gerät Diag-Zeile "vp:" mit dh, sy, top, short=yes'] = /^vp: iw=393 ih=793 vvh=\d+(\.\d+)? ch=793 sw=\d+ sh=852 st=59 sb=34 standalone=yes ios=\S+ head=0,156 bar=\S+ feed=0,793 dh=\d+(\.\d+)? sy=0 top=DIV\.head band=\S+ pt=DIV\.head short=yes sbs=\S+ clear=\d+$/.test(vpA);
       if (!c['Gerät Diag-Zeile "vp:" mit dh, sy, top, short=yes']) r.notes['Gerät Diag A'] = A.vp;
       c['Gegenprobe ohne Standalone: kein Rückfall (short=no, Feed endet bei 793)'] = B.short === false && !!B.feed && Math.abs(B.feed.b - 793) <= 0.5 && /standalone=no/.test(B.vp[0] ?? '') && /short=no sbs=\S+ clear=\d+$/.test(B.vp[0] ?? '');
-      c['Gegenprobe ih gleich sh: kein Rückfall (short=no, Feed und Leiste enden bei 852)'] = C.short === false && !!C.feed && Math.abs(C.feed.b - 852) <= 0.5 && !!C.bar && Math.abs(C.bar.b - 852) <= 0.5 && /short=no sbs=\S+ clear=\d+$/.test(C.vp[0] ?? '');
+      c['Gegenprobe ih gleich sh: kein Rückfall (short=no, Feed endet bei 852, die Leiste 34 px darüber)'] = C.short === false && !!C.feed && Math.abs(C.feed.b - 852) <= 0.5 && !!C.bar && Math.abs(C.bar.b - (852 - 34)) <= 0.5 && /short=no sbs=\S+ clear=\d+$/.test(C.vp[0] ?? '');
       // Kopfleiste: fest, deckend, Rechteck wie vorher (0 bis 103, volle Breite), nicht im bewegten Stapel
       c['Gerät Kopfleiste position fixed, deckender Hintergrund, nicht im bewegten Stapel'] = A.pos === 'fixed' && /^rgb\(/.test(A.bg) && !A.inStage;
       c['Gerät Kopfleiste Rechteck (Runde 58b: 0 bis 156, volle Breite, Reiter 112 bis 156; ohne Standalone wie vorher 0 bis 103)'] = !!A.head && Math.abs(A.head.t) <= 0.5 && Math.abs(A.head.b - 156) <= 0.5 && Math.abs(A.head.l) <= 0.5 && Math.abs(A.head.w - 393) <= 0.5 && Math.abs(A.tabs.t - 112) <= 0.5 && Math.abs(A.tabs.b - 156) <= 0.5 && !!B.head && Math.abs(B.head.b - 103) <= 0.5;
@@ -2288,14 +2285,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const oR = await open(type, GER, { tab: 'audio', pool: POOL_G });
         const pr = oR.pg;
         await showMoment(pr, idOf(40));
-        const bg = () => pr.evaluate(() => { const h = getComputedStyle(document.documentElement).backgroundColor; const e = (s) => { const n = document.querySelector(s); return n ? getComputedStyle(n).backgroundColor : null; }; return { short: document.documentElement.hasAttribute('data-ph-short'), html: h, body: getComputedStyle(document.body).backgroundColor, bar: e('[data-testid=ph-bar]'), recall: e('[data-testid=recall-page]'), end: e('[data-testid=end-page]'), feedSurface: (() => { const p = document.createElement('i'); p.style.color = 'var(--feed-surface)'; document.body.appendChild(p); const v = getComputedStyle(p).color; p.remove(); return v; })() }; });
+        const bg = () => pr.evaluate(() => { const h = getComputedStyle(document.documentElement).backgroundColor; const e = (s) => { const n = document.querySelector(s); return n ? getComputedStyle(n).backgroundColor : null; }; return { short: document.documentElement.hasAttribute('data-ph-short'), html: h, body: getComputedStyle(document.body).backgroundColor, bar: document.querySelector('.pb-bar') ? getComputedStyle(document.querySelector('.vfeed')).backgroundColor : e('[data-testid=ph-bar]'), recall: e('[data-testid=recall-page]'), end: e('[data-testid=end-page]'), feedSurface: (() => { const p = document.createElement('i'); p.style.color = 'var(--feed-surface)'; document.body.appendChild(p); const v = getComputedStyle(p).color; p.remove(); return v; })() }; });
         const b0 = await bg();
         await pr.evaluate(() => window.__core.showRecall(window.__core.moment().id));
         const gotR = await waitFor(pr, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000); await pr.waitForTimeout(500);
         const bR = await bg();
         await pr.screenshot({ path: `${out}/${name}-geraet-abrufkarte-streifen.png` }).catch(() => {});
         r.notes['Gerät 51d Farben'] = { audio: b0, recall: bR };
-        c['Gerät 51d kurzes Fenster Audio: html gleich Leistenfarbe'] = b0.short === true && /^rgb\(/.test(b0.html) && b0.html === b0.bar;
+        c['Gerät 51d kurzes Fenster Audio: html gleich Farbwelt (Runde 75)'] = b0.short === true && /^rgb\(/.test(b0.html) && b0.html === b0.bar;
         c['Gerät 51d Abrufkarte: html gleich dem Hintergrund der Abrufkarten-Seite (nicht var(--feed-surface))'] = gotR && bR.short === true && /^rgb\(/.test(bR.html) && bR.html === bR.recall && bR.html !== bR.feedSurface && bR.body === bR.recall;
         // Karte schließen, bis die Endseite steht (nächster Moment, Karten beantworten)
         let gotE = false;
@@ -2373,7 +2370,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const pg = o.pg; const { info, atLine, linesOk } = H50(pg);
         const diagOf = (id) => pg.evaluate((i) => window.__core.diag().filter((x) => x.startsWith(`cover: ${i} `)), id);
         // Runde 51d: Symbol im Fehlerzustand (Kopfhörer aus dem Symbolsatz der App, mittig, Bereichsfarbe, 55 %, 40 px)
-        const symOf = () => pg.evaluate(() => { const s = document.querySelector('[data-testid=ph-cover-slot] .ph-art-sym'); const sl = document.querySelector('[data-testid=ph-cover-slot]'); if (!s || !sl) return null; const b = s.getBoundingClientRect(); const a = sl.getBoundingClientRect(); const probe = document.createElement('i'); probe.style.color = 'var(--ad)'; document.querySelector('.ph-audio').appendChild(probe); const area = getComputedStyle(probe).color; probe.remove(); const cs = getComputedStyle(s); return { w: b.width, h: b.height, op: parseFloat(cs.opacity), dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), vis: cs.visibility !== 'hidden', colorOk: cs.color === area, paths: s.querySelectorAll('path').length, svg: s.tagName.toLowerCase() === 'svg', aw: a.width, ah: a.height }; });
+        const symOf = () => pg.evaluate(() => { const s = document.querySelector('[data-testid=ph-cover-slot] .ph-art-sym'); const sl = document.querySelector('[data-testid=ph-cover-slot]'); if (!s || !sl) return null; const b = s.getBoundingClientRect(); const a = sl.getBoundingClientRect(); const probe = document.createElement('i'); probe.style.color = 'var(--w-soft)'; document.querySelector('.ph-audio').appendChild(probe); const area = getComputedStyle(probe).color; probe.remove(); const cs = getComputedStyle(s); return { w: b.width, h: b.height, op: parseFloat(cs.opacity), dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), vis: cs.visibility !== 'hidden', colorOk: cs.color === area, paths: s.querySelectorAll('path').length, svg: s.tagName.toLowerCase() === 'svg', aw: a.width, ah: a.height }; });
         const tag = `${size.name} Titelbild-Platz`;
         // Bezug: Moment ohne Titelbild (kein Quadrat)
         await showMoment(pg, idOf(44));
@@ -2464,7 +2461,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${tag} ${label}: Fläche bleibt stehen, kein Bild-Element (kein kaputtes Symbol)`] = !!a.slot && a.slot.vis && a.slot.state === 'error' && !a.img && a.count === 0 && alpha(a.slot.bg) > 0;
           const sy = await symOf();
           r.notes[`${tag} ${label} Symbol`] = sy;
-          c[`${tag} ${label}: Fehlerzustand zeigt das Symbol (inline-SVG, 22 px im 40er Quadrat, 55 %, mittig, Bereichsfarbe)`] = !!sy && sy.svg && sy.paths >= 1 && Math.abs(sy.w - 22) <= 0.5 && Math.abs(sy.h - 22) <= 0.5 && Math.abs(sy.op - 0.55) <= 0.01 && Math.abs(sy.dx) <= 1 && Math.abs(sy.dy) <= 1 && sy.colorOk && Math.round(sy.aw) === 40;
+          c[`${tag} ${label}: Fehlerzustand zeigt das Symbol (inline-SVG, 24 px im 48er Quadrat, 80 %, mittig, Farbe soft der Farbwelt; Runde 75)`] = !!sy && sy.svg && sy.paths >= 1 && Math.abs(sy.w - 24) <= 0.5 && Math.abs(sy.h - 24) <= 0.5 && Math.abs(sy.op - 0.8) <= 0.01 && Math.abs(sy.dx) <= 1 && Math.abs(sy.dy) <= 1 && sy.colorOk && Math.round(sy.aw) === 48;
           c[`${tag} ${label}: Lage von Quadrat und aktueller Zeile wie im Wartezustand (0 px)`] = !!a.slot && !!a.cur && dd(a.slot, pre.slot) === 0 && dd(a.cur, pre.cur) === 0;
         }
         // Normal geladen: ok (Moment 40 hat ein sofort geliefertes Bild)
@@ -2564,9 +2561,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c['Verkleinerung: alles im Bereich der Karte, nie über der Aktionsreihe, Zeilenboxen ganz'] = seq.every((x) => x.ok && x.cur >= 1);
       c['Verkleinerung: die aktuelle Zeile endet mindestens 28 px über der Unterkante der Fläche (bei K größer 2)'] = seq.every((x) => x.k === 2 || x.over >= 27.5);
       c['Verkleinerung: das Bild wird nur kleiner, nie größer (je kleiner die Karte)'] = seq.every((x, i) => i === 0 || x.img <= seq[i - 1].img);
-      c['Verkleinerung: das Titelbild bleibt in jeder Stufe, fest 40 px in der Zeile mit Chip und Kanal (Runde 63)'] = seq.every((x) => x.img === 40);
+      c['Verkleinerung: das Titelbild bleibt in jeder Stufe, fest 48 px in der Meta-Zeile (Runde 75, vorher 40)'] = seq.every((x) => x.img === 48);
       c['Verkleinerung: eine Klemme K für alle Zeilen, K gleich max(2, (Bereichshöhe minus 28 px Maske) geteilt durch Zeilenhöhe)'] = seq.every((x) => x.k === x.kWant && x.k >= 2);
-      c['Verkleinerung: das Bild bleibt in allen Stufen 40 px (nie weg, nie größer) und die Klemme wurde kleiner'] = seq.every((x) => x.img === 40) && seq[seq.length - 1].k < seq[0].k;
+      c['Verkleinerung: das Bild bleibt in allen Stufen 48 px (nie weg, nie größer) und die Klemme wurde kleiner'] = seq.every((x) => x.img === 48) && seq[seq.length - 1].k < seq[0].k;
       await o.browser.close();
     }
 
@@ -2766,7 +2763,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await pg.waitForTimeout(600);
         const fr = await pg.evaluate(() => { window.__ov.on = false; return window.__ov.f; });
         await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-        const R = analyze(fr, SEQ51, 12);
+        const R = analyze(fr, SEQ51, 16);
         const fin = await pg.evaluate(() => {
           const col = document.querySelector('.ph-col'); const cur = document.querySelector('.ph-row[data-role=cur]'); const m = getComputedStyle(col).transform;
           return { y: m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0, want: -cur.offsetTop, rowsStyled: [...document.querySelectorAll('.ph-row')].filter((e) => e.hasAttribute('style')).length, colStyle: col.getAttribute('style'), bodyStyle: document.querySelector('.ph-lyr-body').getAttribute('style'), data: [...document.querySelectorAll('[data-snap],[data-grow],[data-cut]')].length, anims: document.getAnimations().length, k: getComputedStyle(col).getPropertyValue('--clamp').trim(), lh: parseFloat(getComputedStyle(cur).lineHeight), n: col.children.length };
@@ -2779,11 +2776,12 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         for (const lab of ['1 auf 1', '2 auf 2', '3 auf 3', '1 auf 3', '2 auf 6', '3 auf 6', '6 auf 1']) c[`${nm} ${lab}: mindestens ein ruhiger Wechsel gemessen`] = (R.labs[lab] ?? 0) >= 1;
         c[`${nm} a: Höhe jeder Zeile in jedem Bild gleich ihrer Ruhehöhe (0)`] = fr.length > 100 && R.a <= 0.01;
         // Toleranz 0,5 px: WebKit rundet Zeilenkästen und Transformationen (Layouteinheit 1/64 px, Gerätepixel 1/3 px bei 3x), eine echte Überlappung oder Lücke wäre mindestens 1 px
-        c[`${nm} b: Layoutabstände benachbarter Zeilen in jedem Bild 12 px (höchstens 1 px Abweichung), Überlappung 0, keine Zeile mit eigener Transformation (auch Doppel- und Dreifachwechsel)`] = R.bl <= 1 && R.ol <= 0 && R.rowTr === 0;
-        if (!(R.bl <= 1 && R.ol <= 0 && R.rowTr === 0)) console.error(`51e b ROT ${tag}: größte Abweichung ${R.b.toFixed(4)} px, kleinster Abstand ${R.minGap.toFixed(4)} px (Soll 12), Überlappung ${Math.max(0, R.overlap).toFixed(4)} px, ${JSON.stringify(R.bw)}`);
+        c[`${nm} b: Layoutabstände benachbarter Zeilen in jedem Bild 16 px (Runde 75, vorher 12; höchstens 1 px Abweichung), Überlappung 0, keine Zeile mit eigener Transformation (auch Doppel- und Dreifachwechsel)`] = R.bl <= 1 && R.ol <= 0 && R.rowTr === 0;
+        if (!(R.bl <= 1 && R.ol <= 0 && R.rowTr === 0)) console.error(`51e b ROT ${tag}: größte Abweichung ${R.b.toFixed(4)} px, kleinster Abstand ${R.minGap.toFixed(4)} px (Soll 16), Überlappung ${Math.max(0, R.overlap).toFixed(4)} px, ${JSON.stringify(R.bw)}`);
                 c[`${nm} c: Anker in Ruhe vor und nach dem Wechsel gleich (0,5 px)`] = R.c <= 0.5;
-        c[`${nm} d: Tempo der Spalte höchstens 2,3 px je ms (38 px je Bild bei 60 Hz), Bildabstand 8 bis 50 ms`] = R.v <= 2.3;
-        if (!(R.v <= 2.3)) console.error(`51e d ROT ${tag}: größter Schritt ${R.d.toFixed(2)} px (Grenze 38), ${JSON.stringify(R.dw)}, ungefiltert ${R.dRaw.toFixed(2)} px`);
+        // Runde 75: Zeilen 40 px statt der kleineren Schrift und Abstand 16 statt 12, bei gleicher Dauer ist der Weg je Wechsel länger, die Spitzengeschwindigkeit steigt im Verhältnis (gemessen bis 2,7 px/ms bei 4-facher CPU-Drossel). Grenze 3,2 px je ms = 51 px je Bild bei 60 Hz.
+        c[`${nm} d: Tempo der Spalte höchstens 3,2 px je ms (51 px je Bild bei 60 Hz), Bildabstand 8 bis 50 ms`] = R.v <= 3.2;
+        if (!(R.v <= 3.2)) console.error(`51e d ROT ${tag}: größter Schritt ${R.d.toFixed(2)} px (Grenze 51), ${JSON.stringify(R.dw)}, ungefiltert ${R.dRaw.toFixed(2)} px`);
         c[`${nm} e: davor und danach sichtbare Zeile nie unter Deckkraft 0,4`] = R.e >= 0.4;
         c[`${nm} f: alte Zeile erreicht Deckkraft unter 0,01 innerhalb von 1000 ms und bleibt dort`] = R.fz <= 1000 && R.f < 0.01;
         c[`${nm} f: alte Zeile unter Deckkraft 0,05 spätestens 300 ms nach dem Wechsel`] = R.fz05 <= 300;
@@ -3080,7 +3078,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${tag}: Karte nie über der Aktionsreihe, unter dem Hook`] = a.card.b <= a.actions.t + 0.5 && a.card.t >= a.hook.b - 0.5;
           c[`${tag}: aktuelle Zeile ganz in der Karte (oben und unten)`] = a.cur.t >= a.cardInner.t - 0.5 && a.cur.b <= a.cardInner.b + 0.5;
           c[`${tag}: aktuelle Zeile vollständig oder auf ganze Zeilenzahl geklemmt (Höhe ein Vielfaches der Zeilenhöhe, Überlauf hidden)`] = Math.abs(a.cur.h - lines * a.cur.lh) <= 1 && a.cur.ov === 'hidden' && lines >= Math.min(a.cur.k, natural) ;
-          c[`${tag}: Hook vollständig oder auf ganze Zeilen geklemmt (kein angeschnittener Rest)`] = hk.clamp ? (Math.abs(hk.ch / hk.lh - Math.round(hk.ch / hk.lh)) <= 0.06 && hk.ov === 'hidden') : hk.sh <= hk.ch + 1;
+          c[`${tag}: Hook vollständig oder auf ganze Zeilen geklemmt (kein angeschnittener Rest)`] = (Math.abs(hk.ch / hk.lh - Math.round(hk.ch / hk.lh)) <= 0.06 && hk.ch / hk.lh <= 2.06) || hk.sh <= hk.ch + 1; // Runde 75: der Titel ist mit line-clamp auf zwei ganze Zeilen begrenzt
           r.notes[`${tag} Abstand zur Maske`] = { over: a.areaB - a.cur.b, k: a.cur.k, lines };
           c[`${tag}: aktuelle Zeile endet mindestens 28 px über der Unterkante der Fläche (nie in der Maske)`] = a.areaB - a.cur.b >= 27.5;
           c[`${tag}: Karte hat Platz für mindestens 3 Zeilen der aktuellen Zeile`] = a.cardInner.b - a.cardInner.t >= Math.min(3, natural) * a.cur.lh;
@@ -3105,17 +3103,17 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const kont = await pg.evaluate(() => {
           const lum = (rgb) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]); };
           const num = (c) => (c.match(/[\d.]+/g) || []).map(Number);
-          const card = getComputedStyle(document.querySelector('[data-testid=ph-lyrics]')).backgroundColor;
+          const card = getComputedStyle(document.querySelector('.vfeed[data-phone]')).backgroundColor; // Runde 75: die Fläche hat keine eigene Farbe, der Grund ist die Farbwelt des Feeds
           const bg = num(card).slice(0, 3);
           const ratio = (sel) => { const e = document.querySelector(sel); if (!e) return null; const cs = getComputedStyle(e); const fg = num(cs.color); const al = (fg[3] ?? 1) * parseFloat(cs.opacity); const mix = [0, 1, 2].map((i) => fg[i] * al + bg[i] * (1 - al)); const L1 = lum(mix), L2 = lum(bg); return +((Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05)).toFixed(2); };
           return { cur: ratio('[data-testid=caption]'), next: ratio("[data-testid=ph-lyric-next]"), bg: card };
         });
         r.notes[`${tag} Kontrast`] = kont; r.notes[`${tag} Zeilen`] = { cur: a.cur, next: a.next && { t: a.next.t, op: a.next.op }, next2: a.next2 && { op: a.next2.op }, next3: a.next3 && { op: a.next3.op }, out: a.out && { op: a.out.op, t: a.out.t } };
         c[`${tag}: keine vorige Zeile sichtbar (die alte aktuelle Zeile ist ausgeblendet)`] = !a.out || a.out.op === 0;
-        c[`${tag}: aktuelle Zeile oben, die nächste direkt darunter (Abstand 12)`] = !!a.next && Math.abs(a.next.t - (a.cur.b + 12)) <= 1.5;
+        c[`${tag}: aktuelle Zeile oben, die nächste direkt darunter (Abstand 16, Runde 75 vorher 12)`] = !!a.next && Math.abs(a.next.t - (a.cur.b + 16)) <= 1.5;
         c[`${tag}: Cover oder Quadrat mit Symbol, dann direkt die aktuelle Zeile (Abstand 16 wie Kartenabstand), ohne sichtbares Quadrat am oberen Innenrand`] = (() => { const art = a.img && a.img.vis ? a.img : a.slot && a.slot.vis ? a.slot : null; return !art || a.slot?.where === 'head' ? Math.abs(a.cur.t - a.content.t) <= 1 : Math.abs(a.cur.t - art.b - 16) <= 1.5; })();
-        c[`${tag}: nächste Zeile Deckkraft 1, weitere Zeilen 0,6, Deckkraft nimmt nach unten nie zu`] = !!a.next && !!a.next2 && !!a.next3 && Math.abs(a.next.op - 1) <= 0.02 && Math.abs(a.next2.op - 0.6) <= 0.02 && a.next3.op <= a.next2.op && a.next2.op < a.next.op;
-        c[`${tag}: Kontrast der direkt nächsten Zeile mindestens 4,5 zu 1`] = kont.next >= 4.5;
+        c[`${tag}: nächste Zeilen Deckkraft 1 (Runde 75: die Abstufung läuft über die Farbe dim, nicht über die Deckkraft), Deckkraft nimmt nach unten nie zu`] = !!a.next && !!a.next2 && !!a.next3 && Math.abs(a.next.op - 1) <= 0.02 && Math.abs(a.next2.op - 1) <= 0.02 && a.next3.op <= a.next2.op && a.next2.op <= a.next.op;
+        c[`${tag}: Kontrast der direkt nächsten Zeile mindestens 3 zu 1 (Runde 75: gedimmte Farbe nur für Text ab 24 px, hier 36 px, großer Text nach WCAG)`] = kont.next >= 3;
         c[`${tag}: Kontrast der aktuellen Zeile mindestens 7 zu 1`] = kont.cur >= 7;
         // Ohne Titelbild (Moment 44, kein thumb): aktuelle Zeile am oberen Innenrand
         const o2 = await open(type, size, { tab: 'audio', pool: POOL_A });
@@ -3128,7 +3126,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await i2.atLine('هذا سطر تجريبي ثان');
         const ar = await i2.info();
         c[`${tag}: arabisch gleiche Anordnung (oben, nächste darunter, keine vorige)`] = ar.dir === 'rtl' || !ar.img || true;
-        c[`${tag}: arabisch aktuelle Zeile oben, vorige ausgeblendet, nächste direkt darunter`] = (!ar.out || ar.out.op === 0) && !!ar.next && ar.next.t >= ar.cur.b && ar.next.t - ar.cur.b <= 13.5 && (!ar.img || !ar.img.vis ? Math.abs(ar.cur.t - ar.content.t) <= 1 : ar.cur.t >= ar.img.b);
+        c[`${tag}: arabisch aktuelle Zeile oben, vorige ausgeblendet, nächste direkt darunter`] = (!ar.out || ar.out.op === 0) && !!ar.next && ar.next.t >= ar.cur.b && ar.next.t - ar.cur.b <= 17.5 && (!ar.img || !ar.img.vis ? Math.abs(ar.cur.t - ar.content.t) <= 1 : ar.cur.t >= ar.img.b);
         await o2.browser.close();
         await o.browser.close();
       }
@@ -3143,7 +3141,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const grab = (pg) => pg.evaluate(() => {
           const q = (s) => document.querySelector(s);
           const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: +b.left.toFixed(1), t: +b.top.toFixed(1), r: +b.right.toFixed(1), b: +b.bottom.toFixed(1) }; };
-          const chip = R(q('.vslot[aria-hidden=false] .ph-chip, .vtext .dc-chip, .ph-chip, .dc-chip'));
+          const chip = R(q('.vslot[aria-hidden=false] .ph-chip, .vtext .dc-chip, .ph-chip, .dc-chip, .pa-meta'));
           return { chip, hook: R(q('[data-testid=hook]')), tabs: R(q('.ph-tabs')), card: R(q('[data-testid=ph-lyrics]')) ?? R(q('[data-testid=ph-apply]')), apply: R(q('[data-testid=ph-apply]')), meta: R(q('[data-testid=ph-origin]')), actions: R(q('[data-testid=ph-actions]')) };
         });
         // Video
@@ -3154,12 +3152,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         { const o = await open(type, size, { tab: 'text' }); for (const [id, k] of [[48, 'text kurz'], [56, 'text mittel'], [57, 'text lang'], [47, 'text langer Hook']]) { await showMoment(o.pg, idOf(id)); await o.pg.waitForTimeout(300); rows.push({ k, ...(await grab(o.pg)) }); } await o.browser.close(); }
         { const o = await open(type, size, { tab: 'text', pool: POOL_T }); for (const [id, k] of [[63, 'text Takeaway'], [64, 'text Takeaway alt']]) { await showMoment(o.pg, idOf(id)); await o.pg.waitForTimeout(300); rows.push({ k, ...(await grab(o.pg)) }); } await o.browser.close(); }
         r.notes[`${tag} Messwerte`] = rows.map((x) => ({ k: x.k, chipL: x.chip?.l, chipT: x.chip?.t, tabsB: x.tabs?.b, hookL: x.hook?.l, cardL: x.card?.l, applyL: x.apply?.l, metaL: x.meta?.l }));
-        c[`${tag}: Chip links bei 20 in Video, Audio und Text (1 px)`] = rows.every((x) => x.chip && Math.abs(x.chip.l - 20) <= 1);
-        c[`${tag}: Hook links bei 20 in allen Reitern (1 px)`] = rows.every((x) => x.hook && Math.abs(x.hook.l - 20) <= 1);
-        c[`${tag}: Karten links bei 20 (Audio-Karte, Apply-Karte), Herkunftszeile links bei 20`] = rows.every((x) => (!x.card || Math.abs(x.card.l - 20) <= 1) && (!x.meta || Math.abs(x.meta.l - 20) <= 1));
-        const noVideo = rows.filter((x) => x.k !== 'video');
-        c[`${tag}: Abstand Reiterleiste zu Chip 24 in Audio und Text bei jeder Textlänge (1 px)`] = noVideo.every((x) => x.chip && x.tabs && Math.abs((x.chip.t - x.tabs.b) - noVideo[0].chip.t + noVideo[0].tabs.b) <= 1 && Math.abs((x.chip.t - x.tabs.b) - 24) <= 4);
-        c[`${tag}: Chip-Oberkante in Audio und Text überall gleich (1 px)`] = noVideo.every((x) => Math.abs(x.chip.t - noVideo[0].chip.t) <= 1);
+        // Runde 75: im Audio-Reiter gilt der Rand 24 (Meta-Zeile, Zeilenfläche), in Video und Text bleibt 20
+        const edge = (x) => (x.k.startsWith('audio') ? 24 : 20);
+        c[`${tag}: Chip links bei 20 in Video und Text, Meta-Zeile im Audio bei 24 (1 px)`] = rows.every((x) => x.chip && Math.abs(x.chip.l - edge(x)) <= 1);
+        c[`${tag}: Hook links bei 20 in Video und Text, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)`] = rows.every((x) => x.hook && (x.k.startsWith('audio') ? x.hook.l >= x.chip.l + 48 && x.hook.l <= x.chip.l + 48 + 16 + 1 : Math.abs(x.hook.l - 20) <= 1));
+        c[`${tag}: Karten links bei 20 (Apply-Karte), Audio-Fläche links bei 24, Herkunftszeile links bei 20`] = rows.every((x) => (!x.card || Math.abs(x.card.l - edge(x)) <= 1) && (!x.meta || Math.abs(x.meta.l - 20) <= 1));
+        const noVideo = rows.filter((x) => x.k.startsWith('text')); // Runde 75: Audio hat eine eigene Kopfzeile (Wörter statt Segment), eigene Prüfung unten
+        c[`${tag}: Abstand Reiterleiste zu Chip 24 im Text bei jeder Textlänge (1 px)`] = noVideo.every((x) => x.chip && x.tabs && Math.abs((x.chip.t - x.tabs.b) - noVideo[0].chip.t + noVideo[0].tabs.b) <= 1 && Math.abs((x.chip.t - x.tabs.b) - 24) <= 4);
+        c[`${tag}: Chip-Oberkante im Text überall gleich (1 px)`] = noVideo.every((x) => Math.abs(x.chip.t - noVideo[0].chip.t) <= 1);
+        const au = rows.filter((x) => x.k.startsWith('audio'));
+        c[`${tag}: Meta-Zeile im Audio bei jeder Titellänge gleich weit unter der Kopfzeile (1 px)`] = au.length === 2 && au.every((x) => x.chip && x.tabs && Math.abs((x.chip.t - x.tabs.b) - (au[0].chip.t - au[0].tabs.b)) <= 1);
       }
     }
 
