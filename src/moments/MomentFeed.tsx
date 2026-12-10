@@ -2911,7 +2911,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // Runde 74a: Herkunft des Wechsels ins Protokoll, rein diagnostisch (Tipp, Wisch oder Taste)
     if (f !== form) diag.current.push(`ui: tab switch ${form} to ${f} via ${via}`);
     // Der Tipp auf den Reiter ist die Geste, die das Audio-Element für späteres play() ohne Geste freischaltet (Hintergrund, Sperrbildschirm)
-    if (f === 'audio') audioDeck.unlock();
+    // Runde 76: ein Wisch ist auf iOS keine Aktivierung. Er gibt dem Deck keine vor ('swipe'): ohne früher angenommenen Start wartet es mit der Tippfläche, statt ein play() zu versuchen, das iOS ablehnen muss. Die Taste ist ein keydown (aktivierend).
+    if (f === 'audio') audioDeck.unlock(via === 'swipe' ? 'swipe' : via === 'key' ? 'keydown' : 'click');
     update((s) => ({ ...s, settings: { ...s.settings, form: f } }));
   };
   // Text: Wischen wechselt erst am Textende (oben am Anfang zurück), sonst scrollt der Text
@@ -3493,6 +3494,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // Die erste Geste irgendwo im Dokument hat den Ton schon freigeschaltet (gesture.ts). Dieselbe Berührung ist hier trotzdem kein Pausentipp.
     const firstTouch = !textRef.current && (!soundOn.current || e.pointerId === firstGesturePointer());
     if (e.pointerId === firstGesturePointer()) clearFirstGesturePointer();
+    // Runde 76: ob die Tippfläche vor diesem Tipp stand, wird vor unlock gelesen. Startet unlock den Ton schon im pointerup, räumt der Zustand PLAYING die Tippfläche ab,
+    // und der Tipp zählte danach als Pausentipp (Pause nach TAP_MS). So startet er über startFromTap und bleibt ein Start.
+    const tapWas = !!tapRef.current && current().mid === tapRef.current;
     if (form === 'audio') audioDeck.unlock('pointerup');
     if (firstTouch) {
       soundOn.current = true;
@@ -3550,7 +3554,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     }
     // Brief 23 (iOS, Variante c): Tipp auf "Tap to play". Der Startbefehl geht synchron hier ab, damit die Geste über postMessage im IFrame ankommt
     // (ein Zeitgeber wie beim Pausentipp trüge sie nicht). Kein Pausentipp, kein Doppeltipp.
-    if (tapRef.current && current().mid === tapRef.current) {
+    if (tapWas || (tapRef.current && current().mid === tapRef.current)) {
       startFromTap();
       infoDown.current = false;
       return;

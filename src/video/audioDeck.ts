@@ -367,6 +367,10 @@ export function hedgeChoice(o: { on: boolean; error: boolean; local: boolean; la
 const ACTIVATING = new Set(['pointerup', 'touchend', 'click', 'keydown']);
 /** So lange nach einer solchen Geste (ms) darf ein Anstoß auch dann spielen, wenn die Tippfläche steht */
 const GESTURE_WINDOW_MS = 120;
+/** Runde 76: so lange nach einem Reiterwechsel per Wisch gelten pointerup, touchend und click desselben Griffs nicht als Aktivierung (ein neuer pointerdown oder keydown beendet das früher) */
+const SWIPE_GUARD_MS = 1500;
+/** Runde 76: ein Start gilt in der Diagnose als "auto", wenn die letzte Geste länger als so viele ms zurückliegt */
+const START_CTX_MS = 3000;
 /** So lange wartet die Diag-Zeile "deck: gesture ... unlocked" auf die Ergebnisse der Freischaltung, bevor sie mit dem Stand schreibt (ms) */
 const UNLOCK_LINE_MS = 800;
 
@@ -1100,6 +1104,11 @@ export class AudioDeck {
   /** Runde 30: der Vorrat darf laden (erste Geste hat alle Elemente still freigeschaltet) */
   private poolOpened = false;
   private waitTapKey = '';
+  /** Runde 76: der Reiterwechsel kam per Wisch und hat keine Aktivierung gegeben (unlock('swipe')). Bis zur nächsten aktivierenden Geste startet ein Element, das noch nie spielen durfte, nicht von selbst. */
+  private viaSwipe = false;
+  /** Runde 76: der Wisch ist gerade erst zu Ende, seine eigenen Loslass-Ereignisse zählen nicht als Aktivierung (Beginn des Wischs, Ablauf SWIPE_GUARD_MS) */
+  private swipeGuardAt = 0;
+  private swipeGuardNoted = false;
   private mutedBlockNoted = false;
   private dodgeOn: boolean;
   private bgSingleOn: boolean;
@@ -2985,7 +2994,7 @@ export class AudioDeck {
   private playAfterJump(el: DeckEl, c: DeckClip, why: 'start' | 'swap', jumped = false) {
     // jumped: ein bereiter Eintrag des Vorrats hat den Sprung schon abgeschlossen (checkEntry prüft Metadaten, Position und seeked)
     // Runde 30: wartet der Ausschnitt ohnehin auf den Tipp (ohne Geste, Ton aus), gilt der Sprung auch für ein nicht freigeschaltetes Element: die Tippfläche steht erst danach
-    const blocked = this.neverMuted && (this.soundOff || !this.gestSeen);
+    const blocked = this.neverMuted && (this.soundOff || !this.gestSeen || this.needsActivation(el));
     if (!this.unlockSilent || this.isLocal || !(this.target > 0) || (!blocked && !this.unlockedEls.has(el)) || jumped || this.jumpDone(el)) {
       this.kick(why);
       return;
@@ -3041,6 +3050,19 @@ export class AudioDeck {
     }
   }
 
+  /** Runde 76: in dieser Sitzung wurde schon ein play() angenommen, oder dieses Element ist freigeschaltet: ein Start ohne Geste ist dann erlaubt */
+  private sessionUnlocked(el: DeckEl | null | undefined): boolean {
+    return this.unlocked || (!!el && this.unlockedEls.has(el));
+  }
+
+  /**
+   * Runde 76: der letzte Reiterwechsel gab keine Aktivierung, und für dieses Element ist noch nie ein Start gelungen.
+   * Verdeckt gilt das nicht: Sperrbildschirm-Tasten (Media Session) und die Rückkehr aus dem Hintergrund versuchen weiter wie bisher (die Tippfläche gibt es nur im Sichtbaren, siehe tapWait).
+   */
+  private needsActivation(el: DeckEl | null | undefined): boolean {
+    return this.viaSwipe && !this.hidden() && !this.sessionUnlocked(el);
+  }
+
   private kick(why: string) {
     const el = this.element;
     // Runde 25: wartet das Element auf Daten am Ziel, startet nur das Warten selbst (why wait) ein play()
@@ -3048,7 +3070,8 @@ export class AudioDeck {
     // Runde 29: der erste play() wartet auf den Sprung (releaseJump ruft kick erst, wenn this.jump leer ist). Der Wunsch (want) bleibt stehen und gilt dann.
     if (this.jump && this.jump.el === el) return;
     // Runde 30: nie stumm spielen. Ohne Geste oder mit "Ton aus" bleibt das Element pausiert (Laden und Sprung laufen), der Tipp startet laut.
-    if (this.neverMuted && this.clip && (this.soundOff || !this.gestSeen)) {
+    // Runde 76: nach einem Wisch ohne Aktivierung und ohne je angenommenen Start (Element nie freigeschaltet) versucht kein play(), iOS müsste es ablehnen. Die Tippfläche steht sofort.
+    if (this.neverMuted && this.clip && (this.soundOff || !this.gestSeen || this.needsActivation(el))) {
       this.tapWait(this.clip, why);
       return;
     }
@@ -3783,8 +3806,15 @@ export class AudioDeck {
     // Abgelehnt heißt: dieses Element hat keine Freigabe. Ein Anstoß im Ereignis pointerdown (unlock) ist kein Anlass für die Tippfläche, der Tipp folgt gleich mit pointerup.
     if (name === 'NotAllowedError') {
       if (this.el) {
-        this.unlockedEls.delete(this.el);
-        this.unlockWho.delete(this.el);
+        // Runde 76: die Freischaltung geht nur verloren, wenn die Verweigerung aus einem aktivierenden Ereignis stammt (dann war sie nachweislich wertlos) oder das Element nur still
+        // (Inline-Quelle) freigeschaltet war. Eine Verweigerung ohne Geste (Zeitgeber, Wisch, Rückkehr) sagt nichts über ein Element, das per echtem play() freigeschaltet wurde:
+        // Das Geräteprotokoll ist damit vereinbar, belegt es aber nicht: Verweigerung im Start nach dem Wisch (why=start, sinceGesture=72 ms, unlockedAll=0/6), beim späteren Tipp
+        // "unlocked=0 via=none" (why=unlock, sinceGesture=1 ms). Ein Element, dessen Freischaltung schon die erste Verweigerung gelöscht hat, würde genau so aussehen.
+        const fromAct = this.actAt > 0 && Date.now() - this.actAt <= GESTURE_WINDOW_MS;
+        if (fromAct || !this.unlockedEls.has(this.el) || this.unlockWho.get(this.el) === 'silent') {
+          this.unlockedEls.delete(this.el);
+          this.unlockWho.delete(this.el);
+        }
       }
       const soft = why === 'unlock' && this.lastGesture === 'pointerdown';
       // Verdeckt abgelehnt (iOS im Hintergrund) ist kein Fall für die Tippfläche: bei der Rückkehr startet die App von selbst, erst eine Ablehnung im Sichtbaren verlangt den Tipp
@@ -4212,6 +4242,20 @@ export class AudioDeck {
   }
 
   /** Ausschnitt laden und spielen (oder, wenn er schon im Element läuft, nur den Besitz übernehmen) */
+  /** Runde 76: eine Zeile je Start mit dem Umfeld (Herkunft des Reiterwechsels, Aktivierung, Freischaltung), nur Diagnose, wirft nie */
+  private startCtx() {
+    try {
+      const now = Date.now();
+      const recent = this.gestAt > 0 && now - this.gestAt <= START_CTX_MS;
+      const via = !recent ? 'auto' : this.lastGesture === 'swipe' ? 'swipe' : this.lastGesture === 'keydown' ? 'key' : 'tap';
+      this.diag(
+        `deck: start ctx via=${via} gestSeen=${this.gestSeen ? 1 : 0} soundOff=${this.soundOff ? 1 : 0} unlocked=${this.sessionUnlocked(this.el) ? 1 : 0} lastGesture=${this.lastGesture || 'none'} actAge=${this.actAt ? now - this.actAt : 'n/a'}`,
+      );
+    } catch {
+      /* nur Diagnose */
+    }
+  }
+
   load(clip: DeckClip, sink: DeckSink, opts: { play: boolean; muted: boolean }) {
     const el = this.element;
     this.sink = sink;
@@ -4226,6 +4270,7 @@ export class AudioDeck {
       } else this.halt(el, 'app: load without play');
       return;
     }
+    if (opts.play) this.startCtx();
     // Wisch auf einen Moment, den der Vorrat fertig hält: Rollen tauschen statt die Quelle zu wechseln (Brief 11, Schritt 4)
     if (opts.play && this.swapKey(clip.key, sink)) {
       if (this.el) this.applyMuted(this.el, opts.muted);
@@ -4854,15 +4899,37 @@ export class AudioDeck {
     }
   }
 
-  /** Aus einer Geste heraus aufrufen: schaltet das Element für späteres play() ohne Geste frei. Wirkt nur einmal je Seite. */
+  /**
+   * Aus einer Geste heraus aufrufen: schaltet das Element für späteres play() ohne Geste frei. Wirkt nur einmal je Seite.
+   * Runde 76: type 'swipe' ist ein Reiterwechsel per Wisch und gibt keine Aktivierung vor (wie pointerdown). Aktivierend sind nur pointerup, touchend, click, keydown.
+   */
   unlock(type = 'click') {
     this.noteEnv();
     this.session();
+    const now = Date.now();
+    // Runde 76: Das Loslassen des Wischs, der den Reiter gewechselt hat, kommt als pointerup und touchend NACH dem Wechsel an (der Audio-Reiter ist dann schon offen).
+    // iOS zählt ein Loslassen nach einer Bewegung nicht als Aktivierung. Bis zum nächsten pointerdown oder keydown gelten diese Ereignisse darum nicht.
+    if (type === 'swipe') {
+      this.swipeGuardAt = now;
+      this.swipeGuardNoted = false;
+    } else if (type === 'pointerdown' || type === 'keydown') this.swipeGuardAt = 0;
+    else if (this.swipeGuardAt && now - this.swipeGuardAt > SWIPE_GUARD_MS) this.swipeGuardAt = 0;
+    if (this.swipeGuardAt && (type === 'pointerup' || type === 'touchend' || type === 'click')) {
+      if (!this.swipeGuardNoted) {
+        this.swipeGuardNoted = true;
+        this.diag(`deck: ${type} after swipe is not an activation`);
+      }
+      type = 'swipe';
+    }
+    const act = ACTIVATING.has(type);
     this.gid++;
-    this.gestAt = Date.now();
+    this.gestAt = now;
     this.lastGesture = type;
-    if (ACTIVATING.has(type)) this.actAt = Date.now();
-    if (ACTIVATING.has(type) && !this.gestSeen) {
+    if (act) {
+      this.actAt = now;
+      this.viaSwipe = false;
+    } else if (type === 'swipe') this.viaSwipe = true;
+    if (act && !this.gestSeen) {
       this.gestSeen = true;
     }
     // Runde 31: die stillen play()-Aufrufe laufen synchron in diesem Aufruf (unlock, unlockSpares, silentUnlock, probe), vor jedem await oder Zeitgeber
@@ -4871,7 +4938,14 @@ export class AudioDeck {
     // Runde 39: eine Geste ist ein Anlass, eine tote Quelle des aktiven Moments sauber neu zu laden
     if (this.reviveDead('gesture')) return;
     // Runde 30: ein Ausschnitt, der auf den Tipp wartet, startet mit der ersten aktivierenden Geste (auch wenn schon ein stilles play() angenommen wurde)
-    if (this.neverMuted && this.waitTapKey && this.clip?.key === this.waitTapKey && !this.done && this.want && this.el?.paused && this.gestSeen && !this.soundOff) {
+    // Runde 76: nur ein aktivierendes Ereignis stößt an (ein pointerdown verbraucht nichts). Ein Wisch stößt nur an, wo ein Start ohne Geste ohnehin erlaubt ist (schon ein angenommener Start).
+    const mayKick = act || (type === 'swipe' && this.sessionUnlocked(this.el));
+    if (mayKick && this.neverMuted && this.waitTapKey && this.clip?.key === this.waitTapKey && !this.done && this.want && this.el?.paused && this.gestSeen && !this.soundOff) {
+      this.kick('unlock');
+      return;
+    }
+    // Runde 76: nach einer Verweigerung (needTapKey) versucht jedes weitere aktivierende Ereignis desselben Tipps es erneut (pointerup, dann touchend, dann click)
+    if (act && this.neverMuted && this.needTapKey && this.clip?.key === this.needTapKey && !this.done && this.want && this.el?.paused && !this.soundOff) {
       this.kick('unlock');
       return;
     }
@@ -4879,7 +4953,7 @@ export class AudioDeck {
     // Läuft oder wartet schon ein echter Ausschnitt, kommt die Freischaltung von dessen play(). Ein vom Menschen angehaltener bleibt angehalten.
     if (this.clip && !this.done) {
       // Jede Geste ruft unlock: nur anstoßen, was wirklich steht
-      if (this.want && this.el?.paused) this.kick('unlock');
+      if (mayKick && this.want && this.el?.paused) this.kick('unlock');
       return;
     }
     // Runde 31: mit Vorrat und stillem Freischalten erledigen das die Proben (ein weiteres play() auf einem Element der Proben bräche sie ab)
