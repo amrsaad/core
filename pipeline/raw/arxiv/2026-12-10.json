@@ -1,0 +1,792 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-10",
+ "records": [
+  {
+   "sourceId": "arxiv:2612.15347",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15347",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
+    "abstract": "Natural-language hints can guide language-model agent training, but their usefulness depends on the agent's current policy and can change as learning progresses. A central challenge is therefore to adapt hints to the evolving agent using feedback from task outcomes. We introduce EvoHint, a framework that jointly trains an agent and a dedicated generator of reflective hints: guidance conditioned on the agent's own attempt and optimized using rewards from subsequent hint-conditioned attempts. The generator draws on a persistent memory of effective hints, adapting retrieved hints to the observed attempt. Fresh same-task agent rollouts provide outcome feedback for generator training and select effective hints for memory updates, allowing guidance to adapt as the agent learns. We evaluate EvoHint under reinforcement learning with and without on-policy self-distillation, alternating agent and generator updates so that the agent learns from generated hints while the generator adapts to the agent's evolving policy. Experiments on two agentic tasks (Search-QA and WebShop) and six mathematical reasoning benchmarks show improvements over the RLSD baseline across model scales, with gains of up to $5.6$ percentage points in agentic task accuracy and up to $3.1$ percentage points in average mathematical reasoning accuracy."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:32:16Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15347": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15338",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15338",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis",
+    "abstract": "Self-evolution has become an effective post-training scheme for vision-language models (VLMs) due to its requirement of minimal external supervision. Current self-evolving frameworks typically rely on Proposer-Solver self-play to escalate task difficulty, yet may not reliably identify the specific topical knowledge gaps where the solver struggles, leading to training bottlenecks. To this end, we propose C-Vis, a framework that steers VLM self-evolution via autonomous curriculum synthesis. First, a curriculum scheduler evaluates the current solver on a separate probe set. It then allocates the data generation budget across topics and difficulty levels, prioritizing weaker tasks while adjusting the difficulty distribution based on performance dynamics. Second, to scalably generate data matching the curriculum without external labels or models, a data synthesis pipeline comprising a proposer and a coder, both built on the same backbone VLM as the solver, jointly produces targeted image-QA pairs. The proposer outlines an image and a matching question, while the coder renders the visual content via executable plotting code. Experiments across seven multimodal reasoning benchmarks show that C-Vis consistently outperforms strong self-evolution baselines, and achieves performance comparable to supervised reinforcement learning methods while incurring lower training costs."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:24:47Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15336",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15336",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
+    "abstract": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning activation fidelity. Second, joint and factorized calibration are not interchangeable. A shared multimodal stream favors visual-token fidelity at the expense of textual representations, and the preferred stream is governed by whether the language model underwent multimodal adaptation during training. Third, factorization exposes asymmetric source requirements across modules that source diversity alone cannot explain. The vision encoder remains broadly robust across natural-image sources and visual domain shifts, whereas the language model degrades with generic web text and benefits from text that preserves visually grounded linguistic structure. Overall, our study reframes calibration from a fixed procedural step into a practical optimization dimension for VLM pruning, revealing cross-modal heterogeneity as a key to unlocking the performance potential of model compression."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:23:17Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15336": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15333",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15333",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Multiplicity Amnesia and Paralysis in LLM Data Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Multiplicity Amnesia and Paralysis in LLM Data Agents",
+    "abstract": "LLM agents with SQL access to data warehouses test many subgroup hypotheses and report the most striking. We study two failure modes: unassisted agents lost count of their tests and reported noise (multiplicity amnesia), while some prompted to be rigorous over-corrected and reported almost nothing (multiplicity paralysis). We compare a statistician prompt, stratified statistics, and SignalGuard, a ledger that counts every hypothesis the database evaluates and certifies findings against the correlation-adjusted breadth of the search. In two pre-registered studies (328 sessions, four frontier models) on synthetic credit warehouses with known ground truth, unassisted agents reported spurious subgroups in 18 of 28 null-warehouse sessions, against 0 of 28 for both SignalGuard and a prompted statistician (one-sided Fisher p = 6.2e-8); the statistician recovered 13.9% of planted signals, SignalGuard 55.6%. The safety gap replicated on new seeds (21 vs. 4 of 28; p = 4.6e-6). A statistician with a Benjamini-Hochberg procedure and the same statistics but no ledger was about as safe (6 of 28) and recovered more signals (69.4% vs. 57.2%). A third pre-registered study ran both protocols with two local open-weight models (656 sessions). Unassisted agents reported noise in 111 of 112 null sessions; for the primary model, Gemma 4 31B, SignalGuard reduced this to 4 and 5 of 28. It was safer than a statistician with the same statistics (5 vs. 15 of 28; Holm p = 0.017), though the arms also differ in prompt, and no safer than a prompted statistician under the Study 1 protocol (4 vs. 4 of 28). Amnesia was robust across models and studies; paralysis depended on model and prompt. For the frontier models, most protection came from a procedural prompt with correctly stratified statistics, and the pre-registered tests did not show added value from session-level accounting."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:19:37Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15333": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15332",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15332",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+    "abstract": "Accurate minute-scale forecasting of AI data-center power demand is important for cooling-system operation and grid coordination. Using GPU-level telemetry from the MIT Supercloud dataset, we show that 88% of the squared five-minute changes in aggregate GPU power arise from fluctuations within running jobs, motivating a bottom-up forecasting approach. We propose a bottom-up predictor-corrector (BUPC) framework that combines a quantile PatchTST with an adaptive cross channel corrector to forecast individual GPU power trajectories and aggregate demand. Using 30 days of telemetry and six held out test days, BUPC achieves mean absolute errors of 1.3% and 2.1% of average GPU load at 5- and 30-minute horizons, respectively. Compared with a Long Short-Term Memory (LSTM) baseline, BUPC reduces mean absolute scaled error (MASE) by 9.5% and 3.9% at these horizons and improves upon a zero-shot foundation model by 5.5% at 30 minutes. The forecasts are also evaluated using a simulated cooling plant, where improvements in GPU-load forecasting do not consistently translate into better cooling-power predictions. Adaptive conformal prediction intervals achieve approximately 90% aggregate coverage, although reliability deteriorates during synchronized GPU-power drops. These results demonstrate the potential and limitations of GPU level probabilistic forecasting for data-center power management."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:19:04Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15329",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15329",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Would Firms Adopt LLM Pricing Agents? Algorithm-Choice Equilibria, Punishment Tests and Finite-Horizon Play",
+    "abstract": "Large language model (LLM) agents are entering algorithmic pricing. We study specific LLM deployments, each defined by a model, an objective prompt and a market-history format, in repeated Bertrand duopolies with homogeneous goods, and ask three game-theoretic questions. First, would firms choose them? We estimate a game in which firms choose among twelve pricing algorithms, four deployments and eight tuned standard methods, and compute all its Nash equilibria. Replacing a standard method by Gemini reading period-by-period histories (GR) raises profit significantly only if the replaced method is a rule-based repricer. Yet GR is a best reply to itself, and mutual adoption is the unique equilibrium of the estimated game. Making GR available raises the equilibrium price elevation, the realized share of the monopoly markup, from 0.35-0.39 to 0.88; under resampling, GR is played in some equilibrium in every replicate, while uniqueness holds in 43%. Second, do the agents punish deviations? Forced price cuts from identical logged states reveal a one-period matching response that deters a cut only for discount factors of at least 0.9; agents reading summaries of the same data do not respond. Third, do they unravel? Given full market rules and an announced end, agents first undercut the monopoly price one or two periods before the end in 78 of 80 runs, at every tested horizon from 2 to 300, although backward induction prescribes marginal-cost pricing. Told that the rival is the same model, they hold the monopoly price through the last period in 57 of 60 runs; we show that, against a rival expected at the monopoly price, this is a best reply only under beliefs in which the rival's price depends on one's own, such as near-certain mirroring."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:17:39Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15328",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15328",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AI as an epistemic enhancer and its role in scientific understanding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AI as an epistemic enhancer and its role in scientific understanding",
+    "abstract": "This short essay overviews the history of using AI in physical sciences pre-deep learning and compares AI tools to other epistemic enhancers. It then discusses the difference between scientific discovery and understanding and the participation of human scientists."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:17:13Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15328": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15324",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15324",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4",
+    "abstract": "We present LeanASP, a self-contained formalisation of the stable-model semantics of Answer Set Programming in Lean 4, using only standard library and containing no sorry. Every definition in the is executable, and every semantics in the chain -- reduct, completion, formulas, here-and-there, extensions -- is proved to agree with the Gelfond-Lifschitz in minimality form, Fages' tightness theorem, Lin-Zhao its proper loop form, Pearce's equilibrium characterisation, equivalence as here-and-there equivalence (Lifschitz-Pearce-Valverde), and Lifschitz-Turner splitting theorem. Because the definitions compute, development doubles as an ASP solver: it enumerates answer sets, exports clingo syntax, propagates through the well-founded window, and its output cross-checked element-by-element against clingo on a suite of worked and puzzles."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:14:21Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15320",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15320",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Anomalous API Request Detection using LLM-Assisted Factorized Naive Bayes",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Anomalous API Request Detection using LLM-Assisted Factorized Naive Bayes",
+    "abstract": "Detecting malicious API requests is difficult because legitimate changes, such as newly deployed endpoints, can be as rare as previously unseen attacks. A detector based on rarity alone therefore produces excessive false positives or misses novel threats. We present an unsupervised detection framework for general API request logs that combines Factorized Naive Bayes with lexical n-gram analysis and LLM-assisted triage. The framework normalizes each URI into a stable pattern signature and represents each request with more than 60 behavioral, structural, and contextual features. It converts the resulting joint probability into a surprise score, applies power-law damping, and weights the score by the amount of historical support for the pattern. This reliability weighting acts as Bayesian shrinkage: estimates from sparse patterns are treated cautiously, while well-supported patterns retain their full statistical strength. Reliability-tiered thresholds and a gated OR rule combine the probabilistic score with an independent lexical rarity signal. A multi-stage pipeline then removes scanner and benign noise, deduplicates related anomalies, and uses an LLM to perform automated L1 SOC triage. We evaluated the framework on billions of HTTP requests collected over 10 days. The statistical stage flagged 0.00003% of requests, and the complete pipeline reduced the output to 2-5 prioritized threats per day. On a held-out set of 71 novel suspicious patterns, tiered thresholding achieved 100% recall with a 0.006% absolute increase in the false-positive rate. Live validation shows that the stages serve complementary roles: the statistical model provides broad recall, while LLM-assisted triage assesses impact and prioritizes analyst response."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:13:17Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15320": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15307",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15307",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+    "abstract": "Turning a real-world observation or user instruction into a persistent interactive world requires unifying spatial structure, physical causality, continuous editing, and real-time photorealistic synthesis around one evolving state. We introduce WorldScape 3.0, a reality-grounded agentic world modeling framework built upon an executable, versioned, and extensible white-box scene representation, offering four core capabilities: (1) Open-ended agentic world construction: from a single photo, monocular video, natural language, or multimodal input, our Agentic World Model equips foundation multimodal language models with geometric perception and deterministic verification tools to construct, refine, and expand physically grounded 3D worlds as users explore. (2) Live in-process interactive editing: it supports live editing during real-time physics and causal neural streaming, unifying versioned state updates, guarded language control, on-the-fly articulation, embodied manipulation, and visual re-anchoring without interrupting simulation. (3) Data-aligned real-time neural rendering: backed by a multi-source data engine uniting 3D engine capture, video-to-3D white-box reconstruction, multimodal filtering, and evidence-grounded recaptioning, our geometry-conditioned Render World Model is distilled into a few-step causal streaming renderer with adaptive KV-cache management exceeding 30 FPS. (4) Scalable multi-agent interaction and memory: centralized authoritative simulation with parallel per-view rendering and hierarchical structured memory preserves cross-view coherence. Validated in an end-to-end streaming runtime across unbounded-horizon rollouts and single-photo reconstructions, WorldScape 3.0 lays a practical foundation for interactive entertainment, content creation, and embodied AI."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T17:04:13Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15307": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15303",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15303",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Can a Language Model Lose Its Global Workspace Without Changing Its Behavior?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Can a Language Model Lose Its Global Workspace Without Changing Its Behavior?",
+    "abstract": "Recent research revealed signs of a global workspace within Claude. Global workspace theory says this is where information enters consciousness. In humans, it judges consciousness from brain activity, and experiments test these judgments using reports. Imagine part of the brain changes, but the reports do not. Once the judgment flips, it treats two people indistinguishable under any test differently. A theory that never detects this change simply repeats the report. A testable theory must detect this change without flipping its judgment. Hoel (2025) argues no theory can do this in language models, using theoretical substitutes like lookup tables. We test it with practical modifications because mild quantization and pruning alter the model's internals but barely its behavior. By convention, modifications changing behavior no more than 4-bit quantization are considered behavior-preserving. We categorize each judgment by whether they flip it or change its score beyond measurement error. Of 36 open models, only three exhibited enough of Claude's signs to qualify as having a workspace. These were Gemma base models. We modified eleven models. No behavior-preserving change flipped the workspace judgment, although larger changes could. In all ten models with behavior-preserving modifications, the scores still changed beyond measurement error, which testability requires."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:59:34Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15303": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15301",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15301",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Shared roots, national divides: Mapping the commercial data supply network for large language models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Shared roots, national divides: Mapping the commercial data supply network for large language models",
+    "abstract": "The structure of data supply chains for large language model (LLM) developers has not been analysed, limiting our understanding of critical dependencies in LLM supply chains. We reconstructed the commercial supply network from multiple public sources to assess risks from shared dependence and trace cross-border sourcing patterns. In our framework, research agents actively traced supply ties from both developers and suppliers, guided by an initial ontology of entities and relationships derived from a systematic scoping review of 341 works. We then applied ontology-based extraction, hierarchical attribution, entity resolution and independent source verification to the retrieved evidence, identifying 1,950 typed supply relationships among 1,386 nodes. These transactions yielded the first network-wide map of the main flows of data, annotation labour and models. Network analysis showed that leading developers, including OpenAI, Google and Anthropic, shared direct data and labour suppliers more extensively than expected given the number of trading partners on each side. Faulty inputs at a shared supplier could thus affect several LLMs, and contamination could spread downstream via model reuse. Community detection without geographic labels revealed clusters along national lines, the two largest centred on US and Chinese firms. Domestic labour and in-house or equity-linked sourcing were more common in mainland China, while US developers relied more on independent suppliers and overseas labour. Among the main communities, direct ties between US and Chinese firms were sparse. US firms mainly provided model access to Chinese buyers, while Chinese firms mainly supplied data or annotation to US buyers. The network not only offers a system-wide view of commercial data supply, its shared risks and geopolitical structure but also gives regulators a tool to set priorities and choose oversight methods."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:58:57Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15301": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15300",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15300",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Predictive Initialization of Finite-State Controllers for POMDPs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Predictive Initialization of Finite-State Controllers for POMDPs",
+    "abstract": "In partially observable Markov decision processes (POMDPs), optimal planning requires information from past observations and actions. To avoid the prohibitive cost of planning over all possible histories, finite-state controllers compress the history into a small number of memory states, with the memory-update and action policies optimized jointly. However, optimizing these policies through policy iteration can converge to poor local optima, making performance sensitive to initialization. We address this problem through predictive initialization: we train a small memory that, together with the current observation and action, predicts the next observation and reward. The learned memory provides a compact history representation to initialize the controller before optimizing it for return. We fit the memory to simulated trajectories and refine the resulting controller through policy iteration on the known POMDP, repeating the procedure with data from improved controllers. In long-horizon robot navigation, our method achieves higher returns than the belief-based solver FiVI with over 10x lower planning cost and a stored policy about 5,000x smaller. Out of 22 standard POMDP problems, it matches or exceeds FiVI on 17, improving returns by up to 21%, while losing at most 6.3% on the remaining five."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:58:38Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15300": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15285",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15285",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Each Base Learner Should Have Unique Features: Interpretable Stacked Generalization in Audio-based Developmental Health Screening",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Each Base Learner Should Have Unique Features: Interpretable Stacked Generalization in Audio-based Developmental Health Screening",
+    "abstract": "Learning and communication disorders affect approximately 5% and 8-9% of children worldwide, respectively, yet many remain unidentified due to limited access to developmental and allied health specialists. In the Philippines, 61% of students with disabilities in the public education system lack formal diagnoses, two out of three teachers report insufficient training to screen students, and practical constraints limit specialist deployment. To address these challenges, in partnership with specialists, we co-developed SABAY (Screening using AI-Based Assistance for Young Children), an end-to-end AI-assisted screening system that collects children's speech through a specialist-validated gamified application, analyzes recordings using a novel interpretable stacked generalization framework, and visualizes screening results through an interactive dashboard for targeted specialist deployment. Unlike conventional stacking approaches, the proposed framework trains each base learner on a distinct speech feature group (vocal, prosody, articulation, and Mel-frequency cepstral coefficient (MFCC)), improving interpretability while maintaining predictive performance. Evaluated using a five-fold group stratified cross-validation on a dataset of 81 children (45 with learning disorders or difficulties and 46 with communication disorders or difficulties), SABAY achieved mean recalls of $0.85$ (F1 = $0.83$) for learning disorders and $0.97$ (F1 = $0.82$) for communication disorders. These quantitative results are complemented by a Likert-scale survey of 5 test administrators who rated the AI-assisted screening tool significantly higher on end goal alignment ($p=0.0625$), sense of fulfillment ($p=0.0625$), ease of administration ($p=0.0938$), and time-efficiency ($p=0.0938$) than existing screening tools."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:48:58Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15285": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15283",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15283",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AI agents write the fastest GPU molecular dynamics engine",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AI agents write the fastest GPU molecular dynamics engine",
+    "abstract": "AI coding agents can write a molecular dynamics (MD) engine that is faster than the fastest GPU code that we know of when their only constraint is to respect the physics: starting from the source of the 2009 ACEMD code, groups of up to 20 agents working in parallel wrote a GPU engine, acemd-engine, in about 49 hours of elapsed time, free to change any algorithm. A verifier that they could not modify accepted a version only if its energies and forces were at least as accurate as those of OpenMM with default settings, and if its dynamics held the temperature and conserved energy within fixed limits; twice the agents produced faster engines that passed only because the tests were too weak, and each time the remedy was a further physics test. On the tested solvated proteins at constant volume, acemd is 3.8 to 4.4 times faster than OpenMM on the same GPU and 1.22 to 1.32 times faster than OpenMM accelerated by NVIDIA's cuPotential library, within the force error of OpenMM's default particle-mesh Ewald, and relative binding free energies computed on it with the ACEMD~5 package agree with experiment as well as those of AToM-OpenMM on the CDK2 and p38 benchmarks, with an edge running 6.5 to 6.8 times faster. acemd-engine is open source under the MIT license, and anyone can direct their own agents at the GitHub repository to make it faster while still respecting the physics; the time of hand-written computational chemistry codes may be over."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:48:21Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15282",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15282",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "How blind is blind review? Evaluating techniques for deanonymizing reviews",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "How blind is blind review? Evaluating techniques for deanonymizing reviews",
+    "abstract": "In this work, we perform authorship attribution on a dataset of paper reviews to reveal reviewer identities. We use a combination of analyzing citations in the review, review embeddings, and LLM queries in order to identify the true reviewer from a list of over 9,000 candidate reviewers in the NLP space. We are able to correctly identify the reviewer for up to 19.76% of reviews. Most steps of our method are entirely style-agnostic, instead revealing reviewer identities through the semantic content of their reviews and citations. In particular, citations in the review are highly effective at revealing reviewer identity. We explore mitigations and find that, when present, the removal of citations can greatly reduce the risk of deanonymization."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:47:37Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15282": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15280",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15280",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "What's in a Sign Token? Designing Motion Tokens for Multilingual Sign Language Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "What's in a Sign Token? Designing Motion Tokens for Multilingual Sign Language Generation",
+    "abstract": "Token-based Sign Language Generation (SLG) translates text into discrete codes of 3D sign motion with a language model, so the tokens bound what it can sign. Detailed tokens keep the handshapes and facial expressions that carry meaning but are hard to predict from text, whereas coarse tokens are easy to predict but lose this detail. We argue that a good sign token is not the one that reconstructs motion best, but one a language model can predict from text. We present LaCRoS, whose tokens split into a coarse code, written by the language model and aligned with the words of the sentence, and two refining levels added by a small decoder. The alignment uses the input embeddings of the language model, so it needs no glosses or separate text encoder, and one model serves American, Chinese, and German Sign Language. With the same language model, 3D pose data, and back-translation models, LaCRoS outperforms prior tokenizers on How2Sign, CSL-Daily, and Phoenix-2014T, and participants of a user study judge its signing closer to the reference in 74% of comparisons. Ablations support our premise, as more refining levels improve reconstruction but lower generation. To our knowledge, we also present the first controlled scaling study of token-based SLG, where generation improves up to three billion parameters and pre-training on 1.55 million clips adds further gains."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:44:42Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15280": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15271",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15271",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Cooperation Bench: Tools Are Easy, People Are Hard",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Cooperation Bench: Tools Are Easy, People Are Hard",
+    "abstract": "An agent can get every tool call right and still fail the job. Large language model (LLM) agents are starting to take on office work for enterprises, such as reading mail, updating records, and drafting documents, yet existing benchmarks mostly grade whether an agent can handle its tools. This work is done with other people, and that is the hard part: asking the colleague who knows, waiting for the one who decides, and telling those who are affected. We introduce Cooperation Bench, a benchmark that grades these three things in tasks where an employee is away and leaves one request behind. The agent takes over the employee's accounts and has to finish the job with live colleagues who take a few minutes to reply and hold information the agent can learn only by asking. The workplace does not stand still, as the clock runs at real speed and new messages arrive while the agent works. Cooperation Bench has 75 tasks, 25 public and 50 private, set in one simulated property-management company with 11 office services and 287 tools. The work is long, with a median of 217 tool calls and up to 2,449 in runs that pass, and 5,557 in the longest run of all. We evaluate twenty-two models from twelve providers over three runs per task, and the best model solves only 38.7% of the tasks reliably. Models fail in three ways: they do not ask, they do not wait, and they do not tell. In 69 of the 75 tasks, not asking is the most common of the three. The two leading models score almost the same and fail differently, with Claude Fable 5.2 mostly not asking and GPT-6.2 Astra mostly not telling. We release the 25 public tasks on Hugging Face at https://huggingface.co/datasets/ScaleAI/cooperation-bench."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:37:57Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15271": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15265",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15265",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Graph-Coupled Cyber-Operations Planning: A Colored Petri-Net Planner over a Property-Graph Operational Memory",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Graph-Coupled Cyber-Operations Planning: A Colored Petri-Net Planner over a Property-Graph Operational Memory",
+    "abstract": "Planning red-team operations requires choosing actions from incomplete and changing observations. We present SPELL, an agentic software system for supporting authorized cyber assessments, and study its planning and operational-memory subsystem. A Colored Petri Net plan-space graph declares capability requirements and possible outcomes; a schema-driven property graph records target knowledge. Typed capability tokens connect them. Deterministic routines check bindings, search category-level dependencies and process observations, while large language models (LLMs) support extraction, candidate selection and runtime decisions. We formalize witness preservation and a category-reachability bound under explicit assumptions. Separate component studies examine catalog regression, extraction, coordination and planning. Historical LLM planning agreement ranges from 32% to 68% against an enumerator-derived reference; it does not measure independently validated correctness. A separate 24-case finite diagnostic checks concrete task refinements and finds infeasible proposals from both the unchanged enumerator and GPT-4o. A recorded engagement illustrates the subsystem under a supplied workflow. The contribution is an inspectable interface between observations and planning. Production contract validation, preservation of bindings through execution and integrated temporal revalidation remain outstanding."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:35:22Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15265": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15254",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15254",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "A Benchmark for Zero-Shot Temporal Action Detection with Multimodal Large Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "A Benchmark for Zero-Shot Temporal Action Detection with Multimodal Large Language Models",
+    "abstract": "Annotating untrimmed video for embodied learning demands both accurate temporal localization and faithful semantic description of fine-grained interactions. Although general-purpose multimodal large language models (MLLMs) can readily summarize video content, their ability to produce precise, event-level annotations directly remains underexplored. We benchmark six general-purpose MLLMs across six datasets spanning conventional action detection, egocentric interactions, and robotic manipulation under explicit zero-shot constraints, without target-task training or labeled demonstrations. A unified prompting interface elicits temporal boundaries and semantic attributes, while evaluation preserves each dataset's native schema and metrics. To extend this evaluation to embodied manipulation, we introduce Ego-Engine, a dataset of 402 videos and 5,188 annotated events covering everyday human activity and factory robot execution. Both subsets provide event boundaries and descriptions, while the human subset additionally supports hand-action-object evaluation, with 200 human videos reserved for a competition with non-public ground truth. Controlled studies with Qwen isolate the effects of visual sampling, spatial resolution, temporal context, reasoning effort, and timestamp placement. Complementary diagnostics show that strong temporal overlap can conceal imprecise boundaries, semantic errors persist among temporally matched events, and model rankings shift across tasks and localization tolerances. Together, our benchmark, dataset, and diagnostic analyses pinpoint where current MLLMs fall short of reliable temporal annotation and clarify how inference choices govern annotation quality."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:31:07Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15254": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15249",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15249",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses",
+    "abstract": "Recursive self-improvement allows agents to automate part of harness design by revising the software that governs how they act. Testing candidate edits across tasks requires repeated model calls and environment interactions. A world model could reduce this cost by predicting edit effects before execution. Yet one-step scores can undervalue edits that enable later gains, and a fixed model may lose accuracy as state and edit distributions shift. We introduce HarnessWorld, which models harness edits as state transitions and jointly predicts agent behavior and task performance. During multi-step lookahead, HarnessWorld proposes follow-up edits from predicted successor states and ranks paths by a weighted average of predicted task scores. It evaluates only the first edit of the highest-scoring path on real tasks and updates its World Model online using observed transitions from accepted and rejected edits. Compared with exhaustive evaluation, HarnessWorld achieves higher overall Task Goal Completion on AppWorld and a higher overall Mean Final Score on ScienceWorld. It reduces scored task executions by over 60% on each benchmark and end-to-end GPU hours by 44.2% on AppWorld and 42.9% on ScienceWorld."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:27:07Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15236",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15236",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CCVABench: Evaluating Virtual Agents in Telecom Contact Centers under Standard Operating Procedures",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CCVABench: Evaluating Virtual Agents in Telecom Contact Centers under Standard Operating Procedures",
+    "abstract": "Contact centers play a role in connecting organizations with their customers and the introduction of LLM-driven Virtual Agents offers substantial commercial potential. However, customer service is fundamentally a complex multi-objective task: Virtual Agents must not only resolve customer requests but also adhere to established Standard Operating Procedures (SOPs). Existing benchmarks primarily focus on task completion, largely overlooking this crucial aspect of procedural compliance. To address this gap, we introduce CCVABench, a benchmark for measuring both task completion and SOP compliance in telecom contact centers. Each benchmark task combines one or more SOPs represented as directed graphs, a case-specific simulated customer, deterministic tools, expected tool-calls and conversational sub-goals. CCVABench evaluates agent interaction trajectory against discrete Tool-Call Requirements and continuous conversational Sub-Goal Requirements, enabling assessment of both task completion and adherence to customer service SOPs. The result of the experiment reveals significant compliance challenge for Virtual Agents and identifies different limitations of the agent. SOPs (in form of skills) and tasks are open-sourced."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:20:10Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15230",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15230",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
+    "abstract": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering complicate failure attribution, and long, noisy execution trajectories make edit effects difficult to predict. We introduce SearchEvo, comprising two components: (1) a seven-layer decomposition that separates three Locked Evaluation Layers (sandbox, zero-cache gateway, and judge) from four causally ordered Evolvable Execution Layers (retrieval tools, evidence memory, loop control, and research planning); and (2) an evolution loop restricted to practice tasks that performs bottom-up diagnosis from judge-independent execution signals, applies ledger-guided single-layer edits, and filters candidates via a three-state acceptance gate. We evaluate SearchEvo on DRACO, ResearchRubrics, BrowseComp, and WideSearch using frozen DeepSeek-V4.1-Flash-1017, Qwen3.8-27B, and Qwen3.5-9B backbones. SearchEvo outperforms six external harnesses across model scales, improving DRACO scores by up to 10.1 points over the strongest external baseline, reducing tool calls by a factor of up to 6.9, and lowering end-to-end cost by up to 57%. Under uncapped evolution, DeepSeek-V4.1-Flash-1017 reaches 82.4 on ResearchRubrics and 88.3% accuracy on the full BrowseComp benchmark. These gains also generalize to unseen tasks. Harnesses evolved solely on the DRACO practice set transfer unchanged to ResearchRubrics, yielding zero-shot gains of up to 15.9 points."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:17:22Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15230": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15221",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15221",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "DiZO: Sample-Heterogeneity-Aware Direction Reweighting for Zeroth-Order Fine-Tuning of Large Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "DiZO: Sample-Heterogeneity-Aware Direction Reweighting for Zeroth-Order Fine-Tuning of Large Language Models",
+    "abstract": "Fine-tuning large language models (LLMs) with backpropa?gation incurs prohibitive memory cost, limiting its deploy?ment on resource-constrained edge devices. Zeroth-order (ZO) optimization has emerged as a memory-efficient alter?native, as it avoids storing activations and estimates gradi?ents only through forward computation. However, existing ZO methods typically treat all perturbation directions uni?formly, despite the fact that different directions can exhibit different optimization reliability under limited query bud?gets. In this paper, we propose DiZO, a direction reweight?ing method for ZO optimization. DiZO exploits the per?sample finite-difference matrix induced by multiple per?turbation directions to estimate both sample difficulty and directional inconsistency. It first uses cross-direction vari?ance to identify hard and easy examples. Then, it esti?mates descent signals from hard examples and directional noise from easy examples to compute a signal-to-noise-ratio (SNR) score for each perturbation direction. These scores are used to reweight randomized ZO gradient estimation, which emphasizes directions with low sample-induced in?consistency. Extensive experiments on RoBERTa, OPT and Llama3 models demonstrate that DiZO improves fine-tuning performance over strong ZO baselines while maintaining the memory efficiency of ZO optimization."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:09:29Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z"
+  },
+  {
+   "sourceId": "arxiv:2612.15219",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15219",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Diffo: Differential Auditing of Formalizations of Code",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Diffo: Differential Auditing of Formalizations of Code",
+    "abstract": "Developers and coding agents increasingly label existing software \"verified in Lean\" after writing a formal verification model in a proof assistant and proving theorems about the model. Yet \"verified in Lean\" does not mean the program is correct: Lean checks only the model, and without evidence that theorems transfer, valid proofs routinely coexist with bugs in both the model and the original program. We formulate this transfer problem: a theorem about a model transfers to the original at an input if its statement holds of the original's outcome there. We give three conditions under which proved theorems rule out a discrepancy between the model and the original, derive five exhaustive, minimal reasons why proved theorems and a discrepancy can coexist (mechanized in Lean), and characterize what proofs, translators, and tests establish. We survey 279 public Lean repositories that formalize software and find that only 20 (7.2%) run the original and an executable model on shared inputs. Existing checks fail outside the inputs or definitions their authors chose. We present Diffo, which audits a finished formalization of an original in any language by pairing every executable Lean definition (including every copy) with its counterpart, validating test harnesses against silent agreement, running property-based differential testing, and classifying discrepancies against proved theorems. Across 34 public Lean models, Diffo finds 148 distinct errors in 19 repositories (138 in models and 10 across six originals, spanning all five reasons). We reported 144 of them, and maintainers have fixed 37 and confirmed six more so far."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:06:50Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15219": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15218",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15218",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "ManiDF: A Manifold Distortion Field for Irregular Multivariate Time Series Forecasting",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "ManiDF: A Manifold Distortion Field for Irregular Multivariate Time Series Forecasting",
+    "abstract": "Irregular Multivariate Time Series (IMTS) forecasting is critical yet challenging due to irregular missing patterns induced by extensive missing values. Such irregularity breaks the temporal uniformity of the manifold trajectory and distorts its underlying geometry, a phenomenon we formally define as Series-Level Manifold Distortion. Existing approaches predominantly rely on Temporal Representation Construction (TRC), including direct interpolation and alignment-based strategies, to force irregular observations onto a unified grid. However, our theoretical analysis proves that under large sampling gaps, finite-step TRC cannot preserve semantic consistency. To address this, we propose ManiDF (Manifold Distortion Field), a novel framework that shifts the paradigm from implicit masking to explicit distortion-aware restoration. Specifically, ManiDF estimates geometric disruption at two complementary granularities: Step-level Distortion (measuring global slice integrity) and Variable-level Distortion (capturing local channel reliability). We then design a distortion-aware mechanism that injects step-level distortion into temporal embeddings to guide manifold restoration and utilizes variable-level distortion to weight the aggregation across variables, thereby suppressing unreliable observations. Extensive experiments on real-world benchmarks demonstrate that ManiDF significantly outperforms state-of-the-art baselines, validating its effectiveness in recovering intrinsic semantics from highly distorted data. Our code is available at https://github.com/ICT-Weijie/ManiDF"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:06:03Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15218": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15217",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15217",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "OTKnow: Measuring Closed-Book Factual Knowledge of Operational Technology Devices in LLMs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "OTKnow: Measuring Closed-Book Factual Knowledge of Operational Technology Devices in LLMs",
+    "abstract": "Before LLM-based agents can safely operate and configure operational technology (OT) devices, we need to measure their baseline knowledge about those devices from their training data alone. Existing benchmarks use closely related methodology or apply to a similar domain, but none of those reviewed combine closed-book recall of actionable OT device facts (settings, commands, point maps) with an oracle-RAG control condition. This study presents the OTKnow benchmark, consisting of 486 questions sourced from vendor and regulatory documentation across protective relays/meters, programmable logic controllers (PLCs), nuclear safety instrumentation and control, and drones. We ran the evaluation across eleven models, grouped into three tiers (small open-weight, mid, frontier), and under closed-book and oracle-RAG (the correct supporting passage supplied directly with each question) conditions. Closed-book accuracy for the best-performing models reaches 44-57% for all domains except PLC, which reaches 85%. The oracle-RAG condition improves accuracy, reaching 86-97% for every model overall. This shows that even small open-weight models can be competitive with frontier models when given the correct context. Because many OT environments are air-gapped and involve sensitive data, this finding supports small open-weight models that can be run locally as a practical option for OT agent deployments. However, the oracle-RAG results do not measure the accuracy of a particular retrieval implementation."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:05:04Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15217": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15215",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15215",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Bernhard Riemann, the Imprecise Probabilist",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Bernhard Riemann, the Imprecise Probabilist",
+    "abstract": "In the spirit of Broughan's work, we establish a new equivalent formulation of the Riemann Hypothesis within the theory of imprecise probabilities. We construct a statistical experiment in which the aim is to estimate the probability of success under a different input distribution from the one used to collect the observations, given a convex set of plausible population distributions, called a credal set. We know neither which of these distributions describes the population, nor the response function governing the probability of success; nevertheless, a single procedure can estimate this probability with arbitrarily small expected absolute error, for each distribution in the credal set. For any prescribed accuracy, a common sample size suffices for all admissible response functions, although it may vary across the credal set. This guarantee can be extended uniformly across the entire credal set if and only if the Riemann Hypothesis holds. For more general families of population distributions, we characterise when such uniform guarantees are possible and determine exactly how much estimation error, if any, remains unavoidable even with arbitrarily many observations. The equivalence and its principal supporting results are formally verified in Lean, without additional mathematical axioms."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:03:37Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15215": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15210",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15210",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "GeoAuto: Output-Level Geometry Supervision for Driving VLAs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "GeoAuto: Output-Level Geometry Supervision for Driving VLAs",
+    "abstract": "Vision-Language-Action (VLA) models bring the world knowledge of vision-language models (VLMs) to end-to-end autonomous driving, but they are pre-trained on 2D image-text alignment and encode little metric 3D structure. Existing methods provide geometry to the VLM either at the input level, as LiDAR or estimated depth, or at the feature level, as the features of a frozen 3D foundation model. However, they share two drawbacks: the VLM receives geometry instead of learning it, and the external geometry source remains in the inference loop. GeoAuto instead supervises geometry at the output level: the VLM predicts a metric point map from its own visual tokens, and an occupancy expert predicts class-agnostic occupancy and its scene flow. The targets are built offline from LiDAR and 3D boxes, and all geometry heads are removed after training, so GeoAuto remains a camera-only VLA with the inputs and latency of its base model. In our ablation studies, output-level supervision improves planning at no inference cost, whereas input- and feature-level injection fail to improve planning despite adding 37-62% latency and nearly doubling memory usage. Moreover, output-level supervision is effective only when the target is class-agnostic and its gradients reach a fully trained vision encoder. GeoAuto achieves the best planning results among compared methods on nuScenes without ego status, the highest driving score on Bench2Drive, and the highest PDMS on NAVSIM."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T16:01:04Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15210": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.15208",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.15208",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Genius-Holo: Unified Robot Learning with Semantic World Prediction",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Genius-Holo: Unified Robot Learning with Semantic World Prediction",
+    "abstract": "World-action models (WAMs) enhance dynamics modeling in robotic policies by predicting physical world changes. However, their visual prediction representations struggle to balance physical fidelity with action relevance. Moreover, existing WAMs encode task semantics and given actions through separate conditioning pathways. Their understanding module remains isolated from prediction and control objectives, which decouples task semantics from action-induced state changes. We propose Genius-Holo, a Mixture-of-Transformers (MoT) model that jointly learns vision-language understanding, world prediction, and action generation. First, we introduce the Temporally Consistent Representation Autoencoder (T-RAE), which combines pretrained visual semantic features with temporally consistent reconstruction to construct a semantically rich, decodable video latent space. This space maintains video generation fidelity while providing more effective visual prediction supervision for action learning. Second, Genius-Holo encodes all task conditions in a single understanding tower, jointly optimized for vision-language understanding, world prediction, and action generation. This representation integrates task semantics with action-induced state changes and conditions a separately parameterized generation tower. Following joint pretraining on multiple data sources and post-training on target tasks, the model supports independent or joint generation of actions and future videos. Genius-Holo achieves state-of-the-art performance on the LIBERO and RoboTwin 2.0 simulation benchmarks and four real-world robotic manipulation tasks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-09T15:59:55Z"
+   },
+   "fetchedAt": "2026-12-10T04:04:23.865Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.15208": 200
+   }
+  }
+ ]
+}
