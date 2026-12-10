@@ -775,7 +775,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           console.error(`55 ${pn} ${scheme} Titelbild hängt: Karte ${pre.card && Math.round(pre.card.h)} px, Quadrat ${pre.slot && Math.round(pre.slot.w)}x${pre.slot && Math.round(pre.slot.h)}, Zustand ${pre.state}, Symbol sichtbar ${pre.symVis}, Bild Deckkraft ${pre.imgOp}, Zeilen ${pre.rows}, sichtbare Elemente in der Karte ${pre.visibleInside}, art ${pre.art}, idle ${pre.idle}, rtl ${pre.dir}, Diag ${JSON.stringify(preD)}`);
           // Runde 63: bei Untertiteln steht das Titelbild fest als 40-px-Quadrat in der Zeile mit Chip und Kanal (jede Kartengröße). In der Karte steht bis zur ersten Zeile das Kopfhörer-Symbol (Runde 57), die Karte ist nie leer.
           const idleOk = (m) => m.idleSym && !!m.idleIcon && m.idleIcon.w >= 24 && m.idleIcon.h >= 24 && m.idleIcon.l >= m.card.l && m.idleIcon.r <= m.card.r && m.idleIcon.t >= m.card.t && m.idleIcon.b <= m.card.b;
-          c[`${tag} Titelbild hängt: Quadrat 40 px in der Zeile mit Chip und Kanal, über dem Hook`] = pre.slotVis && pre.where === 'head' && Math.round(pre.slot.w) === 40 && Math.round(pre.slot.h) === 40 && pre.slot.b <= pre.hook.t + 0.5;
+          c[`${tag} Titelbild hängt: Quadrat 48 px in der Meta-Zeile, links vom Titel`] = pre.slotVis && pre.where === 'head' && Math.round(pre.slot.w) === 48 && Math.round(pre.slot.h) === 48 && pre.slot.r <= pre.hook.l + 0.5;
           c[`${tag} Titelbild hängt: Symbol im Quadrat sichtbar, Bild noch unsichtbar`] = pre.symVis && pre.symOp > 0.4 && pre.state === 'wait' && (pre.imgOp === 0);
           c[`${tag} Titelbild hängt: Karte nicht leer, das Kopfhörer-Symbol hat eigene Fläche (mindestens 24 px) in der Karte, keine Zeile fällig`] = idleOk(pre) && pre.rows === 0 && pre.idle === true;
           c[`${tag} Titelbild hängt: Diag cover late 600ms, keine Adresse`] = preD.length === 1 && preD[0] === `cover: ${idOf(90)} late 600ms`;
@@ -792,7 +792,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await showMoment(pg, idOf(91)); await pg.waitForTimeout(700);
           const none = await pg.evaluate(MEAS55); const noneD = await diagOf(idOf(91));
           console.error(`55 ${pn} ${scheme} Adresse fehlt: Karte ${none.card && Math.round(none.card.h)} px, Quadrat ${none.slot && Math.round(none.slot.w)}x${none.slot && Math.round(none.slot.h)}, Zustand ${none.state}, Symbol sichtbar ${none.symVis}, Zeilen ${none.rows}, sichtbare Elemente ${none.visibleInside}, Diag ${JSON.stringify(noneD)}`);
-          c[`${tag} Adresse fehlt: Quadrat 40 px in der Zeile mit Chip und Kanal mit Symbol, Kopfhörer-Symbol in der Karte, kein Bild-Element, Karte nicht leer`] = none.slotVis && none.where === 'head' && Math.round(none.slot.w) === 40 && none.symVis && idleOk(none) && !none.hasImg && none.rows === 0;
+          c[`${tag} Adresse fehlt: Quadrat 48 px in der Meta-Zeile mit Symbol, Kopfhörer-Symbol in der Karte, kein Bild-Element, Karte nicht leer`] = none.slotVis && none.where === 'head' && Math.round(none.slot.w) === 48 && none.symVis && idleOk(none) && !none.hasImg && none.rows === 0;
           c[`${tag} Adresse fehlt: Diag cover none`] = noneD.length === 1 && noneD[0] === `cover: ${idOf(91)} none`;
           await pg.screenshot({ path: `${out}/${name}-55-${pn}-${scheme}-2-ohne-adresse.png` });
           c[`${tag}: keine Seitenfehler`] = o.errors.length === 0;
@@ -894,7 +894,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const sr = R(st);
         const hit = sr ? [0.1, 0.5, 0.9].map((f) => { const e = document.elementFromPoint(sr.l + sr.w * f, sr.b - 1); return !!e && (e === st || st.contains(e)); }) : [];
         if (st) st.style.pointerEvents = old ?? '';
-        return { st: sr, glyph, icon: R(ic), span: R(sp), spanClip: sp ? sp.scrollHeight > sp.clientHeight + 0.5 || sp.scrollWidth > sp.clientWidth + 0.5 : null, text: sp?.textContent ?? null, card: R(q('[data-testid=ph-lyrics]')), body: R(q('.ph-lyr-body')), act: R(q('[data-testid=ph-actions]')), sym: R(q('[data-testid=ph-idle-sym] svg')), art: R(q('.ph-art')), kind: st?.dataset.status ?? null, hit, iw: innerWidth };
+        return { st: sr, glyph, icon: R(ic), span: R(sp), spanClip: sp ? sp.scrollHeight > sp.clientHeight + 0.5 || sp.scrollWidth > sp.clientWidth + 0.5 : null, text: sp?.textContent ?? null, card: R(q('.ph-audio')) /* Runde 75: keine Karte mehr, die Statuszeile liegt im Inhaltsblock */, body: R(q('.ph-lyr-body')), act: R(q('[data-testid=ph-actions]')) ?? R(q('[data-testid=ph-bar]')), sym: R(q('[data-testid=ph-idle-sym] svg')), art: R(q('.ph-art')), kind: st?.dataset.status ?? null, hit, iw: innerWidth };
       };
       const inside = (a, b, m = 0.5) => !!a && !!b && a.l >= b.l - m && a.r <= b.r + m && a.t >= b.t - m && a.b <= b.b + m;
       const hitR58 = (a, b) => !!a && !!b && b.w > 0 && b.h > 0 && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
@@ -919,7 +919,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             console.error(`58 ${pn} ${tag} ${kind}: Text "${m.text}", Zeile ${m.st && Math.round(m.st.h)} px, Glyphenbox ${m.glyph && m.glyph.h.toFixed(1)} px hoch (innen ${m.glyph && m.st ? (m.glyph.t - m.st.t).toFixed(1) : '?'} oben, ${m.glyph && m.st ? (m.st.b - m.glyph.b).toFixed(1) : '?'} unten), Lade-Rad ${m.icon && m.icon.h.toFixed(1)} px (innen ${m.icon && m.st ? (m.icon.t - m.st.t).toFixed(1) : '?'} oben, ${m.icon && m.st ? (m.st.b - m.icon.b).toFixed(1) : '?'} unten), Luft zur Kartenunterkante ${luftOben && luftOben.toFixed(1)}, zur Aktionsreihe ${luftUnten && luftUnten.toFixed(1)}, Abstand zur Zeilenfläche ${m.body && m.st ? (m.st.t - m.body.b).toFixed(1) : '?'}, elementFromPoint ${JSON.stringify(m.hit)}, Text abgeschnitten ${m.spanClip}`);
             c[`${k58}: richtige Meldung (${kind === 'offline' ? 'Offline, playing from your device' : 'Loading, keep screen on'})`] = m.text === (kind === 'offline' ? 'Offline, playing from your device' : 'Loading, keep screen on') && m.kind === kind;
             c[`${k58}: Glyphenbox des Textes und Box des Lade-Rades liegen ganz in der Statuszeile, Text nicht abgeschnitten`] = inside(m.glyph, m.st) && inside(m.icon, m.st) && m.spanClip === false;
-            c[`${k58}: Statuszeile liegt ganz in der Karte, mindestens 1 px Luft von Text und Rad zur Kartenunterkante und zur Aktionsreihe`] = inside(m.st, m.card) && m.card.b - m.glyph.b >= 1 && m.card.b - m.icon.b >= 1 && m.act.t - m.glyph.b >= 1 && m.act.t - m.icon.b >= 1;
+            c[`${k58}: Statuszeile liegt ganz im Inhaltsblock (Runde 75: keine Karte mehr), mindestens 1 px Luft von Text und Rad zur Unterkante des Blocks und zur Leiste`] = inside(m.st, m.card) && m.card.b - m.glyph.b >= 1 && m.card.b - m.icon.b >= 1 && m.act.t - m.glyph.b >= 1 && m.act.t - m.icon.b >= 1;
             c[`${k58}: Zeile über der Zeilenfläche, keine Überlappung mit Quadrat oder Symbol`] = m.st.t >= m.body.b - 0.5 && !hitR58(m.st, m.art) && !hitR58(m.st, m.sym);
             c[`${k58}: elementFromPoint an drei Punkten der Unterkante minus 1 px liefert die Statuszeile`] = m.hit.length === 3 && m.hit.every(Boolean);
             // Foto 3-fach (Geräte-Pixel 3 je CSS-Pixel) des unteren Kartenrandes samt Statuszeile und Aktionsreihe
@@ -1662,6 +1662,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const o = await open(type, size);
       const pg = o.pg;
       // Der Start: erste Geste ist ein Tipp auf die Fläche der Reiter (wie bisher), hier gilt nur das Verhalten der neuen Tasten
+      // Runde 75: im Audio-Reiter liegen Tempo, Untertitel, Voriger und Nächster im Blatt hinter den drei Punkten (Zeilen sheet-rate, sheet-cc, sheet-prev, sheet-next)
+      const sheetDo = async (pg, id) => { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=note-playback]'), undefined, 3000); await E(pg, id).click(); };
+      const sheetClose = async (pg) => { await pg.mouse.click(200, 30); await waitFor(pg, () => !document.querySelector('[data-testid=note-sheet]'), undefined, 3000); await settle(pg); };
       c.videoStartet = await waitFor(pg, () => window.__core.state() === 1, undefined, 8000);
       for (const [form] of TABS.slice(0, 2)) {
         const tag = `390 ${form}`;
@@ -1669,18 +1672,24 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         // Zeitleiste: Position links wächst, Länge rechts steht, der Balken füllt sich
         await waitFor(pg, () => window.__core.state() === 1, undefined, 6000);
         await pg.waitForTimeout(800);
-        const snap = () => pg.evaluate(() => ({ id: window.__core.moment().id, now: document.querySelector('[data-testid=ph-time-now]').textContent, len: document.querySelector('[data-testid=ph-time-len]').textContent, w: parseFloat(document.querySelector('[data-testid=ph-fill]').style.width) }));
+        // Runde 75: Position und Länge stehen für beide Reiter im aria-valuetext der Zeitleiste ("0:12 of 0:45"), im Audio gibt es keine Zeitanzeige mehr
+        const snap = () => pg.evaluate(() => { const [now, len] = document.querySelector('[data-testid=ph-timeline]').getAttribute('aria-valuetext').split(' of '); return { id: window.__core.moment().id, now, len, w: parseFloat(document.querySelector('[data-testid=ph-fill]').style.width) }; });
         let t0, t1;
         for (let n = 0; n < 3; n++) { t0 = await snap(); await pg.waitForTimeout(2600); t1 = await snap(); if (t0.id === t1.id) break; }
         c[`${tag} Zeitleiste läuft`] = t1.w > t0.w && t1.now !== t0.now && t0.len === t1.len && /^\d+:\d\d$/.test(t1.len);
         if (!c[`${tag} Zeitleiste läuft`]) r.notes[`${tag} Zeitleiste`] = { t0, t1 };
         // Reine Anzeige: ein Tipp auf die Zeitleiste springt nicht
-        const tl = await center(pg, '[data-testid=ph-timeline]');
         const idBefore = await pg.evaluate(() => window.__core.moment().id);
         const posBefore = await pg.evaluate(() => window.__core.time());
-        await pg.mouse.click(tl.b.x + tl.b.width * 0.9, tl.y);
-        await pg.waitForTimeout(250);
-        c[`${tag} Zeitleiste springt nicht`] = (await pg.evaluate(() => window.__core.moment().id)) === idBefore && Math.abs((await pg.evaluate(() => window.__core.time())) - posBefore) < 3;
+        if (form === 'audio') {
+          // Runde 75: der Strich ist 4 px hoch und nimmt keine Berührung an (nur Anzeige wie die alte Zeitleiste, kein Spulen, nichts ging verloren)
+          c[`${tag} Fortschrittsstrich nur Anzeige (keine Zeiger)`] = (await pg.evaluate(() => getComputedStyle(document.querySelector('[data-testid=ph-timeline]')).pointerEvents)) === 'none';
+        } else {
+          const tl = await center(pg, '[data-testid=ph-timeline]');
+          await pg.mouse.click(tl.b.x + tl.b.width * 0.9, tl.y);
+          await pg.waitForTimeout(250);
+          c[`${tag} Zeitleiste springt nicht`] = (await pg.evaluate(() => window.__core.moment().id)) === idBefore && Math.abs((await pg.evaluate(() => window.__core.time())) - posBefore) < 3;
+        }
         // Pause-Taste pausiert und setzt fort
         const play = '[data-testid=ctl-play]';
         c[`${tag} Taste zeigt Pause beim Spielen`] = (await pg.locator(play).getAttribute('aria-label')) === 'Pause';
@@ -1690,9 +1699,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${tag} Play-Taste setzt fort`] = await waitFor(pg, () => window.__core.state() === 1, undefined, 4000) && (await pg.locator(play).getAttribute('aria-label')) === 'Pause';
         // Nächster und Voriger
         const i0 = await idx(pg);
-        await pg.locator('[data-testid=ctl-next]').click();
+        if (form === 'audio') await sheetDo(pg, 'sheet-next'); else await pg.locator('[data-testid=ctl-next]').click();
         c[`${tag} Nächster wechselt`] = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 4000) && (await waitFor(pg, () => window.__core.state() === 1, undefined, 5000));
-        await pg.locator('[data-testid=ctl-prev]').click();
+        if (form === 'audio') await sheetDo(pg, 'sheet-prev'); else await pg.locator('[data-testid=ctl-prev]').click();
         c[`${tag} Voriger wechselt`] = await waitFor(pg, (i) => window.__core.idx() === i, i0, 4000) && (await waitFor(pg, () => window.__core.state() === 1, undefined, 5000));
         // Wischen hoch und runter auf der Fläche (Mitte des Inhalts, nicht auf Tasten)
         const area = form === 'audio' ? await center(pg, '[data-testid=ph-lyrics]') : await center(pg, '[data-testid=ph-video]');
@@ -1724,13 +1733,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         }
         {
           // Wisch, der in der Aktionsreihe zwischen den Tasten beginnt (Daumen unten), wechselt den Moment wie auf dem Inhalt
-          const ab = (await E(pg, 'ph-actions').boundingBox());
+          // Runde 75, Audio: die schwebende Leiste hat 24 px Rand links, dort beginnt der Wisch (die Leiste selbst nimmt nur über ihre Tasten Berührungen an)
+          const ab = (await E(pg, form === 'audio' ? 'ph-bar' : 'ph-actions').boundingBox());
           const k1 = await idx(pg);
-          await swipe(pg, ab.x + ab.width / 2, ab.y + 4, ab.y - 300);
+          await swipe(pg, form === 'audio' ? 12 : ab.x + ab.width / 2, ab.y + (form === 'audio' ? ab.height / 2 : 4), ab.y - 300);
           c[`${tag} Wisch aus der Aktionsreihe wechselt`] = await waitFor(pg, (i) => window.__core.idx() === i + 1, k1, 5000);
           await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
           await pg.waitForTimeout(400);
-          await pg.locator('[data-testid=ctl-prev]').click();
+          if (form === 'audio') await sheetDo(pg, 'sheet-prev'); else await pg.locator('[data-testid=ctl-prev]').click();
           await waitFor(pg, (i) => window.__core.idx() === i, k1, 4000);
           await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
           await pg.waitForTimeout(300);
@@ -1742,25 +1752,36 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await pg.mouse.click(area.x, area.y);
         c[`${tag} Tippen auf Inhalt setzt fort`] = await waitFor(pg, () => window.__core.state() === 1, undefined, 4000);
         // Tempo: 1x, 1.5x, 2x, 1x
-        const rate = async () => ({ r: await pg.evaluate(() => window.__core.rate()), t: (await pg.locator('[data-testid=rate]').textContent()).trim() });
+        // Runde 75: im Audio steht die Tempo-Zeile im Blatt (sheet-rate, Wert in sheet-rate-value), das Blatt bleibt für alle Tipps offen
+        const RT = form === 'audio' ? 'sheet-rate' : 'rate';
+        if (form === 'audio') { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 3000); }
+        const rate = async () => ({ r: await pg.evaluate(() => window.__core.rate()), t: (await pg.locator(form === 'audio' ? '[data-testid=sheet-rate-value]' : '[data-testid=rate]').textContent()).trim() });
         const r0 = await rate();
-        await pg.locator('[data-testid=rate]').click(); await pg.waitForTimeout(250);
+        await pg.locator(`[data-testid=${RT}]`).click(); await pg.waitForTimeout(250);
         const r1 = await rate();
-        await pg.locator('[data-testid=rate]').click(); await pg.waitForTimeout(250);
+        await pg.locator(`[data-testid=${RT}]`).click(); await pg.waitForTimeout(250);
         const r2 = await rate();
-        await pg.locator('[data-testid=rate]').click(); await pg.waitForTimeout(250);
+        await pg.locator(`[data-testid=${RT}]`).click(); await pg.waitForTimeout(250);
         const r3 = await rate();
+        if (form === 'audio') await sheetClose(pg);
         c[`${tag} Tempo-Taste schaltet`] = r0.r === 1 && r0.t === '1x' && r1.r === 1.5 && r1.t === '1.5x' && r2.r === 2 && r2.t === '2x' && r3.r === 1 && r3.t === '1x';
         if (!c[`${tag} Tempo-Taste schaltet`]) r.notes[`${tag} Tempo`] = [r0, r1, r2, r3];
         // CC: der Zustand kehrt sich um, und die Anzeige folgt
-        const cc = '[data-testid=cc]';
+        // Runde 75: im Audio ist CC die Zeile Captions im Blatt (aria-pressed wie vorher an der Taste)
+        const cc = form === 'audio' ? '[data-testid=sheet-cc]' : '[data-testid=cc]';
+        const ccOpen = async () => { if (form === 'audio') { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-cc]'), undefined, 3000); } };
+        const ccShut = async () => { if (form === 'audio') await sheetClose(pg); };
         const capShown = () => pg.evaluate((f) => (f === 'audio' ? !!document.querySelector('[data-testid=ph-lyric-next], [data-testid=caption]') : !!document.querySelector('[data-testid=caption] span')), form);
+        await ccOpen();
         const cc0 = await pg.locator(cc).getAttribute('aria-pressed');
         await pg.locator(cc).click(); await pg.waitForTimeout(400);
         const cc1 = await pg.locator(cc).getAttribute('aria-pressed');
+        await ccShut();
         const shown1 = await capShown();
+        await ccOpen();
         await pg.locator(cc).click(); await pg.waitForTimeout(400);
         const cc2 = await pg.locator(cc).getAttribute('aria-pressed');
+        await ccShut();
         c[`${tag} CC schaltet Untertitel`] = cc0 !== cc1 && cc2 === cc0 && (form === 'audio' ? true : (cc1 === 'true') === shown1);
         if (!c[`${tag} CC schaltet Untertitel`]) r.notes[`${tag} CC`] = { cc0, cc1, cc2, shown1 };
         if (form === 'audio') {
@@ -1769,7 +1790,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const L = await pg.evaluate(() => { const f = (s) => document.querySelector(`[data-testid=${s}]`); const fs = (e) => (e ? parseFloat(getComputedStyle(e).fontSize) : 0); const cur = f('caption'); return { cur: cur?.textContent ?? '', curTop: cur ? cur.getBoundingClientRect().top : null, curFont: fs(cur), prevFont: fs(f('ph-lyric-next')), nextFont: fs(f('ph-lyric-next')), curColor: cur ? getComputedStyle(cur).color : '', prevColor: f('ph-lyric-next') ? getComputedStyle(f('ph-lyric-next')).color : '' }; });
           r.notes.lyric = L;
           // Runde 50: eine Schrift für alle Zeilen (der Umbruch ändert sich nie), die Rolle zeigt nur Farbe und Deckkraft
-          c[`${tag} Feld Größen`] = L.curFont === 22 && L.prevFont === 22 && L.nextFont === 22 && L.curColor !== L.prevColor;
+          c[`${tag} Feld Größen`] = L.curFont === 36 && L.prevFont === 36 && L.nextFont === 36 && L.curColor !== L.prevColor;
           // Die aktuelle Zeile bleibt beim Wechsel an ihrem Platz: über vier Zeilen gleiche obere Kante bei gleich langer Zeile ist nicht verlangt, wohl aber dieselbe Mitte
           const mids = [];
           for (let n = 0; n < 4; n++) { mids.push(await pg.evaluate(async () => { const top = () => { const e = document.querySelector('[data-testid=caption]'); return e ? e.getBoundingClientRect().top : null; }; /* Runde 51c: erst messen, wenn die Zeile ruht (zwei gleiche Werte im Abstand von 120 ms), nicht mitten im Wechsel */ for (let k = 0; k < 10; k++) { const a = top(); await new Promise((r) => setTimeout(r, 120)); if (a === top()) return a === null ? null : Math.round(a); } const t = top(); return t === null ? null : Math.round(t); })); await pg.waitForTimeout(1800); }

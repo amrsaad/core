@@ -423,6 +423,9 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area='beat']) { --w-bg: var(
 /* Seite hinter dem Feed (auch hinter Abrufkarte): Grundfarbe, kein schwarzer Balken oben oder unten */
 html:has(.vfeed[data-phone][data-form='audio'][data-area]), html:has(.vfeed[data-phone][data-form='audio'][data-area]) body, html:has(.vfeed[data-phone][data-form='audio'][data-area]) #root { background: var(--w-bg); }
 
+/* Band oben in der installierten App (index.html, #ios-edge-band): in der Farbwelt hat es die Grundfarbe, sonst steht ein dunkler Streifen über der Kopfzeile */
+html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --edge-base: var(--w-bg); }
+
 /* Dock: eine Leiste (60 px) im Abstand der alten untersten Reihe zur Home-Anzeige, 16 px Luft darüber. Keine Aktionsreihe mehr. */
 .vfeed[data-phone][data-form='audio'] {
   --ph-act-h: 0px;
