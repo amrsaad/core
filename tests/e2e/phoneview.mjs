@@ -3316,6 +3316,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const pg = o.pg;
         if (qid) await showMoment(pg, idOf(qid));
         const tag = `${size.name} Abruf ${tab}${long ? ' lang' : ''}`;
+        const EDGE = tab === 'audio' ? 24 : 20; // Runde 75: im Audio-Reiter 24 pt wie die Kopfzeile
         await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
         await waitFor(pg, () => !!document.querySelector('[data-testid=recall-card]'), undefined, 4000);
         await pg.waitForTimeout(350);
@@ -3339,9 +3340,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         if (await pick.count()) { await pick.click(); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-why]'), undefined, 3000); await pg.waitForTimeout(300); g2 = await geo(); }
         r.notes[tag] = { vor: g1, nach: g2 };
         c[`${tag}: Oberkante 24 pt unter der Reiterleiste (1 px)`] = Math.abs(g1.top - g1.expect) <= 1;
-        c[`${tag}: linke und rechte Kante 20 pt`] = g1.lefts.every((x) => Math.abs(x - 20) <= 1) && g1.rights.every((x) => Math.abs(x - 20) <= 1);
+        c[`${tag}: linke und rechte Kante ${EDGE} pt`] = g1.lefts.every((x) => Math.abs(x - EDGE) <= 1) && g1.rights.every((x) => Math.abs(x - EDGE) <= 1);
         c[`${tag}: Block innerhalb der Fläche, nichts scrollt`] = ((g1.bottom <= g1.room + 1 && g1.scroll <= 1) || g1.canScroll) && g1.scrollTop === 0;
-        c[`${tag}: nach der Antwort bleibt die Oberkante, Block innerhalb der Fläche oder scrollbar`] = !!g2 && Math.abs(g2.top - g1.top) <= 1 && ((g2.bottom <= g2.room + 1 && g2.scroll <= 1) || g2.canScroll) && g2.lefts.every((x) => Math.abs(x - 20) <= 1);
+        c[`${tag}: nach der Antwort bleibt die Oberkante, Block innerhalb der Fläche oder scrollbar`] = !!g2 && Math.abs(g2.top - g1.top) <= 1 && ((g2.bottom <= g2.room + 1 && g2.scroll <= 1) || g2.canScroll) && g2.lefts.every((x) => Math.abs(x - EDGE) <= 1);
         await pg.screenshot({ path: `${out}/${name}-${tag.replace(/ /g, '-')}-vor.png` });
         if (g2) { await pg.screenshot({ path: `${out}/${name}-${tag.replace(/ /g, '-')}-nach.png` }); }
         // Runde 51b: Wisch nach der Antwort. Scrollbare Seite (375x667, lange Frage): Wisch 300 px schließt nicht, "Next" ist sichtbar und antippbar, am Ende der Seite schließt ein Wisch. Kurze Frage: Wisch ab y 600 (leere Fläche) schließt.
