@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T04:17:33.000Z",
+ "at": "2026-12-11T15:49:01.476Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "xede sync: first upload released (sync now) after 3.2 s",
-    "xede sync: packed 2 kB to 1 kB in 10 ms",
-    "xede sync: PUT ok 2 kB in 0.0 s",
-    "xede app: hidden"
+    "2bfb sync: first upload released (sync now) after 3.1 s",
+    "2bfb sync: packed 2 kB to 1 kB in 7 ms",
+    "2bfb sync: PUT ok 2 kB in 0.0 s",
+    "2bfb app: hidden"
    ],
-   "writeDelayMs": 10053,
+   "writeDelayMs": 10025,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 390,
+   "lastSyncShownMs": 290,
    "syncDisplay": [
     {
-     "at": 390,
+     "at": 290,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "kpyu sync: first upload released (sync now) after 3.1 s",
-    "kpyu sync: packed 2 kB to 1 kB in 15 ms",
-    "kpyu sync: PUT ok 2 kB in 0.0 s",
-    "kpyu app: hidden"
+    "sxh0 sync: first upload released (sync now) after 3.1 s",
+    "sxh0 sync: packed 2 kB to 1 kB in 15 ms",
+    "sxh0 sync: PUT ok 2 kB in 0.0 s",
+    "sxh0 app: hidden"
    ],
-   "writeDelayMs": 10026,
+   "writeDelayMs": 10020,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 183,
+   "lastSyncShownMs": 109,
    "syncDisplay": [
     {
-     "at": 183,
+     "at": 109,
      "t": "Last sync: just now"
     }
    ],
