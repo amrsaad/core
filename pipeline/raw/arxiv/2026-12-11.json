@@ -105,7 +105,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:46:25Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17277",
@@ -194,7 +194,7 @@
    "area": "brain",
    "topic": "ki-allgemein",
    "url": "https://arxiv.org/abs/2612.17262",
-   "urlStatus": 404,
+   "urlStatus": 200,
    "api": {
     "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
     "status": 200
@@ -210,9 +210,9 @@
     "kind": "fresh",
     "published": "2026-12-10T18:34:50Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z",
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
    "urlChecks": {
-    "https://arxiv.org/abs/2612.17262": 404
+    "https://arxiv.org/abs/2612.17262": 200
    }
   },
   {
@@ -264,7 +264,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:30:52Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17241",
@@ -288,7 +288,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:21:41Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17234",
@@ -312,7 +312,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:15:54Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17231",
@@ -390,7 +390,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:12:47Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17224",
@@ -414,7 +414,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:06:46Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17213",
@@ -438,7 +438,7 @@
     "kind": "fresh",
     "published": "2026-12-10T18:02:14Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17207",
@@ -489,7 +489,7 @@
     "kind": "fresh",
     "published": "2026-12-10T17:53:41Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z"
+   "fetchedAt": "2026-12-11T19:21:08.879Z"
   },
   {
    "sourceId": "arxiv:2612.17197",
@@ -540,7 +540,7 @@
     "kind": "fresh",
     "published": "2026-12-10T17:50:04Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z",
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.17191": 200
    }
@@ -567,7 +567,7 @@
     "kind": "fresh",
     "published": "2026-12-10T17:47:18Z"
    },
-   "fetchedAt": "2026-12-11T04:10:09.866Z",
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.17189": 200
    }
@@ -780,6 +780,222 @@
    "fetchedAt": "2026-12-11T04:10:09.866Z",
    "urlChecks": {
     "https://arxiv.org/abs/2612.17144": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17347",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17347",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+    "abstract": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:59:59Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17347": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17336",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17336",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Agentic Video Motion Editing with Point Tracks",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Agentic Video Motion Editing with Point Tracks",
+    "abstract": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We then use a track-conditioned video-to-video model to generate the edited video. The target tracks specify where each tracked point moves, so the model follows the edit instead of inferring it from text. The unchanged tracks preserve the rest of the scene. Finally, a fresh session of the agent reviews the result and, if the user approves, revises the tracks. Experiments on edits to actions, interactions, and physical events show that our method improves edit accuracy and preservation compared with open video editors and commercial video generation models. Project page: https://agentic-video-motion-editing.github.io/"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:59:33Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17336": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17333",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17333",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+    "abstract": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:59:30Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17333": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17326",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17326",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+    "abstract": "Humans are fragile species, we evolved to survive in societies, working together, relying closely on how we model other humans' performance and behaviors, ultimately making information our survival currency. Cognitively, there is a tax on all information we input, output, process, keep, remember, and even when we forget. We built tools to help ourselves with all types of cognitive tasks, from students who are learning to older adults living with neurodegenerative diseases such as Alzheimer's or other forms of dementia. The distribution of our cognitive efforts around how we process information splintered starting with the first songs, cave paintings and all the way to the written books, calculators, websites, mobile phones, Large Language Models (LLMs), Brain-Computer Interfaces (BCIs). This work addresses the spectrum of cognitive abilities impacted by use of multitude of our current and future technologies, providing the summary for future cognitive anthropologists to dig deeper. We offer a multidimensional framework to map the impact on human cognition in temporal, attentional, augmentation, diminishment, and other dimensions. Our framework builds upon analysis of over 160 papers and provides an overview of each tool in the proposed framework and its cognitive impact on each age group. Finally, we introduce KChart interactive tool to be able to track the impact on the human cognition and differentiate between multiple tools."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:58:48Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17326": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17324",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17324",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+    "abstract": "Coding agents improve quickly because every software task can be checked by running its tests. Physical procedures, however, have no such check. Over 200,000 online guides tell a person to \"rinse the test tube,\" but not that water enters only beneath the running spout or that a filled tube spills when tilted, details a robot can learn only by trying. We present PhysHow, which grounds written procedures into simulation environments where such details become physical experience. From a guide, a coding agent writes the scene, subgoals with safety constraints, and physical interaction rules, and revises them from simulation diagnostics until the environment passes a physical fail-to-pass check. The goal must stay unmet when the robot stays still, and a closed-loop expert must reach it in every sampled scene, so environments are verified without human inspection. PhysHow achieves over 90% physical validity and produces PhysHow-Studio, a collection of 500 environments. Frontier agentic policies achieve at most 28.9% success on the evaluation set, revealing their limited ability to handle the diverse physical tasks. Practice in PhysHow-Studio raises average success across two models on unseen tasks from 25.0% to 37.5%, while expert demonstrations improve a $π_{0.5}$ policy from 0% to 14.5% without human teleoperation. Surprisingly, PhysHow-derived experience also improves real-world robot execution without live human guidance: on tube insertion, two agentic models each succeed in all five trials, compared with three of five for a human-guided baseline, while more than halving mean trial duration. PhysHow paves a way for robots to turn written procedures into physical experience at scale."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:58:45Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17324": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17322",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17322",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+    "abstract": "We study the problem of multi-objective layout optimization for automated warehouses, where hundreds to thousands of robots are coordinated to transport packages from one location to another. Previous works have attempted to optimize the system throughput of warehouses by optimizing their layout (e.g., the physical locations of the storage shelves) while assuming a fixed storage capacity (i.e., the number of storage shelves). However, in practice, storage capacity also significantly affects the operating cost of the warehouse, because a smaller storage capacity requires the warehouse to occupy more land. Importantly, there are trade-offs between the storage capacity and throughput, because a larger storage capacity creates more obstacles for robots, complicating the multi-robot coordination and potentially reducing throughput. In this paper, we generalize the state-of-the-art single-objective layout optimization methods based on Quality Diversity (QD) algorithms to multiple objectives, where we optimize for a Pareto front (PF) of throughput and storage capacity. We show that our optimized PF significantly outperforms vanilla multi-objective optimization algorithms across various robot task distributions, robot coordination algorithms, and layout sizes. We additionally present a Mixed Integer Linear Programming Solver (MILP) that enforces the optimized layout to be biconnected, which helps the downstream coordination algorithm move the robots more effectively. Our code will be publicly available upon acceptance."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:58:23Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17322": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17319",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17319",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+    "abstract": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggressively that accuracy drops sharply, a phenomenon called thinking collapse. Using the framework of usable, or $\\mathcal{V}$-, information, we find that the longer and more relevant to the answer the privileged context is, the more the student shortens its reasoning. Yet this shortening turns into collapse when the privileged context is a model-generated rollout for the task, most strongly the model's own. To explain why, we draw on a classic distinction from cognitive neuroscience between slow, deliberate thinking (controlled) and fast, practised responses (automatic). Like repeated practice, OPSD can make reasoning automatic: the model gains little usable information about the correct answer from its reasoning. Such automatic reasoning no longer matches its effort to the task: it cuts most where the model reasoned longest before training, leading to performance degradation as task difficulty increases, even outside the training domain. We additionally uncover a previously undocumented failure mode of OPSD: students inherit the teacher's trust in context, which makes them easier to misalign when that context is malicious, a risk for robustness and safety. Thinking collapse is thus practice-driven automatisation rather than a training fault."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:57:36Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17319": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.17312",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.17312",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
+    "abstract": "Domain-incremental learning (DIL) requires adapting to sequential domains without catastrophic forgetting or access to domain identities at inference. We propose ScePA, a rehearsal-free framework that integrates spherical prototype-based domain routing with parameter-efficient continual adaptation. First, our k-nearest-neighbor Domain Spherical Codebooks (kNN-DSC) identify domains by aggregating top-$k$ cosine similarities over spherical prototypes constructed from frozen DINOv3 features. Second, we introduce domain-specific low-rank adaptation of higher-order Chebyshev coefficients in a pretrained Kolmogorov--Arnold Network (ChebyKAN), with GPM-inspired null-space initialization to mitigate cross-domain interference. Third, a regularized shared classifier reduces parameter overhead while limiting forgetting through weight anchoring and cosine constraints. Experiments across six DIL benchmarks demonstrate strong routing and classification performance with limited forgetting. On DomainNet, kNN-DSC achieves $91.01\\%$ routing accuracy and $88.28\\%$ macro-F1, exceeding the strongest baselines by $6.72$ and $8.06$ percentage points, respectively. ScePA achieves oracle/routed average accuracies of $75.45/74.29\\%$, $91.30/91.56\\%$, and $99.54/99.54\\%$ on DomainNet, Office-Home, and PACS, respectively, with oracle accuracy gains of $6.34$, $2.70$, and $0.70$ points over the strongest reported baselines. These results demonstrate the effectiveness of combining explicit domain routing with interference-aware coefficient-space adaptation for rehearsal-free DIL."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-10T18:56:02Z"
+   },
+   "fetchedAt": "2026-12-11T19:21:08.879Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.17312": 200
    }
   }
  ]
