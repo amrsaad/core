@@ -284,8 +284,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             if (e.ghost) fail(`${t} kein Platzhalter`, '.recall-ghost da'); else ok(`${t} kein Platzhalter`);
             if (e.pageScroll > 1 || e.anyScrollable) edge(`${t} kein Scrollen`, `Seite ${e.pageScroll} px, scrollbare Elemente ${e.anyScrollable}`); else ok(`${t} kein Scrollen`);
             // Seitenrand 24 px
-            // Runde 75: im Audio-Reiter steht die Abrufkarte bündig mit der Kopfzeile (24 px), Text und Video behalten das Raster 20
-            const side = form === 'audio' ? 24 : 20;
+            // Runde 75: im Audio-Reiter steht die Abrufkarte bündig mit der Kopfzeile (24 px), Runde 77: ebenso im Video-Reiter, nur der Text-Reiter behält das Raster 20
+            const side = form === 'text' ? 20 : 24;
             if (Math.abs(e.sideL - side) > 1 || Math.abs(e.sideR - side) > 1) fail(`${t} Rand ${side} px`, `${e.sideL} / ${e.sideR}`); else ok(`${t} Rand ${side} px`); // Runde 51: Raster 20
             // Frage höchstens 4 Zeilen, nie gekürzt, Antworten nie gekürzt
             if (e.qLines > 4.05 || /…/.test(e.qText) || e.optTexts.some((x) => /…/.test(x))) fail(`${t} Frage höchstens 4 Zeilen ohne Auslassung`, `${e.qLines?.toFixed(2)} Zeilen`); else ok(`${t} Frage höchstens 4 Zeilen ohne Auslassung`);
