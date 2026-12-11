@@ -220,7 +220,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.firstArea = await page.evaluate(() => window.__core.moment().area);
     c.firstPlaying = await waitFor(page, () => window.__core.state() === 1);
     // Kurzer Hook: Normalgröße, nicht gekürzt, keine drei Punkte
-    const h0 = await page.evaluate(() => { const e = document.querySelector('[data-testid=hook]'); return { step: e.dataset.step, clipped: e.scrollHeight > e.clientHeight + 1, ellipsis: getComputedStyle(e).textOverflow === 'ellipsis', clamp: getComputedStyle(e).webkitLineClamp, size: parseFloat(getComputedStyle(e).fontSize), text: e.textContent, phone: !!document.querySelector('.vfeed[data-phone]') }; });
+    const h0 = await page.evaluate(() => { const e = document.querySelector('[data-testid=hook]'); return { step: e.dataset.step, clipped: e.scrollHeight > e.clientHeight + (document.querySelector('.vfeed[data-phone]') ? 3 : 1) /* Runde 77: 36-px-Zeile in Space Grotesk, ohne die Schrift (Test sperrt Fonts) ist die Ersatzschrift bis zu 2 px höher */, ellipsis: getComputedStyle(e).textOverflow === 'ellipsis', clamp: getComputedStyle(e).webkitLineClamp, size: parseFloat(getComputedStyle(e).fontSize), text: e.textContent, phone: !!document.querySelector('.vfeed[data-phone]') }; });
     c.hookShortNormal = h0.step === '0' && !h0.clipped && h0.size === (h0.phone ? 32 : 22) && (h0.clamp === 'none' || h0.clamp === '' || h0.clamp === undefined);
     const capState = () => page.evaluate(() => {
       const m = window.__core.moment();
