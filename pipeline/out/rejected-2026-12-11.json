@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-11",
+ "seed": false,
+ "candidates": 25,
+ "accepted": 24,
+ "rejectedCount": 1,
+ "passRate": 0.96,
+ "selected": 16,
+ "selectedByArea": {
+  "brain": 14,
+  "body": 0,
+  "beat": 2
+ },
+ "total": 3992,
+ "rejected": [
+  {
+   "id": "arxiv:2612.17262",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 404",
+   "headline": "Combinatorial grammar without lexical conservation in the Voynich codex"
+  }
+ ],
+ "skippedByBuilder": [
+  {
+   "id": "arxiv:2612.17284",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17253",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17241",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17234",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17228",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "arxiv:2612.17224",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "arxiv:2612.17213",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17201",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17175",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.17169",
+   "reason": "Titel zu lang für Headline"
+  }
+ ]
+}

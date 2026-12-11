@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-11",
+ "records": [
+  {
+   "sourceId": "wiki:de:Achttausender",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Achttausender",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/11",
+    "status": 200
+   },
+   "title": "Achttausender",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Als Achttausender bezeichnet man Berge, die über 8000 m hoch sind. Diese 14 höchsten Berge der Erde sind: Mount Everest, K2, Kangchendzönga, Lhotse, Makalu, Cho Oyu, Dhaulagiri I, Manaslu, Nanga Parbat, Annapurna I, Gasherbrum I, Broad Peak, Gasherbrum II und Shishapangma. Alle Achttausender befinden sich in Asien."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-11T04:10:15.762Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Achttausender": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Felipe Calderón",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Felipe_Calder%C3%B3n",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/11",
+    "status": 200
+   },
+   "title": "Felipe Calderón",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Felipe de Jesús Calderón Hinojosa ist ein mexikanischer Rechtsanwalt und Politiker (PAN) und war von 2006 bis 2012 Präsident von Mexiko."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-11T04:10:15.762Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Felipe_Calder%C3%B3n": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Vereinte Nationen",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Vereinte_Nationen",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/11",
+    "status": 200
+   },
+   "title": "Vereinte Nationen",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Vereinten Nationen sind ein zwischenstaatlicher Zusammenschluss von 193 Staaten und als globale internationale Organisation ein uneingeschränkt anerkanntes Völkerrechtssubjekt."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-11T04:10:15.762Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Vereinte_Nationen": 200
+   }
+  }
+ ]
+}
