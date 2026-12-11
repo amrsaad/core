@@ -293,7 +293,7 @@ const GEOM = () => {
   const band = R(q('.vslot[aria-hidden=false] .vframe > div'));
   const content = form === 'text' ? R(q('[data-testid=text-view]')) : R(q('[data-testid=ph-audio]')) ?? R(q('[data-testid=ph-video]'));
   const hookEl = q('[data-testid=hook]');
-  const hook = hookEl ? { ...R(hookEl), sh: hookEl.scrollHeight, ch: hookEl.clientHeight, size: parseFloat(getComputedStyle(hookEl).fontSize), step: hookEl.dataset.step ?? null } : null;
+  const hook = hookEl ? { ...R(hookEl), sh: hookEl.scrollHeight, ch: hookEl.clientHeight, size: parseFloat(getComputedStyle(hookEl).fontSize), lh: parseFloat(getComputedStyle(hookEl).lineHeight) || 0, step: hookEl.dataset.step ?? null } : null;
   const lyrics = R(q('[data-testid=ph-lyrics]'));
   // Alle Tasten (Kopf, Aktionsreihe, Leiste, Source) und ihre Größe
   const btns = [...document.querySelectorAll('.ph-head button, .ph-actions button, .ph-bar button, .pb-bar button, .ph-src, [data-testid=source]')].filter(vis).map((e) => { const r = R(e); return { id: e.dataset.testid ?? e.getAttribute('aria-label') ?? e.textContent.trim(), w: r.w, h: r.h, b: r.b, t: r.t, l: r.l, r: r.r }; });
@@ -306,7 +306,7 @@ const GEOM = () => {
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) if (hit(parts[names[i]], parts[names[j]])) overlaps.push(`${names[i]} x ${names[j]}`);
   for (const [n, c] of [['content', content], ['band', form === 'video' ? band : null]]) for (const nm of names) if (c && hit(c, parts[nm])) overlaps.push(`${n} x ${nm}`);
   // Text im Inhalt (Kinder) liegt ganz zwischen Kopf und Aktionsreihe
-  const lo = head ? head.b : 0, hi = actions ? actions.t : form === 'audio' && bar ? bar.t : H;
+  const lo = head ? head.b : 0, hi = actions ? actions.t : form !== 'text' && bar ? bar.t : H; // Runde 77: im Video-Reiter schwebt die Leiste wie im Audio-Reiter
   const outside = inner.some((r) => r.t < lo - 0.5 || r.b > hi + 0.5);
   // Der Hook liegt ganz im Inhaltsblock (nichts verdeckt, nichts darunter geschnitten)
   const hookInside = !hook || !content || (hook.t >= content.t - 0.5 && hook.b <= content.b + 0.5);
@@ -320,7 +320,7 @@ const GEOM = () => {
   return {
     W, H, safeB, safeT, form, head, actions, bar, band, content, hook, lyrics, btns, overlaps, outside, hookInside, stackOverlap,
     scrollX: document.documentElement.scrollWidth > W + 1, scrollY: document.scrollingElement.scrollHeight > H + 1,
-    outsideWindow: (form === 'audio' ? [head, bar] : [head, actions, bar]).some((r) => !r || r.l < -0.5 || r.r > W + 0.5 || r.t < -0.5 || r.b > H + 0.5),
+    outsideWindow: (form !== 'text' ? [head, bar] : [head, actions, bar]).some((r) => !r || r.l < -0.5 || r.r > W + 0.5 || r.t < -0.5 || r.b > H + 0.5),
     // Unterkante der letzten Taste der Leiste über der sicheren Unterkante
     lowest: Math.max(...[...document.querySelectorAll('.ph-bar button, .pb-bar button')].filter(vis).map((e) => e.getBoundingClientRect().bottom)),
   };
@@ -337,7 +337,7 @@ const BOTTOM = () => {
   const colorAt = (x, y) => { for (let n = document.elementFromPoint(x, y); n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (solid(c)) return { c, html: n.outerHTML.slice(0, 160), tag: `${n.tagName}.${String(n.className).slice(0, 40)}${n.dataset?.testid ? '#' + n.dataset.testid : ''}` }; } return { c: null, tag: null }; };
   const bar = document.querySelector('[data-testid=ph-bar]');
   // Runde 75: im Audio-Reiter schwebt die Leiste, unter und neben ihr liegt die Farbwelt (Hintergrund des Feeds)
-  const feed = document.querySelector('.vfeed[data-form=audio][data-area]');
+  const feed = document.querySelector('.vfeed[data-phone][data-area]');
   const barC = feed ? getComputedStyle(feed).backgroundColor : bar ? getComputedStyle(bar).backgroundColor : null;
   const a = colorAt(W / 2, H - 2), b = colorAt(8, H - 2), t = colorAt(W / 2, H - 20);
   return { barC, bottom: a, left: b, above: t, same: a.c === barC && b.c === barC };
@@ -371,7 +371,9 @@ const geomOk = (g, tag, c, notes) => {
   const must = (name, ok, detail) => { c[`${tag} ${name}`] = !!ok; if (!ok) notes[`${tag} ${name}`] = detail; };
   must('Leiste im Fenster', !g.outsideWindow && g.scrollX === false && g.scrollY === false, { head: g.head, actions: g.actions, bar: g.bar });
   // Runde 75: im Audio-Reiter schwebt die Leiste (60 px) im Abstand --ph-pb über der Unterkante, es gibt keine Aktionsreihe mehr
-  const audio = g.form === 'audio';
+  // Runde 77: audio heißt hier schwebende Leiste (Audio und Video)
+  const audio = g.form !== 'text';
+  const isAudio = g.form === 'audio';
   must('Leiste über der sicheren Unterkante', g.bar && (audio ? g.bar.b <= g.H - g.safeB + 0.5 && g.bar.b >= g.H - Math.max(16, g.safeB) - 0.5 : Math.abs(g.bar.b - g.H) <= 0.5) && g.lowest <= g.H - g.safeB + 1.5, { lowest: g.lowest, H: g.H, safeB: g.safeB, bar: g.bar });
   if (!audio) must('Aktionsreihe direkt über der Leiste', g.actions && g.bar && Math.abs(g.actions.b - g.bar.t) <= 1, { actions: g.actions, bar: g.bar });
   must('Kopf unter der Statusleiste', g.head && g.head.b - g.safeT >= 43.5 && g.head.b - g.safeT <= 44.5, { head: g.head, safeT: g.safeT });
@@ -380,7 +382,9 @@ const geomOk = (g, tag, c, notes) => {
   must('Tasten im Fenster', g.btns.every((b) => b.l >= -0.5 && b.r <= g.W + 0.5 && b.t >= 0 && b.b <= g.H + 0.5), g.btns);
   if (g.hook && !audio) must('Hook nicht abgeschnitten', g.hook.sh <= g.hook.ch + 3 && g.hookInside, g.hook);
   // Runde 75: im Audio ist der Titel auf zwei Zeilen begrenzt (Auslassung), er liegt ganz im Inhaltsblock
-  if (g.hook && audio) must('Titel höchstens zwei Zeilen und im Inhalt', g.hook.ch <= 2 * 30 + 1 && g.hookInside, g.hook);
+  // Runde 77: im Video ist der Titel ganz zu sehen oder in ganzen Zeilen geklemmt (Auslassung), nie halb abgeschnitten
+  if (g.hook && g.form === 'video') must('Titel vollständig oder in ganzen Zeilen und im Inhalt', g.hookInside && g.hook.lh > 0 && Math.abs(g.hook.ch / g.hook.lh - Math.round(g.hook.ch / g.hook.lh)) <= 0.1, g.hook);
+  if (g.hook && isAudio) must('Titel höchstens zwei Zeilen und im Inhalt', g.hook.ch <= 2 * 30 + 1 && g.hookInside, g.hook);
 };
 const mkRect = (r) => (r ? `${Math.round(r.l)},${Math.round(r.t)} ${Math.round(r.w)}x${Math.round(r.h)}` : null);
 
@@ -2132,7 +2136,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await showMoment(pg, long);
         g = await pg.evaluate(GEOM);
         geomOk(g, `${tag} langer Hook`, c, r.notes);
-        c[`${tag} langer Hook kleinere Stufe`] = !!g.hook && (form === 'text' ? g.hook.size < 32 : g.hook.size <= 28);
+        c[`${tag} langer Hook kleinere Stufe`] = !!g.hook && (form === 'text' ? g.hook.size < 32 : form === 'video' ? g.hook.size <= 32 && g.hook.h > 96 : g.hook.size <= 28);
         if (form === 'audio') c[`${tag} langer Hook Feld bleibt`] = !!g.lyrics && g.lyrics.h >= 60;
         await pg.screenshot({ path: `${out}/${name}-${size.name}-${form}-longhook.png` });
         // Zurück auf einen normalen Moment (der Reiter bleibt)
@@ -2168,7 +2172,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         // Reine Anzeige: ein Tipp auf die Zeitleiste springt nicht
         const idBefore = await pg.evaluate(() => window.__core.moment().id);
         const posBefore = await pg.evaluate(() => window.__core.time());
-        if (form === 'audio') {
+        if (form !== 'text') {
           // Runde 75: der Strich ist 4 px hoch und nimmt keine Berührung an (nur Anzeige wie die alte Zeitleiste, kein Spulen, nichts ging verloren)
           c[`${tag} Fortschrittsstrich nur Anzeige (keine Zeiger)`] = (await pg.evaluate(() => getComputedStyle(document.querySelector('[data-testid=ph-timeline]')).pointerEvents)) === 'none';
         } else {
@@ -2179,6 +2183,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         }
         // Pause-Taste pausiert und setzt fort
         const play = '[data-testid=ctl-play]';
+        // Runde 77: im Video-Reiter war vorher eine Berührung der Zeitleiste die erste Geste; jetzt ist es die Play-Taste selbst: die erste Berührung der Seite pausiert nie (sie schaltet nur den Ton frei, wie ein erster Tipp auf die Fläche), erst die zweite pausiert
+        if (form === 'video') { await pg.locator(play).click(); await pg.waitForTimeout(400); c[`${tag} erste Berührung der Play-Taste pausiert nie`] = (await pg.evaluate(() => window.__core.state())) === 1 && (await pg.locator(play).getAttribute('aria-label')) === 'Pause'; }
         c[`${tag} Taste zeigt Pause beim Spielen`] = (await pg.locator(play).getAttribute('aria-label')) === 'Pause';
         await pg.locator(play).click();
         c[`${tag} Pause-Taste pausiert`] = await waitFor(pg, () => window.__core.state() !== 1 && window.__core.paused?.() !== false, undefined, 3000) && (await pg.locator(play).getAttribute('aria-label')) === 'Play';
@@ -2186,12 +2192,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${tag} Play-Taste setzt fort`] = await waitFor(pg, () => window.__core.state() === 1, undefined, 4000) && (await pg.locator(play).getAttribute('aria-label')) === 'Pause';
         // Nächster und Voriger
         const i0 = await idx(pg);
-        if (form === 'audio') await sheetDo(pg, 'sheet-next'); else await pg.locator('[data-testid=ctl-next]').click();
+        await sheetDo(pg, 'sheet-next'); // Runde 77: Voriger, Nächster, Tempo und Untertitel liegen auch im Video-Reiter im Blatt Mehr
         c[`${tag} Nächster wechselt`] = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 4000) && (await waitFor(pg, () => window.__core.state() === 1, undefined, 5000));
-        if (form === 'audio') await sheetDo(pg, 'sheet-prev'); else await pg.locator('[data-testid=ctl-prev]').click();
+        await sheetDo(pg, 'sheet-prev');
         c[`${tag} Voriger wechselt`] = await waitFor(pg, (i) => window.__core.idx() === i, i0, 4000) && (await waitFor(pg, () => window.__core.state() === 1, undefined, 5000));
         // Wischen hoch und runter auf der Fläche (Mitte des Inhalts, nicht auf Tasten)
-        const area = form === 'audio' ? await center(pg, '[data-testid=ph-lyrics]') : await center(pg, '[data-testid=ph-video]');
+        // Runde 77: im Video ist der Block hoch (Titel und Untertitel): ein freier Punkt 140 px über seiner Unterkante (dort liegt kein Tipp-Umschlag), die Tippfläche der Wiedergabe ist die Gestenfläche
+        const area = form === 'audio' ? await center(pg, '[data-testid=ph-lyrics]') : await (async () => { const v = await center(pg, '[data-testid=ph-video]'); return { x: v.x, y: v.b.y + v.b.height - 140, b: v.b }; })();
         await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
         await pg.waitForTimeout(900);
         const dy = 120;
@@ -2213,7 +2220,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           r.notes['390 video Wischen im Player'] = { k0, now: await idx(pg), bd: bd.b, st: await st(pg) };
           await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
           await pg.waitForTimeout(400);
-          await pg.locator('[data-testid=ctl-prev]').click();
+          await sheetDo(pg, 'sheet-prev');
           await waitFor(pg, (i) => window.__core.idx() === i, k0, 4000);
           await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
           await pg.waitForTimeout(300);
@@ -2221,13 +2228,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         {
           // Wisch, der in der Aktionsreihe zwischen den Tasten beginnt (Daumen unten), wechselt den Moment wie auf dem Inhalt
           // Runde 75, Audio: die schwebende Leiste hat 24 px Rand links, dort beginnt der Wisch (die Leiste selbst nimmt nur über ihre Tasten Berührungen an)
-          const ab = (await E(pg, form === 'audio' ? 'ph-bar' : 'ph-actions').boundingBox());
+          const ab = (await E(pg, 'ph-bar').boundingBox());
           const k1 = await idx(pg);
-          await swipe(pg, form === 'audio' ? 12 : ab.x + ab.width / 2, ab.y + (form === 'audio' ? ab.height / 2 : 4), ab.y - 300);
+          await swipe(pg, 12, ab.y + ab.height / 2, ab.y - 300);
           c[`${tag} Wisch aus der Aktionsreihe wechselt`] = await waitFor(pg, (i) => window.__core.idx() === i + 1, k1, 5000);
           await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
           await pg.waitForTimeout(400);
-          if (form === 'audio') await sheetDo(pg, 'sheet-prev'); else await pg.locator('[data-testid=ctl-prev]').click();
+          await sheetDo(pg, 'sheet-prev');
           await waitFor(pg, (i) => window.__core.idx() === i, k1, 4000);
           await waitFor(pg, () => window.__core.state() === 1, undefined, 5000);
           await pg.waitForTimeout(300);
@@ -2240,9 +2247,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${tag} Tippen auf Inhalt setzt fort`] = await waitFor(pg, () => window.__core.state() === 1, undefined, 4000);
         // Tempo: 1x, 1.5x, 2x, 1x
         // Runde 75: im Audio steht die Tempo-Zeile im Blatt (sheet-rate, Wert in sheet-rate-value), das Blatt bleibt für alle Tipps offen
-        const RT = form === 'audio' ? 'sheet-rate' : 'rate';
-        if (form === 'audio') { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 3000); }
-        const rate = async () => ({ r: await pg.evaluate(() => window.__core.rate()), t: (await pg.locator(form === 'audio' ? '[data-testid=sheet-rate-value]' : '[data-testid=rate]').textContent()).trim() });
+        const RT = 'sheet-rate';
+        if (true) { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 3000); }
+        const rate = async () => ({ r: await pg.evaluate(() => window.__core.rate()), t: (await pg.locator('[data-testid=sheet-rate-value]').textContent()).trim() });
         const r0 = await rate();
         await pg.locator(`[data-testid=${RT}]`).click(); await pg.waitForTimeout(250);
         const r1 = await rate();
@@ -2250,14 +2257,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const r2 = await rate();
         await pg.locator(`[data-testid=${RT}]`).click(); await pg.waitForTimeout(250);
         const r3 = await rate();
-        if (form === 'audio') await sheetClose(pg);
+        await sheetClose(pg);
         c[`${tag} Tempo-Taste schaltet`] = r0.r === 1 && r0.t === '1x' && r1.r === 1.5 && r1.t === '1.5x' && r2.r === 2 && r2.t === '2x' && r3.r === 1 && r3.t === '1x';
         if (!c[`${tag} Tempo-Taste schaltet`]) r.notes[`${tag} Tempo`] = [r0, r1, r2, r3];
         // CC: der Zustand kehrt sich um, und die Anzeige folgt
         // Runde 75: im Audio ist CC die Zeile Captions im Blatt (aria-pressed wie vorher an der Taste)
-        const cc = form === 'audio' ? '[data-testid=sheet-cc]' : '[data-testid=cc]';
-        const ccOpen = async () => { if (form === 'audio') { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-cc]'), undefined, 3000); } };
-        const ccShut = async () => { if (form === 'audio') await sheetClose(pg); };
+        const cc = '[data-testid=sheet-cc]';
+        const ccOpen = async () => { if (true) { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-cc]'), undefined, 3000); } };
+        const ccShut = async () => { await sheetClose(pg); };
         const capShown = () => pg.evaluate((f) => (f === 'audio' ? !!document.querySelector('[data-testid=ph-lyric-next], [data-testid=caption]') : !!document.querySelector('[data-testid=caption] span')), form);
         await ccOpen();
         const cc0 = await pg.locator(cc).getAttribute('aria-pressed');
@@ -2290,7 +2297,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.screenshot({ path: `${out}/${name}-390-audio-excerpt.png` });
         } else {
           // CC nur mit Untertiteln: ein Moment ohne Cues zeigt die Taste nicht (Platz bleibt frei)
-          c[`${tag} CC mit Untertiteln da`] = (await pg.locator(cc).count()) === 1;
+          await ccOpen(); c[`${tag} CC mit Untertiteln da`] = (await pg.locator(cc).count()) === 1; await ccShut();
         }
       }
       c['390 keine Seitenfehler Verhalten'] = o.errors.length === 0;
@@ -2306,8 +2313,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await waitFor(pg, () => window.__core.state() === 1, undefined, 8000);
       const id = await pg.evaluate(() => window.__core.moment().id);
       // Vier gleich breite Tasten, Beschriftung Like, Save, Share, More, keine Taste "Got it"
-      const acts = await pg.evaluate(() => [...document.querySelectorAll('.ph-actions button')].map((b) => ({ id: b.dataset.testid, text: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width * 10) / 10 })));
-      c.aktionen = acts.map((a) => a.text).join(',') === 'Like,Save,Share,More' && new Set(acts.map((a) => a.w)).size === 1 && !(await pg.evaluate(() => /got it/i.test(document.querySelector('.vfeed').textContent.replace(/today \d+ seen, \d+ got it/i, ''))));
+      // Runde 77: im Video-Reiter sind es die fünf Tasten der schwebenden Leiste (Like, Save, Play, Share, More; Beschriftung per aria-label), die vier ohne Play gleich breit
+      const acts = await pg.evaluate(() => [...document.querySelectorAll('[data-testid=ph-bar] button')].map((b) => ({ id: b.dataset.testid, text: b.getAttribute('aria-label'), w: Math.round(b.getBoundingClientRect().width * 10) / 10 })));
+      c.aktionen = acts.map((a) => a.id).join(',') === 'like,save,ctl-play,share,more' && acts.map((a) => a.text).join(',') === 'Like,Save,Pause,Share,More options' && new Set(acts.filter((a) => a.id !== 'ctl-play').map((a) => a.w)).size === 1 && !(await pg.evaluate(() => /got it/i.test(document.querySelector('.vfeed').textContent.replace(/today \d+ seen, \d+ got it/i, ''))));
       c.alteLeisteWeg = (await pg.locator('.vactions').count()) === 0 && (await pg.locator('.vtrack, .vprogress').count()) === 0;
       await E(pg, 'like').click();
       c.likeSchaltet = await waitFor(pg, (i) => window.__core.liked(i), id, 3000) && (await E(pg, 'like').getAttribute('aria-pressed')) === 'true';
@@ -2740,7 +2748,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c['Gerät Text-Reiter: Feed und Leiste bei innerHeight, alle Tasten im Fenster'] = Math.abs(tx.feed.b - tx.ih) <= 0.5 && Math.abs(tx.bar.b - tx.ih) <= 0.5 && tx.short === true && tx.btns.every((x) => x.b <= tx.ih + 0.01);
       await oA.pg.locator('[data-testid=form-switch] button:has-text("Video")').click(); await waitFor(oA.pg, () => window.__core.moment() && window.__core.state() === 1, undefined, 8000); await oA.pg.waitForTimeout(700);
       const vd = await oA.pg.evaluate(MEAS);
-      c['Gerät Video-Reiter: Feed und Leiste bei innerHeight, alle Tasten im Fenster'] = Math.abs(vd.feed.b - vd.ih) <= 0.5 && Math.abs(vd.bar.b - vd.ih) <= 0.5 && vd.short === true && vd.btns.every((x) => x.b <= vd.ih + 0.01);
+      // Runde 77: im Video-Reiter schwebt die Leiste (wie im Audio-Reiter) über der Unterkante: der Feed endet bei innerHeight, die Leiste ganz im Fenster
+      c['Gerät Video-Reiter: Feed bei innerHeight, schwebende Leiste und alle Tasten im Fenster'] = Math.abs(vd.feed.b - vd.ih) <= 0.5 && vd.bar.b <= vd.ih - 0.5 && vd.bar.b >= vd.ih - 40 && vd.short === true && vd.btns.every((x) => x.b <= vd.ih + 0.01);
       // Bildschirmfotos (Runde 50c): ein Fenster von 793 zeigt nichts unter seiner Kante. Darum eine Seite mit Fensterhöhe 852, deren Feed 59 px über dem unteren Rand endet (Stil unten), Bildschirmhöhe 911: dasselbe Layout wie im kurzen Fenster mit Rückfall data-ph-short, darunter der html-Hintergrund als Streifen.
       {
         const oS = await open(type, { ...GER, height: 852, screenH: 911 }, { tab: 'audio', pool: POOL_G, init: () => { const put = () => { const st = document.createElement('style'); st.textContent = '.vfeed[data-phone]{bottom:59px !important}'; document.documentElement.appendChild(st); }; if (document.documentElement) put(); else document.addEventListener('readystatechange', put, { once: true }); } });
@@ -3498,7 +3507,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const pg = o.pg;
         if (qid) await showMoment(pg, idOf(qid));
         const tag = `${size.name} Abruf ${tab}${long ? ' lang' : ''}`;
-        const EDGE = tab === 'audio' ? 24 : 20; // Runde 75: im Audio-Reiter 24 pt wie die Kopfzeile
+        const EDGE = tab === 'text' ? 20 : 24; // Runde 75: im Audio-Reiter 24 pt wie die Kopfzeile, Runde 77: ebenso im Video-Reiter
         await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
         await waitFor(pg, () => !!document.querySelector('[data-testid=recall-card]'), undefined, 4000);
         await pg.waitForTimeout(350);
@@ -3629,7 +3638,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const grab = (pg) => pg.evaluate(() => {
           const q = (s) => document.querySelector(s);
           const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: +b.left.toFixed(1), t: +b.top.toFixed(1), r: +b.right.toFixed(1), b: +b.bottom.toFixed(1) }; };
-          const chip = R(q('.vslot[aria-hidden=false] .ph-chip, .vtext .dc-chip, .ph-chip, .dc-chip, .pa-meta'));
+          const chip = R(q('.vslot[aria-hidden=false] .ph-chip, .vtext .dc-chip, .ph-chip, .dc-chip, .pa-meta, .pv-meta'));
           return { chip, hook: R(q('[data-testid=hook]')), tabs: R(q('.ph-tabs')), card: R(q('[data-testid=ph-lyrics]')) ?? R(q('[data-testid=ph-apply]')), apply: R(q('[data-testid=ph-apply]')), meta: R(q('[data-testid=ph-origin]')), actions: R(q('[data-testid=ph-actions]')) };
         });
         // Video
@@ -3641,9 +3650,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         { const o = await open(type, size, { tab: 'text', pool: POOL_T }); for (const [id, k] of [[63, 'text Takeaway'], [64, 'text Takeaway alt']]) { await showMoment(o.pg, idOf(id)); await o.pg.waitForTimeout(300); rows.push({ k, ...(await grab(o.pg)) }); } await o.browser.close(); }
         r.notes[`${tag} Messwerte`] = rows.map((x) => ({ k: x.k, chipL: x.chip?.l, chipT: x.chip?.t, tabsB: x.tabs?.b, hookL: x.hook?.l, cardL: x.card?.l, applyL: x.apply?.l, metaL: x.meta?.l }));
         // Runde 75: im Audio-Reiter gilt der Rand 24 (Meta-Zeile, Zeilenfläche), in Video und Text bleibt 20
-        const edge = (x) => (x.k.startsWith('audio') ? 24 : 20);
-        c[`${tag}: Chip links bei 20 in Video und Text, Meta-Zeile im Audio bei 24 (1 px)`] = rows.every((x) => x.chip && Math.abs(x.chip.l - edge(x)) <= 1);
-        c[`${tag}: Hook links bei 20 in Video und Text, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)`] = rows.every((x) => x.hook && (x.k.startsWith('audio') ? x.hook.l >= x.chip.l + 48 && x.hook.l <= x.chip.l + 48 + 16 + 1 : Math.abs(x.hook.l - 20) <= 1));
+        const edge = (x) => (x.k.startsWith('audio') || x.k === 'video' ? 24 : 20);
+        c[`${tag}: Chip links bei 20 im Text, Meta-Zeile in Audio und Video bei 24 (1 px)`] = rows.every((x) => x.chip && Math.abs(x.chip.l - edge(x)) <= 1);
+        c[`${tag}: Hook links bei 20 im Text, bei 24 im Video, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)`] = rows.every((x) => x.hook && (x.k.startsWith('audio') ? x.hook.l >= x.chip.l + 48 && x.hook.l <= x.chip.l + 48 + 16 + 1 : Math.abs(x.hook.l - (x.k === 'video' ? 24 : 20)) <= 1));
         c[`${tag}: Karten links bei 20 (Apply-Karte), Audio-Fläche links bei 24, Herkunftszeile links bei 20`] = rows.every((x) => (!x.card || Math.abs(x.card.l - edge(x)) <= 1) && (!x.meta || Math.abs(x.meta.l - 20) <= 1));
         const noVideo = rows.filter((x) => x.k.startsWith('text')); // Runde 75: Audio hat eine eigene Kopfzeile (Wörter statt Segment), eigene Prüfung unten
         c[`${tag}: Abstand Reiterleiste zu Chip 24 im Text bei jeder Textlänge (1 px)`] = noVideo.every((x) => x.chip && x.tabs && Math.abs((x.chip.t - x.tabs.b) - noVideo[0].chip.t + noVideo[0].tabs.b) <= 1 && Math.abs((x.chip.t - x.tabs.b) - 24) <= 4);
@@ -3712,11 +3721,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const S = await stat();
         const kk = `${size.name} Status ${form}`;
         // Runde 63: 'symbol' ist das Kopfhörer-Symbol selbst (der Behälter füllt die ganze Karte samt Innenabstand und überdeckt die Statuszeile nur als leere Fläche). Runde 58: im Audio-Reiter liegt die Statuszeile ohne Platzverbrauch im unteren Innenabstand der Karte (unter der Zeilenfläche). Verglichen werden dort Texte, Tasten, Symbol, Quadrat und Zeilenfläche, nicht die Behälter von Inhalt, Karte und Aktionsreihe.
-        const skip = form === 'audio' ? new Set(['audio', 'aktionen', 'karte']) : new Set();
+        const skip = form === 'audio' ? new Set(['audio', 'aktionen', 'karte']) : form === 'video' ? new Set(['video', 'aktionen']) : new Set();
         r.notes[kk] = { st: S.st, kind: S.kind, content: S.content, before };
         c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= S.lh - 0.5 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
         c[`${kk}: schneidet kein Rechteck von Chip, Kanal, Überschrift, Inhalt, Karte, Aktionsreihe, Leiste, Kopf`] = !!S.st && Object.entries(S.others).every(([n, rr]) => skip.has(n) || !hitR(S.st, rr)) && S.kids.every((rr) => !hitR(S.st, rr));
-        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5);
+        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'video' ? S.others.leiste.t - S.st.b >= 1 && S.others.hook.b <= S.st.t + 0.5 : form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5);
         // Meldung ohne Rest: Text wird bei sehr langer Meldung einzeilig mit Auslassung (Sync-Fehler und jede andere Art)
         await pg2.evaluate(() => { const sp = document.querySelector('.status > span'); sp.textContent = 'Sync failed, will retry, the server did not answer in time and the next attempt starts in a minute or so'; });
         const L = await stat();
