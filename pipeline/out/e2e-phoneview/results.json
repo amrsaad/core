@@ -1,9 +1,167 @@
 {
- "at": "2026-12-11T04:49:17.412Z",
+ "at": "2026-12-11T16:23:08.160Z",
  "runs": [
   {
    "browser": "chromium",
    "checks": {
+    "R77 390x844 body Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
+    "R77 390x844 body Meta-Zeile nennt den Bereich": true,
+    "R77 390x844 body Titel kurz: Stufe 0, 32/36 px": true,
+    "R77 390x844 body Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 body Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 body Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 body Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 body keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 body Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 beat Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
+    "R77 390x844 beat Meta-Zeile nennt den Bereich": true,
+    "R77 390x844 beat Titel kurz: Stufe 0, 32/36 px": true,
+    "R77 390x844 beat Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 beat Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 beat Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 beat Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 beat keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 beat Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 brain Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
+    "R77 390x844 brain Meta-Zeile nennt den Bereich": true,
+    "R77 390x844 brain Titel kurz: Stufe 0, 32/36 px": true,
+    "R77 390x844 brain Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 brain Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 brain Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 brain Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 brain keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 brain Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 Untertitel Untertitel erscheinen im Block unter dem Titel": true,
+    "R77 390x844 Untertitel Weltschrift (Space Grotesk) und Weltfarbe (Tinte der Farbwelt, hell auf dunkel)": true,
+    "R77 390x844 Untertitel Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 Untertitel Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 Untertitel Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 Untertitel Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 Untertitel Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 Untertitel Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 langer Titel kleinere Stufe oder Klemmung, nie halbe Zeile (ganze Zeilen), Titel im Block": true,
+    "R77 390x844 langer Titel Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 langer Titel Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 langer Titel Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 langer Titel Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 langer Titel Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 langer Titel Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 arabisch Titel rechtsläufig, rechtsbündig, Schrift Noto Sans Arabic": true,
+    "R77 390x844 arabisch ganze Zeilen": true,
+    "R77 390x844 arabisch Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 arabisch Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 arabisch Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 arabisch Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 arabisch Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 arabisch Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 langer arabischer Titel Titel rechtsläufig, rechtsbündig, Schrift Noto Sans Arabic": true,
+    "R77 390x844 langer arabischer Titel ganze Zeilen": true,
+    "R77 390x844 langer arabischer Titel Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 390x844 langer arabischer Titel Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 390x844 langer arabischer Titel Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 390x844 langer arabischer Titel Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 390x844 langer arabischer Titel Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 390x844 langer arabischer Titel Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 390x844 Blatt Mehr enthält Tempo, Untertitel, Notiz (Feld) und Quelle (Chip), Blatt im Fenster": true,
+    "R77 390x844 Blatt Mehr scrollt: Notizfeld und Quelle-Chip lassen sich in den sichtbaren Bereich des Blatts bringen": true,
+    "R77 390x844 Blatt Mehr Tempo ändert Wert und Zustand (1.5x)": true,
+    "R77 390x844 Blatt Mehr Tempo läuft zurück auf 1x": true,
+    "R77 390x844 Blatt Mehr Untertitel schalten um": true,
+    "R77 390x844 Blatt Mehr Untertitel im Bild folgen dem Schalter": true,
+    "R77 390x844 Blatt Mehr Like in der Leiste schaltet um": true,
+    "R77 390x844 Blatt Mehr Save in der Leiste schaltet um": true,
+    "R77 390x844 Blatt Mehr Share in der Leiste öffnet das Blatt": true,
+    "R77 390x844 Tempo-Anzeige sichtbar (1.5x), im Fenster, nimmt selbst keine Zeiger an, Beschriftung nennt den Tipp": true,
+    "R77 390x844 Tempo-Anzeige schneidet weder den Kanaltext noch die Quelle-Taste": true,
+    "R77 390x844 Abrufkarte Grund schwarz (#0B0B0D) über den ganzen Bildschirm, theme-color Schwarz": true,
+    "R77 390x844 Abrufkarte Rand links und rechts 24 px": true,
+    "R77 390x844 keine Seitenfehler": true,
+    "R77 390x844 Reiter Video: theme-color ist der Grundton des gezeigten Bereichs (beat), Ausgangswert gemerkt": true,
+    "R77 390x844 Reiter Settings nach Video: theme-color ist der Ausgangswert, Seite nicht in der Farbwelt": true,
+    "R77 390x844 Reiter zurück im Feed: Farbwelt kehrt zurück": true,
+    "R77 390x844 Reiter keine Seitenfehler": true,
+    "R77 390x844 Endseite mit Status: ohne Farbwelt (kein data-area), Statuszeile sichtbar mit Text und Höhe größer 0": true,
+    "R77 390x844 Endseite mit Status: Statuszeile überdeckt keinen Text und keine Taste der Endseite": true,
+    "R77 390x844 Endseite mit Status: Endseite im Test erreicht": true,
+    "R77 375x667 body Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
+    "R77 375x667 body Meta-Zeile nennt den Bereich": true,
+    "R77 375x667 body Titel kurz: Stufe 0, 32/36 px": true,
+    "R77 375x667 body Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 body Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 body Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 body Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 body keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 body Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 beat Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
+    "R77 375x667 beat Meta-Zeile nennt den Bereich": true,
+    "R77 375x667 beat Titel kurz: Stufe 0, 32/36 px": true,
+    "R77 375x667 beat Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 beat Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 beat Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 beat Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 beat keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 beat Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 brain Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
+    "R77 375x667 brain Meta-Zeile nennt den Bereich": true,
+    "R77 375x667 brain Titel kurz: Stufe 0, 32/36 px": true,
+    "R77 375x667 brain Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 brain Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 brain Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 brain Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 brain keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 brain Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 Untertitel Untertitel erscheinen im Block unter dem Titel": true,
+    "R77 375x667 Untertitel Weltschrift (Space Grotesk) und Weltfarbe (Tinte der Farbwelt, hell auf dunkel)": true,
+    "R77 375x667 Untertitel Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 Untertitel Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 Untertitel Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 Untertitel Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 Untertitel Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 Untertitel Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 langer Titel kleinere Stufe oder Klemmung, nie halbe Zeile (ganze Zeilen), Titel im Block": true,
+    "R77 375x667 langer Titel Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 langer Titel Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 langer Titel Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 langer Titel Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 langer Titel Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 langer Titel Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 arabisch Titel rechtsläufig, rechtsbündig, Schrift Noto Sans Arabic": true,
+    "R77 375x667 arabisch ganze Zeilen": true,
+    "R77 375x667 arabisch Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 arabisch Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 arabisch Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 arabisch Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 arabisch Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 arabisch Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 langer arabischer Titel Titel rechtsläufig, rechtsbündig, Schrift Noto Sans Arabic": true,
+    "R77 375x667 langer arabischer Titel ganze Zeilen": true,
+    "R77 375x667 langer arabischer Titel Layout Meta-Zeile \"Bereich · Kanal\" sichtbar und im Fenster, 13/16 px, Gewicht 500": true,
+    "R77 375x667 langer arabischer Titel Layout Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600": true,
+    "R77 375x667 langer arabischer Titel Layout Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen": true,
+    "R77 375x667 langer arabischer Titel Layout Leiste: Breite Bildschirm minus 48, Höhe 68": true,
+    "R77 375x667 langer arabischer Titel Layout keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste": true,
+    "R77 375x667 langer arabischer Titel Layout Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)": true,
+    "R77 375x667 Blatt Mehr enthält Tempo, Untertitel, Notiz (Feld) und Quelle (Chip), Blatt im Fenster": true,
+    "R77 375x667 Blatt Mehr scrollt: Notizfeld und Quelle-Chip lassen sich in den sichtbaren Bereich des Blatts bringen": true,
+    "R77 375x667 Blatt Mehr Tempo ändert Wert und Zustand (1.5x)": true,
+    "R77 375x667 Blatt Mehr Tempo läuft zurück auf 1x": true,
+    "R77 375x667 Blatt Mehr Untertitel schalten um": true,
+    "R77 375x667 Blatt Mehr Untertitel im Bild folgen dem Schalter": true,
+    "R77 375x667 Blatt Mehr Like in der Leiste schaltet um": true,
+    "R77 375x667 Blatt Mehr Save in der Leiste schaltet um": true,
+    "R77 375x667 Blatt Mehr Share in der Leiste öffnet das Blatt": true,
+    "R77 375x667 Tempo-Anzeige sichtbar (1.5x), im Fenster, nimmt selbst keine Zeiger an, Beschriftung nennt den Tipp": true,
+    "R77 375x667 Tempo-Anzeige schneidet weder den Kanaltext noch die Quelle-Taste": true,
+    "R77 375x667 Abrufkarte Grund schwarz (#0B0B0D) über den ganzen Bildschirm, theme-color Schwarz": true,
+    "R77 375x667 Abrufkarte Rand links und rechts 24 px": true,
+    "R77 375x667 keine Seitenfehler": true,
+    "R77 375x667 Reiter Video: theme-color ist der Grundton des gezeigten Bereichs (beat), Ausgangswert gemerkt": true,
+    "R77 375x667 Reiter Settings nach Video: theme-color ist der Ausgangswert, Seite nicht in der Farbwelt": true,
+    "R77 375x667 Reiter zurück im Feed: Farbwelt kehrt zurück": true,
+    "R77 375x667 Reiter keine Seitenfehler": true,
+    "R77 375x667 Endseite mit Status: ohne Farbwelt (kein data-area), Statuszeile sichtbar mit Text und Höhe größer 0": true,
+    "R77 375x667 Endseite mit Status: Statuszeile überdeckt keinen Text und keine Taste der Endseite": true,
+    "R77 375x667 Endseite mit Status: Endseite im Test erreicht": true,
     "76 Wisch: Audio-Reiter steht": true,
     "76 Wisch: Tippfläche \"Tap to play\" innerhalb von 1 s nach dem Moment": true,
     "76 Wisch: Play-Taste zeigt Play": true,
@@ -197,12 +355,11 @@
     "54 D Video: Reiter mindestens 12 px unter der Oberkante": true,
     "54 D Video Leiste im Fenster": true,
     "54 D Video Leiste über der sicheren Unterkante": true,
-    "54 D Video Aktionsreihe direkt über der Leiste": true,
     "54 D Video Kopf unter der Statusleiste": true,
     "54 D Video keine Überschneidung": true,
     "54 D Video alle Tasten mindestens 44 px": true,
     "54 D Video Tasten im Fenster": true,
-    "54 D Video Hook nicht abgeschnitten": true,
+    "54 D Video Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "54 D Video: untere Leiste vollständig im Fenster": true,
     "54 D More-Blatt: Band verdeckt nichts (Zone 0 bis 12 px mit und ohne Band, Delta höchstens 1)": true,
     "54 D More-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
@@ -281,12 +438,11 @@
     "54 A Video: Reiter mindestens 12 px unter der Oberkante": true,
     "54 A Video Leiste im Fenster": true,
     "54 A Video Leiste über der sicheren Unterkante": true,
-    "54 A Video Aktionsreihe direkt über der Leiste": true,
     "54 A Video Kopf unter der Statusleiste": true,
     "54 A Video keine Überschneidung": true,
     "54 A Video alle Tasten mindestens 44 px": true,
     "54 A Video Tasten im Fenster": true,
-    "54 A Video Hook nicht abgeschnitten": true,
+    "54 A Video Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "54 A Video: untere Leiste vollständig im Fenster": true,
     "54 A More-Blatt: Band verdeckt nichts (Zone 0 bis 59 px mit und ohne Band, Delta höchstens 1)": true,
     "54 A More-Blatt: Band steht, volle Breite, ab 0, über 10 px hoch": true,
@@ -705,23 +861,21 @@
     "390x844 Ansicht aktiv": true,
     "390x844 video Leiste im Fenster": true,
     "390x844 video Leiste über der sicheren Unterkante": true,
-    "390x844 video Aktionsreihe direkt über der Leiste": true,
     "390x844 video Kopf unter der Statusleiste": true,
     "390x844 video keine Überschneidung": true,
     "390x844 video alle Tasten mindestens 44 px": true,
     "390x844 video Tasten im Fenster": true,
-    "390x844 video Hook nicht abgeschnitten": true,
+    "390x844 video Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "390x844 video unterer Rand Leistenfarbe": true,
     "390x844 video Kontrast AA": true,
     "390x844 video Player randlos 16:9": true,
     "390x844 video langer Hook Leiste im Fenster": true,
     "390x844 video langer Hook Leiste über der sicheren Unterkante": true,
-    "390x844 video langer Hook Aktionsreihe direkt über der Leiste": true,
     "390x844 video langer Hook Kopf unter der Statusleiste": true,
     "390x844 video langer Hook keine Überschneidung": true,
     "390x844 video langer Hook alle Tasten mindestens 44 px": true,
     "390x844 video langer Hook Tasten im Fenster": true,
-    "390x844 video langer Hook Hook nicht abgeschnitten": true,
+    "390x844 video langer Hook Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "390x844 video langer Hook kleinere Stufe": true,
     "390x844 audio Leiste im Fenster": true,
     "390x844 audio Leiste über der sicheren Unterkante": true,
@@ -784,23 +938,21 @@
     "375x667 Ansicht aktiv": true,
     "375x667 video Leiste im Fenster": true,
     "375x667 video Leiste über der sicheren Unterkante": true,
-    "375x667 video Aktionsreihe direkt über der Leiste": true,
     "375x667 video Kopf unter der Statusleiste": true,
     "375x667 video keine Überschneidung": true,
     "375x667 video alle Tasten mindestens 44 px": true,
     "375x667 video Tasten im Fenster": true,
-    "375x667 video Hook nicht abgeschnitten": true,
+    "375x667 video Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "375x667 video unterer Rand Leistenfarbe": true,
     "375x667 video Kontrast AA": true,
     "375x667 video Player randlos 16:9": true,
     "375x667 video langer Hook Leiste im Fenster": true,
     "375x667 video langer Hook Leiste über der sicheren Unterkante": true,
-    "375x667 video langer Hook Aktionsreihe direkt über der Leiste": true,
     "375x667 video langer Hook Kopf unter der Statusleiste": true,
     "375x667 video langer Hook keine Überschneidung": true,
     "375x667 video langer Hook alle Tasten mindestens 44 px": true,
     "375x667 video langer Hook Tasten im Fenster": true,
-    "375x667 video langer Hook Hook nicht abgeschnitten": true,
+    "375x667 video langer Hook Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "375x667 video langer Hook kleinere Stufe": true,
     "375x667 audio Leiste im Fenster": true,
     "375x667 audio Leiste über der sicheren Unterkante": true,
@@ -857,23 +1009,21 @@
     "430x932 Ansicht aktiv": true,
     "430x932 video Leiste im Fenster": true,
     "430x932 video Leiste über der sicheren Unterkante": true,
-    "430x932 video Aktionsreihe direkt über der Leiste": true,
     "430x932 video Kopf unter der Statusleiste": true,
     "430x932 video keine Überschneidung": true,
     "430x932 video alle Tasten mindestens 44 px": true,
     "430x932 video Tasten im Fenster": true,
-    "430x932 video Hook nicht abgeschnitten": true,
+    "430x932 video Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "430x932 video unterer Rand Leistenfarbe": true,
     "430x932 video Kontrast AA": true,
     "430x932 video Player randlos 16:9": true,
     "430x932 video langer Hook Leiste im Fenster": true,
     "430x932 video langer Hook Leiste über der sicheren Unterkante": true,
-    "430x932 video langer Hook Aktionsreihe direkt über der Leiste": true,
     "430x932 video langer Hook Kopf unter der Statusleiste": true,
     "430x932 video langer Hook keine Überschneidung": true,
     "430x932 video langer Hook alle Tasten mindestens 44 px": true,
     "430x932 video langer Hook Tasten im Fenster": true,
-    "430x932 video langer Hook Hook nicht abgeschnitten": true,
+    "430x932 video langer Hook Titel vollständig oder in ganzen Zeilen und im Inhalt": true,
     "430x932 video langer Hook kleinere Stufe": true,
     "430x932 audio Leiste im Fenster": true,
     "430x932 audio Leiste über der sicheren Unterkante": true,
@@ -935,7 +1085,8 @@
     "430x932 keine Seitenfehler": true,
     "videoStartet": true,
     "390 video Zeitleiste läuft": true,
-    "390 video Zeitleiste springt nicht": true,
+    "390 video Fortschrittsstrich nur Anzeige (keine Zeiger)": true,
+    "390 video erste Berührung der Play-Taste pausiert nie": true,
     "390 video Taste zeigt Pause beim Spielen": true,
     "390 video Pause-Taste pausiert": true,
     "390 video Play-Taste setzt fort": true,
@@ -1116,7 +1267,7 @@
     "Gerät nach resize: neue Zeile, Attribut data-ph-short folgt dem Fenster": true,
     "Gerät Diag höchstens 5 Zeilen je Sitzung": true,
     "Gerät Text-Reiter: Feed und Leiste bei innerHeight, alle Tasten im Fenster": true,
-    "Gerät Video-Reiter: Feed und Leiste bei innerHeight, alle Tasten im Fenster": true,
+    "Gerät Video-Reiter: Feed bei innerHeight, schwebende Leiste und alle Tasten im Fenster": true,
     "Gerät Feed-Höhe folgt top und bottom (height auto statt 100dvh)": true,
     "Gerät Text und Video: html-Hintergrund gleich der Farbe der Leiste": true,
     "Gerät 51d kurzes Fenster Audio: html gleich Farbwelt (Runde 75)": true,
@@ -1481,7 +1632,7 @@
     "52 C 375x667 recall: keine Seitenfehler": true,
     "375x667 Abruf video: vor der Antwort schließt kein Wisch": true,
     "375x667 Abruf video: Oberkante 24 pt unter der Reiterleiste (1 px)": true,
-    "375x667 Abruf video: linke und rechte Kante 20 pt": true,
+    "375x667 Abruf video: linke und rechte Kante 24 pt": true,
     "375x667 Abruf video: Block innerhalb der Fläche, nichts scrollt": true,
     "375x667 Abruf video: nach der Antwort bleibt die Oberkante, Block innerhalb der Fläche oder scrollbar": true,
     "375x667 Abruf audio: vor der Antwort schließt kein Wisch": true,
@@ -1591,14 +1742,14 @@
     "393x852 Anker: ohne Bild beginnt die aktuelle Zeile am oberen Innenrand (Quadrat sitzt in der Zeile mit Chip und Kanal)": true,
     "393x852 Anker: arabisch gleiche Anordnung (oben, nächste darunter, keine vorige)": true,
     "393x852 Anker: arabisch aktuelle Zeile oben, vorige ausgeblendet, nächste direkt darunter": true,
-    "375x667 Rand: Chip links bei 20 in Video und Text, Meta-Zeile im Audio bei 24 (1 px)": true,
-    "375x667 Rand: Hook links bei 20 in Video und Text, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)": true,
+    "375x667 Rand: Chip links bei 20 im Text, Meta-Zeile in Audio und Video bei 24 (1 px)": true,
+    "375x667 Rand: Hook links bei 20 im Text, bei 24 im Video, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)": true,
     "375x667 Rand: Karten links bei 20 (Apply-Karte), Audio-Fläche links bei 24, Herkunftszeile links bei 20": true,
     "375x667 Rand: Abstand Reiterleiste zu Chip 24 im Text bei jeder Textlänge (1 px)": true,
     "375x667 Rand: Chip-Oberkante im Text überall gleich (1 px)": true,
     "375x667 Rand: Meta-Zeile im Audio bei jeder Titellänge gleich weit unter der Kopfzeile (1 px)": true,
-    "393x852 Rand: Chip links bei 20 in Video und Text, Meta-Zeile im Audio bei 24 (1 px)": true,
-    "393x852 Rand: Hook links bei 20 in Video und Text, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)": true,
+    "393x852 Rand: Chip links bei 20 im Text, Meta-Zeile in Audio und Video bei 24 (1 px)": true,
+    "393x852 Rand: Hook links bei 20 im Text, bei 24 im Video, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)": true,
     "393x852 Rand: Karten links bei 20 (Apply-Karte), Audio-Fläche links bei 24, Herkunftszeile links bei 20": true,
     "393x852 Rand: Abstand Reiterleiste zu Chip 24 im Text bei jeder Textlänge (1 px)": true,
     "393x852 Rand: Chip-Oberkante im Text überall gleich (1 px)": true,
@@ -1703,6 +1854,272 @@
     "aus text Seite auf Papier": true
    },
    "notes": {
+    "R77 390x844 body Messung": {
+     "kick": "Body · Kanal body · Dr. Test 0",
+     "hook": [
+      32,
+      36,
+      "0"
+     ],
+     "theme": "#06342B"
+    },
+    "R77 390x844 beat Messung": {
+     "kick": "Beat · Kanal beat · Dr. Test 1",
+     "hook": [
+      32,
+      36,
+      "0"
+     ],
+     "theme": "#3D1F05"
+    },
+    "R77 390x844 brain Messung": {
+     "kick": "Brain · Kanal brain · Dr. Test 2",
+     "hook": [
+      32,
+      36,
+      "0"
+     ],
+     "theme": "#1B1650"
+    },
+    "R77 390x844 langer Titel Messung": {
+     "hook": [
+      24,
+      "2",
+      true,
+      8
+     ],
+     "hookR": {
+      "l": 24,
+      "t": 366.375,
+      "r": 366,
+      "b": 590.375,
+      "w": 342,
+      "h": 224
+     },
+     "capR": {
+      "l": 24,
+      "t": 602.375,
+      "r": 366,
+      "b": 680.375,
+      "w": 342,
+      "h": 78
+     },
+     "block": {
+      "l": 0,
+      "t": 322.375,
+      "r": 390,
+      "b": 726,
+      "w": 390,
+      "h": 403.625
+     }
+    },
+    "R77 390x844 Blatt Mehr": {
+     "rate": true,
+     "cc": true,
+     "note": true,
+     "source": true,
+     "prev": true,
+     "next": true,
+     "bottom": 844,
+     "H": 844
+    },
+    "R77 390x844 Tempo-Anzeige": {
+     "rr": {
+      "l": 243.0625,
+      "t": 328.375,
+      "r": 287.0625,
+      "b": 372.375,
+      "w": 44,
+      "h": 44
+     },
+     "sp": {
+      "l": 64.234375,
+      "t": 342.375,
+      "r": 196.140625,
+      "b": 358.375,
+      "w": 131.90625,
+      "h": 16
+     },
+     "src": {
+      "l": 333.984375,
+      "t": 328.375,
+      "r": 377.984375,
+      "b": 372.375,
+      "w": 44,
+      "h": 44
+     },
+     "text": "1.5x",
+     "label": "Speed 1.5x, tap to change",
+     "vis": true,
+     "pe": "none",
+     "inside": true,
+     "hitSpeaker": false,
+     "hitSource": false,
+     "W": 390
+    },
+    "R77 390x844 Abrufkarte": {
+     "feed": [
+      11,
+      11,
+      13
+     ],
+     "html": [
+      11,
+      11,
+      13
+     ],
+     "padL": 24,
+     "padR": 24,
+     "optL": 24,
+     "theme": "#0B0B0D"
+    },
+    "R77 390x844 Endseite mit Status": {
+     "area": null,
+     "sr": {
+      "l": 20,
+      "t": 698,
+      "r": 370,
+      "b": 726,
+      "w": 350,
+      "h": 28
+     },
+     "text": "Offline, playing from your device",
+     "hits": 0,
+     "bar": null
+    },
+    "R77 375x667 body Messung": {
+     "kick": "Body · Kanal body · Dr. Test 0",
+     "hook": [
+      32,
+      36,
+      "0"
+     ],
+     "theme": "#06342B"
+    },
+    "R77 375x667 beat Messung": {
+     "kick": "Beat · Kanal beat · Dr. Test 1",
+     "hook": [
+      32,
+      36,
+      "0"
+     ],
+     "theme": "#3D1F05"
+    },
+    "R77 375x667 brain Messung": {
+     "kick": "Brain · Kanal brain · Dr. Test 2",
+     "hook": [
+      32,
+      36,
+      "0"
+     ],
+     "theme": "#1B1650"
+    },
+    "R77 375x667 langer Titel Messung": {
+     "hook": [
+      24,
+      "2",
+      true,
+      4
+     ],
+     "hookR": {
+      "l": 24,
+      "t": 318.9375,
+      "r": 351,
+      "b": 430.9375,
+      "w": 327,
+      "h": 112
+     },
+     "capR": {
+      "l": 24,
+      "t": 442.9375,
+      "r": 351,
+      "b": 546.9375,
+      "w": 327,
+      "h": 104
+     },
+     "block": {
+      "l": 0,
+      "t": 274.9375,
+      "r": 375,
+      "b": 567,
+      "w": 375,
+      "h": 292.0625
+     }
+    },
+    "R77 375x667 Blatt Mehr": {
+     "rate": true,
+     "cc": true,
+     "note": true,
+     "source": true,
+     "prev": true,
+     "next": true,
+     "bottom": 667,
+     "H": 667
+    },
+    "R77 375x667 Tempo-Anzeige": {
+     "rr": {
+      "l": 235.5625,
+      "t": 280.9375,
+      "r": 279.5625,
+      "b": 324.9375,
+      "w": 44,
+      "h": 44
+     },
+     "sp": {
+      "l": 64.234375,
+      "t": 294.9375,
+      "r": 196.140625,
+      "b": 310.9375,
+      "w": 131.90625,
+      "h": 16
+     },
+     "src": {
+      "l": 318.984375,
+      "t": 280.9375,
+      "r": 362.984375,
+      "b": 324.9375,
+      "w": 44,
+      "h": 44
+     },
+     "text": "1.5x",
+     "label": "Speed 1.5x, tap to change",
+     "vis": true,
+     "pe": "none",
+     "inside": true,
+     "hitSpeaker": false,
+     "hitSource": false,
+     "W": 375
+    },
+    "R77 375x667 Abrufkarte": {
+     "feed": [
+      11,
+      11,
+      13
+     ],
+     "html": [
+      11,
+      11,
+      13
+     ],
+     "padL": 24,
+     "padR": 24,
+     "optL": 24,
+     "theme": "#0B0B0D"
+    },
+    "R77 375x667 Endseite mit Status": {
+     "area": null,
+     "sr": {
+      "l": 20,
+      "t": 539,
+      "r": 355,
+      "b": 567,
+      "w": 335,
+      "h": 28
+     },
+     "text": "Offline, playing from your device",
+     "hits": 0,
+     "bar": null
+    },
     "76 Wisch: kein Ton": {
      "st": 2,
      "au": [
@@ -1764,14 +2181,14 @@
       "deck play#1 unlock rs=4 muted=false t=100.0",
       "lock: handlers set (playing)",
       "slot0 test0000040:100 state 1",
-      "start: test0000040:100 first sound 49 ms after tab open (yt api waited 0 ms)",
+      "start: test0000040:100 first sound 76 ms after tab open (yt api waited 0 ms)",
       "slot0 test0000040:100 loud: lufs none, gain 0.0 dB (unchanged: off)",
       "deck play skipped (play): one in flight rs=4 muted=false t=100.0",
       "audio: play in gesture test0000040:100 (tap)",
       "deck play#1 ok",
-      "wait: test0000040:100 259 ms to play",
-      "deck: all unlocked 6/6 after 624 ms",
-      "deck: gesture unlock 6 elements ok=5 rejected=0 timeout=1 after 311 ms",
+      "wait: test0000040:100 237 ms to play",
+      "deck: all unlocked 6/6 after 639 ms",
+      "deck: gesture unlock 6 elements ok=5 rejected=0 timeout=1 after 316 ms",
       "deck: gesture swipe unlocked 6/6",
       "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=750,818 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=0",
       "ui: overlay vfeed opacity=1.00 bg=1.00 after tab feed/audio",
@@ -1780,14 +2197,14 @@
     },
     "76 Rückweg Diag": [
      "ui: tab switch text to audio via swipe",
-     "deck: start ctx via=swipe gestSeen=1 soundOff=0 unlocked=1 lastGesture=swipe actAge=339",
+     "deck: start ctx via=swipe gestSeen=1 soundOff=0 unlocked=1 lastGesture=swipe actAge=352",
      "deck play#2 start rs=4 muted=false t=100.0",
      "deck play#2 ok"
     ],
     "76 Maus-Wisch": [
      "video: preload gate open (first playing), 0 waiting",
      "ui: tab switch video to audio via swipe",
-     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=pointerup actAge=6",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=pointerup actAge=8",
      "deck play#1 start rs=4 muted=false t=100.0",
      "video: preload gate open (first playing), 0 waiting",
      "deck play#1 ok"
@@ -1840,7 +2257,7 @@
     "R75 393x852 Fortschritt": {
      "seek30": true,
      "frac": 0.3125,
-     "fill": 0.31114620938628157,
+     "fill": 0.3125,
      "radius": "2px",
      "trackBg": "color(srgb 0.180392 0.560784 0.454902 / 0.5)",
      "trackOp": "1"
@@ -1927,7 +2344,7 @@
     "R75 375x667 Fortschritt": {
      "seek30": true,
      "frac": 0.3125,
-     "fill": 0.3125,
+     "fill": 0.3136462355212355,
      "radius": "2px",
      "trackBg": "color(srgb 0.180392 0.560784 0.454902 / 0.5)",
      "trackOp": "1"
@@ -2389,7 +2806,7 @@
     "R75 Auflagen 2 393x852 Leiste 50 Prozent beat": {
      "seeked": true,
      "frac": 0.51,
-     "fill": 0.5109995487364621,
+     "fill": 0.5139891696750902,
      "bar": {
       "l": 24,
       "t": 750,
@@ -2571,24 +2988,24 @@
      "cc": "fill"
     },
     "57 A 393x852 lat-bild": {
-     "frames": 142,
-     "iRow": 34,
-     "iGone": 41,
+     "frames": 146,
+     "iRow": 36,
+     "iGone": 39,
      "D": {
       "art": {
-       "n": 142,
+       "n": 146,
        "d": 0
       },
       "hook": {
-       "n": 142,
+       "n": 146,
        "d": 0
       },
       "body": {
-       "n": 142,
+       "n": 146,
        "d": 0
       },
       "card": {
-       "n": 142,
+       "n": 146,
        "d": 0
       }
      },
@@ -2602,24 +3019,24 @@
      ]
     },
     "57 A 393x852 lat-ohne": {
-     "frames": 143,
-     "iRow": 34,
-     "iGone": 38,
+     "frames": 145,
+     "iRow": 35,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 143,
+       "n": 145,
        "d": 0
       },
       "hook": {
-       "n": 143,
+       "n": 145,
        "d": 0
       },
       "body": {
-       "n": 143,
+       "n": 145,
        "d": 0
       },
       "card": {
-       "n": 143,
+       "n": 145,
        "d": 0
       }
      },
@@ -2633,24 +3050,24 @@
      ]
     },
     "57 A 393x852 ar-bild": {
-     "frames": 143,
-     "iRow": 34,
-     "iGone": 41,
+     "frames": 147,
+     "iRow": 36,
+     "iGone": 39,
      "D": {
       "art": {
-       "n": 143,
+       "n": 147,
        "d": 0
       },
       "hook": {
-       "n": 143,
+       "n": 147,
        "d": 0
       },
       "body": {
-       "n": 143,
+       "n": 147,
        "d": 0
       },
       "card": {
-       "n": 143,
+       "n": 147,
        "d": 0
       }
      },
@@ -2664,24 +3081,24 @@
      ]
     },
     "57 A 393x852 ar-ohne": {
-     "frames": 144,
-     "iRow": 35,
-     "iGone": 41,
+     "frames": 146,
+     "iRow": 36,
+     "iGone": 38,
      "D": {
       "art": {
-       "n": 144,
+       "n": 146,
        "d": 0
       },
       "hook": {
-       "n": 144,
+       "n": 146,
        "d": 0
       },
       "body": {
-       "n": 144,
+       "n": 146,
        "d": 0
       },
       "card": {
-       "n": 144,
+       "n": 146,
        "d": 0
       }
      },
@@ -2695,24 +3112,24 @@
      ]
     },
     "57 C 375x667 lat-bild": {
-     "frames": 140,
-     "iRow": 34,
-     "iGone": 41,
+     "frames": 143,
+     "iRow": 35,
+     "iGone": 39,
      "D": {
       "art": {
-       "n": 140,
+       "n": 143,
        "d": 0
       },
       "hook": {
-       "n": 140,
+       "n": 143,
        "d": 0
       },
       "body": {
-       "n": 140,
+       "n": 143,
        "d": 0
       },
       "card": {
-       "n": 140,
+       "n": 143,
        "d": 0
       }
      },
@@ -2726,24 +3143,24 @@
      ]
     },
     "57 C 375x667 lat-ohne": {
-     "frames": 142,
+     "frames": 143,
      "iRow": 35,
-     "iGone": 41,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 142,
+       "n": 143,
        "d": 0
       },
       "hook": {
-       "n": 142,
+       "n": 143,
        "d": 0
       },
       "body": {
-       "n": 142,
+       "n": 143,
        "d": 0
       },
       "card": {
-       "n": 142,
+       "n": 143,
        "d": 0
       }
      },
@@ -2757,24 +3174,24 @@
      ]
     },
     "57 C 375x667 ar-bild": {
-     "frames": 141,
-     "iRow": 34,
-     "iGone": 41,
+     "frames": 145,
+     "iRow": 35,
+     "iGone": 39,
      "D": {
       "art": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 145,
        "d": 0
       }
      },
@@ -2788,24 +3205,24 @@
      ]
     },
     "57 C 375x667 ar-ohne": {
-     "frames": 142,
-     "iRow": 35,
-     "iGone": 41,
+     "frames": 144,
+     "iRow": 34,
+     "iGone": 39,
      "D": {
       "art": {
-       "n": 142,
+       "n": 144,
        "d": 0
       },
       "hook": {
-       "n": 142,
+       "n": 144,
        "d": 0
       },
       "body": {
-       "n": 142,
+       "n": 144,
        "d": 0
       },
       "card": {
-       "n": 142,
+       "n": 144,
        "d": 0
       }
      },
@@ -2937,11 +3354,11 @@
      ],
      [
       "C 375x667 light More-Blatt",
-      1
+      0
      ],
      [
       "C 375x667 light Share-Blatt",
-      1
+      0
      ],
      [
       "C 375x667 light Untertitel-Blatt (Kontext, ohne Abdunklung)",
@@ -3089,11 +3506,11 @@
      ],
      [
       "C 375x667 dark More-Blatt",
-      1
+      0
      ],
      [
       "C 375x667 dark Share-Blatt",
-      1
+      0
      ],
      [
       "C 375x667 dark Untertitel-Blatt (Kontext, ohne Abdunklung)",
@@ -3227,7 +3644,7 @@
       "x": 0,
       "y": 322.375,
       "width": 390,
-      "height": 306.625
+      "height": 403.625
      }
     },
     "390 video Wischen im Player": {
@@ -3253,11 +3670,11 @@
     },
     "lyric": {
      "cur": "Dritte Zeile mit einem Satz, der ebenfalls umbricht.",
-     "curTop": 245.01551818847656,
+     "curTop": 238.7527313232422,
      "curFont": 36,
      "prevFont": 36,
      "nextFont": 36,
-     "curColor": "rgb(116, 107, 203)",
+     "curColor": "rgb(130, 122, 209)",
      "prevColor": "rgb(111, 102, 201)"
     },
     "390 audio ohne Untertitel Auszug": {
@@ -8301,9 +8718,9 @@
     "Gerät 51d Farben": {
      "audio": {
       "short": true,
-      "html": "rgb(27, 22, 80)",
-      "body": "rgb(27, 22, 80)",
-      "bar": "rgb(27, 22, 80)",
+      "html": "rgb(29, 23, 75)",
+      "body": "rgb(29, 23, 75)",
+      "bar": "rgb(29, 23, 75)",
       "recall": null,
       "end": null,
       "feedSurface": "rgb(20, 23, 29)"
@@ -8331,8 +8748,8 @@
      "z": {
       "head": 156,
       "tabs": 112,
-      "hookT": 429.0625,
-      "hookB": 510.0625,
+      "hookT": 421.0625,
+      "hookB": 565.0625,
       "tvT": null,
       "clear": "53px",
       "top": "calc(calc(59px + 53px) + 44px)",
@@ -8341,8 +8758,8 @@
      "k": {
       "head": 183,
       "tabs": 139,
-      "hookT": 456.0625,
-      "hookB": 504.0625,
+      "hookT": 448.0625,
+      "hookB": 592.0625,
       "tvT": null,
       "clear": "80px",
       "top": "calc(calc(59px + 80px) + 44px)",
@@ -8441,7 +8858,7 @@
     },
     "390x844 Titelbild-Platz Einblendung nach atLine": {
      "sameImg": true,
-     "opAfterLine": 0.999909,
+     "opAfterLine": 0.999908,
      "settled": true
     },
     "390x844 Titelbild-Platz nach dem Laden": {
@@ -8458,7 +8875,7 @@
       "vis": true
      },
      "img": {
-      "op": 0.999909,
+      "op": 1,
       "nw": 96
      },
      "cur": {
@@ -8488,7 +8905,7 @@
      },
      "d": [
       "cover: test0000068:100 late 600ms",
-      "cover: test0000068:100 arrived 4277ms"
+      "cover: test0000068:100 arrived 4305ms"
      ]
     },
     "390x844 Titelbild-Platz kaputt": {
@@ -8651,7 +9068,7 @@
     },
     "393x905 Titelbild-Platz Einblendung nach atLine": {
      "sameImg": true,
-     "opAfterLine": 0.999909,
+     "opAfterLine": 0.999908,
      "settled": true
     },
     "393x905 Titelbild-Platz nach dem Laden": {
@@ -8668,7 +9085,7 @@
       "vis": true
      },
      "img": {
-      "op": 0.999909,
+      "op": 0.999908,
       "nw": 96
      },
      "cur": {
@@ -8698,7 +9115,7 @@
      },
      "d": [
       "cover: test0000068:100 late 600ms",
-      "cover: test0000068:100 arrived 4278ms"
+      "cover: test0000068:100 arrived 4308ms"
      ]
     },
     "393x905 Titelbild-Platz kaputt": {
@@ -9346,7 +9763,7 @@
      "hangendeTransformUebergaenge": 0
     },
     "393x852 Verlauf Zeilenwechsel 4x": {
-     "frames": 331,
+     "frames": 332,
      "maxDt": 16.800000000000182,
      "changes": [
       {
@@ -9417,7 +9834,7 @@
        "cue": 10,
        "frames": 18,
        "durMs": 300,
-       "animsSeen": 18,
+       "animsSeen": 19,
        "fromTop": 380,
        "toTop": 244
       },
@@ -9444,7 +9861,7 @@
       "f": 0,
       "fz": 133.40000000000146,
       "m": 110,
-      "fz05": 116.79999999999927,
+      "fz05": 116.79999999999995,
       "curHs": [
        40,
        120,
@@ -9482,7 +9899,7 @@
        },
        {
         "n": 4,
-        "gap": 122.23333333333358
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
@@ -9499,7 +9916,7 @@
         22
        ],
        "sinceChangeMs": 83,
-       "frame": 41
+       "frame": 34
       },
       "bl": 0,
       "ol": 0,
@@ -9507,32 +9924,32 @@
       "vw": {
        "step": 47.98,
        "dtMs": 16.6,
-       "frame": 991
+       "frame": 983
       },
       "dw": {
        "step": 47.98,
        "dtMs": 16.6,
-       "frame": 991,
+       "frame": 983,
        "y0": -4002.66,
        "y1": -4050.64
       },
       "k": "11",
       "kfill": 0,
-      "frames": 1107
+      "frames": 1098
      },
      "393x852 lateinisch mit Titelbild": {
       "changes": 25,
-      "v": 2.4616766467064872,
+      "v": 2.8578313253011456,
       "a": 0.0009765625,
-      "b": 0.00048828125,
+      "b": 0.000244140625,
       "c": 0,
-      "d": 41.11000000000013,
-      "dRaw": 41.11000000000013,
+      "d": 47.440000000000055,
+      "dRaw": 47.440000000000055,
       "e": 1,
       "f": 0,
       "fz": 133.40000000000146,
       "m": 110,
-      "fz05": 116.70000000000073,
+      "fz05": 116.80000000000109,
       "curHs": [
        40,
        120,
@@ -9566,43 +9983,43 @@
       "cl": [
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
         "gap": 77.76666666666642
        }
       ],
-      "minGap": 15.99951171875,
+      "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0005,
-       "gap": 15.9995,
+       "dev": 0.0002,
+       "gap": 16.0002,
        "pair": [
-        22,
-        23
+        21,
+        22
        ],
-       "sinceChangeMs": 100,
-       "frame": 138
+       "sinceChangeMs": 67,
+       "frame": 27
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 41.11,
-       "dtMs": 16.7,
-       "frame": 864
+       "step": 47.44,
+       "dtMs": 16.6,
+       "frame": 872
       },
       "dw": {
-       "step": 41.11,
-       "dtMs": 16.7,
-       "frame": 864,
-       "y0": -3013.4,
-       "y1": -3054.51
+       "step": 47.44,
+       "dtMs": 16.6,
+       "frame": 872,
+       "y0": -3222.95,
+       "y1": -3270.39
       },
       "k": "11",
       "kfill": 0,
@@ -9610,15 +10027,15 @@
      },
      "393x852 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.4580838323355008,
+      "v": 2.422754491017861,
       "a": 0.0009765625,
       "b": 0.00048828125,
       "c": 0,
-      "d": 41.05000000000018,
-      "dRaw": 41.05000000000018,
+      "d": 40.460000000000036,
+      "dRaw": 40.460000000000036,
       "e": 1,
       "f": 0,
-      "fz": 133.39999999999964,
+      "fz": 133.4000000000001,
       "m": 52,
       "fz05": 116.80000000000018,
       "curHs": [
@@ -9654,61 +10071,61 @@
       "cl": [
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.23333333333296
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
-        "gap": 83.30000000000048
+        "gap": 77.79999999999927
        }
       ],
       "minGap": 15.99951171875,
       "overlap": 0,
       "bw": {
        "dev": 0.0005,
-       "gap": 15.9995,
+       "gap": 16.0005,
        "pair": [
-        16,
-        17
+        17,
+        18
        ],
-       "sinceChangeMs": 150,
-       "frame": 33
+       "sinceChangeMs": 283,
+       "frame": 94
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 41.05,
+       "step": 40.46,
        "dtMs": 16.7,
-       "frame": 759
+       "frame": 856
       },
       "dw": {
-       "step": 41.05,
+       "step": 40.46,
        "dtMs": 16.7,
-       "frame": 759,
-       "y0": -3403.71,
-       "y1": -3444.76
+       "frame": 856,
+       "y0": -4015.27,
+       "y1": -4055.73
       },
       "k": "7",
       "kfill": 2,
-      "frames": 1096
+      "frames": 1097
      },
      "393x852 arabisch mit Titelbild": {
       "changes": 25,
-      "v": 2.422891566265288,
+      "v": 2.4227544910178334,
       "a": 0.0009765625,
       "b": 0.00048828125,
       "c": 0,
-      "d": 40.220000000000255,
-      "dRaw": 40.220000000000255,
+      "d": 40.45999999999958,
+      "dRaw": 40.45999999999958,
       "e": 1,
       "f": 0,
-      "fz": 133.4000000000001,
+      "fz": 133.40000000000055,
       "m": 52,
-      "fz05": 116.70000000000073,
+      "fz05": 116.80000000000018,
       "curHs": [
        124,
        186,
@@ -9742,15 +10159,15 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.23333333333296
        },
        {
         "n": 4,
-        "gap": 77.76666666666763
+        "gap": 77.80000000000048
        }
       ],
       "minGap": 15.999755859375,
@@ -9762,39 +10179,39 @@
         17,
         18
        ],
-       "sinceChangeMs": 17,
-       "frame": 132
+       "sinceChangeMs": 267,
+       "frame": 92
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 40.22,
-       "dtMs": 16.6,
-       "frame": 856
+       "step": 40.46,
+       "dtMs": 16.7,
+       "frame": 855
       },
       "dw": {
-       "step": 40.22,
-       "dtMs": 16.6,
-       "frame": 856,
-       "y0": -4015.47,
-       "y1": -4055.69
+       "step": 40.46,
+       "dtMs": 16.7,
+       "frame": 855,
+       "y0": -4015.26,
+       "y1": -4055.72
       },
       "k": "7",
       "kfill": 2,
-      "frames": 1094
+      "frames": 1093
      },
      "393x793 lateinisch mit Titelbild": {
       "changes": 25,
-      "v": 2.4616766467067555,
+      "v": 2.4975903614460044,
       "a": 0.0009765625,
-      "b": 0.000244140625,
+      "b": 0.00048828125,
       "c": 0,
-      "d": 41.11000000000013,
-      "dRaw": 41.11000000000013,
+      "d": 41.460000000000036,
+      "dRaw": 41.460000000000036,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000055,
+      "fz": 133.39999999999964,
       "m": 69,
       "fz05": 116.70000000000073,
       "curHs": [
@@ -9830,11 +10247,11 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
@@ -9844,29 +10261,29 @@
       "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 16.0002,
+       "dev": 0.0005,
+       "gap": 16.0005,
        "pair": [
-        21,
-        22
+        22,
+        23
        ],
-       "sinceChangeMs": 67,
-       "frame": 28
+       "sinceChangeMs": 100,
+       "frame": 137
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 41.11,
-       "dtMs": 16.7,
+       "step": 41.46,
+       "dtMs": 16.6,
        "frame": 864
       },
       "dw": {
-       "step": 41.11,
-       "dtMs": 16.7,
+       "step": 41.46,
+       "dtMs": 16.6,
        "frame": 864,
-       "y0": -3013.39,
-       "y1": -3054.5
+       "y0": -3054.67,
+       "y1": -3096.13
       },
       "k": "10",
       "kfill": 0,
@@ -9874,17 +10291,17 @@
      },
      "375x667 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.891566265060205,
+      "v": 2.367065868263382,
       "a": 0.0009765625,
-      "b": 0.00048828125,
+      "b": 0.000244140625,
       "c": 0,
-      "d": 31.40000000000009,
-      "dRaw": 31.40000000000009,
+      "d": 39.5300000000002,
+      "dRaw": 39.5300000000002,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000146,
+      "fz": 133.40000000000055,
       "m": 35,
-      "fz05": 116.80000000000109,
+      "fz05": 116.80000000000018,
       "curHs": [
        40,
        120,
@@ -9918,61 +10335,61 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.23333333333296
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 77.76666666666763
        }
       ],
       "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0005,
-       "gap": 16.0005,
+       "dev": 0.0002,
+       "gap": 15.9998,
        "pair": [
         22,
         23
        ],
-       "sinceChangeMs": 100,
-       "frame": 143
+       "sinceChangeMs": 117,
+       "frame": 199
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 31.4,
-       "dtMs": 16.6,
-       "frame": 862
+       "step": 39.53,
+       "dtMs": 16.7,
+       "frame": 871
       },
       "dw": {
-       "step": 31.4,
-       "dtMs": 16.6,
-       "frame": 862,
-       "y0": -2883.37,
-       "y1": -2914.77
+       "step": 39.53,
+       "dtMs": 16.7,
+       "frame": 871,
+       "y0": -3027.58,
+       "y1": -3067.11
       },
       "k": "9",
       "kfill": 2,
-      "frames": 1101
+      "frames": 1102
      },
      "375x667 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.4580838323355008,
-      "a": 0.000732421875,
-      "b": 0.000244140625,
+      "v": 2.361676646706487,
+      "a": 0.0009765625,
+      "b": 0.00048828125,
       "c": 0,
-      "d": 41.05000000000018,
-      "dRaw": 41.05000000000018,
+      "d": 39.440000000000055,
+      "dRaw": 39.440000000000055,
       "e": 1,
       "f": 0,
       "fz": 133.4000000000001,
       "m": 39,
-      "fz05": 116.79999999999927,
+      "fz05": 116.70000000000073,
       "curHs": [
        124,
        186,
@@ -10006,47 +10423,47 @@
       "cl": [
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.19999999999952
        },
        {
         "n": 4,
-        "gap": 83.33333333333333
+        "gap": 77.76666666666642
        }
       ],
-      "minGap": 15.9998779296875,
+      "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 16.0002,
+       "dev": 0.0005,
+       "gap": 16.0005,
        "pair": [
-        16,
-        17
+        17,
+        18
        ],
-       "sinceChangeMs": 100,
-       "frame": 30
+       "sinceChangeMs": 183,
+       "frame": 34
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 41.05,
+       "step": 39.44,
        "dtMs": 16.7,
        "frame": 759
       },
       "dw": {
-       "step": 41.05,
+       "step": 39.44,
        "dtMs": 16.7,
        "frame": 759,
-       "y0": -3279.68,
-       "y1": -3320.73
+       "y0": -3292.46,
+       "y1": -3331.9
       },
       "k": "6",
       "kfill": 2,
-      "frames": 1095
+      "frames": 1097
      }
     },
     "51e Sprung": {
@@ -10117,20 +10534,20 @@
       "top": 88,
       "expect": 88,
       "lefts": [
-       20,
-       20,
-       20,
-       20,
-       20,
-       20
+       24,
+       24,
+       24,
+       24,
+       24,
+       24
       ],
       "rights": [
-       20,
-       20,
-       20,
-       20,
-       20,
-       20
+       24,
+       24,
+       24,
+       24,
+       24,
+       24
       ],
       "bottom": 528,
       "room": 603,
@@ -10144,20 +10561,20 @@
       "top": 88,
       "expect": 88,
       "lefts": [
-       20,
-       20,
-       20,
-       20,
-       20,
-       20
+       24,
+       24,
+       24,
+       24,
+       24,
+       24
       ],
       "rights": [
-       20,
-       20,
-       20,
-       20,
-       20,
-       20
+       24,
+       24,
+       24,
+       24,
+       24,
+       24
       ],
       "bottom": 571,
       "room": 603,
@@ -10853,10 +11270,10 @@
     "375x667 Rand Messwerte": [
      {
       "k": "video",
-      "chipL": 20,
+      "chipL": 24,
       "chipT": 290.9,
       "tabsB": 64,
-      "hookL": 20
+      "hookL": 24
      },
      {
       "k": "audio",
@@ -10926,10 +11343,10 @@
     "393x852 Rand Messwerte": [
      {
       "k": "video",
-      "chipL": 20,
+      "chipL": 24,
       "chipT": 393.1,
       "tabsB": 156,
-      "hookL": 20
+      "hookL": 24
      },
      {
       "k": "audio",
@@ -11194,24 +11611,24 @@
     },
     "390x844 Status video": {
      "st": {
-      "l": 20,
-      "t": 601,
-      "r": 370,
-      "b": 629,
-      "w": 350,
-      "h": 28
+      "l": 24,
+      "t": 706,
+      "r": 366,
+      "b": 724,
+      "w": 342,
+      "h": 18
      },
      "kind": "offline",
      "content": {
       "l": 0,
       "t": 322.375,
       "r": 390,
-      "b": 601,
+      "b": 726,
       "w": 390,
-      "h": 278.625
+      "h": 403.625
      },
      "before": {
-      "b": 601
+      "b": 726
      }
     },
     "393x852 Takeaway mit Zitat": {
@@ -11412,24 +11829,24 @@
     },
     "393x852 Status video": {
      "st": {
-      "l": 20,
-      "t": 609,
-      "r": 373,
-      "b": 637,
-      "w": 353,
-      "h": 28
+      "l": 24,
+      "t": 714,
+      "r": 369,
+      "b": 732,
+      "w": 345,
+      "h": 18
      },
      "kind": "offline",
      "content": {
       "l": 0,
       "t": 324.0625,
       "r": 393,
-      "b": 609,
+      "b": 734,
       "w": 393,
-      "h": 284.9375
+      "h": 409.9375
      },
      "before": {
-      "b": 609
+      "b": 734
      }
     },
     "Titelbild Abrufe": {
@@ -11451,9 +11868,9 @@
      "load: test0000045 pool ls=- fb=- md=0 cp=- sk=- total=0 conc=2 result=ready",
      "deck: pool ready test0000045 after 0 ms host=stream.test",
      "pool 4/5 ready",
-     "cover: pre test0000043:100 error",
      "ui: overlay vfeed opacity=1.00 bg=1.00 after tab feed/audio",
      "ui: overlay vaudio opacity=1.00 bg=1.00 after tab feed/audio",
+     "cover: pre test0000043:100 error",
      "deck: gesture pointerup unlocked 6/6",
      "vp: iw=390 ih=844 vvh=844 ch=844 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=742,810 feed=0,844 dh=844 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=0"
     ],
