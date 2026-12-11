@@ -221,7 +221,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.firstPlaying = await waitFor(page, () => window.__core.state() === 1);
     // Kurzer Hook: Normalgröße, nicht gekürzt, keine drei Punkte
     const h0 = await page.evaluate(() => { const e = document.querySelector('[data-testid=hook]'); return { step: e.dataset.step, clipped: e.scrollHeight > e.clientHeight + 1, ellipsis: getComputedStyle(e).textOverflow === 'ellipsis', clamp: getComputedStyle(e).webkitLineClamp, size: parseFloat(getComputedStyle(e).fontSize), text: e.textContent, phone: !!document.querySelector('.vfeed[data-phone]') }; });
-    c.hookShortNormal = h0.step === '0' && !h0.clipped && h0.size === (h0.phone ? 24 : 22) && (h0.clamp === 'none' || h0.clamp === '' || h0.clamp === undefined);
+    c.hookShortNormal = h0.step === '0' && !h0.clipped && h0.size === (h0.phone ? 32 : 22) && (h0.clamp === 'none' || h0.clamp === '' || h0.clamp === undefined);
     const capState = () => page.evaluate(() => {
       const m = window.__core.moment();
       const el = document.querySelector('[data-testid=caption] span');
@@ -520,13 +520,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.saveFills = await page.evaluate((id) => window.__core.saved(id) && document.querySelector('[data-testid=save]').getAttribute('aria-pressed') === 'true', op.id);
     // Spalte: fünf Knöpfe (Brief 16: More öffnet das Blatt, der Wisch nach links gehört dem Reiterwechsel), Ziele mindestens 48 pt, Abstände, Beschriftung.
     // Issue 51: Abstand --s-2 (8 px) statt 16, damit die fünf Knöpfe nicht bis unter die Videokarte reichen
-    const col = await page.evaluate(() => [...document.querySelectorAll('.vactions button, .ph-actions button')].map((b) => { const r = b.getBoundingClientRect(); return { id: b.dataset.testid, w: r.width, h: r.height, top: r.top, bottom: r.bottom, text: b.textContent, primary: b.dataset.primary }; }));
-    // Runde 45: Handy-Ansicht: Aktionsreihe mit vier Tasten (Source ist dort ein kleines Symbol am Kopf), alle mindestens 44 pt
+    const col = await page.evaluate(() => [...document.querySelectorAll('.vactions button, .ph-actions button, .pb-bar button')].filter((b) => b.dataset.testid !== 'ctl-play').map((b) => { const r = b.getBoundingClientRect(); return { id: b.dataset.testid, w: r.width, h: r.height, top: r.top, bottom: r.bottom, text: b.closest('.pb-bar') ? b.getAttribute('aria-label') : b.textContent, primary: b.dataset.primary }; }));
+    // Runde 45: Handy-Ansicht: Aktionsreihe mit vier Tasten (Source ist dort ein kleines Symbol am Kopf), alle mindestens 44 pt. Runde 77: im Video-Reiter schwebt die Leiste (Like, Save, Play, Share, More; Beschriftung per aria-label), Titelgröße 32/28/24
     const phoneRow = await page.evaluate(() => !!document.querySelector('.vfeed[data-phone]'));
     c.columnOrder = col.map((x) => x.id).join() === (phoneRow ? 'like,save,share,more' : 'like,save,share,source,more');
     c.columnTargets48 = col.every((x) => x.w >= (phoneRow ? 44 : 48) && x.h >= (phoneRow ? 44 : 48));
     c.columnSpacing = phoneRow ? true : col.slice(1).every((x, i) => x.top - col[i].bottom >= 8);
-    c.columnLabels = col.map((x) => x.text).join('|') === (phoneRow ? 'Like|Save|Share|More' : 'Like|Save|Share|Source|More');
+    c.columnLabels = col.map((x) => x.text).join('|') === (phoneRow ? 'Like|Save|Share|More options' : 'Like|Save|Share|Source|More');
     // Entscheidung 54: jeder Knopf der Leiste ist ein Pflicht-Tippziel (data-primary). Die Daumenzone selbst prüft das Layout-Gate bei 390x844 und 430x932,
     // hier ist das Fenster nur 659 px hoch (Safari-Profil mit Leiste)
     c.columnPrimary = col.every((x) => x.primary === 'true');
@@ -653,7 +653,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const notesBefore = (await notes()).length;
       c.askButtonAboveChips = okAsk && (await page.evaluate(() => {
         const b = document.querySelector('[data-testid=note-ask]');
-        const chips = document.querySelector('.note-chips');
+        const chips = document.querySelector('.note-chips:not(.note-playback)');
         return !!b && !!chips && b.textContent.trim() === 'Ask' && !!(b.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING) && b.getBoundingClientRect().bottom <= chips.getBoundingClientRect().top + 1;
       }));
       const wBefore = await page.evaluate(() => JSON.stringify(window.__core.weights()));
@@ -1223,7 +1223,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     r.capLogs = capLogs;
     // Runde 45: die Handy-Ansicht hat bis zu zwei Stufen (Video 24, 21, 18 px), der lange Hook ist dort kleiner, nie gekürzt
     const phoneHook = await p7.evaluate(() => !!document.querySelector('.vfeed[data-phone]'));
-    c.hookLongSmallerNeverCut = capLogs.every((x) => (phoneHook ? (x.hk.step === '1' || x.hk.step === '2') && x.hk.size < 24 : x.hk.step === '1' && x.hk.size === 17) && !x.hk.clipped && x.hk.full);
+    c.hookLongSmallerNeverCut = capLogs.every((x) => (phoneHook ? (x.hk.step === '1' || x.hk.step === '2') && x.hk.size < 32 : x.hk.step === '1' && x.hk.size === 17) && !x.hk.clipped && x.hk.full);
     c.captionOpensWithContent = capLogs.every((x) => x.open && x.hook && x.exLen > 50 && x.speaker && x.ep && x.at);
     // Brief 06, Block 7: unter der Meta-Zeile stehen jetzt Ask und Later (Later ist ein grauer Platzhalter, Entscheidung 49)
     c.captionOrder = capLogs.every((x) => x.order.filter((t) => t !== 'caption-context').join() === 'DIV,caption-hook,caption-excerpt,caption-meta,caption-ask,caption-later');
