@@ -47,7 +47,7 @@ describe('Runde 75: Farbwelt', () => {
     });
   }
   it('die Seite hinter dem Feed (html, body, #root) trägt die Grundfarbe, auch hinter der Abrufkarte', () => {
-    expect(css).toMatch(/html:has\(\.vfeed\[data-phone\]\[data-form='audio'\]\[data-area\]\) #root \{ background: var\(--w-bg\); \}/);
+    expect(css).toMatch(/html:has\(\.vfeed\[data-phone\]\[data-form\]\[data-area\]\) #root \{ background: var\(--w-bg\); \}/);
   });
   it('der Übergang beim Momentwechsel steht in der Liste von :root (600 ms), die Werte sind mit @property registriert', () => {
     for (const n of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) {
@@ -115,7 +115,7 @@ describe('Runde 75 Auflagen', () => {
   const sheet = rd('../src/moments/NoteSheet.tsx');
   const css = rd('../src/moments/phone/phone.css');
   it('Farbwelt nur im aktiven Audio-Reiter', () => {
-    expect(feed).toContain("data-area={ph && active && form === 'audio' && m ? m.area : undefined}");
+    expect(feed).toContain("data-area={ph && active && form !== 'text' && m ? m.area : undefined}");
     expect(feed).toContain('live={active}');
     expect(content).toContain('p.live !== false');
     expect(content).toContain('coreBase');

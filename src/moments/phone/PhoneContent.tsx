@@ -124,38 +124,6 @@ export interface PhoneInfoHandlers {
 /** Titelbild des Audio-Moments (Runde 48, ab Runde 49 groß oben in der Karte, ab Runde 50 als Quadrat): Adresse beim Originalanbieter, nur wenn das Feld thumb eine https-Adresse ist */
 export const coverUrl = (thumb?: string): string => (thumb && /^https:\/\//i.test(thumb.trim()) ? thumb.trim() : '');
 
-/** cover (Runde 63): Titelbild als 40-px-Quadrat in der Zeile mit Chip und Kanal, vor dem Öffnen-Symbol (nur Audio, solange Untertitel laufen) */
-export function PhoneInfo({ m, speaker, info, onSource, hookRef, cover }: { m: Moment; speaker: string; info: PhoneInfoHandlers; onSource?: () => void; hookRef: RefObject<HTMLHeadingElement>; cover?: ReactNode }) {
-  return (
-    <>
-      <div className="ph-chiprow">
-        <div className="ph-tap" data-testid="info-tap" {...info}>
-          <div className="ph-chips" data-testid="speaker-line" style={{ ['--ad' as string]: AREA_COLOR[m.area] }}>
-            <span className="ph-chip">
-              <i aria-hidden="true" />
-              {AREA_LABEL[m.area]}
-            </span>
-            <span className="ph-speaker" dir="auto">
-              {speaker}
-            </span>
-          </div>
-        </div>
-        {cover}
-        {onSource && (
-          <button type="button" className="ph-src" data-testid="source" data-primary="true" aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={onSource}>
-            <Icon name="arrow-square-out" size="var(--icon)" />
-          </button>
-        )}
-      </div>
-      <div className="ph-tap ph-hooktap" {...info}>
-        <h1 className="ph-hook" data-testid="hook" ref={hookRef} dir="auto">
-          {cleanText(m.hook)}
-        </h1>
-      </div>
-    </>
-  );
-}
-
 export interface PhoneAudioProps {
   m: Moment;
   /** Runde 75: dieser Feed ist der sichtbare Reiter der App (sonst bleibt theme-color unberührt) */
@@ -344,22 +312,60 @@ export function PhoneAudio(p: PhoneAudioProps) {
 
 export interface PhoneVideoProps {
   m: Moment;
+  /** Runde 77: dieser Feed ist der sichtbare Reiter der App (sonst bleibt theme-color unberührt) */
+  live?: boolean;
   speaker: string;
   info: PhoneInfoHandlers;
   onSource?: () => void;
   /** Untertitel im Bild wie bisher (Element des Feeds, data-testid=caption) */
   caption: ReactNode;
+  /** Untertitel sind an und der Moment hat welche: der Titel lässt dann Platz für sie */
+  captionsOn: boolean;
+  /** Tempo; bei etwas anderem als 1 zeigt die Meta-Zeile es an (nur Anzeige) */
+  rate?: number;
   notes: boolean;
 }
 
-/** Video: unter dem randlosen Player Chip, Kanal, Hook (höchstens drei Zeilen in der größten passenden Stufe) und die Untertitel */
+/** Platz unter dem Titel für den Untertitel (drei lateinische Zeilen zu 26 px samt Abstand, drei arabische zu 30 px), nur wenn Untertitel an sind */
+const VIDEO_CAP_RESERVE = 98;
+
+/**
+ * Runde 77: Video im Aufbau des Audio-Reiters. Unter dem randlosen Player Meta-Zeile (Bereich, Kanal, Quelle), Titel (Space Grotesk, Stufen 32, 28, 24 px, geklemmt) und Untertitel
+ * in der Schrift und den Farben der Farbwelt. Reine Anzeige, die Berührung des Kopfs (Tipp öffnet den Kontext) steuert der Feed über info.
+ */
 export function PhoneVideo(p: PhoneVideoProps) {
+  useThemeColor(p.m.area, p.live !== false);
   const box = useRef<HTMLDivElement>(null);
   const hook = useRef<HTMLHeadingElement>(null);
-  useHookFit(box, hook, 64, p.m.id);
+  useHookFit(box, hook, p.captionsOn ? VIDEO_CAP_RESERVE : 0, p.m.id, p.captionsOn ? VIDEO_CAP_RESERVE : 0, true);
   return (
-    <div className="ph-video" ref={box} data-testid="ph-video" data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
-      <PhoneInfo m={p.m} speaker={p.speaker} info={p.info} onSource={p.onSource} hookRef={hook} />
+    <div className="ph-video" ref={box} data-testid="ph-video" data-notes={p.notes ? '' : undefined} data-caps={p.captionsOn ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
+      <div className="pv-meta" data-testid="pv-meta">
+        <div className="ph-tap" data-testid="info-tap" {...p.info}>
+          <div className="pa-kicker" data-testid="speaker-line">
+            <span className="pa-area">{AREA_LABEL[p.m.area]}</span>
+            <span className="pa-sep" aria-hidden="true"> · </span>
+            <span className="ph-speaker" dir="auto">
+              {p.speaker}
+            </span>
+          </div>
+        </div>
+        {p.rate !== undefined && p.rate !== 1 && (
+          <span className="pv-rate" data-testid="rate" role="status" aria-label={`Speed ${p.rate}x`}>
+            {p.rate}x
+          </span>
+        )}
+        {p.onSource && (
+          <button type="button" className="ph-src" data-testid="source" data-primary="true" aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={p.onSource}>
+            <Icon name="arrow-square-out" size="var(--icon)" />
+          </button>
+        )}
+      </div>
+      <div className="ph-tap ph-hooktap" {...p.info}>
+        <h1 className="ph-hook pv-hook" data-testid="hook" ref={hook} dir="auto">
+          {cleanText(p.m.hook)}
+        </h1>
+      </div>
       <div className="ph-cap">{p.caption}</div>
     </div>
   );

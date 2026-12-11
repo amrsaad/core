@@ -46,7 +46,7 @@ import { createWheel, deskKey, TAB_KEYS, wheelPx, type DeskAction } from './desk
 import { DeskCenter, DeskTextFoot, DeskTextHead } from './desk/DeskCenter';
 import { DeskQueue } from './desk/DeskQueue';
 import { PhoneActions } from './phone/PhoneActions';
-import { PhoneTransport, PhoneTextBar, PhoneAudioBar } from './phone/PhoneTransport';
+import { PhoneTextBar, PhoneAudioBar } from './phone/PhoneTransport';
 import { PhoneAudio, PhoneVideo, RecallThemeColor, coverUrl } from './phone/PhoneContent';
 import { coverSmall } from './coverSmall';
 import { preloadCover } from './coverPreload';
@@ -4478,7 +4478,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const phNotes = ph && notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length);
 
   return (
-    <div className="vfeed" ref={dragEl} data-form={form} data-phone={ph ? '' : undefined} data-area={ph && active && form === 'audio' && m ? m.area : undefined} data-recall={ph && active && form === 'audio' && m && recall && !desk ? '' : undefined} data-statusrow={ph && statusKind ? '' : undefined} data-rtl={audioRtl ? '' : undefined} data-notes={notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length) ? '' : undefined} data-surface={form === 'text' && !ph ? 'page' : 'media'} style={{ ['--area' as string]: m ? AREA_COLOR[m.area] : 'var(--on-media)' }}>
+    <div className="vfeed" ref={dragEl} data-form={form} data-phone={ph ? '' : undefined} data-area={ph && active && form !== 'text' && m ? m.area : undefined} data-recall={ph && active && form !== 'text' && m && recall && !desk ? '' : undefined} data-statusrow={ph && statusKind ? '' : undefined} data-rtl={audioRtl ? '' : undefined} data-notes={notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length) ? '' : undefined} data-surface={form === 'text' && !ph ? 'page' : 'media'} style={{ ['--area' as string]: m ? AREA_COLOR[m.area] : 'var(--on-media)' }}>
       <div className="vstage" ref={stageEl}>
       {slots.current.slice(0, SLOTS).map((slot, s) => {
         const j = slot.index;
@@ -4689,7 +4689,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         />
       )}
       {ph && m && !forYou && form === 'video' && (
-        <PhoneVideo m={m} speaker={speakerLine(m.channel)} info={phInfo} onSource={fullVideoUrl(m) ? openFull : undefined} caption={captionEl} notes={phNotes} />
+        <PhoneVideo m={m} live={active} speaker={speakerLine(m.channel)} info={phInfo} onSource={fullVideoUrl(m) ? openFull : undefined} caption={captionEl} captionsOn={captionsOn && hasCues(m)} rate={rateOf(state.settings)} notes={phNotes} />
       )}
 
       {desk && m && !forYou && (
@@ -4734,7 +4734,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       )}
       </div>
 
-      {ph && m && !forYou && form === 'audio' && (
+      {ph && m && !forYou && form !== 'text' && (
         <PhoneAudioBar
           m={m}
           frac={progress}
@@ -4750,7 +4750,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           onPlayDown={phonePlayDown}
         />
       )}
-      {ph && m && !forYou && form !== 'audio' && (
+      {ph && m && !forYou && form === 'text' && (
         <>
           <PhoneActions
             liked={liked}
@@ -4761,23 +4761,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             onShare={(e) => { const t0 = e.timeStamp; openShare(); recordTap(t0); }}
             onMore={() => openNote()}
           />
-          {form === 'text' ? (
-            <PhoneTextBar canPrev={idx > 0} onPrev={() => phoneGo(idxRef.current - 1)} onNext={() => phoneGo(idxRef.current + 1)} />
-          ) : (
-            <PhoneTransport
-              m={m}
-              frac={progress}
-              paused={paused || !!tapPlay}
-              rate={rateOf(state.settings)}
-              canPrev={idx > 0}
-              cc={hasCues(m) ? { on: captionsOn, onToggle: toggleCaps } : undefined}
-              onPlay={phonePlay}
-              onPlayDown={phonePlayDown}
-              onPrev={() => phoneGo(idxRef.current - 1)}
-              onNext={() => phoneGo(idxRef.current + 1)}
-              onRate={cycleRate}
-            />
-          )}
+          <PhoneTextBar canPrev={idx > 0} onPrev={() => phoneGo(idxRef.current - 1)} onNext={() => phoneGo(idxRef.current + 1)} />
         </>
       )}
 
@@ -4789,7 +4773,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         </svg>
       )}
 
-      {ph && active && form === 'audio' && m && recall && !desk && <RecallThemeColor />}
+      {ph && active && form !== 'text' && m && recall && !desk && <RecallThemeColor />}
       {recall && !desk && (() => {
         // Ergänzung 35 (Issue 42), Runde 24: in allen drei Reitern (Text, Video, Audio) ist die Abrufkarte ein eigener Vollbild-Moment unter der Reiterleiste, nie ein Overlay über dem Lesetext oder dem Bild.
         // Oben genau eine Kennzeile (Runde 67, keine zweite Beschriftung), darunter Frage und Antworten als Block senkrecht mittig, der Hook erscheint auf dem Handy nie (Runde 28, 35). Vor der Antwort schließt nur "Skip", nach der Antwort "Next" oder ein Wisch nach oben auf der Karte.
@@ -4861,7 +4845,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
       {share && shareBundle && <ShareSheet info={{ hook: share.hook, channel: share.channel, url: shareBundle.url }} onShare={() => void systemShare()} onCopy={() => void copyShare()} onClose={() => setShare(null)} />}
       {focusSheet && <FocusSheet current={focus} now={clockNow().getTime()} onClose={() => setFocusSheet(false)} />}
-      {note && <NoteSheet key={note.id} m={note} speaker={speakerLine(note.channel)} onChip={(c, t) => saveNote(note, c, t)} onInput={(c, v) => saveInput(note, c, v)} onDone={(t) => saveNote(note, null, t)} onAsk={() => ask(note)} onCancel={cancelNote} confirm={confirmText} onUndo={undoChannel ? undoMute : null} keys={!!desk} ctl={noteCtl} playback={ph && form === 'audio' ? { rate: rateOf(state.settings), onRate: cycleRate, cc: hasCues(note) ? { on: captionsOn, onToggle: toggleCaps } : undefined, canPrev: idx > 0, onPrev: () => { cancelNote(); phoneGo(idxRef.current - 1); }, onNext: () => { cancelNote(); phoneGo(idxRef.current + 1); } } : undefined} />}
+      {note && <NoteSheet key={note.id} m={note} speaker={speakerLine(note.channel)} onChip={(c, t) => saveNote(note, c, t)} onInput={(c, v) => saveInput(note, c, v)} onDone={(t) => saveNote(note, null, t)} onAsk={() => ask(note)} onCancel={cancelNote} confirm={confirmText} onUndo={undoChannel ? undoMute : null} keys={!!desk} ctl={noteCtl} playback={ph && form !== 'text' ? { rate: rateOf(state.settings), onRate: cycleRate, cc: hasCues(note) ? { on: captionsOn, onToggle: toggleCaps } : undefined, canPrev: idx > 0, onPrev: () => { cancelNote(); phoneGo(idxRef.current - 1); }, onNext: () => { cancelNote(); phoneGo(idxRef.current + 1); } } : undefined} />}
     </div>
   );
 }

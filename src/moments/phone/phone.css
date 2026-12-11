@@ -52,7 +52,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone][data-statusrow] { --ph-status: 28px; }
 /* Runde 57/58: in Audio nimmt die Statuszeile keinen Platz (--ph-status 0 auch bei data-statusrow). Runde 58: sie liegt innerhalb der Karte im unteren Innenabstand (20 px, unter der Zeilenfläche und ihrer Maske, Grund in Kartenfarbe),
    18 px hoch: Textzeile 16 px und Lade-Rad 16 px mit je 1 px Luft, 2 px zur Zeilenfläche, nichts ragt in den Hintergrund der Aktionsreihe. Die Karte wird dadurch nicht kleiner (Messung Runde 57: 0 px). Unten 13 px = Abstand der Karte (12 px) plus ihr Rand (1 px). */
-.vfeed[data-phone][data-form='audio'] { --ph-status: 0px; }
+.vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'] { --ph-status: 0px; }
 .vfeed[data-phone][data-form='audio'] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) + 13px); left: calc(var(--s-5) * 2 + 1px); right: calc(var(--s-5) * 2 + 1px); height: 18px; padding: 0; align-items: center; background: var(--surface); }
 .vfeed[data-phone][data-form='audio'] .status > span { line-height: 16px; }
 
@@ -134,7 +134,8 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 }
 /* Runde 75: Audio, 24 px Rand links und rechts, unten 20 px (dort steht bei Bedarf die Statuszeile), oben 8 px unter der Kopfzeile */
 .ph-audio { top: var(--ph-top); padding: 8px 24px 20px; gap: 16px; }
-.ph-video { top: calc(var(--ph-top) + var(--band-h)); padding: var(--s-4) var(--s-5) var(--s-2); gap: var(--s-3); }
+/* Runde 77: Video unter dem Player, 24 px Rand, Meta-Zeile, Titel, Untertitel; unten 20 px (dort steht bei Bedarf die Statuszeile) */
+.ph-video { top: calc(var(--ph-top) + var(--band-h)); padding: 16px 24px 20px; gap: 4px; }
 .ph-audio > *, .ph-video > * { flex: none; }
 .ph-chiprow { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 24px; }
 .ph-tap { pointer-events: auto; cursor: pointer; min-width: 0; }
@@ -149,20 +150,28 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-hook[data-step='1'] { font-size: 24px; line-height: 31px; }
 .ph-hook[data-step='2'] { font-size: 21px; line-height: 27px; }
 .ph-hook[data-clamp] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--hook-lines, 2); line-clamp: var(--hook-lines, 2); overflow: hidden; }
-.ph-video .ph-hook { font-size: 24px; line-height: 31px; letter-spacing: -0.01em; }
-.ph-video .ph-hook[data-step='1'] { font-size: 21px; line-height: 27px; }
-.ph-video .ph-hook[data-step='2'] { font-size: 18px; line-height: 24px; }
 .ph-hook[lang='ar'], .ph-hook:dir(rtl) { font-family: var(--font-verse); font-weight: 700; letter-spacing: 0; font-size: 28px; line-height: 1.6; }
 .ph-hook[lang='ar'][data-step='1'], .ph-hook:dir(rtl)[data-step='1'] { font-size: 25px; }
 .ph-hook[lang='ar'][data-step='2'], .ph-hook:dir(rtl)[data-step='2'] { font-size: 22px; }
-.ph-video .ph-hook[lang='ar'], .ph-video .ph-hook:dir(rtl) { font-size: 25px; line-height: 1.6; }
-.ph-video .ph-hook[lang='ar'][data-step='1'], .ph-video .ph-hook:dir(rtl)[data-step='1'] { font-size: 22px; }
-.ph-video .ph-hook[lang='ar'][data-step='2'], .ph-video .ph-hook:dir(rtl)[data-step='2'] { font-size: 20px; }
 
-/* Video: Untertitel wie bisher (Element des Feeds), jetzt im Fluss unter dem Hook statt unter dem Bild */
-.ph-cap .vcaption { position: static; display: block; width: auto; }
-.ph-cap .vcaption span { color: var(--on-media-muted); font-size: 16px; line-height: 24px; }
-.ph-cap .vcaption-rtl span { font-size: var(--t-caption); line-height: var(--t-ar-lh); }
+/* Runde 77: Video, Meta-Zeile 13/16 (Gewicht 500, weiche Farbe), Titel in Space Grotesk 600 in drei Stufen (32/36, 28/32, 24/28), geklemmt wie im Audio */
+.pv-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
+.pv-meta .ph-src { margin: -10px -12px -10px 0; color: var(--w-soft); }
+.pv-meta .pa-kicker { line-height: 16px; }
+/* Tempo-Anzeige nach langem Druck (nur Anzeige, 44 pt Fläche, nimmt keine Zeiger an); bei 1x steht nichts da, das Tempo ändert man im Blatt Mehr */
+.pv-meta .pv-rate { flex: none; display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; margin: -10px 0; font: 600 13px/16px var(--font-ui, inherit); color: var(--w-ink); pointer-events: none; }
+.ph-video .pv-hook { font-family: var(--font-lyric); font-weight: 600; font-size: 32px; line-height: 36px; letter-spacing: -0.02em; color: var(--w-ink); }
+.ph-video .pv-hook[data-step='1'] { font-size: 28px; line-height: 32px; }
+.ph-video .pv-hook[data-step='2'] { font-size: 24px; line-height: 28px; }
+.ph-video .pv-hook[lang='ar'], .ph-video .pv-hook:dir(rtl) { font-family: var(--font-ar); font-weight: 600; letter-spacing: 0; font-size: 32px; line-height: 1.6; text-align: right; }
+.ph-video .pv-hook[lang='ar'][data-step='1'], .ph-video .pv-hook:dir(rtl)[data-step='1'] { font-size: 28px; }
+.ph-video .pv-hook[lang='ar'][data-step='2'], .ph-video .pv-hook:dir(rtl)[data-step='2'] { font-size: 24px; }
+/* Untertitel (Element des Feeds): im Fluss unter dem Titel, in der Farbwelt, nie über Titel oder Leiste (der Rest der Höhe, abgeschnitten auf ganze Zeilen) */
+.ph-video > .ph-cap { flex: 1 1 0; min-height: 0; overflow: hidden; margin-top: 8px; container-type: size; pointer-events: none; }
+.ph-cap .vcaption { position: static; display: block; width: auto; max-height: round(down, 100cqh, 26px); overflow: hidden; }
+.ph-cap .vcaption span { font-family: var(--font-lyric); font-weight: 500; color: var(--w-ink); font-size: 18px; line-height: 26px; }
+.ph-cap .vcaption-rtl { text-align: right; max-height: round(down, 100cqh, 30px); }
+.ph-cap .vcaption-rtl span { font-family: var(--font-ar); font-size: 18px; line-height: 30px; }
 
 /* Audio: Feld mit dem mitlaufenden Text (Runde 51e, starre Spalte, siehe PhoneLyrics.tsx). Die Karte hat Innenabstand, oben optional das Titelbild (Quadrat), darunter .ph-lyr-body.
    Alle Zeilen haben dieselbe Schrift (22 px, Zeilenhöhe 30 px, Gewicht 600, arabisch Amiri 25 px, 400), dieselbe Klemmung (--clamp, eine für alle) und damit immer dieselbe Höhe: nur Farbe und Deckkraft unterscheiden
@@ -424,26 +433,27 @@ html:has(.vfeed[data-phone]) .sheet-body { padding-bottom: calc(max(var(--safe-b
 /* ---------- Runde 75: Audio-Reiter, Farbwelt je Bereich, Meta-Zeile, schwebende Leiste ----------
    Die Farbwelt ersetzt in dieser Ansicht das Farbschema (hell und dunkel gleich). Variablen am html-Element (data-area steht am .vfeed, :has reicht es hoch), damit auch die Seite hinter dem Feed
    (sichere Zone oben und unten) die Grundfarbe zeigt. Die festen Werte (--world-*) und die @property-Registrierung stehen in tokens.css (dort sind Farbliterale erlaubt), der Übergang (0,6 s) in der Liste von :root. "gedimmt" nur für Text ab 24 px (Kontrast rund 3,3 zu 1), kleinerer Text nimmt "weich" oder "Tinte". */
-html:has(.vfeed[data-phone][data-form='audio'][data-area='brain']) { --w-bg: var(--world-brain-bg); --w-bar: var(--world-brain-bar); --w-dim: var(--world-brain-dim); --w-soft: var(--world-brain-soft); --w-acc: var(--world-brain-acc); --w-ink: var(--world-brain-ink); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area='body']) { --w-bg: var(--world-body-bg); --w-bar: var(--world-body-bar); --w-dim: var(--world-body-dim); --w-soft: var(--world-body-soft); --w-acc: var(--world-body-acc); --w-ink: var(--world-body-ink); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area='beat']) { --w-bg: var(--world-beat-bg); --w-bar: var(--world-beat-bar); --w-dim: var(--world-beat-dim); --w-soft: var(--world-beat-soft); --w-acc: var(--world-beat-acc); --w-ink: var(--world-beat-ink); }
+html:has(.vfeed[data-phone][data-form][data-area='brain']) { --w-bg: var(--world-brain-bg); --w-bar: var(--world-brain-bar); --w-dim: var(--world-brain-dim); --w-soft: var(--world-brain-soft); --w-acc: var(--world-brain-acc); --w-ink: var(--world-brain-ink); }
+html:has(.vfeed[data-phone][data-form][data-area='body']) { --w-bg: var(--world-body-bg); --w-bar: var(--world-body-bar); --w-dim: var(--world-body-dim); --w-soft: var(--world-body-soft); --w-acc: var(--world-body-acc); --w-ink: var(--world-body-ink); }
+html:has(.vfeed[data-phone][data-form][data-area='beat']) { --w-bg: var(--world-beat-bg); --w-bar: var(--world-beat-bar); --w-dim: var(--world-beat-dim); --w-soft: var(--world-beat-soft); --w-acc: var(--world-beat-acc); --w-ink: var(--world-beat-ink); }
 /* Runde 75: Abrufkarte im Audio-Reiter: Grund schwarz (--world-recall-bg) über den ganzen Bildschirm, Kopfzeile neutral hellgrau. Die Variablen laufen wie beim Bereichswechsel mit 0,6 s über. */
-html:has(.vfeed[data-phone][data-form='audio'][data-area][data-recall]) { --w-bg: var(--world-recall-bg); --w-bar: var(--world-recall-bar); --w-dim: var(--world-recall-dim); --w-soft: var(--world-recall-soft); --w-acc: var(--world-recall-acc); --w-ink: var(--world-recall-ink); }
+html:has(.vfeed[data-phone][data-form][data-area][data-recall]) { --w-bg: var(--world-recall-bg); --w-bar: var(--world-recall-bar); --w-dim: var(--world-recall-dim); --w-soft: var(--world-recall-soft); --w-acc: var(--world-recall-acc); --w-ink: var(--world-recall-ink); }
 /* Die Karte selbst behält ihren Aufbau, ihre Farben laufen im Schwarz über feste neutrale Werte (sonst hingen sie an Bereich und Hell/Dunkel des Geräts, helle Karte auf schwarzem Grund) */
-.vfeed[data-phone][data-form='audio'][data-area][data-recall] .vrecall-page { --text: var(--w-ink); --body: var(--w-soft); --muted: var(--w-soft); --soft: var(--w-dim); --surface: var(--world-recall-surface); --surface-2: var(--world-recall-surface-2); --hairline: var(--world-recall-hairline); }
+.vfeed[data-phone][data-form][data-area][data-recall] .vrecall-page { --text: var(--w-ink); --body: var(--w-soft); --muted: var(--w-soft); --soft: var(--w-dim); --surface: var(--world-recall-surface); --surface-2: var(--world-recall-surface-2); --hairline: var(--world-recall-hairline); }
 /* Seite hinter dem Feed (auch hinter Abrufkarte): Grundfarbe, kein schwarzer Balken oben oder unten */
-html:has(.vfeed[data-phone][data-form='audio'][data-area]), html:has(.vfeed[data-phone][data-form='audio'][data-area]) body, html:has(.vfeed[data-phone][data-form='audio'][data-area]) #root { background: var(--w-bg); }
+html:has(.vfeed[data-phone][data-form][data-area]), html:has(.vfeed[data-phone][data-form][data-area]) body, html:has(.vfeed[data-phone][data-form][data-area]) #root { background: var(--w-bg); }
 
 /* Band oben in der installierten App (index.html, #ios-edge-band): in der Farbwelt hat es die Grundfarbe, sonst steht ein dunkler Streifen über der Kopfzeile */
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --edge-base: var(--w-bg); }
+html:has(.vfeed[data-phone][data-form][data-area]) #ios-edge-band { --edge-base: var(--w-bg); }
 
-/* Runde 75: Dock: eine Leiste (68 px) im Abstand der alten untersten Reihe zur Home-Anzeige, 16 px Luft darüber. Keine Aktionsreihe mehr. */
-.vfeed[data-phone][data-form='audio'] {
+/* Runde 75 (Audio), Runde 77 (auch Video): Dock: eine Leiste (68 px) im Abstand der alten untersten Reihe zur Home-Anzeige, 16 px Luft darüber. Keine Aktionsreihe mehr. */
+.vfeed[data-phone][data-form='audio'],
+.vfeed[data-phone][data-form='video'] {
   --ph-act-h: 0px;
   --ph-bar-h: calc(68px + var(--ph-pb));
   --ph-dock-h: calc(var(--ph-bar-h) + 16px);
 }
-.vfeed[data-phone][data-form='audio'][data-area] {
+.vfeed[data-phone][data-form][data-area] {
   --stage: var(--w-bg);
   --ink: var(--w-ink);
   --ink-2: var(--w-soft);
@@ -452,14 +462,14 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --ed
 }
 
 /* Kopfzeile: Reiter als Wörter, rechts der Zähler als Text */
-.vfeed[data-phone][data-form='audio'][data-area] .head.ph-head { background: var(--w-bg); padding-inline: 12px; }
-.vfeed[data-phone][data-form='audio'][data-area] .ph-tabs { height: 44px; border-radius: 0; background: none; box-shadow: none; }
-.vfeed[data-phone][data-form='audio'][data-area] .ph-tabs button { padding: 0 12px; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--w-soft); }
-.vfeed[data-phone][data-form='audio'][data-area] .ph-tabs button::before { display: none; }
-.vfeed[data-phone][data-form='audio'][data-area] .ph-tabs button.on { color: var(--w-ink); font-weight: 600; }
-.vfeed[data-phone][data-form='audio'][data-area] .ph-tabs .head-focus { color: var(--w-soft); }
-.vfeed[data-phone][data-form='audio'][data-area] .head[data-focus='on'] .ph-tabs button:not(.on) { color: var(--w-dim); }
-.vfeed[data-phone][data-form='audio'][data-area] .ph-today { padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--w-soft); font-size: 14px; line-height: 20px; font-weight: 500; }
+.vfeed[data-phone][data-form][data-area] .head.ph-head { background: var(--w-bg); padding-inline: 12px; }
+.vfeed[data-phone][data-form][data-area] .ph-tabs { height: 44px; border-radius: 0; background: none; box-shadow: none; }
+.vfeed[data-phone][data-form][data-area] .ph-tabs button { padding: 0 12px; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--w-soft); }
+.vfeed[data-phone][data-form][data-area] .ph-tabs button::before { display: none; }
+.vfeed[data-phone][data-form][data-area] .ph-tabs button.on { color: var(--w-ink); font-weight: 600; }
+.vfeed[data-phone][data-form][data-area] .ph-tabs .head-focus { color: var(--w-soft); }
+.vfeed[data-phone][data-form][data-area] .head[data-focus='on'] .ph-tabs button:not(.on) { color: var(--w-dim); }
+.vfeed[data-phone][data-form][data-area] .ph-today { padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--w-soft); font-size: 14px; line-height: 20px; font-weight: 500; }
 
 /* Meta-Zeile: Titelbild 48 px, darunter bzw. daneben "Bereich · Kanal" (13 px, weich) und der Titel (16 px, 600, höchstens zwei Zeilen) */
 .pa-meta { display: flex; align-items: center; gap: 12px; min-height: 48px; }
@@ -475,10 +485,10 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --ed
 .pa-meta .ph-src { margin: 0 -12px 0 0; color: var(--w-soft); }
 
 /* Zustände auf der Farbwelt */
-.vfeed[data-phone][data-form='audio'][data-area] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) + 2px); left: 24px; right: 24px; height: 18px; padding: 0; align-items: center; background: var(--w-bg); z-index: calc(var(--z-ui) + 1); }
-.vfeed[data-phone][data-form='audio'][data-area] .status > span { line-height: 16px; }
+.vfeed[data-phone][data-form][data-area] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) + 2px); left: 24px; right: 24px; height: 18px; padding: 0; align-items: center; background: var(--w-bg); z-index: calc(var(--z-ui) + 1); }
+.vfeed[data-phone][data-form][data-area] .status > span { line-height: 16px; }
 .vfeed[data-phone][data-form='audio'][data-area] .vtap { top: auto; bottom: calc(var(--ph-dock-h) + var(--ph-notes) + 2px); height: 18px; line-height: 18px; color: var(--w-ink); opacity: 1; }
-.vfeed[data-phone][data-form='audio'][data-area] .vnotes { color: var(--w-ink); }
+.vfeed[data-phone][data-form][data-area] .vnotes { color: var(--w-ink); }
 
 /* Runde 75: Schwebende Leiste: Breite Bildschirm minus 48 px, 68 px hoch, Radius 34 px, fünf Tasten in einem Bereich von 4 bis 56 px von oben (Kreis 52 px), darunter die Linie bei 59 bis 62 px. Die Leiste selbst nimmt keine Berührung an (Wisch aus einer Lücke geht an die Fläche darunter), nur ihre Tasten. */
 .pb-bar {
@@ -511,37 +521,37 @@ html:has(.vfeed[data-phone][data-form='audio'][data-area]) #ios-edge-band { --ed
 /* ---------- Runde 75 Nachbesserung: Blatt hinter den drei Punkten in der Farbwelt (nur Audio-Reiter, nur dieses Blatt) ----------
    Grund "Leiste", Text "Tinte", Werte und deaktivierte Zeilen "weich", Trennlinie in gedimmt mit geringer Deckkraft, Griff und Schließen-Symbol "weich".
    Das leere Band zwischen Kopf und erster Zeile war die Meldungszeile (.note-confirm, min-height 24 px plus Abstand): ohne Meldung hat sie keine Höhe (bleibt für Screenreader im DOM). */
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet { background: var(--w-bar); color: var(--w-ink); box-shadow: none; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-grip { background: var(--w-soft); opacity: 0.6; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-x { color: var(--w-soft); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-x:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .sheet-head { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .sheet { background: var(--w-bar); color: var(--w-ink); box-shadow: none; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .sheet-grip { background: var(--w-soft); opacity: 0.6; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .sheet-x { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .sheet-x:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .sheet-head { color: var(--w-soft); }
 /* Runde 75: Bestätigung statt leerem Band: Kanalzeile und Bestätigung teilen sich ein Rasterfeld (Höhe 44 px wegen der Trefferfläche von Rückgängig, ändert sich nie), es ist nur eines sichtbar. Die Live-Region bleibt im DOM. */
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot { display: grid; margin-bottom: 0; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot > * { grid-area: 1 / 1; min-height: 44px; margin: 0; display: flex; align-items: center; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-confirm { display: block; line-height: 44px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--w-ink); visibility: hidden; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot { display: grid; margin-bottom: 0; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot > * { grid-area: 1 / 1; min-height: 44px; margin: 0; display: flex; align-items: center; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-confirm { display: block; line-height: 44px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--w-ink); visibility: hidden; }
 /* Runde 75: mit Rückgängig rechts bleibt für die Taste Platz (Breite etwa 60 px plus Luft), der Text läuft nie darunter, ein langer Text endet mit Auslassung */
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot:has(.note-undo) .note-confirm { padding-inline-end: 84px; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot:has(.note-undo) .note-confirm { padding-inline-end: 84px; }
 /* Runde 75: Rückgängig sitzt rechts in demselben Feld, 44 px hoch wie das Feld, kein negativer Außenabstand, die Trefferfläche reicht nicht in die Zeile Speed */
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot > .note-undo { width: auto; min-height: 44px; margin: 0; padding: 0 var(--s-3); justify-self: end; position: relative; z-index: 1; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot[data-confirming] .note-confirm { visibility: visible; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-headslot[data-confirming] .sheet-head { visibility: hidden; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask,
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip { color: var(--w-ink); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask .icon,
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip .icon { color: var(--w-soft); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip .note-value { color: var(--w-soft); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask:active,
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-ask:disabled,
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chip:disabled { opacity: 0.6; color: var(--w-soft); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chips { border-top: 0; padding-top: 0; }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-chips.note-playback { border-bottom: 1px solid color-mix(in srgb, var(--w-dim) 35%, transparent); padding-bottom: var(--s-1); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-text { background: color-mix(in srgb, var(--w-bg) 40%, transparent); border: 0; color: var(--w-ink); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-text::placeholder { color: var(--w-soft); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-input-label,
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-back { color: var(--w-soft); }
-html:has(.vfeed[data-phone][data-form='audio'][data-area]) [data-testid='note-sheet'] .note-done { background: var(--w-acc); color: var(--w-bg); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot > .note-undo { width: auto; min-height: 44px; margin: 0; padding: 0 var(--s-3); justify-self: end; position: relative; z-index: 1; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot[data-confirming] .note-confirm { visibility: visible; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot[data-confirming] .sheet-head { visibility: hidden; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-ask,
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chip { color: var(--w-ink); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-ask .icon,
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chip .icon { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chip .note-value { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-ask:active,
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chip:active { background: color-mix(in srgb, var(--w-soft) 16%, transparent); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-ask:disabled,
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chip:disabled { opacity: 0.6; color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chips { border-top: 0; padding-top: 0; }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chips.note-playback { border-bottom: 1px solid color-mix(in srgb, var(--w-dim) 35%, transparent); padding-bottom: var(--s-1); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-text { background: color-mix(in srgb, var(--w-bg) 40%, transparent); border: 0; color: var(--w-ink); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-text::placeholder { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-input-label,
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-back { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-done { background: var(--w-acc); color: var(--w-bg); }
 
 /* Runde 75: Abrufkarte im Audio-Reiter: linke und rechte Kante 24 px wie die Kopfzeile (sonst 20 px) */
-.vfeed[data-phone][data-form='audio'][data-area][data-recall] .vrecall-page { padding-left: 24px; padding-right: 24px; }
+.vfeed[data-phone][data-form][data-area][data-recall] .vrecall-page { padding-left: 24px; padding-right: 24px; }
