@@ -18,7 +18,7 @@ describe('Runde 77: Video-Reiter', () => {
     expect(feed).toMatch(/\{ph && m && !forYou && form !== 'text' && \(\s*<PhoneAudioBar/);
     expect(feed).not.toContain('<PhoneTransport');
     expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='audio'\],\s*\.vfeed\[data-phone\]\[data-form='video'\] \{\s*--ph-act-h: 0px;\s*--ph-bar-h: calc\(68px \+ var\(--ph-pb\)\);/);
-    expect(css).toContain(".vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'] { --ph-status: 0px; }");
+    expect(css).toContain(".vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'][data-area] { --ph-status: 0px; }");
   });
   it('Tempo, Untertitel, Notiz und Quelle liegen im Blatt Mehr', () => {
     expect(feed).toContain("playback={ph && form !== 'text' ? {");

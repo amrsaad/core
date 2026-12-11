@@ -585,6 +585,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           });
           r.notes[T] = sh;
           c[`${T} enthält Tempo, Untertitel, Notiz (Feld) und Quelle (Chip), Blatt im Fenster`] = sh.rate && sh.cc && sh.note && sh.source && sh.prev && sh.next && sh.bottom <= sh.H + 0.5;
+          // Runde 77 (Auflage): das Blatt scrollt, Notizfeld und Quelle-Chip lassen sich in den sichtbaren Bereich des Blatts bringen
+          const sc = await pg.evaluate(() => {
+            const q = (x) => document.querySelector(x); const sheet = q('[data-testid=note-sheet] .sheet') ?? q('[data-testid=note-sheet]');
+            const out = {};
+            for (const [k, sel] of [['note', '[data-testid=note-text]'], ['source', '[data-testid=note-chip-Source]']]) { const e = q(sel); e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); const sb = sheet.getBoundingClientRect(); out[k] = b.height > 0 && b.top >= sb.top - 0.5 && b.bottom <= sb.bottom + 0.5 && b.bottom <= innerHeight + 0.5; }
+            return out;
+          });
+          c[`${T} scrollt: Notizfeld und Quelle-Chip lassen sich in den sichtbaren Bereich des Blatts bringen`] = sc.note && sc.source;
+          await pg.evaluate(() => { const sheet = document.querySelector('[data-testid=note-sheet] .sheet') ?? document.querySelector('[data-testid=note-sheet]'); for (const e of [sheet, sheet.querySelector('.sheet-body')]) if (e) e.scrollTop = 0; });
           await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-mehr.png` });
           await E(pg, 'sheet-rate').click(); await pg.waitForTimeout(200);
           c[`${T} Tempo ändert Wert und Zustand (1.5x)`] = (await E(pg, 'sheet-rate-value').innerText()) === '1.5x' && (await pg.evaluate(() => window.__core.rate())) === 1.5;
@@ -604,6 +613,34 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await E(pg, 'share').click();
           c[`${T} Share in der Leiste öffnet das Blatt`] = await waitFor(pg, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 3000, true);
           await pg.mouse.click(200, 30); await pg.waitForTimeout(500);
+        }
+        // (3b) Tempo-Anzeige (Auflage): nach 1.5x über das Blatt sichtbar, im Fenster, schneidet weder Kanaltext noch Quelle-Taste
+        {
+          const T = `R77 ${size.name} Tempo-Anzeige`;
+          await showMoment(pg, idOf(142));
+          await pg.waitForTimeout(500);
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 3000);
+          await E(pg, 'sheet-rate').click(); await pg.waitForTimeout(200);
+          await dismiss(pg);
+          await pg.waitForTimeout(500);
+          const tr = await pg.evaluate(() => {
+            const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+            const q = (x) => document.querySelector(x);
+            const rate = q('[data-testid=rate]'); const rr = R(rate); const sp = R(q('.pv-meta .ph-speaker')); const src = R(q('[data-testid=source]'));
+            const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
+            const cs = rate ? getComputedStyle(rate) : null;
+            return { rr, sp, src, text: rate?.textContent ?? null, label: rate?.getAttribute('aria-label') ?? null, vis: !!cs && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0, pe: cs?.pointerEvents ?? null, inside: !!rr && rr.l >= 0 && rr.r <= innerWidth && rr.t >= 0 && rr.b <= innerHeight, hitSpeaker: hit(rr, sp), hitSource: hit(rr, src), W: innerWidth };
+          });
+          r.notes[T] = tr;
+          c[`${T} sichtbar (1.5x), im Fenster, nimmt selbst keine Zeiger an, Beschriftung nennt den Tipp`] = tr.vis && tr.text?.trim() === '1.5x' && tr.inside && tr.pe === 'none' && tr.label === 'Speed 1.5x, tap to change';
+          c[`${T} schneidet weder den Kanaltext noch die Quelle-Taste`] = !!tr.rr && !!tr.sp && !!tr.src && !tr.hitSpeaker && !tr.hitSource;
+          await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-tempo.png` });
+          // zurück auf 1x (zwei weitere Schritte im Blatt)
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 3000);
+          await E(pg, 'sheet-rate').click(); await E(pg, 'sheet-rate').click(); await pg.waitForTimeout(150);
+          await dismiss(pg);
         }
         // (4) Abrufkarte: einzige schwarze Fläche (#0B0B0D), Rand 24, theme-color Schwarz
         {
@@ -644,6 +681,39 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} zurück im Feed: Farbwelt kehrt zurück`] = String(f1.theme).toUpperCase() === AH && eq(f1.html, AB);
           c[`${T} keine Seitenfehler`] = o2.errors.length === 0;
           await o2.browser.close();
+        }
+        // (6) Endseite im Video-Reiter (kein Moment mehr, kein data-area) mit Statusmeldung: Statuszeile Höhe größer 0, überdeckt keinen Inhalt
+        {
+          const T = `R77 ${size.name} Endseite mit Status`;
+          const o3 = await open(type, size, { pool: POOL_V, tab: 'video' });
+          const p3 = o3.pg;
+          let got = false;
+          for (let n = 0; n < 40 && !got; n++) {
+            got = await p3.evaluate(() => !!document.querySelector('[data-testid=end-page]') && !document.querySelector('[data-testid=recall-card]'));
+            if (got) break;
+            if (await p3.locator('[data-testid=recall-card]').count()) await p3.evaluate(() => window.__core.skipRecall());
+            else await p3.evaluate(() => window.__core.next());
+            await p3.waitForTimeout(400);
+          }
+          if (got) {
+            await o3.cx.setOffline(true);
+            await waitFor(p3, () => !!document.querySelector('.status[data-status=offline]'), undefined, 5000, true);
+            await p3.waitForTimeout(400);
+            const en = await p3.evaluate(() => {
+              const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+              const q = (x) => document.querySelector(x); const st = q('.status'); const feed = q('.vfeed');
+              const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
+              const sr = R(st);
+              const kids = [...q('[data-testid=end-page]').querySelectorAll('*')].filter((e) => e.getBoundingClientRect().height > 0 && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() || e.tagName === 'BUTTON')).map(R);
+              return { area: feed.dataset.area ?? null, sr, text: st?.textContent.trim() ?? null, hits: kids.filter((k) => hit(sr, k)).length, bar: R(q('[data-testid=ph-bar]')) };
+            });
+            r.notes[T] = en;
+            c[`${T}: ohne Farbwelt (kein data-area), Statuszeile sichtbar mit Text und Höhe größer 0`] = en.area === null && !!en.sr && en.sr.h > 0 && !!en.text;
+            c[`${T}: Statuszeile überdeckt keinen Text und keine Taste der Endseite`] = !!en.sr && en.hits === 0;
+            await p3.screenshot({ path: `${out}/${name}-r77-${size.name}-endseite.png` });
+          } else r.notes[T] = 'Endseite nicht erreicht';
+          c[`${T}: Endseite im Test erreicht`] = got;
+          await o3.browser.close();
         }
       }
     }

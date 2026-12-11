@@ -65,7 +65,7 @@ export function RecallThemeColor() {
 const lineProps = (s: string) => ({ dir: isArabic(s) ? ('rtl' as const) : ('ltr' as const), lang: isArabic(s) ? 'ar' : 'en' });
 
 /**
- * Der Hook wird nie gekürzt. Er steht in der größten von drei Stufen (28, 24, 21 px im Audio, 24, 21, 18 px im Video), die in den Platz passt.
+ * Der Hook wird nie gekürzt (im Audio und Video nur auf die verfügbaren ganzen Zeilen geklemmt, mit Auslassung, wenn auch die kleinste Stufe nicht passt). Er steht in der größten von drei Stufen (28, 24, 21 px im Audio, 24, 21, 18 px im Video), die in den Platz passt.
  * Platz = Höhe des Blocks minus Chip-Zeile, Abstände und der Mindestplatz darunter (reserve). Passt auch die kleinste nicht, bleibt sie und der Platz darunter schrumpft.
  */
 function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, reserve: number, key: string, fallback = reserve, clamp = false) {
@@ -321,7 +321,7 @@ export interface PhoneVideoProps {
   caption: ReactNode;
   /** Untertitel sind an und der Moment hat welche: der Titel lässt dann Platz für sie */
   captionsOn: boolean;
-  /** Tempo; bei etwas anderem als 1 zeigt die Meta-Zeile es an (nur Anzeige) */
+  /** Tempo; bei etwas anderem als 1 zeigt die Meta-Zeile es an. Ein Tipp auf die Anzeige schaltet weiter (der Feed erkennt ihn in onUp über data-testid=rate, die Anzeige selbst nimmt keine Zeiger an) */
   rate?: number;
   notes: boolean;
 }
@@ -351,7 +351,7 @@ export function PhoneVideo(p: PhoneVideoProps) {
           </div>
         </div>
         {p.rate !== undefined && p.rate !== 1 && (
-          <span className="pv-rate" data-testid="rate" role="status" aria-label={`Speed ${p.rate}x`}>
+          <span className="pv-rate" data-testid="rate" role="status" aria-label={`Speed ${p.rate}x, tap to change`}>
             {p.rate}x
           </span>
         )}

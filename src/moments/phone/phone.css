@@ -52,7 +52,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone][data-statusrow] { --ph-status: 28px; }
 /* Runde 57/58: in Audio nimmt die Statuszeile keinen Platz (--ph-status 0 auch bei data-statusrow). Runde 58: sie liegt innerhalb der Karte im unteren Innenabstand (20 px, unter der Zeilenfläche und ihrer Maske, Grund in Kartenfarbe),
    18 px hoch: Textzeile 16 px und Lade-Rad 16 px mit je 1 px Luft, 2 px zur Zeilenfläche, nichts ragt in den Hintergrund der Aktionsreihe. Die Karte wird dadurch nicht kleiner (Messung Runde 57: 0 px). Unten 13 px = Abstand der Karte (12 px) plus ihr Rand (1 px). */
-.vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'] { --ph-status: 0px; }
+.vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'][data-area] { --ph-status: 0px; }
 .vfeed[data-phone][data-form='audio'] .status { bottom: calc(var(--ph-dock-h) + var(--ph-notes) + 13px); left: calc(var(--s-5) * 2 + 1px); right: calc(var(--s-5) * 2 + 1px); height: 18px; padding: 0; align-items: center; background: var(--surface); }
 .vfeed[data-phone][data-form='audio'] .status > span { line-height: 16px; }
 
@@ -158,7 +158,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .pv-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 .pv-meta .ph-src { margin: -10px -12px -10px 0; color: var(--w-soft); }
 .pv-meta .pa-kicker { line-height: 16px; }
-/* Tempo-Anzeige nach langem Druck (nur Anzeige, 44 pt Fläche, nimmt keine Zeiger an); bei 1x steht nichts da, das Tempo ändert man im Blatt Mehr */
+/* Tempo-Anzeige nach langem Druck: 44 pt Fläche, nimmt selbst keine Zeiger an (Wische gehen durch), ein Tipp darauf schaltet das Tempo weiter (onUp im Feed); bei 1x steht nichts da */
 .pv-meta .pv-rate { flex: none; display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; margin: -10px 0; font: 600 13px/16px var(--font-ui, inherit); color: var(--w-ink); pointer-events: none; }
 .ph-video .pv-hook { font-family: var(--font-lyric); font-weight: 600; font-size: 32px; line-height: 36px; letter-spacing: -0.02em; color: var(--w-ink); }
 .ph-video .pv-hook[data-step='1'] { font-size: 28px; line-height: 32px; }
