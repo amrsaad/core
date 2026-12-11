@@ -160,6 +160,16 @@ const M131 = mk(131, 'beat', { form: 'audio', audio: true, hls: 'https://stream.
 const M132 = mk(132, 'brain', { form: 'audio', audio: true, hls: 'https://stream.test/132.m3u8', thumb: 'https://img.test/cover132.png' });
 const M133 = mk(133, 'brain', { end: 105, form: 'audio', audio: true, hls: 'https://stream.test/133.m3u8', thumb: 'https://img.test/cover133.png', forYou: 'Neutral blind text for the for-you card, short and plain.' });
 ALL.push(M130, M131, M132, M133);
+// Runde 77: Video-Momente für den Video-Reiter (frei erfundene Testtexte): je Bereich einer (140 body, 141 beat, 142 brain mit kurzem Titel), 143 mit sehr langem Titel und sehr langem Untertitel, 144 arabisch, 145 mit langem arabischem Titel
+const V_CUE = [[0, 'Erste Zeile des Untertitels, etwas länger als eine Zeile auf dem Handy.']];
+const AR_T = 'هذا عنوان تجريبي طويل جدا يمتد على عدة أسطر في الهاتف المحمول لأن الجملة لا تنتهي بسرعة ولا بد أن تلتف ولا تتوقف عند السطر الثالث ولا الرابع أبدا';
+const M140 = mk(140, 'body', { hook: 'Testmoment 140 body, ein kurzer Satz', cues: V_CUE });
+const M141 = mk(141, 'beat', { hook: 'Testmoment 141 beat, ein kurzer Satz', cues: V_CUE });
+const M142 = mk(142, 'brain', { hook: 'Kurzer Titel', cues: V_CUE });
+const M143 = mk(143, 'brain', { hook: `Testmoment 143 brain, ein Satz${LONG}${LONG}${LONG}`, cues: [[0, `Sehr lange Untertitelzeile, die absichtlich über viele Zeilen umbricht und den Platz unter dem Titel ausfüllt.${LONG}${LONG}`]] });
+const M144 = mk(144, 'brain', { hook: 'هذا عنوان تجريبي قصير', cues: [[0, 'هذا سطر تجريبي قصير للاختبار.']] });
+const M145 = mk(145, 'body', { hook: AR_T, cues: [[0, AR_LONG]] });
+const POOL_V = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M141, M142, M143, M144, M145] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 const POOL_W = await poolOf([130, 131, 132]);
 const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
@@ -454,6 +464,192 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     process.exit(1);
   }, 35 * 60 * 1000);
   try {
+    // ---------- Runde 77: Video-Reiter, Farbwelt, Meta-Zeile, Titel, schwebende Leiste, Untertitel, Blatt Mehr, Abrufkarte ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '77') {
+    sec('Runde 77: Video-Reiter, Farbwelt, Meta-Zeile, Titel, schwebende Leiste, Untertitel, Blatt Mehr, Abrufkarte');
+    {
+      const WORLD77 = { brain: { bg: [27, 22, 80], hex: '#1B1650', label: 'Brain' }, body: { bg: [6, 52, 43], hex: '#06342B', label: 'Body' }, beat: { bg: [61, 31, 5], hex: '#3D1F05', label: 'Beat' } };
+      // Bildfläche des Videos wie vor Runde 77 (gemessen am Stand 2e6495e6): Rahmen, Poster, Cover, Geste
+      const BASE77 = { '390x844': { frame: { l: 0, t: 103, w: 390, h: 219.375 }, gesture: { l: 0, t: 0, w: 390, h: 844 } }, '375x667': { frame: { l: 0, t: 64, w: 375, h: 210.9375 }, gesture: { l: 0, t: 0, w: 375, h: 667 } } };
+      const eq = (x, y) => x.every((v, i) => Math.abs(v - y[i]) <= 1);
+      const near = (a, b, t = 1) => Math.abs(a - b) <= t;
+      const rectEq = (a, b) => !!a && !!b && near(a.l, b.l, 0.6) && near(a.t, b.t, 0.6) && near(a.w, b.w, 0.6) && near(a.h, b.h, 0.6);
+      const R77 = () => {
+        const q = (x) => document.querySelector(x);
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+        const col = (cs) => (cs.match(/[\d.]+/g) || []).map(Number).slice(0, 3);
+        const feed = q('.vfeed');
+        const slot = q('.vslot[aria-hidden=false]');
+        const hook = q('[data-testid=hook]'); const kick = q('[data-testid=speaker-line]'); const bar = q('[data-testid=ph-bar]'); const cap = q('.ph-video [data-testid=caption]');
+        const hs = hook ? getComputedStyle(hook) : null; const ks = kick ? getComputedStyle(kick) : null;
+        const keys = bar ? [...bar.querySelectorAll('button')].map((b) => ({ id: b.dataset.testid, label: b.getAttribute('aria-label'), ...R(b) })) : [];
+        const head = R(q('.ph-head')); const frame = R(slot?.querySelector('.vframe > div')); const poster = R(slot?.querySelector('.vposter')); const cover = R(slot?.querySelector('.vcover')); const gesture = R(q('.vgesture'));
+        const meta = R(q('[data-testid=pv-meta]')); const hookR = R(hook); const capR = R(cap); const barR = R(bar); const kickR = R(kick); const block = R(q('[data-testid=ph-video]'));
+        const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
+        const parts = { head, frame, meta, hook: hookR, cap: capR, bar: barR };
+        const overlaps = []; const ns = Object.keys(parts);
+        for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) if (hit(parts[ns[i]], parts[ns[j]])) overlaps.push(`${ns[i]} x ${ns[j]}`);
+        const W = innerWidth, H = innerHeight;
+        const inside = (r) => !!r && r.l >= -0.5 && r.r <= W + 0.5 && r.t >= -0.5 && r.b <= H + 0.5;
+        const lh = hs ? parseFloat(hs.lineHeight) : 0;
+        return {
+          W, H, area: feed.dataset.area ?? null, form: feed.dataset.form, bg: col(getComputedStyle(feed).backgroundColor), htmlBg: col(getComputedStyle(document.documentElement).backgroundColor), bodyBg: col(getComputedStyle(document.body).backgroundColor), theme: q('meta[name=theme-color]')?.content ?? null,
+          kickText: kick?.textContent.replace(/\s+/g, ' ').trim() ?? null, kickSize: ks ? parseFloat(ks.fontSize) : 0, kickLh: ks ? parseFloat(ks.lineHeight) : 0, kickWeight: ks ? +ks.fontWeight : 0,
+          hookFont: hs?.fontFamily ?? '', hookWeight: hs ? +hs.fontWeight : 0, hookSize: hs ? parseFloat(hs.fontSize) : 0, hookLh: lh, hookStep: hook?.dataset.step ?? null, hookDir: hs?.direction ?? null, hookAlign: hs?.textAlign ?? null, hookClamp: hook ? hook.hasAttribute('data-clamp') : false,
+          hookFull: hook ? hook.scrollHeight <= hook.clientHeight + 1 : false, hookLines: hook && lh ? hook.clientHeight / lh : 0,
+          capFont: cap ? getComputedStyle(cap.querySelector('span') ?? cap).fontFamily : null, capColor: cap ? col(getComputedStyle(cap.querySelector('span') ?? cap).color) : null, capText: cap?.textContent.trim() ?? null,
+          keys, bars: document.querySelectorAll('[data-testid=ph-bar]').length, oldRows: document.querySelectorAll('.ph-actions, .ph-pill, .ph-time, [data-testid=ctl-prev], [data-testid=ctl-next], [data-testid=cc]').length, safeB: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0,
+          head, frame, poster, cover, gesture, meta, hookR, capR, barR, kickR, block, overlaps, allInside: [head, meta, hookR, barR, frame].every(inside) && (!capR || inside(capR)),
+          hookInBlock: !!hookR && !!block && hookR.t >= block.t - 0.5 && hookR.b <= block.b + 0.5, capInBlock: !capR || (!!block && capR.b <= block.b + 0.5), capBelowHook: !capR || !hookR || capR.t >= hookR.b - 0.5,
+          blockAboveBar: !!block && !!barR && block.b <= barR.t + 0.5, status: !!q('.status'),
+        };
+      };
+      const dismiss = async (pg) => { await pg.mouse.click(200, 30); await waitFor(pg, () => !document.querySelector('[data-testid=note-sheet]'), undefined, 3000); await settle(pg); };
+      for (const size of [SIZES[0], SIZES[1]]) {
+        const base = BASE77[size.name];
+        const o = await open(type, size, { pool: POOL_V, tab: 'video' });
+        const pg = o.pg;
+        const base0 = await pg.evaluate(() => document.querySelector('meta[name=theme-color]')?.dataset.coreBase ?? document.querySelector('meta[name=theme-color]')?.content);
+        const checkLayout = (T, a, kind) => {
+          c[`${T} Meta-Zeile "Bereich · Kanal" sichtbar und im Fenster, 13/16 px, Gewicht 500`] = !!a.kickText && /^(Brain|Body|Beat) · /.test(a.kickText) && !!a.kickR && a.kickR.w > 0 && a.kickSize === 13 && a.kickLh === 16 && a.kickWeight === 500;
+          c[`${T} Titel sichtbar und im Fenster, Rand links 24 px, Space Grotesk 600`] = !!a.hookR && a.hookR.h > 0 && a.allInside && (kind === 'ar' ? near(a.hookR.r, a.W - 24, 1.5) : near(a.hookR.l, 24, 1)) && (kind === 'ar' ? /Noto Sans Arabic/.test(a.hookFont) && a.hookWeight === 600 : /Space Grotesk/.test(a.hookFont) && a.hookWeight === 600);
+          c[`${T} Leiste: eine Leiste mit fünf Tasten (Like, Save, Play, Share, More), jede mindestens 44x44, keine alten Reihen`] = a.bars === 1 && a.keys.map((k) => k.id).join() === 'like,save,ctl-play,share,more' && a.keys.every((k) => !!k.label && k.w >= 43.5 && k.h >= 43.5 && k.b <= a.H - a.safeB + 0.5) && a.oldRows === 0;
+          c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 68`] = !!a.barR && near(a.barR.w, a.W - 48, 0.5) && near(a.barR.h, 68, 0.5);
+          c[`${T} keine Überschneidung (Kopf, Video, Meta-Zeile, Titel, Untertitel, Leiste), Titel und Untertitel im Block, Block über der Leiste`] = a.overlaps.length === 0 && a.hookInBlock && a.capInBlock && a.capBelowHook && a.blockAboveBar;
+          if (a.overlaps.length || !a.hookInBlock || !a.blockAboveBar) r.notes[`${T} Überschneidung`] = { overlaps: a.overlaps, block: a.block, hook: a.hookR, cap: a.capR, bar: a.barR };
+          c[`${T} Videofläche unverändert (Rahmen, Poster, Cover gleich dem Stand vor Runde 77, Gestenfläche der ganzen Seite)`] = rectEq(a.frame, base.frame) && rectEq(a.poster, base.frame) && rectEq(a.cover, base.frame) && rectEq(a.gesture, base.gesture);
+          if (!rectEq(a.frame, base.frame)) r.notes[`${T} Videofläche`] = { frame: a.frame, poster: a.poster, cover: a.cover, gesture: a.gesture, base };
+        };
+        // (1) je Bereich: Farbwelt, Meta-Zeile, Titel, Leiste, Überschneidung, Videofläche
+        for (const [n, area] of [[140, 'body'], [141, 'beat'], [142, 'brain']]) {
+          const T = `R77 ${size.name} ${area}`;
+          await showMoment(pg, idOf(n));
+          await waitFor(pg, () => !!document.querySelector('[data-testid=hook]') && document.querySelector('.vfeed')?.dataset.area, undefined, 6000);
+          await pg.waitForTimeout(1000);
+          const a = await pg.evaluate(R77);
+          const W = WORLD77[area];
+          r.notes[`${T} Messung`] = { kick: a.kickText, hook: [a.hookSize, a.hookLh, a.hookStep], theme: a.theme };
+          c[`${T} Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color`] = a.area === area && a.form === 'video' && eq(a.bg, W.bg) && eq(a.htmlBg, W.bg) && eq(a.bodyBg, W.bg) && String(a.theme).toUpperCase() === W.hex;
+          c[`${T} Meta-Zeile nennt den Bereich`] = a.kickText?.startsWith(`${W.label} · `);
+          c[`${T} Titel kurz: Stufe 0, 32/36 px`] = a.hookStep === '0' && a.hookSize === 32 && a.hookLh === 36;
+          checkLayout(T, a, 'lat');
+          await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-${area}.png` });
+        }
+        // (2) Untertitel an (Blatt Mehr): Untertitel in Weltschrift und Weltfarbe, verdecken weder Titel noch Leiste
+        {
+          const T = `R77 ${size.name} Untertitel`;
+          await showMoment(pg, idOf(142));
+          await pg.waitForTimeout(500);
+          const capOn = await pg.evaluate(() => !!document.querySelector('.ph-video [data-testid=caption]'));
+          if (!capOn) { await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-cc]'), undefined, 3000); await E(pg, 'sheet-cc').click(); await pg.waitForTimeout(250); await dismiss(pg); }
+          c[`${T} Untertitel erscheinen im Block unter dem Titel`] = await waitFor(pg, () => !!document.querySelector('.ph-video [data-testid=caption]'), undefined, 6000);
+          await pg.waitForTimeout(900);
+          const a = await pg.evaluate(R77);
+          c[`${T} Weltschrift (Space Grotesk) und Weltfarbe (Tinte der Farbwelt, hell auf dunkel)`] = /Space Grotesk/.test(a.capFont ?? '') && !!a.capColor && a.capColor.every((v) => v >= 200);
+          checkLayout(`${T} Layout`, a, 'lat');
+          await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-untertitel.png` });
+          // sehr langer Titel und sehr lange Zeile: nichts ragt über Block oder Leiste, ganze Zeilen
+          const T2 = `R77 ${size.name} langer Titel`;
+          await showMoment(pg, idOf(143));
+          await pg.waitForTimeout(1200);
+          const b = await pg.evaluate(R77);
+          r.notes[`${T2} Messung`] = { hook: [b.hookSize, b.hookStep, b.hookClamp, b.hookLines], hookR: b.hookR, capR: b.capR, block: b.block };
+          c[`${T2} kleinere Stufe oder Klemmung, nie halbe Zeile (ganze Zeilen), Titel im Block`] = (b.hookSize < 32 || b.hookClamp) && Math.abs(b.hookLines - Math.round(b.hookLines)) <= 0.1 && b.hookInBlock;
+          checkLayout(`${T2} Layout`, b, 'lat');
+          await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-langer-titel.png` });
+          // Arabisch: rechtsbündig, Noto Sans Arabic, lang in ganzen Zeilen
+          for (const [n, nm] of [[144, 'arabisch'], [145, 'langer arabischer Titel']]) {
+            const T3 = `R77 ${size.name} ${nm}`;
+            await showMoment(pg, idOf(n));
+            await pg.waitForTimeout(1200);
+            const x = await pg.evaluate(R77);
+            c[`${T3} Titel rechtsläufig, rechtsbündig, Schrift Noto Sans Arabic`] = x.hookDir === 'rtl' && /right|start/.test(x.hookAlign ?? '') && /Noto Sans Arabic/.test(x.hookFont);
+            c[`${T3} ganze Zeilen`] = Math.abs(x.hookLines - Math.round(x.hookLines)) <= 0.1 && x.hookInBlock;
+            checkLayout(`${T3} Layout`, x, 'ar');
+            await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-${n === 144 ? 'arabisch' : 'langer-arabischer-titel'}.png` });
+          }
+        }
+        // (3) Blatt Mehr: Tempo, Untertitel, Notiz, Quelle, dazu Like, Save, Share an der Leiste
+        {
+          const T = `R77 ${size.name} Blatt Mehr`;
+          await showMoment(pg, idOf(142));
+          await pg.waitForTimeout(500);
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=note-playback]'), undefined, 3000);
+          await pg.waitForTimeout(400);
+          const sh = await pg.evaluate(() => {
+            const q = (x) => document.querySelector(x); const sheet = q('[data-testid=note-sheet] .sheet') ?? q('[data-testid=note-sheet]');
+            const sb = sheet.getBoundingClientRect();
+            const inView = (sel) => { const e = q(sel); if (!e) return false; const b = e.getBoundingClientRect(); return b.height > 0 && b.top >= sb.top - 0.5 && b.bottom <= sb.bottom + 0.5 && b.bottom <= innerHeight + 0.5; };
+            return { rate: inView('[data-testid=sheet-rate]'), cc: inView('[data-testid=sheet-cc]'), note: !!q('[data-testid=note-text]') && q('[data-testid=note-text]').getBoundingClientRect().height > 0, source: !!q('[data-testid=note-chip-Source]'), prev: !!q('[data-testid=sheet-prev]'), next: !!q('[data-testid=sheet-next]'), bottom: sb.bottom, H: innerHeight };
+          });
+          r.notes[T] = sh;
+          c[`${T} enthält Tempo, Untertitel, Notiz (Feld) und Quelle (Chip), Blatt im Fenster`] = sh.rate && sh.cc && sh.note && sh.source && sh.prev && sh.next && sh.bottom <= sh.H + 0.5;
+          await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-mehr.png` });
+          await E(pg, 'sheet-rate').click(); await pg.waitForTimeout(200);
+          c[`${T} Tempo ändert Wert und Zustand (1.5x)`] = (await E(pg, 'sheet-rate-value').innerText()) === '1.5x' && (await pg.evaluate(() => window.__core.rate())) === 1.5;
+          await E(pg, 'sheet-rate').click(); await E(pg, 'sheet-rate').click(); await pg.waitForTimeout(150);
+          c[`${T} Tempo läuft zurück auf 1x`] = (await E(pg, 'sheet-rate-value').innerText()) === '1x';
+          const cc0 = (await E(pg, 'sheet-cc').getAttribute('aria-pressed')) === 'true';
+          await E(pg, 'sheet-cc').click(); await pg.waitForTimeout(200);
+          c[`${T} Untertitel schalten um`] = ((await E(pg, 'sheet-cc').getAttribute('aria-pressed')) === 'true') === !cc0;
+          await dismiss(pg);
+          c[`${T} Untertitel im Bild folgen dem Schalter`] = await waitFor(pg, (w) => !!document.querySelector('.ph-video [data-testid=caption]') === w, !cc0, 3000);
+          const l0 = await E(pg, 'like').getAttribute('aria-pressed');
+          await E(pg, 'like').click(); await pg.waitForTimeout(250);
+          c[`${T} Like in der Leiste schaltet um`] = l0 === 'false' && (await E(pg, 'like').getAttribute('aria-pressed')) === 'true';
+          const s0 = await E(pg, 'save').getAttribute('aria-pressed');
+          await E(pg, 'save').click(); await pg.waitForTimeout(250);
+          c[`${T} Save in der Leiste schaltet um`] = s0 === 'false' && (await E(pg, 'save').getAttribute('aria-pressed')) === 'true';
+          await E(pg, 'share').click();
+          c[`${T} Share in der Leiste öffnet das Blatt`] = await waitFor(pg, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 3000, true);
+          await pg.mouse.click(200, 30); await pg.waitForTimeout(500);
+        }
+        // (4) Abrufkarte: einzige schwarze Fläche (#0B0B0D), Rand 24, theme-color Schwarz
+        {
+          const T = `R77 ${size.name} Abrufkarte`;
+          await showMoment(pg, idOf(142));
+          await pg.waitForTimeout(600);
+          await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
+          await waitFor(pg, () => !!document.querySelector('[data-testid=recall-card]'), undefined, 6000);
+          await pg.waitForTimeout(900);
+          const rc = await pg.evaluate(() => {
+            const q = (x) => document.querySelector(x); const col = (cs) => (cs.match(/[\d.]+/g) || []).map(Number).slice(0, 3);
+            const page = q('[data-testid=recall-page]'); const opt = q('[data-testid=recall-option]');
+            return { feed: col(getComputedStyle(q('.vfeed')).backgroundColor), html: col(getComputedStyle(document.documentElement).backgroundColor), padL: parseFloat(getComputedStyle(page).paddingLeft), padR: parseFloat(getComputedStyle(page).paddingRight), optL: opt?.getBoundingClientRect().left ?? null, theme: q('meta[name=theme-color]')?.content };
+          });
+          r.notes[T] = rc;
+          c[`${T} Grund schwarz (#0B0B0D) über den ganzen Bildschirm, theme-color Schwarz`] = eq(rc.feed, [11, 11, 13]) && eq(rc.html, [11, 11, 13]) && String(rc.theme).toUpperCase() === '#0B0B0D';
+          c[`${T} Rand links und rechts 24 px`] = rc.padL === 24 && rc.padR === 24 && near(rc.optL ?? -99, 24);
+          await pg.screenshot({ path: `${out}/${name}-r77-${size.name}-abruf.png` });
+        }
+        c[`R77 ${size.name} keine Seitenfehler`] = o.errors.length === 0;
+        if (o.errors.length) r.notes[`R77 ${size.name} Seitenfehler`] = o.errors.slice(0, 3);
+        await o.browser.close();
+        // (5) Farbwelt nur im aktiven Reiter: Video, dann Settings (Ausgangswert), dann zurück (frische Seite)
+        {
+          const T = `R77 ${size.name} Reiter`;
+          const o2 = await open(type, size, { pool: POOL_V, tab: 'video' });
+          const pg2 = o2.pg;
+          await waitFor(pg2, () => document.querySelector('.vfeed')?.dataset.form === 'video' && !!document.querySelector('.vfeed').dataset.area, undefined, 8000);
+          await pg2.waitForTimeout(1200);
+          const v = await pg2.evaluate(() => ({ theme: document.querySelector('meta[name=theme-color]')?.content, area: document.querySelector('.vfeed').dataset.area, form: document.querySelector('.vfeed').dataset.form, base: document.querySelector('meta[name=theme-color]')?.dataset.coreBase ?? null }));
+          const AH = WORLD77[v.area]?.hex ?? ''; const AB = WORLD77[v.area]?.bg ?? [0, 0, 0];
+          c[`${T} Video: theme-color ist der Grundton des gezeigten Bereichs (${v.area}), Ausgangswert gemerkt`] = v.form === 'video' && !!WORLD77[v.area] && String(v.theme).toUpperCase() === AH && v.base === base0;
+          await E(pg2, 'today').click(); await waitFor(pg2, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pg2.waitForTimeout(900);
+          const s1 = await pg2.evaluate(() => ({ theme: document.querySelector('meta[name=theme-color]')?.content, base: document.querySelector('meta[name=theme-color]')?.dataset.coreBase ?? null, html: (getComputedStyle(document.documentElement).backgroundColor.match(/[\d.]+/g) || []).map(Number).slice(0, 3) }));
+          c[`${T} Settings nach Video: theme-color ist der Ausgangswert, Seite nicht in der Farbwelt`] = s1.theme === base0 && s1.base === null && !eq(s1.html, AB);
+          await pg2.locator('nav [aria-label=Feed]').click(); await waitFor(pg2, (ar) => document.querySelector('.vfeed')?.dataset.area === ar, v.area, 4000); await pg2.waitForTimeout(900);
+          const f1 = await pg2.evaluate(() => ({ theme: document.querySelector('meta[name=theme-color]')?.content, html: (getComputedStyle(document.documentElement).backgroundColor.match(/[\d.]+/g) || []).map(Number).slice(0, 3) }));
+          c[`${T} zurück im Feed: Farbwelt kehrt zurück`] = String(f1.theme).toUpperCase() === AH && eq(f1.html, AB);
+          c[`${T} keine Seitenfehler`] = o2.errors.length === 0;
+          await o2.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '77') throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 76: Reiterwechsel per Wisch gibt dem Deck keine Aktivierung vor ----------
     sec('Runde 76: Wisch in den Audio-Reiter ohne vorherigen Tipp wartet mit der Tippfläche, Tipp startet, danach Wisch ohne Tipp');
     {
