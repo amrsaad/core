@@ -1,14 +1,23 @@
-import { AreaChip } from '../desk/DeskCenter';
-import { AREA_DK } from '../desk/area';
-import { hookSize } from '../desk/model';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { AREA_LABEL } from '../../lib/labels';
 import type { Moment } from '../types';
 import { cleanText } from '../textfit';
+import { hookSize } from '../desk/model';
 
-/** Runde 45: Kopf des Lesetexts der iPhone-Ansicht (Text-Reiter): Chip, Kanal, Hook als Serifen-Überschrift. Bauweise wie DeskTextHead, Maße in phone.css. */
+/**
+ * Runde 78: Kopf des Lesetexts der iPhone-Ansicht (Text-Reiter) im Aufbau von Audio und Video: Meta-Zeile "Bereich · Kanal" (gleiche Klassen wie dort), darunter der Titel in der Leseschrift.
+ * Die Maße stehen in phone.css.
+ */
 export function PhoneTextHead({ m, speaker }: { m: Moment; speaker: string }) {
   return (
     <header className="ptx-head" data-testid="ph-textmeta">
-      <AreaChip m={m} speaker={speaker} />
+      <div className="pa-kicker" data-testid="speaker-line">
+        <span className="pa-area">{AREA_LABEL[m.area]}</span>
+        <span className="pa-sep" aria-hidden="true"> · </span>
+        <span className="ph-speaker" dir="auto">
+          {speaker}
+        </span>
+      </div>
       <h1 className="ptx-hook" data-testid="hook" data-size={hookSize(m.hook)} dir="auto">
         {cleanText(m.hook)}
       </h1>
@@ -16,7 +25,49 @@ export function PhoneTextHead({ m, speaker }: { m: Moment; speaker: string }) {
   );
 }
 
-/** Runde 50: Fuß des Takeaway-Textes am Handy. Metazeile (Herkunft und Nummer, einmal) und die Karte "Apply today" (einmal). Gleiche Abstände wie der Rest der Seite (--fgap aus phone.css). */
+/**
+ * Runde 78: Lesefortschritt am rechten Rand des Textfelds: Strich 3 px, 14 px vom Rand, über die Höhe des Textfelds. Er zeigt den Scrollstand des Textes (derselbe Wert, an dem die Gelesen-Zählung hängt,
+ * scrollTop gegen scrollHeight). Einen anderen messbaren Fortschritt gibt es im Text-Reiter nicht (keine Lesezeit): passt der Text auf einen Bildschirm (kein Scrollen), steht der Strich nicht da (data-show).
+ * Lage und Höhe wie das Textfeld (phone.css, gleiche Ränder). Reine Anzeige, hört nur auf das Textfeld (scroll, Größe, Stufenwechsel), keine eigene Logik für Gesten.
+ */
+export function PhoneTextProgress({ box, id }: { box: RefObject<HTMLElement>; id: string }) {
+  const track = useRef<HTMLDivElement>(null);
+  const fill = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    const t = track.current;
+    const f = fill.current;
+    if (!el || !t || !f) return;
+    const upd = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      const scrolls = el.dataset.tscroll === 'yes' && max > 1;
+      t.dataset.show = scrolls ? 'yes' : 'no';
+      const frac = scrolls ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0;
+      f.style.transform = `scaleY(${frac.toFixed(4)})`;
+      t.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
+    };
+    upd();
+    el.addEventListener('scroll', upd, { passive: true });
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(upd);
+    ro?.observe(el);
+    for (const c of el.children) ro?.observe(c);
+    // die Stufe (data-tfit, data-tscroll) setzt usePhoneTextFit nach dem Messen
+    const mo = typeof MutationObserver === 'undefined' ? null : new MutationObserver(upd);
+    mo?.observe(el, { attributes: true, attributeFilter: ['data-tscroll', 'data-tfit'] });
+    return () => {
+      el.removeEventListener('scroll', upd);
+      ro?.disconnect();
+      mo?.disconnect();
+    };
+  }, [box, id]);
+  return (
+    <div ref={track} className="ptx-prog" data-testid="ph-textprog" data-show="no" role="progressbar" aria-label="Reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+      <div ref={fill} className="ptx-prog-fill" data-testid="ph-textprog-fill" />
+    </div>
+  );
+}
+
+/** Runde 50: Fuß des Takeaway-Textes am Handy. Metazeile (Herkunft und Nummer, einmal) und der Absatz "Apply today" (einmal, Runde 78 ohne Karte). Gleiche Abstände wie der Rest der Seite (--fgap aus phone.css). */
 export function PhoneTextFoot({ meta, apply, area }: { meta: string; apply: string; area: Moment['area'] }) {
   if (!meta && !apply) return null;
   return (
@@ -27,7 +78,7 @@ export function PhoneTextFoot({ meta, apply, area }: { meta: string; apply: stri
         </p>
       )}
       {apply && (
-        <section className="dtx-apply" data-testid="ph-apply" style={{ ['--ad' as string]: AREA_DK[area] }}>
+        <section className="dtx-apply" data-testid="ph-apply" data-area={area}>
           <h2>Apply today</h2>
           <p dir="auto">{cleanText(apply)}</p>
         </section>

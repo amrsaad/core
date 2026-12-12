@@ -51,6 +51,12 @@ function useThemeColor(area: string, live: boolean) {
   useThemeUser(1, () => worldBg(area), live, area);
 }
 
+/** Runde 78: Text-Reiter, gleicher Eintrag wie in Audio und Video (Stufe 1, Grundton des Bereichs, nur im sichtbaren Reiter der App) */
+export function AreaThemeColor({ area, live }: { area: string; live: boolean }) {
+  useThemeColor(area, live);
+  return null;
+}
+
 /** Runde 75: solange die Abrufkarte im Audio-Reiter steht, ist theme-color das Schwarz der Karte */
 export function RecallThemeColor() {
   useThemeUser(2, () => getComputedStyle(document.documentElement).getPropertyValue('--world-recall-bg').trim(), true, 'recall');

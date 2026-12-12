@@ -27,8 +27,9 @@ export interface NoteCtl {
  * Tempo und Untertitel lassen das Blatt offen (der Wert in der Zeile ändert sich sofort), Voriger und Nächster schließen es und wechseln den Moment im selben Klick.
  */
 export interface NotePlayback {
-  rate: number;
-  onRate: () => void;
+  /** Runde 78: im Text-Reiter ohne Tempo (nur Voriger und Nächster) */
+  rate?: number;
+  onRate?: () => void;
   /** nur, wenn der Moment Untertitel hat */
   cc?: { on: boolean; onToggle: () => void };
   canPrev: boolean;
@@ -110,11 +111,13 @@ export function NoteSheet({ m, speaker, onChip, onInput, onDone, onAsk, onCancel
           <>
           {playback && (
             <div className="note-chips note-playback" role="group" aria-label="Playback" data-testid="note-playback">
-              <button type="button" className="note-chip" data-testid="sheet-rate" aria-label={`Speed ${playback.rate}x, tap to change`} onClick={playback.onRate}>
-                <Icon name="timer" size="var(--icon)" />
-                <span>Speed</span>
-                <span className="note-value" data-testid="sheet-rate-value">{playback.rate}x</span>
-              </button>
+              {playback.rate !== undefined && (
+                <button type="button" className="note-chip" data-testid="sheet-rate" aria-label={`Speed ${playback.rate}x, tap to change`} onClick={playback.onRate}>
+                  <Icon name="timer" size="var(--icon)" />
+                  <span>Speed</span>
+                  <span className="note-value" data-testid="sheet-rate-value">{playback.rate}x</span>
+                </button>
+              )}
               {playback.cc && (
                 <button type="button" className="note-chip" data-testid="sheet-cc" aria-label="Captions" aria-pressed={playback.cc.on} onClick={playback.cc.onToggle}>
                   <Icon name="text-align-left" size="var(--icon)" />
