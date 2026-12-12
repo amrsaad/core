@@ -331,7 +331,7 @@ const GEOM = () => {
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) if (hit(parts[names[i]], parts[names[j]])) overlaps.push(`${names[i]} x ${names[j]}`);
   for (const [n, c] of [['content', content], ['band', form === 'video' ? band : null]]) for (const nm of names) if (c && hit(c, parts[nm])) overlaps.push(`${n} x ${nm}`);
   // Text im Inhalt (Kinder) liegt ganz zwischen Kopf und Aktionsreihe
-  const lo = head ? head.b : 0, hi = actions ? actions.t : form !== 'text' && bar ? bar.t : H; // Runde 77: im Video-Reiter schwebt die Leiste wie im Audio-Reiter
+  const lo = head ? head.b : 0, hi = actions ? actions.t : bar ? bar.t : H; // Runde 77: im Video-Reiter schwebt die Leiste wie im Audio-Reiter, Runde 78: ebenso im Text-Reiter
   const outside = inner.some((r) => r.t < lo - 0.5 || r.b > hi + 0.5);
   // Der Hook liegt ganz im Inhaltsblock (nichts verdeckt, nichts darunter geschnitten)
   const hookInside = !hook || !content || (hook.t >= content.t - 0.5 && hook.b <= content.b + 0.5);
@@ -345,7 +345,7 @@ const GEOM = () => {
   return {
     W, H, safeB, safeT, form, head, actions, bar, band, content, hook, lyrics, btns, overlaps, outside, hookInside, stackOverlap,
     scrollX: document.documentElement.scrollWidth > W + 1, scrollY: document.scrollingElement.scrollHeight > H + 1,
-    outsideWindow: (form !== 'text' ? [head, bar] : [head, actions, bar]).some((r) => !r || r.l < -0.5 || r.r > W + 0.5 || r.t < -0.5 || r.b > H + 0.5),
+    outsideWindow: [head, bar].some((r) => !r || r.l < -0.5 || r.r > W + 0.5 || r.t < -0.5 || r.b > H + 0.5),
     // Unterkante der letzten Taste der Leiste über der sicheren Unterkante
     lowest: Math.max(...[...document.querySelectorAll('.ph-bar button, .pb-bar button')].filter(vis).map((e) => e.getBoundingClientRect().bottom)),
   };
@@ -397,13 +397,13 @@ const geomOk = (g, tag, c, notes) => {
   must('Leiste im Fenster', !g.outsideWindow && g.scrollX === false && g.scrollY === false, { head: g.head, actions: g.actions, bar: g.bar });
   // Runde 75: im Audio-Reiter schwebt die Leiste (60 px) im Abstand --ph-pb über der Unterkante, es gibt keine Aktionsreihe mehr
   // Runde 77: audio heißt hier schwebende Leiste (Audio und Video)
-  const audio = g.form !== 'text';
+  const audio = true; // Runde 78: auch im Text-Reiter schwebt die Leiste (ohne Play-Taste), keine Aktionsreihe
   const isAudio = g.form === 'audio';
   must('Leiste über der sicheren Unterkante', g.bar && (audio ? g.bar.b <= g.H - g.safeB + 0.5 && g.bar.b >= g.H - Math.max(16, g.safeB) - 0.5 : Math.abs(g.bar.b - g.H) <= 0.5) && g.lowest <= g.H - g.safeB + 1.5, { lowest: g.lowest, H: g.H, safeB: g.safeB, bar: g.bar });
   if (!audio) must('Aktionsreihe direkt über der Leiste', g.actions && g.bar && Math.abs(g.actions.b - g.bar.t) <= 1, { actions: g.actions, bar: g.bar });
   must('Kopf unter der Statusleiste', g.head && g.head.b - g.safeT >= 43.5 && g.head.b - g.safeT <= 44.5, { head: g.head, safeT: g.safeT });
   must('keine Überschneidung', g.overlaps.length === 0 && !g.outside && !g.stackOverlap, { overlaps: g.overlaps, outside: g.outside, stack: g.stackOverlap });
-  must('alle Tasten mindestens 44 px', g.btns.length >= (audio ? 9 : 7) && g.btns.every((b) => b.w >= 43.5 && b.h >= 43.5), g.btns.filter((b) => b.w < 43.5 || b.h < 43.5));
+  must('alle Tasten mindestens 44 px', g.btns.length >= (g.form === 'text' ? 8 : 9) && g.btns.every((b) => b.w >= 43.5 && b.h >= 43.5), g.btns.filter((b) => b.w < 43.5 || b.h < 43.5));
   must('Tasten im Fenster', g.btns.every((b) => b.l >= -0.5 && b.r <= g.W + 0.5 && b.t >= 0 && b.b <= g.H + 0.5), g.btns);
   if (g.hook && !audio) must('Hook nicht abgeschnitten', g.hook.sh <= g.hook.ch + 3 && g.hookInside, g.hook);
   // Runde 75: im Audio ist der Titel auf zwei Zeilen begrenzt (Auslassung), er liegt ganz im Inhaltsblock
@@ -1383,14 +1383,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.locator('nav [aria-label=Feed]').click(); await waitFor(pg, () => document.querySelector('.vfeed')?.dataset.area === 'body', undefined, 4000); await pg.waitForTimeout(900);
           const f1 = await pg.evaluate(SNAP);
           c[`${T} zurück im Feed: Farbwelt kehrt zurück (html, body, #root, Band, theme-color)`] = [f1.html, f1.body, f1.root, f1.band].every((x) => x === 'rgb(6, 52, 43)') && f1.theme === f0.theme && f1.coreBase === base;
-          // Runde 75: Abrufkarte offen, dann Text-Reiter: theme-color ist der Ausgangswert, weder Farbwelt noch Schwarz der Karte
+          // Runde 75: Abrufkarte offen, dann Text-Reiter (Runde 78: mit Farbwelt)
           await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id)); await waitFor(pg, () => !!document.querySelector('[data-testid=recall-page]'), undefined, 6000); await pg.waitForTimeout(700);
           const rc = await pg.evaluate(SNAP);
           c[`${T} Abrufkarte: theme-color ist das Schwarz der Karte, Ausgangswert bleibt gemerkt`] = rc.theme === '#0B0B0D' && rc.coreBase === base;
           await pg.locator('[data-testid=form-switch] button:has-text("Text")').click(); await waitFor(pg, () => document.querySelector('.vfeed')?.dataset.form === 'text', undefined, 6000); await pg.waitForTimeout(1000);
           const tx = await pg.evaluate(SNAP);
           r.notes[`${T} Abrufkarte dann Text`] = { rc, tx };
-          c[`${T} Abrufkarte offen, dann Text-Reiter: theme-color hat den Ausgangswert (nicht Farbwelt, nicht Schwarz)`] = tx.theme === base && tx.theme !== '#0B0B0D' && tx.coreBase === null && tx.area === null;
+          // Runde 78: der Text-Reiter hat auch eine Farbwelt: theme-color ist ihr Grundton (nicht das Schwarz der Karte), der Ausgangswert bleibt gemerkt
+          c[`${T} Abrufkarte offen, dann Text-Reiter: theme-color ist der Grundton der Farbwelt des Bereichs (nicht Schwarz der Karte), Ausgangswert gemerkt`] = ({ brain: '#1B1650', body: '#06342B', beat: '#3D1F05' })[tx.area] === String(tx.theme).toUpperCase() && tx.coreBase === base;
           c[`${T} keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();
         }
@@ -2680,17 +2681,20 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         if (form === 'text') {
           for (const [label, id] of [['kurz', idOf(48)], ['lang', idOf(56)], ...(size.height >= 800 ? [['sehr lang', idOf(57)]] : [])]) {
             await showMoment(pg, id);
-            const t = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); const h = document.querySelector('[data-testid=hook]').getBoundingClientRect(); const head = document.querySelector('.ph-head').getBoundingClientRect(); const bar = document.querySelector('[data-testid=ph-actions]').getBoundingClientRect(); const src = document.querySelector('[data-testid=text-source]')?.getBoundingClientRect(); return { sh: v.scrollHeight, ch: v.clientHeight, hookTop: h.top, headB: head.bottom, fit: v.dataset.tfit, scroll: v.dataset.tscroll, srcB: src ? src.bottom : null, actT: bar.top, hookSize: parseFloat(getComputedStyle(document.querySelector('[data-testid=hook]')).fontSize), bodySize: parseFloat(getComputedStyle(document.querySelector('[data-testid=text-body]')).fontSize) }; });
+            const t = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); const h = document.querySelector('[data-testid=hook]').getBoundingClientRect(); const head = document.querySelector('.ph-head').getBoundingClientRect(); const bar = document.querySelector('[data-testid=ph-bar]').getBoundingClientRect(); const src = document.querySelector('[data-testid=text-source]')?.getBoundingClientRect(); return { sh: v.scrollHeight, ch: v.clientHeight, hookTop: h.top, headB: head.bottom, fit: v.dataset.tfit, scroll: v.dataset.tscroll, srcB: src ? src.bottom : null, actT: bar.top, hookSize: parseFloat(getComputedStyle(document.querySelector('[data-testid=hook]')).fontSize), bodySize: parseFloat(getComputedStyle(document.querySelector('[data-testid=text-body]')).fontSize) }; });
             const k = `${tag} Text ${label}`;
             r.notes[k] = t;
             await pg.screenshot({ path: `${out}/${name}-${size.name}-text-${label.replace(' ', '')}.png` });
-            c[`${k} ohne Scrollen`] = t.sh <= t.ch + 1 && t.scroll === 'no';
+            // Runde 78: kleinste Stufe 17/25 statt 15/22 und Rand 24/36 statt 20/20: der sehr lange Text darf bei 390x844 als letzter Ausweg scrollen (kleinste Stufe), alle anderen passen weiter
+            const scrolls78 = label === 'sehr lang' && t.scroll === 'yes' && t.fit === '4';
+            c[`${k} ohne Scrollen (sehr lang: höchstens als Ausweg in der kleinsten Stufe)`] = (t.sh <= t.ch + 1 && t.scroll === 'no') || scrolls78;
             c[`${k} Überschrift unter der Kopfleiste`] = t.hookTop >= t.headB - 0.5;
-            c[`${k} Quelle über der Aktionsreihe`] = t.srcB === null || t.srcB <= t.actT + 0.5;
-            c[`${k} Mindestgrößen`] = t.bodySize >= 15 && t.hookSize >= 20;
+            c[`${k} Quelle über der Aktionsreihe (beim Scrollen im Textfeld, das über der Leiste endet)`] = scrolls78 ? t.ch > 0 : t.srcB === null || t.srcB <= t.actT + 0.5;
+            c[`${k} Mindestgrößen (Runde 78: Text 17, Titel 19)`] = t.bodySize >= 17 && t.hookSize >= 19;
             const i0 = await idx(pg);
+            if (scrolls78) { await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); v.scrollTop = v.scrollHeight; }); await pg.waitForTimeout(250); }
             await touchSwipe(pg, '[data-testid=text-view]', 200, 600, 300);
-            c[`${k} Wisch wechselt sofort`] = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 3000);
+            c[`${k} Wisch wechselt sofort (beim Scrollen am Textende)`] = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 3000);
             c[`${k} Diagzeile`] = await pg.evaluate(([i]) => window.__core.diag().some((x) => x === `text: fit ${i} step=${document.querySelector('[data-testid=text-view]')?.dataset.tfit ?? 'x'} scroll=no`) || window.__core.diag().some((x) => x.startsWith(`text: fit ${i} step=`)), [id]);
           }
         }
@@ -2978,11 +2982,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await touchSwipe(pg, '[data-testid=text-view]', 200, 600, 300);
       c.auswegWischAmEndeWechselt = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 3000);
       // Previous und Next
-      await pg.locator('[data-testid=ctl-prev]').click();
+      // Runde 78: Voriger und Nächster liegen im Text-Reiter im Blatt Mehr (die Leiste hat Like, Save, Share, Mehr)
+      await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-prev]'), undefined, 3000); await pg.waitForTimeout(300);
+      await pg.locator('[data-testid=sheet-prev]').click();
       c.textPrevious = await waitFor(pg, (i) => window.__core.idx() === i, i0, 3000);
-      await pg.locator('[data-testid=ctl-next]').click();
+      await pg.waitForTimeout(400);
+      await pg.locator('[data-testid=more]').click(); await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-next]'), undefined, 3000); await pg.waitForTimeout(300);
+      await pg.locator('[data-testid=sheet-next]').click();
       c.textNext = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 3000);
-      c.textLeisteOhneGotIt = (await pg.evaluate(() => [...document.querySelectorAll('[data-testid=ph-bar] button')].map((b) => b.textContent.trim()).join('|'))) === 'Previous|Next';
+      await pg.waitForTimeout(400);
+      c.textLeisteOhneGotIt = (await pg.evaluate(() => [...document.querySelectorAll('[data-testid=ph-bar] button')].map((b) => b.getAttribute('aria-label')).join('|'))) === 'Like|Save|Share|More options';
       // Kurzer Text: der Wisch geht sofort
       await showMoment(pg, idOf(48));
       const j0 = await idx(pg);
@@ -3308,7 +3317,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       // Reiter Text und Video im kurzen Fenster: Feed und Leiste am Fenster
       await gotoTab(oA.pg, 'text'); await showMoment(oA.pg, idOf(48)); await oA.pg.waitForTimeout(500);
       const tx = await oA.pg.evaluate(MEAS);
-      c['Gerät Text-Reiter: Feed und Leiste bei innerHeight, alle Tasten im Fenster'] = Math.abs(tx.feed.b - tx.ih) <= 0.5 && Math.abs(tx.bar.b - tx.ih) <= 0.5 && tx.short === true && tx.btns.every((x) => x.b <= tx.ih + 0.01);
+      // Runde 78: im Text-Reiter schwebt die Leiste wie im Audio- und Video-Reiter
+      c['Gerät Text-Reiter: Feed bei innerHeight, schwebende Leiste und alle Tasten im Fenster'] = Math.abs(tx.feed.b - tx.ih) <= 0.5 && tx.bar.b <= tx.ih - 0.5 && tx.bar.b >= tx.ih - 40 && tx.short === true && tx.btns.every((x) => x.b <= tx.ih + 0.01);
       await oA.pg.locator('[data-testid=form-switch] button:has-text("Video")').click(); await waitFor(oA.pg, () => window.__core.moment() && window.__core.state() === 1, undefined, 8000); await oA.pg.waitForTimeout(700);
       const vd = await oA.pg.evaluate(MEAS);
       // Runde 77: im Video-Reiter schwebt die Leiste (wie im Audio-Reiter) über der Unterkante: der Feed endet bei innerHeight, die Leiste ganz im Fenster
@@ -3969,8 +3979,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const gapL = L ? L.pL - (L.ql + L.bl) : NaN; const gapA = A ? (A.qr - A.br) - A.pR : NaN;
         console.error(`53 ${pn} Latein: dir ${L?.dir}, Linie links ${L?.bl} rechts ${L?.br}, Einzug links ${L?.pl}, Zitat ${L?.ql}..${L?.qr}, Text ${L?.pL}..${L?.pR}, Abstand Linie zu Text ${gapL}`);
         console.error(`53 ${pn} Arabisch: dir ${A?.dir}, Linie links ${A?.bl} rechts ${A?.br}, Einzug rechts ${A?.pr}, Zitat ${A?.ql}..${A?.qr}, Text ${A?.pL}..${A?.pR}, Abstand Linie zu Text ${gapA}, Ausrichtung ${A?.ta}`);
-        c[`53 ${pn} lateinisch: Zitat dir ltr, Linie links (2 px), rechts keine, Einzug links`] = !!L && L.dir === 'ltr' && L.bl === 2 && L.br === 0 && L.pl > 0 && L.pr === 0;
-        c[`53 ${pn} arabisch: Zitat dir rtl, lang ar, Linie rechts (2 px), links keine, Einzug rechts`] = !!A && A.dir === 'rtl' && A.lang === 'ar' && A.br === 2 && A.bl === 0 && A.pr > 0 && A.pl === 0;
+        // Runde 78: keine Rahmen im Text-Reiter, die Zitatlinie und ihr Einzug entfallen (Rand 0 und Einzug 0 auf beiden Seiten)
+        c[`53 ${pn} lateinisch: Zitat dir ltr, keine Linie, kein Einzug (Runde 78)`] = !!L && L.dir === 'ltr' && L.bl === 0 && L.br === 0 && L.pl === 0 && L.pr === 0;
+        c[`53 ${pn} arabisch: Zitat dir rtl, lang ar, keine Linie, kein Einzug (Runde 78)`] = !!A && A.dir === 'rtl' && A.lang === 'ar' && A.br === 0 && A.bl === 0 && A.pr === 0 && A.pl === 0;
         c[`53 ${pn} arabisch: Linie rechts vom Text, Text links davon mit Einzug (Textfläche endet am Einzug vor der Linie)`] = !!A && Math.abs(A.pR - (A.qr - A.br - A.pr)) <= 0.5 && A.tR <= A.qr - A.br - A.pr + 0.5 && A.tL >= A.ql;
         c[`53 ${pn} Abstand Linie zu Text gleich wie bei Latein (0,5 px), gleiche Zitatbreite`] = !!L && !!A && Math.abs(gapL - gapA) <= 0.5 && Math.abs(L.ql - A.ql) <= 0.5 && Math.abs(L.qr - A.qr) <= 0.5;
         const tx = A?.text ?? '';
@@ -4201,7 +4212,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const grab = (pg) => pg.evaluate(() => {
           const q = (s) => document.querySelector(s);
           const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: +b.left.toFixed(1), t: +b.top.toFixed(1), r: +b.right.toFixed(1), b: +b.bottom.toFixed(1) }; };
-          const chip = R(q('.vslot[aria-hidden=false] .ph-chip, .vtext .dc-chip, .ph-chip, .dc-chip, .pa-meta, .pv-meta'));
+          const chip = R(q('.vslot[aria-hidden=false] .ph-chip, .vtext .pa-kicker, .vtext .dc-chip, .ph-chip, .dc-chip, .pa-meta, .pv-meta'));
           return { chip, hook: R(q('[data-testid=hook]')), tabs: R(q('.ph-tabs')), card: R(q('[data-testid=ph-lyrics]')) ?? R(q('[data-testid=ph-apply]')), apply: R(q('[data-testid=ph-apply]')), meta: R(q('[data-testid=ph-origin]')), actions: R(q('[data-testid=ph-actions]')) };
         });
         // Video
@@ -4212,11 +4223,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         { const o = await open(type, size, { tab: 'text' }); for (const [id, k] of [[48, 'text kurz'], [56, 'text mittel'], [57, 'text lang'], [47, 'text langer Hook']]) { await showMoment(o.pg, idOf(id)); await o.pg.waitForTimeout(300); rows.push({ k, ...(await grab(o.pg)) }); } await o.browser.close(); }
         { const o = await open(type, size, { tab: 'text', pool: POOL_T }); for (const [id, k] of [[63, 'text Takeaway'], [64, 'text Takeaway alt']]) { await showMoment(o.pg, idOf(id)); await o.pg.waitForTimeout(300); rows.push({ k, ...(await grab(o.pg)) }); } await o.browser.close(); }
         r.notes[`${tag} Messwerte`] = rows.map((x) => ({ k: x.k, chipL: x.chip?.l, chipT: x.chip?.t, tabsB: x.tabs?.b, hookL: x.hook?.l, cardL: x.card?.l, applyL: x.apply?.l, metaL: x.meta?.l }));
-        // Runde 75: im Audio-Reiter gilt der Rand 24 (Meta-Zeile, Zeilenfläche), in Video und Text bleibt 20
-        const edge = (x) => (x.k.startsWith('audio') || x.k === 'video' ? 24 : 20);
-        c[`${tag}: Chip links bei 20 im Text, Meta-Zeile in Audio und Video bei 24 (1 px)`] = rows.every((x) => x.chip && Math.abs(x.chip.l - edge(x)) <= 1);
-        c[`${tag}: Hook links bei 20 im Text, bei 24 im Video, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)`] = rows.every((x) => x.hook && (x.k.startsWith('audio') ? x.hook.l >= x.chip.l + 48 && x.hook.l <= x.chip.l + 48 + 16 + 1 : Math.abs(x.hook.l - (x.k === 'video' ? 24 : 20)) <= 1));
-        c[`${tag}: Karten links bei 20 (Apply-Karte), Audio-Fläche links bei 24, Herkunftszeile links bei 20`] = rows.every((x) => (!x.card || Math.abs(x.card.l - edge(x)) <= 1) && (!x.meta || Math.abs(x.meta.l - 20) <= 1));
+        // Runde 75: im Audio-Reiter gilt der Rand 24 (Meta-Zeile, Zeilenfläche), Runde 78: auch im Text-Reiter links 24 (rechts 36)
+        const edge = () => 24;
+        c[`${tag}: Meta-Zeile links bei 24 in allen Reitern (1 px)`] = rows.every((x) => x.chip && Math.abs(x.chip.l - edge(x)) <= 1);
+        c[`${tag}: Titel links bei 24 im Text und im Video, im Audio rechts neben dem 48-px-Titelbild der Meta-Zeile (1 px)`] = rows.every((x) => x.hook && (x.k.startsWith('audio') ? x.hook.l >= x.chip.l + 48 && x.hook.l <= x.chip.l + 48 + 16 + 1 : Math.abs(x.hook.l - 24) <= 1));
+        c[`${tag}: Apply-Absatz, Audio-Fläche und Herkunftszeile links bei 24`] = rows.every((x) => (!x.card || Math.abs(x.card.l - edge(x)) <= 1) && (!x.meta || Math.abs(x.meta.l - 24) <= 1));
         const noVideo = rows.filter((x) => x.k.startsWith('text')); // Runde 75: Audio hat eine eigene Kopfzeile (Wörter statt Segment), eigene Prüfung unten
         c[`${tag}: Abstand Reiterleiste zu Chip 24 im Text bei jeder Textlänge (1 px)`] = noVideo.every((x) => x.chip && x.tabs && Math.abs((x.chip.t - x.tabs.b) - noVideo[0].chip.t + noVideo[0].tabs.b) <= 1 && Math.abs((x.chip.t - x.tabs.b) - 24) <= 4);
         c[`${tag}: Chip-Oberkante im Text überall gleich (1 px)`] = noVideo.every((x) => Math.abs(x.chip.t - noVideo[0].chip.t) <= 1);
@@ -4239,7 +4250,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         return {
           id: window.__core.moment().id, text: tx.slice(0, 300), applyN: cnt(app), originN: cnt(orig), heute: /heute anwenden/i.test(tx), applyHead: (tx.match(/Apply today/gi) ?? []).length, source: !!document.querySelector('[data-testid=text-source]'),
           head: R(v.querySelector('.ptx-head')), hook: R(v.querySelector('.ptx-hook')), quote: R(v.querySelector('.dtx-quote')), body: v.querySelector('[data-testid=text-body]')?.textContent ?? '', meta: R(v.querySelector('[data-testid=ph-origin]')), metaText: v.querySelector('[data-testid=ph-origin]')?.textContent ?? null, card: R(v.querySelector('[data-testid=ph-apply]')),
-          actions: R(document.querySelector('[data-testid=ph-actions]')), view: R(v), scroll: v.dataset.tscroll, fit: v.dataset.tfit, sh: v.scrollHeight, ch: v.clientHeight,
+          actions: R(document.querySelector('[data-testid=ph-bar]')), view: R(v), scroll: v.dataset.tscroll, fit: v.dataset.tfit, sh: v.scrollHeight, ch: v.clientHeight,
         };
       }, ['x', TK_O, TK_A]);
       for (const [id, quote] of [[63, true], [64, false]]) {
@@ -4288,7 +4299,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         r.notes[kk] = { st: S.st, kind: S.kind, content: S.content, before };
         c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= S.lh - 0.5 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
         c[`${kk}: schneidet kein Rechteck von Chip, Kanal, Überschrift, Inhalt, Karte, Aktionsreihe, Leiste, Kopf`] = !!S.st && Object.entries(S.others).every(([n, rr]) => skip.has(n) || !hitR(S.st, rr)) && S.kids.every((rr) => !hitR(S.st, rr));
-        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'video' ? S.others.leiste.t - S.st.b >= 1 && S.others.hook.b <= S.st.t + 0.5 : form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : Math.abs(S.st.b - S.others.aktionen.t) <= 1 && S.content.b <= S.st.t + 0.5);
+        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'video' ? S.others.leiste.t - S.st.b >= 1 && S.others.hook.b <= S.st.t + 0.5 : form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : S.others.leiste.t - S.st.b >= 1 && S.content.b <= S.st.t + 0.5); // Runde 78: im Text-Reiter über der schwebenden Leiste, Inhalt endet darüber
         // Meldung ohne Rest: Text wird bei sehr langer Meldung einzeilig mit Auslassung (Sync-Fehler und jede andere Art)
         await pg2.evaluate(() => { const sp = document.querySelector('.status > span'); sp.textContent = 'Sync failed, will retry, the server did not answer in time and the next attempt starts in a minute or so'; });
         const L = await stat();
