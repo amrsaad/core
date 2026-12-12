@@ -1,0 +1,79 @@
+// Runde 78: Text-Reiter der Handy-Ansicht im Aufbau von Audio und Video (Farbwelt, Meta-Zeile, Lesetext in Source Serif 4, Lesefortschritt, gleiche Leiste ohne Play). Prüft die Quellen, nicht die Darstellung (die prüft phoneview.mjs, PV_ONLY=78).
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const css = readFileSync(new URL('../src/moments/phone/phone.css', import.meta.url), 'utf8');
+const feed = readFileSync(new URL('../src/moments/MomentFeed.tsx', import.meta.url), 'utf8');
+const text = readFileSync(new URL('../src/moments/phone/PhoneText.tsx', import.meta.url), 'utf8');
+const bar = readFileSync(new URL('../src/moments/phone/PhoneTransport.tsx', import.meta.url), 'utf8');
+const sheet = readFileSync(new URL('../src/moments/NoteSheet.tsx', import.meta.url), 'utf8');
+const content = readFileSync(new URL('../src/moments/phone/PhoneContent.tsx', import.meta.url), 'utf8');
+
+describe('Runde 78: Text-Reiter', () => {
+  it('Farbwelt, Abrufkarte und theme-color gelten in allen drei Reitern, theme-color hat weiter einen Schreiber', () => {
+    expect(feed).toContain('data-area={ph && active && m ? m.area : undefined}');
+    expect(feed).toContain("data-recall={ph && active && m && recall && !desk ? '' : undefined}");
+    expect(feed).toContain("{ph && form === 'text' && m && !forYou && <AreaThemeColor area={m.area} live={active} />}");
+    expect(content).toContain('export function AreaThemeColor');
+    // nur eine Stelle schreibt theme-color
+    expect(content.match(/meta\.setAttribute\('content'/g)).toHaveLength(2);
+    expect(content.match(/function paintTheme/g)).toHaveLength(1);
+  });
+  it('Audio und Video bleiben im Aussehen: ihre Selektoren und Werte sind unverändert, die Tippfläche bleibt Audio vorbehalten', () => {
+    expect(css).toMatch(/\.pa-kicker \{[^}]*font-size: 13px;[^}]*font-weight: 500;/);
+    expect(css.match(/\[data-form='audio'\]\[data-area/g)).toHaveLength(1);
+    expect(css).toContain(".vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'][data-area] { --ph-status: 0px; }");
+  });
+  it('dieselbe Leiste, Dock-Höhe wie Audio und Video, ohne Play-Taste und ohne Fortschrittslinie', () => {
+    expect(feed).toMatch(/\{ph && m && !forYou && \(\s*<PhoneAudioBar\s+m=\{m\}\s+showPlay=\{form !== 'text'\}/);
+    expect(feed).not.toContain('PhoneTextBar');
+    expect(feed).not.toContain('<PhoneActions');
+    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='audio'\],\s*\.vfeed\[data-phone\]\[data-form='video'\],\s*\.vfeed\[data-phone\]\[data-form='text'\] \{\s*--ph-act-h: 0px;\s*--ph-bar-h: calc\(68px \+ var\(--ph-pb\)\);/);
+    expect(bar).toContain('const showPlay = p.showPlay !== false;');
+    expect(bar).toContain('{showPlay && (\n          <div className="pb-line"');
+    expect(bar).toContain('className="pb-gap"');
+    expect(css).toMatch(/\.pb-gap \{ width: 52px; height: 52px; pointer-events: none; \}/);
+  });
+  it('Meta-Zeile wie in Audio und Video (gleiche Klassen), Titel in Source Serif 4 mit Gewicht 600', () => {
+    expect(text).toContain('className="pa-kicker" data-testid="speaker-line"');
+    expect(css).toMatch(/\.ptx-hook \{[^}]*font-family: var\(--font-brain\);[^}]*font-weight: 600;/);
+  });
+  it('Text 27/37 in Source Serif 4, Gewicht 400, Tinte, Stufen 24/33, 21/30, 19/27, 17/25', () => {
+    expect(css).toMatch(/--fq: 27px; --fql: 37px;/);
+    expect(css).toMatch(/\[data-tfit='1'\] \{[^}]*--fq: 24px; --fql: 33px;/);
+    expect(css).toMatch(/\[data-tfit='2'\] \{[^}]*--fq: 21px; --fql: 30px;/);
+    expect(css).toMatch(/\[data-tfit='3'\] \{[^}]*--fq: 19px; --fql: 27px;/);
+    expect(css).toMatch(/\[data-tfit='4'\] \{[^}]*--fq: 17px; --fql: 25px;/);
+    expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-body \{[^}]*font-family: var\(--font-brain\); font-weight: 400;[^}]*color: var\(--w-ink\);/);
+    expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-rtl \{ font-family: var\(--font-ar\);/);
+  });
+  it('Rand links 24 px, rechts 36 px, keine Rahmen, keine Karten', () => {
+    expect(css).toMatch(/padding: var\(--fpt\) 36px var\(--fpb\) 24px;/);
+    expect(css).toMatch(/\.vfeed\[data-phone\] \.dtx-quote \{ margin: 0; padding: 0; border: 0; \}/);
+    expect(css).toMatch(/\.vfeed\[data-phone\] \.dtx-apply \{ margin: 0; padding: 0; border: 0; border-radius: 0; background: none;/);
+  });
+  it('Lesefortschritt: Strich 3 px, 14 px vom rechten Rand, Grund Leistenfarbe, Füllung Akzent, nur bei scrollendem Text', () => {
+    expect(css).toMatch(/\.ptx-prog \{[^}]*right: 14px; width: 3px; top: var\(--ph-top\);[^}]*background: var\(--w-bar\);/);
+    expect(css).toMatch(/\.ptx-prog-fill \{[^}]*background: var\(--w-acc\);/);
+    expect(css).toContain(".ptx-prog[data-show='no'] { display: none; }");
+    expect(text).toContain("el.dataset.tscroll === 'yes' && max > 1");
+    expect(text).toContain('el.scrollTop / max');
+    // über dem Textfeld (z-index 12 in feed.css)
+    expect(css).toMatch(/\.ptx-prog \{[^}]*z-index: 13;/);
+  });
+  it('Abrufkarte bleibt im Text-Reiter bei 20 px Rand, schwarz kommt aus der Farbwelt Abruf', () => {
+    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='text'\]\[data-area\]\[data-recall\] \.vrecall-page \{ padding-left: var\(--s-5\); padding-right: var\(--s-5\); \}/);
+    expect(css).toContain('--w-bg: var(--world-recall-bg)');
+  });
+  it('Blatt Mehr im Text: Voriger und Nächster statt der alten Tasten, kein Tempo, keine Untertitel', () => {
+    expect(feed).toContain("playback={ph ? { rate: form !== 'text' ? rateOf(state.settings) : undefined");
+    expect(feed).toContain("cc: form !== 'text' && hasCues(note)");
+    expect(sheet).toContain('{playback.rate !== undefined && (');
+  });
+  it('Wisch- und Gestenlogik des Textfelds bleibt (Touch, Doppeltipp, Gelesen-Zählung)', () => {
+    expect(feed).toContain('onTouchEnd={(e) => {');
+    expect(feed).toContain('onDoubleClick={(e) => {');
+    expect(feed).toContain('onScroll={checkTextEnd}');
+    expect(feed).toContain('usePhoneTextFit(textBox, ph && form === \'text\' && !forYou');
+  });
+});

@@ -7,21 +7,21 @@ const feed = readFileSync(new URL('../src/moments/MomentFeed.tsx', import.meta.u
 const content = readFileSync(new URL('../src/moments/phone/PhoneContent.tsx', import.meta.url), 'utf8');
 
 describe('Runde 77: Video-Reiter', () => {
-  it('Farbwelt, Abrufkarte und theme-color gelten für Audio und Video, nicht für Text', () => {
-    expect(feed).toContain("data-area={ph && active && form !== 'text' && m ? m.area : undefined}");
-    expect(feed).toContain("data-recall={ph && active && form !== 'text' && m && recall && !desk ? '' : undefined}");
-    expect(feed).toContain("{ph && active && form !== 'text' && m && recall && !desk && <RecallThemeColor />}");
+  it('Farbwelt, Abrufkarte und theme-color gelten für Audio und Video (ab Runde 78 auch für Text, siehe round78.test.ts)', () => {
+    expect(feed).toContain('data-area={ph && active && m ? m.area : undefined}');
+    expect(feed).toContain("data-recall={ph && active && m && recall && !desk ? '' : undefined}");
+    expect(feed).toContain('{ph && active && m && recall && !desk && <RecallThemeColor />}');
     // nur die Tippfläche .vtap bleibt Audio vorbehalten
     expect(css.match(/\[data-form='audio'\]\[data-area/g)).toHaveLength(1);
   });
-  it('dieselbe schwebende Leiste wie im Audio-Reiter, Aktionsreihe nur noch im Text', () => {
-    expect(feed).toMatch(/\{ph && m && !forYou && form !== 'text' && \(\s*<PhoneAudioBar/);
+  it('dieselbe schwebende Leiste wie im Audio-Reiter (ab Runde 78 auch im Text, ohne Play), keine Aktionsreihe mehr', () => {
+    expect(feed).toMatch(/\{ph && m && !forYou && \(\s*<PhoneAudioBar/);
     expect(feed).not.toContain('<PhoneTransport');
-    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='audio'\],\s*\.vfeed\[data-phone\]\[data-form='video'\] \{\s*--ph-act-h: 0px;\s*--ph-bar-h: calc\(68px \+ var\(--ph-pb\)\);/);
+    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='audio'\],\s*\.vfeed\[data-phone\]\[data-form='video'\],\s*\.vfeed\[data-phone\]\[data-form='text'\] \{\s*--ph-act-h: 0px;\s*--ph-bar-h: calc\(68px \+ var\(--ph-pb\)\);/);
     expect(css).toContain(".vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'][data-area] { --ph-status: 0px; }");
   });
   it('Tempo, Untertitel, Notiz und Quelle liegen im Blatt Mehr', () => {
-    expect(feed).toContain("playback={ph && form !== 'text' ? {");
+    expect(feed).toContain("playback={ph ? { rate: form !== 'text' ? rateOf(state.settings) : undefined");
   });
   it('Titel in Space Grotesk 600 mit drei Stufen, Meta-Zeile 13/16', () => {
     expect(css).toMatch(/\.ph-video \.pv-hook \{[^}]*font-family: var\(--font-lyric\);[^}]*font-weight: 600;[^}]*font-size: 32px; line-height: 36px/);

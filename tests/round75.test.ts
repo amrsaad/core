@@ -114,8 +114,8 @@ describe('Runde 75 Auflagen', () => {
   const content = rd('../src/moments/phone/PhoneContent.tsx');
   const sheet = rd('../src/moments/NoteSheet.tsx');
   const css = rd('../src/moments/phone/phone.css');
-  it('Farbwelt nur im aktiven Audio- und Video-Reiter', () => {
-    expect(feed).toContain("data-area={ph && active && form !== 'text' && m ? m.area : undefined}");
+  it('Farbwelt nur im aktiven Reiter (Audio, Video, ab Runde 78 auch Text)', () => {
+    expect(feed).toContain('data-area={ph && active && m ? m.area : undefined}');
     expect(feed).toContain('live={active}');
     expect(content).toContain('p.live !== false');
     expect(content).toContain('coreBase');
