@@ -184,7 +184,9 @@ const M156 = T78(156, 'brain', { hook: `Testmoment 156 brain, ein Satz${LONG}${L
 const M157 = T78(157, 'body', { hook: AR_T, excerpt: Array.from({ length: 8 }, () => AR_TXT).join('\n') });
 const M159 = T78(159, 'beat', { hook: 'Testmoment 159 beat, ein Satz', excerpt: SENT78(1) });
 const M158 = T78(158, 'brain', { kind: 'takeaway', hook: 'Testsatz eins. Testsatz zwei.', quote: `„${TK_Q}“`, origin: TK_O, apply: `${TK_A} ${SENT78(3)}`, takeawayNr: 58, ref: 'Test-Takeaways, Nr. 58', excerpt: TK_RAW });
-const POOL_78 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M159, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+const M160 = T78(160, 'brain', { hook: `Testmoment 160 brain, ein Titel mit etwa hundert Zeichen, der deutlich länger ist als der kurze Text darunter ok`, excerpt: SENT78(1) });
+const M161 = T78(161, 'body', { hook: Array.from({ length: 6 }, () => 'هذا عنوان تجريبي').join(' '), excerpt: 'هذه جملة تجريبية واحدة للاختبار.' });
+const POOL_78 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M159, M160, M161, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 const POOL_W = await poolOf([130, 131, 132]);
 const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
@@ -405,7 +407,7 @@ const geomOk = (g, tag, c, notes) => {
   must('keine Überschneidung', g.overlaps.length === 0 && !g.outside && !g.stackOverlap, { overlaps: g.overlaps, outside: g.outside, stack: g.stackOverlap });
   must('alle Tasten mindestens 44 px', g.btns.length >= (g.form === 'text' ? 8 : 9) && g.btns.every((b) => b.w >= 43.5 && b.h >= 43.5), g.btns.filter((b) => b.w < 43.5 || b.h < 43.5));
   must('Tasten im Fenster', g.btns.every((b) => b.l >= -0.5 && b.r <= g.W + 0.5 && b.t >= 0 && b.b <= g.H + 0.5), g.btns);
-  if (g.hook && !audio) must('Hook nicht abgeschnitten', g.hook.sh <= g.hook.ch + 3 && g.hookInside, g.hook);
+  if (g.hook && g.form === 'text') must('Hook nicht abgeschnitten', g.hook.sh <= g.hook.ch + 3 && g.hookInside, g.hook);
   // Runde 75: im Audio ist der Titel auf zwei Zeilen begrenzt (Auslassung), er liegt ganz im Inhaltsblock
   // Runde 77: im Video ist der Titel ganz zu sehen oder in ganzen Zeilen geklemmt (Auslassung), nie halb abgeschnitten
   if (g.hook && g.form === 'video') must('Titel vollständig oder in ganzen Zeilen und im Inhalt', g.hookInside && g.hook.lh > 0 && Math.abs(g.hook.ch / g.hook.lh - Math.round(g.hook.ch / g.hook.lh)) <= 0.1, g.hook);
@@ -479,6 +481,27 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     process.exit(1);
   }, 35 * 60 * 1000);
   try {
+    // ---------- Messung der Stufen aller Text-Testmomente (nur mit PV_ONLY=fit, zum Vergleich zweier Builds, keine Prüfungen) ----------
+    if (process.env.PV_ONLY === 'fit') {
+      sec('Stufen aller Text-Testmomente');
+      const ids = [...Array.from({ length: 12 }, (_, i) => 46 + i), 63, 64, 83];
+      const poolFit = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, ...ALL.filter((m) => m.form === 'text' && ids.includes(numOf(m))), M159, M160, M161, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+      for (const size of [SIZES[0], SIZES[1]]) {
+        const o = await open(type, size, { pool: poolFit, tab: 'text' });
+        const pg = o.pg; const tab = {};
+        for (const n of [...ids, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161]) {
+          await showMoment(pg, idOf(n));
+          const ok = await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]'), idOf(n), 6000);
+          await pg.waitForTimeout(500);
+          tab[n] = ok ? await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); return { step: v.dataset.tfit, scroll: v.dataset.tscroll, fits: v.scrollHeight <= v.clientHeight + 1 }; }) : 'nicht angezeigt';
+        }
+        r.notes[`Stufen ${size.name}`] = tab;
+        console.error(`FIT ${size.name} ${JSON.stringify(tab)}`);
+        await o.browser.close();
+      }
+      throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 78: Text-Reiter, Farbwelt, Meta-Zeile, Lesetext in Source Serif 4, Lesefortschritt, schwebende Leiste ohne Play, Blatt Mehr, Abrufkarte ----------
     if (!process.env.PV_ONLY || process.env.PV_ONLY === '78') {
     sec('Runde 78: Text-Reiter, Farbwelt, Meta-Zeile, Lesetext, Lesefortschritt, Leiste ohne Play, Blatt Mehr, Abrufkarte');
@@ -489,8 +512,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         beat: { bg: [61, 31, 5], hex: '#3D1F05', label: 'Beat', ink: [255, 243, 222], soft: [255, 203, 125], bar: [94, 50, 9], acc: [255, 197, 107] },
       };
       // Stufen des Einpassens (Text/Zeile in px), lateinisch und arabisch
-      const STEP78 = [[27, 37], [24, 33], [21, 30], [19, 27], [17, 25]];
-      const STEP78_AR = [[25, 44], [22, 39], [20, 35], [18, 32], [17, 30]];
+      const STEP78 = [[27, 37], [24, 33], [21, 30], [19, 27], [17, 25], [15, 22]];
+      const STEP78_AR = [[25, 44], [22, 39], [20, 35], [18, 32], [17, 30], [16, 28]];
       const eq = (x, y) => !!x && !!y && x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) <= 1);
       const near = (a, b, t = 1) => Math.abs(a - b) <= t;
       const R78 = () => {
@@ -566,7 +589,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} Text in Source Serif 4, Gewicht 400, Farbe Tinte`] = /Source Serif 4/.test(a.bodyFont) && a.bodyWeight === 400 && eq(a.bodyColor, W.ink);
           c[`${T} Titel in Source Serif 4, Gewicht 600, Farbe Tinte`] = /Source Serif 4/.test(a.hookFont) && a.hookWeight === 600 && eq(a.hookColor, W.ink);
           c[`${T} Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)`] = a.padL === 24 && a.padR === 36 && near(a.rects.body?.l ?? -99, 24, 1) && near(a.rects.body?.r ?? -99, a.W - 36, 1);
-          c[`${T} Text 27/37 px, wenn er auf Stufe 0 passt, sonst eine der Stufen 24/33, 21/30, 19/27, 17/25`] = STEP78.some(([s, l], i) => a.bodySize === s && a.bodyLh === l && a.tfit === String(i)) && (n !== 150 || (a.bodySize === 27 && a.bodyLh === 37));
+          c[`${T} Text 27/37 px, wenn er auf Stufe 0 passt, sonst eine der Stufen 24/33, 21/30, 19/27, 17/25, 15/22`] = STEP78.some(([s, l], i) => a.bodySize === s && a.bodyLh === l && a.tfit === String(i)) && (n !== 150 || (a.bodySize === 27 && a.bodyLh === 37));
           c[`${T} kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)`] = a.quoteBorder === 0 && a.cards === 0;
           c[`${T} Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)`] = a.tscroll === 'no' && a.progShow === 'no' && a.progDisplay === 'none';
           layout(T, a);
@@ -575,6 +598,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} Leiste: eine Leiste mit vier Tasten (Like, Save, Share, More), jede mindestens 44x44, kein Play, keine Fortschrittslinie, keine alten Reihen`] = a.bars === 1 && bk === 'like,save,share,more' && a.keys.every((k) => !!k.label && k.w >= 43.5 && k.h >= 43.5 && k.b <= a.H - a.safeB + 0.5) && a.oldRows === 0;
           c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 68, Unterkante wie im Audio-Reiter`] = !!a.barR && near(a.barR.w, a.W - 48, 0.5) && near(a.barR.h, 68, 0.5) && a.barR.b <= a.H - a.safeB + 0.5 && a.barR.b >= a.H - Math.max(16, a.safeB) - 0.5;
           c[`${T} Leiste: Mitte frei (Lücke an der Stelle der Play-Taste, keine Taste, Tasten auf den Spalten 1, 2, 4, 5)`] = !a.gapIsButton && colsOk;
+          c[`${T} Leiste ohne Play: Tastenmitte gleich Leistenmitte (höchstens 1 px Abweichung)`] = a.keys.length === 4 && a.keys.every((k) => near(k.t + k.h / 2, a.barR.t + a.barR.h / 2, 1));
+          r.notes[`${T} Tastenmitte minus Leistenmitte`] = a.keys.map((k) => +(k.t + k.h / 2 - (a.barR.t + a.barR.h / 2)).toFixed(2));
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-${nm}.png` });
         }
         // (2) Tasten der Leiste (Like, Save, Share), Doppeltipp-Herz, Wisch zum nächsten und vorigen Text
@@ -611,9 +636,20 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await show(152);
           const a = await pg.evaluate(R78);
           r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, size: [a.bodySize, a.bodyLh] };
-          c[`${T} kleinere Stufe als 27/37 (Stufe 1 bis 4), kein Scrollen, Strich nicht sichtbar`] = a.tscroll === 'no' && a.fitsNoScroll && a.progShow === 'no' && Number(a.tfit) >= 1;
+          c[`${T} kleinere Stufe als 27/37 (Stufe 1 bis 5), kein Scrollen, Strich nicht sichtbar`] = a.tscroll === 'no' && a.fitsNoScroll && a.progShow === 'no' && Number(a.tfit) >= 1;
           layout(T, a);
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-langer-text.png` });
+        }
+        // (3b) Titel nie kleiner als der Lesetext: Titel mit etwa 100 Zeichen, Text ein Satz, lateinisch und arabisch
+        for (const [n, ar] of [[160, false], [161, true]]) {
+          const T = `R78 ${size.name} langer Titel kurzer Text ${ar ? 'arabisch' : 'lateinisch'}`;
+          await show(n);
+          const a = await pg.evaluate(R78);
+          const hs = await pg.evaluate(() => document.querySelector('[data-testid=hook]').dataset.size ?? null);
+          r.notes[`${T} Messung`] = { titel: a.hookSize, text: a.bodySize, step: a.tfit, size: hs, len: (await pg.evaluate(() => document.querySelector('[data-testid=hook]').textContent.length)) };
+          c[`${T}: Titel größer als Lesetext (mindestens 2 px)`] = a.hookSize >= a.bodySize + 2 - 0.01;
+          layout(T, a, ar);
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-titel-groesser-${ar ? 'arabisch' : 'lateinisch'}.png` });
         }
         // (4) sehr langer Text: scrollt als Ausweg, Lesefortschritt am rechten Rand
         {
@@ -621,11 +657,22 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await show(153);
           const a = await pg.evaluate(R78);
           r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, prog: a.prog, fill: a.progFill, view: a.viewR, max: a.scrollMax };
-          c[`${T} kleinste Stufe 17/25, scrollt (Ausweg)`] = a.tscroll === 'yes' && a.tfit === '4' && a.bodySize === 17 && a.bodyLh === 25 && a.scrollMax > 50;
+          c[`${T} kleinste Stufe 15/22, scrollt (letzter Ausweg)`] = a.tscroll === 'yes' && a.tfit === '5' && a.bodySize === 15 && a.bodyLh === 22 && a.scrollMax > 50;
           c[`${T} Strich sichtbar: 3 px breit, 14 px vom rechten Rand, gleiche Ober- und Unterkante wie das Textfeld`] = !!a.prog && near(a.prog.w, 3, 0.2) && near(a.prog.r, a.W - 14, 0.5) && near(a.prog.t, a.viewR.t, 0.5) && near(a.prog.b, a.viewR.b, 0.5);
           c[`${T} Strich: Grund in Leistenfarbe, Füllung in Akzentfarbe`] = eq(a.progBg, W78.brain.bar) && eq(a.fillBg, W78.brain.acc);
           c[`${T} Fortschritt am Anfang 0`] = !!a.progFill && a.progFill.h <= 1 && a.scrollTop === 0;
           layout(T, a, false, true);
+          {
+            const hd = await pg.evaluate(() => {
+              const head = document.querySelector('.ptx-head'); const body = document.querySelector('[data-testid=text-body]'); const hook = document.querySelector('[data-testid=hook]'); const pr = document.querySelector('[data-testid=ph-textprog]');
+              const af = getComputedStyle(head, '::after'); const rb = (e) => e.getBoundingClientRect();
+              return { content: af.content, bgImg: af.backgroundImage, pos: getComputedStyle(head).position, gap: rb(body).top - rb(hook).bottom, headR: rb(head).right, progL: rb(pr).left, headB: rb(head).bottom, afterH: parseFloat(af.height), rowGap: parseFloat(getComputedStyle(head.parentElement).rowGap) || 0 };
+            });
+            r.notes[`${T} Kopf Messung`] = hd;
+            c[`${T} weicher Übergang: Kopf ist sticky und hat ein ::after mit Verlauf`] = hd.pos === 'sticky' && hd.content !== 'none' && /gradient/.test(hd.bgImg);
+            c[`${T} Abstand Titel zu erster Textzeile in Ruhe unverändert (12 px plus Zeilenabstand des Textblocks)`] = near(hd.gap, 12 + hd.rowGap, 1);
+            c[`${T} Kopf reicht nicht über den Lesefortschritt (rechte Kante des Kopfes links vom Strich)`] = hd.headR <= hd.progL + 0.5;
+          }
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-scrollend-oben.png` });
           for (const f of [0.5, 1]) {
             await pg.evaluate((fr) => { const v = document.querySelector('[data-testid=text-view]'); v.scrollTop = (v.scrollHeight - v.clientHeight) * fr; }, f);
@@ -733,6 +780,24 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} Grund schwarz (#0B0B0D) über den ganzen Bildschirm, theme-color Schwarz`] = eq(rc.feed, [11, 11, 13]) && eq(rc.html, [11, 11, 13]) && String(rc.theme).toUpperCase() === '#0B0B0D';
           c[`${T} Rand links und rechts 20 px`] = rc.padL === 20 && rc.padR === 20 && near(rc.optL ?? -99, 20);
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-abruf.png` });
+          {
+            await pg.locator('[data-testid=recall-showtext]').click();
+            await waitFor(pg, () => !!document.querySelector('[data-testid=recall-peekov]'), undefined, 3000);
+            await pg.waitForTimeout(500);
+            const pk = await pg.evaluate(() => {
+              const q = (x) => document.querySelector(x); const ov = q('[data-testid=recall-peekov]'); const tx = q('[data-testid=recall-peektext]');
+              const R = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+              const num = (c) => (c.match(/[\d.]+/g) || []).map(Number); const lum = (rgb) => { const f = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+              const fg = num(getComputedStyle(tx).color).slice(0, 3); const bg = num(getComputedStyle(ov).backgroundColor).slice(0, 3);
+              const L1 = lum(fg), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+              return { ov: R(ov), tx: R(tx), fs: parseFloat(getComputedStyle(tx).fontSize), ratio, text: tx.textContent.trim().length, W: innerWidth, H: innerHeight, sh: tx.scrollHeight, ch: tx.clientHeight, oa: getComputedStyle(ov).opacity };
+            });
+            r.notes[`${T} Text zeigen`] = pk;
+            c[`${T} Text zeigen: lesbar (Schrift mindestens 15 px, Kontrast mindestens 4.5, Text vorhanden)`] = pk.fs >= 15 && pk.ratio >= 4.5 && pk.text > 0;
+            c[`${T} Text zeigen: nichts abgeschnitten (Fenster im Bildschirm, Text liegt im Fenster, Rand links und rechts)`] = pk.ov.l >= -0.5 && pk.ov.r <= pk.W + 0.5 && pk.ov.t >= -0.5 && pk.ov.b <= pk.H + 0.5 && pk.tx.l >= pk.ov.l && pk.tx.r <= pk.ov.r + 0.5 && pk.tx.t >= pk.ov.t - 0.5 && pk.tx.b <= pk.ov.b + 0.5;
+            await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-abruf-text-zeigen.png` });
+            await pg.locator('[data-testid=recall-showtext]').click().catch(() => {});
+          }
         }
         c[`R78 ${size.name} keine Seitenfehler`] = o.errors.length === 0;
         if (o.errors.length) r.notes[`R78 ${size.name} Seitenfehler`] = o.errors.slice(0, 3);
@@ -2681,16 +2746,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         if (form === 'text') {
           for (const [label, id] of [['kurz', idOf(48)], ['lang', idOf(56)], ...(size.height >= 800 ? [['sehr lang', idOf(57)]] : [])]) {
             await showMoment(pg, id);
-            const t = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); const h = document.querySelector('[data-testid=hook]').getBoundingClientRect(); const head = document.querySelector('.ph-head').getBoundingClientRect(); const bar = document.querySelector('[data-testid=ph-bar]').getBoundingClientRect(); const src = document.querySelector('[data-testid=text-source]')?.getBoundingClientRect(); return { sh: v.scrollHeight, ch: v.clientHeight, hookTop: h.top, headB: head.bottom, fit: v.dataset.tfit, scroll: v.dataset.tscroll, srcB: src ? src.bottom : null, actT: bar.top, hookSize: parseFloat(getComputedStyle(document.querySelector('[data-testid=hook]')).fontSize), bodySize: parseFloat(getComputedStyle(document.querySelector('[data-testid=text-body]')).fontSize) }; });
+            const t = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); const h = document.querySelector('[data-testid=hook]').getBoundingClientRect(); const head = document.querySelector('.ph-head').getBoundingClientRect(); const bar = document.querySelector('[data-testid=ph-bar]').getBoundingClientRect(); const src = document.querySelector('[data-testid=text-source]')?.getBoundingClientRect(); return { sh: v.scrollHeight, ch: v.clientHeight, hookTop: h.top, headB: head.bottom, fit: v.dataset.tfit, scroll: v.dataset.tscroll, viewB: v.getBoundingClientRect().bottom, srcB: src ? src.bottom : null, actT: bar.top, hookSize: parseFloat(getComputedStyle(document.querySelector('[data-testid=hook]')).fontSize), bodySize: parseFloat(getComputedStyle(document.querySelector('[data-testid=text-body]')).fontSize) }; });
             const k = `${tag} Text ${label}`;
             r.notes[k] = t;
             await pg.screenshot({ path: `${out}/${name}-${size.name}-text-${label.replace(' ', '')}.png` });
             // Runde 78: kleinste Stufe 17/25 statt 15/22 und Rand 24/36 statt 20/20: der sehr lange Text darf bei 390x844 als letzter Ausweg scrollen (kleinste Stufe), alle anderen passen weiter
-            const scrolls78 = label === 'sehr lang' && t.scroll === 'yes' && t.fit === '4';
-            c[`${k} ohne Scrollen (sehr lang: höchstens als Ausweg in der kleinsten Stufe)`] = (t.sh <= t.ch + 1 && t.scroll === 'no') || scrolls78;
+            const scrolls78 = label === 'sehr lang' && t.scroll === 'yes' && t.fit === '5';
+            c[`${k} ohne Scrollen (sehr lang: höchstens als letzter Ausweg in der kleinsten Stufe 15/22)`] = (t.sh <= t.ch + 1 && t.scroll === 'no') || scrolls78;
             c[`${k} Überschrift unter der Kopfleiste`] = t.hookTop >= t.headB - 0.5;
-            c[`${k} Quelle über der Aktionsreihe (beim Scrollen im Textfeld, das über der Leiste endet)`] = scrolls78 ? t.ch > 0 : t.srcB === null || t.srcB <= t.actT + 0.5;
-            c[`${k} Mindestgrößen (Runde 78: Text 17, Titel 19)`] = t.bodySize >= 17 && t.hookSize >= 19;
+            c[`${k} Quelle über der Leiste, beim Scrollen: Unterkante des Textfelds liegt über der Oberkante der Leiste`] = scrolls78 ? t.viewB <= t.actT + 0.5 : t.srcB === null || t.srcB <= t.actT + 0.5;
+            c[`${k} Mindestgrößen (kleinste Stufe wie vor Runde 78: Text 15, Titel 17)`] = t.bodySize >= 15 && t.hookSize >= 17;
             const i0 = await idx(pg);
             if (scrolls78) { await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); v.scrollTop = v.scrollHeight; }); await pg.waitForTimeout(250); }
             await touchSwipe(pg, '[data-testid=text-view]', 200, 600, 300);
@@ -2958,7 +3023,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.auswegTextScrollt = g.overflowY === 'auto' && g.scrollable;
       c.textHatSerifenHook = /Source Serif|serif|Georgia/i.test(g.serif);
       c.textQuelleDa = !g.source; // Runde 50: Takeaway ohne zweite Quellenzeile (Kanal steht im Chip)
-      c.auswegStufeKlein = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); return v.dataset.tscroll === 'yes' && v.dataset.tfit === '4'; });
+      c.auswegStufeKlein = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); return v.dataset.tscroll === 'yes' && v.dataset.tfit === '5'; });
       // Mitten im Text: die Überschrift bleibt unter der Reiterleiste stehen
       await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); v.scrollTop = 300; });
       await pg.waitForTimeout(200);
@@ -4299,7 +4364,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         r.notes[kk] = { st: S.st, kind: S.kind, content: S.content, before };
         c[`${kk}: sichtbar, eine Zeile, deckender Grund`] = S.count === 1 && S.kind === 'offline' && !!S.st && S.st.h >= S.lh - 0.5 && S.spanH <= S.lh + 2 && /^rgb\(/.test(S.bg) && S.row;
         c[`${kk}: schneidet kein Rechteck von Chip, Kanal, Überschrift, Inhalt, Karte, Aktionsreihe, Leiste, Kopf`] = !!S.st && Object.entries(S.others).every(([n, rr]) => skip.has(n) || !hitR(S.st, rr)) && S.kids.every((rr) => !hitR(S.st, rr));
-        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'video' ? S.others.leiste.t - S.st.b >= 1 && S.others.hook.b <= S.st.t + 0.5 : form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : S.others.leiste.t - S.st.b >= 1 && S.content.b <= S.st.t + 0.5); // Runde 78: im Text-Reiter über der schwebenden Leiste, Inhalt endet darüber
+        c[`${kk}: direkt über der Aktionsreihe (Audio: über der schwebenden Leiste, unter der Zeilenfläche), Inhalt endet darüber`] = !!S.st && (form === 'video' ? S.others.leiste.t - S.st.b >= 1 && S.others.hook.b <= S.st.t + 0.5 : form === 'audio' ? S.others.leiste.t - S.st.b >= 1 && S.st.l >= S.others.karte.l - 0.5 && S.st.r <= S.others.karte.r + 0.5 && S.st.t >= S.others.zeilen.b - 0.5 : S.others.leiste.t - S.st.b >= 1 && S.others.leiste.t - S.st.b <= 20 && S.content.b <= S.st.t + 0.5); // Runde 78: im Text-Reiter über der schwebenden Leiste (Abstand 1 bis 20 px), Inhalt endet darüber
         // Meldung ohne Rest: Text wird bei sehr langer Meldung einzeilig mit Auslassung (Sync-Fehler und jede andere Art)
         await pg2.evaluate(() => { const sp = document.querySelector('.status > span'); sp.textContent = 'Sync failed, will retry, the server did not answer in time and the next attempt starts in a minute or so'; });
         const L = await stat();

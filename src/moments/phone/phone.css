@@ -367,7 +367,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone] .vtext > * { flex: none; }
 /* Letzter Ausweg: Meta-Zeile und Titel bleiben beim Scrollen oben stehen, nichts rutscht halb unter die Reiterleiste */
 .vfeed[data-phone] .vtext[data-tscroll='yes'] .ptx-head { position: sticky; top: 0; z-index: 1; padding: var(--fpt) 0 0; margin-bottom: var(--s-3); background: var(--stage); }
-.vfeed[data-phone] .vtext[data-tscroll='yes'] .ptx-head::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--s-3) + var(--fgap)); background: linear-gradient(to bottom, var(--stage), transparent); pointer-events: none; }
+.vfeed[data-phone] .vtext[data-tscroll='yes'] .ptx-head::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--s-3) + var(--fgap)); background: linear-gradient(to bottom, var(--stage) 0, var(--stage) 35%, transparent); pointer-events: none; }
 .vfeed[data-phone] .vtext[data-tscroll='yes']:not([data-end]) { -webkit-mask-image: linear-gradient(to bottom, var(--stage) calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, var(--stage) calc(100% - 32px), transparent); }
 .ptx-head { display: flex; flex-direction: column; gap: var(--fhead, 8px); }
 .ptx-head .pa-kicker { line-height: 16px; }
