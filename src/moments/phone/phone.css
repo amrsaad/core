@@ -390,7 +390,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone] .dtx-apply p:dir(rtl) { font-family: var(--font-ar); }
 .vfeed[data-phone] .vtext .vtext-source { margin: 0; color: var(--w-soft); }
 /* Runde 78: Lesefortschritt, Strich 3 px, 14 px vom rechten Rand, gleiche Ober- und Unterkante wie das Textfeld. Er steht nur, wenn der Text scrollt (sonst gibt es keinen messbaren Fortschritt). */
-.ptx-prog { position: absolute; z-index: 1; right: 14px; width: 3px; top: var(--ph-top); bottom: calc(var(--ph-dock-h) + var(--ph-notes) + var(--ph-status)); border-radius: 2px; background: var(--w-bar); pointer-events: none; overflow: hidden; }
+.ptx-prog { position: absolute; z-index: 13; right: 14px; width: 3px; top: var(--ph-top); bottom: calc(var(--ph-dock-h) + var(--ph-notes) + var(--ph-status)); border-radius: 2px; background: var(--w-bar); pointer-events: none; overflow: hidden; }
 .ptx-prog[data-show='no'] { display: none; }
 .ptx-prog-fill { width: 100%; height: 100%; border-radius: 2px; background: var(--w-acc); transform-origin: top; transform: scaleY(0); }
 

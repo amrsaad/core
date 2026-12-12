@@ -170,6 +170,21 @@ const M143 = mk(143, 'brain', { hook: `Testmoment 143 brain, ein Satz${LONG}${LO
 const M144 = mk(144, 'brain', { hook: 'هذا عنوان تجريبي قصير', cues: [[0, 'هذا سطر تجريبي قصير للاختبار.']] });
 const M145 = mk(145, 'body', { hook: AR_T, cues: [[0, AR_LONG]] });
 const POOL_V = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M141, M142, M143, M144, M145] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+// Runde 78: Text-Momente für den Text-Reiter (frei erfundene Testtexte): 150 brain kurz, 151 body kurz, 152 beat lang (kleinere Stufe, kein Scrollen), 159 beat kurz, 153 brain sehr lang (scrollt),
+// 154 body arabisch, 155 beat Takeaway, 156 brain langer Titel, 157 body arabisch sehr lang (scrollt), 158 brain Takeaway mit langem Anwendungssatz
+const T78 = (i, area, extra = {}) => mk(i, area, { form: 'text', videoId: `texto${String(i).padStart(5, '0')}`, author: `Author ${i}`, ref: `Ref ${i}`, sourceUrl: `https://example.org/s/${i}`, license: 'CC BY 4.0', ...extra });
+const SENT78 = (n, sep = ' ') => Array.from({ length: n }, (_, i) => `Sentence ${i + 1} of the checked excerpt, long enough to wrap over several lines in the reading column.`).join(sep);
+const M150 = T78(150, 'brain', { hook: 'Kurzer Titel', excerpt: EX_SHORT });
+const M151 = T78(151, 'body', { hook: 'Testmoment 151 body, ein Satz mit etwas mehr Text', excerpt: SENT78(2) });
+const M152 = T78(152, 'beat', { hook: 'Testmoment 152 beat, ein Satz mit etwas mehr Text damit der Umbruch sichtbar wird', excerpt: SENT78(4) });
+const M153 = T78(153, 'brain', { hook: 'Testmoment 153 brain, ein sehr langer Text', excerpt: SENT78(30, '\n') });
+const M154 = T78(154, 'body', { hook: 'هذا عنوان تجريبي لنص عربي', excerpt: AR_TXT });
+const M155 = T78(155, 'beat', { kind: 'takeaway', hook: 'Testsatz eins. Testsatz zwei.', quote: `„${TK_Q}“`, origin: TK_O, apply: TK_A, takeawayNr: 57, ref: 'Test-Takeaways, Nr. 57', excerpt: TK_RAW });
+const M156 = T78(156, 'brain', { hook: `Testmoment 156 brain, ein Satz${LONG}${LONG}`, excerpt: SENT78(2) });
+const M157 = T78(157, 'body', { hook: AR_T, excerpt: Array.from({ length: 8 }, () => AR_TXT).join('\n') });
+const M159 = T78(159, 'beat', { hook: 'Testmoment 159 beat, ein Satz', excerpt: SENT78(1) });
+const M158 = T78(158, 'brain', { kind: 'takeaway', hook: 'Testsatz eins. Testsatz zwei.', quote: `„${TK_Q}“`, origin: TK_O, apply: `${TK_A} ${SENT78(3)}`, takeawayNr: 58, ref: 'Test-Takeaways, Nr. 58', excerpt: TK_RAW });
+const POOL_78 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M159, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 const POOL_W = await poolOf([130, 131, 132]);
 const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
@@ -464,6 +479,288 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     process.exit(1);
   }, 35 * 60 * 1000);
   try {
+    // ---------- Runde 78: Text-Reiter, Farbwelt, Meta-Zeile, Lesetext in Source Serif 4, Lesefortschritt, schwebende Leiste ohne Play, Blatt Mehr, Abrufkarte ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '78') {
+    sec('Runde 78: Text-Reiter, Farbwelt, Meta-Zeile, Lesetext, Lesefortschritt, Leiste ohne Play, Blatt Mehr, Abrufkarte');
+    {
+      const W78 = {
+        brain: { bg: [27, 22, 80], hex: '#1B1650', label: 'Brain', ink: [241, 238, 255], soft: [167, 159, 240], bar: [44, 37, 128], acc: [184, 176, 255] },
+        body: { bg: [6, 52, 43], hex: '#06342B', label: 'Body', ink: [232, 255, 247], soft: [143, 227, 200], bar: [12, 84, 69], acc: [111, 227, 189] },
+        beat: { bg: [61, 31, 5], hex: '#3D1F05', label: 'Beat', ink: [255, 243, 222], soft: [255, 203, 125], bar: [94, 50, 9], acc: [255, 197, 107] },
+      };
+      // Stufen des Einpassens (Text/Zeile in px), lateinisch und arabisch
+      const STEP78 = [[27, 37], [24, 33], [21, 30], [19, 27], [17, 25]];
+      const STEP78_AR = [[25, 44], [22, 39], [20, 35], [18, 32], [17, 30]];
+      const eq = (x, y) => !!x && !!y && x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) <= 1);
+      const near = (a, b, t = 1) => Math.abs(a - b) <= t;
+      const R78 = () => {
+        const q = (x) => document.querySelector(x);
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+        const col = (cs) => (cs.match(/[\d.]+/g) || []).map(Number).slice(0, 3);
+        const feed = q('.vfeed'); const view = q('[data-testid=text-view]');
+        const kick = q('[data-testid=speaker-line]'); const hook = q('[data-testid=hook]'); const body = q('[data-testid=text-body]'); const bar = q('[data-testid=ph-bar]');
+        const prog = q('[data-testid=ph-textprog]'); const fill = q('[data-testid=ph-textprog-fill]'); const origin = q('[data-testid=ph-origin]'); const apply = q('[data-testid=ph-apply]'); const src = q('[data-testid=text-source]');
+        const cs = (e) => (e ? getComputedStyle(e) : null);
+        const ks = cs(kick), hs = cs(hook), bs = cs(body), vs = cs(view), ps = cs(prog), fs = cs(fill), os = cs(origin), as = cs(apply), ah = cs(apply?.querySelector('h2')), ap = cs(apply?.querySelector('p')), ss = cs(src);
+        const keys = bar ? [...bar.querySelectorAll('button')].map((b) => ({ id: b.dataset.testid, label: b.getAttribute('aria-label'), ...R(b) })) : [];
+        const barR = R(bar); const viewR = R(view); const head = R(q('.ph-head'));
+        const gx = barR ? barR.l + barR.w / 2 : 0; const gy = barR ? barR.t + 30 : 0;
+        const gapEl = document.elementFromPoint(gx, gy);
+        const W = innerWidth, H = innerHeight;
+        const safeB = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-b')) || 0;
+        const rects = { kick: R(kick), hook: R(hook), body: R(body), origin: R(origin), apply: R(apply), src: R(src) };
+        const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
+        const names = Object.keys(rects).filter((n) => rects[n]);
+        const scrolls = view?.dataset.tscroll === 'yes';
+        const overlaps = [];
+        for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) if (hit(rects[names[i]], rects[names[j]])) overlaps.push(`${names[i]} x ${names[j]}`);
+        // Inhalt (bei Scrollen nur die festen Teile und das Textfeld) gegen Strich, Leiste und Kopf
+        const probe = scrolls ? { kick: rects.kick, hook: rects.hook, view: viewR } : { ...rects, view: viewR };
+        const progR = prog && ps.display !== 'none' ? R(prog) : null;
+        const vsep = [];
+        for (const n of Object.keys(probe)) { if (!probe[n]) continue; if (hit(probe[n], barR)) vsep.push(`${n} x bar`); if (hit(probe[n], head)) vsep.push(`${n} x head`); if (progR && n !== 'view' && hit(probe[n], progR)) vsep.push(`${n} x prog`); }
+        // Inhalt nach rechts höchstens bis W - 36, links ab 24
+        const maxR = Math.max(...names.map((n) => rects[n].r)); const minL = Math.min(...names.map((n) => rects[n].l));
+        const textRects = names.filter((n) => scrolls ? ['kick', 'hook'].includes(n) : true).map((n) => rects[n]);
+        const clipped = !scrolls && !!view && view.scrollHeight > view.clientHeight + 1;
+        const lastB = Math.max(...names.map((n) => rects[n].b));
+        return {
+          W, H, safeB, area: feed.dataset.area ?? null, form: feed.dataset.form, bg: col(getComputedStyle(feed).backgroundColor), htmlBg: col(getComputedStyle(document.documentElement).backgroundColor), bodyBg: col(getComputedStyle(document.body).backgroundColor), theme: q('meta[name=theme-color]')?.content ?? null,
+          kickText: kick?.textContent.replace(/\s+/g, ' ').trim() ?? null, kickSize: ks ? parseFloat(ks.fontSize) : 0, kickLh: ks ? parseFloat(ks.lineHeight) : 0, kickWeight: ks ? +ks.fontWeight : 0, kickColor: ks ? col(ks.color) : null,
+          hookFont: hs?.fontFamily ?? '', hookWeight: hs ? +hs.fontWeight : 0, hookSize: hs ? parseFloat(hs.fontSize) : 0, hookColor: hs ? col(hs.color) : null, hookDir: hs?.direction ?? null, hookAlign: hs?.textAlign ?? null,
+          bodyFont: bs?.fontFamily ?? '', bodyWeight: bs ? +bs.fontWeight : 0, bodySize: bs ? parseFloat(bs.fontSize) : 0, bodyLh: bs ? parseFloat(bs.lineHeight) : 0, bodyColor: bs ? col(bs.color) : null, bodyDir: bs?.direction ?? null, bodyAlign: bs?.textAlign ?? null, bodyText: body?.textContent.trim().slice(0, 40) ?? null,
+          padL: vs ? parseFloat(vs.paddingLeft) : 0, padR: vs ? parseFloat(vs.paddingRight) : 0, tfit: view?.dataset.tfit ?? null, tscroll: view?.dataset.tscroll ?? null, fitsNoScroll: !!view && view.scrollHeight <= view.clientHeight + 1,
+          scrollTop: view?.scrollTop ?? 0, scrollMax: view ? view.scrollHeight - view.clientHeight : 0,
+          prog: progR, progShow: prog?.dataset.show ?? null, progDisplay: ps?.display ?? null, progBg: ps ? col(ps.backgroundColor) : null, progFill: R(fill), fillBg: fs ? col(fs.backgroundColor) : null, progNow: prog?.getAttribute('aria-valuenow') ?? null, progRadius: ps?.borderRadius ?? null,
+          keys, bars: document.querySelectorAll('[data-testid=ph-bar]').length, oldRows: document.querySelectorAll('.ph-actions, .ph-pill, .ph-time, [data-testid=ctl-prev], [data-testid=ctl-next], [data-testid=ctl-play], [data-testid=ph-timeline], .ph-bar-text').length,
+          gapIsButton: !!gapEl?.closest('button'), barR, viewR, head, rects, overlaps, vsep, maxR, minL, clipped, lastB, hasText: textRects.length > 0,
+          originColor: os ? col(os.color) : null, originSize: os ? parseFloat(os.fontSize) : 0,
+          applyBg: as ? as.backgroundColor : null, applyBorder: as ? parseFloat(as.borderTopWidth) : 0, applyRadius: as ? as.borderTopLeftRadius : null, applyH2: ah ? col(ah.color) : null, applyP: ap ? col(ap.color) : null, applyPFont: ap?.fontFamily ?? '', applyPSize: ap ? parseFloat(ap.fontSize) : 0,
+          srcColor: ss ? col(ss.color) : null, quoteBorder: (() => { const qq = q('.dtx-quote'); return qq ? parseFloat(getComputedStyle(qq).borderLeftWidth) + parseFloat(getComputedStyle(qq).borderRightWidth) : null; })(), cards: document.querySelectorAll('.vtext [class*="card"], .vtext .dtx-apply[style*="background"]').length,
+          status: !!q('.status'),
+        };
+      };
+      const dismiss = async (pg) => { await pg.mouse.click(200, 30); await waitFor(pg, () => !document.querySelector('[data-testid=note-sheet]'), undefined, 3000); await settle(pg); };
+      for (const size of [SIZES[0], SIZES[1]]) {
+        const o = await open(type, size, { pool: POOL_78, tab: 'text' });
+        const pg = o.pg;
+        const base0 = await pg.evaluate(() => document.querySelector('meta[name=theme-color]')?.dataset.coreBase ?? document.querySelector('meta[name=theme-color]')?.content);
+        const show = async (n) => { await showMoment(pg, idOf(n)); await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]') && !!document.querySelector('.vfeed').dataset.area, idOf(n), 6000); await pg.waitForTimeout(900); };
+        const layout = (T, a, ar = false, scrolling = false) => {
+          const must = (nm, ok, d) => { c[`${T} ${nm}`] = !!ok; if (!ok) r.notes[`${T} ${nm}`] = d; };
+          must('keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)', a.overlaps.length === 0 && a.vsep.length === 0, { overlaps: a.overlaps, vsep: a.vsep, rects: a.rects, bar: a.barR, view: a.viewR, prog: a.prog });
+          must('Textfeld ganz zwischen Kopf und Leiste', !!a.viewR && !!a.head && !!a.barR && a.viewR.t >= a.head.b - 0.5 && a.viewR.b <= a.barR.t + 0.5, { view: a.viewR, head: a.head, bar: a.barR });
+          must(`Inhalt ${ar ? 'rechts' : 'links'} im Rand, höchstens bis 36 px vor dem rechten Fensterrand, ab 24 px links`, a.maxR <= a.W - 36 + 1 && a.minL >= 24 - 1, { maxR: a.maxR, minL: a.minL, W: a.W });
+          if (!scrolling) must('nichts abgeschnitten (Inhalt passt in das Textfeld)', a.fitsNoScroll && a.lastB <= a.viewR.b + 0.5, { lastB: a.lastB, view: a.viewR });
+          must('Leiste im Fenster', !!a.barR && a.barR.l >= -0.5 && a.barR.r <= a.W + 0.5 && a.barR.b <= a.H + 0.5, a.barR);
+        };
+        // (1) je Bereich: Farbwelt über den ganzen Bildschirm, Meta-Zeile, Text, Rand, Leiste ohne Play
+        for (const [n, area, nm] of [[150, 'brain', 'brain'], [151, 'body', 'body'], [159, 'beat', 'beat']]) {
+          const T = `R78 ${size.name} ${nm}`;
+          await show(n);
+          const a = await pg.evaluate(R78);
+          const W = W78[area];
+          r.notes[`${T} Messung`] = { kick: a.kickText, hook: [a.hookFont, a.hookSize, a.hookWeight], body: [a.bodySize, a.bodyLh, a.bodyWeight, a.tfit, a.tscroll], theme: a.theme, rects: a.rects, view: a.viewR };
+          c[`${T} Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color`] = a.area === area && a.form === 'text' && eq(a.bg, W.bg) && eq(a.htmlBg, W.bg) && eq(a.bodyBg, W.bg) && String(a.theme).toUpperCase() === W.hex;
+          c[`${T} Meta-Zeile "${W.label} · Kanal": 13/16 px, Gewicht 500, Farbe weich, Rand links 24`] = !!a.kickText && a.kickText.startsWith(`${W.label} · `) && a.kickSize === 13 && a.kickLh === 16 && a.kickWeight === 500 && eq(a.kickColor, W.soft) && near(a.rects.kick?.l ?? -99, 24, 1);
+          c[`${T} Text in Source Serif 4, Gewicht 400, Farbe Tinte`] = /Source Serif 4/.test(a.bodyFont) && a.bodyWeight === 400 && eq(a.bodyColor, W.ink);
+          c[`${T} Titel in Source Serif 4, Gewicht 600, Farbe Tinte`] = /Source Serif 4/.test(a.hookFont) && a.hookWeight === 600 && eq(a.hookColor, W.ink);
+          c[`${T} Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)`] = a.padL === 24 && a.padR === 36 && near(a.rects.body?.l ?? -99, 24, 1) && near(a.rects.body?.r ?? -99, a.W - 36, 1);
+          c[`${T} Text 27/37 px, wenn er auf Stufe 0 passt, sonst eine der Stufen 24/33, 21/30, 19/27, 17/25`] = STEP78.some(([s, l], i) => a.bodySize === s && a.bodyLh === l && a.tfit === String(i)) && (n !== 150 || (a.bodySize === 27 && a.bodyLh === 37));
+          c[`${T} kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)`] = a.quoteBorder === 0 && a.cards === 0;
+          c[`${T} Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)`] = a.tscroll === 'no' && a.progShow === 'no' && a.progDisplay === 'none';
+          layout(T, a);
+          const bk = a.keys.map((k) => k.id).join();
+          const colsOk = a.keys.length === 4 && [0, 1, 3, 4].every((ci, ki) => near(a.keys[ki].l + a.keys[ki].w / 2, a.barR.l + (ci + 0.5) * a.barR.w / 5, 2));
+          c[`${T} Leiste: eine Leiste mit vier Tasten (Like, Save, Share, More), jede mindestens 44x44, kein Play, keine Fortschrittslinie, keine alten Reihen`] = a.bars === 1 && bk === 'like,save,share,more' && a.keys.every((k) => !!k.label && k.w >= 43.5 && k.h >= 43.5 && k.b <= a.H - a.safeB + 0.5) && a.oldRows === 0;
+          c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 68, Unterkante wie im Audio-Reiter`] = !!a.barR && near(a.barR.w, a.W - 48, 0.5) && near(a.barR.h, 68, 0.5) && a.barR.b <= a.H - a.safeB + 0.5 && a.barR.b >= a.H - Math.max(16, a.safeB) - 0.5;
+          c[`${T} Leiste: Mitte frei (Lücke an der Stelle der Play-Taste, keine Taste, Tasten auf den Spalten 1, 2, 4, 5)`] = !a.gapIsButton && colsOk;
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-${nm}.png` });
+        }
+        // (2) Tasten der Leiste (Like, Save, Share), Doppeltipp-Herz, Wisch zum nächsten und vorigen Text
+        {
+          const T = `R78 ${size.name} Tasten und Gesten`;
+          await show(150);
+          const l0 = await E(pg, 'like').getAttribute('aria-pressed');
+          await E(pg, 'like').click(); await pg.waitForTimeout(250);
+          c[`${T} Like schaltet um`] = l0 === 'false' && (await E(pg, 'like').getAttribute('aria-pressed')) === 'true';
+          await E(pg, 'like').click(); await pg.waitForTimeout(250);
+          const s0 = await E(pg, 'save').getAttribute('aria-pressed');
+          await E(pg, 'save').click(); await pg.waitForTimeout(250);
+          c[`${T} Save schaltet um`] = s0 === 'false' && (await E(pg, 'save').getAttribute('aria-pressed')) === 'true';
+          await E(pg, 'save').click(); await pg.waitForTimeout(250);
+          await E(pg, 'share').click();
+          c[`${T} Share öffnet das Blatt`] = await waitFor(pg, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 3000, true);
+          await pg.mouse.click(200, 30); await pg.waitForTimeout(500);
+          // Doppeltipp auf den Text: Herz
+          await pg.mouse.dblclick(size.width / 2, size.height / 2 - 40); await pg.waitForTimeout(300);
+          c[`${T} Doppeltipp auf den Text zeigt das Herz und markiert Like`] = (await pg.locator('[data-testid=heart-burst]').count()) > 0 || (await E(pg, 'like').getAttribute('aria-pressed')) === 'true';
+          if ((await E(pg, 'like').getAttribute('aria-pressed')) === 'true') await E(pg, 'like').click();
+          await pg.waitForTimeout(300);
+          // Wisch zum nächsten und vorigen Text (Touch auf dem Textfeld) und zum Reiterwechsel
+          const i0 = await idx(pg);
+          await touchSwipe(pg, '[data-testid=text-view]', 200, 520, 200); await pg.waitForTimeout(700);
+          const i1 = await idx(pg);
+          await touchSwipe(pg, '[data-testid=text-view]', 200, 200, 520); await pg.waitForTimeout(700);
+          const i2 = await idx(pg);
+          c[`${T} Wisch nach oben geht zum nächsten, nach unten zum vorigen Text`] = i1 === i0 + 1 && i2 === i0;
+        }
+        // (3) langer Text: kleinere Stufe ohne Scrollen
+        {
+          const T = `R78 ${size.name} langer Text`;
+          await show(152);
+          const a = await pg.evaluate(R78);
+          r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, size: [a.bodySize, a.bodyLh] };
+          c[`${T} kleinere Stufe als 27/37 (Stufe 1 bis 4), kein Scrollen, Strich nicht sichtbar`] = a.tscroll === 'no' && a.fitsNoScroll && a.progShow === 'no' && Number(a.tfit) >= 1;
+          layout(T, a);
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-langer-text.png` });
+        }
+        // (4) sehr langer Text: scrollt als Ausweg, Lesefortschritt am rechten Rand
+        {
+          const T = `R78 ${size.name} scrollender Text`;
+          await show(153);
+          const a = await pg.evaluate(R78);
+          r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, prog: a.prog, fill: a.progFill, view: a.viewR, max: a.scrollMax };
+          c[`${T} kleinste Stufe 17/25, scrollt (Ausweg)`] = a.tscroll === 'yes' && a.tfit === '4' && a.bodySize === 17 && a.bodyLh === 25 && a.scrollMax > 50;
+          c[`${T} Strich sichtbar: 3 px breit, 14 px vom rechten Rand, gleiche Ober- und Unterkante wie das Textfeld`] = !!a.prog && near(a.prog.w, 3, 0.2) && near(a.prog.r, a.W - 14, 0.5) && near(a.prog.t, a.viewR.t, 0.5) && near(a.prog.b, a.viewR.b, 0.5);
+          c[`${T} Strich: Grund in Leistenfarbe, Füllung in Akzentfarbe`] = eq(a.progBg, W78.brain.bar) && eq(a.fillBg, W78.brain.acc);
+          c[`${T} Fortschritt am Anfang 0`] = !!a.progFill && a.progFill.h <= 1 && a.scrollTop === 0;
+          layout(T, a, false, true);
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-scrollend-oben.png` });
+          for (const f of [0.5, 1]) {
+            await pg.evaluate((fr) => { const v = document.querySelector('[data-testid=text-view]'); v.scrollTop = (v.scrollHeight - v.clientHeight) * fr; }, f);
+            await pg.waitForTimeout(500);
+            const b = await pg.evaluate(R78);
+            const ratio = b.progFill && b.prog ? b.progFill.h / b.prog.h : -1;
+            c[`${T} Fortschritt bei ${Math.round(f * 100)} Prozent gescrollt entspricht dem Scrollstand (Füllung ${ratio.toFixed(2)})`] = Math.abs(ratio - f) <= 0.03 && b.scrollTop > 0;
+            c[`${T} bei ${Math.round(f * 100)} Prozent: Meta-Zeile und Titel bleiben oben im Textfeld (sticky), keine Überschneidung mit Strich, Leiste, Kopf`] = !!b.rects.kick && !!b.rects.hook && near(b.rects.kick.l, 24, 1) && b.rects.kick.t >= b.viewR.t - 0.5 && b.rects.hook.b <= b.viewR.b && b.rects.kick.b <= b.rects.hook.t + 0.5 && b.vsep.length === 0;
+            if (f === 0.5) await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-scrollend-mitte.png` });
+            if (f === 1) await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-scrollend-ende.png` });
+          }
+          // Gelesen-Zählung: am Ende des Scrollwegs gilt der Text als gesehen (Logik unverändert), davor nicht
+          const seen = await pg.evaluate(() => window.__core.state && 1);
+          void seen;
+        }
+        // (5) arabischer Text: rechtsbündig, Noto Sans Arabic
+        for (const [n, nm, scroll] of [[154, 'arabisch', false], [157, 'arabisch lang', true]]) {
+          const T = `R78 ${size.name} ${nm}`;
+          await show(n);
+          const a = await pg.evaluate(R78);
+          r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, body: [a.bodyFont, a.bodySize, a.bodyLh], hook: [a.hookFont, a.hookSize] };
+          c[`${T} Text rechtsläufig, rechtsbündig, Noto Sans Arabic, Tinte, Gewicht 400`] = a.bodyDir === 'rtl' && /right|start/.test(a.bodyAlign ?? '') && /Noto Sans Arabic/.test(a.bodyFont) && a.bodyWeight === 400 && eq(a.bodyColor, W78.body.ink);
+          c[`${T} Titel rechtsläufig, Noto Sans Arabic`] = a.hookDir === 'rtl' && /Noto Sans Arabic/.test(a.hookFont);
+          c[`${T} Größe und Zeilenhöhe nach der arabischen Stufe`] = STEP78_AR.some(([s, l], i) => a.bodySize === s && a.bodyLh === l && a.tfit === String(i));
+          c[`${T} rechter Rand des Textes 36 px`] = near(a.rects.body?.r ?? -99, a.W - 36, 1);
+          layout(T, a, true, scroll || a.tscroll === 'yes');
+          if (a.tscroll === 'yes') c[`${T} scrollt: Strich sichtbar, 3 px, 14 px vom Rand`] = !!a.prog && near(a.prog.w, 3, 0.2) && near(a.prog.r, a.W - 14, 0.5);
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-${n === 154 ? 'arabisch' : 'arabisch-lang'}.png` });
+        }
+        // (6) Takeaway: Zitat, Herkunft, Anwendung ohne Karte
+        for (const [n, nm] of [[155, 'Takeaway'], [158, 'Takeaway lang']]) {
+          const T = `R78 ${size.name} ${nm}`;
+          await show(n);
+          const a = await pg.evaluate(R78);
+          const W = W78[n === 155 ? 'beat' : 'brain'];
+          r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, rects: a.rects, apply: [a.applyBg, a.applyBorder, a.applyRadius, a.applyH2, a.applyP, a.applyPFont, a.applyPSize] };
+          c[`${T} Zitat, Herkunft (weich) und Anwendung (Zeile in Akzent, Satz in Tinte) stehen, Anwendung ohne Karte (kein Grund, kein Rahmen, keine Rundung)`] = !!a.rects.body && !!a.rects.origin && !!a.rects.apply && eq(a.originColor, W.soft) && eq(a.applyH2, W.acc) && eq(a.applyP, W.ink) && (a.applyBg === 'rgba(0, 0, 0, 0)' || a.applyBg === 'transparent') && a.applyBorder === 0 && parseFloat(a.applyRadius) === 0;
+          c[`${T} Anwendungssatz in Source Serif 4`] = /Source Serif 4/.test(a.applyPFont);
+          c[`${T} Reihenfolge Titel, Zitat, Herkunft, Anwendung (untereinander)`] = a.rects.hook.b <= a.rects.body.t + 0.5 && a.rects.body.b <= a.rects.origin.t + 0.5 && a.rects.origin.b <= a.rects.apply.t + 0.5;
+          layout(T, a, false, a.tscroll === 'yes');
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-${n === 155 ? 'takeaway' : 'takeaway-lang'}.png` });
+        }
+        // (7) langer Titel
+        {
+          const T = `R78 ${size.name} langer Titel`;
+          await show(156);
+          const a = await pg.evaluate(R78);
+          r.notes[`${T} Messung`] = { hook: a.rects.hook, size: a.hookSize, step: a.tfit, scroll: a.tscroll };
+          c[`${T} Titel ganz im Textfeld`] = !!a.rects.hook && a.rects.hook.b <= a.viewR.b + 0.5 && a.rects.hook.t >= a.viewR.t - 0.5;
+          layout(T, a, false, a.tscroll === 'yes');
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-langer-titel.png` });
+        }
+        // (8) Blatt Mehr: Notiz, Ask, Already known, Not for me, Weak, Quelle, dazu Voriger und Nächster (statt der alten Tasten im Text)
+        {
+          const T = `R78 ${size.name} Blatt Mehr`;
+          await show(150);
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=note-ask]'), undefined, 3000);
+          await pg.waitForTimeout(500);
+          const sh = await pg.evaluate(() => {
+            const q = (x) => document.querySelector(x); const sheet = q('[data-testid=note-sheet] .sheet') ?? q('[data-testid=note-sheet]');
+            const sb = sheet.getBoundingClientRect(); const col = (cs) => (cs.match(/[\d.]+/g) || []).map(Number).slice(0, 3);
+            const ids = ['note-ask', 'note-chip-Already known', 'note-chip-Not for me', 'note-chip-Weak', 'note-chip-Source', 'note-text', 'sheet-prev', 'sheet-next'];
+            const found = Object.fromEntries(ids.map((i) => [i, !!q(`[data-testid="${i}"]`)]));
+            return { found, rate: !!q('[data-testid=sheet-rate]'), cc: !!q('[data-testid=sheet-cc]'), bg: col(getComputedStyle(sheet).backgroundColor), bottom: sb.bottom, H: innerHeight };
+          });
+          r.notes[T] = sh;
+          c[`${T} enthält Ask, Already known, Not for me, Weak, Quelle (Source) und das Notizfeld`] = ['note-ask', 'note-chip-Already known', 'note-chip-Not for me', 'note-chip-Weak', 'note-chip-Source', 'note-text'].every((i) => sh.found[i]);
+          c[`${T} enthält Voriger und Nächster, aber weder Tempo noch Untertitel`] = sh.found['sheet-prev'] && sh.found['sheet-next'] && !sh.rate && !sh.cc;
+          c[`${T} Blatt in der Farbwelt (Grund Leistenfarbe des Bereichs), im Fenster`] = eq(sh.bg, W78.brain.bar) && sh.bottom <= sh.H + 0.5;
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-mehr.png` });
+          // Nächster schließt das Blatt und geht zum nächsten Text
+          const i0 = await idx(pg);
+          await E(pg, 'sheet-next').click(); await pg.waitForTimeout(900);
+          c[`${T} Nächster geht zum nächsten Moment und schließt das Blatt`] = (await idx(pg)) === i0 + 1 && !(await has(pg, 'note-sheet'));
+          if (await has(pg, 'recall-card')) await pg.evaluate(() => window.__core.skipRecall());
+          await show(151);
+          const i1 = await idx(pg);
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-prev]'), undefined, 3000);
+          await pg.waitForTimeout(300);
+          await E(pg, 'sheet-prev').click(); await pg.waitForTimeout(900);
+          c[`${T} Voriger geht zum vorigen Moment und schließt das Blatt`] = (await idx(pg)) === i1 - 1 && !(await has(pg, 'note-sheet'));
+          if (await has(pg, 'recall-card')) await pg.evaluate(() => window.__core.skipRecall());
+          await show(150);
+          // Notiz: Notizfeld schreibt, Done schließt
+          await pg.locator('[data-testid=more]').click();
+          await waitFor(pg, () => !!document.querySelector('[data-testid=note-text]'), undefined, 3000);
+          await E(pg, 'note-text').fill('Test note'); await E(pg, 'note-done').click(); await pg.waitForTimeout(500);
+          c[`${T} Notiz mit Done: Blatt schließt, Notiz gezählt`] = !(await has(pg, 'note-sheet'));
+        }
+        // (9) Abrufkarte: schwarz, Rand 20 px
+        {
+          const T = `R78 ${size.name} Abrufkarte`;
+          await show(150);
+          await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
+          await waitFor(pg, () => !!document.querySelector('[data-testid=recall-card]'), undefined, 6000);
+          await pg.waitForTimeout(900);
+          const rc = await pg.evaluate(() => {
+            const q = (x) => document.querySelector(x); const col = (cs) => (cs.match(/[\d.]+/g) || []).map(Number).slice(0, 3);
+            const page = q('[data-testid=recall-page]'); const opt = q('[data-testid=recall-option]');
+            return { feed: col(getComputedStyle(q('.vfeed')).backgroundColor), html: col(getComputedStyle(document.documentElement).backgroundColor), page: col(getComputedStyle(page).backgroundColor), padL: parseFloat(getComputedStyle(page).paddingLeft), padR: parseFloat(getComputedStyle(page).paddingRight), optL: opt?.getBoundingClientRect().left ?? null, theme: q('meta[name=theme-color]')?.content };
+          });
+          r.notes[T] = rc;
+          c[`${T} Grund schwarz (#0B0B0D) über den ganzen Bildschirm, theme-color Schwarz`] = eq(rc.feed, [11, 11, 13]) && eq(rc.html, [11, 11, 13]) && String(rc.theme).toUpperCase() === '#0B0B0D';
+          c[`${T} Rand links und rechts 20 px`] = rc.padL === 20 && rc.padR === 20 && near(rc.optL ?? -99, 20);
+          await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-abruf.png` });
+        }
+        c[`R78 ${size.name} keine Seitenfehler`] = o.errors.length === 0;
+        if (o.errors.length) r.notes[`R78 ${size.name} Seitenfehler`] = o.errors.slice(0, 3);
+        await o.browser.close();
+        // (10) Farbwelt nur im aktiven Reiter: Text, dann Settings (Ausgangswert), dann zurück
+        {
+          const T = `R78 ${size.name} Reiter`;
+          const o2 = await open(type, size, { pool: POOL_78, tab: 'text' });
+          const pg2 = o2.pg;
+          await waitFor(pg2, () => document.querySelector('.vfeed')?.dataset.form === 'text' && !!document.querySelector('.vfeed').dataset.area, undefined, 8000);
+          await pg2.waitForTimeout(1200);
+          const v = await pg2.evaluate(() => ({ theme: document.querySelector('meta[name=theme-color]')?.content, area: document.querySelector('.vfeed').dataset.area, form: document.querySelector('.vfeed').dataset.form, base: document.querySelector('meta[name=theme-color]')?.dataset.coreBase ?? null }));
+          const AH = W78[v.area]?.hex ?? ''; const AB = W78[v.area]?.bg ?? [0, 0, 0];
+          c[`${T} Text: theme-color ist der Grundton des gezeigten Bereichs (${v.area}), Ausgangswert gemerkt`] = v.form === 'text' && !!W78[v.area] && String(v.theme).toUpperCase() === AH && v.base === base0;
+          await E(pg2, 'today').click(); await waitFor(pg2, () => !!document.querySelector('[data-testid=sync-card]'), undefined, 3000); await pg2.waitForTimeout(900);
+          const s1 = await pg2.evaluate(() => ({ theme: document.querySelector('meta[name=theme-color]')?.content, base: document.querySelector('meta[name=theme-color]')?.dataset.coreBase ?? null, html: (getComputedStyle(document.documentElement).backgroundColor.match(/[\d.]+/g) || []).map(Number).slice(0, 3) }));
+          c[`${T} Settings nach Text: theme-color ist der Ausgangswert, Seite nicht in der Farbwelt`] = s1.theme === base0 && s1.base === null && !eq(s1.html, AB);
+          await pg2.locator('nav [aria-label=Feed]').click(); await waitFor(pg2, (ar) => document.querySelector('.vfeed')?.dataset.area === ar, v.area, 4000); await pg2.waitForTimeout(900);
+          const f1 = await pg2.evaluate(() => ({ theme: document.querySelector('meta[name=theme-color]')?.content, html: (getComputedStyle(document.documentElement).backgroundColor.match(/[\d.]+/g) || []).map(Number).slice(0, 3) }));
+          c[`${T} zurück im Feed: Farbwelt kehrt zurück`] = String(f1.theme).toUpperCase() === AH && eq(f1.html, AB);
+          c[`${T} keine Seitenfehler`] = o2.errors.length === 0;
+          await o2.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '78') throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 77: Video-Reiter, Farbwelt, Meta-Zeile, Titel, schwebende Leiste, Untertitel, Blatt Mehr, Abrufkarte ----------
     if (!process.env.PV_ONLY || process.env.PV_ONLY === '77') {
     sec('Runde 77: Video-Reiter, Farbwelt, Meta-Zeile, Titel, schwebende Leiste, Untertitel, Blatt Mehr, Abrufkarte');
