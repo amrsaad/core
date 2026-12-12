@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-12",
+ "records": [
+  {
+   "sourceId": "wiki:de:Gen",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Gen",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/12",
+    "status": 200
+   },
+   "title": "Gen",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Als Gen wird meist ein Abschnitt auf der Desoxyribonukleinsäure bezeichnet, der Grundinformationen für die Entwicklung von Eigenschaften eines Individuums und zur Herstellung einer biologisch aktiven Ribonukleinsäure enthält. Bei diesem Prozess der Transkription wird vom codogenen DNA-Strangabschnitt eine komplementäre Kopie in Form einer RNA hergestellt."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-12T04:02:39.275Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Gen": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Maren Ade",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Maren_Ade",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/12",
+    "status": 200
+   },
+   "title": "Maren Ade",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Maren Ade ist eine deutsche Filmregisseurin, Drehbuchautorin und Filmproduzentin. Für ihren Spielfilm Toni Erdmann gewann sie den Europäischen Filmpreis 2016 und war u. a. für den Oscar und den Golden Globe nominiert. Gemeinsam mit Janine Jackowski und Jonas Dornbach leitet sie die Filmproduktionsfirma Komplizen Film."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-12T04:02:39.275Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Maren_Ade": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Mildred Bailey",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Mildred_Bailey",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/12",
+    "status": 200
+   },
+   "title": "Mildred Bailey",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Mildred Bailey war in den 1930er Jahren eine bekannte US-amerikanische Jazzsängerin. Als erste Band-Sängerin in der Geschichte des Jazz gehörte sie fest zu den Stammsolisten ihres jeweiligen Orchesters. Dem breiten Publikum wurde sie durch ihre Version des Erfolgstitels Rockin’ Chair bekannt. Ihre Aufnahmen mit Red Norvo, John Kirby, Teddy Wilson, Benny Goodman und Coleman Hawkins gelten als bedeutend."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-12T04:02:39.275Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Mildred_Bailey": 200
+   }
+  }
+ ]
+}
