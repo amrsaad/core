@@ -5,7 +5,7 @@ import type { Moment } from '../types';
 import { clipLen, inClip } from '../desk/model';
 
 /**
- * Runde 45: feste Abspielleiste der iPhone-Ansicht (Audio und Video) und die Leiste Previous und Next (Text).
+ * Runde 45: feste Abspielleiste der iPhone-Ansicht (PhoneTransport, seit Runde 75 und 77 in Audio und Video durch die schwebende Leiste PhoneAudioBar ersetzt und im Aufbau nicht mehr benutzt). Die Leiste Previous und Next des Text-Reiters ist seit Runde 78 weg (Text nutzt PhoneAudioBar ohne Play, Voriger und Nächster liegen im Blatt Mehr).
  * Zeitleiste des Ausschnitts nur als Anzeige (kein Springen), Rechnung aus desk/model.ts wie am Desktop.
  * Reine Anzeige: jede Taste ruft eine Funktion des Feeds. Die Berührung der Tasten steuert der Feed (Klick, synchron), nie ein Zeitgeber.
  */

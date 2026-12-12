@@ -339,8 +339,8 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 /* ---------- Text: Meta-Zeile, Titel, Lesetext, Herkunft, Apply today ----------
    Runde 48: jeder Text steht auf einer Seite, ohne inneres Scrollen. usePhoneTextFit wählt die Stufe (data-tfit 0 bis 4) nach einer Messung je Moment.
    Runde 78: Aufbau von Audio und Video in der Farbwelt. Rand links 24 px, rechts 36 px (rechts bleibt Platz für den Lesefortschritt, Strich 14 px vom Rand), oben 24 px.
-   Lesetext in Source Serif 4, Gewicht 400, Tinte. Stufen (Text/Zeile): 27/37, 24/33, 21/30, 19/27, 17/25 px, der Titel je eine Stufe darüber (30, 27, 24, 21, 19 px, Gewicht 600).
-   Arabisch in der Schrift des Reiters (Noto Sans Arabic, Verse in Amiri), gleiche Stufen als 25/44, 22/39, 20/35, 18/32, 17/30 px. Keine Rahmen, keine Karten.
+   Lesetext in Source Serif 4, Gewicht 400, Tinte. Stufen (Text/Zeile): 27/37, 24/33, 21/30, 19/27, 17/25, 15/22 px, der Titel je eine Stufe darüber (30, 27, 24, 21, 19, 17 px, Gewicht 600).
+   Arabisch in der Schrift des Reiters (Noto Sans Arabic, Verse in Amiri), gleiche Stufen als 25/44, 22/39, 20/35, 18/32, 17/30, 16/28 px. Keine Rahmen, keine Karten.
    Passt auch Stufe 4 nicht (data-tscroll="yes"), scrollt der Bereich als letzter Ausweg, Meta-Zeile und Titel bleiben dann oben stehen. */
 .vfeed[data-phone] .vtext {
   --fh: 30px; --fq: 27px; --fql: 37px; --fa: 25px; --fal: 44px; --fap: 19px; --fapl: 27px; --fgap: 18px; --fpt: 24px; --fpb: 16px; --fhead: 8px;
@@ -362,20 +362,22 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone] .vtext[data-tfit='2'] { --fh: 24px; --fq: 21px; --fql: 30px; --fa: 20px; --fal: 35px; --fap: 17px; --fapl: 25px; --fgap: 14px; --fpb: 12px; --fhead: 6px; }
 .vfeed[data-phone] .vtext[data-tfit='3'] { --fh: 21px; --fq: 19px; --fql: 27px; --fa: 18px; --fal: 32px; --fap: 16px; --fapl: 24px; --fgap: 12px; --fpb: 10px; --fhead: 6px; }
 .vfeed[data-phone] .vtext[data-tfit='4'] { --fh: 19px; --fq: 17px; --fql: 25px; --fa: 17px; --fal: 30px; --fap: 15px; --fapl: 22px; --fgap: 10px; --fpb: 8px; --fhead: 4px; }
+.vfeed[data-phone] .vtext[data-tfit='5'] { --fh: 17px; --fq: 15px; --fql: 22px; --fa: 16px; --fal: 28px; --fap: 14px; --fapl: 21px; --fgap: 8px; --fpb: 6px; --fhead: 4px; }
 .vfeed[data-phone] .vtext[data-tscroll='yes'] { overflow-y: auto; padding-top: 0; }
 .vfeed[data-phone] .vtext > * { flex: none; }
 /* Letzter Ausweg: Meta-Zeile und Titel bleiben beim Scrollen oben stehen, nichts rutscht halb unter die Reiterleiste */
-.vfeed[data-phone] .vtext[data-tscroll='yes'] .ptx-head { position: sticky; top: 0; z-index: 1; padding: var(--fpt) 0 var(--s-3); background: var(--stage); }
+.vfeed[data-phone] .vtext[data-tscroll='yes'] .ptx-head { position: sticky; top: 0; z-index: 1; padding: var(--fpt) 0 0; margin-bottom: var(--s-3); background: var(--stage); }
+.vfeed[data-phone] .vtext[data-tscroll='yes'] .ptx-head::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--s-3) + var(--fgap)); background: linear-gradient(to bottom, var(--stage), transparent); pointer-events: none; }
 .vfeed[data-phone] .vtext[data-tscroll='yes']:not([data-end]) { -webkit-mask-image: linear-gradient(to bottom, var(--stage) calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, var(--stage) calc(100% - 32px), transparent); }
 .ptx-head { display: flex; flex-direction: column; gap: var(--fhead, 8px); }
 .ptx-head .pa-kicker { line-height: 16px; }
 .ptx-hook { margin: 0; font-family: var(--font-brain); font-weight: 600; letter-spacing: 0; font-size: var(--fh, 30px); line-height: 1.25; color: var(--w-ink); overflow-wrap: anywhere; }
-.ptx-hook[data-size='m'] { font-size: min(var(--fh), 26px); }
-.ptx-hook[data-size='s'] { font-size: min(var(--fh), 22px); }
+.ptx-hook[data-size='m'] { font-size: min(var(--fh), max(26px, calc(var(--fq) + 2px))); }
+.ptx-hook[data-size='s'] { font-size: min(var(--fh), max(22px, calc(var(--fq) + 2px))); }
 /* Runde 64: arabische Überschriften kleiner (Max 04.12.: zu groß) */
 .ptx-hook[lang='ar'], .ptx-hook:dir(rtl) { font-family: var(--font-ar); line-height: 1.5; font-size: min(var(--fh, 30px), 27px); }
-.ptx-hook[lang='ar'][data-size='m'], .ptx-hook:dir(rtl)[data-size='m'] { font-size: min(var(--fh), 24px); }
-.ptx-hook[lang='ar'][data-size='s'], .ptx-hook:dir(rtl)[data-size='s'] { font-size: min(var(--fh), 21px); }
+.ptx-hook[lang='ar'][data-size='m'], .ptx-hook:dir(rtl)[data-size='m'] { font-size: min(var(--fh), max(24px, calc(var(--fa) + 2px))); }
+.ptx-hook[lang='ar'][data-size='s'], .ptx-hook:dir(rtl)[data-size='s'] { font-size: min(var(--fh), max(21px, calc(var(--fa) + 2px))); }
 /* Runde 78: der Lesetext ohne Strich am Rand (kein Rahmen) */
 .vfeed[data-phone] .dtx-quote { margin: 0; padding: 0; border: 0; }
 .vfeed[data-phone] .vtext-body { overflow: visible; font-family: var(--font-brain); font-weight: 400; letter-spacing: 0; font-size: var(--fq); line-height: var(--fql); color: var(--w-ink); }
@@ -570,4 +572,6 @@ html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .n
 /* Runde 78: Text-Reiter, Abrufkarte behält links und rechts 20 px (die Regel oben setzt 24 px für Audio und Video) */
 .vfeed[data-phone][data-form='text'][data-area][data-recall] .vrecall-page { padding-left: var(--s-5); padding-right: var(--s-5); }
 /* Runde 78: Text-Reiter, die Lücke der Leiste (an der Stelle der Play-Taste) bleibt frei, kein Symbol, keine Berührung */
+/* Ohne Play-Taste: Symbole senkrecht in der Mitte der Leiste (oben 8 px statt 4 px, die Zeile von 52 px liegt dann bei 8 bis 60 px). Audio und Video behalten 4 px. */
+.pb-bar[data-play='none'] { padding-top: 8px; }
 .pb-gap { width: 52px; height: 52px; pointer-events: none; }

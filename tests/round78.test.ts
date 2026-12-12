@@ -38,12 +38,13 @@ describe('Runde 78: Text-Reiter', () => {
     expect(text).toContain('className="pa-kicker" data-testid="speaker-line"');
     expect(css).toMatch(/\.ptx-hook \{[^}]*font-family: var\(--font-brain\);[^}]*font-weight: 600;/);
   });
-  it('Text 27/37 in Source Serif 4, Gewicht 400, Tinte, Stufen 24/33, 21/30, 19/27, 17/25', () => {
+  it('Text 27/37 in Source Serif 4, Gewicht 400, Tinte, Stufen 24/33, 21/30, 19/27, 17/25, 15/22', () => {
     expect(css).toMatch(/--fq: 27px; --fql: 37px;/);
     expect(css).toMatch(/\[data-tfit='1'\] \{[^}]*--fq: 24px; --fql: 33px;/);
     expect(css).toMatch(/\[data-tfit='2'\] \{[^}]*--fq: 21px; --fql: 30px;/);
     expect(css).toMatch(/\[data-tfit='3'\] \{[^}]*--fq: 19px; --fql: 27px;/);
     expect(css).toMatch(/\[data-tfit='4'\] \{[^}]*--fq: 17px; --fql: 25px;/);
+    expect(css).toMatch(/\[data-tfit='5'\] \{[^}]*--fh: 17px; --fq: 15px; --fql: 22px;/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-body \{[^}]*font-family: var\(--font-brain\); font-weight: 400;[^}]*color: var\(--w-ink\);/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-rtl \{ font-family: var\(--font-ar\);/);
   });
@@ -60,6 +61,17 @@ describe('Runde 78: Text-Reiter', () => {
     expect(text).toContain('el.scrollTop / max');
     // über dem Textfeld (z-index 12 in feed.css)
     expect(css).toMatch(/\.ptx-prog \{[^}]*z-index: 13;/);
+  });
+  it('Titel bei langen Titeln nie kleiner als der Lesetext (Deckel mit max)', () => {
+    expect(css).toContain(".ptx-hook[data-size='m'] { font-size: min(var(--fh), max(26px, calc(var(--fq) + 2px))); }");
+    expect(css).toContain(".ptx-hook[data-size='s'] { font-size: min(var(--fh), max(22px, calc(var(--fq) + 2px))); }");
+    expect(css).toContain("{ font-size: min(var(--fh), max(24px, calc(var(--fa) + 2px))); }");
+    expect(css).toContain("{ font-size: min(var(--fh), max(21px, calc(var(--fa) + 2px))); }");
+  });
+  it('weicher Übergang unter dem festen Kopf bei scrollendem Text, Leiste ohne Play mittig', () => {
+    expect(css).toContain("padding: var(--fpt) 0 0; margin-bottom: var(--s-3); background: var(--stage); }");
+    expect(css).toContain(".ptx-head::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--s-3) + var(--fgap));");
+    expect(css).toContain(".pb-bar[data-play='none'] { padding-top: 8px; }");
   });
   it('Abrufkarte bleibt im Text-Reiter bei 20 px Rand, schwarz kommt aus der Farbwelt Abruf', () => {
     expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='text'\]\[data-area\]\[data-recall\] \.vrecall-page \{ padding-left: var\(--s-5\); padding-right: var\(--s-5\); \}/);
