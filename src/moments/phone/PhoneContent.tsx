@@ -64,14 +64,14 @@ export function RecallThemeColor() {
 }
 
 /**
- * Runde 45: Inhalt der iPhone-Ansicht zwischen Reiterleiste und Aktionsreihe (Audio und Video). Chip, Kanal, Hook, im Audio das Feld mit dem mitlaufenden Text.
+ * Runde 45: Inhalt der iPhone-Ansicht zwischen Reiterleiste und Leiste (Audio und Video). Chip, Kanal, Hook, im Audio das Feld mit dem mitlaufenden Text.
  * Reine Anzeige. Die Berührung des Kopfs (Tipp öffnet den Kontext) steuert der Feed über info.
  */
 
 const lineProps = (s: string) => ({ dir: isArabic(s) ? ('rtl' as const) : ('ltr' as const), lang: isArabic(s) ? 'ar' : 'en' });
 
 /**
- * Der Hook wird nie gekürzt (im Audio und Video nur auf die verfügbaren ganzen Zeilen geklemmt, mit Auslassung, wenn auch die kleinste Stufe nicht passt). Er steht in der größten von drei Stufen (28, 24, 21 px im Audio, 24, 21, 18 px im Video), die in den Platz passt.
+ * Der Hook wird nie gekürzt (im Audio und Video nur auf die verfügbaren ganzen Zeilen geklemmt, mit Auslassung, wenn auch die kleinste Stufe nicht passt). Er steht in der größten von drei Stufen (28, 24, 21 px im Audio, 32, 28, 24 px im Video), die in den Platz passt.
  * Platz = Höhe des Blocks minus Chip-Zeile, Abstände und der Mindestplatz darunter (reserve). Passt auch die kleinste nicht, bleibt sie und der Platz darunter schrumpft.
  */
 function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, reserve: number, key: string, fallback = reserve, clamp = false) {
@@ -98,7 +98,7 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
       };
       const s = pick(reserve) ?? pick(fallback) ?? 2;
       h.dataset.step = String(s);
-      // Runde 50b (nur Audio): passt auch die kleinste Stufe nicht, werden die Hook-Zeilen geklemmt (Auslassung), damit die Karte ihre Mindesthöhe behält und nie die Aktionsreihe berührt
+      // Runde 50b (nur Audio): passt auch die kleinste Stufe nicht, werden die Hook-Zeilen geklemmt (Auslassung), damit die Karte ihre Mindesthöhe behält und nie die Leiste berührt
       if (clamp) {
         const room = avail - reserve - gap;
         const lhh = parseFloat(getComputedStyle(h).lineHeight) || 0;

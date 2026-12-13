@@ -323,7 +323,7 @@ const GEOM = () => {
   const hook = hookEl ? { ...R(hookEl), sh: hookEl.scrollHeight, ch: hookEl.clientHeight, size: parseFloat(getComputedStyle(hookEl).fontSize), lh: parseFloat(getComputedStyle(hookEl).lineHeight) || 0, step: hookEl.dataset.step ?? null } : null;
   const lyrics = R(q('[data-testid=ph-lyrics]'));
   // Alle Tasten (Kopf, Aktionsreihe, Leiste, Source) und ihre Größe
-  const btns = [...document.querySelectorAll('.ph-head button, .ph-actions button, .ph-bar button, .pb-bar button, .ph-src, [data-testid=source]')].filter(vis).map((e) => { const r = R(e); return { id: e.dataset.testid ?? e.getAttribute('aria-label') ?? e.textContent.trim(), w: r.w, h: r.h, b: r.b, t: r.t, l: r.l, r: r.r }; });
+  const btns = [...document.querySelectorAll('.ph-head button, .pb-bar button, .ph-src, [data-testid=source]')].filter(vis).map((e) => { const r = R(e); return { id: e.dataset.testid ?? e.getAttribute('aria-label') ?? e.textContent.trim(), w: r.w, h: r.h, b: r.b, t: r.t, l: r.l, r: r.r }; });
   const hit = (a, b) => !!a && !!b && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
   // Inhalt als Fläche zwischen Kopf und Aktionsreihe: alles Sichtbare des Inhalts liegt darin
   const inner = [R(q('[data-testid=ph-audio]')), R(q('[data-testid=ph-video]')), form === 'text' ? R(q('[data-testid=text-view]')) : null, form === 'video' ? band : null].filter(Boolean);
@@ -2014,7 +2014,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const sr = R(st);
         const hit = sr ? [0.1, 0.5, 0.9].map((f) => { const e = document.elementFromPoint(sr.l + sr.w * f, sr.b - 1); return !!e && (e === st || st.contains(e)); }) : [];
         if (st) st.style.pointerEvents = old ?? '';
-        return { st: sr, glyph, icon: R(ic), span: R(sp), spanClip: sp ? sp.scrollHeight > sp.clientHeight + 0.5 || sp.scrollWidth > sp.clientWidth + 0.5 : null, text: sp?.textContent ?? null, card: R(q('.ph-audio')) /* Runde 75: keine Karte mehr, die Statuszeile liegt im Inhaltsblock */, body: R(q('.ph-lyr-body')), act: R(q('[data-testid=ph-actions]')) ?? R(q('[data-testid=ph-bar]')), sym: R(q('[data-testid=ph-idle-sym] svg')), art: R(q('.ph-art')), kind: st?.dataset.status ?? null, hit, iw: innerWidth };
+        return { st: sr, glyph, icon: R(ic), span: R(sp), spanClip: sp ? sp.scrollHeight > sp.clientHeight + 0.5 || sp.scrollWidth > sp.clientWidth + 0.5 : null, text: sp?.textContent ?? null, card: R(q('.ph-audio')) /* Runde 75: keine Karte mehr, die Statuszeile liegt im Inhaltsblock */, body: R(q('.ph-lyr-body')), act: R(q('[data-testid=ph-bar]')), sym: R(q('[data-testid=ph-idle-sym] svg')), art: R(q('.ph-art')), kind: st?.dataset.status ?? null, hit, iw: innerWidth };
       };
       const inside = (a, b, m = 0.5) => !!a && !!b && a.l >= b.l - m && a.r <= b.r + m && a.t >= b.t - m && a.b <= b.b + m;
       const hitR58 = (a, b) => !!a && !!b && b.w > 0 && b.h > 0 && a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5;
@@ -3115,7 +3115,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           out: lineInfo('ph-lyric-out'), cur: lineInfo('caption'), next: lineInfo('ph-lyric-next'), next2: lineInfo(`.ph-row[data-i='${curI + 2}']`), next3: lineInfo(`.ph-row[data-i='${curI + 3}']`), note: note ? R(note) : null, noteText: note?.textContent ?? null,
           slot: slot ? { ...R(slot), state: slot.dataset.state, where: slot.dataset.where, bg: scs.backgroundColor, vis: scs.display !== 'none' && slot.getBoundingClientRect().height > 0 } : null,
           count: document.querySelectorAll('[data-testid=ph-cover]').length, small: document.querySelectorAll('.pa-meta img, .pa-meta .ph-cover, .pa-meta [data-cover]').length,
-          hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-actions]') ?? q('[data-testid=ph-bar]')), row: R(q('.pa-meta')), src: R(q('[data-testid=source]')), chips: R(q('[data-testid=speaker-line]')), iw: innerWidth, ih: innerHeight, contentBox: R(q('[data-testid=ph-audio]')),
+          hook: { ...R(hk), step: hk.dataset.step, size: parseFloat(getComputedStyle(hk).fontSize), sh: hk.scrollHeight, ch: hk.clientHeight }, actions: R(q('[data-testid=ph-bar]')), row: R(q('.pa-meta')), src: R(q('[data-testid=source]')), chips: R(q('[data-testid=speaker-line]')), iw: innerWidth, ih: innerHeight, contentBox: R(q('[data-testid=ph-audio]')),
           cc: null /* Runde 75: kein CC-Knopf mehr */,
         };
       });
@@ -3310,7 +3310,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const feed = q('.vfeed[data-phone]'); const head = q('.ph-head'); const hs = head ? getComputedStyle(head) : null;
         return {
           ih: innerHeight, sh: screen.height, short: document.documentElement.hasAttribute('data-ph-short'), phPb: q('.pb-bar') ? getComputedStyle(q('.pb-bar')).bottom : q('[data-testid=ph-bar]') ? getComputedStyle(q('[data-testid=ph-bar]')).paddingBottom : null, htmlBg: getComputedStyle(document.documentElement).backgroundColor, barBg: q('.pb-bar') ? getComputedStyle(q('.vfeed')).backgroundColor : q('[data-testid=ph-bar]') ? getComputedStyle(q('[data-testid=ph-bar]')).backgroundColor : null, minRule: [...document.styleSheets].some((ss) => { try { return [...ss.cssRules].some((x) => x.media && /display-mode:\s*standalone/.test(x.media.mediaText) && /min-height/.test(x.cssText) && /100lvh/.test(x.cssText)); } catch { return false; } }), phH: document.documentElement.style.getPropertyValue('--ph-h') + (feed ? getComputedStyle(feed).getPropertyValue('--ph-h').trim() : ''),
-          btns: [...document.querySelectorAll('[data-testid=ph-bar] button, [data-testid=ph-actions] button')].map((e) => { const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right, id: e.dataset.testid ?? e.getAttribute('aria-label') ?? '' }; }),
+          btns: [...document.querySelectorAll('[data-testid=ph-bar] button')].map((e) => { const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right, id: e.dataset.testid ?? e.getAttribute('aria-label') ?? '' }; }),
           feed: R(feed), head: R(head), tabs: R(q('.ph-tabs')), actions: R(q('[data-testid=ph-actions]')), bar: R(q('[data-testid=ph-bar]')), lyrics: R(q('[data-testid=ph-lyrics]')), audio: R(q('[data-testid=ph-audio]')), hook: R(q('[data-testid=hook]')),
           pos: hs?.position, bg: hs?.backgroundColor, inStage: !!head?.closest('.vstage'), vstage: getComputedStyle(q('.vstage')).transform,
           scrollY: document.scrollingElement.scrollHeight, vp: window.__core.diag().filter((x) => x.startsWith('vp:')),
@@ -4354,7 +4354,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const others = {};
           for (const [n, sel] of [['chip', '.ph-chips'], ['kanal', '.ph-speaker'], ['hook', '[data-testid=hook]'], ['text', '[data-testid=text-view]'], ['audio', '[data-testid=ph-audio]'], ['video', '[data-testid=ph-video]'], ['karte', '[data-testid=ph-lyrics]'], ['zeilen', '.ph-lyr-body'], ['symbol', '[data-testid=ph-idle-sym] svg'], ['quadrat', '.ph-art'], ['zitat', '.dtx-quote'], ['meta', '[data-testid=ph-origin]'], ['apply', '[data-testid=ph-apply]'], ['aktionen', '[data-testid=ph-actions]'], ['leiste', '[data-testid=ph-bar]'], ['leiste', '[data-testid=ph-bar]'], ['kopf', '.ph-head'], ['band', '.vslot[aria-hidden=false] .vframe > div'], ['quelle', '.ph-src']]) { const e = q(sel); if (e) others[n] = R(e); }
           // Kinder des Inhalts (Texte und Tasten)
-          const kids = [...document.querySelectorAll('.ph-audio *, .ph-video *, [data-testid=text-view] *, .ph-actions button, .ph-bar button, .ph-head button')].filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e.closest('.ph-row') ?? e).opacity !== '0' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() || e.tagName === 'BUTTON' || e.tagName === 'IMG')).map((e) => { const x = R(e); const ar = e.closest('.ph-lyr-body'); if (ar) { const ab = ar.getBoundingClientRect(); x.t = Math.max(x.t, ab.top); x.b = Math.min(x.b, ab.bottom); x.h = Math.max(0, x.b - x.t); } return x; }).filter((x) => x.h > 0);
+          const kids = [...document.querySelectorAll('.ph-audio *, .ph-video *, [data-testid=text-view] *, .ph-head button')].filter((e) => e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e.closest('.ph-row') ?? e).opacity !== '0' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() || e.tagName === 'BUTTON' || e.tagName === 'IMG')).map((e) => { const x = R(e); const ar = e.closest('.ph-lyr-body'); if (ar) { const ab = ar.getBoundingClientRect(); x.t = Math.max(x.t, ab.top); x.b = Math.min(x.b, ab.bottom); x.h = Math.max(0, x.b - x.t); } return x; }).filter((x) => x.h > 0);
           return { st: R(st), kind: st?.getAttribute('data-status'), text: st?.textContent.trim(), bg: cs?.backgroundColor, lh: parseFloat(getComputedStyle(sp).lineHeight), sh: sp.scrollHeight, ch: sp.clientHeight, spanH: sp.getBoundingClientRect().height, others, kids, count: document.querySelectorAll('.status').length, content: R(q('[data-testid=text-view], [data-testid=ph-audio], [data-testid=ph-video]')), row: q('.vfeed').hasAttribute('data-statusrow') };
         });
         const S = await stat();
@@ -4488,7 +4488,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const pg = o.pg;
       if (form !== 'video') await gotoTab(pg, form);
       const old = await pg.evaluate(() => ({
-        phoneAttr: !!document.querySelector('[data-phone]'), ph: document.querySelectorAll('[class*="ph-"], .ph-head, .ph-bar, .ph-actions').length,
+        phoneAttr: !!document.querySelector('[data-phone]'), ph: document.querySelectorAll('[class*="ph-"]').length,
         vactions: document.querySelectorAll('.vactions button').length, nav: !!document.querySelector('nav [aria-label=Settings]'), navHidden: document.querySelector('nav')?.className.includes('translate-y-full') ?? null,
         today: document.querySelector('.vtoday')?.textContent ?? null, head: document.querySelector('.head')?.className, tabs: document.querySelector('[data-testid=form-switch]')?.className,
         ctrl: !!document.querySelector('[data-testid=audio-controls]'), hook: !!document.querySelector('.vtitle, .vtext-hook'), mainCls: document.querySelector('.vfeed')?.getAttribute('data-surface'),

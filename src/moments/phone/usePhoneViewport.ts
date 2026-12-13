@@ -69,7 +69,7 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
       log(
         phoneViewportLine({
           iw: window.innerWidth, ih: window.innerHeight, vvh: window.visualViewport?.height, ch: root.clientHeight, sw: window.screen.width, sh: window.screen.height, st, sb,
-          standalone: sa, ios, head: rect('.ph-head'), bar: rect('.ph-bar, .pb-bar'), feed: rect('.vfeed[data-phone]'),
+          standalone: sa, ios, head: rect('.ph-head'), bar: rect('.pb-bar'), feed: rect('.vfeed[data-phone]'),
           dh: root.scrollHeight, sy: window.scrollY, top: topEl(), band: bandH(), pt: fixedAt(), short, clear,
           sbs: document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.getAttribute('content') ?? 'none',
         }),
@@ -83,7 +83,7 @@ export function usePhoneViewport(enabled: boolean, log: (line: string) => void) 
     const first = () => {
       if (dead) return;
       tries++;
-      if ((document.querySelector('.ph-bar, .pb-bar') && document.querySelector('.ph-head')) || tries >= 5) {
+      if ((document.querySelector('.pb-bar') && document.querySelector('.ph-head')) || tries >= 5) {
         if (allow(performance.now())) {
           write();
           // Das Fenster kann sich nach der ersten Zeile noch ändern (iOS vergrößert es, sobald die Seite hoch genug ist): einmal nach 1,5 s nachschreiben, wenn sich ih geändert hat

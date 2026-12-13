@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const css = readFileSync(new URL('../src/moments/phone/phone.css', import.meta.url), 'utf8');
 const feed = readFileSync(new URL('../src/moments/MomentFeed.tsx', import.meta.url), 'utf8');
+const barSrc = readFileSync(new URL('../src/moments/phone/PhoneTransport.tsx', import.meta.url), 'utf8');
 const content = readFileSync(new URL('../src/moments/phone/PhoneContent.tsx', import.meta.url), 'utf8');
 
 describe('Runde 77: Video-Reiter', () => {
@@ -17,6 +18,9 @@ describe('Runde 77: Video-Reiter', () => {
   it('dieselbe schwebende Leiste wie im Audio-Reiter (ab Runde 78 auch im Text, ohne Play), keine Aktionsreihe mehr', () => {
     expect(feed).toMatch(/\{ph && m && !forYou && \(\s*<PhoneAudioBar/);
     expect(feed).not.toContain('<PhoneTransport');
+    // Runde 79: die alte Abspielleiste und Aktionsreihe sind samt Regeln entfernt
+    expect(barSrc).not.toContain('PhoneTransport');
+    expect(css).not.toMatch(/\.ph-(actions|act|bar|time|ctl|pill|round|wide)\b/);
     expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='audio'\],\s*\.vfeed\[data-phone\]\[data-form='video'\],\s*\.vfeed\[data-phone\]\[data-form='text'\] \{\s*--ph-act-h: 0px;\s*--ph-bar-h: calc\(68px \+ var\(--ph-pb\)\);/);
     expect(css).toContain(".vfeed[data-phone][data-form='audio'], .vfeed[data-phone][data-form='video'][data-area] { --ph-status: 0px; }");
   });
