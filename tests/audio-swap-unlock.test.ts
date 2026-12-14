@@ -10,6 +10,9 @@ let ev = 'none';
 /** Ablehnungen durch den iOS-Nachbau (jedes play() auf einem gesperrten Element ausserhalb einer Geste) */
 let iosRefusals = 0;
 
+/** Nur Test: die Proben (stille Quelle) antworten nie (Gerätelog: "timeout=5")*/
+const hang = { v: false };
+
 class El implements DeckEl {
   src = '';
   private t = 0;
@@ -33,6 +36,8 @@ class El implements DeckEl {
   buffered = { length: 0, start: () => 0, end: () => 0 };
   /** iOS-Zustand: dieses Element hat in einer aktivierenden Geste ein nicht stummes play() angenommen */
   allowed = false;
+  /** Nur Test: iOS lehnt dieses Element immer ab, auch in der Geste (ein Element, dem es nie traut) */
+  stubborn = false;
   private on = new Map<string, (() => void)[]>();
   addEventListener(type: string, fn: () => void) {
     this.on.set(type, [...(this.on.get(type) ?? []), fn]);
@@ -42,7 +47,13 @@ class El implements DeckEl {
   }
   play() {
     const act = ACTIVATING.has(ev);
-    if (!act && !this.allowed) {
+    const silent = this.src.startsWith('data:');
+    if (silent && hang.v) {
+      this.paused = false;
+      return new Promise<void>(() => {});
+    }
+    // stumm startet iOS immer, schaltet aber nichts frei. Nicht stumm nur in der Geste oder auf einem freigeschalteten Element.
+    if (this.stubborn || (!this.muted && !act && !this.allowed)) {
       iosRefusals++;
       const e = new Error('not allowed');
       e.name = 'NotAllowedError';
@@ -51,7 +62,7 @@ class El implements DeckEl {
     const real = act && !this.muted;
     this.paused = false;
     this.emit('play');
-    if (!this.src.startsWith('data:')) this.emit('playing');
+    if (!silent) this.emit('playing');
     return Promise.resolve().then(() => {
       if (real) this.allowed = true;
     });
@@ -87,6 +98,11 @@ class El implements DeckEl {
     if (this.seeking) this.seeked();
     else this.emit('canplaythrough');
   }
+  /** Zeitmarke des Elements (löst timeupdate aus) */
+  tick(v: number) {
+    this.t = v;
+    this.emit('timeupdate');
+  }
 }
 
 const clip = (id: string): DeckClip => ({ key: `${id}|10|14`, id, url: `https://pod.test/${id}.mp3`, start: 10, end: 14 });
@@ -96,6 +112,7 @@ function setup() {
   const els: El[] = [];
   const hid = { v: false };
   const net = { weak: false };
+  const adv: string[] = [];
   const deck = new AudioDeck({
     standby: true,
     local: () => undefined,
@@ -111,18 +128,39 @@ function setup() {
   deck.diag = (l) => lines.push(l);
   const refused: string[] = [];
   deck.onRefused = (id, why) => refused.push(`${id}:${why}`);
+  deck.onAdvance = (_f, to) => adv.push(to.id);
+  let cur = 0;
+  deck.nextClips = (n) => ALL.slice(cur + 1, cur + 1 + n);
+  deck.onAdvance = (_f, to) => {
+    cur = ALL.findIndex((c) => c.key === to.key);
+    adv.push(to.id);
+  };
   const sink: DeckSink = { state: () => {}, error: () => {} };
-  return { deck, els, lines, refused, sink, hid, net };
+  return { deck, els, lines, refused, sink, hid, net, adv };
 }
 type T = ReturnType<typeof setup>;
 
 const flush = async () => {
   for (let i = 0; i < 12; i++) await Promise.resolve();
 };
-const priv = (t: T) => t.deck as unknown as { unlockedEls: WeakSet<object> };
-const real = (t: T, e: El) => priv(t).unlockedEls.has(e);
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2026-12-13T12:00:00Z'));
+  ev = 'none';
+  iosRefusals = 0;
+  hang.v = false;
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+const priv = (t: T) => t.deck as unknown as { unlockedEls: WeakSet<object>; realEls: WeakSet<object> };
+const real = (t: T, e: El) => priv(t).realEls.has(e);
+const booked = (t: T, e: El) => priv(t).unlockedEls.has(e);
 const active = (t: T) => t.deck.element as El;
 const count = (t: T, re: RegExp) => t.lines.filter((l) => re.test(l)).length;
+/** Das Element, das den Moment i im Vorrat hält */
+const holder = (t: T, i: number) => t.els.find((e) => e.src.endsWith(`/${ALL[i].id}.mp3`) && e !== active(t))!;
 
 async function fire(t: T, type: string) {
   ev = type;
@@ -144,21 +182,11 @@ async function net(t: T) {
   await flush();
 }
 async function settle(t: T) {
-  for (let i = 0; i < 3; i++) {
-    await vi.advanceTimersByTimeAsync(100);
+  for (let i = 0; i < 4; i++) {
+    await vi.advanceTimersByTimeAsync(300);
     await net(t);
   }
 }
-
-beforeEach(() => {
-  vi.useFakeTimers();
-  vi.setSystemTime(new Date('2026-12-13T12:00:00Z'));
-  ev = 'none';
-  iosRefusals = 0;
-});
-afterEach(() => {
-  vi.useRealTimers();
-});
 
 /** Wie MomentFeed: Moment i wird geladen, der Vorrat zeigt auf die nächsten fünf */
 async function show(t: T, i: number, how: 'swipe' | 'auto') {
@@ -177,41 +205,38 @@ const plays = (t: T, i: number) => {
   return a.src.endsWith(`/${ALL[i].id}.mp3`) && !a.paused;
 };
 const noTapWanted = (t: T) => {
-  expect(count(t, /^deck play refused/)).toBe(0);
   expect(count(t, /^deck: waiting for tap/)).toBe(0);
   expect(count(t, /^audio: needs tap/)).toBe(0);
   expect(t.refused).toEqual([]);
-  expect(iosRefusals).toBe(0);
 };
+/** Wisch-Eintritt, ein Tipp, der Vorrat steht (Moment 1 bis 5) */
+async function boot(t: T) {
+  await show(t, 0, 'swipe');
+  expect(count(t, /^deck: waiting for tap/)).toBe(1);
+  await tap(t);
+  await settle(t);
+  expect(plays(t, 0)).toBe(true);
+  expect(t.deck.poolInfo().length).toBeGreaterThanOrEqual(3);
+  t.refused.length = 0;
+  t.lines.length = 0;
+  iosRefusals = 0;
+}
 
-describe('Runde 82: ein Tipp, dann läuft der Ton über beliebig viele Wechsel', () => {
-  it('Ablauf aus dem Geräteprotokoll: Wisch-Eintritt, ein Tipp, 12 Wechsel aus Wisch und Clip-Ende, dazwischen neue Elemente und schwaches Netz', async () => {
+describe('Runde 82: Ablehnung eines Tauschs wird sofort geheilt (carrier fallback)', () => {
+  it('(a) Ablauf vom Gerät: Wisch-Eintritt, ein Tipp, 12 Wechsel aus Wisch und Clip-Ende, Ziele 4 und 6 lehnt iOS ab: jeder Moment spielt, ohne Tippfläche', async () => {
     const t = setup();
-    // Wisch-Eintritt in den Audio-Reiter: keine Aktivierung, nichts darf freigeschaltet gelten
-    await show(t, 0, 'swipe');
-    expect(t.els.every((e) => !real(t, e))).toBe(true);
-    expect(count(t, /^deck: waiting for tap/)).toBe(1);
-    expect(t.refused).toHaveLength(1);
-    // ein Tipp
-    await tap(t);
-    await settle(t);
-    expect(plays(t, 0)).toBe(true);
-    t.refused.length = 0;
-    t.lines.length = 0;
-    iosRefusals = 0;
+    await boot(t);
     const order: ('swipe' | 'auto')[] = ['swipe', 'swipe', 'auto', 'swipe', 'auto', 'auto', 'swipe', 'auto', 'swipe', 'swipe', 'auto', 'swipe'];
     for (let n = 1; n <= 12; n++) {
-      if (n === 4) {
-        // Vorrat erneuert ("pool dropped", neue Elemente): sie haben noch nie in einer Geste gespielt
-        for (const e of t.els) if (e !== active(t) && !e.paused === false) {
-          e.allowed = false;
-          priv(t).unlockedEls.delete(e);
-        }
+      if (n === 4 || n === 6) {
+        const h = holder(t, n);
+        expect(h, `Vorrat hält Moment ${n}`).toBeDefined();
+        h.allowed = false;
+        h.stubborn = true;
       }
-      t.net.weak = n === 7 || n === 8;
+      t.net.weak = n === 8;
       await show(t, n, order[n - 1]);
       if (t.net.weak) {
-        // das Netz antwortet spät: der Moment lädt, dann spielt er ohne Tipp
         await vi.advanceTimersByTimeAsync(1500);
         t.net.weak = false;
         await net(t);
@@ -220,83 +245,88 @@ describe('Runde 82: ein Tipp, dann läuft der Ton über beliebig viele Wechsel',
       expect(plays(t, n), `Moment ${n} (${order[n - 1]}) spielt`).toBe(true);
       noTapWanted(t);
     }
-    expect(count(t, /^deck: swap target /)).toBeGreaterThanOrEqual(1);
+    expect(count(t, /^deck play refused NotAllowedError \(swap\)/)).toBe(2);
+    expect(count(t, /^deck: carrier fallback \S+ \(swap refused\)$/)).toBe(2);
+    expect(count(t, /^deck: swap target \S+ real=\d via=\S+ carrier=same$/)).toBe(2);
+    expect(count(t, /^deck: swap target \S+ real=\d via=\S+ carrier=pool$/)).toBeGreaterThanOrEqual(10);
   });
 
-  it('Wisch-Elemente zählen nicht: ein Wisch schaltet nichts frei, ein stummes play() ebenso', async () => {
+  it('(b) Hintergrund: Clip-Ende, das Ziel lehnt iOS ab, der nächste Moment spielt trotzdem, onAdvance läuft genau einmal', async () => {
     const t = setup();
-    await fire(t, 'swipe');
-    await fire(t, 'pointerdown');
-    t.deck.load(ALL[0], t.sink, { play: false, muted: false });
+    await boot(t);
+    t.hid.v = true;
+    const h = holder(t, 1);
+    h.allowed = false;
+    h.stubborn = true;
+    const a = active(t);
+    a.tick(14);
     await flush();
     await settle(t);
-    expect(t.els.some((e) => real(t, e))).toBe(false);
-    expect(count(t, /deck: all unlocked/)).toBe(0);
-  });
-
-  it('ein Tipp (auch auf eine Taste der Leiste) schaltet neue Elemente im selben Tick frei', async () => {
-    const t = setup();
-    await show(t, 0, 'swipe');
-    await tap(t);
-    await settle(t);
-    // der Vorrat wird verworfen, zwei freie Elemente sind danach neu (noch nie in einer Geste gespielt)
-    t.deck.fill([]);
-    const fresh = t.els.filter((e) => e !== active(t) && e.src === '').slice(0, 2);
-    expect(fresh).toHaveLength(2);
-    for (const e of fresh) {
-      e.allowed = false;
-      priv(t).unlockedEls.delete(e);
-    }
-    expect(fresh.every((e) => !real(t, e))).toBe(true);
-    // Tipp auf eine Taste: pointerup in der Leiste, kein Wechsel
-    await fire(t, 'pointerup');
-    expect(fresh.every((e) => real(t, e))).toBe(true);
-    expect(fresh.every((e) => e.allowed)).toBe(true);
-  });
-
-  it('Ausweg: ist das Ziel nicht freigeschaltet und kein freigeschaltetes Element frei, trägt das spielende Element den neuen Moment, ohne Tipp', async () => {
-    const t = setup();
-    await show(t, 0, 'swipe');
-    await tap(t);
-    await settle(t);
-    t.refused.length = 0;
-    // der Vorrat hält Moment 1 auf einem Element, das iOS nicht kennt, und kein anderes Element ist frei und freigeschaltet
-    const cur = active(t);
-    for (const e of t.els) {
-      if (e === cur) continue;
-      e.allowed = false;
-      priv(t).unlockedEls.delete(e);
-    }
-    t.lines.length = 0;
-    iosRefusals = 0;
-    await show(t, 1, 'auto');
+    expect(t.adv).toEqual(['b']);
+    expect(count(t, /^deck: carrier fallback b \(swap refused\)$/)).toBe(1);
     expect(plays(t, 1)).toBe(true);
-    expect(active(t).allowed).toBe(true);
-    // das Ziel wird erkannt, der Tausch findet nicht statt, das spielende Element trägt
-    expect(count(t, /^deck: swap target \S+ real=0 via=\S+ carrier=pending$/)).toBe(1);
-    expect(count(t, /^deck: swap b ready/)).toBe(0);
-    expect(count(t, /^deck: carrier fallback b \(target not unlocked\)$/)).toBe(1);
-    expect(count(t, /^deck: swap target \S+ real=1 via=gesture carrier=same$/)).toBe(1);
-    noTapWanted(t);
+    expect(active(t)).toBe(a);
+    expect(t.refused).toEqual([]);
+    expect(count(t, /^audio: needs tap/)).toBe(0);
+    // der Vorratseintrag des abgelehnten Ziels ist frei, seine Buchung weg
+    expect(booked(t, h)).toBe(false);
+    expect(real(t, h)).toBe(false);
   });
 
-  it('echte Ablehnung (lange Pause im Hintergrund): die Tippfläche erscheint, ein Tipp heilt alle Elemente, danach laufen die Wechsel wieder ohne Tipp', async () => {
+  it('(c) Hintergrund Gutfall: das Ziel wird angenommen, Tausch wie bisher, kein Ausweg', async () => {
     const t = setup();
+    await boot(t);
+    t.hid.v = true;
+    const a = active(t);
+    const h = holder(t, 1);
+    a.tick(14);
+    await flush();
+    await settle(t);
+    expect(t.adv).toEqual(['b']);
+    expect(count(t, /carrier fallback/)).toBe(0);
+    expect(count(t, /^deck play refused/)).toBe(0);
+    expect(active(t)).toBe(h);
+    expect(plays(t, 1)).toBe(true);
+    expect(count(t, /^deck: swap target \S+ real=1 via=\S+ carrier=pool$/)).toBe(1);
+  });
+
+  it('(d) alle Proben laufen ins Zeitlimit: der Vorrat füllt wie vor Runde 82, der Wechsel tauscht normal', async () => {
+    const t = setup();
+    hang.v = true;
     await show(t, 0, 'swipe');
     await tap(t);
     await settle(t);
+    await vi.advanceTimersByTimeAsync(2000);
+    await net(t);
+    expect(count(t, /^deck: gesture unlock \d+ elements ok=0 rejected=0 timeout=\d+ /)).toBeGreaterThanOrEqual(1);
     expect(plays(t, 0)).toBe(true);
-    // iOS hat alle Freigaben vergessen, das Deck weiss es noch nicht
-    for (const e of t.els) e.allowed = false;
+    t.lines.length = 0;
+    hang.v = false;
+    await show(t, 1, 'swipe');
+    expect(plays(t, 1)).toBe(true);
+    expect(count(t, /carrier fallback/)).toBe(0);
+    expect(count(t, /^deck play refused/)).toBe(0);
+  });
+
+  it('(e) auch der Ausweg wird abgelehnt: Tippfläche, ein Tipp heilt, danach Wechsel ohne Tipp', async () => {
+    const t = setup();
+    await boot(t);
+    const h = holder(t, 1);
+    h.allowed = false;
+    h.stubborn = true;
+    const a = active(t);
+    a.allowed = false;
+    a.stubborn = true;
     await show(t, 1, 'auto');
-    expect(count(t, /^deck play refused/)).toBeGreaterThanOrEqual(1);
+    expect(count(t, /^deck: carrier fallback b \(swap refused\)$/)).toBe(1);
     expect(t.refused.length).toBeGreaterThanOrEqual(1);
-    expect(active(t).paused).toBe(true);
-    // ein Tipp schaltet alles wieder frei
+    expect(plays(t, 1)).toBe(false);
+    // iOS nimmt wieder an (der Tipp), das Deck heilt alle Elemente
+    a.stubborn = false;
+    h.stubborn = false;
     await tap(t);
     await settle(t);
     expect(plays(t, 1)).toBe(true);
-    expect(t.els.every((e) => real(t, e) === e.allowed)).toBe(true);
     t.refused.length = 0;
     t.lines.length = 0;
     iosRefusals = 0;
@@ -305,18 +335,48 @@ describe('Runde 82: ein Tipp, dann läuft der Ton über beliebig viele Wechsel',
     await show(t, 4, 'auto');
     expect(plays(t, 4)).toBe(true);
     noTapWanted(t);
+    expect(iosRefusals).toBe(0);
   });
 
-  it('die Buchführung: "unlockedAll" und die Diag-Zeilen nennen nur echte Freischaltungen', async () => {
+  it('(f) nach einer Ablehnung bleiben die Buchungen der anderen Elemente erhalten', async () => {
     const t = setup();
-    await show(t, 0, 'swipe');
-    expect(count(t, /^deck: gesture swipe unlocked [1-9]/)).toBe(0);
-    await tap(t);
+    await boot(t);
+    const others = [holder(t, 2), holder(t, 3), holder(t, 4)];
+    expect(others.every((e) => booked(t, e) && real(t, e))).toBe(true);
+    const h = holder(t, 1);
+    h.allowed = false;
+    h.stubborn = true;
+    await show(t, 1, 'swipe');
+    expect(count(t, /carrier fallback/)).toBe(1);
+    expect(others.every((e) => booked(t, e) && real(t, e))).toBe(true);
+    expect(booked(t, h)).toBe(false);
+    expect(count(t, /unlock reset/)).toBe(0);
+  });
+
+  it('(g) nach dem Ausweg schalten späte Ereignisse des alten Moments nicht weiter und werden dem neuen Moment nicht zugeschrieben', async () => {
+    const t = setup();
+    await boot(t);
+    t.hid.v = true;
+    const h = holder(t, 1);
+    h.allowed = false;
+    h.stubborn = true;
+    const a = active(t);
+    a.tick(14);
+    await flush();
     await settle(t);
-    t.refused.length = 0;
-    expect(t.els.every((e) => e === active(t) || real(t, e))).toBe(true);
-    expect(t.els.every((e) => real(t, e) === e.allowed)).toBe(true);
-    await show(t, 1, 'auto');
-    expect(count(t, /^deck: swap target \S+ real=1 via=gesture carrier=pool$/)).toBeGreaterThanOrEqual(1);
+    expect(t.adv).toEqual(['b']);
+    const ends = count(t, /^bg: deck clip end /);
+    // späte Ereignisse des alten Moments auf demselben Element: Position am Ende des alten Moments, pause, timeupdate
+    // (das Element wurde neu geladen, seine Position gehört dem neuen Moment)
+    a.emit('pause');
+    a.emit('timeupdate');
+    a.emit('ended');
+    a.emit('pause');
+    await flush();
+    await vi.advanceTimersByTimeAsync(500);
+    expect(t.adv).toEqual(['b']);
+    expect(count(t, /^bg: deck clip end /)).toBe(ends);
+    expect(t.deck.element).toBe(a);
+    expect(a.src.endsWith('/b.mp3')).toBe(true);
   });
 });

@@ -246,10 +246,13 @@ describe('Abgelehnter Start oder Tausch (Ziel B)', () => {
     // Aktives Element ist durch einen Tipp freigeschaltet, der Vorrat nicht (z. B. Eintrag kam erst danach)
     await tap(t);
     for (const e of poolEls(t, IDS)) e.played = false;
+    // Runde 82: lehnt iOS den Tausch ab, startet der Moment auf dem zuletzt spielenden Element. Hier lehnt es auch das ab (Nachbau), erst dann kommt die Tippfläche.
+    (t.deck.element as IosEl).played = false;
     t.deck.load(clip('b'), t.sink, { play: true, muted: false });
     await flush();
-    expect(t.refused).toEqual(['a:start', 'b:swap']);
-    expect(t.lines).toContain('audio: needs tap b (swap)');
+    expect(t.lines).toContain('deck: carrier fallback b (swap refused)');
+    expect(t.refused).toEqual(['a:start', 'b:start']);
+    expect(t.lines).toContain('audio: needs tap b (start)');
     const el = t.deck.element as IosEl;
     const calls = el.playCalls;
     // Der Tausch liegt vor dem Wisch-Ende mehr als 120 ms zurück

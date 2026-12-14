@@ -343,21 +343,25 @@ describe('play wird verweigert', () => {
     await ready(t, a, [b]);
     t.deck.onAdvance = () => {};
     const bEl = elOf(t, b);
+    const aEl = t.els[0];
     bEl.playResult = () => Promise.reject(Object.assign(new Error('blocked'), { name: 'NotAllowedError' }));
-    t.els[0].tick(4);
+    // Runde 82: lehnt iOS den Tausch ab, startet der Moment auf dem alten Element (a). Hier lehnt es auch das ab, dann gilt der bisherige Weg.
+    aEl.playResult = () => Promise.reject(Object.assign(new Error('blocked'), { name: 'NotAllowedError' }));
+    aEl.tick(4);
     await settle();
     expect(t.lines).toContain('bg: play rejected NotAllowedError');
     expect(t.lines.filter((l) => l.startsWith('bg: play rejected')).length).toBe(1);
+    expect(t.deck.element).toBe(aEl);
     // Der neue Besitzer übernimmt, wie es goTo tut, und bekommt Pause gemeldet
     const sink2: DeckSink = { state: (st) => t.states.push(st), error: () => {} };
     t.deck.load(b, sink2, { play: true, muted: false });
-    bEl.paused = true;
+    aEl.paused = true;
     // Rückkehr: sofort weiter, ohne neue Quelle
-    bEl.playResult = () => Promise.resolve();
-    bEl.calls.length = 0;
+    aEl.playResult = () => Promise.resolve();
+    aEl.calls.length = 0;
     t.deck.play(sink2);
-    expect(bEl.calls).toEqual(['play']);
-    expect(bEl.paused).toBe(false);
+    expect(aEl.calls).toEqual(['play']);
+    expect(aEl.paused).toBe(false);
   });
 
   it('ein abgebrochenes play (neuer Quellwechsel) ist kein Fehler', async () => {

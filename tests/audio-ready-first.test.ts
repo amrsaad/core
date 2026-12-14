@@ -171,6 +171,8 @@ describe('Deck und Plan zusammen (Vorrat)', () => {
     t.els[0].readyState = 3;
     // Vorrat: der planmäßig nächste ist der langsame Barbell-Moment, dahinter zwei schnelle
     t.deck.fill([clip('slow'), clip('f1'), clip('f2')]);
+    // Runde 82: der Test prüft die Planung, nicht iOS. Die Vorrats-Elemente gelten als freigeschaltet (sonst lehnt der Nachbau den Tausch ab und der Ausweg startet neu über das Netz)
+    for (const e of t.els) e.played = true;
     return t;
   }
 
