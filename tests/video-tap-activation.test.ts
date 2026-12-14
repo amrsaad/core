@@ -212,16 +212,24 @@ describe('Runde 81: Wisch in den Video-Reiter (kalte Sitzung)', () => {
     expect(needsTap()).toBe(false);
   });
 
-  it('(b) der erste Tipp (pointerup nach einem neuen pointerdown) ist die Aktivierung', () => {
+  it('(b) ein pointerup nach einem neuen pointerdown zählt als Geste, beendet das Warten aber nicht (es kann das Loslassen eines senkrechten Wischs sein): das Warten endet erst mit dem Start im Tipp', () => {
     markEntry('video', 'swipe', { ios: true, now: 1000 });
     expect(noteGesture('pointerdown', 1500)).toBe(false);
     expect(noteGesture('pointerup', 1560)).toBe(true);
+    expect(needsTap()).toBe(true);
+    // senkrechter Wisch zum nächsten Moment: auch der wartet auf den Tipp
+    expect(noteGesture('pointerdown', 3000)).toBe(false);
+    expect(noteGesture('pointerup', 3300)).toBe(true);
+    expect(noteGesture('click', 3310)).toBe(true);
+    expect(needsTap()).toBe(true);
+    activate(4000);
     expect(needsTap()).toBe(false);
   });
 
   it('der Schutz endet auch nach SWIPE_GUARD_MS, und keydown aktiviert sofort', () => {
     markEntry('video', 'swipe', { ios: true, now: 1000 });
     expect(noteGesture('click', 1000 + SWIPE_GUARD_MS + 1)).toBe(true);
+    expect(needsTap()).toBe(true);
     markEntry('video', 'swipe', { ios: true, now: 5000 });
     expect(noteGesture('keydown', 5100)).toBe(true);
     expect(needsTap()).toBe(false);

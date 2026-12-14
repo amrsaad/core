@@ -53,7 +53,9 @@ export function noteGesture(type: string, now = Date.now()): boolean {
   st.lastGesture = guarded ? 'swipe' : type;
   if (!ACTIVATING.has(type) || guarded) return false;
   st.actAt = now;
-  st.pending = false;
+  // Das Warten auf den Tipp endet NICHT durch pointerup, touchend oder click: auch das Loslassen eines senkrechten Wischs meldet sie, startet aber nichts.
+  // Es endet nur durch activate() (Start in einem echten Tipp, startFromTap), eine Taste oder einen Reiterwechsel per Tipp (markEntry).
+  if (type === 'keydown') st.pending = false;
   return true;
 }
 
