@@ -13,7 +13,7 @@ const stop = { onPointerDown: (e: React.PointerEvent) => e.stopPropagation(), on
  */
 export interface PhoneAudioBarProps {
   m: Moment;
-  /** Runde 78: false im Text-Reiter. Dieselbe Leiste ohne Play-Taste: die Mitte bleibt frei, keine Fortschrittslinie (Lücke wie in der Vorlage, showPlay false). Standard true. */
+  /** Runde 78: false im Text-Reiter. Dieselbe Leiste ohne Play-Taste: vier Tasten gleichmäßig verteilt, keine Fortschrittslinie (showPlay false). Standard true. */
   showPlay?: boolean;
   /** Anteil 0 bis 1 im Ausschnitt */
   frac: number;

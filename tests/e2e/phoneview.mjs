@@ -566,6 +566,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             await E(pg, 'save').click(); await pg.waitForTimeout(600);
             const s1 = await keyState(pg, 'save');
             c[`${T} Save nach Tipp: Lesezeichen gefüllt in Akzent, data-on, aria-pressed true, Kontrast mindestens 3:1`] = dist(s1.px, W.acc) <= 12 && s1.on === '1' && s1.pressed === 'true' && ratio(await keyCol('save'), barBg) >= 3;
+            if (area === 'brain' && size.name === '390x844') await pg.screenshot({ path: `${out}/${name}-r80-${form}-${size.name}-${area}-save.png` });
             await E(pg, 'save').click(); await pg.waitForTimeout(500);
             const s2 = await keyState(pg, 'save');
             c[`${T} Save zweiter Tipp: wieder Umriss`] = dist(s2.px, W.bar) <= 12 && s2.on === null && s2.pressed === 'false';
@@ -627,10 +628,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T}: alle vier lateinischen Texte (320 bis 600 Zeichen) gleiche Lesetextgröße und gleiche Titelgröße`] = lat.every((x) => x.body === lat[0].body && x.hook === lat[0].hook);
           c[`${T}: alle fünf Texte in Stufe 0, keiner scrollt`] = five.every((x) => x.tfit === '0' && x.tscroll === 'no' && x.spare >= 0);
           c[`${T}: Titel größer als Lesetext (lateinisch und arabisch)`] = meas.every((x) => x.hook > x.body);
-          c[`${T}: arabischer Text mit 600 Zeichen nutzt höchstens die Ausweichstufe 1, mehr gibt es nicht`] = !!ar6 && ['0', '1'].includes(ar6.tfit);
+          c[`${T}: arabischer Text mit 600 Zeichen nutzt höchstens die Ausweichstufe 1 und scrollt nicht`] = !!ar6 && ['0', '1'].includes(ar6.tfit) && ar6.tscroll === 'no';
           c[`${T}: arabischer Text mit fester Größe (eine Schrift, ein Wert)`] = ar.length === 1 && ar[0].body > 0;
         } else {
-          c[`${T}: Stufen nur 0 oder 1 (kleines Gerät), Größen je Stufe gleich`] = meas.every((x) => x.tfit === '0' || x.tfit === '1') && lat.filter((x) => x.tfit === '0').every((x) => x.body === lat.find((y) => y.tfit === '0').body);
+          c[`${T}: Stufen nur 0 oder 1, Lesetext und Titel je Stufe fest (lateinisch 17/21 bzw. 15/19, arabisch 17/21 bzw. 16/20)`] = meas.every((x) => (x.tfit === '0' && x.body === 17 && x.hook === 21) || (x.tfit === '1' && x.hook === (x.lang === 'rtl' ? 20 : 19) && x.body === (x.lang === 'rtl' ? 16 : 15)));
         }
                 await showMoment(pg, idOf(176)); await pg.waitForTimeout(500);
         r.notes[`${T} Reserve arabisch 600 Zeichen (Größe/Zeilenhöhe)`] = await pg.evaluate(() => {
@@ -809,8 +810,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const T = `R78 ${size.name} langer Titel kurzer Text ${ar ? 'arabisch' : 'lateinisch'}`;
           await show(n);
           const a = await pg.evaluate(R78);
-          const hs = await pg.evaluate(() => document.querySelector('[data-testid=hook]').dataset.size ?? null);
-          r.notes[`${T} Messung`] = { titel: a.hookSize, text: a.bodySize, step: a.tfit, size: hs, len: (await pg.evaluate(() => document.querySelector('[data-testid=hook]').textContent.length)) };
+          r.notes[`${T} Messung`] = { titel: a.hookSize, text: a.bodySize, step: a.tfit, len: (await pg.evaluate(() => document.querySelector('[data-testid=hook]').textContent.length)) };
           c[`${T}: Titel größer als Lesetext (mindestens 2 px)`] = a.hookSize >= a.bodySize + 2 - 0.01;
           layout(T, a, ar);
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-titel-groesser-${ar ? 'arabisch' : 'lateinisch'}.png` });
@@ -2914,8 +2914,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             const k = `${tag} Text ${label}`;
             r.notes[k] = t;
             await pg.screenshot({ path: `${out}/${name}-${size.name}-text-${label.replace(' ', '')}.png` });
-            // Runde 78: kleinste Stufe 17/25 statt 15/22 und Rand 24/36 statt 20/20: der sehr lange Text darf bei 390x844 als letzter Ausweg scrollen (kleinste Stufe), alle anderen passen weiter
-            const scrolls78 = label === 'sehr lang' && t.scroll === 'yes' && t.fit === '5';
+            // Runde 78/80: Rand 24/36 statt 20/20: der sehr lange Text darf als letzter Ausweg scrollen (Ausweichstufe 1, 15/21), alle anderen passen weiter
+            const scrolls78 = label === 'sehr lang' && t.scroll === 'yes' && t.fit === '1';
             c[`${k} ohne Scrollen (sehr lang: höchstens als letzter Ausweg in der Ausweichstufe 15/21)`] = (t.sh <= t.ch + 1 && t.scroll === 'no') || scrolls78;
             c[`${k} Überschrift unter der Kopfleiste`] = t.hookTop >= t.headB - 0.5;
             c[`${k} Quelle über der Leiste, beim Scrollen: Unterkante des Textfelds liegt über der Oberkante der Leiste`] = scrolls78 ? t.viewB <= t.actT + 0.5 : t.srcB === null || t.srcB <= t.actT + 0.5;

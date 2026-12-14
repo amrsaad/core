@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { AREA_LABEL } from '../../lib/labels';
 import type { Moment } from '../types';
 import { cleanText } from '../textfit';
-import { hookSize } from '../desk/model';
 
 /**
  * Runde 78: Kopf des Lesetexts der iPhone-Ansicht (Text-Reiter) im Aufbau von Audio und Video: Meta-Zeile "Bereich · Kanal" (gleiche Klassen wie dort), darunter der Titel in der Leseschrift.
@@ -18,7 +17,7 @@ export function PhoneTextHead({ m, speaker }: { m: Moment; speaker: string }) {
           {speaker}
         </span>
       </div>
-      <h1 className="ptx-hook" data-testid="hook" data-size={hookSize(m.hook)} dir="auto">
+      <h1 className="ptx-hook" data-testid="hook" dir="auto">
         {cleanText(m.hook)}
       </h1>
     </header>
