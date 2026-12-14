@@ -79,6 +79,7 @@ export const SETTLE_FRAMES = 2;
 /** So lange nach dem Abgeben gilt ein Pausen- oder Ende-Ereignis noch dem vorigen Ladevorgang (ms) */
 export const STALE_MS = 1200;
 
+const differs = (a: Rect, b: Rect): boolean => Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5 || Math.abs(a.w - b.w) > 0.5 || Math.abs(a.h - b.h) > 0.5;
 export type Via = 'tap' | 'swipe' | 'auto' | 'tab';
 export interface Rect { x: number; y: number; w: number; h: number }
 
@@ -97,6 +98,8 @@ export interface Binder {
   showable(el: unknown): boolean;
   /** Wie der aktuelle Moment angesteuert wurde */
   via(): Via;
+  /** Das Deck liegt gerade nicht über der Fläche, obwohl der Player spielt (Kartenwechsel): das Standbild muss sichtbar bleiben (on) und kann wieder weichen (off) */
+  cover?(el: unknown, on: boolean): void;
   /** Das Deck wurde vom Player abgelehnt (Selbstpause, Start abgelehnt): der Feed zeigt die Tippfläche */
   refused?(el: unknown, why: string): void;
 }
@@ -196,6 +199,7 @@ export class DeckController {
   private lastRect: Rect | null = null;
   private still = 0;
   private cancelFrame: (() => void) | null = null;
+  private covered: unknown = null;
   private lastHlsNote = '';
   /** Letzter Zustand des echten Players und Zeitpunkt, bis zu dem ein Pausen- oder Ende-Ereignis noch zum vorigen Ladevorgang gehört (kein Ereignis eines früheren Moments für den neuen) */
   private realSt = -1;
@@ -566,11 +570,21 @@ export class DeckController {
     const want = !!p && !!b && p.seq > 0 && p.role === 'active' && p.st === STATE.PLAYING && b.isActive(p.el) && b.showable(p.el);
     if (!want || !p || !b) {
       this.hide();
+      this.syncCover();
       return;
     }
     const r = b.rect(p.el);
     if (!r) {
       this.hide();
+      this.syncCover();
+      return;
+    }
+    // Die Fläche hat sich bewegt (Kartenwechsel): erst zeigen, wenn sie wieder steht (tick), bis dahin trägt das Standbild
+    if (this.lastRect && differs(this.lastRect, r)) {
+      this.hide();
+      this.lastRect = r;
+      this.still = 0;
+      this.syncCover();
       return;
     }
     this.o.view.setBox(r);
@@ -579,6 +593,24 @@ export class DeckController {
     if (!this.shown) {
       this.shown = true;
       this.o.view.setVisible(true);
+    }
+    this.syncCover();
+  }
+  /** Das Standbild bleibt über der Fläche, solange der Player spielt, das Deck aber (noch) nicht darüber liegt, und der Feed das Bild des Moments zeigen will */
+  private syncCover(): void {
+    const p = this.owner;
+    const b = this.binder;
+    const on = !!p && !!b && p.seq > 0 && p.role === 'active' && p.st === STATE.PLAYING && !this.shown && b.isActive(p.el) && b.showable(p.el);
+    if (on) {
+      if (this.covered !== p!.el) {
+        if (this.covered) b!.cover?.(this.covered, false);
+        this.covered = p!.el;
+        b!.cover?.(p!.el, true);
+      }
+    } else if (this.covered) {
+      const el = this.covered;
+      this.covered = null;
+      this.binder?.cover?.(el, false);
     }
   }
   private hide(): void {
@@ -590,16 +622,21 @@ export class DeckController {
   tick(): void {
     const p = this.owner;
     const b = this.binder;
-    if (!p || !b || p.seq === 0 || p.role !== 'active' || p.st !== STATE.PLAYING) return this.hide();
-    if (!b.isActive(p.el) || !b.showable(p.el)) return this.hide();
+    const off = (): void => {
+      this.hide();
+      this.syncCover();
+    };
+    if (!p || !b || p.seq === 0 || p.role !== 'active' || p.st !== STATE.PLAYING) return off();
+    if (!b.isActive(p.el) || !b.showable(p.el)) return off();
     const r = b.rect(p.el);
-    if (!r) return this.hide();
+    if (!r) return off();
     const l = this.lastRect;
-    const moved = !l || Math.abs(l.x - r.x) > 0.5 || Math.abs(l.y - r.y) > 0.5 || Math.abs(l.w - r.w) > 0.5 || Math.abs(l.h - r.h) > 0.5;
+    const moved = !l || differs(l, r);
     if (moved) {
       this.hide();
       this.lastRect = r;
       this.still = 0;
+      this.syncCover();
       return;
     }
     if (this.still < SETTLE_FRAMES) this.still += 1;
@@ -608,6 +645,7 @@ export class DeckController {
       this.shown = true;
       this.o.view.setVisible(true);
     }
+    this.syncCover();
   }
   private frameLoop(): void {
     if (this.cancelFrame) return;
@@ -619,6 +657,8 @@ export class DeckController {
   }
   /** Der Feed ist abgebaut (Reiterwechsel): Summe ausgeben, Deck versteckt */
   leave(): void {
+    if (this.covered) this.binder?.cover?.(this.covered, false);
+    this.covered = null;
     this.binder = null;
     this.cancelFrame?.();
     this.cancelFrame = null;
@@ -633,6 +673,11 @@ export class DeckController {
   /** Nur Tests */
   get isShown(): boolean {
     return this.shown;
+  }
+  /** Nur Tests (lesend): Zustand des Decks */
+  debug(): { shown: boolean; covered: boolean; unlocked: boolean; st: number | null; role: string | null; seq: number | null; id: string | null; stats: DeckController['stats'] } {
+    const p = this.owner;
+    return { shown: this.shown, covered: !!this.covered, unlocked: this.unlocked, st: p ? p.st : null, role: p ? p.role : null, seq: p ? p.seq : null, id: p?.arg?.videoId ?? null, stats: { ...this.stats } };
   }
 }
 
@@ -675,6 +720,8 @@ export function ytDeck(): DeckController {
     singleton = new DeckController({ loadApi: loadYT, view: browserView() });
     // Die Zeilen des Decks gehen in dieselbe Diagnose wie die des Feeds, auch wenn gerade kein Feed steht (App-Start, Audio- und Text-Reiter)
     singleton.setSink((l) => diagLog.push(l));
+    // Nur Tests (lesend), wie window.__core
+    if (typeof window !== 'undefined') (window as unknown as { __ytdeck?: () => unknown }).__ytdeck = () => singleton!.debug();
   }
   return singleton;
 }

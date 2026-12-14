@@ -487,3 +487,40 @@ describe('HLS direkt nach YouTube', () => {
     expect(s.lines).toEqual(['ytd: hls after yt h1 ok', 'ytd: hls after yt h2 refused']);
   });
 });
+
+describe('Standbild bleibt, solange das Deck nicht über der Fläche liegt', () => {
+  it('Bewegung der Fläche: Standbild an (cover), nach zwei ruhigen Frames Deck an und Standbild frei', async () => {
+    const s = setup();
+    const covers: boolean[] = [];
+    void s.deck.ensure();
+    await flush(s);
+    const a = s.mk({ active: true });
+    const b = (s.deck as unknown as { binder: Binder }).binder;
+    b.cover = (_el, on) => covers.push(on);
+    a.p.loadVideoById({ videoId: 'aaa' });
+    s.real().emit(1);
+    expect(s.deck.isShown).toBe(true);
+    expect(covers).toEqual([]);
+    a.info.rect = { x: 10, y: 80, w: 300, h: 170 };
+    s.deck.tick();
+    expect(s.deck.isShown).toBe(false);
+    expect(covers).toEqual([true]);
+    s.deck.tick();
+    s.deck.tick();
+    expect(s.deck.isShown).toBe(true);
+    expect(covers).toEqual([true, false]);
+  });
+  it('Pause oder Tippfläche (nicht showable): kein cover, das übernimmt das Standbild des Feeds', async () => {
+    const s = setup();
+    const covers: boolean[] = [];
+    void s.deck.ensure();
+    await flush(s);
+    const a = s.mk({ active: true });
+    (s.deck as unknown as { binder: Binder }).binder.cover = (_el, on) => covers.push(on);
+    a.p.loadVideoById({ videoId: 'aaa' });
+    s.real().emit(1);
+    a.info.showable = false;
+    s.real().emit(2);
+    expect(covers).toEqual([]);
+  });
+});

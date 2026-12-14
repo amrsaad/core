@@ -798,6 +798,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       return !forYouRef.current && !recallRef.current && document.visibilityState === 'visible';
     },
     via: () => reachVia.current,
+    cover: (el, on) => {
+      const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
+      sl?.el?.toggleAttribute('data-ytmove', on);
+    },
     refused: (el, why) => {
       const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
       if (!sl || sl.index !== idxRef.current) return;
@@ -3561,7 +3565,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (!au && deckOn()) {
       const tm = queue.current[idxRef.current];
       reachVia.current = 'tap';
-      if (tm && streamKind(tm) === 'youtube') ytDeck().markTap(tm.id);
+      if (tm && streamKind(tm) === 'youtube') ytDeck().markTap(tm.videoId);
     }
     // Runde 8: der Kopf ist beim Tipp noch nicht da, ein anderer Moment liegt bereit im Vorrat: der bereite startet, im Tipp (Geste), der Kopf bleibt direkt dahinter
     if (au) readyFirst(idxRef.current, 'start');
@@ -4411,6 +4415,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
   if (pool.length && !queue.current.length) ensureQueue(queueAhead(rateRef.current));
 
+  // Runde 84 (Deck-Modus): nach jedem Zeichnen (data-tap, data-hold, aria-hidden ändern sich mit React) Sichtbarkeit und Lage des Decks sofort neu bestimmen, vor dem nächsten Bild.
+  // Sonst bliebe zwischen dem Wegfall der Tippfläche und dem nächsten Frame des Decks ein Bild ohne Standbild und ohne Deck.
+  useLayoutEffect(() => {
+    if (deckOn()) ytDeck().refresh();
+  });
   // Runde 83 (Handy, Text-Reiter): der Text folgt nicht dem Finger (er scrollt), beim Wechsel zu einem anderen Text blendet der neue Inhalt aber wie in Audio und Video ein:
   // Deckkraft 0,6 auf 1 und höchstens 12 px Versatz auf 0 (Wisch nach oben: von unten), 300 ms, nur opacity und transform. Reduzierte Bewegung: nur Überblenden (150 ms).
   // Erster Aufbau, Reiterwechsel und Sprünge über mehr als einen Moment bleiben ohne Bewegung.
