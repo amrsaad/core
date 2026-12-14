@@ -4986,7 +4986,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await showMoment(pg, idOf(40));
       await waitFor(pg, () => { const i = document.querySelector('[data-testid=ph-cover]'); return !!i && i.complete; }, undefined, 4000);
       await pg.waitForTimeout(500);
-      const one = await pg.evaluate(() => ({ n: document.querySelectorAll('[data-testid=ph-cover]').length + document.querySelectorAll('.ph-art').length - 1, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src'), inCard: !!document.querySelector('.pa-meta > .ph-art > [data-testid=ph-cover]'), https: /^https:/.test(document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') ?? '') }));
+      const one = await pg.evaluate(() => ({ n: document.querySelectorAll('[data-testid=ph-cover]').length + document.querySelectorAll('.ph-art:not(.ph-ghost *)').length - 1, src: document.querySelector('[data-testid=ph-cover]')?.getAttribute('src'), inCard: !!document.querySelector('.pa-meta > .ph-art > [data-testid=ph-cover]'), https: /^https:/.test(document.querySelector('[data-testid=ph-cover]')?.getAttribute('src') ?? '') }));
       c['Titelbild ein Element in der Meta-Zeile (im Quadrat), aus dem Feld thumb, https'] = one.n === 1 && one.src === COVER && one.inCard && one.https;
       r.notes['Titelbild Abrufe'] = { asked, one };
       await o.browser.close();

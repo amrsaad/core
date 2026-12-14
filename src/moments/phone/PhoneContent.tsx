@@ -264,7 +264,8 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const art = (
     <div className={head ? 'ph-art ph-art-head' : 'ph-art'} data-testid={T('ph-cover-slot')} data-state={phase} data-where={head ? 'head' : 'card'}>
       <Icon name="headphones" size={head ? '24px' : '40px'} className="ph-art-sym" />
-      {src && (
+      {/* Runde 83: die Vorschau der Nachbarkarte lädt kein Bild (nur der aktive Moment fragt sein Titelbild an) */}
+      {src && !p.ghost && (
         <img
           key={`c${p.m.id}${orig ? 'o' : ''}`}
           ref={img}
