@@ -1,0 +1,72 @@
+{
+ "at": "2026-12-14T21:03:31.911Z",
+ "checks": {
+  "A Vorbedingung: B ist der nächste Moment": true,
+  "A Wisch: B ist aktuell": true,
+  "A nach 5 s: B noch aktuell (kein Wechsel)": true,
+  "A nach 5 s: Zeile \"no skip while loading B via=swipe\" genau einmal": true,
+  "A nach 5 s: kein \"video: switch\", kein \"skipped (not seen)\" für B": true,
+  "A: B spielt danach (Zustand 1) und ist noch aktuell": true,
+  "A: kein Wechsel und kein Skip im ganzen Ablauf": true,
+  "A: keine Seitenfehler": true,
+  "B Vorbedingung: S ist aktuell": true,
+  "B: B kommt von selbst an die Reihe": true,
+  "B: nach dem Ladehänger wechselt die App auf einen bereiten Stream-Moment": true,
+  "B: Zeile \"video: switch B -> ...\" mit mindestens 2,5 s ohne Bild": true,
+  "B: keine Zeile \"no skip while loading\" für B": true,
+  "B: keine Seitenfehler": true,
+  "C nach 5 s: derselbe Moment noch aktuell": true,
+  "C: Zeile \"no skip while loading ... via=tab\"": true,
+  "C: kein Skip": true,
+  "C: spielt danach": true,
+  "C: keine Seitenfehler": true,
+  "D Wisch: B ist aktuell": true,
+  "D: Tippfläche erscheint nach spätestens 25 s": true,
+  "D: Tippfläche nicht vor 5 s (sie ersetzt keinen frühen Wechsel)": true,
+  "D: derselbe Moment, kein Wechsel, kein Skip": true,
+  "D: Zeile \"waiting for tap (slow start)\" oder die Tippfläche des Startwächters": true,
+  "D: keine Seitenfehler": true,
+  "E Vorbedingung: S ist aktuell": true,
+  "E: B kommt von selbst an die Reihe": true,
+  "E: die Tippfläche steht innerhalb von 6 s nach der Ankunft von B": true,
+  "E: kein Wechsel im guten Netz vor der Tippfläche": true,
+  "E: keine Seitenfehler": true,
+  "F: der erste Moment nach dem Start bleibt (kein Wechsel nach 3 s)": true,
+  "F: Zeile \"no skip while loading ... via=tab\"": true,
+  "F: keine Seitenfehler": true
+ },
+ "notes": {
+  "A": {
+   "ms": 10311,
+   "lines": [
+    "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 0 ms",
+    "video: no skip while loading vd000000002:100 via=swipe waited=3096"
+   ]
+  },
+  "B": {
+   "ms": 3262,
+   "waitedLocal": 3313,
+   "lines": [
+    "video: switch vd000000002:100 -> hv-1:100 after 3262 ms without first frame (youtube, next+1 ready, net 4g)",
+    "skipped (not seen) vd000000002:100",
+    "skip: vd000000002:100 not counted (never ready)",
+    "video: switch ok hv-1:100 first frame 1 ms after the switch"
+   ]
+  },
+  "D": {
+   "tapAtMs": 6294,
+   "lines": [
+    "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 0 ms",
+    "video: no skip while loading vd000000002:100 via=swipe waited=3113",
+    "yt: no start vd000000002:100 st=3 after 6003 ms",
+    "yt: tap to play vd000000002:100"
+   ]
+  },
+  "E": {
+   "tapMs": 3005,
+   "lines": [
+    "yt: tap to play vd000000002:100"
+   ]
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "at": "2026-12-14T21:04:30.837Z",
+ "checks": {
+  "1 im Audio-Reiter (kalt) steht schon genau ein Deck mit einem YouTube-Element": true,
+  "1 Zeilen \"ytd: mode deck\" und \"ytd: iframe ready after\"": true,
+  "2 Wisch: Video-Reiter steht mit einem YouTube-Moment": true,
+  "2 Tippfläche steht (Deck noch nicht freigegeben)": true,
+  "2 vor dem Tipp spielt nichts": true,
+  "2 Tipp: der YouTube-Moment spielt": true,
+  "2 Tipp: Tippfläche weg": true,
+  "2 Tipp: mit Ton (nicht stumm)": true,
+  "2 Zeile \"ytd: unlock tap <id> gestureAge=<ms>\"": true,
+  "2 Zeile \"ytd: unlock ok after <ms> ms\"": true,
+  "2 Zeile \"ytd: first playing <id> after <ms> ms muted=0\"": true,
+  "2 Zeile \"ytd: load <id> via=... unlocked=... cued=...\"": true,
+  "3 Wisch nach Audio: Audio-Reiter steht": true,
+  "4 Audio-Reiter: Deck nicht sichtbar, ohne Zeiger": true,
+  "3 Wisch zurück nach Video: YouTube-Moment spielt": true,
+  "3 ohne Tippfläche und ohne Tipp": true,
+  "3 Zeile \"ytd: tab back <id> unlocked=1\"": true,
+  "3 Zeile \"ytd: summary\" beim Verlassen des Video-Reiters": true,
+  "4 Text-Reiter: Deck nicht sichtbar, ohne Zeiger": true,
+  "1 nach Video, Audio, Text, Video: dasselbe Element (Merkmal), genau ein Deck, genau ein Player": true,
+  "5 Standbild bleibt bis der Player spielt: Standbild oder Deck in jedem Bild (höchstens 2 Lücken in Folge, höchstens 1 Prozent)": true,
+  "1 bis 3, 5: keine Seitenfehler": true,
+  "4 Start Y0: spielt, Deck sichtbar und deckungsgleich mit der Videofläche (1 px)": true,
+  "4 Start Y0: Eckenradius des Decks gleich dem der Videofläche (A5)": true,
+  "4 Start Y0: das Deck fängt keine Tipps (Zeiger none, Treffer geht durch)": true,
+  "4 Y0 zu Y1 (Wisch)": true,
+  "4 Y1: spielt, Deck sichtbar und deckungsgleich mit der Videofläche (1 px)": true,
+  "4 Y1: Eckenradius des Decks gleich dem der Videofläche (A5)": true,
+  "4 Y1: das Deck fängt keine Tipps (Zeiger none, Treffer geht durch)": true,
+  "4 Y1 zu H0 (Wisch)": true,
+  "4 H0: Stream spielt, Deck nicht sichtbar": true,
+  "4 H0 zu Y2 (Wisch)": true,
+  "4 Y2: spielt, Deck sichtbar und deckungsgleich mit der Videofläche (1 px)": true,
+  "4 Y2: Eckenradius des Decks gleich dem der Videofläche (A5)": true,
+  "4 Y2: das Deck fängt keine Tipps (Zeiger none, Treffer geht durch)": true,
+  "4 Y2 zurück zu H0 (Wisch nach unten)": true,
+  "4 H0 zurück: Stream spielt, Deck nicht sichtbar": true,
+  "4 H0 zurück zu Y1 (Wisch nach unten)": true,
+  "4 Y1 zurück: spielt, Deck sichtbar und deckungsgleich mit der Videofläche (1 px)": true,
+  "4 Y1 zurück: Eckenradius des Decks gleich dem der Videofläche (A5)": true,
+  "4 Y1 zurück: das Deck fängt keine Tipps (Zeiger none, Treffer geht durch)": true,
+  "4 kein Moment wurde übersprungen (\"skipped (not seen)\", \"video: switch\")": true,
+  "4 Zeile \"ytd: hls after yt <id> ok\"": true,
+  "5 (Mischpool) Standbild bleibt bis der Player spielt: höchstens 2 Lücken in Folge und 1 Prozent": true,
+  "4 keine Seitenfehler": true,
+  "6 Modus slots: kein Deck-Element im Dokument": true,
+  "6 Modus slots: die YouTube-Elemente stehen in den Slots (mehr als eines, alle in .vframe)": true,
+  "6 Modus slots: keine Zeile \"ytd:\", kein gemerkter Schalter": true,
+  "6 Modus slots: der YouTube-Moment spielt": true,
+  "6 keine Seitenfehler": true
+ },
+ "notes": {
+  "tap": [
+   "video: waiting for tap vd000000000:100 (no activation)",
+   "ytd: unlock tap vd000000000 gestureAge=34",
+   "ytd: load vd000000000 via=tap gestureAge=34 unlocked=0 cued=1",
+   "ytd: first playing vd000000000 after 0 ms muted=0",
+   "ytd: unlock ok after 0 ms",
+   "yt: play in gesture vd000000000:100 (tap)"
+  ],
+  "back": [
+   "ytd: summary n=1 auto_ok=0 swipe_ok=0 tab_ok=0 taps_needed=1 slow=0 skipped=0 tap_ok=1",
+   "deck: waiting for tap au-1 (no gesture or sound off)",
+   "ytd: load vd000000001 via=tab gestureAge=14 unlocked=1 cued=0",
+   "ytd: tab back vd000000001 unlocked=1",
+   "ytd: first playing vd000000001 after 0 ms muted=0"
+  ],
+  "frames": {
+   "frames": 258,
+   "gaps": 0,
+   "info": []
+  },
+  "radius": {
+   "deck": 0,
+   "host": 0
+  },
+  "mix": {
+   "lines": [
+    "ytd: load vd000000001 via=swipe gestureAge=299 unlocked=1 cued=0",
+    "ytd: first playing vd000000001 after 0 ms muted=0",
+    "ytd: hls after yt hv-0:100 ok",
+    "ytd: load vd000000002 via=swipe gestureAge=299 unlocked=1 cued=0",
+    "ytd: first playing vd000000002 after 0 ms muted=0",
+    "ytd: yt after hls vd000000002 ok",
+    "ytd: load vd000000001 via=swipe gestureAge=299 unlocked=1 cued=0",
+    "ytd: first playing vd000000001 after 0 ms muted=0",
+    "ytd: yt after hls vd000000001 ok"
+   ],
+   "gaps": {
+    "gaps": 0,
+    "frames": 465,
+    "info": []
+   }
+  },
+  "slots": {
+   "deck": 0,
+   "players": 3,
+   "inSlots": 3,
+   "ls": null
+  }
+ }
+}
