@@ -690,7 +690,7 @@ export function browserView(): DeckView {
       box.setAttribute('data-testid', 'yt-deck');
       box.setAttribute('aria-hidden', 'true');
       // Fest über dem Fenster, ausserhalb des Feeds. Nur Lage (transform) und Grösse ändern sich, der Container hängt nie um.
-      box.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;z-index:5;background:#000;transform:translate3d(0,0,0)';
+      box.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;z-index:5;background:black;transform:translate3d(0,0,0)';
       const host = document.createElement('div');
       host.style.cssText = 'width:100%;height:100%';
       box.appendChild(host);
