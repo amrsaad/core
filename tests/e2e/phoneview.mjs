@@ -515,6 +515,100 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       throw new Error('PV_ONLY');
     }
 
+    // ---------- Runde 81: Wisch in den Video-Reiter ohne Tipp zeigt die Tippfläche, kein Wechsel, kein skip, Tipp startet ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '81') {
+    sec('Runde 81: Wisch in den Video-Reiter wartet mit der Tippfläche, Tipp startet mit Ton');
+    {
+      const S81 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 };
+      /** Waagerechter Wisch mit Touch-Zeigern (Chromium: Touch-Eingabe über CDP, sonst nachgebaute Zeigerereignisse vom Typ touch), von x0 nach x1 */
+      const touchSwipe = async (o, x0, x1, y) => {
+        if (type === chromium) {
+          const cdp = await o.cx.newCDPSession(o.pg);
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y }] });
+          for (let i = 1; i <= 8; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + ((x1 - x0) * i) / 8, y }] }); await o.pg.waitForTimeout(16); }
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await cdp.detach();
+        } else {
+          await o.pg.evaluate(async ([a, b, py]) => {
+            const el = document.elementFromPoint(a, py);
+            const ev = (t, x) => el.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerType: 'touch', pointerId: 7, isPrimary: true, clientX: x, clientY: py }));
+            ev('pointerdown', a);
+            for (let i = 1; i <= 8; i++) { ev('pointermove', a + ((b - a) * i) / 8); await new Promise((r) => setTimeout(r, 16)); }
+            ev('pointerup', b);
+          }, [x0, x1, y]);
+        }
+      };
+      /** Neustart im Audio-Reiter ohne jede Geste auf der neuen Seite (der Reiter wird vorher per Tipp gewählt und gespeichert) */
+      const coldAudio = async () => {
+        const o = await open(type, S81, { init: IOS_RULE });
+        await gotoTab(o.pg, 'audio');
+        await o.pg.waitForTimeout(1500);
+        await o.pg.reload();
+        await waitFor(o.pg, () => !!window.__core?.moment() && window.__core.moment().audio === true, undefined, 10000);
+        await settle(o.pg);
+        return o;
+      };
+      const diag81 = (pg) => pg.evaluate(() => window.__core.diag());
+      const today81 = (pg) => E(pg, 'today').innerText().catch(() => '');
+      {
+        const o = await coldAudio();
+        const pg = o.pg;
+        const t0Today = await today81(pg);
+        await touchSwipe(o, 100, 320, 420);
+        c['81 Wisch: Video-Reiter steht'] = await waitFor(pg, () => window.__core.moment() && window.__core.moment().audio !== true && window.__core.moment().form !== 'text', undefined, 6000);
+        const t0 = Date.now();
+        c['81 Wisch: Tippfläche "Tap to play" sofort (innerhalb von 2 s nach dem Reiterwechsel)'] = await waitFor(pg, () => !!document.querySelector('[data-testid=tap-to-play]'), undefined, 2000) && Date.now() - t0 <= 2500;
+        const m0 = await pg.evaluate(() => window.__core.moment().id);
+        const tapVis = await pg.evaluate(() => { const e = document.querySelector('[data-testid=tap-to-play]'); const pl = document.querySelector('.vplay'); if (!e) return null; const b = e.getBoundingClientRect(), cs = getComputedStyle(e), pb = pl ? pl.getBoundingClientRect() : null; return { w: b.width, h: b.height, t: b.top, b: b.bottom, vis: cs.visibility, op: Number(cs.opacity), play: pb ? { w: pb.width, h: pb.height } : null }; });
+        c['81 Wisch: Tippfläche sichtbar (Rechteck, Deckkraft) mit Play-Zeichen'] = !!tapVis && tapVis.w > 20 && tapVis.h > 8 && tapVis.vis === 'visible' && tapVis.op > 0.5 && tapVis.t >= 0 && tapVis.b <= S81.height && !!tapVis.play && tapVis.play.w > 10;
+        c['81 Wisch: kein Ton, Moment spielt nicht'] = await pg.evaluate(() => window.__core.state() !== 1);
+        await pg.waitForTimeout(6000);
+        const m1 = await pg.evaluate(() => window.__core.moment().id);
+        c['81 Wisch: nach 6 s derselbe Moment (kein Wechsel)'] = m0 === m1;
+        c['81 Wisch: Zähler "Today" unverändert'] = (await today81(pg)) === t0Today;
+        c['81 Wisch: Tippfläche steht nach 6 s noch'] = await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]'));
+        const d1 = await diag81(pg);
+        c['81 Wisch: Zeile "ui: tab switch audio to video via swipe"'] = d1.includes('ui: tab switch audio to video via swipe');
+        c['81 Wisch: Zeile "video: start ctx via=swipe"'] = d1.some((l) => /^video: start ctx via=swipe gestSeen=\d soundOff=\d unlocked=0 lastGesture=\S+ actAge=/.test(l));
+        c['81 Wisch: Zeile "video: waiting for tap" für diesen Moment'] = d1.some((l) => l.startsWith('video: waiting for tap ') && l.includes(m0));
+        c['81 Wisch: kein "skip:" für diesen Moment'] = !d1.some((l) => /^skip:|^skipped \(not seen\)/.test(l) && l.includes(m0));
+        c['81 Wisch: keine Verweigerung (kein "refused")'] = !d1.some((l) => /refused/.test(l)) && (await pg.evaluate(() => window.__refused)) === 0;
+        c['81 Wisch: kein Wechsel von selbst (kein "go " und kein "video: switch")'] = !d1.some((l) => /^go \d+->\d+/.test(l) || /^video: switch /.test(l));
+        r.notes['81 Wisch Diag'] = { tapVis, diag: d1.filter((l) => /start ctx|tab switch|waiting for tap|refused|needs tap|play#|skip|go |switch/.test(l)) };
+        await pg.screenshot({ path: `${out}/${name}-r81-wisch-wartet.png` });
+        // Tipp: der Moment startet mit Ton in der Geste
+        const n0 = (await diag81(pg)).length;
+        await pg.mouse.click(S81.width / 2, 300);
+        c['81 Tipp: Moment spielt'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 6000);
+        c['81 Tipp: Tippfläche weg'] = await waitFor(pg, () => !document.querySelector('[data-testid=tap-to-play]'), undefined, 3000);
+        const d2 = (await diag81(pg)).slice(n0);
+        c['81 Tipp: Zeile "video: start after tap"'] = d2.some((l) => l.startsWith('video: start after tap ') && l.includes(m0));
+        c['81 Tipp: mit Ton (nicht stumm)'] = await pg.evaluate(() => { const id = window.__core.moment().id; const sl = window.__core.slotInfo().find((x) => x.mid === id); return !!sl && sl.muted === false; });
+        c['81 Tipp: keine Verweigerung'] = !d2.some((l) => /refused/.test(l)) && (await pg.evaluate(() => window.__refused)) === 0;
+        // danach wie nach einem Tipp-Start: Wisch nach oben zum nächsten Moment geht ohne Tippfläche weiter
+        await pg.mouse.move(200, 600); await pg.mouse.down();
+        for (let i = 1; i <= 8; i++) { await pg.mouse.move(200, 600 - i * 55); await pg.waitForTimeout(16); }
+        await pg.mouse.up();
+        c['81 Danach: Wisch zum nächsten Moment wechselt'] = await waitFor(pg, (id) => window.__core.moment().id !== id, m0, 6000);
+        await pg.waitForTimeout(1500);
+        c['81 Danach: nächster Moment ohne Tippfläche'] = !(await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]'))) || (await pg.evaluate(() => window.__core.state() === 1));
+        c['81 keine Seitenfehler'] = o.errors.length === 0;
+        await o.browser.close();
+      }
+      // Gegenprobe: Wechsel per Tipp auf die Reiter-Taste startet wie bisher von selbst, ohne Tippfläche
+      {
+        const o = await coldAudio();
+        const pg = o.pg;
+        await pg.locator('[data-testid=form-switch] button:has-text("Video")').click();
+        c['81 Tipp auf Reiter-Taste: Video spielt ohne Tippfläche'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 8000) && !(await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]')));
+        const d = await diag81(pg);
+        c['81 Tipp auf Reiter-Taste: "ui: tab switch audio to video via tap", "start ctx via=tap", kein "waiting for tap"'] = d.includes('ui: tab switch audio to video via tap') && d.some((l) => /^video: start ctx via=tap /.test(l)) && !d.some((l) => /waiting for tap/.test(l));
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '81') throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 80: Like und Save in der schwebenden Leiste zeigen den gedrückten Zustand sichtbar (gefülltes Symbol in Akzent) ----------
     if (!process.env.PV_ONLY || process.env.PV_ONLY === '80' || process.env.PV_ONLY === '80t') {
     sec('Runde 80: Like und Save sichtbar gefüllt');

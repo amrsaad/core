@@ -258,7 +258,7 @@ describe('Runde 81: Start mit Ton wird abgelehnt (NotAllowedError), Nachbildung 
     expect(v.playCalls).toBe(1);
     expect(v.muted).toBe(false);
     expect(diag.some((l) => /muted-retry/.test(l))).toBe(false);
-    expect(p.sound().muted).toBe(false);
+    expect(p.sound?.()?.muted).toBe(false);
     // nächster Tipp: Aktivierung da, Start mit Ton
     v.activated = true;
     p.playVideo();
