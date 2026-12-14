@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { Icon } from '../../components/Icon';
 import { AREA_COLOR, AREA_LABEL } from '../../lib/labels';
 import { isArabic, type Moment } from '../types';
 import { PhoneLyrics } from './PhoneLyrics';
+import { PhoneVideoCaps } from './PhoneVideoCaps';
 import { cleanText } from '../textfit';
 import { coverSmall } from '../coverSmall';
 
@@ -74,11 +75,18 @@ const lineProps = (s: string) => ({ dir: isArabic(s) ? ('rtl' as const) : ('ltr'
  * Der Hook wird nie gekürzt (im Audio und Video nur auf die verfügbaren ganzen Zeilen geklemmt, mit Auslassung, wenn auch die kleinste Stufe nicht passt). Er steht in der größten von drei Stufen (28, 24, 21 px im Audio, 32, 28, 24 px im Video), die in den Platz passt.
  * Platz = Höhe des Blocks minus Chip-Zeile, Abstände und der Mindestplatz darunter (reserve). Passt auch die kleinste nicht, bleibt sie und der Platz darunter schrumpft.
  */
-function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, reserve: number, key: string, fallback = reserve, clamp = false) {
+function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, reserve: number, key: string, fallback = reserve, clamp = false, off = false) {
   useLayoutEffect(() => {
     const b = box.current;
     const h = hook.current;
     if (!b || !h) return;
+    // Runde 83: aus (Video mit Untertiteln): Stufe und Klemmung weg, die Größe steht in der CSS
+    if (off) {
+      h.style.removeProperty('--hook-lines');
+      delete h.dataset.clamp;
+      delete h.dataset.step;
+      return;
+    }
     const fit = () => {
       h.style.removeProperty('--hook-lines');
       delete h.dataset.clamp;
@@ -118,7 +126,7 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
       fonts?.removeEventListener?.('loadingdone', fit);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, reserve]);
+  }, [key, reserve, off]);
 }
 
 export interface PhoneInfoHandlers {
@@ -148,6 +156,8 @@ export interface PhoneAudioProps {
   notes: boolean;
   /** Diagnose-Zeile "cover: <id> ok|late 600ms|arrived <ms>ms|error|none" (ohne Adresse und Quellenname) */
   onCover?: (line: string) => void;
+  /** Runde 83: Vorschau der ankommenden Karte beim Kartenwechsel (siehe GhostCard in MomentFeed). Gleiche Darstellung, aber ohne data-testid, ohne Statusleistenfarbe, ohne Diagnose, nicht bedienbar. */
+  ghost?: boolean;
 }
 
 /** Ab wann ein Titelbild in der Diagnose als verspätet gilt (ms nach dem Wechsel zum Moment). Das Bild wird trotzdem eingeblendet, sobald es da ist, es gibt keine Zeitgrenze. */
@@ -158,7 +168,9 @@ type CoverPhase = 'wait' | 'ready' | 'error';
 
 /** Audio: Chip, Kanal, Hook, darunter das Feld mit dem mitlaufenden Text (durchgehende Liste, siehe PhoneLyrics) */
 export function PhoneAudio(p: PhoneAudioProps) {
-  useThemeColor(p.m.area, p.live !== false);
+  useThemeColor(p.m.area, p.live !== false && !p.ghost);
+  /** Vorschau: keine Test-Kennung (die echte Karte ist die einzige mit data-testid) */
+  const T = (id: string) => (p.ghost ? undefined : id);
   // Titelbild nur im aktiven Moment (diese Ansicht steht nur für ihn). Das Quadrat ist immer da (Runde 55, die Karte ist nie leer; Runde 50c: keine Layoutverschiebung):
   // solange kein Bild sichtbar ist (lädt ohne Zeitgrenze, fehlt oder Ladefehler) steht dort das Kopfhörer-Symbol auf der ruhigen Fläche in der Bereichsfarbe, das Bild blendet in 200 ms darüber ein.
   const thumb = coverUrl(p.m.thumb);
@@ -238,26 +250,26 @@ export function PhoneAudio(p: PhoneAudioProps) {
       <div className="ph-lyr-body"><p className="ph-lyric-note">No captions for this moment.</p></div>
     ) : !p.hasCaptions ? (
       <div className="ph-lyr-body">
-        <p className="ph-lyric-text" data-testid="ph-lyric-text" {...lineProps(p.fallbackText)}>
+        <p className="ph-lyric-text" data-testid={T('ph-lyric-text')} {...lineProps(p.fallbackText)}>
           {p.fallbackText}
         </p>
       </div>
     ) : !p.captionsOn ? (
       <div className="ph-lyr-body"><p className="ph-lyric-note">Captions are off. Turn them on in the menu.</p></div>
     ) : (
-      <PhoneLyrics key={`l${p.m.id}`} id={p.m.id} cues={cues} idx={p.cueIdx} />
+      <PhoneLyrics key={`l${p.m.id}`} id={p.m.id} cues={cues} idx={p.cueIdx} ghost={p.ghost} />
     );
   // Runde 63: solange Untertitel laufen, steht das Titelbild fest als 40-px-Quadrat in der Zeile mit Chip und Kanal (jeder Moment, jede Hook-Länge, jede Größe), die Karte hat ihre volle Fläche.
   // Sonst (CC aus, kein Text) wie vorher: Quadrat in der Karte (siehe phone.css).
   const art = (
-    <div className={head ? 'ph-art ph-art-head' : 'ph-art'} data-testid="ph-cover-slot" data-state={phase} data-where={head ? 'head' : 'card'}>
+    <div className={head ? 'ph-art ph-art-head' : 'ph-art'} data-testid={T('ph-cover-slot')} data-state={phase} data-where={head ? 'head' : 'card'}>
       <Icon name="headphones" size={head ? '24px' : '40px'} className="ph-art-sym" />
       {src && (
         <img
           key={`c${p.m.id}${orig ? 'o' : ''}`}
           ref={img}
           className="ph-art-img"
-          data-testid="ph-cover"
+          data-testid={T('ph-cover')}
           data-ready={ready ? 'yes' : 'no'}
           data-fit={wide === src ? 'contain' : 'cover'}
           decoding="async"
@@ -275,18 +287,18 @@ export function PhoneAudio(p: PhoneAudioProps) {
   // Runde 75: Meta-Zeile (Bereich, Kanal, Hook), Zeilenfläche. Der Hook steht in der Meta-Zeile, ohne Untertitel (fill) unter dem großen Titelbild. Er wird nie gekürzt außer auf zwei Zeilen mit Auslassung (CSS).
   const hookEl = (
     <div className="ph-tap ph-hooktap" {...p.info}>
-      <h1 className="ph-hook pa-hook" data-testid="hook" dir="auto">
+      <h1 className="ph-hook pa-hook" data-testid={T('hook')} dir="auto">
         {cleanText(p.m.hook)}
       </h1>
     </div>
   );
   return (
-    <div className="ph-audio" data-testid="ph-audio" data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
-      <div className="pa-meta" data-testid="pa-meta" data-fill={fill ? '' : undefined}>
+    <div className="ph-audio" data-testid={T('ph-audio')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
+      <div className="pa-meta" data-testid={T('pa-meta')} data-fill={fill ? '' : undefined}>
         {head && art}
         <div className="pa-text">
-          <div className="ph-tap" data-testid="info-tap" {...p.info}>
-            <div className="pa-kicker" data-testid="speaker-line">
+          <div className="ph-tap" data-testid={T('info-tap')} {...p.info}>
+            <div className="pa-kicker" data-testid={T('speaker-line')}>
               <span className="pa-area">{AREA_LABEL[p.m.area]}</span>
               <span className="pa-sep" aria-hidden="true"> · </span>
               <span className="ph-speaker" dir="auto">
@@ -297,16 +309,16 @@ export function PhoneAudio(p: PhoneAudioProps) {
           {!fill && hookEl}
         </div>
         {p.onSource && (
-          <button type="button" className="ph-src" data-testid="source" data-primary="true" aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={p.onSource}>
+          <button type="button" className="ph-src" data-testid={T('source')} data-primary={p.ghost ? undefined : 'true'} aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={p.onSource}>
             <Icon name="arrow-square-out" size="var(--icon)" />
           </button>
         )}
       </div>
-      <section className="ph-lyrics" data-testid="ph-lyrics" aria-label="Captions" aria-live="off" data-art={fill ? 'fill' : 'top'} data-head={head ? '' : undefined} data-idle={idle ? '' : undefined} data-dir={lineProps(sample).dir}>
+      <section className="ph-lyrics" data-testid={T('ph-lyrics')} aria-label="Captions" aria-live="off" data-art={fill ? 'fill' : 'top'} data-head={head ? '' : undefined} data-idle={idle ? '' : undefined} data-dir={lineProps(sample).dir}>
         {!head && art}
         {fill && hookEl}
         {!fill && (
-          <span className="ph-idle-sym" data-testid="ph-idle-sym" aria-hidden="true">
+          <span className="ph-idle-sym" data-testid={T('ph-idle-sym')} aria-hidden="true">
             <Icon name="headphones" size="40px" />
           </span>
         )}
@@ -323,32 +335,36 @@ export interface PhoneVideoProps {
   speaker: string;
   info: PhoneInfoHandlers;
   onSource?: () => void;
-  /** Untertitel im Bild wie bisher (Element des Feeds, data-testid=caption) */
-  caption: ReactNode;
-  /** Untertitel sind an und der Moment hat welche: der Titel lässt dann Platz für sie */
+  /** Runde 83: Zeilen des Moments (Zeit, Text) und Nummer der aktuellen Zeile (kleiner als 0: noch keine). Die Zeile steht unter dem Titel in einem festen Feld (PhoneVideoCaps). */
+  cues: readonly [number, string][];
+  cueIdx: number;
+  /** Untertitel sind an und der Moment hat welche: der Titel steht dann klein, die Zeilen sind die Hauptsache. Sonst steht der Titel groß wie bisher. */
   captionsOn: boolean;
-  /** Tempo; bei etwas anderem als 1 zeigt die Meta-Zeile es an. Ein Tipp auf die Anzeige schaltet weiter (der Feed erkennt ihn in onUp über data-testid=rate, die Anzeige selbst nimmt keine Zeiger an) */
+  /** Tempo; bei etwas anderem als 1 zeigt die Meta-Zeile es an (ganz rechts). Ein Tipp auf die Anzeige schaltet weiter (der Feed erkennt ihn in onUp über data-testid=rate, die Anzeige selbst nimmt keine Zeiger an) */
   rate?: number;
   notes: boolean;
+  /** Runde 83: Vorschau der ankommenden Karte beim Kartenwechsel, ohne data-testid, ohne Statusleistenfarbe */
+  ghost?: boolean;
 }
 
-/** Platz unter dem Titel für den Untertitel (drei lateinische Zeilen zu 26 px samt Abstand, drei arabische zu 30 px), nur wenn Untertitel an sind */
-const VIDEO_CAP_RESERVE = 98;
-
 /**
- * Runde 77: Video im Aufbau des Audio-Reiters. Unter dem randlosen Player Meta-Zeile (Bereich, Kanal, Quelle), Titel (Space Grotesk, Stufen 32, 28, 24 px, geklemmt) und Untertitel
+ * Runde 77: Video im Aufbau des Audio-Reiters. Unter dem randlosen Player Meta-Zeile (Bereich, Kanal, Quelle, Tempo ganz rechts), Titel (Space Grotesk) und Untertitel
  * in der Schrift und den Farben der Farbwelt. Reine Anzeige, die Berührung des Kopfs (Tipp öffnet den Kontext) steuert der Feed über info.
+ * Runde 83: mit Untertiteln steht der Titel klein (17 px, höchstens zwei Zeilen) und die gesprochene Zeile ist die Hauptsache (PhoneVideoCaps, festes Feld). Ohne Untertitel
+ * bleibt der Titel groß (Stufen 32, 28, 24 px, geklemmt) und füllt die Fläche wie vor Runde 83.
  */
 export function PhoneVideo(p: PhoneVideoProps) {
-  useThemeColor(p.m.area, p.live !== false);
+  useThemeColor(p.m.area, p.live !== false && !p.ghost);
+  const T = (id: string) => (p.ghost ? undefined : id);
   const box = useRef<HTMLDivElement>(null);
   const hook = useRef<HTMLHeadingElement>(null);
-  useHookFit(box, hook, p.captionsOn ? VIDEO_CAP_RESERVE : 0, p.m.id, p.captionsOn ? VIDEO_CAP_RESERVE : 0, true);
+  // Mit Untertiteln keine Größenstufen für den Titel (klein, fest, zwei Zeilen per CSS), ohne wie bisher
+  useHookFit(box, hook, 0, p.m.id, 0, true, p.captionsOn);
   return (
-    <div className="ph-video" ref={box} data-testid="ph-video" data-notes={p.notes ? '' : undefined} data-caps={p.captionsOn ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
-      <div className="pv-meta" data-testid="pv-meta">
-        <div className="ph-tap" data-testid="info-tap" {...p.info}>
-          <div className="pa-kicker" data-testid="speaker-line">
+    <div className="ph-video" ref={box} data-testid={T('ph-video')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} data-caps={p.captionsOn ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
+      <div className="pv-meta" data-testid={T('pv-meta')}>
+        <div className="ph-tap" data-testid={T('info-tap')} {...p.info}>
+          <div className="pa-kicker" data-testid={T('speaker-line')}>
             <span className="pa-area">{AREA_LABEL[p.m.area]}</span>
             <span className="pa-sep" aria-hidden="true"> · </span>
             <span className="ph-speaker" dir="auto">
@@ -356,23 +372,23 @@ export function PhoneVideo(p: PhoneVideoProps) {
             </span>
           </div>
         </div>
-        {p.rate !== undefined && p.rate !== 1 && (
-          <span className="pv-rate" data-testid="rate" role="status" aria-label={`Speed ${p.rate}x, tap to change`}>
-            {p.rate}x
-          </span>
-        )}
         {p.onSource && (
-          <button type="button" className="ph-src" data-testid="source" data-primary="true" aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={p.onSource}>
+          <button type="button" className="ph-src" data-testid={T('source')} data-primary={p.ghost ? undefined : 'true'} aria-label="Source" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={p.onSource}>
             <Icon name="arrow-square-out" size="var(--icon)" />
           </button>
         )}
+        {p.rate !== undefined && p.rate !== 1 && (
+          <span className="pv-rate" data-testid={T('rate')} role="status" aria-label={`Speed ${p.rate}x, tap to change`}>
+            {p.rate}x
+          </span>
+        )}
       </div>
       <div className="ph-tap ph-hooktap" {...p.info}>
-        <h1 className="ph-hook pv-hook" data-testid="hook" ref={hook} dir="auto">
+        <h1 className="ph-hook pv-hook" data-testid={T('hook')} ref={hook} dir="auto">
           {cleanText(p.m.hook)}
         </h1>
       </div>
-      <div className="ph-cap">{p.caption}</div>
+      {p.captionsOn ? <PhoneVideoCaps id={p.m.id} cues={p.cues} idx={p.cueIdx} ghost={p.ghost} /> : <div className="ph-cap" />}
     </div>
   );
 }

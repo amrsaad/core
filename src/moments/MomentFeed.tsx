@@ -63,7 +63,7 @@ import { HOOK_LINE_PT, hookStep } from './hook';
 import { cleanText, cutText, textParagraphs, FIT_FULL, fitCut, isTruncated, pickCutStep, pickStep, sameFit, sentenceEnds, TEXT_STEPS, versePieces, type TextFit } from './textfit';
 import { makeRng } from './rng';
 import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
-import { addFrames, atRest, commitVelocity, dragY, frameSample, release, SPRING_BACK, SPRING_COMMIT, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
+import { addFrames, atRest, CARD_FADE, cardProgress, commitVelocity, dragY, frameSample, incomingOpacity, incomingShift, outgoingOpacity, release, SPRING_BACK, SPRING_COMMIT, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
 import { saveGate } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
 import { atEnd, EndLedger, isBackground, onLeave } from './background';
@@ -2957,6 +2957,39 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     const t = y || moving() ? `translate3d(0, ${y}px, 0)` : '';
     if (stageEl.current) stageEl.current.style.transform = t;
     if (uiEl.current) uiEl.current.style.transform = t;
+    paintCards(y, !!t);
+  };
+  /**
+   * Runde 83 (Handy-Ansicht, Audio und Video): beim Kartenwechsel blendet die gehende Karte leicht aus (Deckkraft auf 0,6), der Inhalt der ankommenden Karte (Vorschau .ph-ghost in der Ebene
+   * der Oberfläche) blendet von 0,6 auf 1 ein und läuft aus 12 px Versatz auf 0. Nur opacity und transform, kein Layout. Der farbige Hintergrund und die Leisten bleiben unberührt.
+   * Gibt es in der Richtung keine ankommende Karte (Feedende, Gummiband), bleibt die Karte voll sichtbar. Ruhe: alle Angaben weg.
+   */
+  const paintCards = (y: number, on: boolean) => {
+    const feed = dragEl.current;
+    const ui = uiEl.current;
+    if (!feed || !ui) return;
+    if (on) feed.setAttribute('data-ghosts', '');
+    else feed.removeAttribute('data-ghosts');
+    const live = ui.querySelector<HTMLElement>(':scope > .ph-audio, :scope > .ph-video');
+    const gn = ui.querySelector<HTMLElement>(':scope > .ph-ghost[data-dir="next"] > *');
+    const gp = ui.querySelector<HTMLElement>(':scope > .ph-ghost[data-dir="prev"] > *');
+    const go = y < 0 ? gn : y > 0 ? gp : null;
+    const other = y < 0 ? gp : gn;
+    if (other) {
+      other.style.opacity = '';
+      other.style.transform = '';
+    }
+    if (!live || !go || !y) {
+      if (live) live.style.opacity = '';
+      for (const e of [gn, gp]) if (e) { e.style.opacity = ''; e.style.transform = ''; }
+      return;
+    }
+    const h = g.current.h || feed.clientHeight || window.innerHeight;
+    const p = cardProgress(y, h);
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    live.style.opacity = String(outgoingOpacity(p));
+    go.style.opacity = String(incomingOpacity(p));
+    go.style.transform = `translate3d(0, ${incomingShift(p, y < 0 ? 1 : -1, reduced)}px, 0)`;
   };
   /** Ebenen nur bewegen, solange gewischt wird (will-change per Attribut, siehe index.css) */
   const setMoving = (on: boolean) => {
@@ -3009,7 +3042,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (dir === 0) {
       // Brief 23 (iOS): ein im Wisch-Handler gestarteter Nachbar bleibt nicht laufen, wenn die Seite zurückfedert
       undoGesturePlay();
-      springTo(0, v * 1000, SPRING_BACK, () => {
+      // Runde 83: Tempo zum Ziel hin wird begrenzt, die Seite federt nie über die Ruhelage hinaus (kein Nachfedern)
+      springTo(0, commitVelocity(mot.current.y, v * 1000, SPRING_BACK), SPRING_BACK, () => {
         endMotion();
         endMeter(true);
       });
@@ -4165,6 +4199,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       time: () => current().player?.getCurrentTime?.() ?? 0,
       forYou: () => forYouRef.current,
       next: () => goTo(idxRef.current + 1),
+      /** Nur Tests (Runde 83): Wechsel zum nächsten Moment wie am Ende eines Moments (mit der Bewegung des Kartenwechsels) */
+      advance: () => navRef.current(idxRef.current + 1),
       // Setzt die Schauzeit des laufenden Moments auf null (Tests prüfen die 3-Sekunden-Regel, ohne von der Geschwindigkeit des Runners abzuhängen)
       motion: () => ({ busy: mot.current.busy, drag: dragging.current, raf: mot.current.raf, y: mot.current.y }),
       markStart: () => { since.current = Date.now(); },
@@ -4250,6 +4286,28 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
   if (pool.length && !queue.current.length) ensureQueue(queueAhead(rateRef.current));
 
+  // Runde 83 (Handy, Text-Reiter): der Text folgt nicht dem Finger (er scrollt), beim Wechsel zu einem anderen Text blendet der neue Inhalt aber wie in Audio und Video ein:
+  // Deckkraft 0,6 auf 1 und höchstens 12 px Versatz auf 0 (Wisch nach oben: von unten), 300 ms, nur opacity und transform. Reduzierte Bewegung: nur Überblenden (150 ms).
+  // Erster Aufbau, Reiterwechsel und Sprünge über mehr als einen Moment bleiben ohne Bewegung.
+  const textSeen83 = useRef<{ id: string; idx: number } | null>(null);
+  useLayoutEffect(() => {
+    const mm = queue.current[idx];
+    const cur = ph && !desk && form === 'text' && !forYou && !recall && mm ? { id: mm.id, idx } : null;
+    const last = textSeen83.current;
+    textSeen83.current = cur;
+    if (!cur || !last || last.id === cur.id || Math.abs(cur.idx - last.idx) !== 1) return;
+    const col = textBox.current;
+    if (!col || typeof col.animate !== 'function') return;
+    const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const dir = cur.idx > last.idx ? 1 : -1;
+    col.getAnimations().forEach((a) => a.cancel());
+    col.animate(
+      reduced ? [{ opacity: CARD_FADE }, { opacity: 1 }] : [{ opacity: CARD_FADE, transform: `translate3d(0, ${incomingShift(0, dir)}px, 0)` }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+      { duration: reduced ? 150 : 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queue.current[idx]?.id, form, ph, desk, forYou, !!recall]);
+
   // Neuer Index: die Seiten bekommen neue Versätze, die Bühne geht im selben Commit auf 0. Das Bild bleibt pixelgleich.
   useLayoutEffect(() => {
     if (mot.current.raf || dragging.current) return;
@@ -4276,7 +4334,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       setTextFit(FIT_FULL);
       return;
     }
-    const col = textBox.current?.querySelector<HTMLElement>('.vtext-col');
+    const col = textBox.current;
     const meas = col?.querySelector<HTMLElement>('.vtext-measure');
     if (!col || !meas) return;
     let last: TextFit | null = null;
@@ -4736,8 +4794,24 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         />
       )}
       {ph && m && !forYou && form === 'video' && (
-        <PhoneVideo m={m} live={active} speaker={speakerLine(m.channel)} info={phInfo} onSource={fullVideoUrl(m) ? openFull : undefined} caption={captionEl} captionsOn={captionsOn && hasCues(m)} rate={rateOf(state.settings)} notes={phNotes} />
+        <PhoneVideo m={m} live={active} speaker={speakerLine(m.channel)} info={phInfo} onSource={fullVideoUrl(m) ? openFull : undefined} cues={m.cues ?? NO_CUES} cueIdx={shownCue.current} captionsOn={captionsOn && hasCues(m)} rate={rateOf(state.settings)} notes={phNotes} />
       )}
+      {/* Runde 83: Vorschau der ankommenden Karte (voriger und nächster Moment) eine Höhe über und unter der echten Karte, sichtbar nur beim Kartenwechsel (siehe paintCards) */}
+      {ph && m && !forYou && (form === 'audio' || form === 'video') &&
+        (['prev', 'next'] as const).map((side) => {
+          const nb = queue.current[idx + (side === 'next' ? 1 : -1)];
+          if (!nb || nb.form === 'text') return null;
+          const caps = hasCues(nb) && (deskCaps ?? captionsShown(form === 'audio' ? 'on' : state.settings.captionMode, nb));
+          return (
+            <div key={`${side}${nb.id}`} className="ph-ghost" data-dir={side} aria-hidden="true" {...({ inert: '' } as object)}>
+              {form === 'audio' ? (
+                <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={-1} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={false} />
+              ) : (
+                <PhoneVideo ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} cues={nb.cues ?? NO_CUES} cueIdx={-1} captionsOn={caps} rate={rateOf(state.settings)} notes={false} />
+              )}
+            </div>
+          );
+        })}
 
       {desk && m && !forYou && (
         <DeskCenter
@@ -4799,7 +4873,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         />
       )}
 
-      {capOpen && m && !forYou && !desk && <CaptionSheet m={m} speaker={speakerLine(m.channel)} onClose={() => setCapOpen(false)} onEnd={form === 'text' ? markTextSeen : undefined} />}
+      {capOpen && m && !forYou && !desk && <CaptionSheet m={m} speaker={speakerLine(m.channel)} onClose={() => setCapOpen(false)} onEnd={form === 'text' ? markTextSeen : undefined} flow={ph} />}
 
       {heart && (
         <svg key={heart.k} className="vheart pointer-events-none" data-testid="heart-burst" style={{ left: heart.x - 48, top: heart.y - 48 }} width="96" height="96" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
@@ -4816,7 +4890,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           <div className="vrecall-page" data-testid="recall-page" data-area={recall.m.area} style={{ ['--area' as string]: AREA_COLOR[recall.m.area] }}>
             <div className="vrecall-head">
               <RecallTag review={recall.review} day={recall.read} form={formOf(recall.m)} dir={isArabic(recall.m.recall?.question ?? '') ? 'rtl' : 'ltr'} />
-              {peek && <RecallTextPeek key={recall.m.id} text={peek} dir={isArabic(peek) ? 'rtl' : 'ltr'} />}
+              {peek && <RecallTextPeek key={recall.m.id} text={peek} dir={isArabic(peek) ? 'rtl' : 'ltr'} flow={ph} keepSingle={isTakeaway(recall.m)} />}
             </div>
             {recallEl}
           </div>
@@ -4908,6 +4982,10 @@ function ActionButton({ label, aria, testid, onClick, on, fill = true, icon, dis
     </button>
   );
 }
+
+/** Runde 83: Vorschau der ankommenden Karte ist nicht bedienbar, diese Griffe tun nichts */
+const NO_INFO = { onPointerDown: () => {}, onPointerMove: () => {}, onPointerCancel: () => {} };
+const NO_CUES: readonly [number, string][] = [];
 
 /** Vorschaubild eines Moments: Video über dem IFrame, Audio mit Cover. Text hat keins. */
 function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {

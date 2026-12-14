@@ -156,9 +156,12 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 /* Runde 77: Video, Meta-Zeile 13/16 (Gewicht 500, weiche Farbe), Titel in Space Grotesk 600 in drei Stufen (32/36, 28/32, 24/28), geklemmt wie im Audio */
 .pv-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 .pv-meta .ph-src { margin: -10px -12px -10px 0; color: var(--w-soft); }
+/* Runde 83: Bereich und Quelle links (nehmen den Rest), Quelle-Taste und Tempo ganz rechts am Rand. Mit Tempo-Anzeige rückt die Quelle-Taste davor, beide überlappen sich nicht. */
+.pv-meta > .ph-tap { flex: 1 1 0; min-width: 0; }
+.pv-meta .ph-src:has(+ .pv-rate) { margin-right: 0; }
 .pv-meta .pa-kicker { line-height: 16px; }
 /* Tempo-Anzeige nach langem Druck: 44 pt Fläche, nimmt selbst keine Zeiger an (Wische gehen durch), ein Tipp darauf schaltet das Tempo weiter (onUp im Feed); bei 1x steht nichts da */
-.pv-meta .pv-rate { flex: none; display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; margin: -10px 0; font: 600 13px/16px var(--font-ui, inherit); color: var(--w-ink); pointer-events: none; }
+.pv-meta .pv-rate { flex: none; display: flex; align-items: center; justify-content: flex-end; min-width: 44px; height: 44px; margin: -10px 0; font: 600 13px/16px var(--font-ui, inherit); color: var(--w-ink); pointer-events: none; }
 .ph-video .pv-hook { font-family: var(--font-lyric); font-weight: 600; font-size: 32px; line-height: 36px; letter-spacing: -0.02em; color: var(--w-ink); }
 .ph-video .pv-hook[data-step='1'] { font-size: 28px; line-height: 32px; }
 .ph-video .pv-hook[data-step='2'] { font-size: 24px; line-height: 28px; }
@@ -171,6 +174,40 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .ph-cap .vcaption span { font-family: var(--font-lyric); font-weight: 500; color: var(--w-ink); font-size: 18px; line-height: 26px; }
 .ph-cap .vcaption-rtl { text-align: right; max-height: round(down, 100cqh, 30px); }
 .ph-cap .vcaption-rtl span { font-family: var(--font-ar); font-size: 18px; line-height: 30px; }
+
+/* Runde 83: Video mit Untertiteln. Der Titel steht klein (17/22, Gewicht 600, höchstens zwei Zeilen mit Auslassung), darunter das Untertitelfeld mit fester Höhe:
+   vorige Zeile gedimmt (Farbe --w-soft), aktuelle Zeile groß und hell (24/32 in Tinte, bricht innerhalb ihres Platzes um, braucht sie mehr als zwei Zeilen, 21/26 mit Platz für drei),
+   kommende Zeile gedimmt. Typografie wie im Audio-Reiter (Space Grotesk, arabisch Noto Sans Arabic rechtsbündig, Zeilenhöhe 1,6). Die Höhe ändert sich nie mit der Zeile (Platz für drei Zeilen 21 px,
+   je eine gedimmte Zeile oben und unten), darunter bleibt die Fläche ruhig (kein Rahmen, keine Karte, keine Linie). */
+.ph-video[data-caps] .pv-hook { font-size: 17px; line-height: 22px; letter-spacing: -0.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ph-video[data-caps] .pv-hook[lang='ar'], .ph-video[data-caps] .pv-hook:dir(rtl) { font-size: 17px; line-height: 1.6; letter-spacing: 0; }
+.pvc { --pvc-cur: 78px; --pvc-dim: 24px; --pvc-gap: 10px; flex: none; box-sizing: border-box; margin-top: 12px; height: calc(var(--pvc-cur) + 2 * var(--pvc-dim) + 2 * var(--pvc-gap)); overflow: hidden; pointer-events: none; }
+.pvc[data-dir='rtl'] { --pvc-cur: 102px; --pvc-dim: 28px; }
+.pvc-in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--pvc-dim) minmax(0, 1fr) var(--pvc-dim); row-gap: var(--pvc-gap); }
+.pvc-row { margin: 0; min-width: 0; font-family: var(--font-lyric); font-weight: 500; overflow-wrap: anywhere; }
+.pvc-row[data-role='prev'], .pvc-row[data-role='next'] { font-size: 17px; line-height: 24px; color: var(--w-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pvc-row[data-role='cur'] { align-self: center; font-size: 24px; line-height: 32px; color: var(--w-ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.pvc-row[data-role='cur'][data-step='1'] { font-size: 21px; line-height: 26px; -webkit-line-clamp: 3; line-clamp: 3; }
+.pvc-row[data-measure] { display: block !important; max-height: none !important; overflow: visible !important; }
+/* Arabisch: rechtsbündig, Noto Sans Arabic, Zeilenhöhe 1,6, wie im Audio-Reiter */
+.pvc-row[lang='ar'] { font-family: var(--font-ar); letter-spacing: 0; text-align: right; }
+.pvc-row[lang='ar'][data-role='prev'], .pvc-row[lang='ar'][data-role='next'] { font-size: 17px; line-height: 28px; }
+.pvc-row[lang='ar'][data-role='cur'] { font-size: 24px; line-height: 1.6; }
+.pvc-row[lang='ar'][data-role='cur'][data-step='1'] { font-size: 21px; line-height: 1.6; }
+/* Kleine Geräte (375x667): die vorige Zeile entfällt, das Feld schrumpft auf zwei Plätze (aktuelle und kommende Zeile) */
+@media (max-height: 700px) {
+  .pvc { height: calc(var(--pvc-cur) + var(--pvc-dim) + var(--pvc-gap)); }
+  .pvc-in { grid-template-rows: minmax(0, 1fr) var(--pvc-dim); }
+  .pvc-row[data-role='prev'] { display: none; }
+}
+
+/* Runde 83: Vorschau der ankommenden Karte beim Kartenwechsel. Sie liegt eine Höhe über oder unter der echten Karte in derselben Ebene (.vui), sichtbar nur, solange gewischt wird
+   (data-ghosts am Feed). Deckkraft und Versatz setzt der Feed je Bild (nur opacity und transform), die gehende Karte blendet in derselben Rechnung leicht aus. */
+.ph-ghost { position: absolute; inset: 0; display: none; pointer-events: none; }
+.vfeed[data-ghosts] .ph-ghost { display: block; }
+.ph-ghost[data-dir='next'] { transform: translate3d(0, 100%, 0); }
+.ph-ghost[data-dir='prev'] { transform: translate3d(0, -100%, 0); }
+.vfeed[data-moving] .vui > .ph-audio, .vfeed[data-moving] .vui > .ph-video, .vfeed[data-moving] .ph-ghost > * { will-change: opacity, transform; }
 
 /* Audio: Feld mit dem mitlaufenden Text (Runde 51e, starre Spalte, siehe PhoneLyrics.tsx). Die Karte hat Innenabstand, oben optional das Titelbild (Quadrat), darunter .ph-lyr-body.
    Alle Zeilen haben dieselbe Schrift (22 px, Zeilenhöhe 30 px, Gewicht 600, arabisch Amiri 25 px, 400), dieselbe Klemmung (--clamp, eine für alle) und damit immer dieselbe Höhe: nur Farbe und Deckkraft unterscheiden

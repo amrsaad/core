@@ -23,9 +23,11 @@ export interface PhoneLyricsProps {
   cues: readonly [number, string][];
   /** Nummer des aktuellen Cues, kleiner als 0: noch keiner */
   idx: number;
+  /** Runde 83: Vorschau der ankommenden Karte, ohne data-testid */
+  ghost?: boolean;
 }
 
-function PhoneLyricsView({ id, cues, idx }: PhoneLyricsProps) {
+function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
   const body = useRef<HTMLDivElement>(null);
   const col = useRef<HTMLDivElement>(null);
   const want = useRef(0);
@@ -128,7 +130,7 @@ function PhoneLyricsView({ id, cues, idx }: PhoneLyricsProps) {
         {cues.map((q, i) => {
           const d = i - idx;
           const role = d === 0 ? 'cur' : d === 1 ? 'next' : d > 1 ? 'later' : d === -1 ? 'out' : 'past';
-          const tid = role === 'cur' ? 'caption' : role === 'next' ? 'ph-lyric-next' : role === 'out' ? 'ph-lyric-out' : undefined;
+          const tid = ghost ? undefined : role === 'cur' ? 'caption' : role === 'next' ? 'ph-lyric-next' : role === 'out' ? 'ph-lyric-out' : undefined;
           const text = q[1].trim();
           return (
             <p key={i} className="ph-row" data-i={i} data-role={role} data-testid={tid} {...lineProps(text)}>

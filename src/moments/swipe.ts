@@ -25,10 +25,33 @@ export interface Spring {
   response: number;
   damping: number;
 }
-/** Seitenwechsel: kritisch gedämpft, nie über das Ziel hinaus */
-export const SPRING_COMMIT: Spring = { response: 0.28, damping: 1 };
-/** Zurückschnappen und Gummiband: leichtes Nachschwingen */
-export const SPRING_BACK: Spring = { response: 0.36, damping: 0.86 };
+/** Seitenwechsel: kritisch gedämpft, nie über das Ziel hinaus. Runde 83: Antwortzeit 0,2 s (vorher 0,28 s), eine volle Höhe ruht nach rund 320 ms (vorher rund 450 ms) */
+export const SPRING_COMMIT: Spring = { response: 0.2, damping: 1 };
+/** Zurückschnappen und Gummiband: Runde 83 ebenfalls kritisch gedämpft, kein sichtbares Nachfedern (vorher response 0.36 und damping 0.86, schwang leicht über) */
+export const SPRING_BACK: Spring = { response: 0.26, damping: 1 };
+/**
+ * Runde 83: Fortschritt eines Kartenwechsels (0 bis 1) aus der Verschiebung y und der Höhe h. Er steuert die Deckkraft der gehenden und der ankommenden Karte
+ * und den kleinen Versatz des ankommenden Inhalts. Beim Gummiband am Feedende (mehr als eine Höhe ist nie möglich) und bei y 0 ist er 0.
+ */
+export function cardProgress(y: number, h: number): number {
+  if (!(h > 0)) return 0;
+  return Math.min(1, Math.max(0, Math.abs(y) / h));
+}
+/** Deckkraft der gehenden Karte am Ende der Bewegung, der ankommenden Karte zu Beginn */
+export const CARD_FADE = 0.6;
+/** Größter Versatz des ankommenden Inhalts in px (in Wischrichtung, geht mit der Bewegung auf 0) */
+export const CARD_SHIFT_PX = 12;
+/** Deckkraft der gehenden Karte bei Fortschritt p */
+export const outgoingOpacity = (p: number): number => 1 - (1 - CARD_FADE) * p;
+/** Deckkraft der ankommenden Karte bei Fortschritt p */
+export const incomingOpacity = (p: number): number => CARD_FADE + (1 - CARD_FADE) * p;
+/**
+ * Versatz des ankommenden Inhalts in px bei Fortschritt p. dir ist die Wischrichtung (1 nach oben zum nächsten Moment, -1 nach unten zum vorigen):
+ * der Inhalt liegt zu Beginn CARD_SHIFT_PX hinter seinem Platz (bei Wisch nach oben darunter) und läuft in Wischrichtung auf 0, er holt die Karte kurz ein.
+ * Reduzierte Bewegung: immer 0.
+ */
+export const incomingShift = (p: number, dir: 1 | -1, reduced = false): number => (reduced ? 0 : dir * CARD_SHIFT_PX * (1 - p));
+
 /** Ruhe: unter 0,4 px Abstand und 30 px/s Tempo */
 export const REST_PX = 0.4;
 export const REST_V = 30;

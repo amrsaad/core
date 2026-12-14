@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addFrames, atRest, commitVelocity, COMMIT_FRACTION, COMMIT_VELOCITY, dragY, FRAME_SAMPLE_MAX, frameSample, frameStats, hzOf, lostFrames, release, rubber,
   SPRING_BACK, SPRING_COMMIT, stepSpring, Velocity, type SpringState,
+  cardProgress, CARD_FADE, CARD_SHIFT_PX, incomingOpacity, incomingShift, outgoingOpacity,
 } from '../src/moments/swipe';
 
 const H = 800;
@@ -137,11 +138,25 @@ describe('Wischübergang (Auftrag 29.10.2026)', () => {
       b2 = stepSpring(b2, 0.016, SPRING_BACK);
       expect(b2.x).toBeCloseTo(b1.x, 6);
     });
-    it('Zurückfedern darf leicht nachschwingen und kommt dennoch zur Ruhe', () => {
-      const r = run({ x: 120, v: 0 }, SPRING_BACK);
-      expect(Math.min(...r.xs)).toBeLessThan(0);
-      expect(Math.min(...r.xs)).toBeGreaterThan(-30);
-      expect(atRest(r.s)).toBe(true);
+    it('Runde 83: Zurückfedern ist kritisch gedämpft, kein Nachschwingen, kommt zur Ruhe', () => {
+      // vorher damping 0.86 (schwang über das Ziel), jetzt 1: der Abstand wird nie negativ
+      expect(SPRING_BACK.damping).toBe(1);
+      for (const x of [20, 120, 400]) {
+        const r = run({ x, v: 0 }, SPRING_BACK, 1 / 240);
+        expect(Math.min(...r.xs)).toBeGreaterThanOrEqual(-1e-9);
+        expect(atRest(r.s)).toBe(true);
+      }
+      // auch mit Tempo des Fingers zum Ziel hin (begrenzt wie beim Seitenwechsel) schießt die Seite nie darüber
+      const v0 = commitVelocity(120, -20000, SPRING_BACK);
+      const r = run({ x: 120, v: v0 }, SPRING_BACK, 1 / 240);
+      expect(Math.min(...r.xs)).toBeGreaterThanOrEqual(-0.5);
+      // Dauer rund 300 ms (unter 450 ms) bei einer typischen Strecke
+      expect(run({ x: 150, v: 0 }, SPRING_BACK, 1 / 240).t).toBeLessThan(0.45);
+    });
+    it('Runde 83: Seitenwechsel ruht nach rund 300 ms (0,25 bis 0,4 s bei voller Höhe)', () => {
+      const full = run({ x: 844, v: 0 }, SPRING_COMMIT, 1 / 240);
+      expect(full.t).toBeLessThan(0.4);
+      expect(full.t).toBeGreaterThan(0.25);
     });
     it('Stocken: ein Schritt über 50 ms springt nicht', () => {
       const a = stepSpring({ x: 500, v: 0 }, 0.05, SPRING_COMMIT);
@@ -198,6 +213,35 @@ describe('Wischübergang (Auftrag 29.10.2026)', () => {
       for (let i = 0; i < FRAME_SAMPLE_MAX + 5; i++) l = addFrames(l, { frames: 10, lost: 0, hz: 60, at: i });
       expect(l.length).toBe(FRAME_SAMPLE_MAX);
       expect(l[0].at).toBe(5);
+    });
+  });
+
+  describe('Runde 83: Überblendung beim Kartenwechsel', () => {
+    it('Fortschritt aus Verschiebung und Höhe, begrenzt auf 0 bis 1', () => {
+      expect(cardProgress(0, 800)).toBe(0);
+      expect(cardProgress(-400, 800)).toBe(0.5);
+      expect(cardProgress(400, 800)).toBe(0.5);
+      expect(cardProgress(-800, 800)).toBe(1);
+      expect(cardProgress(-1200, 800)).toBe(1);
+      expect(cardProgress(-5, 0)).toBe(0);
+    });
+    it('gehende Karte 1 auf 0,6, ankommende 0,6 auf 1', () => {
+      expect(CARD_FADE).toBe(0.6);
+      expect(outgoingOpacity(0)).toBe(1);
+      expect(outgoingOpacity(1)).toBeCloseTo(0.6, 10);
+      expect(incomingOpacity(0)).toBeCloseTo(0.6, 10);
+      expect(incomingOpacity(1)).toBe(1);
+      expect(incomingOpacity(0.5)).toBeCloseTo(0.8, 10);
+    });
+    it('Versatz höchstens 12 px, läuft in Wischrichtung auf 0, reduzierte Bewegung ohne Versatz', () => {
+      expect(CARD_SHIFT_PX).toBe(12);
+      // Wisch nach oben: der Inhalt startet 12 px unter seinem Platz und läuft nach oben auf 0
+      expect(incomingShift(0, 1)).toBe(12);
+      expect(incomingShift(0, -1)).toBe(-12);
+      expect(incomingShift(1, 1)).toBeCloseTo(0, 10);
+      expect(incomingShift(0.5, 1)).toBeCloseTo(6, 10);
+      expect(incomingShift(0, 1, true)).toBe(0);
+      for (let i = 0; i <= 10; i++) expect(Math.abs(incomingShift(i / 10, 1))).toBeLessThanOrEqual(12);
     });
   });
 });
