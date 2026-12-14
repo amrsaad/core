@@ -83,3 +83,41 @@ describe('Runde 84: Verdrahtung im Feed (Quelltext)', () => {
     expect(feed).toContain('`video: waiting for tap ${m.id} (slow start)`');
   });
 });
+
+import { leaveTimed } from '../src/moments/mix';
+import { START_REACH } from '../src/moments/neighborGate';
+
+describe('Runde 84 Auflagen: erster Moment und Lernsignal', () => {
+  it('H2: der erste Moment nach dem Start gilt als vom Nutzer angesteuert: kein Wechsel nach 3 s, Tippfläche nach 12 s', () => {
+    expect(START_REACH).toBe('tab');
+    const base = { tapped: false, playedBefore: false, userPaused: false, ready1: true, ready2: false, stream: true, reach: START_REACH, weakNet: false, playerError: false } as const;
+    expect(switchCall({ ...base, waitedMs: 3500 }).call).toBe('hold');
+    expect(switchCall({ ...base, waitedMs: 11000 }).call).toBe('hold');
+    expect(switchCall({ ...base, waitedMs: 12500 }).call).toBe('tap');
+  });
+  it('H4: ein Moment ohne Wiedergabe, der nach dem Warten weggewischt wird, gibt kein Lernsignal', () => {
+    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 0 })).toBe(false);
+    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 400 })).toBe(true);
+    expect(leaveTimed({ endedHere: true, text: false, silent: false, playedMs: 5000 })).toBe(false);
+    expect(leaveTimed({ endedHere: false, text: true, silent: false, playedMs: 5000 })).toBe(false);
+    expect(leaveTimed({ endedHere: false, text: false, silent: true, playedMs: 5000 })).toBe(false);
+  });
+});
+
+describe('A7: das Deck gehört nur dem Video-Reiter', () => {
+  const src = readFileSync(new URL('../src/moments/MomentFeed.tsx', import.meta.url), 'utf8');
+  it('deckForm verlangt den Video-Reiter, useDeck, Binder und Layout-Effekt hängen daran', () => {
+    expect(src).toContain("const deckForm = deckOn() && form === 'video';");
+    expect(src).toContain('const useDeck = deckForm && !noYt;');
+    expect(src).toContain('deckBinderRef.current = !deckForm ? null : {');
+    expect(src).toContain('if (!deckForm) return;\n    ytDeck().refresh();');
+    expect(src.match(/deckOn\(\)/g)?.length).toBe(1);
+  });
+});
+
+describe('A1: der Auto-Tipp wartet nur im schwachen Netz auf den Wechsel', () => {
+  const src = readFileSync(new URL('../src/moments/MomentFeed.tsx', import.meta.url), 'utf8');
+  it('die Wartebedingung verlangt schwaches Netz und gilt nur zwischen START_GIVEUP_MS und +1,5 s', () => {
+    expect(src).toContain("if (c.call === 'tap' && noGesture && reachVia.current === 'auto' && (poorRef.current || weakNow()) && now - t0 >= START_GIVEUP_MS && now - t0 < START_GIVEUP_MS + 1500 && (hlsReadyAt(idxRef.current + 1) || hlsReadyAt(idxRef.current + 2))) {");
+  });
+});

@@ -97,6 +97,14 @@ export const newMomentCursor = (firstOfDay: boolean): MomentCursor => ({
  */
 export const SIGNAL = { ended: 1.1, early: 0.95, mostly: 1.05, back: 1.25, more: 1.3, save: 1.2, recall: 1.2 } as const;
 
+/**
+ * Runde 84: zählt das Verlassen eines Moments als Lernsignal ("früh verlassen", Skip, Aufmerksamkeit)? Nur wenn er gespielt hat. Die Wartezeit ohne erstes Bild ist keine Schauzeit:
+ * ein Moment, der nie gespielt hat und nach dem Warten weggewischt wird, bekommt kein Signal. Endete er von selbst oder ist es Text oder ein stiller Wechsel, gilt wie bisher kein Signal.
+ */
+export function leaveTimed(o: { endedHere: boolean; text: boolean; silent: boolean; playedMs: number }): boolean {
+  return !o.endedHere && !o.text && !o.silent && o.playedMs > 0;
+}
+
 export type Leave = { kind: 'skip' } | { kind: 'factor'; f: number } | null;
 
 /** Wertung beim Weiterwischen nach geschautem Anteil. Skip: unter 3 s. null = neutral. */

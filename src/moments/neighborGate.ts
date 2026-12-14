@@ -73,6 +73,8 @@ export const HLS_BEHIND_YT = true;
  * auto kam ohne sein Zutun (automatisches Weiterschalten am Ende eines Moments, Überspringen durch die App, Start der App ohne Reiterwechsel).
  */
 export type Reach = 'swipe' | 'tap' | 'tab' | 'auto';
+/** Runde 84: Herkunft des allerersten Moments nach App-Start oder Reiterwechsel: wer die App öffnet, will genau diesen Moment sehen. Er gilt als vom Nutzer angesteuert, nie als automatisch. */
+export const START_REACH: Reach = 'tab';
 /** Runde 84: Ein vom Nutzer angesteuerter Moment ohne erstes Bild wird bis zu dieser Zeit nie automatisch ersetzt, danach steht die Tippfläche (ms). Kein Skip, auch nicht im guten Netz. */
 export const USER_LOAD_GRACE_MS = 12000;
 /** Runde 84: ohne Zutun des Nutzers angekommener Moment: im schwachen Netz erst nach so langer Zeit ohne erstes Bild ersetzen (statt SWITCH_MS), ms */
