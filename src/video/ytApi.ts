@@ -104,7 +104,7 @@ export interface HlsObs {
   loaded: boolean;
 }
 
-interface YTNamespace {
+export interface YTNamespace {
   Player: new (el: HTMLElement, opts: Record<string, unknown>) => YTPlayer;
   PlayerState: { ENDED: 0; PLAYING: 1; PAUSED: 2; BUFFERING: 3; CUED: 5 };
 }
