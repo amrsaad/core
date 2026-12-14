@@ -11,6 +11,7 @@ import type { AppState } from '../lib/state';
 import { AUDIO_ONLY, audioDeck, createPlayer, deckClipOf, HLS, isIOS, LOCAL, lazyYT, loadYT, offlineYT, setDeckForm, STATE, type UnlockResult, type YTPlayer } from '../video/ytApi';
 import { POOL, POOL_WINDOW, RESCUE_FAST, RESCUE_FAST_MS, RESCUE_RETRY_MAX, STALL_SWITCH_MS, type DeckClip } from '../video/audioDeck';
 import { canWarm, coverMs, onNonCurrentPlaying, roleOf, swipePlan, videoStats, WARM_MS, type SlotView, type WarmCtx, type WarmState } from '../video/warmup';
+import { activate as activateVideo, ctxLine as videoCtxLine, markEntry, needsTap as videoNeedsTap, noteGesture as noteVideoGesture } from './videoActivation';
 import { activationAgeMs, clearFirstGesturePointer, firstGesturePointer, gestureSeen, isFlat, onGesture, tabAfterSwipe, tabSwipe, type Gesture } from './gesture';
 import { hintVisible, SOUND_NONE } from './soundHint';
 import { errorAction, recoverDelay, resumePos } from './netrecover';
@@ -824,6 +825,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    */
   const playInGesture = (next: number) => {
     if (!IOS || single || textRef.current || forYouRef.current || recallRef.current) return;
+    // Runde 81: solange der Video-Reiter auf den ersten Tipp wartet, startet kein Wisch einen Moment (iOS müsste es ablehnen)
+    if (form === 'video' && videoNeedsTap()) return;
     const m = queue.current[next];
     const sl = slotFor(next);
     if (!iosYt(m) || !sl.player || !sl.ready || sl.mid !== m!.id || sl.broken || sl.st === STATE.PLAYING) return;
@@ -901,6 +904,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const tapRef = useRef('');
   /** Runde 73: ID des Moments, dessen Tippfläche der Nutzer zuletzt angetippt hat. Er hat ihn gewählt: weder Wechsel "ohne erstes Bild" noch Rettung ersetzen ihn. Ein anderer Moment vergleicht ungleich, die Ref braucht kein Zurücksetzen. */
   const tappedMid = useRef('');
+  /** Runde 81: Moment, für den der Video-Reiter auf den ersten Tipp wartet (kein Startversuch, keine Uhr "kein erstes Bild", kein Wechsel). Leer: keiner. */
+  const waitTapMid = useRef('');
+  /** Runde 81: soll der aktuelle Moment j im Video-Reiter auf den Tipp warten? (iOS, Wisch in den Reiter, seitdem keine Aktivierung) */
+  const holdForTap = (j: number): boolean => IOS && form === 'video' && j === idxRef.current && videoNeedsTap();
   /** line: Diag-Zeile dazu (null: der Aufrufer hat sie schon geschrieben) */
   const showTapMoment = (mid: string, line: string | null) => {
     if (!mid || tapRef.current === mid) return;
@@ -1288,6 +1295,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       }
       gateOpen.current = true;
     }
+    // Runde 81: der aktuelle Moment im Video-Reiter wartet auf den ersten Tipp (Tippfläche statt Startversuch). Nachbarn laden wie bisher stumm vor.
+    const hold = play && holdForTap(j);
     try {
       // Vorladen ohne Ton, der aktuelle Moment bekommt den gewählten Ton
       if (play) applySound(slot.player);
@@ -1323,7 +1332,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         if (at !== undefined) resume.current = null;
         slot.pos = at ?? m.start;
         const arg = at === undefined ? load(m) : { ...load(m), startSeconds: resumePos(at, m) };
-        if (play) slot.player.loadVideoById(arg);
+        if (hold) slot.player.cueVideoById(arg);
+        else if (play) slot.player.loadVideoById(arg);
         else if (iosYt(m)) {
           // iOS (Brief 23): nur Metadaten und Vorschaubild, kein stummer Start. Der Start kommt im Wisch-Handler (playInGesture).
           slot.player.cueVideoById(arg);
@@ -1332,6 +1342,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         // YouTube lädt bei cue nur das Vorschaubild. Darum stumm laden, der Player hält beim ersten Bild an (siehe onState).
         else if (!HLS.has(m.videoId)) slot.player.loadVideoById(arg);
         else slot.player.cueVideoById(arg);
+      } else if (hold) {
+        // Runde 81: schon geladen, aber der Start wartet auf den Tipp: kein Startbefehl
       } else if (play) {
         // Wisch während des Warmlaufs: der Moment lief schon stumm weiter und beginnt wieder am Anfang des Ausschnitts
         if (slot.warm === 'running') slot.player.seekTo?.(m.start, true);
@@ -1339,7 +1351,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         // Rauschen in der Diag). Kommt der Start nicht an, greift soundGuard nach 1,5 s wie bisher.
         if (!(slot.gestureAt && performance.now() - slot.gestureAt < GESTURE_MS)) slot.player.playVideo();
       } else slot.player.pauseVideo();
-      if (play) slot.visited = true;
+      if (hold) {
+        waitTapMid.current = m.id;
+        showTapMoment(m.id, `video: waiting for tap ${m.id} (no activation)`);
+      }
+      if (play && !hold) slot.visited = true;
     } catch (e) {
       // Ein einzelner Moment ließ sich nicht laden: merken und zum nächsten, nie die Fehlerseite
       diag.current.push(`assign ${m.id} failed ${e instanceof Error ? e.message : String(e)}`);
@@ -2218,6 +2234,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     let cancelled = false;
     ensureQueue(queueAhead(rateRef.current));
     if (!queue.current.length) return;
+    // Runde 81: Umfeld des Starts im Video-Reiter (Herkunft des Reiterwechsels, Geste, Aktivierung), reine Diagnose
+    if (form === 'video') diag.current.push(videoCtxLine({ gestSeen: gestureSeen(), soundOff: !soundOn.current }));
     const begin = (YT: Awaited<ReturnType<typeof loadYT>>) => {
         if (cancelled) return;
         // Issue 22: Vorlade-Player warten, bis der aktuelle Moment spielt (höchstens GATE_MS), Messung Start bis erstes Bild
@@ -2261,6 +2279,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
               },
               onSound: () => {
                 if (slot.index === idxRef.current) syncHintRef.current();
+              },
+              // Runde 81: iOS lehnt den Start mit Ton ab (keine Aktivierung): aktiver Moment im Video-Reiter, Ton an, sichtbar. Dann Tippfläche statt stumm weiterzuspielen.
+              onNoActivation: () => {
+                const mm = queue.current[slot.index];
+                if (form !== 'video' || !mm || slot.index !== idxRef.current || !soundOn.current || !activeRef.current || textRef.current || forYouRef.current || recallRef.current || isBackground(document.visibilityState)) return false;
+                waitTapMid.current = slot.mid || mm.id;
+                showTapMoment(slot.mid || mm.id, `video: waiting for tap ${mm.id} (play refused)`);
+                return true;
               },
               onReady: () => {
                 // Der Spieler kann vor onReady schon abgebaut sein (Reiterwechsel, Abrufkarte)
@@ -2912,6 +2938,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // Der Tipp auf den Reiter ist die Geste, die das Audio-Element für späteres play() ohne Geste freischaltet (Hintergrund, Sperrbildschirm)
     // Runde 76: mouse (Wisch mit der Maus): ein Mausdruck ist am Desktop eine Aktivierung, das Deck bekommt wie vor Runde 76 'click', das Protokoll meldet weiter via swipe.
     // Runde 76: ein Wisch ist auf iOS keine Aktivierung. Er gibt dem Deck keine vor ('swipe'): ohne früher angenommenen Start wartet es mit der Tippfläche, statt ein play() zu versuchen, das iOS ablehnen muss. Die Taste ist ein keydown (aktivierend).
+    // Runde 81: dasselbe für den Video-Reiter (videoActivation.ts): ein Wisch (Touch) auf iOS gibt keine Aktivierung, der aktuelle Moment wartet dort auf den Tipp
+    markEntry(f, via, { mouse, ios: IOS });
     if (f === 'audio') audioDeck.unlock(via === 'swipe' && !mouse ? 'swipe' : via === 'key' ? 'keydown' : 'click');
     update((s) => ({ ...s, settings: { ...s.settings, form: f } }));
   };
@@ -3388,6 +3416,15 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       /* Player nicht bereit */
     }
     diag.current.push(au ? `audio: play in gesture ${sl.mid} (tap)` : `yt: play in gesture ${sl.mid} (tap)`);
+    // Runde 81: der Tipp ist die Aktivierung, auf die der Video-Reiter gewartet hat (Wisch in den Reiter, Ablehnung mit Ton)
+    if (!au) {
+      const waited = waitTapMid.current === sl.mid;
+      activateVideo();
+      if (waited) {
+        waitTapMid.current = '';
+        diag.current.push(`video: start after tap ${sl.mid}`);
+      }
+    }
     clearTapPlay();
     // Runde 73: der Nutzer hat diesen Moment gewählt, der Wechsel "ohne erstes Bild" ersetzt ihn nicht mehr (nur Video, Audio bleibt unverändert)
     if (!au) tappedMid.current = sl.mid;
@@ -4005,6 +4042,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    *  erkennt daran, dass ihr Tipp die erste Geste war, auch bei langem Drücken, langsamem Gerät, reinem Klick oder touchend plus Klick. */
   const firstOpen = useRef(false);
   gestureRef.current = (g) => {
+    // Runde 81: auch das Loslassen eines Wischs (nach dem Reiterwechsel) wird hier als Nicht-Aktivierung erkannt
+    noteVideoGesture(g.type);
     if (g.type !== 'pointerdown') unlockVideoEls();
     if (g.first) firstOpen.current = true;
     else if (g.type === 'pointerdown' || g.type === 'keydown') firstOpen.current = false;

@@ -402,7 +402,7 @@ function silentWav(): string {
  * entscheidet laneFor (loudness.ts). Jeder Fehler der geregelten Spur führt zurück auf die unveränderte, nie zu Stille.
  * Für Audio-Momente gilt dasselbe im audioDeck.
  */
-export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, events: { onReady?: () => void; onState?: (s: number) => void; onError?: (code: number) => void; onDiag?: (line: string) => void; /** Tempo, das ein neu gestarteter Moment sofort bekommt */ getRate?: () => number; /** Ton oder Wiedergabe des Elements hat sich geändert */ onSound?: () => void; /** Messung am Element, das Ton ausgibt (Untertitel, Issue 15): Quellzeit, Tempo, Ton läuft */ onTime?: (t: number, rate: number, playing: boolean) => void }): YTPlayer {
+export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, events: { onReady?: () => void; onState?: (s: number) => void; onError?: (code: number) => void; onDiag?: (line: string) => void; /** Tempo, das ein neu gestarteter Moment sofort bekommt */ getRate?: () => number; /** Ton oder Wiedergabe des Elements hat sich geändert */ onSound?: () => void; /** Runde 81: ein Start mit Ton wurde abgelehnt (NotAllowedError). true: der Feed wartet auf den Tipp (Tippfläche), dann kein stummer Zweitversuch. false oder fehlend: wie bisher stumm weiter. */ onNoActivation?: () => boolean; /** Messung am Element, das Ton ausgibt (Untertitel, Issue 15): Quellzeit, Tempo, Ton läuft */ onTime?: (t: number, rate: number, playing: boolean) => void }): YTPlayer {
   const host = el.parentElement!;
   host.style.position = 'relative';
   const mkVideo = (level: boolean) => {
@@ -659,6 +659,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   const vstate = () => `rs=${media.readyState} ns=${media.networkState} muted=${media.muted} t=${media.currentTime.toFixed(1)}${media.error ? ` err=${media.error.code}` : ''}`;
   let attemptNo = 0;
   // Ein Startversuch mit Ergebnis im Protokoll. Verweigert der Browser den Ton (NotAllowedError), läuft das Bild stumm weiter, statt zu stehen.
+  // Runde 81: außer der Feed übernimmt (onNoActivation): aktiver Moment mit Ton wartet dann auf den Tipp.
   let playInflightAt = 0;
   /** Issue 59: der Feed will, dass dieser Moment spielt (playVideo oder Laden mit play), bis pauseVideo, Cue oder das Ende kommt. Das Laden des Cues kennt es nur beim Laden, nicht danach. */
   let wantPlay = false;
@@ -699,7 +700,11 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         }
         // Die geregelte Spur ist nie entsperrt worden: auf die unveränderte wechseln, die den bewährten Weg hat
         if (name === 'NotAllowedError' && isLevel(media) && lastArgs) bail('play refused');
-        else if (name === 'NotAllowedError' && !media.muted) {
+        else if (name === 'NotAllowedError' && !media.muted && events.onNoActivation?.()) {
+          // Runde 81: aktiver Moment, Ton gewünscht, keine Aktivierung: kein stummer Start. Der Feed zeigt die Tippfläche, der nächste Tipp startet mit Ton.
+          // Der stumme Zweitversuch bleibt für alles, was der Feed nicht übernimmt (Nachbarn, Ton aus, verdeckt).
+          setHlsState(STATE.PAUSED);
+        } else if (name === 'NotAllowedError' && !media.muted) {
           media.muted = true;
           tryPlay('muted-retry');
         } else if (name === 'AbortError') {
