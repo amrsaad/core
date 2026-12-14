@@ -68,21 +68,46 @@ export const SWITCH_STREAM_MS = 2500;
 /** Schalter nur für (3): im schwachen Netz zählt ein HLS-Moment hinter einem YouTube-Moment als nächster Vorlade-Kandidat (YouTube lädt auf iOS nur per cue und startet im Weak-Netz unsicher) */
 export const HLS_BEHIND_YT = true;
 
+/**
+ * Runde 84: wie der aktuelle Moment an die Reihe kam. swipe, tap (Taste, Tastatur, Liste) und tab (Reiterwechsel) hat der Nutzer selbst angesteuert,
+ * auto kam ohne sein Zutun (automatisches Weiterschalten am Ende eines Moments, Überspringen durch die App, Start der App ohne Reiterwechsel).
+ */
+export type Reach = 'swipe' | 'tap' | 'tab' | 'auto';
+/** Runde 84: Ein vom Nutzer angesteuerter Moment ohne erstes Bild wird bis zu dieser Zeit nie automatisch ersetzt, danach steht die Tippfläche (ms). Kein Skip, auch nicht im guten Netz. */
+export const USER_LOAD_GRACE_MS = 12000;
+/** Runde 84: ohne Zutun des Nutzers angekommener Moment: im schwachen Netz erst nach so langer Zeit ohne erstes Bild ersetzen (statt SWITCH_MS), ms */
+export const SWITCH_AUTO_WEAK_MS = 6000;
+export const isUserReach = (r: Reach | undefined): boolean => r === 'swipe' || r === 'tap' || r === 'tab';
+
 export type SwitchCall =
   /** Nichts tun */
   | { call: 'none' }
   /** Kein Nachbar bereit (Zeile in der Diag, einmal je Moment) */
   | { call: 'no-ready' }
   /** Auf den Moment idx + offset wechseln */
-  | { call: 'go'; offset: 1 | 2 };
+  | { call: 'go'; offset: 1 | 2 }
+  /** Runde 84: der Moment wäre ersetzt worden, ist aber vom Nutzer angesteuert und lädt noch (weniger als USER_LOAD_GRACE_MS): Ladezustand bleibt, kein Wechsel */
+  | { call: 'hold' }
+  /** Runde 84: vom Nutzer angesteuert, USER_LOAD_GRACE_MS ohne erstes Bild: Tippfläche statt Wechsel */
+  | { call: 'tap' };
 
 /**
  * Wann ein Moment ohne erstes Bild ersetzt wird. waitedMs: Zeit ohne Bild seit dem Wechsel auf ihn. playedBefore: er hat schon gespielt (dann nie ersetzen, eine Stockung
  * mitten im Spiel ist kein nie startender Moment). ready1, ready2: der nächste und der übernächste Moment haben ihr erstes Bild (HLS mit Daten). Der nächste hat Vorrang.
  * Ein Moment, den der Nutzer angehalten hat, bleibt stehen.
+ * Runde 84: reach sagt, wie der Moment an die Reihe kam. Ein vom Nutzer angesteuerter Moment (swipe, tap, tab) wird nie ersetzt, solange weniger als USER_LOAD_GRACE_MS vergangen
+ * sind und der Player nicht im Fehlerzustand ist (playerError: dann gilt die Frist wie bisher). Danach kommt die Tippfläche ('tap'), nie ein Wechsel.
+ * Ein Moment mit reach auto (oder ohne Angabe) wird wie bisher ersetzt, im schwachen Netz (weakNet) aber erst nach SWITCH_AUTO_WEAK_MS.
  */
-export function switchCall(o: { enabled?: boolean; waitedMs: number; playedBefore: boolean; userPaused: boolean; ready1: boolean; ready2: boolean; /** Runde 65: der aktive Moment ist ein Stream (nicht YouTube): Frist SWITCH_STREAM_MS statt SWITCH_MS */ stream?: boolean; /** Runde 73: der Nutzer hat die Tippfläche dieses Moments angetippt, er hat ihn gewählt: nie ersetzen */ tapped?: boolean }): SwitchCall {
-  if (!(o.enabled ?? VIDEO_SWITCH) || o.tapped || o.playedBefore || o.userPaused || o.waitedMs < (o.stream ? SWITCH_STREAM_MS : SWITCH_MS)) return { call: 'none' };
+export function switchCall(o: { enabled?: boolean; waitedMs: number; playedBefore: boolean; userPaused: boolean; ready1: boolean; ready2: boolean; /** Runde 65: der aktive Moment ist ein Stream (nicht YouTube): Frist SWITCH_STREAM_MS statt SWITCH_MS */ stream?: boolean; /** Runde 73: der Nutzer hat die Tippfläche dieses Moments angetippt, er hat ihn gewählt: nie ersetzen */ tapped?: boolean; /** Runde 84: wie der Moment an die Reihe kam */ reach?: Reach; /** Runde 84: schwaches Netz erkannt */ weakNet?: boolean; /** Runde 84: Player im Fehlerzustand */ playerError?: boolean }): SwitchCall {
+  if (!(o.enabled ?? VIDEO_SWITCH) || o.tapped || o.playedBefore || o.userPaused) return { call: 'none' };
+  const base = o.stream ? SWITCH_STREAM_MS : SWITCH_MS;
+  if (isUserReach(o.reach) && !o.playerError) {
+    if (o.waitedMs >= USER_LOAD_GRACE_MS) return { call: 'tap' };
+    return o.waitedMs >= base ? { call: 'hold' } : { call: 'none' };
+  }
+  const limit = !o.playerError && o.weakNet ? Math.max(base, SWITCH_AUTO_WEAK_MS) : base;
+  if (o.waitedMs < limit) return { call: 'none' };
   if (o.ready1) return { call: 'go', offset: 1 };
   if (o.ready2) return { call: 'go', offset: 2 };
   return { call: 'no-ready' };

@@ -1,5 +1,5 @@
 import { describeMedia, holdsNeighbor, needsLoad, type MediaItem } from './slotplan';
-import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_NO_YT_WAIT, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs } from './neighborGate';
+import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_NO_YT_WAIT, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs, type Reach } from './neighborGate';
 import { notesRow } from './notesrow';
 import { diagLog, netType } from '../lib/diag';
 import { markFirstPlay, setFeedLoading, setPlayPhase, setWeakNet } from '../lib/sync/firstPlay';
@@ -11,7 +11,7 @@ import type { AppState } from '../lib/state';
 import { AUDIO_ONLY, audioDeck, createPlayer, deckClipOf, HLS, isIOS, LOCAL, lazyYT, loadYT, offlineYT, setDeckForm, STATE, type UnlockResult, type YTPlayer } from '../video/ytApi';
 import { POOL, POOL_WINDOW, RESCUE_FAST, RESCUE_FAST_MS, RESCUE_RETRY_MAX, STALL_SWITCH_MS, type DeckClip } from '../video/audioDeck';
 import { canWarm, coverMs, onNonCurrentPlaying, roleOf, swipePlan, videoStats, WARM_MS, type SlotView, type WarmCtx, type WarmState } from '../video/warmup';
-import { activate as activateVideo, ctxLine as videoCtxLine, markEntry, needsTap as videoNeedsTap, noteGesture as noteVideoGesture } from './videoActivation';
+import { activate as activateVideo, ctxLine as videoCtxLine, entryVia as entryViaNow, markEntry, needsTap as videoNeedsTap, noteGesture as noteVideoGesture } from './videoActivation';
 import { activationAgeMs, clearFirstGesturePointer, firstGesturePointer, gestureSeen, isFlat, onGesture, tabAfterSwipe, tabSwipe, type Gesture } from './gesture';
 import { hintVisible, SOUND_NONE } from './soundHint';
 import { errorAction, recoverDelay, resumePos } from './netrecover';
@@ -447,6 +447,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const navRef = useRef<(next: number) => void>(() => {});
   /** Runde 72: Index, auf den finish() automatisch weiterschaltet (Clip-Ende, keine Geste). goTo liest ihn einmal und setzt ihn zurück. -1: keiner */
   const autoNext = useRef(-1);
+  /** Runde 84: wie der aktuelle Moment an die Reihe kam. Der erste Moment eines Reiters kam per Reiterwechsel (tab), wenn dieser gerade erfolgte, sonst ohne Zutun (auto). goTo setzt den Wert je Wechsel. */
+  const reachVia = useRef<Reach>(entryViaNow() !== 'auto' ? 'tab' : 'auto');
+  /** Runde 84: der nächste goTo kommt von der App selbst (Überspringen, Rettung, Hänge-Überwachung, Fehler), nicht vom Nutzer. goTo liest und löscht das Merkzeichen als Erstes. */
+  const autoMove = useRef(false);
+  /** Runde 84: der nächste goTo kommt von einem Tipp (Taste, Tastatur, Liste), sonst gilt ein Wisch. goTo liest und löscht es. */
+  const tapMove = useRef(false);
+  /** Runde 84: Momente, für die "no skip while loading" schon geschrieben wurde (höchstens einmal je Moment) */
+  const holdNoted = useRef(new Set<string>());
   const upRef = useRef<(e: React.PointerEvent) => void>(() => {});
   const meter = useRef({ on: false, raf: 0, last: 0, deltas: [] as number[], tail: 0 });
   /** Während Ziehen und Auslaufen keine React-Arbeit: keine Neuzeichnung, kein Speichern, kein Polling */
@@ -1681,6 +1689,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         bad.current.add(m.videoId);
         unplayedNoted.current.add(m.id);
         placeNext(c.key);
+        autoMove.current = true;
         goTo(idxRef.current + 1);
         diag.current.push(`lock: stuck ${m.id}, not seen, swapped to ${queue.current[idxRef.current]?.id ?? c.id}`);
         return;
@@ -1767,6 +1776,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const goTo = useCallback(
     // fromEnd (Runde 47): die Warteschlange wurde hinter der Endseite neu aufgebaut, der Moment an idx ist neu. Es gibt keinen verlassenen Moment, nichts wird gewertet.
     (next: number, fromEnd = false) => {
+      // Runde 84: Herkunft des Wechsels zuerst lesen und löschen, auch wenn goTo gleich zurückkehrt (sonst gälte sie für den nächsten Wechsel)
+      const appMove = autoMove.current;
+      const viaTap = tapMove.current;
+      autoMove.current = false;
+      tapMove.current = false;
       if (next < 0 || (next === idxRef.current && !fromEnd)) return;
       // Runde 72: kam der Wechsel vom automatischen Weiterschalten am Clip-Ende (keine Geste)?
       const autoAdvance = autoNext.current === next;
@@ -1880,6 +1894,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       since.current = Date.now();
       // Runde 73: der Tipp gilt nur für den Moment, auf dem er erfolgte, ein späterer Besuch beginnt ohne Ausnahme
       tappedMid.current = '';
+      // Runde 84: ohne Zutun des Nutzers angekommen (auto) oder vom Nutzer angesteuert (swipe, tap)? Nur für den Wechsel "ohne erstes Bild" (switchCall)
+      reachVia.current = autoAdvance || appMove ? 'auto' : viaTap ? 'tap' : 'swipe';
       endedAt.current = -1;
       userPaused.current = false;
       setPaused(false);
@@ -1960,7 +1976,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     [ensureQueue, assign, single],
   );
 
-  skipRef.current = () => goTo(idxRef.current + 1);
+  skipRef.current = () => {
+    autoMove.current = true;
+    goTo(idxRef.current + 1);
+  };
 
   /** Moment bis end geschaut: Signal, dann Für dich (falls gesetzt) oder direkt weiter */
   const finish = useCallback(() => {
@@ -1996,6 +2015,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         }
         placeNextRef.current(to);
       }
+      autoMove.current = true;
       goTo(j);
       const nm = queue.current[idxRef.current];
       diag.current.push(idxRef.current === j && nm ? `bg: next ${nm.id}` : `bg: stalled at ${m.id} (no next)`);
@@ -2034,6 +2054,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         }
         silentLeave.current = true;
         placeNextRef.current(to.key);
+        autoMove.current = true;
         goTo(idxRef.current + 1);
         return;
       }
@@ -2457,7 +2478,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
                 fillPoolRef.current();
                 // Einzelne Fehler überspringen nur. Die Fehlerseite gibt es erst, wenn nie ein Video lief und acht Momente scheiterten.
                 if (!everPlayed.current && bad.current.size >= 8) setError(`YouTube spielt gerade keine Videos ab (Fehler ${code})`);
-                else if (slot.index === idxRef.current) goTo(idxRef.current + 1);
+                else if (slot.index === idxRef.current) {
+                  autoMove.current = true;
+                  goTo(idxRef.current + 1);
+                }
               },
             });
             // Das Vorschaubild liegt über dem IFrame in jedem Zustand außer PLAYING (Auftrag Max 29.10.2026). Der Zustandswechsel kommt
@@ -2508,7 +2532,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             if (j === idxRef.current) failedCurrent.push(j);
           }
         }
-        if (failedCurrent.length) goTo(idxRef.current + 1);
+        if (failedCurrent.length) {
+          autoMove.current = true;
+          goTo(idxRef.current + 1);
+        }
         // Runde 65: die neuen Player haben ihre Elemente, die Geste (Reiterwechsel) ist höchstens UNLOCK_GESTURE_MS her: Nachbar-Elemente jetzt freischalten
         unlockVideoEls();
         fillPoolRef.current();
@@ -2748,12 +2775,22 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             const ns = slotFor(k);
             return !!nm && nm.form !== 'text' && !nm.audio && !AUDIO_ONLY.has(nm.videoId) && HLS.has(nm.videoId) && !bad.current.has(nm.videoId) && ns.index === k && ns.mid === nm.id && ns.ready && !ns.broken && (ns.preloadLogged || !!ns.player?.isBuffered?.());
           };
-          const sw = switchCall({ tapped: tappedMid.current === sl.mid, waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2), stream: streamKind(m) !== 'youtube' });
+          const sw = switchCall({ tapped: tappedMid.current === sl.mid, waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2), stream: streamKind(m) !== 'youtube', reach: reachVia.current, weakNet: poorRef.current || weakNow(), playerError: sl.broken });
+          // Runde 84: ein vom Nutzer angesteuerter Moment, der noch lädt, wird nicht ersetzt. Der Ladezustand bleibt, nach USER_LOAD_GRACE_MS steht die Tippfläche (kein Skip).
+          if (sw.call === 'hold' && !holdNoted.current.has(m.id)) {
+            holdNoted.current.add(m.id);
+            diag.current.push(`video: no skip while loading ${m.id} via=${reachVia.current} waited=${Math.round(waitedSw)}`);
+          }
+          if (sw.call === 'tap') {
+            showTapMoment(sl.mid || m.id, `video: waiting for tap ${m.id} (slow start)`);
+            return;
+          }
           if (sw.call === 'go') {
             const to = queue.current[idxRef.current + sw.offset];
             diag.current.push(`video: switch ${m.id} -> ${to.id} after ${waitedSw} ms without first frame (${streamKind(m)}, next+${sw.offset} ready, net ${netType()})`);
             switchTo.current = { id: to.id, at: performance.now(), logged: false };
             silentLeave.current = true;
+            autoMove.current = true;
             goTo(idxRef.current + sw.offset);
             return;
           }
@@ -2834,6 +2871,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             // Nie als gesehen: der Moment bekommt nur die Sitzungs-Sperre und kommt wieder, sobald er lädt (Entscheidung 45)
             noteUnplayed(m);
             waitSince.current = 0;
+            autoMove.current = true;
             goTo(idxRef.current + 1);
             return;
           }
@@ -3911,8 +3949,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         if (!active || noteRef.current) return;
         const el = e.target as HTMLElement | null;
         if (el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) return;
-        if (e.key === 'ArrowDown' || e.key === 'j') goTo(idxRef.current + 1);
-        if (e.key === 'ArrowUp' || e.key === 'k') goTo(idxRef.current - 1);
+        if (e.key === 'ArrowDown' || e.key === 'j') { tapMove.current = true; goTo(idxRef.current + 1); }
+        if (e.key === 'ArrowUp' || e.key === 'k') { tapMove.current = true; goTo(idxRef.current - 1); }
         if (e.key === ' ') togglePlay();
         return;
       }
@@ -4542,9 +4580,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             <span>{atTime(Math.max(0, m.end - m.start))}</span>
           </div>
           <div className="vtransport">
-            <button type="button" aria-label="Previous moment" data-testid="ctl-prev" onClick={() => { if (!gestureUsed.current) goTo(idxRef.current - 1); }}><Icon name="skip-back" size="var(--icon)" /></button>
+            <button type="button" aria-label="Previous moment" data-testid="ctl-prev" onClick={() => { if (!gestureUsed.current) { tapMove.current = true; goTo(idxRef.current - 1); } }}><Icon name="skip-back" size="var(--icon)" /></button>
             <button type="button" className="vplaybtn" aria-label={paused ? 'Play' : 'Pause'} data-testid="ctl-play" onClick={() => { if (!gestureUsed.current) togglePlay(); }}><Icon name={paused ? 'play' : 'pause'} size="var(--s-8)" /></button>
-            <button type="button" aria-label="Next moment" data-testid="ctl-next" onClick={() => { if (!gestureUsed.current) goTo(idxRef.current + 1); }}><Icon name="skip-forward" size="var(--icon)" /></button>
+            <button type="button" aria-label="Next moment" data-testid="ctl-next" onClick={() => { if (!gestureUsed.current) { tapMove.current = true; goTo(idxRef.current + 1); } }}><Icon name="skip-forward" size="var(--icon)" /></button>
           </div>
         </div>
       
@@ -4831,8 +4869,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           seekable={form === 'video'}
           canPrev={idx > 0}
           onPlay={togglePause}
-          onPrev={() => goTo(idxRef.current - 1)}
-          onNext={() => goTo(idxRef.current + 1)}
+          onPrev={() => { tapMove.current = true; goTo(idxRef.current - 1); }}
+          onNext={() => { tapMove.current = true; goTo(idxRef.current + 1); }}
           onRate={cycleRate}
           onSeek={seekFrac}
           onCaptions={() => run('caption')}
@@ -4919,7 +4957,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         )}
       {desk?.queue &&
         createPortal(
-          <DeskQueue rows={upNext(queue.current, idx)} queued={queuedAfter(queue.current, idx)} nowLabel={form === 'text' ? 'reading' : 'playing'} todayText={todayLine(state.dayCount?.[today], true)} onGo={(i) => goTo(i)} />,
+          <DeskQueue rows={upNext(queue.current, idx)} queued={queuedAfter(queue.current, idx)} nowLabel={form === 'text' ? 'reading' : 'playing'} todayText={todayLine(state.dayCount?.[today], true)} onGo={(i) => { tapMove.current = true; goTo(i); }} />,
           desk.queue,
         )}
 
