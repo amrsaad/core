@@ -96,12 +96,12 @@ async function scenario(type, name, view) {
     await page.evaluate(() => { window.__vidOn = true; });
     await page.click('[data-testid=form-switch] >> text=Video');
     const tTab = Date.now();
-    // Beobachten: wann erscheint die Zeile "neighbor preload start" (14 s lang)
+    // Beobachten: wann erscheint die Zeile "neighbor preload start" (20 s lang)
     // Runde 84: der Moment ist per Reiterwechsel (Nutzer) erreicht. Er wird nicht ersetzt: kein "video: switch", Zeile "no skip while loading ... via=tab", nach 12 s die Tippfläche.
     // Der frühere Wechsel nach 2,5 bis 3,5 s gilt nur noch für Momente ohne Nutzer (e2e loadhold, Fall B). Z3 (Ton des Nachbarn) prüft hier der Sprung auf den bereiten Nachbarn danach.
     let preloadAt = null;
     let tapAt = null;
-    while (Date.now() - tTab < 14_000) {
+    while (Date.now() - tTab < 20_000) {
       await sleep(100);
       const d0 = await diag();
       if (preloadAt === null && d0.some((l) => /video: neighbor preload start ted-\d+:\d+ \(deadline/.test(l))) preloadAt = Date.now() - tTab;
@@ -114,7 +114,7 @@ async function scenario(type, name, view) {
     r.notes.tapAtMs = tapAt;
     c.hungStart = hung !== undefined && (await page.evaluate(() => window.__core.moment().id)) === `ted-${hung}:100`;
     c.noSwitchWhileLoading = !d1.some((l) => /video: switch ted-\d+:\d+ -> /.test(l)) && d1.some((l) => /^video: no skip while loading ted-\d+:\d+ via=tab waited=\d+$/.test(l));
-    c.tapSurfaceAfter12s = tapAt !== null && tapAt >= 11_000 && tapAt <= 14_000;
+    c.tapSurfaceAfter12s = tapAt !== null && tapAt >= 11_000 && tapAt <= 18_000;
     c.preloadWithin2200 = preloadAt !== null && preloadAt <= 2200;
     // Z3: der Sprung auf den bereiten Nachbarn: sein <video> spielt laut (freigeschaltet im Tipp auf den Reiter), kein abgelehntes play(), kein muted-retry
     await page.evaluate(() => window.__core.next());

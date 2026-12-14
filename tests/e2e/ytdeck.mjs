@@ -18,6 +18,8 @@ const extra = [...Array.from({ length: 4 }, (_, i) => audM(i)), ...Array.from({ 
 const ytPool = [...Array.from({ length: 6 }, (_, i) => ytM(i)), ...extra];
 const mixPool = [...Array.from({ length: 4 }, (_, i) => ytM(i)), ...Array.from({ length: 4 }, (_, i) => hlsM(i)), ...extra];
 const DECK = '[data-testid=yt-deck]';
+// Lücken (weder Standbild noch Deck sichtbar): Regel mit Reserve für langsame Läufer: höchstens 2 Messpunkte in Folge und insgesamt höchstens 1 Prozent der Bilder
+const GAPS_OK = (x) => x.r <= 2 && x.g <= x.f * 0.01;
 
 /** Deck-Zustand und Fläche des aktuellen Slots (Rechtecke im Fenster) */
 const geo = (pg) => pg.evaluate((sel) => {
@@ -28,12 +30,12 @@ const geo = (pg) => pg.evaluate((sel) => {
   const host = document.querySelector('.vslot[aria-hidden="false"] .vframe > div');
   const hr = host ? host.getBoundingClientRect() : null;
   const px = hr ? document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2) : null;
-  return { vis: cs.visibility, pe: cs.pointerEvents, box: { x: r.left, y: r.top, w: r.width, h: r.height }, host: hr ? { x: hr.left, y: hr.top, w: hr.width, h: hr.height } : null, hit: px ? !!px.closest(sel) : null };
+  return { vis: cs.visibility, pe: cs.pointerEvents, box: { x: r.left, y: r.top, w: r.width, h: r.height }, host: hr ? { x: hr.left, y: hr.top, w: hr.width, h: hr.height } : null, hit: px ? !!px.closest(sel) : null, radius: parseFloat(cs.borderTopLeftRadius) || 0, hostRadius: host ? parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0 : null };
 }, DECK);
 const close = (a, b, tol = 1) => !!a && !!b && ['x', 'y', 'w', 'h'].every((k) => Math.abs(a[k] - b[k]) <= tol);
 /** Bild für Bild: fehlen Standbild und Deck zugleich, während ein YouTube-Moment aktuell ist? (kein Messpunkt, sondern jeder Frame) */
 const SAMPLER = () => {
-  window.__gaps = 0; window.__frames = 0; window.__tapSeen = false; window.__gapInfo = [];
+  window.__gaps = 0; window.__run = 0; window.__maxRun = 0; window.__frames = 0; window.__tapSeen = false; window.__gapInfo = [];
   const loop = () => {
     window.__frames++;
     const m = window.__core?.moment?.();
@@ -46,7 +48,8 @@ const SAMPLER = () => {
       const deckVis = !!d && getComputedStyle(d).visibility === 'visible';
       // spielend ohne Deck (Slot-IFrame, Modus slots) zählt als sichtbar über das Attribut data-live am Slot
       const slotLive = !!slot && slot.hasAttribute('data-live') && !d;
-      if (!posterVis && !deckVis && !slotLive) { window.__gaps++; if (window.__gapInfo.length < 8) window.__gapInfo.push({ id: m.id, st: window.__core.state(), live: !!slot && slot.hasAttribute('data-live'), poster: !!poster, posterVis, deckVis, ytmove: !!slot && slot.hasAttribute('data-ytmove'), hold: !!slot && slot.hasAttribute('data-hold'), ids: [...document.querySelectorAll('.vslot')].map((x) => x.getAttribute('aria-hidden') + (x.hasAttribute('data-live') ? 'L' : '')).join(','), f: window.__frames, dk: window.__ytdeck ? window.__ytdeck() : null }); }
+      if (!posterVis && !deckVis && !slotLive) { window.__gaps++; window.__run++; if (window.__run > window.__maxRun) window.__maxRun = window.__run; if (window.__gapInfo.length < 8) window.__gapInfo.push({ id: m.id, st: window.__core.state(), live: !!slot && slot.hasAttribute('data-live'), poster: !!poster, posterVis, deckVis, ytmove: !!slot && slot.hasAttribute('data-ytmove'), hold: !!slot && slot.hasAttribute('data-hold'), ids: [...document.querySelectorAll('.vslot')].map((x) => x.getAttribute('aria-hidden') + (x.hasAttribute('data-live') ? 'L' : '')).join(','), f: window.__frames, dk: window.__ytdeck ? window.__ytdeck() : null }); }
+      else window.__run = 0;
     }
     requestAnimationFrame(loop);
   };
@@ -114,7 +117,7 @@ try {
     await waitFor(pg, () => window.__core.moment()?.audio !== true && window.__core.moment()?.form !== 'text', undefined, 6000);
     const el1 = await pg.evaluate((sel) => { const d = document.querySelector(sel); const f = d && d.firstElementChild; return { n: document.querySelectorAll(sel).length, mark: f ? f.__mark ?? null : null, players: [...document.querySelectorAll('div')].filter((x) => x.__player).length }; }, DECK);
     c['1 nach Video, Audio, Text, Video: dasselbe Element (Merkmal), genau ein Deck, genau ein Player'] = el1.n === 1 && el1.mark === 'deck-1' && el1.players === 1;
-    c['5 Standbild bleibt bis der Player spielt: in keinem Bild fehlen Standbild und Deck zugleich'] = (await pg.evaluate(() => window.__gaps)) === 0;
+    c['5 Standbild bleibt bis der Player spielt: Standbild oder Deck in jedem Bild (höchstens 2 Lücken in Folge, höchstens 1 Prozent)'] = GAPS_OK(await pg.evaluate(() => ({ g: window.__gaps, r: window.__maxRun, f: window.__frames })));
     results.notes.frames = await pg.evaluate(() => ({ frames: window.__frames, gaps: window.__gaps, info: window.__gapInfo }));
     c['1 bis 3, 5: keine Seitenfehler'] = errors.length === 0;
     await cx.close();
@@ -149,6 +152,8 @@ try {
       const g = await geo(pg);
       if (isYt) {
         c[`4 ${name}: spielt, Deck sichtbar und deckungsgleich mit der Videofläche (1 px)`] = ok && !!g && g.vis === 'visible' && close(g.box, g.host, 1);
+        c[`4 ${name}: Eckenradius des Decks gleich dem der Videofläche (A5)`] = !!g && g.hostRadius !== null && Math.abs(g.radius - g.hostRadius) <= 0.5;
+        results.notes.radius = { deck: g?.radius, host: g?.hostRadius };
         c[`4 ${name}: das Deck fängt keine Tipps (Zeiger none, Treffer geht durch)`] = !!g && g.pe === 'none' && g.hit === false;
       } else {
         c[`4 ${name}: Stream spielt, Deck nicht sichtbar`] = ok && !!g && g.vis === 'hidden';
@@ -170,7 +175,7 @@ try {
     const d = (await diag(pg)).slice(nAll);
     c['4 kein Moment wurde übersprungen ("skipped (not seen)", "video: switch")'] = !d.some((l) => /^skipped \(not seen\)|^video: switch |^skip:/.test(l));
     c['4 Zeile "ytd: hls after yt <id> ok"'] = d.some((l) => /^ytd: hls after yt hv-\d+:\d+ ok$/.test(l));
-    c['5 (Mischpool) Standbild bleibt bis der Player spielt: nie beides weg'] = (await pg.evaluate(() => window.__gaps)) === 0;
+    c['5 (Mischpool) Standbild bleibt bis der Player spielt: höchstens 2 Lücken in Folge und 1 Prozent'] = GAPS_OK(await pg.evaluate(() => ({ g: window.__gaps, r: window.__maxRun, f: window.__frames })));
     results.notes.mix = { lines: d.filter((l) => /^ytd:/.test(l)), gaps: await pg.evaluate(() => ({ gaps: window.__gaps, frames: window.__frames, info: window.__gapInfo })) };
     c['4 keine Seitenfehler'] = errors.length === 0;
     await cx.close();

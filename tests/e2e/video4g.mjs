@@ -453,7 +453,7 @@ const runSlow3GNoSkip = async (browser, ios) => {
   if (target) {
     const idx0 = await page.evaluate(() => window.__core.idx());
     // Runde 84: gemessen wird zwischen Standbild (6 s) und Tippfläche (12 s), also nach 10 s statt 20 s. Danach (iPhone) die Tippfläche nach 12 s, weiter kein Skip.
-    await page.waitForTimeout(10000);
+    await page.waitForTimeout(8500);
     const st = await page.evaluate((id) => {
       const cur = document.querySelector('.vslot[aria-hidden=false]');
       const poster = cur?.querySelector('.vposter');
