@@ -1,6 +1,6 @@
 // E2E Runde 65: Start im Video-Reiter, drei Prüfungen auf sichtbaren und hörbaren Zustand (nur nachgebaute Quellen, kein echtes Netz).
 // Pool: HLS-Momente (Form video). Der erste aktive Moment (Hänger folgt dem tatsächlich ersten, nicht einer festen Nummer) liefert nie ein Bild, die anderen sind nach 1,5 s bereit (nachgebauter Nachbar mit Ladezeit).
-// Z2 (Vorladen und Wechsel): der erste Nachbar lädt nach 1 s statt nach 3 s, der Wechsel ohne erstes Bild kommt nach 2,5 bis 3,5 s statt nach über 4,5 s.
+// Z2 (Vorladen und Wechsel): der erste Nachbar lädt nach 1 s statt nach 3 s. Runde 84: der per Reiter erreichte Moment ohne erstes Bild wird nicht ersetzt, nach 12 s steht die Tippfläche.
 // Z3 (Ton nach dem automatischen Wechsel): das <video> des Nachbarn spielt laut. Der Nachbau lehnt play() mit Ton auf einem Element ab, das nie in einer Geste gespielt hat
 //    (iOS-Regel, die Geste gilt wie in WebKit für Zeitgeber unter 1 s nach dem Ereignis). Ohne Freischalten in der Geste: "refused NotAllowedError", "muted-retry", Element stumm.
 //    Mit: Zeile "video: unlock N elements ok=N", kein muted-retry, Element nicht stumm.
@@ -96,31 +96,31 @@ async function scenario(type, name, view) {
     await page.evaluate(() => { window.__vidOn = true; });
     await page.click('[data-testid=form-switch] >> text=Video');
     const tTab = Date.now();
-    // Beobachten: wann erscheint die Zeile "neighbor preload start" und der Wechsel (höchstens 25 s)
+    // Beobachten: wann erscheint die Zeile "neighbor preload start" (14 s lang)
+    // Runde 84: der Moment ist per Reiterwechsel (Nutzer) erreicht. Er wird nicht ersetzt: kein "video: switch", Zeile "no skip while loading ... via=tab", nach 12 s die Tippfläche.
+    // Der frühere Wechsel nach 2,5 bis 3,5 s gilt nur noch für Momente ohne Nutzer (e2e loadhold, Fall B). Z3 (Ton des Nachbarn) prüft hier der Sprung auf den bereiten Nachbarn danach.
     let preloadAt = null;
-    let sw = null;
-    let ok = false;
-    while (Date.now() - tTab < 25_000) {
+    let tapAt = null;
+    while (Date.now() - tTab < 14_000) {
       await sleep(100);
-      const d = await diag();
-      if (preloadAt === null && d.some((l) => /video: neighbor preload start ted-\d+:\d+ \(deadline/.test(l))) preloadAt = Date.now() - tTab;
-      sw = d.find((l) => /video: switch ted-\d+:\d+ -> /.test(l)) ?? null;
-      if (sw && d.some((l) => /video: switch ok /.test(l))) { ok = true; break; }
+      const d0 = await diag();
+      if (preloadAt === null && d0.some((l) => /video: neighbor preload start ted-\d+:\d+ \(deadline/.test(l))) preloadAt = Date.now() - tTab;
+      if (tapAt === null && d0.some((l) => /video: waiting for tap ted-\d+:\d+ \(slow start\)/.test(l))) tapAt = Date.now() - tTab;
     }
-    await sleep(800);
-    const d = await diag();
-    r.notes.diag = d.filter((l) => /video: (switch|no ready|neighbor|unlock)|hls play|hls load|ui: ambient|first-frame/.test(l)).slice(-40);
-    r.notes.preloadStartMs = preloadAt;
-    const ms = Number(/after (\d+) ms/.exec(sw ?? '')?.[1] ?? 0);
-    r.notes.switchMs = ms;
-    // Z2: Vorladen nach 1 s, Wechsel nach 2,5 bis 3,5 s statt über 4,5 s
+    const d1 = await diag();
     const hung = await page.evaluate(() => window.__hangN);
     r.notes.hungN = hung;
-    c.hungStart = hung !== undefined && new RegExp(`video: switch ted-${hung}:100 -> `).test(sw ?? '');
-    c.switched = ok;
+    r.notes.preloadStartMs = preloadAt;
+    r.notes.tapAtMs = tapAt;
+    c.hungStart = hung !== undefined && (await page.evaluate(() => window.__core.moment().id)) === `ted-${hung}:100`;
+    c.noSwitchWhileLoading = !d1.some((l) => /video: switch ted-\d+:\d+ -> /.test(l)) && d1.some((l) => /^video: no skip while loading ted-\d+:\d+ via=tab waited=\d+$/.test(l));
+    c.tapSurfaceAfter12s = tapAt !== null && tapAt >= 11_000 && tapAt <= 14_000;
     c.preloadWithin2200 = preloadAt !== null && preloadAt <= 2200;
-    c.switchBetween2500and3500 = ms >= 2500 && ms <= 3500;
-    // Z3: nach dem Wechsel spielt das Element des Nachbarn laut, kein abgelehntes play(), kein muted-retry
+    // Z3: der Sprung auf den bereiten Nachbarn: sein <video> spielt laut (freigeschaltet im Tipp auf den Reiter), kein abgelehntes play(), kein muted-retry
+    await page.evaluate(() => window.__core.next());
+    await sleep(2500);
+    const d = await diag();
+    r.notes.diag = d.filter((l) => /video: (switch|no ready|neighbor|unlock|no skip|waiting)|hls play|hls load|ui: ambient|first-frame/.test(l)).slice(-40);
     const snd = await page.evaluate(() => ({ playing: [...document.querySelectorAll('video')].filter((v) => v.paused === false).map((v) => ({ muted: v.muted })), refused: window.__refused ?? [] }));
     r.notes.sound = snd;
     c.neighborPlaysLoud = snd.playing.length === 1 && snd.playing[0].muted === false;

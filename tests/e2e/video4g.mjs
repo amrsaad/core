@@ -386,14 +386,16 @@ const runSlow3G = async (browser) => {
   }
   if (target) {
     // Brief 12: die Überwachung greift erst nach 25 s ohne ein Byte (hier kein __trickle, der Anteil bleibt 0), vorher kein Skip
+    // Runde 84: ein vom Nutzer angesteuerter Moment ohne erstes Bild wird nie übersprungen. Nach 12 s steht die Tippfläche (Zeile "waiting for tap ... (slow start)"),
+    // solange sie steht, gibt es keinen Watchdog-Skip (so war es schon bei jeder Tippfläche). Die früheren Prüfungen "Watchdog nach 25 s, gave up, skipped (not seen)" gelten
+    // nur noch für Momente ohne Nutzer (automatischer Wechsel) und sind hier durch die Prüfung ersetzt, dass auch nach 60 s nichts übersprungen wird.
     const tw = Date.now();
     await page.waitForTimeout(20000);
     c.slow3gNoSkipIn20s = (await page.evaluate(() => window.__core.moment().id)) === target.id && !(await page.evaluate((id) => window.__core.diag().some((x) => x === `watchdog ${id}`), target.id));
-    c.slow3gWatchdogFired = await waitFor(page, (id) => window.__core.diag().some((x) => x === `watchdog ${id}`), target.id, 60000);
+    c.slow3gTapSurfaceAfter12s = await waitFor(page, (id) => window.__core.diag().some((x) => x === `video: waiting for tap ${id} (slow start)`), target.id, 10000);
+    await page.waitForTimeout(40000);
     r.numbers.watchdogAfterMs = Date.now() - tw;
-    c.slow3gWatchdogAfter25s = c.slow3gWatchdogFired && r.numbers.watchdogAfterMs >= 24000;
-    c.slow3gGaveUpNoBytes = await page.evaluate((id) => window.__core.diag().some((x) => x.startsWith(`video: gave up ${id} after `) && / s, no bytes$/.test(x)), target.id);
-    c.slow3gSkippedNotSeenLine = await page.evaluate((id) => window.__core.diag().some((x) => x === `skipped (not seen) ${id}`), target.id);
+    c.slow3gNoWatchdogAfter60s = (await page.evaluate(() => window.__core.moment().id)) === target.id && !(await page.evaluate((id) => window.__core.diag().some((x) => x === `watchdog ${id}` || x === `skipped (not seen) ${id}` || x.startsWith(`video: gave up ${id}`)), target.id));
     c.slow3gWatchdogNotSeen = !(await page.evaluate((id) => window.__core.seen(id), target.id));
     c.slow3gStillNoEndPage = !(await endPage());
   } else {
@@ -450,7 +452,8 @@ const runSlow3GNoSkip = async (browser, ios) => {
   c.hungTargetFound = !!target;
   if (target) {
     const idx0 = await page.evaluate(() => window.__core.idx());
-    await page.waitForTimeout(20000);
+    // Runde 84: gemessen wird zwischen Standbild (6 s) und Tippfläche (12 s), also nach 10 s statt 20 s. Danach (iPhone) die Tippfläche nach 12 s, weiter kein Skip.
+    await page.waitForTimeout(10000);
     const st = await page.evaluate((id) => {
       const cur = document.querySelector('.vslot[aria-hidden=false]');
       const poster = cur?.querySelector('.vposter');
@@ -478,6 +481,10 @@ const runSlow3GNoSkip = async (browser, ios) => {
     if (ios) {
       // iPhone: der YouTube-Nachbar ist nur vorbereitet (cue), kein erstes Bild, also ehrlich "Loading" und kein "Next is ready"
       c.iosLoadingOnly = st.status?.text === 'Loading' && !st.nextReady;
+      // Runde 84: nach 12 s ohne erstes Bild steht die Tippfläche, kein Skip auch nach 25 s ohne Byte
+      c.tapSurfaceAfter12s = await waitFor(page, (id) => window.__core.diag().some((x) => x === `video: waiting for tap ${id} (slow start)`), target.id, 8000);
+      await page.waitForTimeout(18000);
+      c.noSkipAfter30s = await page.evaluate((id) => window.__core.moment().id === id && !window.__core.diag().some((x) => x === `watchdog ${id}` || x === `skipped (not seen) ${id}`), target.id);
     } else {
       c.nextReadyOffered = st.nextReady && st.status?.text === 'Next is ready' && st.status?.testid === 'next-ready';
       // Tipp auf den hängenden Moment geht zum bereiten nächsten, kein automatischer Wechsel vorher
