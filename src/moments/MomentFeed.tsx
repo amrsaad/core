@@ -11,6 +11,7 @@ import type { AppState } from '../lib/state';
 import { AUDIO_ONLY, audioDeck, createPlayer, deckClipOf, HLS, isIOS, LOCAL, lazyYT, loadYT, offlineYT, setDeckForm, STATE, type UnlockResult, type YTPlayer } from '../video/ytApi';
 import { POOL, POOL_WINDOW, RESCUE_FAST, RESCUE_FAST_MS, RESCUE_RETRY_MAX, STALL_SWITCH_MS, type DeckClip } from '../video/audioDeck';
 import { canWarm, coverMs, onNonCurrentPlaying, roleOf, swipePlan, videoStats, WARM_MS, type SlotView, type WarmCtx, type WarmState } from '../video/warmup';
+import { deckOn, ytDeck, type Binder as DeckBinder } from '../video/ytDeck';
 import { activate as activateVideo, ctxLine as videoCtxLine, entryVia as entryViaNow, markEntry, needsTap as videoNeedsTap, noteGesture as noteVideoGesture } from './videoActivation';
 import { activationAgeMs, clearFirstGesturePointer, firstGesturePointer, gestureSeen, isFlat, onGesture, tabAfterSwipe, tabSwipe, type Gesture } from './gesture';
 import { hintVisible, SOUND_NONE } from './soundHint';
@@ -455,6 +456,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const tapMove = useRef(false);
   /** Runde 84: Momente, für die "no skip while loading" schon geschrieben wurde (höchstens einmal je Moment) */
   const holdNoted = useRef(new Set<string>());
+  /** Runde 84: was das YouTube-Deck vom Feed wissen muss (Slot des Stellvertreters, Fläche, Sichtbarkeit). Wird mit jedem Render neu gesetzt, das Deck liest es beim Aufruf. */
+  const deckBinderRef = useRef<DeckBinder | null>(null);
   const upRef = useRef<(e: React.PointerEvent) => void>(() => {});
   const meter = useRef({ on: false, raf: 0, last: 0, deltas: [] as number[], tail: 0 });
   /** Während Ziehen und Auslaufen keine React-Arbeit: keine Neuzeichnung, kein Speichern, kein Polling */
@@ -764,9 +767,42 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
   const slotFor = (j: number) => slots.current[single ? 0 : ((j % 3) + 3) % 3];
   const current = () => slotFor(idxRef.current);
+  /**
+   * Runde 84: Brücke zum YouTube-Deck. Alles liest Refs und das DOM beim Aufruf, darum bleibt es über Renderläufe gültig. Der Slot des Stellvertreters wird über sein Element gefunden.
+   * Das Deck liegt nur über der Videofläche, wenn der Slot der aktuelle Moment ist, der Player spielt (data-live) und nichts darüber liegt (Standbild bei Pause, Tippfläche, Abrufkarte, Für dich).
+   */
+  deckBinderRef.current = {
+    isActive: (el) => {
+      const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
+      return !!sl && sl.index === idxRef.current && activeRef.current && form === 'video' && !textRef.current;
+    },
+    rank: (el) => {
+      const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
+      return sl ? sl.index - idxRef.current : -99;
+    },
+    rect: (el) => {
+      const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
+      const r = sl?.host?.getBoundingClientRect();
+      return r && r.width > 0 && r.height > 0 ? { x: r.left, y: r.top, w: r.width, h: r.height } : null;
+    },
+    showable: (el) => {
+      const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
+      const e = sl?.el;
+      if (!e || !e.hasAttribute('data-live') || e.hasAttribute('data-hold') || e.hasAttribute('data-paused') || e.hasAttribute('data-tap') || e.getAttribute('aria-hidden') === 'true') return false;
+      return !forYouRef.current && !recallRef.current && document.visibilityState === 'visible';
+    },
+    via: () => reachVia.current,
+    refused: (el, why) => {
+      const sl = slots.current.find((x) => x.host && el instanceof Node && x.host.contains(el));
+      if (!sl || sl.index !== idxRef.current) return;
+      diag.current.push(`ytd: refused ${sl.mid} (${why}), tap needed`);
+      waitTapMid.current = sl.mid;
+      showTapMoment(sl.mid, `video: waiting for tap ${sl.mid} (deck refused)`);
+    },
+  };
   const applySound = (p: YTPlayer) => (soundOn.current ? p.unMute() : p.mute());
   /** Brief 23: YouTube-Moment auf iOS (nur cue, Start im Wisch-Handler) */
-  const iosYt = (m: Moment | undefined): boolean => IOS && !!m && m.form !== 'text' && !m.audio && !ytStub.current && streamKind(m) === 'youtube';
+  const iosYt = (m: Moment | undefined): boolean => (IOS || deckOn()) && !!m && m.form !== 'text' && !m.audio && !ytStub.current && streamKind(m) === 'youtube';
   const unlockLast = useRef('');
   /**
    * Runde 65: in der Geste alle Video-Elemente der Nachbar-Slots freischalten (stumm mit der Stille anspielen), wie es das Audio-Deck mit seinen Elementen tut. Ohne das lehnt iOS das
@@ -833,6 +869,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    */
   const playInGesture = (next: number) => {
     if (!IOS || single || textRef.current || forYouRef.current || recallRef.current) return;
+    // Runde 84: im Deck-Modus gibt es keinen eigenen IFrame je Slot. Der Start des nächsten Moments kommt mit goTo (Deck freigegeben) oder dem Tipp, nicht im Loslassen eines Wischs.
+    if (deckOn()) return;
     // Runde 81: solange der Video-Reiter auf den ersten Tipp wartet, startet kein Wisch einen Moment (iOS müsste es ablehnen)
     if (form === 'video' && videoNeedsTap()) return;
     const m = queue.current[next];
@@ -915,11 +953,26 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Runde 81: Moment, für den der Video-Reiter auf den ersten Tipp wartet (kein Startversuch, keine Uhr "kein erstes Bild", kein Wechsel). Leer: keiner. */
   const waitTapMid = useRef('');
   /** Runde 81: soll der aktuelle Moment j im Video-Reiter auf den Tipp warten? (iOS, Wisch in den Reiter, seitdem keine Aktivierung) */
-  const holdForTap = (j: number): boolean => IOS && form === 'video' && j === idxRef.current && videoNeedsTap();
+  const holdForTap = (j: number): boolean => {
+    if (!(IOS && form === 'video' && j === idxRef.current && videoNeedsTap())) return false;
+    // Runde 84: ein freigegebenes Deck startet YouTube-Momente nach einem Wisch in den Reiter ohne Tipp (HLS-Momente warten weiter wie in Runde 81)
+    const jm = queue.current[j];
+    return !(deckOn() && ytDeck().unlocked && !!jm && streamKind(jm) === 'youtube');
+  };
+  /** Runde 84: der vorige Moment war ein YouTube-Moment (für die Zeile "ytd: hls after yt") */
+  const prevWasYt = useRef(false);
   /** line: Diag-Zeile dazu (null: der Aufrufer hat sie schon geschrieben) */
   const showTapMoment = (mid: string, line: string | null) => {
     if (!mid || tapRef.current === mid) return;
     tapRef.current = mid;
+    // Runde 84: Deck-Modus, Tippfläche für den aktuellen Moment: Zählung "taps_needed" und, bei HLS direkt nach YouTube, die Zeile "hls after yt refused"
+    if (deckOn()) {
+      const tm = queue.current[idxRef.current];
+      if (tm && tm.id === mid) {
+        if (streamKind(tm) === 'youtube') ytDeck().noteTapNeeded();
+        else if (prevWasYt.current) ytDeck().noteHls(tm.id, false);
+      }
+    }
     setTapPlay(mid);
     setLoading(false);
     setDeckWait(false);
@@ -1888,6 +1941,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         }
       }
       if (prevM && endedAt.current !== prev) log(prevM, readOk ? { read: true } : {});
+      prevWasYt.current = !!prevM && prevM.form !== 'text' && !prevM.audio && streamKind(prevM) === 'youtube';
       current().player?.pauseVideo();
       idxRef.current = next;
       if (msOnRef.current) setMeta(queue.current[next]);
@@ -2325,6 +2379,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
                 // Spielzeit des aktuellen Moments (Entscheidung 45)
                 const pm = queue.current[slot.index];
                 if (pm && slot.index === idxRef.current && !textRef.current) played.current.set(pm.id, st === STATE.PLAYING);
+                // Runde 84: Deck-Modus, ein HLS-Moment direkt nach einem YouTube-Moment spielt (ein Tipp oder eine Geste hat beide Wege freigegeben)
+                if (st === STATE.PLAYING && pm && slot.index === idxRef.current && prevWasYt.current && deckOn() && pm.form !== 'text' && streamKind(pm) !== 'youtube') {
+                  prevWasYt.current = false;
+                  ytDeck().noteHls(pm.id, true);
+                }
                 // Vorschaubild bleibt bis zum ersten Bild: ohne Umweg über React, damit kein Frame der YouTube-Oberfläche durchrutscht
                 slot.el?.toggleAttribute('data-live', st === STATE.PLAYING);
                 // Issue 22: Bereitschaft des Zielmoments (erster Zustand nach dem Wisch), Gate der Vorlade-Player, Abdeckfläche, Puffer-Stopps
@@ -2558,14 +2617,22 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       // Ohne erreichbare YouTube-API (offline, blockiert) laufen Streams, Podcasts und Text trotzdem. Es gibt keine Fehlerseite mehr.
       // Runde 46 (AUDIO_NO_YT): im Audio-Reiter mit reiner mp3- und Stream-Warteschlange wird die API nicht geladen und kein IFrame angelegt
       const noYt = audioNoYt(form, queue.current);
-      const ready: ReturnType<typeof loadYT> = noYt ? new Promise(() => {}) : loadYT();
+      // Runde 84 (Schalter ?yt=deck): kein Warten auf die API im Feed, das Deck legt IFrame und API schon beim Start der App an. Die Slots bekommen Stellvertreter.
+      const useDeck = deckOn() && !noYt;
+      const ready: ReturnType<typeof loadYT> = noYt || useDeck ? new Promise(() => {}) : loadYT();
       const apiT0 = performance.now();
       let YT: Awaited<ReturnType<typeof loadYT>> | null = null;
       const cm0 = queue.current[idxRef.current];
       // Runde 42 (START_NO_YT_WAIT): nur ein aktiver YouTube-Moment wartet auf die API, und das höchstens YT_START_WAIT_MS (fest, ohne navigator.connection). Audio, HLS und Text starten sofort,
       // die Slots bekommen ihren IFrame später (lazyYT). Die API lädt weiter im Hintergrund.
       const waitYt = needsYtBeforeStart(cm0, form);
-      if (noYt) {
+      if (useDeck) {
+        const dk = ytDeck();
+        YT = dk.namespace();
+        dk.bind(deckBinderRef.current);
+        void dk.ensure();
+        diag.current.push(`video: youtube deck (${cm0 ? cm0.id : 'no moment'}, no api wait)`);
+      } else if (noYt) {
         YT = lazyYT(false);
         diag.current.push(`video: audio tab without youtube (${cm0 ? cm0.id : 'no moment'}, no api, no iframe)`);
       } else if (START_NO_YT_WAIT) {
@@ -2634,6 +2701,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         window.clearTimeout(s.startTimer);
         Object.assign(s, { player: null, lateMount: null, ready: false, index: -1, st: STATE.UNSTARTED, mid: '', loadStart: -1, broken: false, tries: 0, pos: 0, warm: 'idle', warmTimer: 0, warmAt: 0, visited: false, coverMs: 0, coverEnd: 0, coverTimer: 0, stalls: 0, playedAt: 0, ownPause: false, sentPlayAt: 0, gestureAt: 0, gestureLogged: false, selfPauses: 0, resumeAt: 0, resumeTimer: 0, bytesSeen: 0, bytesAt: 0, cueAt: 0, preloadLogged: false, stillLogged: false, startTimer: 0, startRetried: false, recoveries: 0, recoveredAt: 0 });
         if (s.cover) s.cover.style.visibility = 'hidden';
+      }
+      // Runde 84: Deck-Modus: das Deck pausiert und versteckt sich, der IFrame bleibt. Zusammenfassung in die Diagnose.
+      if (deckOn()) {
+        const dk = ytDeck();
+        dk.leave();
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -3477,6 +3549,12 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    */
   const startFromTap = () => {
     const au = form === 'audio';
+    // Runde 84: Deck-Modus: der Tipp auf die Tippfläche startet das Deck in der Geste und misst die Freigabe
+    if (!au && deckOn()) {
+      const tm = queue.current[idxRef.current];
+      reachVia.current = 'tap';
+      if (tm && streamKind(tm) === 'youtube') ytDeck().markTap(tm.id);
+    }
     // Runde 8: der Kopf ist beim Tipp noch nicht da, ein anderer Moment liegt bereit im Vorrat: der bereite startet, im Tipp (Geste), der Kopf bleibt direkt dahinter
     if (au) readyFirst(idxRef.current, 'start');
     const sl = current();

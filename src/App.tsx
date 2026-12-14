@@ -1,4 +1,5 @@
 import { registerHls } from './video/ytApi';
+import { deckOn, ytDeck } from './video/ytDeck';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { now as clockNow } from './lib/clock';
 import { useAppState } from './lib/useAppState';
@@ -126,6 +127,18 @@ export default function App() {
     const t = window.setTimeout(() => auditCovers(`${tab}/${formKey}`), 500);
     return () => window.clearTimeout(t);
   }, [tab, formKey]);
+
+  // Runde 84 (Schalter ?yt=deck): das YouTube-Deck legt Container, IFrame und API schon beim Start der App an (auch im Audio- und Text-Reiter), damit der erste Start nicht auf den Aufbau wartet.
+  // Im Modus slots geschieht hier nichts. Geht die App in den Hintergrund, kommt die Zusammenfassung der YouTube-Starts in die Diagnose.
+  useEffect(() => {
+    if (!deckOn()) return;
+    void ytDeck().ensure();
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') ytDeck().background();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, []);
 
   // Übersicht der Tasten genau einmal, beim ersten Start im Desktop-Modus (nicht über Entsperren oder Wochenrückblick)
   const helpDue = !!state && vault.status === 'open' && review === false && desk && deskHelpDue(state.deskHelpSeen);

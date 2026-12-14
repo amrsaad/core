@@ -23,6 +23,7 @@ import { backgroundLine } from '../moments/background';
 import { contextState, levelBroken, levelOn, setLevelOn } from '../moments/audioGraph';
 import { loudLog } from '../moments/loudness';
 import { CHANNEL } from '../lib/ns';
+import { deckOn, setYtMode } from '../video/ytDeck';
 
 const AREAS: Area[] = ['brain', 'body', 'beat'];
 
@@ -188,6 +189,7 @@ export function Settings({ state, update, replace, moments, skipped = 0, sync }:
         <section className={row} data-testid="advanced">
           <div className="grp-metric"><span className="lead">Time in Core</span><CoreTime feedTime={state.feedTime} /></div>
           <PreloadLine />
+          <YtDeckToggle />
           <Latency samples={state.playLatency} />
           <TapReaction samples={state.tapMs} />
           <SwipeFrames samples={state.swipeFrames} />
@@ -364,6 +366,30 @@ function Loudness() {
         <input type="checkbox" data-testid="level-toggle" checked={on} onChange={(e) => { setLevelOn(e.target.checked); setOn(e.target.checked); setMsg('Applies from the next moment, reload the app to fully apply'); }} />
       </label>
       {lines.length === 0 ? <span>no moments played yet</span> : lines.map((l) => <span key={l} data-testid="loud-line">{l}</span>)}
+      {msg && <span>{msg}</span>}
+    </div>
+  );
+}
+
+/**
+ * Runde 84: Schalter für das dauerhafte YouTube-Fenster (Test). Im Standalone-Modus des iPhones gibt es keine Adresszeile, darum hier statt ?yt=deck.
+ * Der Modus gilt je Sitzung, nach dem Umschalten lädt die App neu. Standard: aus.
+ */
+function YtDeckToggle() {
+  const on = deckOn();
+  const [msg, setMsg] = useState('');
+  const set = (v: boolean) => {
+    setYtMode(v ? 'deck' : 'slots');
+    setMsg('Reloading...');
+    window.setTimeout(() => window.location.reload(), 400);
+  };
+  return (
+    <div className="grp-metric" data-testid="yt-deck-setting">
+      <span className="lead">YouTube player: persistent (test)</span>
+      <span className="grp-row">
+        <button type="button" className="grp-btn" data-testid="yt-deck-on" aria-pressed={on} disabled={on} onClick={() => set(true)}>On</button>
+        <button type="button" className="grp-btn" data-testid="yt-deck-off" aria-pressed={!on} disabled={!on} onClick={() => set(false)}>Off</button>
+      </span>
       {msg && <span>{msg}</span>}
     </div>
   );
