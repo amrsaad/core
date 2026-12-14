@@ -96,7 +96,8 @@ describe('Runde 83 Teil B: Untertitelfeld im Video-Reiter', () => {
     expect(css).toContain(".pvc-row[data-role='prev'] { display: none; }");
   });
   it('Meta-Zeile: Bereich und Quelle links, Tempo-Taste ganz rechts hinter der Quelle-Taste', () => {
-    expect(css).toContain('.pv-meta > .ph-tap { flex: 1 1 0; min-width: 0; }');
+    // Die Tippfläche der Info bleibt so breit wie ihr Text (ein Tipp rechts daneben öffnet kein Untertitel-Blatt), die Gruppe rechts rückt über margin-right auto nach aussen
+    expect(css).toContain('.pv-meta > .ph-tap { flex: 0 1 auto; min-width: 0; margin-right: auto; }');
     const src = content.indexOf('className="ph-src"', content.indexOf('export function PhoneVideo'));
     const rate = content.indexOf('className="pv-rate"');
     expect(src).toBeGreaterThan(0);

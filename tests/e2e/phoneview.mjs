@@ -754,6 +754,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const b = await pg.evaluate(R83B);
         r.notes[`${T} Tempo`] = { rate: b.rate, kick: b.kick, meta: b.meta, W: b.W, text: b.rateText };
         c[`${T}: Tempo-Taste "2x" liegt am rechten Rand der Meta-Zeile (rechter Rand höchstens 24 px vom rechten Inhaltsrand)`] = !!b.rate && b.rateText === '2x' && b.rate.r <= b.W + 0.5 && b.rate.r >= b.W - 24 - 24;
+        {
+          // Die Tippfläche der Info (öffnet das Untertitel-Blatt) reicht nicht über ihren Text hinaus: ein Tipp in die Mitte der Meta-Zeile rechts vom Text trifft sie nicht
+          const it = await pg.evaluate(() => { const t = document.querySelector('.ph-video:not(.ph-ghost *) .pv-meta > .ph-tap'); const k = t?.querySelector('.pa-kicker') ?? t; if (!t || !k) return null; const rg = document.createRange(); rg.selectNodeContents(k); const tr = rg.getBoundingClientRect(); const r = t.getBoundingClientRect(); const mid = r.top + r.height / 2; const probe = document.elementFromPoint(Math.min(tr.right + 40, window.innerWidth - 110), mid); return { tapR: r.right, textR: tr.right, hit: !!probe?.closest('.ph-tap') }; });
+          c[`${T}: Tippfläche der Info endet am Text (höchstens 12 px dahinter), ein Tipp 40 px rechts vom Text trifft sie nicht`] = !!it && it.tapR <= it.textR + 12 && !it.hit;
+        }
         c[`${T}: Tempo-Taste steht rechts von Bereich und Quelle, in der Meta-Zeile`] = !!b.rate && !!b.kick && b.rate.l >= b.kick.l && b.rate.t >= b.meta.t - 12 && b.rate.b <= b.meta.b + 12;
         await pg.screenshot({ path: `${out}/${name}-r83-video-tempo-${size.name}.png` });
         // Runde 83 (Nachbesserung): Symbol und "2x" bilden rechts eine Gruppe (Lücke höchstens 24 px), das äußere Zeichen schließt bündig mit dem rechten Rand des Titels ab, mit und ohne Tempo-Taste

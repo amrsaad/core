@@ -157,7 +157,7 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .pv-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 .pv-meta .ph-src { margin: -10px -12px -10px 0; color: var(--w-soft); }
 /* Runde 83: Bereich und Quelle links (nehmen den Rest), Quelle-Taste und Tempo ganz rechts am Rand. Mit Tempo-Anzeige rückt die Quelle-Taste davor, beide überlappen sich nicht. */
-.pv-meta > .ph-tap { flex: 1 1 0; min-width: 0; }
+.pv-meta > .ph-tap { flex: 0 1 auto; min-width: 0; margin-right: auto; }  /* Tippfläche der Info nur so breit wie ihr Text (wie vor Runde 83), die Gruppe rechts rückt über den freien Rand nach aussen */
 .pv-meta .ph-src:has(+ .pv-rate) { margin-right: -8px; }  /* Runde 83: mit Tempo-Taste feste Gruppe rechts, die Tippflächen stoßen aneinander (Lücke des Flex-Abstands ausgeglichen), das Symbol steht direkt links von "2x" */
 .pv-meta .pa-kicker { line-height: 16px; }
 /* Tempo-Anzeige nach langem Druck: 44 pt Fläche, nimmt selbst keine Zeiger an (Wische gehen durch), ein Tipp darauf schaltet das Tempo weiter (onUp im Feed); bei 1x steht nichts da */
