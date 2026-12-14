@@ -663,7 +663,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           if (!m) {
             // Runde 47: einmalige Zeile je Lage, wenn die Mischung nichts mehr liefert (kein freier Moment oder nur Folgen aus dem Verlauf der letzten 10)
             const nf = freeCount(pool, s.momentSeen, s.mutedChannels, cursor.current!.used);
-            // Runde 85: kein Zurücksetzen beim nächsten Fund. Ein Neuplanen (Netz schlecht) gibt die Momente kurz frei und wählt dieselben wieder, die Lage bleibt dieselbe.
+            // Runde 85: kein Zurücksetzen beim nächsten Fund. Ein Neuplanen (Netz schlecht) gibt den Rest der Schlange kurz frei und wählt dieselben Momente wieder, die Lage bleibt dieselbe.
             const nl = mixNullDecision(mixNullKey.current, pool.length, nf, queue.current.length);
             if (nl.log) {
               mixNullKey.current = nl.key;
