@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanText, cutText, fitCut, isTruncated, MAX_EMPTY, PHONE_TEXT_STEPS, phoneFitLine, pickCutStep, pickPhoneStep, pickStep, sentenceEnds, TEXT_STEPS, versePieces } from '../src/moments/textfit';
+import { cleanText, cutText, fitCut, isTruncated, MAX_EMPTY, PHONE_TEXT_STEPS, phoneFitLine, textParagraphs, pickCutStep, pickPhoneStep, pickStep, sentenceEnds, TEXT_STEPS, versePieces } from '../src/moments/textfit';
 
 // Brief 18 (Issues 41 und 43): Regeln für Text auf einem Bildschirm und arabische Passagen in Klammern, ohne DOM.
 describe('textfit: Leerzeichen nach Doppelpunkt im arabischen Text (Runde 53)', () => {
@@ -148,5 +148,18 @@ describe('textfit: pickPhoneStep (Handy)', () => {
     expect(PHONE_TEXT_STEPS).toBe(2); // Runde 80: feste Größe plus eine Ausweichstufe
     expect(phoneFitLine('abc:1', 3, false)).toBe('text: fit abc:1 step=3 scroll=no');
     expect(phoneFitLine('abc:1', 4, true)).toBe('text: fit abc:1 step=4 scroll=yes');
+  });
+});
+
+// Runde 80: Lesetext am Handy als Fließtext, Absätze nur bei Leerzeile (oder bei Takeaway je Umbruch)
+describe('textfit: textParagraphs (Runde 80)', () => {
+  it('ein einfacher Umbruch läuft als Fließtext weiter, auch \\r\\n und U+2028', () => {
+    expect(textParagraphs('Eins. Zwei.\nDrei.\r\nVier.\u2028Fünf.')).toEqual(['Eins. Zwei. Drei. Vier. Fünf.']);
+  });
+  it('eine Leerzeile trennt Absätze, leere Absätze entfallen', () => {
+    expect(textParagraphs('Eins.\nZwei.\n\nDrei.\n \n\n')).toEqual(['Eins. Zwei.', 'Drei.']);
+  });
+  it('Takeaway: jeder einfache Umbruch ist ein Absatz', () => {
+    expect(textParagraphs('Eins.\nZwei.\n\nDrei.', true)).toEqual(['Eins.', 'Zwei.', 'Drei.']);
   });
 });

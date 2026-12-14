@@ -59,7 +59,7 @@ import { coverLetter, fracOf, lyricLines, scrolledToEnd, queuedAfter, seekBy, se
 import { speakerLine } from './speaker';
 import { chipEffect, CONFIRM_SHEET_MS, MUTE_UNDO_MS, firstOpenOfDay, inputConfirm, makeEntry, makeInputEntry, markSent, nextIssue, promptLine, unsent, type Chip, type InputChip } from './note';
 import { HOOK_LINE_PT, hookStep } from './hook';
-import { cleanText, cutText, FIT_FULL, fitCut, isTruncated, pickCutStep, pickStep, sameFit, sentenceEnds, TEXT_STEPS, versePieces, type TextFit } from './textfit';
+import { cleanText, cutText, textParagraphs, FIT_FULL, fitCut, isTruncated, pickCutStep, pickStep, sameFit, sentenceEnds, TEXT_STEPS, versePieces, type TextFit } from './textfit';
 import { makeRng } from './rng';
 import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
 import { addFrames, atRest, commitVelocity, dragY, frameSample, release, SPRING_BACK, SPRING_COMMIT, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
@@ -4587,7 +4587,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             const pieces = (txt: string) => (ar ? versePieces(txt).map((pc, k) => (pc.verse ? <span key={k} className="verse" data-testid="verse">{pc.text}</span> : <Fragment key={k}>{pc.text}</Fragment>)) : txt);
             const bodyCls = `vtext-body ${ar ? 'vtext-rtl' : ''}`;
             const shown = deskText ? t : cutText(t, textFit.cut);
-            const body = t ? (
+            // Runde 80: am Handy (nicht Mac) ein Absatzblock je Absatz der Daten, Sätze laufen im Fließtext hintereinander
+            const body = t && ph && !desk ? (
+              <div className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-testid="text-body">
+                {textParagraphs(t, !!tk).map((pp, k) => (
+                  <p key={k} className="ptx-para">{pieces(pp)}</p>
+                ))}
+              </div>
+            ) : t ? (
               <p className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-cut={!deskText && isTruncated(textFit) ? '' : undefined} data-clamp={!deskText && textFit.clamp ? '' : undefined} data-testid="text-body">
                 {pieces(shown)}
               </p>

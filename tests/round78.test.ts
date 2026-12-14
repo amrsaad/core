@@ -48,6 +48,12 @@ describe('Runde 78: Text-Reiter', () => {
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-body \{[^}]*font-family: var\(--font-brain\); font-weight: 400;[^}]*color: var\(--w-ink\);/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-rtl \{ font-family: var\(--font-ar\);/);
   });
+  it('Runde 80: Lesetext als Fließtext mit text-wrap pretty, Titel balance, Absatzabstand eine halbe Zeilenhöhe', () => {
+    expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-body \{[^}]*white-space: normal; text-wrap: pretty;/);
+    expect(css).toMatch(/\.ptx-hook \{[^}]*text-wrap: balance;/);
+    expect(css).toContain('.vfeed[data-phone] .vtext-body .ptx-para + .ptx-para { margin-top: calc(var(--fql) / 2); }');
+    expect(feed).toContain('textParagraphs(t, !!tk)');
+  });
   it('Rand links 24 px, rechts 36 px, keine Rahmen, keine Karten', () => {
     expect(css).toMatch(/padding: var\(--fpt\) 36px var\(--fpb\) 24px;/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.dtx-quote \{ margin: 0; padding: 0; border: 0; \}/);

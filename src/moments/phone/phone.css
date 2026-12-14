@@ -300,13 +300,17 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 .vfeed[data-phone] .vtext[data-tscroll='yes']:not([data-end]) { -webkit-mask-image: linear-gradient(to bottom, var(--stage) calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, var(--stage) calc(100% - 32px), transparent); }
 .ptx-head { display: flex; flex-direction: column; gap: var(--fhead, 8px); }
 .ptx-head .pa-kicker { line-height: 16px; }
-.ptx-hook { margin: 0; font-family: var(--font-brain); font-weight: 600; letter-spacing: 0; font-size: var(--fh); line-height: 1.25; color: var(--w-ink); overflow-wrap: anywhere; }
+.ptx-hook { margin: 0; font-family: var(--font-brain); font-weight: 600; letter-spacing: 0; font-size: var(--fh); line-height: 1.25; color: var(--w-ink); overflow-wrap: anywhere; text-wrap: balance; hyphens: manual; }
 /* Runde 64: arabische Überschriften kleiner (Max 04.12.: zu groß) */
 .ptx-hook[lang='ar'], .ptx-hook:dir(rtl) { font-family: var(--font-ar); line-height: 1.5; font-size: var(--fha); }
 /* Runde 78: der Lesetext ohne Strich am Rand (kein Rahmen) */
 .vfeed[data-phone] .dtx-quote { margin: 0; padding: 0; border: 0; }
-.vfeed[data-phone] .vtext-body { overflow: visible; font-family: var(--font-brain); font-weight: 400; letter-spacing: 0; font-size: var(--fq); line-height: var(--fql); color: var(--w-ink); }
+.vfeed[data-phone] .vtext-body { overflow: visible; font-family: var(--font-brain); font-weight: 400; letter-spacing: 0; font-size: var(--fq); line-height: var(--fql); color: var(--w-ink); white-space: normal; text-wrap: pretty; hyphens: manual; text-align: start; }
 .vfeed[data-phone] .vtext-rtl { font-family: var(--font-ar); font-size: var(--fa); line-height: var(--fal); }
+/* Runde 80: Lesetext als Fließtext, ein Block je Absatz der Daten, Abstand zwischen Absätzen eine halbe Zeilenhöhe */
+.vfeed[data-phone] .vtext-body .ptx-para { margin: 0; }
+.vfeed[data-phone] .vtext-body .ptx-para + .ptx-para { margin-top: calc(var(--fql) / 2); }
+.vfeed[data-phone] .vtext-rtl .ptx-para + .ptx-para { margin-top: calc(var(--fal) / 2); }
 .vfeed[data-phone] .vtext-empty { color: var(--w-soft); }
 .vfeed[data-phone] .dtx-origin { margin: 0; }
 .vfeed[data-phone] .ptx-meta { font-size: 13px; line-height: 18px; color: var(--w-soft); }

@@ -16,6 +16,16 @@ export const TEXT_STEPS = 3;
 export const cleanText = (t: string): string => spaceArabic(t.replace(/\\"/g, '"').replace(/\\'/g, "'"));
 
 /**
+ * Runde 80: Lesetext am Handy als Absätze. Ein Zeilenumbruch in den Daten (\n, \r\n, U+2028) ist kein Absatz: der Satz läuft im Fließtext weiter. Eine Leerzeile (zwei Umbrüche) trennt Absätze.
+ * Bei Takeaway-Texten (keepSingle) ist auch ein einfacher Umbruch ein Absatz. Die Daten bleiben unverändert, nur die Darstellung. Leere Absätze entfallen.
+ */
+export function textParagraphs(t: string, keepSingle = false): string[] {
+  const n = t.replace(/\r\n?|[\u2028\u2029]/g, '\n');
+  const parts = n.split(keepSingle ? /\n+/ : /\n[ \t]*\n+/);
+  return parts.map((p) => (keepSingle ? p : p.replace(/[ \t]*\n[ \t]*/g, ' ')).trim()).filter(Boolean);
+}
+
+/**
  * Arabischer Text: Nach ":" und "؛" fehlt das Leerzeichen (Quran.com liefert "...متفاوتة:</span>قد", der Textauszug fügt die Elemente ohne Trenner zusammen).
  * Ergänzt wird es nur, wenn VOR dem Zeichen ein arabischer Buchstabe, eine Harakat, eine schließende Klammer oder ein Anführungszeichen steht UND danach ein arabischer Buchstabe oder "{" (Versanfang).
  * Nur Leerraum wird ergänzt. Links (https://...:قد), Zahlen (12:قد, 103:2, 10:30) und lateinischer Text vor dem Zeichen bleiben unberührt, ebenso Text ohne arabische Buchstaben.

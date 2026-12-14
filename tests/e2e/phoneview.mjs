@@ -188,15 +188,18 @@ const M160 = T78(160, 'brain', { hook: `Testmoment 160 brain, ein Titel mit etwa
 const M161 = T78(161, 'body', { hook: Array.from({ length: 6 }, () => 'هذا عنوان تجريبي').join(' '), excerpt: 'هذه جملة تجريبية واحدة للاختبار.' });
 const POOL_78 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M159, M160, M161, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 // Runde 80: fünf Texte sehr unterschiedlicher Länge (frei erfundene Testtexte): 171 bis 174 lateinisch mit rund 320, 450, 560, 600 Zeichen, 175 arabisch mit rund 450, Titel je rund 90 Zeichen
-const TXT80 = (n) => { let t = ''; for (let k = 1; t.length < n + 40; k++) t += `Sentence ${k} of the checked excerpt, long enough to wrap over several lines in the reading column. `; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')).trimEnd() + '.'; };
+// sep '\n': so aufgebaut wie die echten Texte auf dem Gerät (ein Umbruch zwischen den Sätzen), die vor Runde 80 je Satz umbrachen
+const TXT80 = (n, sep = ' ') => { let t = ''; for (let k = 1; t.length < n + 40; k++) t += `Sentence ${k} of the checked excerpt, long enough to wrap over several lines in the reading column.${sep}`; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')).trimEnd() + '.'; };
 const TTL80 = (i, ar) => (ar ? 'هذا عنوان تجريبي طويل قليلا يمتد على سطرين أو أكثر في الهاتف المحمول لاختبار حجم الخط الثابت' : `Testmoment ${i} brain, ein Titel mit rund neunzig Zeichen, der auf dem Handy zwei Zeilen füllt`);
 const M171 = T78(171, 'brain', { hook: TTL80(171), excerpt: TXT80(320) });
-const M172 = T78(172, 'body', { hook: TTL80(172), excerpt: TXT80(450) });
+const M172 = T78(172, 'body', { hook: TTL80(172), excerpt: TXT80(450, '\n') });
 const M173 = T78(173, 'beat', { hook: TTL80(173), excerpt: TXT80(560) });
-const M174 = T78(174, 'brain', { hook: TTL80(174), excerpt: TXT80(600) });
+const M174 = T78(174, 'brain', { hook: TTL80(174), excerpt: TXT80(600, '\n') });
 const M175 = T78(175, 'body', { hook: TTL80(175, true), excerpt: Array.from({ length: 4 }, () => AR_TXT).join(' ').slice(0, 450) });
-const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ length: 6 }, () => AR_TXT).join(' ').slice(0, 600) });
-const POOL_80 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M171, M172, M173, M174, M175, M176] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ length: 6 }, () => AR_TXT).join('\n').slice(0, 600) });
+const M177 = T78(177, 'brain', { hook: 'Vier Sätze, kein Absatz', excerpt: SENT78(4, '\n') });
+const M178 = T78(178, 'body', { hook: 'Zwei Absätze', excerpt: `${SENT78(2)}\n\n${SENT78(2)}` });
+const POOL_80 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M171, M172, M173, M174, M175, M176, M177, M178, M155] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 const POOL_W = await poolOf([130, 131, 132]);
 const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
@@ -643,6 +646,31 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           for (const k of ['--fa', '--fal', '--fha']) v.style.removeProperty(k);
           v.dataset.tfit = old; return out;
         });
+        if (size.name === '393x852') {
+          const para = async (n) => { await showMoment(pg, idOf(n)); await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]'), idOf(n), 6000); await pg.waitForTimeout(900); };
+          const flow = () => pg.evaluate(() => {
+            const b = document.querySelector('[data-testid=text-body]'); const ps = [...b.querySelectorAll('.ptx-para')];
+            const p = ps[0]; const tn = p.firstChild; const txt = tn.textContent; const left = p.getBoundingClientRect().left;
+            const starts = [...txt.matchAll(/Sentence \d+/g)].map((m) => m.index);
+            const lefts = starts.map((i) => { const r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getClientRects()[0].left; });
+            const lines = new Map(); for (let i = 0; i < txt.length; i++) { const r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); const rc = r.getClientRects()[0]; if (!rc) continue; const k = Math.round(rc.top); lines.set(k, (lines.get(k) ?? '') + txt[i]); }
+            const last = [...lines.values()].pop().trim(); const gap = ps.length > 1 ? ps[1].getBoundingClientRect().top - ps[0].getBoundingClientRect().bottom : null;
+            return { paras: ps.length, notAtStart: lefts.slice(1).some((x) => x > left + 2), lines: lines.size, lastWords: last.split(/\s+/).length, pretty: CSS.supports('text-wrap', 'pretty'), ws: getComputedStyle(b).whiteSpace, gap, fql: parseFloat(getComputedStyle(b).lineHeight), bodyTW: getComputedStyle(b).textWrap ?? '', hookTW: getComputedStyle(document.querySelector('[data-testid=hook]')).textWrap ?? '' };
+          });
+          await para(177); const f1 = await flow(); r.notes[`${T} Fließtext 4 Sätze`] = f1;
+          await pg.screenshot({ path: `${out}/${name}-r80-text-fliess-4saetze.png` });
+          c[`${T}: Text mit vier Sätzen (Umbruch in den Daten) steht als genau ein Absatzblock im Fließtext`] = f1.paras === 1 && f1.ws === 'normal';
+          c[`${T}: mindestens ein Satzanfang steht nicht am Zeilenanfang (kein Umbruch nach Satzende erzwungen)`] = f1.notAtStart;
+          c[`${T}: letzte Zeile hat mindestens 2 Wörter (text-wrap: pretty)`] = !f1.pretty || f1.lastWords >= 2;
+          c[`${T}: Lesetext text-wrap pretty, Titel balance (wo der Browser es kann)`] = !f1.pretty || (f1.bodyTW === 'pretty' && f1.hookTW === 'balance');
+          await para(178); const f2 = await flow(); r.notes[`${T} Absätze`] = f2;
+          await pg.screenshot({ path: `${out}/${name}-r80-text-absaetze.png` });
+          c[`${T}: Leerzeile in den Daten gibt zwei Absätze, Abstand eine halbe Zeilenhöhe (1 px Toleranz)`] = f2.paras === 2 && Math.abs(f2.gap - f2.fql / 2) <= 1;
+          await para(155); const f3 = await pg.evaluate(() => { const ps = [...document.querySelectorAll('[data-testid=text-body] .ptx-para')]; return { n: ps.length, gap: ps.length > 1 ? ps[1].getBoundingClientRect().top - ps[0].getBoundingClientRect().bottom : null, fql: parseFloat(getComputedStyle(document.querySelector('[data-testid=text-body]')).lineHeight) }; });
+          r.notes[`${T} Takeaway`] = f3;
+          await pg.screenshot({ path: `${out}/${name}-r80-text-takeaway.png` });
+          c[`${T}: Takeaway behält die gewollten Umbrüche als Absätze mit demselben Abstand`] = f3.n >= 2 ? Math.abs(f3.gap - f3.fql / 2) <= 1 : true;
+        }
         // Kandidaten der Größe für den längsten Fall (600 Zeichen, Titel 90): Reserve in px bei Stufe 0 (nur Messung, kein Check)
         await showMoment(pg, idOf(174)); await pg.waitForTimeout(500);
         r.notes[`${T} Reserve 600 Zeichen`] = await pg.evaluate(() => {
