@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T21:04:30.837Z",
+ "at": "2026-12-14T23:51:40.010Z",
  "checks": {
   "1 im Audio-Reiter (kalt) steht schon genau ein Deck mit einem YouTube-Element": true,
   "1 Zeilen \"ytd: mode deck\" und \"ytd: iframe ready after\"": true,
@@ -64,12 +64,12 @@
   "back": [
    "ytd: summary n=1 auto_ok=0 swipe_ok=0 tab_ok=0 taps_needed=1 slow=0 skipped=0 tap_ok=1",
    "deck: waiting for tap au-1 (no gesture or sound off)",
-   "ytd: load vd000000001 via=tab gestureAge=14 unlocked=1 cued=0",
+   "ytd: load vd000000001 via=tab gestureAge=17 unlocked=1 cued=0",
    "ytd: tab back vd000000001 unlocked=1",
    "ytd: first playing vd000000001 after 0 ms muted=0"
   ],
   "frames": {
-   "frames": 258,
+   "frames": 253,
    "gaps": 0,
    "info": []
   },
@@ -79,7 +79,7 @@
   },
   "mix": {
    "lines": [
-    "ytd: load vd000000001 via=swipe gestureAge=299 unlocked=1 cued=0",
+    "ytd: load vd000000001 via=swipe gestureAge=298 unlocked=1 cued=0",
     "ytd: first playing vd000000001 after 0 ms muted=0",
     "ytd: hls after yt hv-0:100 ok",
     "ytd: load vd000000002 via=swipe gestureAge=299 unlocked=1 cued=0",
@@ -91,7 +91,7 @@
    ],
    "gaps": {
     "gaps": 0,
-    "frames": 465,
+    "frames": 463,
     "info": []
    }
   },
