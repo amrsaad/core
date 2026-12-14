@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T17:37:47.198Z",
+ "at": "2026-12-14T04:23:35.154Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "zhwh sync: first upload released (sync now) after 3.2 s",
-    "zhwh sync: packed 2 kB to 1 kB in 11 ms",
-    "zhwh sync: PUT ok 2 kB in 0.0 s",
-    "zhwh app: hidden"
+    "snjs sync: first upload released (sync now) after 3.1 s",
+    "snjs sync: packed 2 kB to 1 kB in 8 ms",
+    "snjs sync: PUT ok 2 kB in 0.0 s",
+    "snjs app: hidden"
    ],
-   "writeDelayMs": 10048,
+   "writeDelayMs": 10026,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,14 +135,14 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 393,
+   "lastSyncShownMs": 320,
    "syncDisplay": [
     {
-     "at": 393,
+     "at": 320,
      "t": "Last sync: just now"
     }
    ],
-   "tokenCacheUnproven": true,
+   "tokenCacheUnproven": false,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -265,12 +265,12 @@
    },
    "diagLines": 25,
    "diagSample": [
-    "r7h8 sync: first upload released (sync now) after 3.1 s",
-    "r7h8 sync: packed 2 kB to 1 kB in 15 ms",
-    "r7h8 sync: PUT ok 2 kB in 0.0 s",
-    "r7h8 app: hidden"
+    "ks4c sync: first upload released (sync now) after 3.1 s",
+    "ks4c sync: packed 2 kB to 1 kB in 17 ms",
+    "ks4c sync: PUT ok 2 kB in 0.0 s",
+    "ks4c app: hidden"
    ],
-   "writeDelayMs": 10027,
+   "writeDelayMs": 10021,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 143,
+   "lastSyncShownMs": 111,
    "syncDisplay": [
     {
-     "at": 143,
+     "at": 111,
      "t": "Last sync: just now"
     }
    ],
