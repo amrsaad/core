@@ -784,7 +784,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       };
       // Stufen des Einpassens (Text/Zeile in px), lateinisch und arabisch
       const STEP78 = [[17, 24], [15, 21]]; // Runde 80: feste Größe und eine Ausweichstufe
-      const STEP78_AR = [[17, 30], [16, 28]];
+      const STEP78_AR = [[17, 30], [16, 26]];
       const eq = (x, y) => !!x && !!y && x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) <= 1);
       const near = (a, b, t = 1) => Math.abs(a - b) <= t;
       const R78 = () => {
