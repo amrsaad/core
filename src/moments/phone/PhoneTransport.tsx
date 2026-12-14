@@ -29,7 +29,7 @@ export interface PhoneAudioBarProps {
   onPlayDown?: () => void;
 }
 
-function Key({ testid, label, icon, on, pressed, onClick, className }: { testid: string; label: string; icon: IconName; on?: boolean; pressed?: boolean; onClick: (e: React.MouseEvent) => void; className?: string }) {
+function Key({ testid, label, icon, iconOn, on, pressed, onClick, className }: { testid: string; label: string; icon: IconName; iconOn?: IconName; on?: boolean; pressed?: boolean; onClick: (e: React.MouseEvent) => void; className?: string }) {
   return (
     <button
       type="button"
@@ -42,7 +42,7 @@ function Key({ testid, label, icon, on, pressed, onClick, className }: { testid:
       {...stop}
       onClick={onClick}
     >
-      <Icon name={icon} size="var(--icon)" />
+      <Icon name={on && iconOn ? iconOn : icon} size="var(--icon)" />
     </button>
   );
 }
@@ -55,8 +55,8 @@ export function PhoneAudioBar(p: PhoneAudioBarProps) {
   return (
     <>
       <div className="pb-bar" data-testid="ph-bar" data-play={showPlay ? undefined : 'none'} role="group" aria-label={showPlay ? 'Playback and actions' : 'Actions'}>
-        <Key testid="like" label="Like" icon="heart" on={p.liked} pressed={p.liked} onClick={p.onLike} />
-        <Key testid="save" label="Save" icon="bookmark-simple" on={p.saved} pressed={p.saved} onClick={p.onSave} />
+        <Key testid="like" label="Like" icon="heart" iconOn="heart-fill" on={p.liked} pressed={p.liked} onClick={p.onLike} />
+        <Key testid="save" label="Save" icon="bookmark-simple" iconOn="bookmark-simple-fill" on={p.saved} pressed={p.saved} onClick={p.onSave} />
         {showPlay ? (
           <button
             type="button"
