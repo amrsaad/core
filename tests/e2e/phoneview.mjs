@@ -685,10 +685,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)`] = a.tscroll === 'no' && a.progShow === 'no' && a.progDisplay === 'none';
           layout(T, a);
           const bk = a.keys.map((k) => k.id).join();
-          const colsOk = a.keys.length === 4 && [0, 1, 3, 4].every((ci, ki) => near(a.keys[ki].l + a.keys[ki].w / 2, a.barR.l + (ci + 0.5) * a.barR.w / 5, 2));
+          const colsOk = a.keys.length === 4 && [0, 1, 2, 3].every((ci, ki) => near(a.keys[ki].l + a.keys[ki].w / 2, a.barR.l + (ci + 0.5) * a.barR.w / 4, 1));
           c[`${T} Leiste: eine Leiste mit vier Tasten (Like, Save, Share, More), jede mindestens 44x44, kein Play, keine Fortschrittslinie, keine alten Reihen`] = a.bars === 1 && bk === 'like,save,share,more' && a.keys.every((k) => !!k.label && k.w >= 43.5 && k.h >= 43.5 && k.b <= a.H - a.safeB + 0.5) && a.oldRows === 0;
           c[`${T} Leiste: Breite Bildschirm minus 48, Höhe 68, Unterkante wie im Audio-Reiter`] = !!a.barR && near(a.barR.w, a.W - 48, 0.5) && near(a.barR.h, 68, 0.5) && a.barR.b <= a.H - a.safeB + 0.5 && a.barR.b >= a.H - Math.max(16, a.safeB) - 0.5;
-          c[`${T} Leiste: Mitte frei (Lücke an der Stelle der Play-Taste, keine Taste, Tasten auf den Spalten 1, 2, 4, 5)`] = !a.gapIsButton && colsOk;
+          // Runde 80: vier Tasten gleichmäßig verteilt, Abstände zwischen Nachbarn gleich (1 px Toleranz), Rand links und rechts je ein halber Abstand
+          const pitch = a.keys.length === 4 ? a.keys.slice(1).map((k, i) => (k.l + k.w / 2) - (a.keys[i].l + a.keys[i].w / 2)) : [];
+          const gaps = a.keys.length === 4 ? a.keys.slice(1).map((k, i) => k.l - a.keys[i].r) : [];
+          r.notes[`${T} Tastenabstände`] = { pitch, gaps };
+          c[`${T} Leiste: vier Tasten gleichmäßig verteilt, keine Lücke (Abstände zwischen Nachbarn gleich mit 1 px Toleranz, Abstand zum Rand je halber Abstand)`] = colsOk && pitch.length === 3 && pitch.every((v) => near(v, pitch[0], 1)) && gaps.every((v) => near(v, gaps[0], 1)) && near(a.keys[0].l + a.keys[0].w / 2 - a.barR.l, pitch[0] / 2, 1) && near(a.barR.r - (a.keys[3].l + a.keys[3].w / 2), pitch[0] / 2, 1);
           c[`${T} Leiste ohne Play: Tastenmitte gleich Leistenmitte (höchstens 1 px Abweichung)`] = a.keys.length === 4 && a.keys.every((k) => near(k.t + k.h / 2, a.barR.t + a.barR.h / 2, 1));
           r.notes[`${T} Tastenmitte minus Leistenmitte`] = a.keys.map((k) => +(k.t + k.h / 2 - (a.barR.t + a.barR.h / 2)).toFixed(2));
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-${nm}.png` });

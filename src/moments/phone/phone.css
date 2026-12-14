@@ -499,7 +499,7 @@ html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .n
 
 /* Runde 78: Text-Reiter, Abrufkarte behält links und rechts 20 px (die Regel oben setzt 24 px für Audio und Video) */
 .vfeed[data-phone][data-form='text'][data-area][data-recall] .vrecall-page { padding-left: var(--s-5); padding-right: var(--s-5); }
-/* Runde 78: Text-Reiter, die Lücke der Leiste (an der Stelle der Play-Taste) bleibt frei, kein Symbol, keine Berührung */
+/* Runde 80: Text-Reiter ohne Play-Taste: vier gleich breite Spalten, die Tasten stehen gleichmäßig über die Leistenbreite verteilt (keine Lücke in der Mitte). Audio und Video behalten fünf Spalten. */
 /* Ohne Play-Taste: Symbole senkrecht in der Mitte der Leiste (oben 8 px statt 4 px, die Zeile von 52 px liegt dann bei 8 bis 60 px). Audio und Video behalten 4 px. */
 .pb-bar[data-play='none'] { padding-top: 8px; }
-.pb-gap { width: 52px; height: 52px; pointer-events: none; }
+.pb-bar[data-play='none'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }

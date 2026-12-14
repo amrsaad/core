@@ -31,8 +31,9 @@ describe('Runde 78: Text-Reiter', () => {
     expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form='audio'\],\s*\.vfeed\[data-phone\]\[data-form='video'\],\s*\.vfeed\[data-phone\]\[data-form='text'\] \{\s*--ph-act-h: 0px;\s*--ph-bar-h: calc\(68px \+ var\(--ph-pb\)\);/);
     expect(bar).toContain('const showPlay = p.showPlay !== false;');
     expect(bar).toContain('{showPlay && (\n          <div className="pb-line"');
-    expect(bar).toContain('className="pb-gap"');
-    expect(css).toMatch(/\.pb-gap \{ width: 52px; height: 52px; pointer-events: none; \}/);
+    // Runde 80: ohne Play keine Lücke, vier gleich breite Spalten
+    expect(bar).not.toContain('pb-gap');
+    expect(css).toContain(".pb-bar[data-play='none'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }");
   });
   it('Meta-Zeile wie in Audio und Video (gleiche Klassen), Titel in Source Serif 4 mit Gewicht 600', () => {
     expect(text).toContain('className="pa-kicker" data-testid="speaker-line"');

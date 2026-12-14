@@ -73,9 +73,7 @@ export function PhoneAudioBar(p: PhoneAudioBarProps) {
           >
             <Icon name={p.paused ? 'play' : 'pause'} size="var(--icon)" />
           </button>
-        ) : (
-          <span className="pb-gap" data-testid="ph-bar-gap" aria-hidden="true" />
-        )}
+        ) : null}
         <Key testid="share" label="Share" icon="export" on={p.shared} onClick={p.onShare} />
         <Key testid="more" label="More options" icon="dots-three-circle" onClick={() => p.onMore()} />
         {showPlay && (
