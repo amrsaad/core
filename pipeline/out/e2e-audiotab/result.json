@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T07:53:27.281Z",
+ "at": "2026-12-14T09:31:04.766Z",
  "runs": [
   {
    "browser": "webkit",
@@ -93,7 +93,7 @@
     "openCardNotBackOnReturn": true
    },
    "notes": {
-    "iosTapMs": 2,
+    "iosTapMs": 6,
     "iosGestureLines": [
      "deck: waiting for tap atshort1 (no gesture or sound off)",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
@@ -108,7 +108,7 @@
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
-     "deck: gesture unlock 5 elements ok=5 rejected=0 timeout=0 after 304 ms",
+     "deck: gesture unlock 5 elements ok=5 rejected=0 timeout=0 after 306 ms",
      "deck: pool start after unlock ok=5/10",
      "deck: gesture pointerup unlocked 6/6"
     ],
@@ -120,12 +120,11 @@
      "ready": [
       "atrdy7",
       "atrdy3",
-      "atrdy9",
-      "atrdy2"
+      "atrdy9"
      ],
-     "n": 57
+     "n": 54
     },
-    "rfSwipeMs": 408,
+    "rfSwipeMs": 505,
     "bgLines": [
      "bg: mediasession none to playing (feed paused=false) hidden=false",
      "bg: deck page hidden: paused=false ended=false t=0.1 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
@@ -158,7 +157,7 @@
      "bg: started atshort9:0",
      "bg: next atshort9:0",
      "bg: refill atshort8 (pool 1/0, target 2)",
-     "bg: refill ready atshort8 after 30 ms",
+     "bg: refill ready atshort8 after 31 ms",
      "bg: deck advance to atshort9: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
      "bg: deck advance atshort9 to atshort2: swap and play() in this handler, new element true, next from storage false, readyState 0",
@@ -172,51 +171,41 @@
     "tempoPaused": 9,
     "cue": {
      "worst": 1,
-     "n": 291,
+     "n": 216,
      "shownLate": 0,
      "shownNow": 0,
      "gaps": [
       [
-       "4.92",
+       "1.41",
+       15,
+       15
+      ],
+      [
+       "4.95",
        50,
        50
       ],
       [
-       "2.77",
-       28,
-       28
+       "8.49",
+       85,
+       85
       ],
       [
-       "5.22",
-       53,
-       53
+       "12.06",
+       121,
+       121
       ],
       [
-       "7.80",
-       79,
-       79
-      ],
-      [
-       "10.62",
-       107,
-       107
-      ],
-      [
-       "13.43",
-       135,
-       135
-      ],
-      [
-       "16.29",
-       163,
-       163
+       "15.61",
+       157,
+       157
       ]
      ],
      "rate": 2
     },
     "cueTempo": {
      "worst": 0,
-     "n": 252,
+     "n": 187,
      "rates": [
       1,
       1.5,
@@ -252,7 +241,7 @@
       "bg: started atrecall3:0",
       "bg: next atrecall3:0",
       "bg: refill atrecall2 (pool 1/0, target 2)",
-      "bg: refill ready atrecall2 after 31 ms"
+      "bg: refill ready atrecall2 after 30 ms"
      ]
     }
    },
@@ -350,7 +339,7 @@
     "openCardNotBackOnReturn": true
    },
    "notes": {
-    "iosTapMs": 2,
+    "iosTapMs": 1,
     "iosGestureLines": [
      "deck: waiting for tap atshort1 (no gesture or sound off)",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
@@ -358,7 +347,7 @@
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
-     "deck: gesture unlock 5 elements ok=0 rejected=5 timeout=0 after 0 ms",
+     "deck: gesture unlock 5 elements ok=0 rejected=5 timeout=0 after 1 ms",
      "deck: gesture pointerdown unlocked 1/6",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
@@ -433,62 +422,62 @@
      "shownNow": 0,
      "gaps": [
       [
-       "3.35",
+       "3.37",
        34,
        34
       ],
       [
-       "4.69",
+       "4.70",
        47,
        47
       ],
       [
-       "0.93",
+       "0.95",
        10,
        10
       ],
       [
-       "2.26",
+       "2.28",
        23,
        23
       ],
       [
-       "3.60",
-       36,
-       36
+       "3.61",
+       37,
+       37
       ],
       [
-       "4.93",
+       "4.95",
        50,
        50
       ],
       [
-       "6.26",
+       "6.28",
        63,
        63
       ],
       [
-       "7.60",
-       76,
-       76
+       "7.61",
+       77,
+       77
       ],
       [
-       "8.93",
+       "8.95",
        90,
        90
       ],
       [
-       "10.26",
+       "10.28",
        103,
        103
       ],
       [
-       "11.60",
-       116,
-       116
+       "11.61",
+       117,
+       117
       ],
       [
-       "12.93",
+       "12.95",
        130,
        130
       ]
@@ -583,7 +572,7 @@
     "pillCountedInSignals": true
    },
    "notes": {
-    "firstSoundMs": 2704,
+    "firstSoundMs": 2738,
     "diag": [
      "deck: start order none first=pod-0006:82 heads=6 usable=6 stock=0",
      "deck: src net pod-0006",
@@ -622,8 +611,9 @@
      "want": "https://i.ytimg.com/vi/pod-0013/hqdefault.jpg",
      "id": "pod-0013:82"
     },
-    "lockNextMs": 14,
+    "lockNextMs": 22,
     "lockNextLines": [
+     "deck: swap target pod-0013 real=0 via=silent carrier=pool",
      "deck: swap pod-0013 ready=true pool=1",
      "deck play#3 swap rs=4 muted=false t=82.0",
      "deck play#3 ok"

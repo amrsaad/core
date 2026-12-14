@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T09:01:35.376Z",
+ "at": "2026-12-14T10:41:09.568Z",
  "runs": [
   {
    "variant": "webkit",
@@ -25,7 +25,7 @@
     "latProgress": true,
     "latCuesFixedHeight": true,
     "latNoOverlapPlaying": true,
-    "latSeek": true,
+    "latSeek": false,
     "latTempo": true,
     "latEnds": true,
     "latEndState": true,
@@ -184,14 +184,14 @@
    },
    "mid": {
     "el": "0:01",
-    "w": 24.422661,
+    "w": 24.409657,
     "nxt": "Third subtitle line",
     "h": 120,
-    "t": 2.974087878
+    "t": 2.973435442
    },
    "seek": {
-    "t": 5.234631313,
-    "el": "0:04"
+    "t": 4.989311661,
+    "el": "0:03"
    },
    "tempo": [
     [
@@ -209,7 +209,7 @@
    ],
    "end": {
     "paused": true,
-    "t": 9.004059138,
+    "t": 9.00258445,
     "el": "0:08",
     "len": "0:08",
     "label": "Replay"
@@ -225,7 +225,7 @@
     ],
     [
      "playing",
-     1.16320111,
+     1.165619362,
      false,
      false,
      false,
@@ -233,7 +233,7 @@
     ],
     [
      "playing",
-     1.324252698,
+     1.33558071,
      false,
      false,
      false,
@@ -241,7 +241,7 @@
     ],
     [
      "playing",
-     1.48709254,
+     1.507737032,
      false,
      false,
      false,
@@ -249,7 +249,7 @@
     ]
    ],
    "repeat": {
-    "t": 1.652872308,
+    "t": 1.683769602,
     "el": "0:00"
    },
    "endByEvent": {
@@ -454,7 +454,7 @@
     "cues": false
    },
    "errors": [],
-   "ok": true
+   "ok": false
   },
   {
    "variant": "chromium",
@@ -639,13 +639,13 @@
    },
    "mid": {
     "el": "0:01",
-    "w": 24.7433,
+    "w": 24.6613,
     "nxt": "Third subtitle line",
     "h": 120,
-    "t": 2.981417
+    "t": 2.974735
    },
    "seek": {
-    "t": 5.127502,
+    "t": 5.151991,
     "el": "0:04"
    },
    "tempo": [
@@ -664,7 +664,7 @@
    ],
    "end": {
     "paused": true,
-    "t": 9.018898,
+    "t": 9.010816,
     "el": "0:08",
     "len": "0:08",
     "label": "Replay"
@@ -680,7 +680,7 @@
     ],
     [
      "playing",
-     1.03956,
+     1.045125,
      false,
      false,
      false,
@@ -688,7 +688,7 @@
     ],
     [
      "playing",
-     1.096609,
+     1.053961,
      false,
      false,
      false,
@@ -696,7 +696,7 @@
     ],
     [
      "playing",
-     1.245729,
+     1.208851,
      false,
      false,
      false,
@@ -704,7 +704,7 @@
     ]
    ],
    "repeat": {
-    "t": 1.423911,
+    "t": 1.382531,
     "el": "0:00"
    },
    "endByEvent": {
