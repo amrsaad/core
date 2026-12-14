@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T11:32:29.058Z",
+ "at": "2026-12-14T14:09:50.453Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "f6is sync: first upload released (sync now) after 3.2 s",
-    "f6is sync: packed 2 kB to 1 kB in 10 ms",
-    "f6is sync: PUT ok 2 kB in 0.0 s",
-    "f6is app: hidden"
+    "3wio sync: first upload released (sync now) after 3.2 s",
+    "3wio sync: packed 2 kB to 1 kB in 12 ms",
+    "3wio sync: PUT ok 2 kB in 0.0 s",
+    "3wio app: hidden"
    ],
-   "writeDelayMs": 10036,
+   "writeDelayMs": 10044,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 347,
+   "lastSyncShownMs": 389,
    "syncDisplay": [
     {
-     "at": 347,
+     "at": 389,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "llo9 sync: first upload released (sync now) after 3.1 s",
-    "llo9 sync: packed 2 kB to 1 kB in 15 ms",
-    "llo9 sync: PUT ok 2 kB in 0.0 s",
-    "llo9 app: hidden"
+    "5v4x sync: first upload released (sync now) after 3.1 s",
+    "5v4x sync: packed 2 kB to 1 kB in 15 ms",
+    "5v4x sync: PUT ok 2 kB in 0.0 s",
+    "5v4x app: hidden"
    ],
-   "writeDelayMs": 10025,
+   "writeDelayMs": 10027,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 129,
+   "lastSyncShownMs": 152,
    "syncDisplay": [
     {
-     "at": 129,
+     "at": 152,
      "t": "Last sync: just now"
     }
    ],

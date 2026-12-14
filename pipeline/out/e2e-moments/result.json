@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T11:26:40.221Z",
+ "at": "2026-12-14T14:04:05.178Z",
  "runs": [
   {
    "browser": "webkit",
@@ -309,10 +309,10 @@
    "recall": [
     {
      "id": "test0000029:100",
-     "due": 1792929619550,
+     "due": 1792929619030,
      "results": [
       {
-       "at": 1792756819550,
+       "at": 1792756819030,
        "got": false
       }
      ]
@@ -414,13 +414,13 @@
     "deck play#1 ok"
    ],
    "tapToFill": {
-    "measured": 35.00000000000364,
-    "recorded": 35
+    "measured": 33,
+    "recorded": 33
    },
    "askPrompt": "Core moment from Kanal beat 0, Testvideo, at 1:40.\nHook: Testmoment 4 beat\nExcerpt: Sentence 1 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 2 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 3 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 4 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 5 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 6 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 7 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 8…\nSource: https://www.youtube.com/watch?v=test0000004&t=100\n\nMy question: ",
    "notesCount": 7,
    "posterCheck": {
-    "checksDone": 273,
+    "checksDone": 270,
     "violations": 0,
     "endedSeen": 65
    },
@@ -438,7 +438,7 @@
     "<div class=\"vslot\" data-slot=\"0\" aria-hidden=\"true\" style=\"--off: 2;\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-varia",
     "<div class=\"vslot\" data-slot=\"1\" aria-hidden=\"false\" data-live=\"\" style=\"--off: 0;\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: au",
     "<div class=\"vslot\" data-slot=\"2\" aria-hidden=\"true\" style=\"--off: 1;\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-varia",
-    "<div class=\"vslot vghost\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><img class=\"vposter\" src=\"https://i.ytimg.com/vi/test0000006/hqdefault.jpg\" alt=\"\" draggable=\"false\"></div>"
+    "<div class=\"vslot vghost\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><div class=\"vposter\" data-bad=\"true\" aria-hidden=\"true\"></div></div>"
    ],
    "posterRects": [
     {
@@ -545,7 +545,7 @@
     }
    },
    "latency": {
-    "cardDwell": 793,
+    "cardDwell": 780,
     "n": 43,
     "buffered": 2,
     "median": 0
@@ -557,11 +557,11 @@
     "card": true,
     "overlap": false
    },
-   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000029:100 | Testmoment 29 brain | Weak | - | Video | f85d49b |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | f85d49b |\n| test0000004:100 | Testmoment 4 beat | Already known | - | Video | f85d49b |\n| test0000050:100 | Testmoment 50 body | Wrong | - | Video | f85d49b |\n| test0000010:100 | Testmoment 10 beat | Weak | - | Video | f85d49b |\n| test0000053:100 | Testmoment 53 body | Not for me | - | Video | f85d49b |\n| test0000005:100 | Testmoment 5 beat | Mute speaker | - | Video | f85d49b |",
+   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000029:100 | Testmoment 29 brain | Weak | - | Video | df16239 |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | df16239 |\n| test0000004:100 | Testmoment 4 beat | Already known | - | Video | df16239 |\n| test0000050:100 | Testmoment 50 body | Wrong | - | Video | df16239 |\n| test0000010:100 | Testmoment 10 beat | Weak | - | Video | df16239 |\n| test0000053:100 | Testmoment 53 body | Not for me | - | Video | df16239 |\n| test0000005:100 | Testmoment 5 beat | Mute speaker | - | Video | df16239 |",
    "promptDbg": {
     "prompt": false,
-    "notes": "[{\"key\":\"test0000029:100#1797247630456\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247630456,\"sent\":1797247663978},{\"key\":\"test0000003:100#1797247632391\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247632391,\"sent\":1797247663978},{\"key\":\"test0000004:100#1797247636011\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247636011,\"sent\":1797247663978},{\"key\":\"test0000050:100#1797247639381\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247639381,\"sent\":1797247663978},{\"key\":\"test0000010:100#1797247642814\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247642814,\"sent\":1797247663978},{\"key\":\"test0000053:100#1797247646144\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247646144,\"sent\":1797247663978},{\"key\":\"test0000005:100#1797247649523\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247649523,\"sent\":1797247663978},{\"key\":\"test0000076:100#1797247664449\",\"id\":\"test0000076:100\",\"hook\":\"Testmoment 76 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247664449,\"sent\":1797247671399},{\"key\":\"test0000008:100#1797247669017\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247669017,\"sent\":1797247671435},{\"key\":\"test0000008:100#1797247670443\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247670443}]",
-    "notesP2": "[{\"key\":\"test0000029:100#1797247630456\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247630456,\"sent\":1797247663978},{\"key\":\"test0000003:100#1797247632391\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247632391,\"sent\":1797247663978},{\"key\":\"test0000004:100#1797247636011\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247636011,\"sent\":1797247663978},{\"key\":\"test0000050:100#1797247639381\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247639381,\"sent\":1797247663978},{\"key\":\"test0000010:100#1797247642814\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247642814,\"sent\":1797247663978},{\"key\":\"test0000053:100#1797247646144\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247646144,\"sent\":1797247663978},{\"key\":\"test0000005:100#1797247649523\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247649523,\"sent\":1797247663978},{\"key\":\"test0000076:100#1797247664449\",\"id\":\"test0000076:100\",\"hook\":\"Testmoment 76 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247664449,\"sent\":1797247671399},{\"key\":\"test0000008:100#1797247669017\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247669017,\"sent\":1797247671435},{\"key\":\"test0000008:100#1797247670443\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247670443}]"
+    "notes": "[{\"key\":\"test0000029:100#1797257075322\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257075322,\"sent\":1797257107238},{\"key\":\"test0000003:100#1797257077093\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257077093,\"sent\":1797257107238},{\"key\":\"test0000004:100#1797257080378\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257080378,\"sent\":1797257107238},{\"key\":\"test0000050:100#1797257083536\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257083536,\"sent\":1797257107238},{\"key\":\"test0000010:100#1797257086656\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257086656,\"sent\":1797257107238},{\"key\":\"test0000053:100#1797257089874\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257089874,\"sent\":1797257107238},{\"key\":\"test0000005:100#1797257092944\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257092944,\"sent\":1797257107238},{\"key\":\"test0000026:100#1797257107748\",\"id\":\"test0000026:100\",\"hook\":\"Testmoment 26 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257107748,\"sent\":1797257114719},{\"key\":\"test0000008:100#1797257112276\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257112276,\"sent\":1797257114779},{\"key\":\"test0000008:100#1797257113750\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257113750}]",
+    "notesP2": "[{\"key\":\"test0000029:100#1797257075322\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257075322,\"sent\":1797257107238},{\"key\":\"test0000003:100#1797257077093\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257077093,\"sent\":1797257107238},{\"key\":\"test0000004:100#1797257080378\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257080378,\"sent\":1797257107238},{\"key\":\"test0000050:100#1797257083536\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257083536,\"sent\":1797257107238},{\"key\":\"test0000010:100#1797257086656\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257086656,\"sent\":1797257107238},{\"key\":\"test0000053:100#1797257089874\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257089874,\"sent\":1797257107238},{\"key\":\"test0000005:100#1797257092944\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257092944,\"sent\":1797257107238},{\"key\":\"test0000026:100#1797257107748\",\"id\":\"test0000026:100\",\"hook\":\"Testmoment 26 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257107748,\"sent\":1797257114719},{\"key\":\"test0000008:100#1797257112276\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257112276,\"sent\":1797257114779},{\"key\":\"test0000008:100#1797257113750\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257113750}]"
    },
    "badWalk": [
     {
@@ -1283,10 +1283,10 @@
    "recall": [
     {
      "id": "test0000029:100",
-     "due": 1792929618959,
+     "due": 1792929618408,
      "results": [
       {
-       "at": 1792756818959,
+       "at": 1792756818408,
        "got": false
       }
      ]
@@ -1388,13 +1388,13 @@
     "deck play#1 ok"
    ],
    "tapToFill": {
-    "measured": 31.60000000000582,
-    "recorded": 31
+    "measured": 32.100000000034925,
+    "recorded": 32
    },
    "askPrompt": "Core moment from Kanal beat 0, Testvideo, at 1:40.\nHook: Testmoment 4 beat\nExcerpt: Sentence 1 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 2 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 3 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 4 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 5 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 6 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 7 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 8…\nSource: https://www.youtube.com/watch?v=test0000004&t=100\n\nMy question: ",
    "notesCount": 7,
    "posterCheck": {
-    "checksDone": 279,
+    "checksDone": 285,
     "violations": 0,
     "endedSeen": 65
    },
@@ -1412,7 +1412,7 @@
     "<div class=\"vslot\" data-slot=\"0\" aria-hidden=\"true\" style=\"--off: 2;\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000013 t=100 state 5 stumm</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolute; inset: 0px; wi",
     "<div class=\"vslot\" data-slot=\"1\" aria-hidden=\"false\" style=\"--off: 0;\" data-live=\"\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000074 t=101 state 1 TON</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolute; in",
     "<div class=\"vslot\" data-slot=\"2\" aria-hidden=\"true\" style=\"--off: 1;\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000027 t=100 state 5 stumm</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolute; inset: 0px; wi",
-    "<div class=\"vslot vghost\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><img class=\"vposter\" src=\"https://i.ytimg.com/vi/test0000006/hqdefault.jpg\" alt=\"\" draggable=\"false\"></div>"
+    "<div class=\"vslot vghost\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><div class=\"vposter\" data-bad=\"true\" aria-hidden=\"true\"></div></div>"
    ],
    "posterRects": [
     {
@@ -1519,7 +1519,7 @@
     }
    },
    "latency": {
-    "cardDwell": 666,
+    "cardDwell": 648,
     "n": 43,
     "buffered": 2,
     "median": 0
@@ -1531,11 +1531,11 @@
     "card": true,
     "overlap": false
    },
-   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000029:100 | Testmoment 29 brain | Weak | - | Video | f85d49b |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | f85d49b |\n| test0000004:100 | Testmoment 4 beat | Already known | - | Video | f85d49b |\n| test0000050:100 | Testmoment 50 body | Wrong | - | Video | f85d49b |\n| test0000010:100 | Testmoment 10 beat | Weak | - | Video | f85d49b |\n| test0000053:100 | Testmoment 53 body | Not for me | - | Video | f85d49b |\n| test0000005:100 | Testmoment 5 beat | Mute speaker | - | Video | f85d49b |",
+   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000029:100 | Testmoment 29 brain | Weak | - | Video | df16239 |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | df16239 |\n| test0000004:100 | Testmoment 4 beat | Already known | - | Video | df16239 |\n| test0000050:100 | Testmoment 50 body | Wrong | - | Video | df16239 |\n| test0000010:100 | Testmoment 10 beat | Weak | - | Video | df16239 |\n| test0000053:100 | Testmoment 53 body | Not for me | - | Video | df16239 |\n| test0000005:100 | Testmoment 5 beat | Mute speaker | - | Video | df16239 |",
    "promptDbg": {
     "prompt": false,
-    "notes": "[{\"key\":\"test0000029:100#1797247731142\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247731142,\"sent\":1797247762951},{\"key\":\"test0000003:100#1797247732946\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247732946,\"sent\":1797247762951},{\"key\":\"test0000004:100#1797247736591\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247736591,\"sent\":1797247762951},{\"key\":\"test0000050:100#1797247739845\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247739845,\"sent\":1797247762951},{\"key\":\"test0000010:100#1797247743095\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247743095,\"sent\":1797247762951},{\"key\":\"test0000053:100#1797247746360\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247746360,\"sent\":1797247762951},{\"key\":\"test0000005:100#1797247749612\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247749612,\"sent\":1797247762951},{\"key\":\"test0000012:100#1797247763358\",\"id\":\"test0000012:100\",\"hook\":\"Testmoment 12 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247763358,\"sent\":1797247770139},{\"key\":\"test0000007:100#1797247767789\",\"id\":\"test0000007:100\",\"hook\":\"Testmoment 7 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247767789,\"sent\":1797247770171},{\"key\":\"test0000007:100#1797247769189\",\"id\":\"test0000007:100\",\"hook\":\"Testmoment 7 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247769189}]",
-    "notesP2": "[{\"key\":\"test0000029:100#1797247731142\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247731142,\"sent\":1797247762951},{\"key\":\"test0000003:100#1797247732946\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247732946,\"sent\":1797247762951},{\"key\":\"test0000004:100#1797247736591\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247736591,\"sent\":1797247762951},{\"key\":\"test0000050:100#1797247739845\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247739845,\"sent\":1797247762951},{\"key\":\"test0000010:100#1797247743095\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247743095,\"sent\":1797247762951},{\"key\":\"test0000053:100#1797247746360\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247746360,\"sent\":1797247762951},{\"key\":\"test0000005:100#1797247749612\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247749612,\"sent\":1797247762951},{\"key\":\"test0000012:100#1797247763358\",\"id\":\"test0000012:100\",\"hook\":\"Testmoment 12 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247763358,\"sent\":1797247770139},{\"key\":\"test0000007:100#1797247767789\",\"id\":\"test0000007:100\",\"hook\":\"Testmoment 7 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247767789,\"sent\":1797247770171},{\"key\":\"test0000007:100#1797247769189\",\"id\":\"test0000007:100\",\"hook\":\"Testmoment 7 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"f85d49b\",\"at\":1797247769189}]"
+    "notes": "[{\"key\":\"test0000029:100#1797257174091\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257174091,\"sent\":1797257204598},{\"key\":\"test0000003:100#1797257175761\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257175761,\"sent\":1797257204598},{\"key\":\"test0000004:100#1797257179157\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257179157,\"sent\":1797257204598},{\"key\":\"test0000050:100#1797257182178\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257182178,\"sent\":1797257204598},{\"key\":\"test0000010:100#1797257185194\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257185194,\"sent\":1797257204598},{\"key\":\"test0000053:100#1797257188194\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257188194,\"sent\":1797257204598},{\"key\":\"test0000005:100#1797257191194\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257191194,\"sent\":1797257204598},{\"key\":\"test0000084:100#1797257204992\",\"id\":\"test0000084:100\",\"hook\":\"Testmoment 84 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257204992,\"sent\":1797257211772},{\"key\":\"test0000008:100#1797257209421\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257209421,\"sent\":1797257211804},{\"key\":\"test0000008:100#1797257210826\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257210826}]",
+    "notesP2": "[{\"key\":\"test0000029:100#1797257174091\",\"id\":\"test0000029:100\",\"hook\":\"Testmoment 29 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257174091,\"sent\":1797257204598},{\"key\":\"test0000003:100#1797257175761\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257175761,\"sent\":1797257204598},{\"key\":\"test0000004:100#1797257179157\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257179157,\"sent\":1797257204598},{\"key\":\"test0000050:100#1797257182178\",\"id\":\"test0000050:100\",\"hook\":\"Testmoment 50 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257182178,\"sent\":1797257204598},{\"key\":\"test0000010:100#1797257185194\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257185194,\"sent\":1797257204598},{\"key\":\"test0000053:100#1797257188194\",\"id\":\"test0000053:100\",\"hook\":\"Testmoment 53 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257188194,\"sent\":1797257204598},{\"key\":\"test0000005:100#1797257191194\",\"id\":\"test0000005:100\",\"hook\":\"Testmoment 5 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257191194,\"sent\":1797257204598},{\"key\":\"test0000084:100#1797257204992\",\"id\":\"test0000084:100\",\"hook\":\"Testmoment 84 brain\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257204992,\"sent\":1797257211772},{\"key\":\"test0000008:100#1797257209421\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257209421,\"sent\":1797257211804},{\"key\":\"test0000008:100#1797257210826\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"df16239\",\"at\":1797257210826}]"
    },
    "badWalk": [
     {
@@ -1639,10 +1639,10 @@
      "mctx": "Context sentence one for Testmoment 0 beat. Context sentence two names a term.",
      "ctxPx": 15,
      "exPx": 15,
-     "ctxColor": "rgb(212, 202, 182)",
-     "exColor": "rgb(212, 202, 182)",
+     "ctxColor": "rgb(213, 203, 183)",
+     "exColor": "rgb(213, 203, 183)",
      "ctxLabelPx": 13,
-     "ctxLabelColor": "rgb(209, 168, 76)",
+     "ctxLabelColor": "rgb(210, 169, 76)",
      "ctxCaps": "uppercase",
      "ctxLabel": "Context",
      "hook": true,
@@ -1943,7 +1943,7 @@
    "tabsMax": {
     "video1": 0,
     "audio": 6,
-    "text": 6,
+    "text": 0,
     "video2": 3
    },
    "errors": [],
