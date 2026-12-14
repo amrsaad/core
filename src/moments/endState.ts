@@ -36,6 +36,16 @@ export const focusDiagLine = (from: string | null | undefined, to: string | null
 
 export const mixNullLine = (poolLen: number, free: number): string => `mix: null (pool ${poolLen}, free ${free})`;
 
+/**
+ * Runde 85: Die Zeile "mix: null" kommt je Lage einmal. Die Lage ist Pool, freie Momente und Länge der Warteschlange. Sie wird NICHT zurückgesetzt, wenn
+ * zwischendurch ein Moment gefunden wird: Neuplanen (Netz wurde schlecht) gibt die Momente der Schlange kurz frei und wählt dieselben wieder, danach
+ * stand dieselbe Zeile ein zweites Mal im Protokoll. Ein Fokuswechsel oder eine längere Schlange ist eine neue Lage und schreibt wieder.
+ */
+export const mixNullDecision = (last: string, poolLen: number, free: number, queueLen: number): { log: boolean; key: string } => {
+  const key = `${poolLen}:${free}:${queueLen}`;
+  return { log: key !== last, key };
+};
+
 export interface EndStats {
   form: string;
   /** Momente dieser Form im Pool (auch gesperrte) */

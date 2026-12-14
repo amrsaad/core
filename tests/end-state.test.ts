@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { discardedIds, endDiagLine, endStats, focusDiagLine, focusReplanMode, freeCount, mixNullLine } from '../src/moments/endState';
+import { discardedIds, endDiagLine, endStats, focusDiagLine, focusReplanMode, freeCount, mixNullDecision, mixNullLine } from '../src/moments/endState';
 import { endSessionFocus, FOCUS_EVENT, FOCUS_KEY, writeFocus } from '../src/moments/focus';
 import { newMomentCursor, nextMoment } from '../src/moments/mix';
 import type { Moment } from '../src/moments/types';
@@ -84,6 +84,18 @@ describe('Zeilen der Endseite', () => {
   });
   it('mix: null nennt Pool und freie Momente', () => {
     expect(mixNullLine(12, 3)).toBe('mix: null (pool 12, free 3)');
+  });
+  it('mix: null kommt je Lage einmal, auch wenn Neuplanen zwischendurch dieselben Momente wählt', () => {
+    const a = mixNullDecision('', 3, 0, 3);
+    expect(a.log).toBe(true);
+    // Neuplanen: Momente frei, wieder gewählt, gleiche Lage (kein Zurücksetzen des Schlüssels)
+    expect(mixNullDecision(a.key, 3, 0, 3).log).toBe(false);
+    // anderer Fokus (Pool 1) ist eine neue Lage, danach wieder Pool 3 ebenfalls
+    const b = mixNullDecision(a.key, 1, 0, 3);
+    expect(b.log).toBe(true);
+    expect(mixNullDecision(b.key, 3, 0, 3).log).toBe(true);
+    // längere Schlange ist eine neue Lage
+    expect(mixNullDecision(a.key, 3, 0, 4).log).toBe(true);
   });
 });
 

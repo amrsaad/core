@@ -28,7 +28,7 @@ import { leaveOf, leaveTimed, newMomentCursor, nextMoment, sessionSkip, SIGNAL, 
 import { attentionStep, makeCtx, newAttention, readConn, type Attention } from './context';
 import { addMissed, bumpCell, bumpColdNetStart, bumpPair, hourKey } from './signals';
 import { clearFocus, focusActive, focusFilter, focusLabel, inFocus, readFocus, subscribeFocus, type Focus } from './focus';
-import { discardedIds, endDiagLine, endStats, focusDiagLine, focusReplanMode, freeCount, mixNullLine } from './endState';
+import { discardedIds, endDiagLine, endStats, focusDiagLine, focusReplanMode, freeCount, mixNullDecision, mixNullLine } from './endState';
 import { bumpStart, dropOverStarted, isQuickSkip, markRejected, quickSkip, resumeSaved, setTabCursor, START_MAX } from './tabs';
 import { applyEffect, confirmLine, signal, skip as skipRule, type Effect } from './learn';
 import { blockedIds, canMarkSeen, clampRate, clearSwipe, DEFAULT_RATE, dropBlocked, nextRate, rateOf, swipeBlocked, swipeIfReady, SWIPE_BLOCK_DAYS, type Rate } from '../lib/state';
@@ -378,7 +378,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Stelle, an der ein Moment nach dem Neuaufbau der Player weiterläuft */
   const resume = useRef<{ mid: string; pos: number } | null>(null);
   const bad = useRef(new Set<string>());
-  /** Runde 47: Lage der letzten Zeile "mix: null" (eine Zeile je Lage) */
+  /** Runde 47: Lage der letzten Zeile "mix: null" (eine Zeile je Lage), Runde 85 mit Länge der Warteschlange und ohne Zurücksetzen */
   const mixNullKey = useRef('');
   // Hintergrund-Wiedergabe (Entscheidung 13)
   const ledger = useRef(new EndLedger());
@@ -663,14 +663,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           if (!m) {
             // Runde 47: einmalige Zeile je Lage, wenn die Mischung nichts mehr liefert (kein freier Moment oder nur Folgen aus dem Verlauf der letzten 10)
             const nf = freeCount(pool, s.momentSeen, s.mutedChannels, cursor.current!.used);
-            const key = `${pool.length}:${nf}`;
-            if (mixNullKey.current !== key) {
-              mixNullKey.current = key;
+            // Runde 85: kein Zurücksetzen beim nächsten Fund. Ein Neuplanen (Netz schlecht) gibt die Momente kurz frei und wählt dieselben wieder, die Lage bleibt dieselbe.
+            const nl = mixNullDecision(mixNullKey.current, pool.length, nf, queue.current.length);
+            if (nl.log) {
+              mixNullKey.current = nl.key;
               diag.current.push(mixNullLine(pool.length, nf));
             }
             break;
           }
-          mixNullKey.current = '';
           if (!bad.current.has(m.videoId)) queue.current.push(m);
         }
       };
