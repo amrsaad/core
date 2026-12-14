@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T07:53:15.364Z",
+ "at": "2026-12-14T09:30:54.381Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 26,
    "diagSample": [
-    "3hjo sync: first upload released (sync now) after 3.2 s",
-    "3hjo sync: packed 2 kB to 1 kB in 9 ms",
-    "3hjo sync: PUT ok 2 kB in 0.0 s",
-    "3hjo app: hidden"
+    "o8kh sync: first upload released (sync now) after 3.1 s",
+    "o8kh sync: packed 2 kB to 1 kB in 10 ms",
+    "o8kh sync: PUT ok 2 kB in 0.0 s",
+    "o8kh app: hidden"
    ],
-   "writeDelayMs": 10042,
+   "writeDelayMs": 10045,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 352,
+   "lastSyncShownMs": 355,
    "syncDisplay": [
     {
-     "at": 352,
+     "at": 355,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 25,
+   "diagLines": 26,
    "diagSample": [
-    "yok9 sync: first upload released (sync now) after 3.1 s",
-    "yok9 sync: packed 2 kB to 1 kB in 15 ms",
-    "yok9 sync: PUT ok 2 kB in 0.0 s",
-    "yok9 app: hidden"
+    "jwjv sync: first upload released (sync now) after 3.1 s",
+    "jwjv sync: packed 2 kB to 1 kB in 16 ms",
+    "jwjv sync: PUT ok 2 kB in 0.0 s",
+    "jwjv app: hidden"
    ],
-   "writeDelayMs": 10024,
+   "writeDelayMs": 10031,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 116,
+   "lastSyncShownMs": 162,
    "syncDisplay": [
     {
-     "at": 115,
+     "at": 162,
      "t": "Last sync: just now"
     }
    ],
