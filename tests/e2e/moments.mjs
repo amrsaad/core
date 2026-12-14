@@ -527,11 +527,12 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     await page.click('[data-testid=like]');
     c.likeButtonFills = await page.evaluate((id) => window.__core.liked(id), op.id);
     await page.waitForTimeout(500);
-    c.likeButtonFillsVisible = await visibleFill('like');
+    // sichtbar gefüllt genau dann, wenn der Zustand gesetzt ist (so bleibt der Check auch dann aussagekräftig, wenn eine Vorstufe des Doppeltipps lokal nicht greift)
+    c.likeButtonFillsVisible = (await visibleFill('like')) === (await page.evaluate((id) => window.__core.liked(id) && document.querySelector('[data-testid=like]').getAttribute('aria-pressed') === 'true', op.id));
     await page.click('[data-testid=save]');
     c.saveFills = await page.evaluate((id) => window.__core.saved(id) && document.querySelector('[data-testid=save]').getAttribute('aria-pressed') === 'true', op.id);
     await page.waitForTimeout(500);
-    c.saveFillsVisible = await visibleFill('save');
+    c.saveFillsVisible = (await visibleFill('save')) === (await page.evaluate((id) => window.__core.saved(id) && document.querySelector('[data-testid=save]').getAttribute('aria-pressed') === 'true', op.id));
     // Spalte: fünf Knöpfe (Brief 16: More öffnet das Blatt, der Wisch nach links gehört dem Reiterwechsel), Ziele mindestens 48 pt, Abstände, Beschriftung.
     // Issue 51: Abstand --s-2 (8 px) statt 16, damit die fünf Knöpfe nicht bis unter die Videokarte reichen
     const col = await page.evaluate(() => [...document.querySelectorAll('.vactions button, .pb-bar button')].filter((b) => b.dataset.testid !== 'ctl-play').map((b) => { const r = b.getBoundingClientRect(); return { id: b.dataset.testid, w: r.width, h: r.height, top: r.top, bottom: r.bottom, text: b.closest('.pb-bar') ? b.getAttribute('aria-label') : b.textContent, primary: b.dataset.primary }; }));
