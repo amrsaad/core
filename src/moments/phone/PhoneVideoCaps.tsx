@@ -37,7 +37,7 @@ function PhoneVideoCapsView({ id, cues, idx, ghost }: PhoneVideoCapsProps) {
   const now = clean(cues[idx]?.[1]);
   const next = clean(cues[idx + 1]?.[1]);
   // Richtung des Feldes (Zeilenhöhe, Platz): folgt der ersten Zeile des Moments, nicht der laufenden
-  const sample = clean(cues[0]?.[1]);
+  const sample = cues.some((q) => isArabic(q[1])) ? 'ا' : clean(cues[0]?.[1]);
 
   // Stufe der aktuellen Zeile: 24 px, braucht sie mehr als zwei Zeilen, 21 px (Platz für drei). Gemessen an der echten Breite, nie an Zeichenzahlen.
   const fit = () => {

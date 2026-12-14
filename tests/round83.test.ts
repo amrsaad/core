@@ -20,7 +20,11 @@ describe('Runde 83 Teil A: Kartenwechsel', () => {
     expect(swipeSrc).toMatch(/SPRING_BACK: Spring = \{ response: 0\.26, damping: 1 \}/);
   });
   it('Zurückschnappen übernimmt das Tempo des Fingers nur begrenzt (nie über die Ruhelage)', () => {
-    expect(feed).toContain('springTo(0, commitVelocity(mot.current.y, v * 1000, SPRING_BACK), SPRING_BACK');
+    expect(feed).toContain('phoneRef.current ? commitVelocity(mot.current.y, v * 1000, SPRING_BACK) : v * 1000');
+    // Mac und Querformat behalten die Federn von vor Runde 83
+    expect(swipeSrc).toMatch(/SPRING_COMMIT_WIDE: Spring = \{ response: 0\.28, damping: 1 \}/);
+    expect(swipeSrc).toMatch(/SPRING_BACK_WIDE: Spring = \{ response: 0\.36, damping: 0\.86 \}/);
+    expect(feed).toContain('const back = phoneRef.current ? SPRING_BACK : SPRING_BACK_WIDE;');
   });
   it('die Überblendung schreibt nur opacity und transform (kein Layout, keine Skalierung, keine Drehung)', () => {
     const fn = feed.slice(feed.indexOf('const paintCards = '), feed.indexOf('/** Ebenen nur bewegen'));
@@ -136,7 +140,8 @@ describe('Runde 83 Teil C: Fließtext an den zwei Reststellen', () => {
 
 describe('Runde 83 Nachbesserung: Meta-Gruppe und ruhige Vorschau', () => {
   it('Tempo-Taste: Breite nach Inhalt, Quelle-Taste stößt daran (kein Überdecken), Symbol direkt links von "2x"', () => {
-    expect(css).toMatch(/\.pv-meta \.pv-rate \{[^}]*width: auto;[^}]*padding: 0;/);
+    // Trefferfläche reicht über den freien rechten Rand (24 px), der Text bleibt bündig mit dem Inhaltsrand
+    expect(css).toMatch(/\.pv-meta \.pv-rate \{[^}]*width: auto;[^}]*margin: -10px -24px -10px 0; padding: 0 24px 0 0;/);
     expect(css).toContain('.pv-meta .ph-src:has(+ .pv-rate) { margin-right: -8px; }');
   });
   it('Nachbarkarte ohne Standbild: ruhige Fläche statt Bruchbild (nur Handy-Ansicht, nicht der aktuelle Slot)', () => {

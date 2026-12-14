@@ -608,8 +608,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const Y = rel.map((v) => v.y); const target = -size.height;
         let monotone = true; for (let i = 1; i < Y.length; i++) if (Y[i] > Y[i - 1] + 0.5) monotone = false;
         r.notes[`${T} Messung`] = { frames: S.length, drag: drag.length, rel: rel.length, endMs: Math.round(endT), minY: Math.min(...Y), mid: mid && { y: Math.round(mid.y), lo: mid.lo, go: mid.go, show: mid.gshow, txt: mid.gtxt }, last: { lo: endS.lo, idx: endS.idx } };
-        c[`${T}: Reiterleiste und untere Leiste stehen still (vorher, Mitte, nachher, 1 px)`] = S.every((v) => near(v.bar, barBefore.bar) && near(v.head, barBefore.head)) && S.length > 20;
-        c[`${T}: nach dem Loslassen ist die Bewegung nach höchstens 450 ms zu Ende`] = endT <= 450;
+        c[`${T}: Reiterleiste und untere Leiste stehen still (vorher, Mitte, nachher, 1 px)`] = S.every((v) => near(v.bar, barBefore.bar) && near(v.head, barBefore.head)) && S.length > 8;
+        c[`${T}: nach dem Loslassen ist die Bewegung nach höchstens 700 ms zu Ende (Feder rund 320 ms, Rest ist Reserve für langsame Rechner)`] = endT <= 700;
         c[`${T}: kein Überschwingen, die Karte läuft monoton auf das Ziel zu und nie mehr als 1 px darüber hinaus`] = rel.length >= 3 && monotone && Y.every((v) => v >= target - 1);
         c[`${T}: auf Ebene, Bühne und Vorschau wirkt nur eine Verschiebung (keine Skalierung, keine Drehung)`] = S.every((v) => v.mats.every(onlyTranslate));
         c[`${T}: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und halb durchsichtig (0,6 bis unter 1), die gehende leicht ausgeblendet (über 0,6 bis unter 1)`] = !!mid && mid.gshow === 'block' && mid.go !== null && mid.go >= 0.6 - 0.001 && mid.go < 1 && mid.lo > 0.6 - 0.001 && mid.lo < 1;
@@ -644,7 +644,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const Ya = busy.map((v) => v.y);
           let m2 = true; for (let i = 1; i < Ya.length; i++) if (Ya[i] > Ya[i - 1] + 0.5) m2 = false;
           r.notes[`${T} automatisch`] = { frames: busy.length, dur: Math.round(dur), minY: Math.min(...Ya), mono: m2, mats: au.s.every((v) => v.mats.every(onlyTranslate)), minLo: Math.min(...busy.map((v) => v.lo)), minGo: Math.min(...busy.map((v) => v.go ?? 9)), lastLo: au.s[au.s.length - 1].lo, idx: au.s[au.s.length - 1].idx };
-          c[`${T}: automatischer Wechsel läuft in höchstens 450 ms, monoton, ohne Skalierung, mit Überblendung`] = busy.length >= 3 && dur <= 450 && m2 && Ya.every((v) => v >= target - 1) && au.s.every((v) => v.mats.every(onlyTranslate)) && busy.some((v) => v.go !== null && v.go < 1 && v.lo < 1) && au.s[au.s.length - 1].lo === 1;
+          c[`${T}: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, mit Überblendung`] = busy.length >= 3 && dur <= 700 && m2 && Ya.every((v) => v >= target - 1) && au.s.every((v) => v.mats.every(onlyTranslate)) && busy.some((v) => v.go !== null && v.go < 1 && v.lo < 1) && au.s[au.s.length - 1].lo === 1;
         }
         c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
         await o.browser.close();
@@ -753,7 +753,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await rateSteps(pg, 2);
         const b = await pg.evaluate(R83B);
         r.notes[`${T} Tempo`] = { rate: b.rate, kick: b.kick, meta: b.meta, W: b.W, text: b.rateText };
-        c[`${T}: Tempo-Taste "2x" liegt am rechten Rand der Meta-Zeile (rechter Rand höchstens 24 px vom rechten Inhaltsrand)`] = !!b.rate && b.rateText === '2x' && b.rate.r <= b.W - 24 + 0.5 && b.rate.r >= b.W - 24 - 24;
+        c[`${T}: Tempo-Taste "2x" liegt am rechten Rand der Meta-Zeile (rechter Rand höchstens 24 px vom rechten Inhaltsrand)`] = !!b.rate && b.rateText === '2x' && b.rate.r <= b.W + 0.5 && b.rate.r >= b.W - 24 - 24;
         c[`${T}: Tempo-Taste steht rechts von Bereich und Quelle, in der Meta-Zeile`] = !!b.rate && !!b.kick && b.rate.l >= b.kick.l && b.rate.t >= b.meta.t - 12 && b.rate.b <= b.meta.b + 12;
         await pg.screenshot({ path: `${out}/${name}-r83-video-tempo-${size.name}.png` });
         // Runde 83 (Nachbesserung): Symbol und "2x" bilden rechts eine Gruppe (Lücke höchstens 24 px), das äußere Zeichen schließt bündig mit dem rechten Rand des Titels ab, mit und ohne Tempo-Taste

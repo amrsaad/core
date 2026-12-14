@@ -29,6 +29,9 @@ export interface Spring {
 export const SPRING_COMMIT: Spring = { response: 0.2, damping: 1 };
 /** Zurückschnappen und Gummiband: Runde 83 ebenfalls kritisch gedämpft, kein sichtbares Nachfedern (vorher response 0.36 und damping 0.86, schwang leicht über) */
 export const SPRING_BACK: Spring = { response: 0.26, damping: 1 };
+/** Mac-Ansicht und Querformat: Federn wie vor Runde 83 (Runde 83 ändert nur die Handy-Ansicht im Hochformat) */
+export const SPRING_COMMIT_WIDE: Spring = { response: 0.28, damping: 1 };
+export const SPRING_BACK_WIDE: Spring = { response: 0.36, damping: 0.86 };
 /**
  * Runde 83: Fortschritt eines Kartenwechsels (0 bis 1) aus der Verschiebung y und der Höhe h. Er steuert die Deckkraft der gehenden und der ankommenden Karte
  * und den kleinen Versatz des ankommenden Inhalts. Beim Gummiband am Feedende (mehr als eine Höhe ist nie möglich) und bei y 0 ist er 0.

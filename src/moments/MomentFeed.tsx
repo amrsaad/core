@@ -63,7 +63,7 @@ import { HOOK_LINE_PT, hookStep } from './hook';
 import { cleanText, cutText, textParagraphs, FIT_FULL, fitCut, isTruncated, pickCutStep, pickStep, sameFit, sentenceEnds, TEXT_STEPS, versePieces, type TextFit } from './textfit';
 import { makeRng } from './rng';
 import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
-import { addFrames, atRest, CARD_FADE, cardProgress, commitVelocity, dragY, frameSample, incomingOpacity, incomingShift, outgoingOpacity, release, SPRING_BACK, SPRING_COMMIT, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
+import { addFrames, atRest, CARD_FADE, cardProgress, commitVelocity, dragY, frameSample, incomingOpacity, incomingShift, outgoingOpacity, release, SPRING_BACK, SPRING_BACK_WIDE, SPRING_COMMIT, SPRING_COMMIT_WIDE, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
 import { saveGate } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
 import { atEnd, EndLedger, isBackground, onLeave } from './background';
@@ -3042,15 +3042,16 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (dir === 0) {
       // Brief 23 (iOS): ein im Wisch-Handler gestarteter Nachbar bleibt nicht laufen, wenn die Seite zurückfedert
       undoGesturePlay();
-      // Runde 83: Tempo zum Ziel hin wird begrenzt, die Seite federt nie über die Ruhelage hinaus (kein Nachfedern)
-      springTo(0, commitVelocity(mot.current.y, v * 1000, SPRING_BACK), SPRING_BACK, () => {
+      // Runde 83 (nur Handy-Ansicht): Tempo zum Ziel hin wird begrenzt, die Seite federt nie über die Ruhelage hinaus (kein Nachfedern). Mac und Querformat federn wie vor Runde 83.
+      const back = phoneRef.current ? SPRING_BACK : SPRING_BACK_WIDE;
+      springTo(0, phoneRef.current ? commitVelocity(mot.current.y, v * 1000, SPRING_BACK) : v * 1000, back, () => {
         endMotion();
         endMeter(true);
       });
       return;
     }
     const target = -dir * H;
-    springTo(target, commitVelocity(mot.current.y - target, v * 1000), SPRING_COMMIT, () => {
+    springTo(target, commitVelocity(mot.current.y - target, v * 1000, phoneRef.current ? SPRING_COMMIT : SPRING_COMMIT_WIDE), phoneRef.current ? SPRING_COMMIT : SPRING_COMMIT_WIDE, () => {
       const next = idxRef.current + dir;
       // Erst jetzt die Arbeit: Player laden, Nachbarn vorladen, Zustand schreiben. Die Bühne bleibt bis zur neuen Zeichnung am Ziel stehen.
       goTo(next);
@@ -4334,7 +4335,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       setTextFit(FIT_FULL);
       return;
     }
-    const col = textBox.current;
+    const col = textBox.current?.querySelector<HTMLElement>('.vtext-col');
     const meas = col?.querySelector<HTMLElement>('.vtext-measure');
     if (!col || !meas) return;
     let last: TextFit | null = null;
@@ -4807,7 +4808,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
               {form === 'audio' ? (
                 <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={-1} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={false} />
               ) : (
-                <PhoneVideo ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} cues={nb.cues ?? NO_CUES} cueIdx={-1} captionsOn={caps} rate={rateOf(state.settings)} notes={false} />
+                <PhoneVideo ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} cues={nb.cues ?? NO_CUES} cueIdx={-2} captionsOn={caps} rate={rateOf(state.settings)} notes={false} />
               )}
             </div>
           );
