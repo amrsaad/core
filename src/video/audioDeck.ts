@@ -3816,8 +3816,11 @@ export class AudioDeck {
     this.el = old;
     this.forceEl = old;
     const play = this.want;
-    this.start(clip, play, true, sp.from, 'swap refused', true);
-    this.forceEl = null;
+    try {
+      this.start(clip, play, true, sp.from, 'swap refused', true);
+    } finally {
+      this.forceEl = null;
+    }
     return true;
   }
 
@@ -3834,7 +3837,10 @@ export class AudioDeck {
     }
     // Runde 82: eine Ablehnung, die noch im Tausch selbst kommt (play() wirft sofort), wird nach dem Tausch behandelt: das alte Element wird erst am Ende von swapEntry angehalten
     if (name === 'NotAllowedError' && why === 'swap' && this.swapBusy) {
-      queueMicrotask(() => this.rejected(e, why));
+      queueMicrotask(() => {
+        this.swapBusy = false;
+        this.rejected(e, why);
+      });
       return;
     }
     if (name === 'NotAllowedError' && this.el) {
@@ -3858,10 +3864,7 @@ export class AudioDeck {
         this.unlockedEls.delete(sp.target);
         this.realEls.delete(sp.target);
         this.unlockWho.delete(sp.target);
-        if (this.refusedKey !== c.key) {
-          this.refusedKey = c.key;
-          this.diag(`bg: play rejected ${name}`);
-        }
+        // refusedKey bleibt hier frei: der Moment spielt nach dem Ausweg weiter, der Anstoß bei canplay und die Netzmessung dürfen nicht gesperrt sein
         if (this.carrierFallback(sp, c)) return;
       }
       this.snd = reduceSound(this.snd, 'refused', this.soundView(this.el));
