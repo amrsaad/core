@@ -1,5 +1,6 @@
 // E2E Runde 41: Video wartet nicht länger als 3 s auf einen Moment ohne erstes Bild (VIDEO_SWITCH), nur nachgebaute Quellen, kein echtes Netz.
 // Pool: HLS-Momente (Form video). Nur ted-2 hängt (kein Bild), die anderen sind bereit (nachgebaut, die Elemente laufen wie in den anderen E2E mit der nachgebauten API).
+// Runde 84: Fall (a) gilt nur noch für automatisch erreichte Momente (loadhold B), der erste Moment nach dem Start ist ein Nutzer-Moment: kein Wechsel, Tippfläche nach 12 s.
 // Prüft: (a) steht ein hängender Moment vorn, wechselt die App von selbst auf einen bereiten, in unter 5 s nach dem Wechsel auf den hängenden, mit der Zeile
 // "video: switch A -> B after N ms" und danach "video: switch ok B", (b) der verlassene Moment bleibt ungesehen und zählt nicht als Skip,
 // (c) ein spielender Moment wird nie ersetzt, (d) Ambient: ein weißes Vorschaubild ergibt keinen hellgrauen Schleier (Pixel unter 45), in der klassischen Ansicht (&phone=0), denn in der Handy-Ansicht ist die Fläche ausgeblendet (Runde 65: dort wird nichts gezeichnet).
@@ -76,6 +77,8 @@ try {
     const d = await diag();
     sw = d.find((l) => /video: switch ted-\d+:\d+ -> /.test(l)) ?? null;
     if (sw && d.some((l) => /video: switch ok /.test(l))) break;
+    // Runde 84: ohne Wechsel (Nutzer-Moment) reicht es, die Tippfläche nach 12 s abzuwarten
+    if (!YT_POOL && firstId === 'ted-2:100' && d.some((l) => /^video: waiting for tap ted-2:100 \(slow start\)$/.test(l))) break;
   }
   const d = await diag();
   results.notes.first = firstId;
@@ -86,19 +89,21 @@ try {
     results.notes.switches = all;
     const ok = (l) => { const m = /video: switch (\S+) -> (\S+) after (\d+) ms/.exec(l); return !!m && !m[1].startsWith('ted-') && m[2].startsWith('ted-') && Number(m[3]) >= 3000; };
     c.switchesOnlyYtToHls = all.every(ok);
-    c.noReadyLineOrSwitch = all.length > 0 || d.some((l) => /video: no ready neighbor after 3\.\d s /.test(l));
+    c.noReadyLineOrSwitch = all.length > 0 || d.some((l) => /video: no ready neighbor after 3\.\d s /.test(l)) || d.some((l) => /^video: no skip while loading /.test(l));
     c.noErrors = errors.length === 0;
   } else {
   const startsHanging = firstId === 'ted-2:100';
   results.notes.startsHanging = startsHanging;
   if (startsHanging) {
-    c.switched = !!sw;
-    const ms = Number(/after (\d+) ms/.exec(sw ?? '')?.[1] ?? 0);
-    results.notes.switchMs = ms;
-    c.switchBetween2500and6s = ms >= 2500 && ms <= 6000;
-    c.switchOk = d.some((l) => /video: switch ok ted-\d+:\d+ first frame \d+ ms after the switch/.test(l));
-    c.leftNotSeen = !!sw && (await page.evaluate((id) => window.__core.probe(id).seen, /video: switch (ted-\d+:\d+)/.exec(sw)?.[1])) === null;
-    c.leftNoSkip = !!sw && (await page.evaluate((id) => window.__core.probe(id).skips, /video: switch (ted-\d+:\d+)/.exec(sw)?.[1])) == null;
+    // Runde 84 (Prüferauflage H2): der erste Moment nach dem Start ist ein vom Nutzer angesteuerter Moment (Herkunft tab). Er wird nicht ersetzt: kein "video: switch",
+    // Zeile "no skip while loading ... via=tab", nach 12 s die Tippfläche (Zeile "waiting for tap ... (slow start)"). Früher (Runde 41) kam hier der Wechsel nach 2,5 bis 6 s,
+    // er gilt jetzt nur noch für automatisch erreichte Momente (e2e loadhold, Fall B).
+    c.notSwitched = !sw && !d.some((l) => /^video: switch ted-/.test(l));
+    c.noSkipLine = d.some((l) => /^video: no skip while loading ted-2:100 via=tab waited=\d+$/.test(l));
+    c.tapSurfaceSlowStart = d.some((l) => /^video: waiting for tap ted-2:100 \(slow start\)$/.test(l));
+    c.stillSameMoment = (await page.evaluate(() => window.__core.moment()?.id)) === 'ted-2:100';
+    c.leftNotSeen = (await page.evaluate(() => window.__core.probe('ted-2:100').seen)) === null;
+    c.leftNoSkip = (await page.evaluate(() => window.__core.probe('ted-2:100').skips)) == null;
   } else {
     // Der erste Moment liefert: nie ersetzen, solange er spielt
     await sleep(6000);
