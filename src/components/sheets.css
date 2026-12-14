@@ -254,6 +254,10 @@ html {
 .vcap-hook { margin: 0 0 var(--s-3); font-size: var(--t-row); line-height: var(--t-row-lh); font-weight: var(--w-tab); }
 .vcap-text { margin: 0 0 var(--s-4); white-space: pre-line; font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--body); }
 .vcap-text[dir='rtl'] { font-family: var(--font-ar); font-size: var(--t-reading); line-height: 1.9; }
+/* Runde 83 (Handy): Fließtext, ein Umbruch in den Daten ist kein Absatz (textParagraphs), Absätze mit Abstand */
+.vcap-text.vcap-flow { white-space: normal; text-wrap: pretty; }
+.vcap-flow > p { margin: 0 0 var(--s-3); }
+.vcap-flow > p:last-child { margin-bottom: 0; }
 .vcap-context { margin: 0 0 var(--s-4); }
 .vcap-ctx-label { display: block; margin-bottom: var(--s-1); font-size: var(--t-meta); line-height: var(--t-meta-lh); font-weight: var(--w-tab); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--kicker); }
 .vcap-ctx-text { margin: 0; font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--body); }

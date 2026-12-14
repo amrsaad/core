@@ -5,7 +5,7 @@ import { AREA_COLOR, AREA_LABEL } from '../lib/labels';
 import { atTime, closesCaption } from './hook';
 import { momentText } from './form';
 import { isArabic, type Moment } from './types';
-import { cleanText } from './textfit';
+import { cleanText, textParagraphs } from './textfit';
 
 /** Kontext zur Stelle (zwei Sätze), klein und gedämpft unter dem Ausschnitt. Fehlt das Feld oder ist es leer, wird nichts gezeigt. */
 export function ContextLine({ text, testid }: { text?: string; testid: string }) {
@@ -25,7 +25,7 @@ export function ContextLine({ text, testid }: { text?: string; testid: string })
  * darunter der Kontext (falls vorhanden), dann Sprecher, Folge, Stelle. Das Video läuft darüber weiter, nichts wird pausiert.
  * Zu: Tipp außerhalb oder Wischen nach unten.
  */
-export function CaptionSheet({ m, speaker, onClose, onEnd }: { m: Moment; speaker: string; onClose: () => void; /** Das Ende des Blatts ist sichtbar (Text-Reiter: gesehen, wenn der gekürzte Text hier zu Ende gelesen ist) */ onEnd?: () => void }) {
+export function CaptionSheet({ m, speaker, onClose, onEnd, flow }: { m: Moment; speaker: string; onClose: () => void; /** Das Ende des Blatts ist sichtbar (Text-Reiter: gesehen, wenn der gekürzte Text hier zu Ende gelesen ist) */ onEnd?: () => void; /** Runde 83 (Handy-Ansicht): der Text steht als Fließtext (ein Umbruch in den Daten ist kein Absatz, eine Leerzeile gibt einen Absatz, bei Takeaways ist jeder Umbruch ein Absatz). Mac-Ansicht und Querformat bleiben, wie sie waren. */ flow?: boolean }) {
   const y = useRef(0);
   const [q, setQ] = useState('');
   const box = useRef<HTMLDivElement>(null);
@@ -62,9 +62,15 @@ export function CaptionSheet({ m, speaker, onClose, onEnd }: { m: Moment; speake
           </button>
         </div>
         <h2 className="vcap-hook" data-testid="caption-hook">{cleanText(m.hook)}</h2>
-        {t && (
+        {t && flow ? (
+          <div className="vcap-text vcap-flow" data-testid="caption-excerpt" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} style={ar ? { textAlign: 'right' } : undefined}>
+            {textParagraphs(t, m.kind === 'takeaway').map((pp, k) => (
+              <p key={k}>{pp}</p>
+            ))}
+          </div>
+        ) : t ? (
           <p className="vcap-text" data-testid="caption-excerpt" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} style={ar ? { textAlign: 'right' } : undefined}>{t}</p>
-        )}
+        ) : null}
         <ContextLine text={m.context} testid="caption-context" />
         <dl className="vcap-meta" data-testid="caption-meta">
           <div><dt>Speaker</dt><dd>{speaker}</dd></div>

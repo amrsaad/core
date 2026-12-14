@@ -469,6 +469,10 @@ a.vtext-source { text-decoration: underline; text-underline-offset: 3px; }
 .recall-peekhead { flex: none; display: flex; justify-content: flex-end; }
 .recall-peekclose { min-height: var(--hit); min-width: var(--hit); padding: 0 var(--s-3); margin-inline-end: calc(-1 * var(--s-3)); background: none; border: 0; color: var(--muted); font-size: var(--t-meta); line-height: var(--t-meta-lh); font-weight: var(--w-tab); text-decoration: underline; text-underline-offset: 3px; }
 .recall-peektext { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; white-space: pre-line; overflow-wrap: anywhere; font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--body); }
+/* Runde 83 (Handy): Fließtext statt eines Satzes je Zeile, Absätze mit Abstand */
+.recall-peektext.recall-peekflow { white-space: normal; text-wrap: pretty; }
+.recall-peekflow > p { margin: 0 0 var(--s-3); }
+.recall-peekflow > p:last-child { margin-bottom: 0; }
 /* Bereich und Sprecher stehen schon im Kopf der Seite, das Vorschaubild hat ein Text-Moment nicht */
 .vrecall-page .recall-source { display: none; }
 

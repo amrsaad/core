@@ -6,7 +6,7 @@ import { formOf } from './form';
 import { isArabic, thumbOf, type Moment } from './types';
 import { sourceLine } from './source';
 import { FIT_LEVELS, RECALL_TOP_MIN, RECALL_TOP_MIN_DONE, pickRecallFit, recallSwipe, recallTop, recallTopDone } from './recallfit';
-import { cleanText } from './textfit';
+import { cleanText, textParagraphs } from './textfit';
 
 /** Bezug oben auf der Abrufkarte (Issue 42): Hook und Quelle des Ursprungs-Moments, Sprache und Richtung folgen dem Moment */
 export function originOf(m: Moment): { hook: string; dir: 'rtl' | 'ltr'; source: string } {
@@ -25,7 +25,7 @@ export function RecallHook({ text, dir, className, as: Tag = 'p' }: { text: stri
 }
 
 /** Knopf "Show text". Der Ursprungstext öffnet als Überlagerung über der Abrufseite (eigener scrollbarer Bereich mit "Close"), nie im Fluss. Tipp und Wisch bleiben im Bereich. */
-export function RecallTextPeek({ text, dir }: { text: string; dir: 'rtl' | 'ltr' }) {
+export function RecallTextPeek({ text, dir, flow, keepSingle }: { text: string; dir: 'rtl' | 'ltr'; /** Runde 83 (Handy-Ansicht): Fließtext statt eines Satzes je Zeile (textParagraphs), bei Takeaways (keepSingle) ist jeder Umbruch ein Absatz */ flow?: boolean; keepSingle?: boolean }) {
   const [open, setOpen] = useState(false);
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
   return (
@@ -40,8 +40,8 @@ export function RecallTextPeek({ text, dir }: { text: string; dir: 'rtl' | 'ltr'
               Close
             </button>
           </div>
-          <div className="recall-peektext" data-testid="recall-peektext" dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'} tabIndex={0}>
-            {text}
+          <div className={flow ? 'recall-peektext recall-peekflow' : 'recall-peektext'} data-testid="recall-peektext" dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'} tabIndex={0}>
+            {flow ? textParagraphs(text, !!keepSingle).map((pp, k) => <p key={k}>{pp}</p>) : text}
           </div>
         </div>
       )}
