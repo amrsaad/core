@@ -4597,7 +4597,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             <div className="vframe">
               <div ref={(el) => (slot.host = el)} />
             </div>
-            {posterOf(mm, ph && form === 'audio' ? (offset === 0 || offset === 1 ? 'art' : 'none') : undefined)}
+            {posterOf(mm, ph && form === 'audio' ? (offset === 0 || offset === 1 ? 'art' : 'none') : undefined, ph && offset !== 0)}
             <div
               ref={(el) => (slot.cover = el)}
               className="vcover"
@@ -4628,7 +4628,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       {/* Geister: der vorige Moment (nur Vorschaubild, er wird erst beim Zurückwischen zum Player) und hinter dem letzten Moment die Endseite */}
       {!single && form !== 'text' && queue.current[idx - 1] && (
         <div className="vslot vghost" style={{ ['--off' as string]: -1 }} aria-hidden="true">
-          {posterOf(queue.current[idx - 1], ph && form === 'audio' ? 'none' : undefined)}
+          {posterOf(queue.current[idx - 1], ph && form === 'audio' ? 'none' : undefined, ph)}
         </div>
       )}
       {!single && form !== 'text' && idx === queue.current.length - 1 && (
@@ -4988,7 +4988,8 @@ const NO_INFO = { onPointerDown: () => {}, onPointerMove: () => {}, onPointerCan
 const NO_CUES: readonly [number, string][] = [];
 
 /** Vorschaubild eines Moments: Video über dem IFrame, Audio mit Cover. Text hat keins. */
-function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {
+/** calm (Runde 83, Handy-Ansicht, Nachbarkarte): lädt das Standbild nicht, steht eine ruhige dunkle Fläche ohne Rahmen und ohne Bruchbild-Symbol */
+function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none', calm?: boolean) {
   if (!mm || mm.form === 'text') return null;
   // Runde 51: iPhone-Ansicht, Audio: das Cover zeigt PhoneAudio selbst. Hier höchstens das Cover des aktiven und des nächsten Moments vorladen, nur mit echtem thumb (nie der Rückfall auf i.ytimg.com), sonst kein Bild.
   if (phoneAudio && mm.audio)
@@ -4997,7 +4998,7 @@ function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {
     return (
       <>
         <Ambient src={thumbOf(mm)} />
-        <Cover className="vposter" src={thumbOf(mm)} />
+        <Cover className="vposter" src={thumbOf(mm)} calm={calm} />
       </>
     );
   return (
@@ -5014,7 +5015,7 @@ function posterOf(mm: Moment | undefined, phoneAudio?: 'art' | 'none') {
  */
 /** fallback (nur Desktop-Audio): nach einem Ladefehler statt der leeren Bildfläche, bei "online" wieder das Bild */
 /** plain (Runde 62, verstecktes Titelbild der iPhone-Ansicht): referrerPolicy und decoding wie beim Vorladen und beim sichtbaren Bild, damit alle drei Anfragen gleich sind */
-function Cover({ src, className, fallback, plain }: { src: string; className: string; fallback?: ReactNode; plain?: boolean }) {
+function Cover({ src, className, fallback, plain, calm }: { src: string; className: string; fallback?: ReactNode; plain?: boolean; calm?: boolean }) {
   const [st, setSt] = useState(() => coverStart(src));
   // Neue Adresse: sofort neuer Zustand, noch im selben Aufbau (kein Bild der alten Adresse im DOM)
   const cur = coverStep(st, { type: 'src', src });
@@ -5025,6 +5026,8 @@ function Cover({ src, className, fallback, plain }: { src: string; className: st
     return () => window.removeEventListener('online', on);
   }, [src]);
   if (cur.bad && fallback) return <>{fallback}</>;
+  // Runde 83: ohne Bild keine Bruchbild-Darstellung (Symbol, heller Rahmen), die Klasse behält Größe und Hintergrund
+  if (cur.bad && calm) return <div className={className} data-bad aria-hidden="true" />;
   return <img key={coverKey(cur)} className={className} {...(plain ? { referrerPolicy: 'no-referrer' as const, decoding: 'async' as const } : {})} src={cur.src} alt="" draggable={false} onError={() => setSt((x) => coverStep(x, { type: 'error' }))} />;
 }
 
