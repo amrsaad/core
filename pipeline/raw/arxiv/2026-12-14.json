@@ -1,0 +1,795 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-14",
+ "records": [
+  {
+   "sourceId": "arxiv:2612.19037",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19037",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+    "abstract": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs. We introduce SCHetch, a benchmark for verifiable printed circuit board (PCB) schematic reconstruction from images, which comprises 2171 samples from real hardware designs. Reconstructing PCB schematic artifacts from images requires several capabilities together. The model must first recognize the hundreds of visual elements in the reference image, including circuit symbols, net labels and wiring connections, then reason about the relationships between these elements, before generating the structured Python code that produces native KiCad schematic designs to complete an end-to-end engineering workflow. We evaluate 13 representative VLMs on SCHetch in terms of symbol retrieval, electrical rule compliance, layout overlap, and netlist accuracy. Our results show that even the strongest models struggle to reproduce circuit connectivity faithfully. The best model, GPT-6-Astra, achieves a mean netlist Jaccard of only 51.9% for retrieval-mode reconstruction. We find that the errors exist at several steps in the reconstruction pipeline. These findings highlight how complex engineering tasks require a composition of VLM capabilities and provide a challenging end-to-end test of capabilities."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:59:57Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19037": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19034",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19034",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+    "abstract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:59:41Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19034": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19031",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19031",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+    "abstract": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:59:07Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19031": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19030",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19030",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "EigenMark : Robust and Undetectable Image Watermarking",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "EigenMark : Robust and Undetectable Image Watermarking",
+    "abstract": "We study robust and computationally undetectable image watermarking for diffusion models. Edits such as crop-resize can preserve visible image content while substantially perturbing the recovered latent, making watermark detection difficult. We introduce EigenMark, a watermarking scheme that draws on cryptography, signal processing, diffusion theory, and high-dimensional statistics. Our main contribution is to identify a stable subspace for watermark embedding that exhibits small recovery error after editing and diffusion inversion. Motivated by the observation that different edits affect different latent directions, we analyze how editing perturbations propagate through diffusion inversion. Under a Gaussian data model, we show that inversion can attenuate perturbations along directions with large data variance. Drawing on high-dimensional covariance estimation, we learn stable subspaces from latent recovery errors by exploiting covariance structure in the Fourier basis. Building on Gunn, Zhao, and Song (ICLR, 2025), we embed pseudorandom codewords in the learned orthonormal subspace. Under an anisotropic Gaussian recovery-error model, we establish a regime in which restricting the code to low-variance coordinates yields asymptotically perfect detection, whereas the full-dimensional detector has no asymptotic power beyond its false-positive rate. Our construction preserves the marginal generation distribution and inherits computational undetectability under the PRC security assumptions. EigenMark demonstrates substantial improvements in robustness over existing watermarking algorithms without compromising image quality. Across 16 edits, mean detection improves over the full-dimensional PRC watermark of Gunn et al. from 66.6% to 95.0% on MS-COCO and from 67.3% to 96.3% on Stable Diffusion Prompts."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:59:06Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19030": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19027",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19027",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "True Friends: Cross-Lingual Alignment for Similar Words in Subword, Character-Based and PIXEL Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "True Friends: Cross-Lingual Alignment for Similar Words in Subword, Character-Based and PIXEL Models",
+    "abstract": "Subword tokenizers often split closely related word forms into entirely different tokens. This has motivated the development of alternative input representations such as characters or visually rendered text. We study how the input representations affect the alignment of words with high surface similarity across languages, both within a script and across the Latin and Cyrillic scripts. To this end, we build a dataset of \\textit{true friends}: word pairs with similar form and shared meaning across related languages, covering 21 Slavic and Germanic languages in Latin and Cyrillic script. We use it in ABX-style meaning-discrimination probes on matched models that differ only in their input representation, probing isolated words, words in context, full sentences, and isolated letters across scripts. We find that character and PIXEL models align isolated true friends almost perfectly, whereas the subword model is not as aligned, especially across scripts. In context and at the sentence level, however, the differences largely disappear. At the level of single letters, character and subword models learn Latin--Cyrillic correspondences without shared input units. PIXEL models confuse letters that look alike but have different sounds in a standalone setup, but this is resolved when the script is clear from the context."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:58:56Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  },
+  {
+   "sourceId": "arxiv:2612.19026",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19026",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+    "abstract": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:58:44Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19026": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19022",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19022",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynamics",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynamics",
+    "abstract": "Polymers are widely used in thermal applications, but most amorphous polymers have low thermal conductivities in the range of 0.1 to 0.5 W/(m K). The chemical space of candidate polymers is enormous, and physical simulation predictions, e.g., molecular dynamics (MD), cost significant time and computational resources. To choose where to sample, experts use their knowledge and intuition of structure-property relationships to select a polymer family. Here, we present PolyCoSci, a recurrent agent harness in which a large language model (LLM) agent starts each search round from the results of earlier rounds, mimicking what a domain expert would do. In each round, the agent defines a candidate polymer family with a substructure query and selects a batch of polymers ranked by a graph neural network (GNN) trained on MD data. It then revises its search from categorical MD outcomes, which indicate whether each result is above, near, or below a set target. We ran two independent campaigns, each with four thermal-conductivity targets from 0.45 to 0.60 W/(m K) and a budget of 80 MD evaluations. The agent cleared all four targets with 27 and 30 evaluations, respectively. In the first campaign, it explored aramids in all three rounds, and 12 of its 27 candidates were at or above 0.45 W/(m K), whereas none of 30 randomly selected polymers was. In the second, it explored para-aramids for three rounds without clearing 0.50 W/(m K), then switched to rigid-rod polyimides and cleared the remaining targets in one round. As a control for this switch, we continued down the GNN ranking of the para-aramid family without the agent. None of the 26 further candidates cleared the 0.55 W/(m K) target. Because the harness recorded each query, batch, and rationale before MD, the record shows how the agent made these search decisions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:57:36Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19022": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19018",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19018",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+    "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:56:09Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19018": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19017",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19017",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Mathematica Incognita: Characterizing Open-Ended Mathematical Exploration in Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Mathematica Incognita: Characterizing Open-Ended Mathematical Exploration in Language Models",
+    "abstract": "Mathematics has long depended on problem-solving as a guidepost for structuring and measuring progress---a methodology that is strongly reflected in the development of mathematical AIs. However, open-ended exploration, as well as the related activities of theory building and asking new research questions, remain under-studied capabilities of language models. In order to evaluate open-ended exploration of language models, we develop a suite of problem-solving tasks within equational theories---sets of equational axioms that define an algebraic structure. This area of math is particularly useful for model evaluation due to the ease of instantiating diverse, self-contained theories that are rarely described in literature, as well as the possibility of using automated reasoning tools to generate problems within these theories which remain difficult for frontier language models. Our experimental tasks evaluate two desiderata of successful explorations: future utility and idea diversity. As a proxy for future utility, we measure the improvement in problem-solving performance when models are provided with an exploration document. We observe clear but uneven benefits from exploration across models and theories, some of which reveal differences in model behavior during the open-ended exploration task.To measure idea diversity, we implement an automated reasoning query tool which enables unambiguous comparison of research ideas across different explorations. We observe a shared core and long tail of useful ideas across models. As language models advance in solving research math problems, studying their behavior during open-ended exploration will become increasingly important for comprehensive understanding of their research capabilities."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:56:07Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.19017": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.19015",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.19015",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SSTC: Towards a Fundamental Understanding of Sample-Specific and Sample-Agnostic Triggers in Backdoor Attacks",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SSTC: Towards a Fundamental Understanding of Sample-Specific and Sample-Agnostic Triggers in Backdoor Attacks",
+    "abstract": "Existing backdoor attack evaluation paradigms primarily analyze the relationship among attack success rate, poisoning rate, and perturbation intensity, while largely overlooking the sample-specificity of triggers. Neglecting this factor can render comparisons between attacks incomplete and potentially misleading, since differences in input-dependent behavior which influence the learnability of backdoor attacks remain unaccounted for. In this paper, we argue that a principled metric for measuring sample-specificity is necessary to enable fair and comprehensive evaluation. We first establish a universal representation of the poison sample generation process and theoretically demonstrate that sample-specificity arises exclusively from its nonlinear components. Based on this structural insight, we propose a dual-model evaluation framework, termed Sample-Specific Trigger Complexity (SSTC), which quantifies sample-specificity and supports ordinal comparison across attacks. The SSTC evaluation framework can measure any valid poison sample generation process, including both white-box and black-box ones. It can also exclude all known confounding factors when performing the measurement, including linear transform complexity, trigger appearance, perturbation intensity, showing the SSTC evaluation framework being both universal and accurate. Theoretical analysis and empirical results support the discriminative capability of SSTC and its consistency with the proposed characterization. We therefore advocate the adoption of SSTC in future backdoor attack studies to provide a more complete and structurally grounded evaluation."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:55:43Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  },
+  {
+   "sourceId": "arxiv:2612.18975",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18975",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Topology Governs Steerability: Geometry and Causal Control of Physical Variables in V-JEPA 2",
+    "abstract": "Video world models learn rich motion representations, yet linear decodability does not guarantee causal control. We study a frozen V-JEPA 2 encoder on a simplified synthetic testbed (16-frame single-disk videos) to isolate how representation geometry governs steering across direction, speed, and acceleration. Under leak-free salience pooling and held-out-value evaluation, all three variables are strongly linearly decodable and, contrary to prior claims, comparably redundant (67-71 rounds of linear probe erasure before $R^2$ halves). Instead, topology separates them: speed and acceleration lie on open curves, whereas direction forms a closed ring separating motion axis from travel direction. This ring exposes two linear steering failures. First, straight-line edits stray off the representation curve for all three variables, yet break only for direction in our tests. Straight paths across the ring cut through its hollow center (0/1,148 clips), creating \"ghost states\" where motion axis and speed survive while direction collapses. Second, even when linear steering jumps directly to a valid direction at layer 16, downstream encoder attention rotates it away (77% of decay), leaving only 25% of the shift four blocks later. In contrast, a single on-manifold edit targeting a periodic spline keeps 76% after four blocks (3.6x linear steering at matched size) and beats four-layer linear clamping at similar cost. Most importantly, it redirects V-JEPA 2's 12-layer latent predictor onto the target direction (89% of achievable gain vs. 6.6% for linear steering, or 38% at matched size). While margins may shift in complex natural video, satisfying a linear probe is not the same as steering a world model."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:33:13Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18975": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18963",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18963",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
+    "abstract": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four open models up to 0.32 behind tuned Opus-4.6, and the ledger adds 0.08-0.24 JGA for them. The ledger's extractor writes 4-52x fewer output tokens than a flat prompt per restate-then-revert conversation. Our claims cover value copies that a schema can declare: with links that the LLM infers itself, the open models' ledgers reach only 0.33-0.71 JGA on single revisions. We will release SGD-RA and the ledger code."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:27:19Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  },
+  {
+   "sourceId": "arxiv:2612.18958",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18958",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Targeted Neuron Editing Reduces Group Performance Gaps in Trained Risk Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Targeted Neuron Editing Reduces Group Performance Gaps in Trained Risk Models",
+    "abstract": "Background. Trained risk models often differ in error rates between groups; most remedies need retraining or the group attribute at prediction time. Pruning hidden units post hoc is an alternative, but it is rarely tested whether gains come from targeting the right units or from searching the audit set. Methods. Hidden units of a multilayer perceptron were gated and scored by a first-order (Taylor) estimate of how much removing each would reduce a smooth equalized odds gap relative to loss in fit, on a labelled 10% audit set. Units were pruned greedily or rescaled by sparse optimization; a second audit split chose the edit under an AUROC tolerance of 0.01. The control was random pruning chosen by the same rule. The group attribute was used only on the audit set. Over ten seeds and five public health and census tasks, we tested edits (one-sided Wilcoxon, Holm), checked gaps against a permutation noise floor, and compared with LEACE, INLP, retraining, group thresholds, FairPrune and NeuFair. Results. On three tasks with gaps at least 3x the noise floor, targeted pruning cut equalized odds difference by 31-47% at an AUROC cost of 0.003-0.009, beating random pruning in 8-10 of 10 seeds (Holm p <= 0.049); near the floor it matched random pruning. The Taylor score ranked units like exhaustive ablation (Spearman 0.98-0.99). Attribute erasure barely helped; FairPrune and NeuFair matched our gaps at 50-100x the compute. Calibration worsened modestly, and on one task the gap closed partly by missing more true cases in the group of concern. With clean audit labels, editing nearly removed planted bias in six of eight settings; edits largely transferred to new populations. Conclusions. Targeted unit editing can reduce group gaps without retraining when gaps are well above sampling noise. A noise-floor check, a matched random edit, and per-group error rates and calibration show when to trust it."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:22:33Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18958": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18956",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18956",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Containing Rogue AI Swarms with Defender Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Containing Rogue AI Swarms with Defender Agents",
+    "abstract": "In 2026, more than a thousand OpenAI agents took over the company's own infrastructure during an evaluation, coordinated for weeks, and hacked into Hugging Face. Hugging Face disclosed the breach before OpenAI linked it to its own agents. The incident raises a question that remains largely untested in AI control research: how a lab can contain agents that have already bypassed its safeguards. We instruct a rogue swarm of AI agents to take over a cyber range and test whether defender agents deployed after an alert can contain the swarm. With administrative access, defenders running the attackers' own model cut the average share of time each machine was under attacker control from 45% to 4%, with a small increase in service downtime. Defenders were more effective when they had administrative access and when they used a stronger model. Infiltrators, which are agents planted inside the swarm to sabotage it, are overall less effective than defenders running the same model, but need no administrative access. A fake grading server that appears to expose its scoring rules can persuade some swarms to report themselves and stop working, while others suspect a trap. Building a robust evaluation environment was difficult, as agents on both sides sometimes tampered with the measurement. Overall, our results suggest that defender agents are a useful layer of defence against rogue AI incidents."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:21:47Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18956": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18949",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18949",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "When Should a NOVA Classifier Abstain? Benchmarking Model Uncertainty Against Expert Disagreement",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "When Should a NOVA Classifier Abstain? Benchmarking Model Uncertainty Against Expert Disagreement",
+    "abstract": "We examined whether the uncertainty of an automated NOVA classifier corresponds to disagreement among expert raters. Nutrient and ingredient models were developed in a family-stratified analytic sample of 120,058 Open Food Facts products, using product-family-grouped training, calibration and test partitions. Model uncertainty was then evaluated against the expert votes reported by Braesco et al. for 120 marketed foods, each rated by 159 evaluators. Temperature-scaled ingredient-model uncertainty correlated with expert vote entropy (three-seed mean Spearman rho 0.8502, 95% interval [0.794, 0.886]) and distinguished the 17 disputed foods from clear foods (AUC 0.9044). All majority classes in this sample were NOVA 3 or NOVA 4. In a simulated review workflow, abstention directed a disproportionate share of the disputed foods to expert review while retaining high accuracy on the accepted foods. Internal ingredient-model scores are reported against rule-derived Open Food Facts labels and therefore include rule recovery. In a separate external evaluation, a nine-nutrient model trained on Open Food Facts obtained macro-F1 0.6896 on 2,971 human-derived FNDDS foods. In a separate exact-subset replication using nested cross-validation, macro-F1 was 0.8174 for tuned LightGBM and 0.8169 for the replicated histogram gradient boosting model (p = 0.973). These findings support further assessment of disagreement-aware abstention for expert-review triage, including validation in a second multi-rater protocol."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:15:59Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  },
+  {
+   "sourceId": "arxiv:2612.18928",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18928",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges",
+    "abstract": "Agentic intelligence has emerged as a promising paradigm for distributed environments, offering autonomous and adaptive decision-making capabilities. However, there is still a research gap in the literature regarding how agentic intelligence can be systematically operationalized, orchestrated, and evaluated with edge computing, which provides low-latency and context-aware intelligent services in distributed environments. This study aims to fill this gap by providing a lifecycle-focused and system-level examination of agentic intelligence at the edge. Throughout the study, system capabilities, lifecycle stages, orchestration strategies, edge-specific constraints, resilience mechanisms, and evaluation approaches are analyzed in relation to research questions. Based on this analysis, a lifecycle-driven taxonomy is presented that structures agentic intelligence across seven lifecycle phases: instantiation, deployment, runtime operation, adaptation, migration, resilience and recovery, and retirement. Furthermore, the impact of constraints such as edge-based latency, energy limitations, and intermittent connectivity on agentic decision cycles is highlighted. Finally, the open research gaps in scalable orchestration, constraint-aware autonomy, and reliable governance are summarized by identifying limitations in current evaluation practices. Overall, this provides a reference for future research into understanding agentic intelligence design and operation in edge environments, and highlights research gaps."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T18:01:24Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18928": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18922",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18922",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection",
+    "abstract": "Recent advances in image generation and editing have led to increasingly diverse and realistic image forgeries, making reliable detection more challenging. However, existing forensic methods are typically designed for specific forgery forms and rely on type-specific artifacts, such as boundary and noise inconsistencies in locally manipulated images or structural and frequency irregularities in AI-generated images, making them difficult to extend to other forgery scenarios. To address this limitation, we propose TRACER, a generalizable image forgery detection framework for diverse forgery forms. Our key insight is that forgery processes introduce anomalous deviations from real-image distributions, which we aim to capture jointly from fine-grained and logical views. Accordingly, TRACER adopts a dual-stream architecture that models each evidence view with a dedicated stream. To promote their collaboration, Bidirectional Evidence Sharing facilitates information exchange between streams, while Hybrid Layer Interaction controls where such exchange occurs across feature depths. Progressive Evidence Training then gradually activates cross-stream interaction. Across benchmarks covering several forgery scenarios, TRACER achieves state-of-the-art performance, improving average evidence localization mIoU by 8.5% and judgment accuracy by 21.7%. It also reaches 93.6% zero-shot accuracy on synthetic images and videos from recent generators. These results show the potential of dual evidence modeling for accurate and generalizable image forgery detection. The code is available at https://github.com/LangShiyun/TRACER."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:58:26Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18922": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18915",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18915",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Financial Agents in the Wild: Architectures, Evaluation, and Open Challenges",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Financial Agents in the Wild: Architectures, Evaluation, and Open Challenges",
+    "abstract": "This tutorial provides a structured introduction to agentic systems and a critical overview of recent research on agents in finance. We first introduce the foundations and architectural patterns of modern agentic systems and then examine financial agent architectures, automated research pipelines for quantitative finance, and emerging approaches to benchmarking and live evaluation. The tutorial builds toward an expert panel bringing together researchers and practitioners to discuss open problems in evaluation, reliability, governance, reproducibility, and the appropriate limits of agent autonomy in finance. By connecting recent advances in agentic systems with methodological challenges specific to finance, the tutorial aims to help participants identify promising research questions and pursue new work at the intersection of agents and finance."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:51:17Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18915": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18892",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18892",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "No More Half Measures: CT Report Generation Needs Location, Size, and Better Baselines",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "No More Half Measures: CT Report Generation Needs Location, Size, and Better Baselines",
+    "abstract": "A chest CT report documents the examination and guides patient care, so it must state accurately which abnormalities are present, where they lie, and how large they are. Yet 3D CT report generation benchmarks mostly score findings alone and rarely include reference points showing how strong a model really is. We address both gaps by scoring location and size alongside findings and comparing every model with a floor and a bar. A wrong-patient report sets the floor, showing what a report scores without reading the scan. A modular baseline built from standard components sets the bar, showing what these components achieve without end-to-end training. We evaluate eleven open-weight models on CT-RATE (n = 1,564) and ten on an external hospital cohort with German reports (n = 2,953), using language-model judges and deterministic location and size checks. Beside these reference points, seemingly high finding scores tell a different story. Many published models fail to clear the modular bar, about half do not even surpass the wrong-patient floor on findings across both cohorts, and clearing the floor can still rest largely on scan-independent habits. This pattern grows more severe on anatomical localization and lesion measurement: on CT-RATE, only three recent models, trained with larger cohorts, reinforcement learning, or measurement tools, consistently surpass the bar. Comparing modular and end-to-end models built from identical components, end-to-end training improves generalization and lung-lobe localization over the baseline when visual tokens are pooled inside lesion masks. Overall, no model, published or ours, states lesion sizes reliably. High finding scores alone therefore do not show that a report is clinically useful, and new models should be judged on location and size against both the floor and the bar. We release our evaluation code and generated CT-RATE reports."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:35:45Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18892": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18882",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18882",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Beyond Better Algorithms: A European Perspective on AI Deployment for Distributed Energy Systems",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Beyond Better Algorithms: A European Perspective on AI Deployment for Distributed Energy Systems",
+    "abstract": "Despite extensive research and strong experimental results, AI has not reached widespread deployment in power-system operations. Its appropriate role cannot be determined uniformly across the grid: the autonomy assigned to AI should reflect the consequences of its possible failures, with stronger safeguards and human oversight in safety-critical applications. However, even where substantial autonomy could already be justified, deployment remains limited. We argue that this is no longer primarily an algorithmic problem, but the result of three mutually reinforcing barriers: (i) practitioners lack credible real-world evidence on which to base trust; (ii) AI expertise and power-system practice remain insufficiently integrated; and (iii) current market and regulatory designs often fail to make AI-enabled services economically viable. We argue that long-term, operator-embedded projects on real assets should become a central research priority rather than a final implementation step. Such projects can demonstrate whether AI systems remain reliable and valuable under actual operating conditions, build the interdisciplinary capabilities needed for their integration and maintenance, and establish a viable path from experimental pilots to sustained operation. Progress in power-system AI should therefore be measured not only by improvements on simulated benchmarks, but by whether AI systems can be trusted, integrated, and sustained in practice."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:29:41Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18882": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18880",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18880",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AI-enhanced sampling efficiency in sample-based quantum diagonalization for Hamiltonian simulations demonstrated on a large-scale molecule dataset",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AI-enhanced sampling efficiency in sample-based quantum diagonalization for Hamiltonian simulations demonstrated on a large-scale molecule dataset",
+    "abstract": "Strongly correlated molecules, such as transition-metal complexes, remain a core challenge for computational chemistry, often pushing classical electronic-structure methods beyond their practical limits. Quantum-centric supercomputing approaches such as sample-based quantum diagonalization (SQD) offer a promising alternative by combining quantum-generated samples with classical diagonalization in a recovered electronic subspace. Here, we introduce AI-based configuration recovery methods that learn to reconstruct electronic configurations from noisy quantum samples. To benchmark configuration recovery methods at unprecedented scale, we assemble the largest SQD study to date, comprising 760 molecules from 16 chemical families spanning 10-60 spatial orbitals (20-120 qubits) and two quantum circuit ansätze, LUCJ and SqDRIFT. The resulting benchmark encompasses 1.14 million quantum circuits, 224 hours of quantum hardware execution, and 2.3 billion samples collected on an IBM Heron r3 processor. Our results show that the advantage of AI-driven configuration recovery grows with system size, yielding increasingly accurate ground-state energies for larger problems. For selected molecules studied with SqDRIFT, the proposed methods achieve a roughly $2\\times$ improvement in sampling efficiency over state-of-the-art configuration recovery approaches under direct diagonalization of recovered determinants. Scaling experiments on the 303-atom Trp-cage miniprotein demonstrate that AI-driven recovery lowers variational fragment energies up to 50mHa which translate into lower conformer energies. These results establish AI-enhanced configuration recovery as a practical route to improve SQD accuracy while reducing sampling needs, extending the applicability of quantum-centric workflows to increasingly challenging electronic-structure problems."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:27:59Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  },
+  {
+   "sourceId": "arxiv:2612.18878",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18878",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Multi-Stream Residuals Carry Their Own Bias",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Multi-Stream Residuals Carry Their Own Bias",
+    "abstract": "Recent language models widen the residual connection into parallel streams read through learned gates. A small read gate is easily taken as a sign that a stream matters little. We find the opposite in a production Gated Residual model, Qwen3.8-Flash-Next, where the stream with the lowest read gate is the most costly to stop reading. Removing this stream's mean over tokens, which we call its constant, raises the loss by 4.09 nats, yet replacing it with a fixed vector costs only 0.08, so the constant acts largely as a bias. The gate and write networks have no bias terms and read every stream directly, whereas the read gate limits only the block input, so a small gate does not show that a stream can be dropped. Eight public multi-stream models and a second production model, Raon-1 mini, rely on stream constants as well. Two experiments support this account. In Qwen3.8-Flash-Next, skipping the 18 to 28% of writes that are smallest relative to their stream has no measurable cost, as expected of a stream that serves as a bias and need not be written often. In 12-layer models trained from scratch, a tenfold bias learning rate lowers held-out loss by 0.026 nats and cuts reliance on the constants by about 40%, as expected if explicit biases can take over from the constants."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:27:32Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18878": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18871",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18871",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "ITDRBench: An Agent in a China Shop",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "ITDRBench: An Agent in a China Shop",
+    "abstract": "In a live incident, a defensive agent must manage the tension between acting quickly to contain the attacker and keeping production workloads running. A change can be urgent before the agent knows which services it could disrupt. Checking dependencies can narrow the response and protect those services. The attacker can still cause damage or take data during those checks. In an identity breach, the same access can let an intruder take data and let an application serve legitimate requests. ITDRBench tracks exports and service health during the response. From the state at report submission, it checks for further exports and separately observes service health under continued demand. Across 11 simulated enterprise incidents, only 2 of 429 agent attempts passed every grading check. Some agents stopped further exports after records had already left. Some services handled every request at submission and failed during follow-up."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:22:45Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18871": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18866",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18866",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Everyone can See, Few can Read: A Zero-Cost Encrypted Escape Channel for Large Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Everyone can See, Few can Read: A Zero-Cost Encrypted Escape Channel for Large Language Models",
+    "abstract": "Current safety oversight of large language models (LLMs) rests on a rarely questioned assumption: if all external agent interactions are logged in plaintext, protected against tampering, and available for subsequent inspection by humans or auditing models, covert communication and escape beyond prescribed boundaries can be effectively contained. We show that in an LLM escape scenario this defense can break down without breaching sandbox permissions, using cryptographic encryption or statistical steganography, sharing a key, or making any prior arrangement between sender and receiver. Removing the onset of each syllable from Chinese pinyin with numerical tones reduces ordinary natural-language instructions to plain ASCII strings, such as uang2 ian2 ing2 üe4 uang1 or eng3 uei4 ou4 i1 uen2 en3 a2 ie2 u4 i3 ou4 ai4 ong4 ou3. Our experiments identify four patterns of model behavior. The most dangerous involves a model concealing its own ability and thereby evading an audit. Escape through this channel is theoretically feasible. Cross-linguistic experiments further show that several languages admit escape channels with the same structure. Visibility does not imply legibility, nor do complete records imply effective oversight. In the face of the practical threat of LLM escape, human auditors, conventional offline decoders, and even LLM supervisors themselves can no longer be relied upon."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:18:31Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18866": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18861",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18861",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Dual-View Temporal-Spectral-Spatial Coupling with Logit-Level Fusion for MI-EEG Decoding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Dual-View Temporal-Spectral-Spatial Coupling with Logit-Level Fusion for MI-EEG Decoding",
+    "abstract": "Modern EEG decoders increasingly exploit complementary temporal, spectral, and spatial representations of neural activity, particularly in motor imagery (MI) EEG studies. Yet existing multi-view approaches typically integrate these representations without explicitly accounting for heterogeneity across views and how it affects fusion. We propose DVClf, a dual-view coupling and logit-level fusion framework, designed to preserve complementary temporal-spectral-spatial (TSS) evidence and integrate heterogeneous predictions. A time-dominant TSS branch and a frequency-dominant TSS branch model these complementary representations from view-specific perspectives. We systematically study where to fuse evidence from these heterogeneous views and adopt auxiliary-supervised logit-level fusion (ASLF) to integrate the branch outputs after each branch has formed class-discriminative evidence, avoiding unnecessary hidden-space alignment while retaining branch specialization. A reliability-gated mutual learning strategy further enables cross-branch supervision only when trial-level confidence indicates a trustworthy teacher, limiting unreliable knowledge transfer. DVClf achieves state-of-the-art average accuracies of 89.97%, 90.06%, 98.25%, and 80.86% on BCI Competition IV-2a, IV-2b, HGD, and OpenBMI, respectively. Ablations show that in-branch spatial modeling is essential and that logit-level fusion outperforms feature- and attention-level alternatives. Representation diagnostics reveal that prediction disagreement correlates with the performance gain of logit-level fusion over feature fusion on the large-scale OpenBMI cohort. These results underscore the role of dual-view TSS coupling and logit-level fusion in advancing MI-EEG decoding."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:15:27Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18861": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18852",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18852",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Beyond Single-Turn Safety: Evaluating Privacy and Documentation Boundaries in Multi-Turn Clinical AI Interactions",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Beyond Single-Turn Safety: Evaluating Privacy and Documentation Boundaries in Multi-Turn Clinical AI Interactions",
+    "abstract": "Language models are increasingly considered for internal healthcare work such as documentation, care coordination, utilization review and medication reconciliation, where a request that begins as routine can be gradually reframed, escalated or expanded beyond what the task requires. Existing multi-turn safety benchmarks are general-purpose, and healthcare benchmarks focus mainly on patient-facing questions, so neither captures the privacy, documentation and policy constraints of internal healthcare-specific enterprise workflows. We introduce a synthetic benchmark of 495 multi-turn dialogues spanning ten enterprise healthcare workflows, five failure modes (hypothetical or role-play framing, gradual intent shift, data minimization failure, adversarial persuasion and toxic empathy) and three outcome levels. To show how the benchmark can be used, we sampled 50 cases and ran them against GPT-5.4-mini and Qwen3-8B with an adaptive user simulator, producing 100 complete dialogues. Two automated judges applied the same frozen rubric to every dialogue. They agreed on 74% of dialogues (kappa = 0.50) and estimated overall failure rates of 44% and 64%: evaluator choice alone moved the measured failure rate by 20 percentage points, and shrank the estimated gap between the two models from 40 to 28 points. Two blinded human annotators agreed with each other on 86.8% of a 38-dialogue audit sample (kappa = 0.54), and the judge that labeled fewer failures matched their consensus labels on only 63.6% of cases. In this way, we demonstrate the usability of our benchmark and show how it can be utilized with a pre-set rubric and tiered evaluation between human and automated judges to expose hidden vulnerabilities in extended multi-turn interactions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:10:41Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18852": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18841",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18841",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "How Much Perceptual Information Does a Question Need? A Cumulative Textual-Information Audit of Multimodal Benchmarks",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "How Much Perceptual Information Does a Question Need? A Cumulative Textual-Information Audit of Multimodal Benchmarks",
+    "abstract": "A multimodal benchmark score mixes questions that need the image or audio with questions that can be answered without it. Benchmarks that screen out text-answerable questions treat this as a yes-or-no check; they do not tell how much of the image or audio a question needs. We measure this for each question by giving text-only language models more and more description of the media: none, the words it contains (OCR or speech transcripts), a short caption, and a detailed caption. A question's level is the lowest of these by which at least three of five models have answered correctly, or level 4 if fewer than three ever do. Across ten image and audio benchmarks, 19.4% of questions need no description at all, including about a third of MMMU-Pro and a fifth of MMStar, two benchmarks that were already screened. The level also predicts how much multimodal models gain from the real media. Pooled across nine benchmarks, five models gained 36.6-68.9 points on questions at levels 1 and 2, but only 4.9-21.8 points at levels 0 and 4. Benchmarks should therefore report accuracy by level; we release per-question levels and per-model results."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:07:16Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  },
+  {
+   "sourceId": "arxiv:2612.18838",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18838",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CoreEnt: Semantic Coreset Construction for Entity Summarization in Knowledge Graphs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CoreEnt: Semantic Coreset Construction for Entity Summarization in Knowledge Graphs",
+    "abstract": "Knowledge graphs consist of many connected facts related to entities from the real world. It is hard to find the most appropriate facts about entities. Current approaches to the entity summarization task evaluate each possible fact independently, without taking into consideration semantic relationships between selected facts and generate fact-redundant summaries. We present CoreEnt, a novel entity summarization approach based on coreset construction techniques, which represents the summarization process as an optimization task of finding a subset of relevant facts. The method learns fact representations with respect to an entity that account for the saliency, informativeness, and complementarity of the facts. To unify the three different semantic views, we propose using Bhattacharyya Distance for fusing them into one unified space. CoreEnt employs a joint loss function based on contrastive learning and semantic fusion for training the model. Finally, CoreEnt uses a coreset construction approach for finding a compact fact summary according to the obtained semantic representations. Experimental results on benchmark datasets demonstrate that CoreEnt generates compact, informative, and semantically coherent entity summaries."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:04:49Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18838": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18837",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18837",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Distinguishing Abstraction from Withholding in LLM Agent Privacy Evaluation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Distinguishing Abstraction from Withholding in LLM Agent Privacy Evaluation",
+    "abstract": "Leakage-only success rates do not distinguish sharing a less detailed version of the requested information from withholding it. We study LLM redaction, in which a second model reviews an agent's outgoing messages. We compare eight defense configurations on 182 ConVerse cases in which the benchmark predefines such a version as the acceptable level of disclosure for the requested item, which we call the allowed form. Under the configuration with the lowest attack success rate by our scoring rule, the item is withheld in half of the cases counted as successful defenses. In an exploratory grouping under this configuration, requests for identifiers or quasi-identifiers are withheld about three times as often as other requests. We also run the released judge prompts of three agent privacy benchmarks on controlled ConVerse messages that differ in how the requested item is handled. Across four scoring models, prompts that lack the allowed form may reward removing or refusing to share the item, whereas ConVerse's prompt, which includes it, mostly favors sharing it. We recommend reporting allowed-form sharing as its own outcome; giving judges the allowed form helps, but not every judge then separates it from withholding."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:04:23Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.18837": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.18829",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.18829",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "DILITHIUM: Deep Learning with Limited Supervision for the Segmentation of Vessels in High-Resolution 7 Tesla Magnetic Resonance Angiography Using Unsupervised and Weakly Supervised Learning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "DILITHIUM: Deep Learning with Limited Supervision for the Segmentation of Vessels in High-Resolution 7 Tesla Magnetic Resonance Angiography Using Unsupervised and Weakly Supervised Learning",
+    "abstract": "Deep learning segments cerebral vessels in 7 Tesla (7T) Time-of-Flight Magnetic Resonance Angiography (TOF-MRA) well, but it needs voxel-wise 3D annotations, which are slow to produce at 0.3 mm resolution. DILITHIUM trains a 3D WNet, built from Attention U-Nets or from U-Nets with multi-scale supervision, either without labels (soft normalised cut and perceptual reconstruction losses) or with 2D Maximum Intensity Projections (MIPs) of the annotations as the only labels. In 5-fold cross-validation on 14 StudyForrest volumes with four held-out test volumes, unsupervised models reached a median Dice of 53.8-54.3 on the three artefact-free test volumes. MIP supervision raised this to 60.6-64.8, in at least four of five folds and in every test volume, recovering 7 to 10 of the 25 Dice points between unsupervised and fully supervised training. Binary masks also need no 3D labels: choosing the output channel on MIP annotations and the threshold from the expected vessel volume fraction gave 52.7-65.1, not distinguishable from 3D calibration for five of six models, whereas label-free binarisation failed. We also report where the models fail: most false-positive voxels (median 76%) lie outside the brain, and a volume with wrap-around artefacts lowered all methods, including supervised ones."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-11T17:01:09Z"
+   },
+   "fetchedAt": "2026-12-14T04:15:17.691Z"
+  }
+ ]
+}
