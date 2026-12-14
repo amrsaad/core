@@ -341,9 +341,12 @@ export class DeckController {
   play(p: DeckProxy): void {
     if (!p.alive || !p.arg || !p.isActive()) return;
     if (this.owns(p)) {
+      const wasCued = !!this.cued && this.cued.owner === p;
       p.role = 'active';
       this.markCmd();
       this.audio(p);
+      // Vorbereitet (cue, z. B. Tippfläche) und jetzt gestartet: das ist der Start dieses Moments, mit Zeile und Zählung
+      if (!p.session && p.arg) this.begin(p, p.arg, wasCued);
       this.call('playVideo');
       return;
     }
@@ -373,7 +376,6 @@ export class DeckController {
       void this.ensure();
       return;
     }
-    const via = this.binder?.via() ?? 'auto';
     const prev = this.owner;
     if (this.realSt === STATE.PLAYING || this.realSt === STATE.BUFFERING) this.staleAt = this.now();
     const reuse = !!this.cued && this.cued.owner === p && this.cued.id === a.videoId && this.cued.start === (a.startSeconds ?? 0) && prev === p;
@@ -387,15 +389,7 @@ export class DeckController {
     this.audio(p);
     if (p.vol !== null) this.call('setVolume', p.vol);
     if (play) {
-      const sess: Session = { id: a.videoId, via, at: this.now(), playedAt: 0, tapped: false, counted: false };
-      this.closeSession(p, 'replaced');
-      p.session = sess;
-      this.stats.n += 1;
-      const ageRaw = this.gestureAge();
-      const age = ageRaw > 1e6 ? 'n/a' : String(Math.round(ageRaw));
-      this.log(`ytd: load ${a.videoId} via=${via} gestureAge=${age} unlocked=${this.unlocked ? 1 : 0} cued=${reuse ? 1 : 0}`);
-      if (via === 'tab' && this.leftAt) this.log(`ytd: tab back ${a.videoId} unlocked=${this.unlocked ? 1 : 0}`);
-      if (this.tryTap && this.tryTap.id === a.videoId) sess.tapped = true;
+      this.begin(p, a, reuse);
       this.cued = null;
       p.st = STATE.BUFFERING;
       if (reuse) this.call('playVideo');
@@ -406,6 +400,20 @@ export class DeckController {
       this.call('cueVideoById', { ...a });
     }
     this.refresh();
+  }
+
+  /** Ein Start eines Moments im Deck: Sitzung, Zählung und die Zeilen load (und tab back) */
+  private begin(p: DeckProxy, a: Norm, cued: boolean): void {
+    const via = this.binder?.via() ?? 'auto';
+    const sess: Session = { id: a.videoId, via, at: this.now(), playedAt: 0, tapped: false, counted: false };
+    this.closeSession(p, 'replaced');
+    p.session = sess;
+    this.stats.n += 1;
+    const ageRaw = this.gestureAge();
+    const age = ageRaw > 1e6 ? 'n/a' : String(Math.round(ageRaw));
+    this.log(`ytd: load ${a.videoId} via=${via} gestureAge=${age} unlocked=${this.unlocked ? 1 : 0} cued=${cued ? 1 : 0}`);
+    if (via === 'tab' && this.leftAt) this.log(`ytd: tab back ${a.videoId} unlocked=${this.unlocked ? 1 : 0}`);
+    if (this.tryTap && this.tryTap.id === a.videoId) sess.tapped = true;
   }
 
   private markCmd(): void {

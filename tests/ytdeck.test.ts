@@ -65,7 +65,7 @@ function setup() {
     rect: (el) => slots.get(el)?.rect ?? null,
     showable: (el) => !!slots.get(el)?.showable,
     via: () => via,
-    refused: (el, why) => refused.push(why),
+    refused: (_el, why) => refused.push(why),
   };
   deck.bind(binder);
   const ns = deck.namespace();
@@ -214,6 +214,26 @@ describe('Ladevorgang, Freigabe und Messzeilen', () => {
     expect(s.lines).toContain('ytd: unlock tap aaa gestureAge=12');
     expect(s.lines.some((l) => /^ytd: unlock ok after 400 ms$/.test(l))).toBe(true);
     expect(s.deck.unlocked).toBe(true);
+  });
+  it('Tippfläche: der aktive Moment wird nur vorbereitet (cue), der Tipp startet ihn mit playVideo: Zeile load via=tap mit cued=1, Zählung, unlock ok', async () => {
+    const s = setup();
+    void s.deck.ensure();
+    await flush(s);
+    s.setVia('tap');
+    s.setGesture(5);
+    const a = s.mk({ active: true });
+    a.p.cueVideoById({ videoId: 'aaa', startSeconds: 2 });
+    expect(s.real().cmds.some((c) => c === 'cue aaa')).toBe(true);
+    s.advance(900);
+    a.p.unMute();
+    s.deck.markTap('aaa');
+    a.p.playVideo();
+    s.advance(250);
+    s.real().emit(1);
+    expect(s.lines).toContain('ytd: load aaa via=tap gestureAge=5 unlocked=0 cued=1');
+    expect(s.lines.some((l) => /^ytd: unlock ok after 250 ms$/.test(l))).toBe(true);
+    expect(s.deck.stats.n).toBe(1);
+    expect(s.deck.stats.tap_ok).toBe(1);
   });
   it('Tipp ohne Bild: nach 3 s unlock failed mit Zustand, Deck nicht freigegeben', async () => {
     const s = setup();
