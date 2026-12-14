@@ -1891,7 +1891,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       const silent = silentLeave.current; // gilt für genau diesen Wechsel (er kommt mit der Feder erst am Ende der Animation)
       silentLeave.current = false;
       if (next > prev && prevM) {
-        const timed = leaveTimed({ endedHere: endedAt.current === prev, text: textRef.current, silent, playedMs: played.current.ms(prevM.id) });
+        const timed = leaveTimed({ endedHere: endedAt.current === prev, text: textRef.current, silent, playedMs: played.current.ms(prevM.id), waitedForLoad: waitSince.current > 0 && Date.now() - waitSince.current > 400 });
         const watchedSec = (Date.now() - since.current) / 1000;
         const lv = timed ? leaveOf(watchedSec, prevM.end - prevM.start) : null;
         // Zweimal vor 5 s weggewischt: abgelehnt, gilt als gesehen, kommt nie wieder (Entscheidung 36)

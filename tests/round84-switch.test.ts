@@ -96,11 +96,14 @@ describe('Runde 84 Auflagen: erster Moment und Lernsignal', () => {
     expect(switchCall({ ...base, waitedMs: 12500 }).call).toBe('tap');
   });
   it('H4: ein Moment ohne Wiedergabe, der nach dem Warten weggewischt wird, gibt kein Lernsignal', () => {
-    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 0 })).toBe(false);
-    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 400 })).toBe(true);
-    expect(leaveTimed({ endedHere: true, text: false, silent: false, playedMs: 5000 })).toBe(false);
-    expect(leaveTimed({ endedHere: false, text: true, silent: false, playedMs: 5000 })).toBe(false);
-    expect(leaveTimed({ endedHere: false, text: false, silent: true, playedMs: 5000 })).toBe(false);
+    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 0, waitedForLoad: true })).toBe(false);
+    // Bewusstes schnelles Wegwischen vor dem ersten Bild bleibt ein Signal.
+    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 0, waitedForLoad: false })).toBe(true);
+    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 400, waitedForLoad: false })).toBe(true);
+    expect(leaveTimed({ endedHere: false, text: false, silent: false, playedMs: 400, waitedForLoad: true })).toBe(true);
+    expect(leaveTimed({ endedHere: true, text: false, silent: false, playedMs: 5000, waitedForLoad: false })).toBe(false);
+    expect(leaveTimed({ endedHere: false, text: true, silent: false, playedMs: 5000, waitedForLoad: false })).toBe(false);
+    expect(leaveTimed({ endedHere: false, text: false, silent: true, playedMs: 5000, waitedForLoad: false })).toBe(false);
   });
 });
 
