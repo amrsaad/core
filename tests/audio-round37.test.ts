@@ -387,14 +387,17 @@ describe('B: kein Tausch auf nicht freigeschaltetes Element (Runde 37)', () => {
     expect(has(t, /swap skips element not unlocked/)).toBe(0);
   });
 
-  it('sichtbar: Tausch auf ein nicht freigeschaltetes Element trägt die Zeile "swap onto element not unlocked"', async () => {
+  it('sichtbar (Runde 82): kein Tausch auf ein nicht freigeschaltetes Element, ein freigeschaltetes Element übernimmt den Start', async () => {
     const t = setup();
     await bootVisible(t);
     const b = withSrc(t, 'b')!;
     priv(t).unlockedEls.delete(b);
     t.deck.load(ALL[1], t.sink, { play: true, muted: false });
     await adv(10);
-    expect(has(t, /^deck: swap onto element not unlocked b \(unlocked \d\/\d, hidden=0\)$/)).toBe(1);
+    expect(has(t, /^deck: swap onto element not unlocked/)).toBe(0);
+    expect(has(t, /^deck: pool dropped b \(target not unlocked\)$/)).toBe(1);
+    expect(priv(t).unlockedEls.has(t.deck.element as never)).toBe(true);
+    expect(t.deck.element).not.toBe(b);
   });
 
   it('abgelehntes play(): Zeile "refusal element" mit Stand der Freischaltung', async () => {

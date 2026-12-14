@@ -1067,7 +1067,8 @@ export class AudioDeck {
   /** Runde 27: Messpunkte je Element (Zeitpunkte von Sprung, play und Laden, ob ein Freischaltversuch lief, letzte endliche Dauer) für die Diag-Zeilen collapse und dur drop */
   private stat = new WeakMap<DeckEl, { seekAt: number; playAt: number; callAt: number; playN: number; seekN: number; loadAt: number; probed: boolean; dur: number }>();
   /** Runde 29: womit das Element freigeschaltet wurde (Diagnose): stille Inline-Quelle, ein echtes play() im Wisch oder Tipp, Probe auf einer Netzquelle */
-  private unlockWho = new WeakMap<DeckEl, 'silent' | 'swipe' | 'probe'>();
+  /** Runde 82: "gesture" = das Element hat in einer aktivierenden Geste ein nicht stummes play() angenommen. Nur diese Elemente gelten als freigeschaltet (unlockedEls). */
+  private unlockWho = new WeakMap<DeckEl, 'gesture'>();
   /** Runde 29: wartet mit dem ersten play() auf den Sprung (Element, Ausschnitt, Zeitgeber) */
   private jump: { el: DeckEl; key: string; id: string; t0: number; why: 'start' | 'swap'; timer: ReturnType<typeof setTimeout> } | null = null;
   /** Runde 29: Zähler der Ereignisse (erstes play, letzter Sprung) für playedBeforeSeek, unabhängig von der Uhr */
@@ -2877,13 +2878,31 @@ export class AudioDeck {
       return this.pool[l].find((e) => e !== this.el && this.unlockedEls.has(e) && !this.entryOf(e) && !this.keptOf(e) && e !== this.hedge?.el) ?? cur;
     };
     target = pickUnlocked(lane, target);
+    // Runde 82: ein Start, der ohne Geste spielen soll, geht nie auf ein Element ohne echte Freischaltung (iOS lehnt es ab). Erst ein freigeschaltetes freies Element, sonst das spielende selbst (Quelle setzen, springen, play() auf demselben Element).
+    const carrier = (l: Lane, cur: DeckEl): DeckEl => {
+      if (!play || !this.needReal() || this.unlockedEls.has(cur)) return cur;
+      const free = this.pool[l].find((e) => e !== this.el && this.unlockedEls.has(e) && !this.entryOf(e) && !this.keptOf(e) && e !== this.hedge?.el && !this.probes.has(e) && !this.suspect.has(e));
+      if (free) {
+        this.diag(`deck: carrier fallback ${clip.id} (target not unlocked)`);
+        this.diag(`deck: swap target ${this.idOf(free)} real=1 via=${this.unlockWho.get(free) ?? 'none'} carrier=pool`);
+        return free;
+      }
+      if (this.el && this.laneOf.get(this.el) === l && this.unlockedEls.has(this.el)) {
+        prev = null;
+        this.diag(`deck: carrier fallback ${clip.id} (target not unlocked)`);
+        this.diag(`deck: swap target ${this.idOf(this.el)} real=1 via=${this.unlockWho.get(this.el) ?? 'none'} carrier=same`);
+        return this.el;
+      }
+      return cur;
+    };
+    target = carrier(lane, target);
     let chain: { linear: () => number } | null = null;
     if (lane === 'level') {
       chain = this.deps.chain?.(target, clip.gain ?? 0) ?? null;
       if (!chain) {
         lane = 'plain';
         why = 'no audio graph';
-        target = pickUnlocked('plain', pickEl('plain'));
+        target = carrier('plain', pickUnlocked('plain', pickEl('plain')));
       }
     }
     const old = this.el;
@@ -3050,6 +3069,16 @@ export class AudioDeck {
     }
   }
 
+  /** Runde 82: iOS-Regeln gelten (nie stumm, stille Freischaltung): ein play() ohne Geste braucht ein echt freigeschaltetes Element. Verdeckt gilt die Rückkehr-Logik wie bisher. */
+  private needReal(): boolean {
+    return this.guardOn && this.neverMuted && this.unlockSilent && !this.hidden();
+  }
+
+  /** Runde 82: läuft gerade eine aktivierende Geste (pointerup, touchend, click, keydown, nicht nach einem Wisch)? */
+  private inAct(): boolean {
+    return this.actAt > 0 && Date.now() - this.actAt <= GESTURE_WINDOW_MS;
+  }
+
   /** Runde 76: in dieser Sitzung wurde schon ein play() angenommen, oder dieses Element ist freigeschaltet: ein Start ohne Geste ist dann erlaubt */
   private sessionUnlocked(el: DeckEl | null | undefined): boolean {
     return this.unlocked || (!!el && this.unlockedEls.has(el));
@@ -3104,6 +3133,8 @@ export class AudioDeck {
     if (this.hidden()) this.hiddenStats.plays++;
     this.diag(`deck play#${n} ${why} ${this.stateText(el)}`);
     let p: Promise<void> | undefined;
+    // Runde 82: nur ein play() in einer aktivierenden Geste, nicht stumm, schaltet ein Element frei (iOS lehnt es sonst später ohne Geste ab)
+    const realAct = this.inAct() && !el.muted;
     const sr = this.st(el);
     sr.playAt = Date.now();
     sr.callAt = Date.now();
@@ -3119,9 +3150,11 @@ export class AudioDeck {
       () => {
         if (tok === this.kickTok) this.inflightAt = 0;
         this.unlocked = true;
-        // Ein angenommenes play() schaltet dieses Element frei, und der Ausschnitt braucht keinen Tipp mehr
-        if (!this.unlockedEls.has(el)) this.unlockWho.set(el, 'swipe');
-        this.unlockedEls.add(el);
+        // Runde 82: ein angenommenes play() schaltet das Element nur frei, wenn es in einer aktivierenden Geste lief (sonst gilt es nicht, auch wenn der Browser es annahm)
+        if (realAct && !this.unlockedEls.has(el)) {
+          this.unlockWho.set(el, 'gesture');
+          this.unlockedEls.add(el);
+        }
         this.noteAllUnlocked();
         if (el === this.el) this.needTapKey = '';
         if (el === this.el) this.okFor = this.clip;
@@ -3304,7 +3337,8 @@ export class AudioDeck {
     }
     // Runde 37 (B): ein Eintrag braucht ein freies, freigeschaltetes Element. Fehlt es, wartet er auf die nächste Geste (silentUnlock), dann holt probe() den Vorrat nach.
     // Ist gar keins bestätigt (iOS beantwortet keine Probe), gilt das Verhalten davor: der Vorrat lädt trotzdem.
-    let slots = this.guardOn && this.neverMuted && this.unlockSilent && this.all().some((e) => this.unlockedEls.has(e)) ? this.freeUnlocked() : Number.POSITIVE_INFINITY;
+    // Runde 82: vor der ersten aktivierenden Geste ist nichts freigeschaltet, der Vorrat wartet dann auf den Tipp (sonst läge er auf Elementen, die iOS später ablehnt)
+    let slots = this.guardOn && this.neverMuted && this.unlockSilent && (!this.gestSeen || this.all().some((e) => this.unlockedEls.has(e))) ? this.freeUnlocked() : Number.POSITIVE_INFINITY;
     let held = 0;
     // Runde 46: Netz-Abrufe über das Budget von Runde 18 hinaus (Wettlauf) gehen nur auf freigeschaltete freie Elemente, nie auf eines, dessen Freischaltung aussteht
     let strict = this.freeUnlocked();
@@ -3578,6 +3612,14 @@ export class AudioDeck {
         }
         continue;
       }
+      // Runde 82: sichtbar ebenso. Ohne Treffer fällt der Aufrufer auf den normalen Start zurück, der ein freigeschaltetes Element nimmt (carrier).
+      if (this.needReal() && !this.unlockedEls.has(e.el)) {
+        if (!this.lockSkipNoted.has(e.el)) {
+          this.lockSkipNoted.add(e.el);
+          this.diag(`deck: swap skips element not unlocked ${e.clip.id} (visible)`);
+        }
+        continue;
+      }
       if (!this.usable(e)) {
         // Verworfen, seit es bereit wurde: nicht abspielbar
         this.evict(e);
@@ -3636,6 +3678,12 @@ export class AudioDeck {
       this.diag(`deck: swap ${e.clip.id} ready=false (${forcePlain ? 'plain lane required' : 'context not running'})`);
       this.depleted = true;
       this.dropEntry(e, forcePlain ? 'plain lane required' : 'context not running');
+      return false;
+    }
+    // Runde 82: das Ziel hat keine echte Freischaltung: nicht tauschen (iOS lehnte es ab, niemand tippt). Der Eintrag gibt sein Element frei, der Start nimmt einen Träger (start, carrier).
+    if (play && this.needReal() && !this.unlockedEls.has(e.el)) {
+      this.diag(`deck: swap target ${this.idOf(e.el)} real=0 via=${this.unlockWho.get(e.el) ?? 'none'} carrier=pending`);
+      this.dropEntry(e, 'target not unlocked');
       return false;
     }
     this.swapEntry(e, sink ?? null, { keepSink: sink === undefined, play, from });
@@ -3702,6 +3750,7 @@ export class AudioDeck {
       const all = this.all();
       this.diag(`deck: swap onto element not unlocked ${clip.id} (unlocked ${all.filter((e) => this.unlockedEls.has(e)).length}/${all.length}, hidden=${this.hidden() ? 1 : 0})`);
     }
+    this.diag(`deck: swap target ${this.idOf(el)} real=${this.unlockedEls.has(el) ? 1 : 0} via=${this.unlockWho.get(el) ?? 'none'} carrier=pool`);
     if (s.ready) {
       this.diag(`deck: swap ${clip.id} ready=true pool=${this.readyCount()}`);
       // Runde 20: der Eintrag war bereit, hat hinter der Startstelle aber zu wenig Puffer: Zeile, getauscht wird trotzdem
@@ -3810,10 +3859,23 @@ export class AudioDeck {
         // (Inline-Quelle) freigeschaltet war. Eine Verweigerung ohne Geste (Zeitgeber, Wisch, Rückkehr) sagt nichts über ein Element, das per echtem play() freigeschaltet wurde:
         // Das Geräteprotokoll ist damit vereinbar, belegt es aber nicht: Verweigerung im Start nach dem Wisch (why=start, sinceGesture=72 ms, unlockedAll=0/6), beim späteren Tipp
         // "unlocked=0 via=none" (why=unlock, sinceGesture=1 ms). Ein Element, dessen Freischaltung schon die erste Verweigerung gelöscht hat, würde genau so aussehen.
-        const fromAct = this.actAt > 0 && Date.now() - this.actAt <= GESTURE_WINDOW_MS;
-        if (fromAct || !this.unlockedEls.has(this.el) || this.unlockWho.get(this.el) === 'silent') {
+        // Runde 82: "silent" gibt es nicht mehr (nur Elemente mit angenommenem nicht stummem play() in einer aktivierenden Geste gelten), die übrige Regel bleibt
+        const fromAct = this.inAct();
+        const wasReal = this.unlockedEls.has(this.el);
+        if (fromAct || !wasReal) {
           this.unlockedEls.delete(this.el);
           this.unlockWho.delete(this.el);
+        }
+        // Runde 82: iOS lehnt ein Element ab, das wir für freigeschaltet hielten (lange Pause im Hintergrund, Sitzung verloren): dann gilt keines der anderen mehr. Der nächste Tipp schaltet alle wieder frei.
+        if (wasReal) {
+          let n = 0;
+          for (const e of this.all()) {
+            if (e !== this.el && this.unlockedEls.delete(e)) {
+              this.unlockWho.delete(e);
+              n++;
+            }
+          }
+          if (n > 0) this.diag(`deck: unlock reset ${n} elements (refusal on an unlocked element)`);
         }
       }
       const soft = why === 'unlock' && this.lastGesture === 'pointerdown';
@@ -4360,8 +4422,10 @@ export class AudioDeck {
    * Danach: Stummschaltung zurück, Element anhalten (nie das aktive), ein Eintrag des Vorrats behält Quelle und Position, ein freies Element gibt die Quelle frei.
    * Runde 29 (UNLOCK_SILENT): nie auf einer Netzquelle, nur auf Elementen ohne Quelle (stille Inline-Quelle). Gibt zurück, ob ein Versuch gestartet wurde.
    */
-  private probe(el: DeckEl, done?: (kind: 'ok' | 'rejected' | 'timeout' | 'aborted') => void): boolean {
+  private probe(el: DeckEl, done?: (kind: 'ok' | 'rejected' | 'timeout' | 'aborted') => void, anyGesture = false): boolean {
     if (el === this.el || this.unlockedEls.has(el)) return false;
+    // Runde 82: ohne aktivierende Geste (Wisch, pointerdown) schaltet ein Versuch nichts frei. Er läuft dann nicht (Ausnahme: prime, stumm und ohne Buchung)
+    if (!this.inAct() && !anyGesture) return false;
     // Ein Versuch ist unterwegs: kein zweiter (ein abgelehnter ist nach Millisekunden entschieden, der Tipp bringt pointerup, touchend und click kurz nacheinander)
     if (this.probes.has(el)) return false;
     if ((this.unlockSilent || this.neverMuted) && !this.silentEl(el)) return false;
@@ -4372,6 +4436,7 @@ export class AudioDeck {
     this.diag(`deck: probe ${this.idOf(el)} at t=${this.num(el.currentTime)} rs=${el.readyState} dur=${this.num(el.duration)}`);
     const gid = this.gid;
     const type = this.lastGesture;
+    const act = this.inAct();
     this.gestureOpen.set(gid, (this.gestureOpen.get(gid) ?? 0) + 1);
     let inline = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -4381,13 +4446,13 @@ export class AudioDeck {
       r.done = true;
       clearTimeout(timer);
       const ok = kind === 'ok';
-      if (ok) {
-        if (!this.unlockedEls.has(el)) this.unlockWho.set(el, inline ? 'silent' : 'probe');
+      if (ok && act) {
+        if (!this.unlockedEls.has(el)) this.unlockWho.set(el, 'gesture');
         this.unlockedEls.add(el);
         this.noteAllUnlocked();
       }
       this.probeTotal.n++;
-      if (ok) this.probeTotal.ok++;
+      if (ok && act) this.probeTotal.ok++;
       r.n--;
       if (this.probes.get(el) === r) {
         this.probes.delete(el);
@@ -4432,7 +4497,8 @@ export class AudioDeck {
     setTimeout(() => this.unlockLine(gid, type), UNLOCK_LINE_MS);
     timer = setTimeout(() => settle(r.ev ? 'ok' : 'timeout'), PROBE_MS);
     try {
-      el.muted = true;
+      // Runde 82: in der aktivierenden Geste nicht stumm (die Quelle ist Stille, es gibt keinen Laut), denn nur so schaltet iOS das Element für Ton frei. Ohne aktivierende Geste (Wisch, pointerdown) bleibt der Versuch stumm und schaltet nichts frei.
+      el.muted = !act;
       if (!this.entryOf(el) && !el.src) el.src = SILENT;
       inline = !!el.src && el.src.startsWith('data:');
       const p = el.play();
@@ -4470,7 +4536,7 @@ export class AudioDeck {
   /** Element mit Stille starten, solange eine Geste läuft. Aktive und Vorrats-Elemente bleiben unberührt (der Vorrat hat gesturePool), ein schon freigeschaltetes ebenso. */
   private silentPlay(el: DeckEl) {
     if (this.entryOf(el)) return;
-    this.probe(el);
+    this.probe(el, undefined, true);
   }
 
   /** Mit Vorrat gibt es POOL + 1 Elemente der unveränderten Spur: alle per Geste freischalten (iOS erlaubt play() ohne Geste nur Elementen, die schon durch eine gespielt haben) */
@@ -4965,7 +5031,7 @@ export class AudioDeck {
       p?.then?.(
         () => {
           this.unlocked = true;
-          this.unlockedEls.add(el);
+          if (act) this.unlockedEls.add(el);
         },
         () => {},
       );

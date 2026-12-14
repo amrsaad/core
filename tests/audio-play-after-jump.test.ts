@@ -269,7 +269,7 @@ describe('erst der Sprung, dann play() (Runde 29)', () => {
     // genau eine Zeile collapse mit den neuen Feldern
     const col = t.lines.filter((l) => l.startsWith('deck: collapse a '));
     expect(col).toHaveLength(1);
-    expect(col[0]).toMatch(/ unlocked=1 unlockedBy=silent playedBeforeSeek=0 muted=\d /);
+    expect(col[0]).toMatch(/ unlocked=1 unlockedBy=gesture playedBeforeSeek=0 muted=\d /);
   });
 
   it('Ausweichen auf ein nicht freigeschaltetes frisches Element (keins frei und freigeschaltet): der alte Weg, play() sofort', async () => {
@@ -286,7 +286,7 @@ describe('erst der Sprung, dann play() (Runde 29)', () => {
     expect(unlockedSet(t).has(f)).toBe(false);
     expect(trail(f)).toEqual(['load', 'play']);
     const col = t.lines.find((l) => l.startsWith('deck: collapse a '))!;
-    expect(col).toMatch(/ unlocked=1 unlockedBy=swipe playedBeforeSeek=1 /);
+    expect(col).toMatch(/ unlocked=0 unlockedBy=none playedBeforeSeek=1 /);
   });
 
   it('Kaltstart auf nicht freigeschaltetem Element: playedBeforeSeek=1 in der Zeile collapse', async () => {
