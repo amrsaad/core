@@ -187,6 +187,16 @@ const M158 = T78(158, 'brain', { kind: 'takeaway', hook: 'Testsatz eins. Testsat
 const M160 = T78(160, 'brain', { hook: `Testmoment 160 brain, ein Titel mit etwa hundert Zeichen, der deutlich länger ist als der kurze Text darunter ok`, excerpt: SENT78(1) });
 const M161 = T78(161, 'body', { hook: Array.from({ length: 6 }, () => 'هذا عنوان تجريبي').join(' '), excerpt: 'هذه جملة تجريبية واحدة للاختبار.' });
 const POOL_78 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M159, M160, M161, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+// Runde 80: fünf Texte sehr unterschiedlicher Länge (frei erfundene Testtexte): 171 bis 174 lateinisch mit rund 320, 450, 560, 600 Zeichen, 175 arabisch mit rund 450, Titel je rund 90 Zeichen
+const TXT80 = (n) => { let t = ''; for (let k = 1; t.length < n + 40; k++) t += `Sentence ${k} of the checked excerpt, long enough to wrap over several lines in the reading column. `; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')).trimEnd() + '.'; };
+const TTL80 = (i, ar) => (ar ? 'هذا عنوان تجريبي طويل قليلا يمتد على سطرين أو أكثر في الهاتف المحمول لاختبار حجم الخط الثابت' : `Testmoment ${i} brain, ein Titel mit rund neunzig Zeichen, der auf dem Handy zwei Zeilen füllt`);
+const M171 = T78(171, 'brain', { hook: TTL80(171), excerpt: TXT80(320) });
+const M172 = T78(172, 'body', { hook: TTL80(172), excerpt: TXT80(450) });
+const M173 = T78(173, 'beat', { hook: TTL80(173), excerpt: TXT80(560) });
+const M174 = T78(174, 'brain', { hook: TTL80(174), excerpt: TXT80(600) });
+const M175 = T78(175, 'body', { hook: TTL80(175, true), excerpt: Array.from({ length: 4 }, () => AR_TXT).join(' ').slice(0, 450) });
+const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ length: 6 }, () => AR_TXT).join(' ').slice(0, 600) });
+const POOL_80 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M171, M172, M173, M174, M175, M176] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 const POOL_W = await poolOf([130, 131, 132]);
 const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
@@ -503,7 +513,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     }
 
     // ---------- Runde 80: Like und Save in der schwebenden Leiste zeigen den gedrückten Zustand sichtbar (gefülltes Symbol in Akzent) ----------
-    if (!process.env.PV_ONLY || process.env.PV_ONLY === '80') {
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '80' || process.env.PV_ONLY === '80t') {
     sec('Runde 80: Like und Save sichtbar gefüllt');
     {
       const W80 = { brain: { bar: [44, 37, 128], acc: [184, 176, 255], ink: [241, 238, 255] }, body: { bar: [12, 84, 69], acc: [111, 227, 189], ink: [232, 255, 247] }, beat: { bar: [94, 50, 9], acc: [255, 197, 107], ink: [255, 243, 222] } };
@@ -528,7 +538,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const iconPx = async (pg, id) => { const b = await pg.locator(`[data-testid=${id}] svg`).first().boundingBox(); const buf = await pg.screenshot({ clip: { x: b.x + b.width / 2 - 1, y: b.y + b.height / 2 - 1, width: 2, height: 2 } }); return midPixel(buf); };
       const keyState = async (pg, id) => ({ px: await iconPx(pg, id), on: await E(pg, id).getAttribute('data-on'), pressed: await E(pg, id).getAttribute('aria-pressed') });
       const FORMS80 = [['video', POOL_V, [[142, 'brain'], [140, 'body'], [141, 'beat']]], ['audio', POOL_W, [[132, 'brain'], [130, 'body'], [131, 'beat']]], ['text', POOL_78, [[150, 'brain'], [151, 'body'], [159, 'beat']]]];
-      for (const [form, pool, ids] of FORMS80) {
+      for (const [form, pool, ids] of (process.env.PV_ONLY === '80t' ? [] : FORMS80)) {
         for (const size of [SIZES[0], SIZES[1]]) {
           const o = await open(type, size, { pool, tab: form });
           const pg = o.pg;
@@ -590,7 +600,66 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         }
       }
     }
-    if (process.env.PV_ONLY === '80') throw new Error('PV_ONLY');
+    // Runde 80: eine feste Größe für den Lesetext und eine für den Titel, für alle Texte gleich (je Schrift), keiner der fünf scrollt, Messwerte der Reserve bei 393x852
+    {
+      const SZ80 = [{ name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 }, SIZES[0], SIZES[1]];
+      for (const size of SZ80) {
+        const o = await open(type, size, { pool: POOL_80, tab: 'text' });
+        const pg = o.pg;
+        const meas = [];
+        for (const n of [171, 172, 173, 174, 175, 176]) {
+          await showMoment(pg, idOf(n));
+          await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]'), idOf(n), 6000);
+          await pg.waitForTimeout(900);
+          const m = await pg.evaluate(() => {
+            const v = document.querySelector('[data-testid=text-view]'); const b = document.querySelector('[data-testid=text-body]'); const h = document.querySelector('[data-testid=hook]');
+            const hs = getComputedStyle(h); const bs = getComputedStyle(b);
+            const free = (el) => { const kids = [...el.children].filter((k) => getComputedStyle(k).position !== 'absolute'); const last = kids[kids.length - 1].getBoundingClientRect(); return el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom) - last.bottom; };
+            return { tfit: v.dataset.tfit, tscroll: v.dataset.tscroll, body: parseFloat(bs.fontSize), bodyLh: parseFloat(bs.lineHeight), hook: parseFloat(hs.fontSize), spare: Math.round(free(v)), len: b.textContent.length, hookLen: h.textContent.length, lang: h.getAttribute('lang') ?? getComputedStyle(b).direction };
+          });
+          meas.push({ n, ...m });
+          if (size.name === '393x852') await pg.screenshot({ path: `${out}/${name}-r80-text-groesse-${n}.png` });
+        }
+        const T = `R80 ${size.name} Textgröße`;
+        const lat = meas.filter((x) => x.n <= 174), ar = meas.filter((x) => x.n === 175), ar6 = meas.find((x) => x.n === 176); const five = meas.filter((x) => x.n <= 175);
+        r.notes[`${T} Messung`] = meas;
+        if (size.name !== '375x667') {
+          c[`${T}: alle vier lateinischen Texte (320 bis 600 Zeichen) gleiche Lesetextgröße und gleiche Titelgröße`] = lat.every((x) => x.body === lat[0].body && x.hook === lat[0].hook);
+          c[`${T}: alle fünf Texte in Stufe 0, keiner scrollt`] = five.every((x) => x.tfit === '0' && x.tscroll === 'no' && x.spare >= 0);
+          c[`${T}: Titel größer als Lesetext (lateinisch und arabisch)`] = meas.every((x) => x.hook > x.body);
+          c[`${T}: arabischer Text mit 600 Zeichen nutzt höchstens die Ausweichstufe 1, mehr gibt es nicht`] = !!ar6 && ['0', '1'].includes(ar6.tfit);
+          c[`${T}: arabischer Text mit fester Größe (eine Schrift, ein Wert)`] = ar.length === 1 && ar[0].body > 0;
+        } else {
+          c[`${T}: Stufen nur 0 oder 1 (kleines Gerät), Größen je Stufe gleich`] = meas.every((x) => x.tfit === '0' || x.tfit === '1') && lat.filter((x) => x.tfit === '0').every((x) => x.body === lat.find((y) => y.tfit === '0').body);
+        }
+                await showMoment(pg, idOf(176)); await pg.waitForTimeout(500);
+        r.notes[`${T} Reserve arabisch 600 Zeichen (Größe/Zeilenhöhe)`] = await pg.evaluate(() => {
+          const v = document.querySelector('[data-testid=text-view]'); const out = {}; const old = v.dataset.tfit; v.dataset.tscroll = 'no'; v.dataset.tfit = '0';
+          for (const [fa, lh] of [[19, 1.76], [18, 1.76], [17, 1.76], [16, 1.76], [17, 1.6], [16, 1.6], [18, 1.6]]) {
+            v.style.setProperty('--fa', `${fa}px`); v.style.setProperty('--fal', `${Math.round(fa * lh)}px`); v.style.setProperty('--fha', `${fa + 4}px`);
+            const kids = [...v.children]; const last = kids[kids.length - 1].getBoundingClientRect(); out[`${fa}/${Math.round(fa * lh)}`] = Math.round(v.getBoundingClientRect().bottom - parseFloat(getComputedStyle(v).paddingBottom) - last.bottom);
+          }
+          for (const k of ['--fa', '--fal', '--fha']) v.style.removeProperty(k);
+          v.dataset.tfit = old; return out;
+        });
+        // Kandidaten der Größe für den längsten Fall (600 Zeichen, Titel 90): Reserve in px bei Stufe 0 (nur Messung, kein Check)
+        await showMoment(pg, idOf(174)); await pg.waitForTimeout(500);
+        r.notes[`${T} Reserve 600 Zeichen`] = await pg.evaluate(() => {
+          const v = document.querySelector('[data-testid=text-view]'); const out = {}; const old = v.dataset.tfit; v.dataset.tscroll = 'no';
+          for (const q of [20, 19, 18, 17]) {
+            const fa = q + 2; v.dataset.tfit = '0';
+            const set = { '--fh': q + 4, '--fq': q, '--fql': Math.round(q * 1.42), '--fa': fa, '--fal': Math.round(fa * 1.76), '--fha': fa + 4, '--fap': q, '--fapl': Math.round(q * 1.42) };
+            for (const [k, x] of Object.entries(set)) v.style.setProperty(k, `${x}px`);
+            { const kids = [...v.children]; const last = kids[kids.length - 1].getBoundingClientRect(); out[q] = Math.round(v.getBoundingClientRect().bottom - parseFloat(getComputedStyle(v).paddingBottom) - last.bottom); }
+          }
+          for (const k of ['--fh', '--fq', '--fql', '--fa', '--fal', '--fha', '--fap', '--fapl']) v.style.removeProperty(k);
+          v.dataset.tfit = old; return out;
+        });
+        c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '80' || process.env.PV_ONLY === '80t') throw new Error('PV_ONLY');
     }
 
     // ---------- Runde 78: Text-Reiter, Farbwelt, Meta-Zeile, Lesetext in Source Serif 4, Lesefortschritt, schwebende Leiste ohne Play, Blatt Mehr, Abrufkarte ----------
