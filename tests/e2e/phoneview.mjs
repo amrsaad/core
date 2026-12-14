@@ -672,8 +672,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         beat: { bg: [61, 31, 5], hex: '#3D1F05', label: 'Beat', ink: [255, 243, 222], soft: [255, 203, 125], bar: [94, 50, 9], acc: [255, 197, 107] },
       };
       // Stufen des Einpassens (Text/Zeile in px), lateinisch und arabisch
-      const STEP78 = [[27, 37], [24, 33], [21, 30], [19, 27], [17, 25], [15, 22]];
-      const STEP78_AR = [[25, 44], [22, 39], [20, 35], [18, 32], [17, 30], [16, 28]];
+      const STEP78 = [[17, 24], [15, 21]]; // Runde 80: feste Größe und eine Ausweichstufe
+      const STEP78_AR = [[17, 30], [16, 28]];
       const eq = (x, y) => !!x && !!y && x.length === y.length && x.every((v, i) => Math.abs(v - y[i]) <= 1);
       const near = (a, b, t = 1) => Math.abs(a - b) <= t;
       const R78 = () => {
@@ -749,7 +749,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} Text in Source Serif 4, Gewicht 400, Farbe Tinte`] = /Source Serif 4/.test(a.bodyFont) && a.bodyWeight === 400 && eq(a.bodyColor, W.ink);
           c[`${T} Titel in Source Serif 4, Gewicht 600, Farbe Tinte`] = /Source Serif 4/.test(a.hookFont) && a.hookWeight === 600 && eq(a.hookColor, W.ink);
           c[`${T} Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)`] = a.padL === 24 && a.padR === 36 && near(a.rects.body?.l ?? -99, 24, 1) && near(a.rects.body?.r ?? -99, a.W - 36, 1);
-          c[`${T} Text 27/37 px, wenn er auf Stufe 0 passt, sonst eine der Stufen 24/33, 21/30, 19/27, 17/25, 15/22`] = STEP78.some(([s, l], i) => a.bodySize === s && a.bodyLh === l && a.tfit === String(i)) && (n !== 150 || (a.bodySize === 27 && a.bodyLh === 37));
+          c[`${T} Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21`] = STEP78.some(([s, l], i) => a.bodySize === s && a.bodyLh === l && a.tfit === String(i)) && (n !== 150 || (a.bodySize === 17 && a.bodyLh === 24 && a.tfit === '0'));
           c[`${T} kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)`] = a.quoteBorder === 0 && a.cards === 0;
           c[`${T} Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)`] = a.tscroll === 'no' && a.progShow === 'no' && a.progDisplay === 'none';
           layout(T, a);
@@ -800,7 +800,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await show(152);
           const a = await pg.evaluate(R78);
           r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, size: [a.bodySize, a.bodyLh] };
-          c[`${T} kleinere Stufe als 27/37 (Stufe 1 bis 5), kein Scrollen, Strich nicht sichtbar`] = a.tscroll === 'no' && a.fitsNoScroll && a.progShow === 'no' && Number(a.tfit) >= 1;
+          c[`${T} feste Größe (Stufe 0 oder die eine Ausweichstufe 1), kein Scrollen, Strich nicht sichtbar`] = a.tscroll === 'no' && a.fitsNoScroll && a.progShow === 'no' && ['0', '1'].includes(a.tfit);
           layout(T, a);
           await pg.screenshot({ path: `${out}/${name}-r78-${size.name}-langer-text.png` });
         }
@@ -821,7 +821,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await show(153);
           const a = await pg.evaluate(R78);
           r.notes[`${T} Messung`] = { step: a.tfit, scroll: a.tscroll, prog: a.prog, fill: a.progFill, view: a.viewR, max: a.scrollMax };
-          c[`${T} kleinste Stufe 15/22, scrollt (letzter Ausweg)`] = a.tscroll === 'yes' && a.tfit === '5' && a.bodySize === 15 && a.bodyLh === 22 && a.scrollMax > 50;
+          c[`${T} Ausweichstufe 15/21, scrollt (letzter Ausweg)`] = a.tscroll === 'yes' && a.tfit === '1' && a.bodySize === 15 && a.bodyLh === 21 && a.scrollMax > 50;
           c[`${T} Strich sichtbar: 3 px breit, 14 px vom rechten Rand, gleiche Ober- und Unterkante wie das Textfeld`] = !!a.prog && near(a.prog.w, 3, 0.2) && near(a.prog.r, a.W - 14, 0.5) && near(a.prog.t, a.viewR.t, 0.5) && near(a.prog.b, a.viewR.b, 0.5);
           c[`${T} Strich: Grund in Leistenfarbe, Füllung in Akzentfarbe`] = eq(a.progBg, W78.brain.bar) && eq(a.fillBg, W78.brain.acc);
           c[`${T} Fortschritt am Anfang 0`] = !!a.progFill && a.progFill.h <= 1 && a.scrollTop === 0;
@@ -2916,7 +2916,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             await pg.screenshot({ path: `${out}/${name}-${size.name}-text-${label.replace(' ', '')}.png` });
             // Runde 78: kleinste Stufe 17/25 statt 15/22 und Rand 24/36 statt 20/20: der sehr lange Text darf bei 390x844 als letzter Ausweg scrollen (kleinste Stufe), alle anderen passen weiter
             const scrolls78 = label === 'sehr lang' && t.scroll === 'yes' && t.fit === '5';
-            c[`${k} ohne Scrollen (sehr lang: höchstens als letzter Ausweg in der kleinsten Stufe 15/22)`] = (t.sh <= t.ch + 1 && t.scroll === 'no') || scrolls78;
+            c[`${k} ohne Scrollen (sehr lang: höchstens als letzter Ausweg in der Ausweichstufe 15/21)`] = (t.sh <= t.ch + 1 && t.scroll === 'no') || scrolls78;
             c[`${k} Überschrift unter der Kopfleiste`] = t.hookTop >= t.headB - 0.5;
             c[`${k} Quelle über der Leiste, beim Scrollen: Unterkante des Textfelds liegt über der Oberkante der Leiste`] = scrolls78 ? t.viewB <= t.actT + 0.5 : t.srcB === null || t.srcB <= t.actT + 0.5;
             c[`${k} Mindestgrößen (kleinste Stufe wie vor Runde 78: Text 15, Titel 17)`] = t.bodySize >= 15 && t.hookSize >= 17;
@@ -3187,7 +3187,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.auswegTextScrollt = g.overflowY === 'auto' && g.scrollable;
       c.textHatSerifenHook = /Source Serif|serif|Georgia/i.test(g.serif);
       c.textQuelleDa = !g.source; // Runde 50: Takeaway ohne zweite Quellenzeile (Kanal steht im Chip)
-      c.auswegStufeKlein = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); return v.dataset.tscroll === 'yes' && v.dataset.tfit === '5'; });
+      c.auswegStufeKlein = await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); return v.dataset.tscroll === 'yes' && v.dataset.tfit === '1'; }); // Runde 80: die eine Ausweichstufe
       // Mitten im Text: die Überschrift bleibt unter der Reiterleiste stehen
       await pg.evaluate(() => { const v = document.querySelector('[data-testid=text-view]'); v.scrollTop = 300; });
       await pg.waitForTimeout(200);
