@@ -200,6 +200,21 @@ const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ le
 const M177 = T78(177, 'brain', { hook: 'Vier Sätze, kein Absatz', excerpt: SENT78(4, '\n') });
 const M178 = T78(178, 'body', { hook: 'Zwei Absätze', excerpt: `${SENT78(2)}\n\n${SENT78(2)}` });
 const POOL_80 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M171, M172, M173, M174, M175, M176, M177, M178, M155] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+// Runde 83: Video-Momente mit Untertitelzeilen für das Untertitelfeld (frei erfundene Testtexte). Zeilen im Abstand von 1,5 s (der Zeitraffer der Nachbildung läuft in Echtzeit):
+// kurz, zwei Zeilen lang, drei Zeilen lang (braucht die kleinere Stufe), kurz, ... 180 lateinisch, 181 arabisch, 182 ohne Zeilen, 183 und 184 Nachbarn mit Zeilen (Kartenwechsel), 185 mit Auszug aus vier Sätzen (Untertitel-Blatt)
+const L83 = ['Short line one.', 'A second line that is a little longer than one line on the phone.', 'This third line is clearly longer than the others, so it needs three lines at the large size on a phone.', 'Short again.', 'Fifth line, medium length for the field.', 'Sixth line that wraps over two lines on the small screen as well.', 'Seventh.', 'Eighth line, short and plain.', 'Ninth line of the test moment, with a few more words in it.', 'Tenth.', 'Eleventh line, short.', 'Twelfth line of the test moment, the last one in this list.'];
+const AR83 = ['هذا سطر قصير.', 'هذا سطر تجريبي ثان أطول قليلا من سطر واحد على الهاتف المحمول.', 'هذا سطر تجريبي ثالث أطول من الباقي بوضوح ولذلك يحتاج إلى ثلاثة أسطر في الحجم الكبير على الهاتف.', 'سطر قصير.', 'السطر الخامس متوسط الطول للحقل.', 'السطر السادس يلتف على سطرين في الشاشة الصغيرة أيضا.', 'السابع.', 'الثامن قصير وبسيط.', 'التاسع من لحظة الاختبار مع بضع كلمات أكثر.', 'العاشر.', 'الحادي عشر قصير.', 'الثاني عشر من لحظة الاختبار الأخير في هذه القائمة.'];
+const mkCues83 = (lines) => lines.map((t, i) => [i * 1.5, t]);
+const M180 = mk(180, 'brain', { hook: 'Testmoment 180 brain, ein kurzer Satz', cues: mkCues83(L83) });
+const M181 = mk(181, 'brain', { hook: 'هذا عنوان تجريبي قصير', cues: mkCues83(AR83) });
+const M182 = mk(182, 'brain', { hook: 'Testmoment 182 brain, ohne Untertitelzeilen', cues: undefined });
+const M183 = mk(183, 'body', { hook: 'Testmoment 183 body, ein kurzer Satz', cues: mkCues83(L83) });
+const M184 = mk(184, 'beat', { hook: 'Testmoment 184 beat, ein Satz mit etwas mehr Text damit der Titel auf zwei Zeilen kommt und gekürzt wird', cues: mkCues83(L83) });
+// Vier kurze Sätze (je 20 Zeichen) mit einem Umbruch in den Daten: der zweite Satz beginnt bei jeder Breite mitten in einer Zeile, wenn der Text als Fließtext steht
+const SHORT83 = Array.from({ length: 4 }, (_, i) => `Sentence ${i + 1} is short.`).join('\n');
+const M185 = mk(185, 'brain', { hook: 'Testmoment 185 brain, ein kurzer Satz', cues: mkCues83(L83), excerpt: SHORT83 });
+const M186 = T78(186, 'body', { hook: 'Testmoment 186 body, vier kurze Sätze', excerpt: SHORT83 });
+const POOL_83 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M180, M181, M182, M183, M184, M185, M186] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 const POOL_W = await poolOf([130, 131, 132]);
 const POOL_FY = await poolOf([133, 130]);
 const POOL_57 = await poolOf([40, 41, 58, 101]);
@@ -513,6 +528,313 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await o.browser.close();
       }
       throw new Error('PV_ONLY');
+    }
+
+    // ---------- Runde 83: Kartenwechsel ruhig (Überblendung, nichts federt nach), Untertitelfeld im Video-Reiter, Fließtext im Untertitel-Blatt und in der Textvorschau ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '83') {
+    sec('Runde 83: Kartenwechsel, Untertitelfeld, Fließtext');
+    {
+      const near = (a, b, t = 1) => Math.abs(a - b) <= t;
+      const lumOf = (rgb) => { const f = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+      const S393 = { name: '393x852', width: 393, height: 852, device: 'iPhone 14', safeT: 59, safeB: 34 };
+      // ---- A: Kartenwechsel. Aufzeichnung je Bild im Seitenkontext (requestAnimationFrame), unabhängig vom Code der App ----
+      const REC83 = () => {
+        const q = (s) => document.querySelector(s);
+        const R = (e) => (e ? e.getBoundingClientRect() : null);
+        const mat = (e) => { if (!e) return null; const t = getComputedStyle(e).transform; const m = new DOMMatrixReadOnly(t === 'none' ? undefined : t); return [m.m11, m.m12, m.m21, m.m22, m.m33].map((v) => Math.round(v * 1000) / 1000).join(','); };
+        window.__r83 = { on: true, up: 0, s: [] };
+        const loop = (t) => {
+          const rec = window.__r83;
+          if (!rec.on) return;
+          const bar = R(q('[data-testid=ph-bar]')); const head = R(q('.ph-head')); const vui = R(q('.vui'));
+          const live = q('.vui > .ph-audio, .vui > .ph-video'); const gn = q('.vui > .ph-ghost[data-dir=next] > *');
+          const mo = window.__core.motion();
+          rec.s.push({ t, y: vui.top, bar: bar ? bar.top : null, head: head ? head.top : null, busy: mo.busy, raf: mo.raf, drag: mo.drag, lo: live ? +getComputedStyle(live).opacity : null,
+            go: gn ? +getComputedStyle(gn).opacity : null, gtxt: gn ? gn.textContent.slice(0, 80) : null, gshow: gn ? getComputedStyle(gn.parentElement).display : null,
+            mats: [q('.vui'), q('.vstage'), gn && gn.parentElement, gn, live].map(mat), idx: window.__core.idx() });
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+        window.addEventListener('pointerup', () => { window.__r83.up = performance.now(); }, { capture: true, once: true });
+      };
+      const stopRec = (pg) => pg.evaluate(() => { window.__r83.on = false; return window.__r83; });
+      const onlyTranslate = (m) => m === null || /^1,0,0,1,1$/.test(m);
+      const capsOn = async (pg) => {
+        const has = () => pg.evaluate(() => !!document.querySelector('[data-testid=pvc]'));
+        if (await has()) return true;
+        await ccToggle(pg);
+        return waitFor(pg, () => !!document.querySelector('[data-testid=pvc]'), undefined, 4000, true);
+      };
+      for (const [form, pool, first, nextN, thirdN] of [['video', POOL_83, 180, 183, 184], ['audio', POOL_W, 132, 130, 131]]) {
+        const size = SIZES[0];
+        const o = await open(type, size, { pool, tab: form });
+        const pg = o.pg;
+        await showMoment(pg, idOf(first));
+        await waitFor(pg, () => window.__core.state() === 1 && !!document.querySelector('[data-testid=hook]'), undefined, 8000, true);
+        if (form === 'video') await capsOn(pg);
+        await pg.waitForTimeout(600);
+        // Das nächste Element steht nach dem Anordnen fest
+        await pg.evaluate((id) => window.__core.arrange([id]), idOf(nextN));
+        await pg.waitForTimeout(500);
+        const T = `R83 A ${form} ${size.name}`;
+        const nextNum = await pg.evaluate(() => Number(window.__core.queue()[window.__core.idx() + 1].slice(4, 11)));
+        const barBefore = await pg.evaluate(() => ({ bar: document.querySelector('[data-testid=ph-bar]').getBoundingClientRect().top, head: document.querySelector('.ph-head').getBoundingClientRect().top }));
+        await pg.evaluate(REC83);
+        const x = size.width / 2; const y0 = 700; const y1 = 280;
+        await pg.mouse.move(x, y0); await pg.mouse.down();
+        for (let i = 1; i <= 8; i++) { await pg.mouse.move(x, y0 + ((y1 - y0) * i) / 8); await pg.waitForTimeout(16); }
+        await pg.waitForTimeout(40);
+        await pg.screenshot({ path: `${out}/${name}-r83-mitte-wechsel-${form}.png` });
+        await pg.mouse.up();
+        await waitFor(pg, () => !window.__core.motion().busy, undefined, 3000, true);
+        await pg.waitForTimeout(700);
+        const rec = await stopRec(pg);
+        const S = rec.s;
+        const drag = S.filter((v) => v.drag);
+        const rel = S.filter((v) => rec.up && v.t >= rec.up && v.busy);
+        const mid = drag.length ? drag[drag.length - 1] : null;
+        const endS = S[S.length - 1];
+        const endT = rec.up ? (S.find((v) => v.t >= rec.up && !v.busy && !v.raf && !v.drag)?.t ?? Infinity) - rec.up : Infinity;
+        const Y = rel.map((v) => v.y); const target = -size.height;
+        let monotone = true; for (let i = 1; i < Y.length; i++) if (Y[i] > Y[i - 1] + 0.5) monotone = false;
+        r.notes[`${T} Messung`] = { frames: S.length, drag: drag.length, rel: rel.length, endMs: Math.round(endT), minY: Math.min(...Y), mid: mid && { y: Math.round(mid.y), lo: mid.lo, go: mid.go, show: mid.gshow, txt: mid.gtxt }, last: { lo: endS.lo, idx: endS.idx } };
+        c[`${T}: Reiterleiste und untere Leiste stehen still (vorher, Mitte, nachher, 1 px)`] = S.every((v) => near(v.bar, barBefore.bar) && near(v.head, barBefore.head)) && S.length > 20;
+        c[`${T}: nach dem Loslassen ist die Bewegung nach höchstens 450 ms zu Ende`] = endT <= 450;
+        c[`${T}: kein Überschwingen, die Karte läuft monoton auf das Ziel zu und nie mehr als 1 px darüber hinaus`] = rel.length >= 3 && monotone && Y.every((v) => v >= target - 1);
+        c[`${T}: auf Ebene, Bühne und Vorschau wirkt nur eine Verschiebung (keine Skalierung, keine Drehung)`] = S.every((v) => v.mats.every(onlyTranslate));
+        c[`${T}: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und halb durchsichtig (0,6 bis unter 1), die gehende leicht ausgeblendet (über 0,6 bis unter 1)`] = !!mid && mid.gshow === 'block' && mid.go !== null && mid.go >= 0.6 - 0.001 && mid.go < 1 && mid.lo > 0.6 - 0.001 && mid.lo < 1;
+        c[`${T}: die ankommende Karte zeigt den nächsten Moment (Titel der Vorschau enthält seine Nummer)`] = !!mid && String(mid.gtxt).includes(String(nextNum));
+        c[`${T}: am Ende deckend (Deckkraft genau 1), Vorschau wieder weg, der nächste Moment steht`] = endS.lo === 1 && (endS.go === null || endS.gshow === 'none') && (await pg.evaluate((n) => window.__core.moment().id.includes(String(n).padStart(7, '0')), nextNum));
+        // zu kurzer Wisch: Zurückschnappen ohne Nachfedern
+        {
+          await pg.evaluate(REC83);
+          await pg.mouse.move(x, 600); await pg.mouse.down();
+          for (let i = 1; i <= 4; i++) { await pg.mouse.move(x, 600 - 15 * i); await pg.waitForTimeout(40); }
+          await pg.waitForTimeout(150);
+          await pg.mouse.up();
+          await waitFor(pg, () => !window.__core.motion().busy, undefined, 3000, true);
+          await pg.waitForTimeout(500);
+          const back = await stopRec(pg);
+          const Rb = back.s.filter((v) => back.up && v.t >= back.up && v.busy).map((v) => v.y);
+          let mono = true; for (let i = 1; i < Rb.length; i++) if (Rb[i] < Rb[i - 1] - 0.5) mono = false;
+          r.notes[`${T} Zurückschnappen`] = { frames: Rb.length, first: Rb[0], max: Math.max(...Rb) };
+          c[`${T}: zu kurzer Wisch federt ohne Nachfedern zurück (monoton, nie über die Ruhelage), Deckkraft am Ende 1`] = Rb.length >= 3 && mono && Rb.every((v) => v <= 1) && back.s[back.s.length - 1].lo === 1 && back.s.every((v) => near(v.bar, barBefore.bar) && near(v.head, barBefore.head));
+        }
+        // Wechsel am Ende eines Moments ohne Finger: dieselbe Bewegung
+        {
+          await pg.evaluate((id) => window.__core.arrange([id]), idOf(thirdN));
+          await pg.waitForTimeout(400);
+          await pg.evaluate(REC83);
+          await pg.evaluate(() => window.__core.advance());
+          await waitFor(pg, () => !window.__core.motion().busy, undefined, 3000, true);
+          await pg.waitForTimeout(500);
+          const au = await stopRec(pg);
+          const busy = au.s.filter((v) => v.busy);
+          const dur = busy.length ? busy[busy.length - 1].t - busy[0].t : 0;
+          const Ya = busy.map((v) => v.y);
+          let m2 = true; for (let i = 1; i < Ya.length; i++) if (Ya[i] > Ya[i - 1] + 0.5) m2 = false;
+          r.notes[`${T} automatisch`] = { frames: busy.length, dur: Math.round(dur), minY: Math.min(...Ya), mono: m2, mats: au.s.every((v) => v.mats.every(onlyTranslate)), minLo: Math.min(...busy.map((v) => v.lo)), minGo: Math.min(...busy.map((v) => v.go ?? 9)), lastLo: au.s[au.s.length - 1].lo, idx: au.s[au.s.length - 1].idx };
+          c[`${T}: automatischer Wechsel läuft in höchstens 450 ms, monoton, ohne Skalierung, mit Überblendung`] = busy.length >= 3 && dur <= 450 && m2 && Ya.every((v) => v >= target - 1) && au.s.every((v) => v.mats.every(onlyTranslate)) && busy.some((v) => v.go !== null && v.go < 1 && v.lo < 1) && au.s[au.s.length - 1].lo === 1;
+        }
+        c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+        await o.browser.close();
+      }
+      // Text-Reiter: der Text folgt nicht dem Finger, der neue Inhalt blendet beim Wechsel ein (Deckkraft unter 1 in der Mitte, am Ende 1, nur Verschiebung)
+      for (const reduced of [false, true]) {
+        const size = reduced ? { ...SIZES[0], reduced: true, name: '390x844 reduced' } : SIZES[0];
+        const o = await open(type, size, { pool: POOL_78, tab: 'text' });
+        const pg = o.pg;
+        await showMoment(pg, idOf(150));
+        await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]'), idOf(150), 6000);
+        await pg.waitForTimeout(600);
+        await pg.evaluate((id) => window.__core.arrange([id]), idOf(151));
+        await pg.waitForTimeout(400);
+        const T = `R83 A text ${size.name}`;
+        const bar0 = await pg.evaluate(() => document.querySelector('[data-testid=ph-bar]').getBoundingClientRect().top);
+        await pg.evaluate(() => {
+          window.__r83t = { on: true, s: [] };
+          const loop = () => { if (!window.__r83t.on) return; const v = document.querySelector('[data-testid=text-view]'); const cs = getComputedStyle(v); const m = new DOMMatrixReadOnly(cs.transform === 'none' ? undefined : cs.transform); window.__r83t.s.push({ o: +cs.opacity, m: [m.m11, m.m12, m.m21, m.m22].join(','), y: m.m42, bar: document.querySelector('[data-testid=ph-bar]').getBoundingClientRect().top, id: window.__core.moment().id }); requestAnimationFrame(loop); };
+          requestAnimationFrame(loop);
+        });
+        await touchSwipe(pg, '[data-testid=text-view]', 200, 520, 200);
+        await waitFor(pg, (i) => window.__core.moment()?.id === i, idOf(151), 5000);
+        await pg.waitForTimeout(600);
+        const rt = await pg.evaluate(() => { window.__r83t.on = false; return window.__r83t.s; });
+        const after = rt.filter((v) => v.id.includes('0000151'));
+        const minO = Math.min(...after.map((v) => v.o));
+        r.notes[`${T} Messung`] = { frames: rt.length, minO, maxY: Math.max(...after.map((v) => Math.abs(v.y))), last: rt[rt.length - 1] };
+        if (!reduced) {
+          c[`${T}: der neue Text blendet ein (Deckkraft zwischenzeitlich unter 1, nie unter 0,6), am Ende genau 1`] = after.length >= 3 && minO < 1 && minO >= 0.6 - 0.001 && rt[rt.length - 1].o === 1;
+          c[`${T}: nur Verschiebung (keine Skalierung, keine Drehung), höchstens 12 px, am Ende 0`] = rt.every((v) => v.m === '1,0,0,1') && after.every((v) => Math.abs(v.y) <= 12.01) && rt[rt.length - 1].y === 0;
+          c[`${T}: untere Leiste steht still`] = rt.every((v) => near(v.bar, bar0));
+        } else {
+          c[`${T}: reduzierte Bewegung: kein Versatz (Verschiebung immer 0), am Ende Deckkraft 1`] = rt.length > 3 && rt.every((v) => v.y === 0) && rt[rt.length - 1].o === 1;
+        }
+        c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+        await o.browser.close();
+      }
+
+      // ---- B: Untertitelfeld im Video-Reiter ----
+      const R83B = () => {
+        const q = (s) => document.querySelector(s);
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
+        const col = (e) => { const m = e ? getComputedStyle(e).color.match(/[\d.]+/g) : null; return m ? m.slice(0, 3).map(Number) : null; };
+        const fs = (e) => (e ? parseFloat(getComputedStyle(e).fontSize) : 0);
+        const root = q('[data-testid=ph-video]');
+        const frame = R(q('.vslot[aria-hidden=false] .vframe > div'));
+        const meta = R(q('[data-testid=pv-meta]')); const hookE = q('[data-testid=hook]'); const hook = R(hookE);
+        const field = q('[data-testid=pvc]'); const cur = q('[data-testid=caption]');
+        const prev = root ? root.querySelector('.pvc-row[data-role=prev]') : null; const next = q('[data-testid=pvc-next]');
+        const bar = R(q('[data-testid=ph-bar]')); const rate = q('[data-testid=rate]'); const kick = R(q('[data-testid=speaker-line]'));
+        const W = innerWidth;
+        // natürliche Zeilenzahl der aktuellen Zeile bei 24 px (Kopie mit Stufe 0 ohne Klemmung)
+        let lines24 = 0;
+        if (cur) { const pr = cur.cloneNode(true); pr.removeAttribute('data-testid'); pr.dataset.step = '0'; pr.dataset.measure = ''; pr.style.visibility = 'hidden'; cur.parentElement.appendChild(pr); lines24 = Math.round(pr.offsetHeight / (parseFloat(getComputedStyle(pr).lineHeight) || 32)); pr.remove(); }
+        const vis = (e) => !!e && getComputedStyle(e).display !== 'none';
+        const cs = cur ? getComputedStyle(cur) : null;
+        const curSpan = cur ? cur.querySelector('span') : null;
+        return {
+          W, H: innerHeight, frame, meta, hook, field: R(field), cur: R(cur), prev: R(prev), next: R(next), bar, block: R(root), kick, rate: R(rate), rateText: rate ? rate.textContent.trim() : null,
+          hookSize: fs(hookE), hookWeight: hookE ? +getComputedStyle(hookE).fontWeight : 0, hookLines: hookE ? Math.round(hookE.clientHeight / (parseFloat(getComputedStyle(hookE).lineHeight) || 1)) : 0,
+          curSize: fs(cur), curText: cur ? cur.textContent.trim() : null, curColor: col(curSpan ?? cur), prevColor: vis(prev) ? col(prev) : null, nextColor: col(next), prevShown: vis(prev),
+          curDir: cur ? cs.direction : null, curAlign: cs ? cs.textAlign : null, curFont: cs ? cs.fontFamily : null, curLang: cur ? cur.getAttribute('lang') : null, curClipped: cur ? cur.scrollHeight > cur.clientHeight + 1 : false, lines24,
+          hasField: !!field, fieldH: field ? field.getBoundingClientRect().height : null,
+        };
+      };
+      const rateSteps = async (pg, n) => {
+        await pg.locator('[data-testid=more]').click();
+        await waitFor(pg, () => !!document.querySelector('[data-testid=sheet-rate]'), undefined, 3000);
+        for (let i = 0; i < n; i++) { await E(pg, 'sheet-rate').click(); await pg.waitForTimeout(150); }
+        await pg.mouse.click(200, 30); await waitFor(pg, () => !document.querySelector('[data-testid=note-sheet]'), undefined, 3000, true); await settle(pg); await pg.waitForTimeout(300);
+      };
+      for (const size of [SIZES[0], SIZES[1], S393]) {
+        const o = await open(type, size, { pool: POOL_83, tab: 'video' });
+        const pg = o.pg;
+        const T = `R83 B ${size.name}`;
+        await showMoment(pg, idOf(180));
+        await waitFor(pg, () => !!document.querySelector('[data-testid=hook]'), undefined, 6000);
+        const on = await capsOn(pg);
+        c[`${T}: Untertitelfeld erscheint mit Zeilen`] = on;
+        await pg.waitForTimeout(1500);
+        const a = await pg.evaluate(R83B);
+        r.notes[`${T} Messung`] = { hook: [a.hookSize, a.hookWeight, a.hookLines], cur: [a.curSize, a.curText, a.lines24], fieldH: a.fieldH, prevShown: a.prevShown, field: a.field, bar: a.bar, block: a.block };
+        c[`${T}: Reihenfolge von oben nach unten: Video, Meta-Zeile, Titel, Untertitelfeld`] = !!a.frame && !!a.meta && !!a.hook && !!a.field && a.frame.b <= a.meta.t + 1 && a.meta.b <= a.hook.t + 1 && a.hook.b <= a.field.t + 1;
+        c[`${T}: Titel klein (17 px, Gewicht 600, höchstens zwei Zeilen)`] = a.hookSize === 17 && a.hookWeight === 600 && a.hookLines >= 1 && a.hookLines <= 2;
+        c[`${T}: aktuelle Zeile größer als der Titel (24 oder 21 px gegen 17 px)`] = a.curSize > a.hookSize && (a.curSize === 24 || a.curSize === 21);
+        c[`${T}: Stufe der aktuellen Zeile: 21 px genau dann, wenn sie bei 24 px mehr als zwei Zeilen braucht`] = (a.lines24 > 2) === (a.curSize === 21);
+        const lumCur = lumOf(a.curColor); const lumNext = lumOf(a.nextColor); const lumPrev = a.prevColor ? lumOf(a.prevColor) : null;
+        c[`${T}: aktuelle Zeile heller als die kommende${a.prevShown ? ' und die vorige' : ''} (Farbe der Farbwelt: Tinte gegen gedämpft)`] = lumCur > lumNext + 0.05 && (lumPrev === null || lumCur > lumPrev + 0.05);
+        if (size.name !== '375x667') c[`${T}: vorige Zeile steht (große Geräte)`] = a.prevShown && !!a.prev;
+        c[`${T}: Feld und Block liegen über der unteren Leiste, nichts überlappt sie, die Zeilen liegen im Feld`] = a.field.b <= a.bar.t + 0.5 && a.block.b <= a.bar.t + 0.5 && a.next.b <= a.field.b + 0.5 && a.cur.t >= a.field.t - 0.5 && a.cur.b <= a.field.b + 0.5;
+        c[`${T}: Zeilen im Feld überlappen sich nicht (vorige über aktueller über kommender)`] = (!a.prevShown || a.prev.b <= a.cur.t + 0.5) && a.cur.b <= a.next.t + 0.5;
+        // Zeilenwechsel: Feldhöhe bleibt, Bewegung nur transform und opacity
+        const hs = []; const texts = new Set(); const props = new Set(); let moved = false;
+        for (let i = 0; i < 40; i++) {
+          const v = await pg.evaluate(() => { const f = document.querySelector('[data-testid=pvc]'); const cur = document.querySelector('[data-testid=caption]'); const an = f.querySelector('.pvc-in').getAnimations().map((x) => (x.effect?.getKeyframes?.() ?? []).flatMap((k) => Object.keys(k)).filter((n) => !['offset', 'easing', 'composite', 'computedOffset'].includes(n))); return { h: f.getBoundingClientRect().height, t: f.getBoundingClientRect().top, cur: cur.textContent.trim(), props: an.flat() }; });
+          hs.push(v); texts.add(v.cur); if (v.props.length) moved = true; for (const p of v.props) props.add(p);
+          if (texts.size >= 5) break;
+          await pg.waitForTimeout(250);
+        }
+        r.notes[`${T} Zeilenwechsel`] = { texts: texts.size, heights: [...new Set(hs.map((v) => Math.round(v.h)))], props: [...props] };
+        c[`${T}: Untertitelfeld hat vor und nach jedem Zeilenwechsel dieselbe Höhe und Lage (1 px), mindestens drei verschiedene Zeilen gesehen`] = texts.size >= 3 && hs.every((v) => near(v.h, hs[0].h) && near(v.t, hs[0].t));
+        c[`${T}: Zeilenwechsel läuft weich (eine Bewegung beobachtet) und nur mit transform und opacity`] = moved && [...props].every((p) => ['transform', 'opacity'].includes(p));
+        await pg.screenshot({ path: `${out}/${name}-r83-video-untertitel-${size.name}.png` });
+        // Tempo-Taste ganz rechts
+        await rateSteps(pg, 2);
+        const b = await pg.evaluate(R83B);
+        r.notes[`${T} Tempo`] = { rate: b.rate, kick: b.kick, meta: b.meta, W: b.W, text: b.rateText };
+        c[`${T}: Tempo-Taste "2x" liegt am rechten Rand der Meta-Zeile (rechter Rand höchstens 24 px vom rechten Inhaltsrand)`] = !!b.rate && b.rateText === '2x' && b.rate.r <= b.W - 24 + 0.5 && b.rate.r >= b.W - 24 - 24;
+        c[`${T}: Tempo-Taste steht rechts von Bereich und Quelle, in der Meta-Zeile`] = !!b.rate && !!b.kick && b.rate.l >= b.kick.l && b.rate.t >= b.meta.t - 12 && b.rate.b <= b.meta.b + 12;
+        await pg.screenshot({ path: `${out}/${name}-r83-video-tempo-${size.name}.png` });
+        await rateSteps(pg, 1);
+        // Moment ohne Zeilen: Titel groß wie bisher, kein Feld
+        await showMoment(pg, idOf(182));
+        await pg.waitForTimeout(900);
+        const n0 = await pg.evaluate(R83B);
+        c[`${T}: ohne Untertitelzeilen steht der Titel groß wie bisher (24 bis 32 px, kein Feld)`] = !n0.hasField && n0.hookSize >= 24 && n0.hookSize <= 32;
+        await pg.screenshot({ path: `${out}/${name}-r83-video-ohne-zeilen-${size.name}.png` });
+        // Untertitel aus (Blatt Mehr): Titel groß wie bisher
+        await showMoment(pg, idOf(180));
+        await pg.waitForTimeout(700);
+        await ccToggle(pg);
+        await pg.waitForTimeout(500);
+        const n1 = await pg.evaluate(R83B);
+        c[`${T}: Untertitel aus: Titel groß wie bisher, kein Feld`] = !n1.hasField && n1.hookSize >= 24 && n1.hookSize <= 32;
+        await ccToggle(pg);
+        await pg.waitForTimeout(500);
+        // Arabisch
+        await showMoment(pg, idOf(181));
+        await waitFor(pg, () => !!document.querySelector('[data-testid=pvc]'), undefined, 4000, true);
+        await pg.waitForTimeout(1500);
+        const ar = await pg.evaluate(R83B);
+        r.notes[`${T} arabisch`] = { cur: [ar.curSize, ar.curDir, ar.curAlign, ar.curFont, ar.lines24, ar.curClipped], field: ar.field, bar: ar.bar };
+        c[`${T}: arabische Zeile rechtsbündig, dir rtl, Schrift Noto Sans Arabic`] = ar.curDir === 'rtl' && ar.curLang === 'ar' && /right|end/.test(ar.curAlign ?? '') && /Noto Sans Arabic/.test(ar.curFont ?? '') && !!ar.cur && near(ar.cur.r, ar.W - 24, 1.5);
+        c[`${T}: arabisch: Reihenfolge, nichts unter der Leiste, nichts überlappt`] = !!ar.field && ar.hook.b <= ar.field.t + 1 && ar.field.b <= ar.bar.t + 0.5 && ar.cur.b <= ar.next.t + 0.5 && (!ar.prevShown || ar.prev.b <= ar.cur.t + 0.5);
+        await pg.screenshot({ path: `${out}/${name}-r83-video-arabisch-${size.name}.png` });
+        c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+        await o.browser.close();
+      }
+
+      // ---- C: Fließtext im Untertitel-Blatt und in der Textvorschau der Abrufkarte ----
+      const flowOf = (pg, sel) => pg.evaluate((s) => {
+        const b = document.querySelector(s); const ps = [...b.querySelectorAll(':scope > p')];
+        if (!ps.length) return { paras: 0, ws: getComputedStyle(b).whiteSpace, pre: true };
+        const p = ps[0]; const tn = p.firstChild; const txt = tn.textContent; const left = p.getBoundingClientRect().left;
+        const starts = [...txt.matchAll(/Sentence \d+/g)].map((m) => m.index);
+        const lefts = starts.map((i) => { const r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getClientRects()[0].left; });
+        return { paras: ps.length, notAtStart: lefts.slice(1).some((x) => x > left + 2), starts: starts.length, ws: getComputedStyle(p).whiteSpace };
+      }, sel);
+      {
+        const o = await open(type, S393, { pool: POOL_83, tab: 'video' });
+        const pg = o.pg;
+        await showMoment(pg, idOf(185));
+        await waitFor(pg, () => !!document.querySelector('[data-testid=hook]'), undefined, 6000);
+        await pg.waitForTimeout(500);
+        await E(pg, 'info-tap').click();
+        await waitFor(pg, () => !!document.querySelector('[data-testid=caption-sheet]'), undefined, 3000); await pg.waitForTimeout(500);
+        const f1 = await flowOf(pg, '[data-testid=caption-excerpt]');
+        r.notes['R83 C Untertitel-Blatt'] = f1;
+        await pg.screenshot({ path: `${out}/${name}-r83-untertitel-blatt.png` });
+        c['R83 C Untertitel-Blatt: Text mit vier Sätzen und Umbruch in den Daten steht als ein Block (ein Absatz)'] = f1.paras === 1 && f1.starts === 4 && f1.ws === 'normal';
+        c['R83 C Untertitel-Blatt: mindestens ein Satzanfang steht nicht am Zeilenanfang'] = f1.notAtStart === true;
+        c['R83 C Untertitel-Blatt: keine Seitenfehler'] = o.errors.length === 0;
+        await o.browser.close();
+      }
+      for (const [qs, tag] of [['', 'Handy'], ['&phone=0', 'Schalter aus']]) {
+        const o = await open(type, S393, { pool: POOL_83, tab: 'text', query: qs });
+        const pg = o.pg;
+        await showMoment(pg, idOf(186));
+        await waitFor(pg, (i) => window.__core.moment()?.id === i, idOf(186), 6000);
+        await pg.waitForTimeout(500);
+        await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
+        await waitFor(pg, () => !!document.querySelector('[data-testid=recall-card]'), undefined, 6000);
+        await pg.waitForTimeout(500);
+        await E(pg, 'recall-showtext').click();
+        await waitFor(pg, () => !!document.querySelector('[data-testid=recall-peektext]'), undefined, 3000); await pg.waitForTimeout(400);
+        const f = await flowOf(pg, '[data-testid=recall-peektext]');
+        r.notes[`R83 C Textvorschau ${tag}`] = f;
+        if (tag === 'Handy') {
+          await pg.screenshot({ path: `${out}/${name}-r83-abruf-textvorschau.png` });
+          c['R83 C Textvorschau der Abrufkarte: vier Sätze mit Umbruch in den Daten stehen als ein Block (ein Absatz)'] = f.paras === 1 && f.starts === 4 && f.ws === 'normal';
+          c['R83 C Textvorschau der Abrufkarte: mindestens ein Satzanfang steht nicht am Zeilenanfang'] = f.notAtStart === true;
+        } else {
+          c['R83 C Textvorschau mit ausgeschaltetem Schalter (alte Ansicht) bleibt unverändert: kein Absatzblock, Umbrüche der Daten (pre-line)'] = f.paras === 0 && /pre-line/.test(f.ws);
+        }
+        c[`R83 C Textvorschau ${tag}: keine Seitenfehler`] = o.errors.length === 0;
+        await o.browser.close();
+      }
+      // Foto der Abrufkarte (Handy)
+      {
+        const o = await open(type, S393, { pool: POOL_83, tab: 'video' });
+        const pg = o.pg;
+        await showMoment(pg, idOf(180)); await pg.waitForTimeout(500);
+        await pg.evaluate(() => window.__core.showRecall(window.__core.moment().id));
+        await waitFor(pg, () => !!document.querySelector('[data-testid=recall-card]'), undefined, 6000); await pg.waitForTimeout(700);
+        await pg.screenshot({ path: `${out}/${name}-r83-abrufkarte.png` });
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '83') throw new Error('PV_ONLY');
     }
 
     // ---------- Runde 81: Wisch in den Video-Reiter ohne Tipp zeigt die Tippfläche, kein Wechsel, kein skip, Tipp startet ----------
