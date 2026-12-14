@@ -1,3 +1,4 @@
+import { backupsComplete } from '../lib/vault';
 import { useRef, useState } from 'react';
 import type { Area } from '../types';
 import type { MomentPool } from '../moments/types';
@@ -378,17 +379,19 @@ function Loudness() {
 function YtDeckToggle() {
   const on = deckOn();
   const [msg, setMsg] = useState('');
-  const set = (v: boolean) => {
+  const set = async (v: boolean) => {
     setYtMode(v ? 'deck' : 'slots');
     setMsg('Reloading...');
-    window.setTimeout(() => window.location.reload(), 400);
+    // Wie beim Entsperren (Unlock.tsx, Runde 56): die Seite lädt gleich neu, WebKit verliert kurz zuvor geschriebene Cache-Einträge. Erst warten (höchstens 1,5 s), bis die Sicherungen lesbar sind.
+    for (let i = 0; i < 15 && !(await backupsComplete().catch(() => true)); i++) await new Promise((r) => setTimeout(r, 100));
+    window.location.reload();
   };
   return (
     <div className="grp-metric" data-testid="yt-deck-setting">
       <span className="lead">YouTube player: persistent (test)</span>
       <span className="grp-row">
-        <button type="button" className="grp-btn" data-testid="yt-deck-on" aria-pressed={on} disabled={on} onClick={() => set(true)}>On</button>
-        <button type="button" className="grp-btn" data-testid="yt-deck-off" aria-pressed={!on} disabled={!on} onClick={() => set(false)}>Off</button>
+        <button type="button" className="grp-btn" data-testid="yt-deck-on" aria-pressed={on} disabled={on} onClick={() => void set(true)}>On</button>
+        <button type="button" className="grp-btn" data-testid="yt-deck-off" aria-pressed={!on} disabled={!on} onClick={() => void set(false)}>Off</button>
       </span>
       {msg && <span>{msg}</span>}
     </div>

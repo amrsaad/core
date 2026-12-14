@@ -524,3 +524,96 @@ describe('Standbild bleibt, solange das Deck nicht über der Fläche liegt', () 
     expect(covers).toEqual([]);
   });
 });
+
+describe('Prüferauflagen Runde 84', () => {
+  it('A2: der Schlüssel läuft über den Kanal-Namensraum (Release: core.yt)', () => {
+    expect(YT_KEY).toBe('core.yt');
+  });
+  it('A3: zwei Fehlversuche der API legen genau einen Container an', async () => {
+    const s = setup();
+    let n = 0;
+    const view = s.view;
+    const deck = new DeckController({
+      loadApi: () => { n += 1; return n <= 2 ? Promise.reject(new Error('x')) : Promise.resolve(NS); },
+      view: { create: () => { view.creates += 1; return {}; }, setBox: () => {}, setVisible: () => {}, frame: () => () => {} },
+      now: () => 0,
+      gestureAge: () => 1e9,
+      visible: () => true,
+      setTimer: () => 0,
+      clearTimer: () => {},
+    });
+    await deck.ensure();
+    await deck.ensure();
+    await deck.ensure();
+    expect(n).toBe(3);
+    expect(view.creates).toBe(1);
+  });
+  it('A4: Reiterwechsel vor "iframe ready": danach wird nichts geladen und nichts gespielt', async () => {
+    const s = setup();
+    const a = s.mk({ active: true });
+    a.p.loadVideoById({ videoId: 'aaa' });
+    expect(s.lines).toContain('ytd: wait for iframe aaa');
+    a.p.destroy();
+    await flush(s);
+    expect(created.length).toBe(1);
+    expect(s.real().cmds.some((c) => c.startsWith('load') || c === 'play')).toBe(false);
+    expect(s.deck.owner).toBeNull();
+  });
+  it('A4: ist der Stellvertreter beim Ablauf nicht mehr aktiv, startet er nicht', async () => {
+    const s = setup();
+    const a = s.mk({ active: true });
+    a.p.loadVideoById({ videoId: 'aaa' });
+    a.info.active = false;
+    await flush(s);
+    expect(s.real().cmds.some((c) => c.startsWith('load'))).toBe(false);
+  });
+  it('A4/H7: bleibt der Start gültig, steht die Wartezeit im Protokoll', async () => {
+    const s = setup();
+    const a = s.mk({ active: true });
+    a.p.loadVideoById({ videoId: 'aaa' });
+    await flush(s);
+    expect(s.lines.some((l) => /^ytd: iframe wait aaa \d+$/.test(l))).toBe(true);
+    expect(s.real().cmds).toContain('load aaa');
+  });
+  it('A6: stummes Autoplay gibt das Deck nicht frei, Wiedergabe mit Ton schon', async () => {
+    const s = setup();
+    void s.deck.ensure();
+    await flush(s);
+    const a = s.mk({ active: true });
+    a.p.mute();
+    a.p.loadVideoById({ videoId: 'aaa' });
+    s.real().emit(1);
+    expect(s.deck.unlocked).toBe(false);
+    const b = s.mk({ active: true });
+    b.p.unMute();
+    b.p.loadVideoById({ videoId: 'bbb' });
+    s.real().emit(1);
+    expect(s.deck.unlocked).toBe(true);
+  });
+  it('A5: der Radius der Videofläche kommt mit dem Rechteck zur Fläche des Decks', async () => {
+    const s = setup();
+    void s.deck.ensure();
+    await flush(s);
+    const a = s.mk({ active: true, rect: { x: 0, y: 10, w: 300, h: 170, radius: 12 } });
+    a.p.loadVideoById({ videoId: 'aaa' });
+    s.real().emit(1);
+    expect(s.view.boxes[s.view.boxes.length - 1].radius).toBe(12);
+  });
+  it('H7: Rückkehr in den Reiter nach einem HLS-Moment meldet tab back beim nächsten YouTube-Start', async () => {
+    const s = setup();
+    void s.deck.ensure();
+    await flush(s);
+    s.deck.leave();
+    s.deck.bind({ isActive: (el) => !!s.slots.get(el)?.active, rank: () => 0, rect: () => ({ x: 0, y: 0, w: 1, h: 1 }), showable: () => true, via: () => 'tab' });
+    const b = s.mk({ active: true });
+    b.p.loadVideoById({ videoId: 'bbb' });
+    expect(s.lines.some((l) => /^ytd: tab back bbb unlocked=0$/.test(l))).toBe(true);
+  });
+  it('H7: yt after hls, eine Zeile je Ergebnis', () => {
+    const s = setup();
+    s.deck.noteYtAfterHls('y1', true);
+    s.deck.noteYtAfterHls('y1', true);
+    s.deck.noteYtAfterHls('y2', false);
+    expect(s.lines).toEqual(['ytd: yt after hls y1 ok', 'ytd: yt after hls y2 needs tap']);
+  });
+});

@@ -15,11 +15,12 @@
 //
 // Im Modus slots legt dieses Modul nichts an: kein Element, keine API, keine Zeile. Alles hängt an deckOn().
 import { diagLog } from '../lib/diag';
+import { lsKey } from '../lib/ns';
 import { activationAgeMs } from '../moments/gesture';
 import { loadYT, PLAYER_VARS, STATE, type YTLoad, type YTNamespace, type YTPlayer } from './ytApi';
 
 export type YtMode = 'deck' | 'slots';
-export const YT_KEY = 'core.yt';
+export const YT_KEY = lsKey('yt');
 
 /** Modus aus ?yt= (wird in localStorage gemerkt) oder dem gemerkten Wert, sonst slots. Reine Funktion, damit testbar. */
 export function ytModeFrom(search: string, store: Pick<Storage, 'getItem' | 'setItem'> | null): YtMode {
@@ -81,7 +82,8 @@ export const STALE_MS = 1200;
 
 const differs = (a: Rect, b: Rect): boolean => Math.abs(a.x - b.x) > 0.5 || Math.abs(a.y - b.y) > 0.5 || Math.abs(a.w - b.w) > 0.5 || Math.abs(a.h - b.h) > 0.5;
 export type Via = 'tap' | 'swipe' | 'auto' | 'tab';
-export interface Rect { x: number; y: number; w: number; h: number }
+/** radius: berechneter Eckenradius der Videofläche (px), das Deck übernimmt ihn, damit es nie eckiger oder runder als die Fläche ist */
+export interface Rect { x: number; y: number; w: number; h: number; radius?: number }
 
 interface Norm { videoId: string; startSeconds?: number; endSeconds?: number; suggestedQuality?: string }
 const norm = (a: YTLoad): Norm => (typeof a === 'string' ? { videoId: a } : { videoId: a.videoId, startSeconds: a.startSeconds, endSeconds: a.endSeconds, ...(a.suggestedQuality ? { suggestedQuality: a.suggestedQuality } : {}) });
@@ -187,6 +189,9 @@ export class DeckController {
   private initAt = 0;
   private starting: Promise<void> | null = null;
   private pending: (() => void) | null = null;
+  private pendingFor: DeckProxy | null = null;
+  /** Platzhalter des Containers: bei einem Fehlversuch der API wird er wiederverwendet, nie ein zweiter Container angelegt */
+  private host: unknown = null;
   owner: DeckProxy | null = null;
   private seqN = 0;
   private cued: { owner: DeckProxy; id: string; start: number } | null = null;
@@ -195,6 +200,7 @@ export class DeckController {
   private appPauseAt = -1e9;
   private cmdAt = 0;
   private leftAt = 0;
+  private lastYtNote = '';
   private shown = false;
   private lastRect: Rect | null = null;
   private still = 0;
@@ -239,7 +245,7 @@ export class DeckController {
     if (this.starting) return this.starting;
     this.initAt = this.now();
     this.log('ytd: mode deck');
-    const host = this.o.view.create();
+    const host = (this.host ??= this.o.view.create());
     this.starting = this.o
       .loadApi()
       .then((YT) => {
@@ -264,6 +270,7 @@ export class DeckController {
         this.log(`ytd: iframe ready after ${Math.round(this.now() - this.initAt)} ms`);
         const p = this.pending;
         this.pending = null;
+        this.pendingFor = null;
         p?.();
       })
       .catch(() => {
@@ -376,7 +383,15 @@ export class DeckController {
   private start(p: DeckProxy, play: boolean): void {
     const a = p.arg!;
     if (!this.ready || !this.player) {
-      this.pending = () => this.start(p, play);
+      // Runde 84: der Stellvertreter kann bis zum Ablauf abgebaut oder nicht mehr der aktive sein (Reiterwechsel): dann nichts laden, nichts spielen
+      const t0 = this.now();
+      const wid = a.videoId;
+      this.log(`ytd: wait for iframe ${wid}`);
+      this.pending = () => {
+        this.log(`ytd: iframe wait ${wid} ${Math.round(this.now() - t0)}`);
+        if (p.alive && p.isActive()) this.start(p, play);
+      };
+      this.pendingFor = p;
       void this.ensure();
       return;
     }
@@ -452,6 +467,10 @@ export class DeckController {
   /** Slot abgebaut (Reiterwechsel, Neuaufbau): ein haltender Stellvertreter pausiert das Deck und versteckt es, der IFrame bleibt */
   drop(p: DeckProxy): void {
     this.proxies.delete(p);
+    if (this.pendingFor === p) {
+      this.pending = null;
+      this.pendingFor = null;
+    }
     if (this.owner !== p) return;
     if (this.player && this.ready && (p.st === STATE.PLAYING || p.st === STATE.BUFFERING)) {
       this.appPauseAt = this.now();
@@ -495,7 +514,7 @@ export class DeckController {
         else this.stats.tap_ok += 1;
         if (ms > SLOW_FIRST_MS) this.stats.slow += 1;
       }
-      if (muted === 0 || p.wantMuted) {
+      if (muted === 0) {
         if (this.tryTap && this.tryTap.id === s.id) {
           this.log(`ytd: unlock ok after ${Math.round(at - this.tryTap.at)} ms`);
           this.clrT(this.tryTap.timer);
@@ -553,6 +572,13 @@ export class DeckController {
     if (this.lastHlsNote === k) return;
     this.lastHlsNote = k;
     this.log(`ytd: hls after yt ${id} ${ok ? 'ok' : 'refused'}`);
+  }
+  /** Ein YouTube-Moment folgt direkt auf einen HLS-Moment (nach einem Tipp auf diesen): spielt ohne neuen Tipp (ok) oder braucht eine Tippfläche */
+  noteYtAfterHls(id: string, ok: boolean): void {
+    const k = `${id}:${ok ? 1 : 0}`;
+    if (this.lastYtNote === k) return;
+    this.lastYtNote = k;
+    this.log(`ytd: yt after hls ${id} ${ok ? 'ok' : 'needs tap'}`);
   }
   summary(): string {
     const s = this.stats;
@@ -660,6 +686,8 @@ export class DeckController {
     if (this.covered) this.binder?.cover?.(this.covered, false);
     this.covered = null;
     this.binder = null;
+    // Reiter verlassen (auch bei einem HLS-Moment): die Rückkehr wird als "tab back" ausgewiesen
+    this.leftAt = this.now();
     this.cancelFrame?.();
     this.cancelFrame = null;
     this.hide();
@@ -690,7 +718,7 @@ export function browserView(): DeckView {
       box.setAttribute('data-testid', 'yt-deck');
       box.setAttribute('aria-hidden', 'true');
       // Fest über dem Fenster, ausserhalb des Feeds. Nur Lage (transform) und Grösse ändern sich, der Container hängt nie um.
-      box.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;z-index:5;background:black;transform:translate3d(0,0,0)';
+      box.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:0;visibility:hidden;pointer-events:none;z-index:5;background:black;transform:translate3d(0,0,0)';
       const host = document.createElement('div');
       host.style.cssText = 'width:100%;height:100%';
       box.appendChild(host);
@@ -701,6 +729,7 @@ export function browserView(): DeckView {
       if (!box) return;
       box.style.width = `${r.w}px`;
       box.style.height = `${r.h}px`;
+      box.style.borderRadius = `${r.radius ?? 0}px`;
       box.style.transform = `translate3d(${r.x}px,${r.y}px,0)`;
     },
     setVisible(v) {
