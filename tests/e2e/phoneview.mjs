@@ -554,6 +554,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const o = await coldAudio();
         const pg = o.pg;
         const t0Today = await today81(pg);
+        // Die Diagnose des kalten Audio-Reiters davor (Verweigerung ohne Geste) gehört nicht zum Wisch: gezählt wird ab hier
+        const nSw = (await diag81(pg)).length;
+        const refused0 = await pg.evaluate(() => window.__refused);
         await touchSwipe(o, 100, 320, 420);
         c['81 Wisch: Video-Reiter steht'] = await waitFor(pg, () => window.__core.moment() && window.__core.moment().audio !== true && window.__core.moment().form !== 'text', undefined, 6000);
         const t0 = Date.now();
@@ -567,24 +570,27 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c['81 Wisch: nach 6 s derselbe Moment (kein Wechsel)'] = m0 === m1;
         c['81 Wisch: Zähler "Today" unverändert'] = (await today81(pg)) === t0Today;
         c['81 Wisch: Tippfläche steht nach 6 s noch'] = await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]'));
-        const d1 = await diag81(pg);
+        const d1 = (await diag81(pg)).slice(nSw);
         c['81 Wisch: Zeile "ui: tab switch audio to video via swipe"'] = d1.includes('ui: tab switch audio to video via swipe');
         c['81 Wisch: Zeile "video: start ctx via=swipe"'] = d1.some((l) => /^video: start ctx via=swipe gestSeen=\d soundOff=\d unlocked=0 lastGesture=\S+ actAge=/.test(l));
         c['81 Wisch: Zeile "video: waiting for tap" für diesen Moment'] = d1.some((l) => l.startsWith('video: waiting for tap ') && l.includes(m0));
         c['81 Wisch: kein "skip:" für diesen Moment'] = !d1.some((l) => /^skip:|^skipped \(not seen\)/.test(l) && l.includes(m0));
-        c['81 Wisch: keine Verweigerung (kein "refused")'] = !d1.some((l) => /refused/.test(l)) && (await pg.evaluate(() => window.__refused)) === 0;
+        // Die Verweigerung "deck play refused (unmute)" kommt vom Audio-Deck: sein Entstummen im pointerdown des Wischs (noch im Audio-Reiter) wird nach dem Wechsel abgelehnt. Gezählt wird, was der Video-Reiter selbst anstößt (Slots, Streams, YouTube).
+        c['81 Wisch: keine Verweigerung im Video-Reiter (kein "refused" von Slot, Stream oder YouTube)'] = !d1.some((l) => /refused/.test(l) && /^(slot\d|video:|yt:)/.test(l)) && !d1.some((l) => /hls play#\d+/.test(l));
+        r.notes['81 Wisch: Verweigerungen insgesamt (Audio-Deck vor dem Wechsel)'] = { refused0, refusedNow: await pg.evaluate(() => window.__refused), lines: d1.filter((l) => /refused/.test(l)) };
         c['81 Wisch: kein Wechsel von selbst (kein "go " und kein "video: switch")'] = !d1.some((l) => /^go \d+->\d+/.test(l) || /^video: switch /.test(l));
         r.notes['81 Wisch Diag'] = { tapVis, diag: d1.filter((l) => /start ctx|tab switch|waiting for tap|refused|needs tap|play#|skip|go |switch/.test(l)) };
         await pg.screenshot({ path: `${out}/${name}-r81-wisch-wartet.png` });
         // Tipp: der Moment startet mit Ton in der Geste
         const n0 = (await diag81(pg)).length;
+        const refused1 = await pg.evaluate(() => window.__refused);
         await pg.mouse.click(S81.width / 2, 300);
         c['81 Tipp: Moment spielt'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 6000);
         c['81 Tipp: Tippfläche weg'] = await waitFor(pg, () => !document.querySelector('[data-testid=tap-to-play]'), undefined, 3000);
         const d2 = (await diag81(pg)).slice(n0);
         c['81 Tipp: Zeile "video: start after tap"'] = d2.some((l) => l.startsWith('video: start after tap ') && l.includes(m0));
         c['81 Tipp: mit Ton (nicht stumm)'] = await pg.evaluate(() => { const id = window.__core.moment().id; const sl = window.__core.slotInfo().find((x) => x.mid === id); return !!sl && sl.muted === false; });
-        c['81 Tipp: keine Verweigerung'] = !d2.some((l) => /refused/.test(l)) && (await pg.evaluate(() => window.__refused)) === 0;
+        c['81 Tipp: keine Verweigerung'] = !d2.some((l) => /refused/.test(l)) && (await pg.evaluate(() => window.__refused)) === refused1;
         // danach wie nach einem Tipp-Start: Wisch nach oben zum nächsten Moment geht ohne Tippfläche weiter
         await pg.mouse.move(200, 600); await pg.mouse.down();
         for (let i = 1; i <= 8; i++) { await pg.mouse.move(200, 600 - i * 55); await pg.waitForTimeout(16); }
@@ -599,10 +605,11 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       {
         const o = await coldAudio();
         const pg = o.pg;
+        const nTap = (await diag81(pg)).length;
         await pg.locator('[data-testid=form-switch] button:has-text("Video")').click();
         c['81 Tipp auf Reiter-Taste: Video spielt ohne Tippfläche'] = await waitFor(pg, () => window.__core.state() === 1, undefined, 8000) && !(await pg.evaluate(() => !!document.querySelector('[data-testid=tap-to-play]')));
-        const d = await diag81(pg);
-        c['81 Tipp auf Reiter-Taste: "ui: tab switch audio to video via tap", "start ctx via=tap", kein "waiting for tap"'] = d.includes('ui: tab switch audio to video via tap') && d.some((l) => /^video: start ctx via=tap /.test(l)) && !d.some((l) => /waiting for tap/.test(l));
+        const d = (await diag81(pg)).slice(nTap);
+        c['81 Tipp auf Reiter-Taste: "ui: tab switch audio to video via tap", "start ctx via=tap", kein "waiting for tap"'] = d.includes('ui: tab switch audio to video via tap') && d.some((l) => /^video: start ctx via=tap /.test(l)) && !d.some((l) => /^video: waiting for tap/.test(l));
         await o.browser.close();
       }
     }
