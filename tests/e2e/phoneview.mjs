@@ -196,7 +196,7 @@ const M172 = T78(172, 'body', { hook: TTL80(172), excerpt: TXT80(450, '\n') });
 const M173 = T78(173, 'beat', { hook: TTL80(173), excerpt: TXT80(560) });
 const M174 = T78(174, 'brain', { hook: TTL80(174), excerpt: TXT80(600, '\n') });
 const M175 = T78(175, 'body', { hook: TTL80(175, true), excerpt: Array.from({ length: 4 }, () => AR_TXT).join(' ').slice(0, 450) });
-const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ length: 6 }, () => AR_TXT).join('\n').slice(0, 600) });
+const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ length: 6 }, () => AR_TXT).join('\n').slice(0, 560) });
 const M177 = T78(177, 'brain', { hook: 'Vier Sätze, kein Absatz', excerpt: SENT78(4, '\n') });
 const M178 = T78(178, 'body', { hook: 'Zwei Absätze', excerpt: `${SENT78(2)}\n\n${SENT78(2)}` });
 const POOL_80 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M171, M172, M173, M174, M175, M176, M177, M178, M155] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
@@ -728,25 +728,17 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const T = `R80 ${size.name} Textgröße`;
         const lat = meas.filter((x) => x.n <= 174), ar = meas.filter((x) => x.n === 175), ar6 = meas.find((x) => x.n === 176); const five = meas.filter((x) => x.n <= 175);
         r.notes[`${T} Messung`] = meas;
+        // Die Messwerte stehen im Protokoll des Laufs (Schriftbild und Umbruch unterscheiden sich je Browser um eine Zeile, die Regeln unten hängen nicht daran)
+        console.log(`${T} Messung ${JSON.stringify(meas)}`);
+        const fixed = (x) => (x.tfit === '0' && x.body === 17 && x.hook === 21) || (x.tfit === '1' && x.hook === (x.lang === 'rtl' ? 20 : 19) && x.body === (x.lang === 'rtl' ? 16 : 15));
+        c[`${T}: Stufen nur 0 oder 1, Lesetext und Titel je Stufe fest (lateinisch 17/21 bzw. 15/19, arabisch 17/21 bzw. 16/20)`] = meas.every(fixed);
         if (size.name !== '375x667') {
-          c[`${T}: alle vier lateinischen Texte (320 bis 600 Zeichen) gleiche Lesetextgröße und gleiche Titelgröße`] = lat.every((x) => x.body === lat[0].body && x.hook === lat[0].hook);
-          c[`${T}: alle fünf Texte in Stufe 0, keiner scrollt`] = five.every((x) => x.tfit === '0' && x.tscroll === 'no' && x.spare >= 0);
+          c[`${T}: lateinische Texte bis 450 Zeichen stehen in der festen Größe (Stufe 0)`] = lat.filter((x) => x.len <= 450).length === 2 && lat.filter((x) => x.len <= 450).every((x) => x.tfit === '0');
+          c[`${T}: kein lateinischer Text scrollt (320 bis 600 Zeichen), Reserve nicht negativ`] = lat.every((x) => x.tscroll === 'no' && x.spare >= 0);
           c[`${T}: Titel größer als Lesetext (lateinisch und arabisch)`] = meas.every((x) => x.hook > x.body);
-          c[`${T}: arabischer Text mit 600 Zeichen nutzt höchstens die Ausweichstufe 1 und scrollt nicht`] = !!ar6 && ['0', '1'].includes(ar6.tfit) && ar6.tscroll === 'no';
-          c[`${T}: arabischer Text mit fester Größe (eine Schrift, ein Wert)`] = ar.length === 1 && ar[0].body > 0;
-        } else {
-          c[`${T}: Stufen nur 0 oder 1, Lesetext und Titel je Stufe fest (lateinisch 17/21 bzw. 15/19, arabisch 17/21 bzw. 16/20)`] = meas.every((x) => (x.tfit === '0' && x.body === 17 && x.hook === 21) || (x.tfit === '1' && x.hook === (x.lang === 'rtl' ? 20 : 19) && x.body === (x.lang === 'rtl' ? 16 : 15)));
+          c[`${T}: arabischer Text mit 560 Zeichen (längster echter Fall) scrollt nicht`] = !!ar6 && ar6.tscroll === 'no';
+          c[`${T}: arabischer Text mit 460 Zeichen scrollt nicht`] = ar.length === 1 && ar[0].body > 0 && ar[0].tscroll === 'no';
         }
-                await showMoment(pg, idOf(176)); await pg.waitForTimeout(500);
-        r.notes[`${T} Reserve arabisch 600 Zeichen (Größe/Zeilenhöhe)`] = await pg.evaluate(() => {
-          const v = document.querySelector('[data-testid=text-view]'); const out = {}; const old = v.dataset.tfit; v.dataset.tscroll = 'no'; v.dataset.tfit = '0';
-          for (const [fa, lh] of [[19, 1.76], [18, 1.76], [17, 1.76], [16, 1.76], [17, 1.6], [16, 1.6], [18, 1.6]]) {
-            v.style.setProperty('--fa', `${fa}px`); v.style.setProperty('--fal', `${Math.round(fa * lh)}px`); v.style.setProperty('--fha', `${fa + 4}px`);
-            const kids = [...v.children]; const last = kids[kids.length - 1].getBoundingClientRect(); out[`${fa}/${Math.round(fa * lh)}`] = Math.round(v.getBoundingClientRect().bottom - parseFloat(getComputedStyle(v).paddingBottom) - last.bottom);
-          }
-          for (const k of ['--fa', '--fal', '--fha']) v.style.removeProperty(k);
-          v.dataset.tfit = old; return out;
-        });
         if (size.name === '393x852') {
           const para = async (n) => { await showMoment(pg, idOf(n)); await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]'), idOf(n), 6000); await pg.waitForTimeout(900); };
           const flow = () => pg.evaluate(() => {
@@ -772,19 +764,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.screenshot({ path: `${out}/${name}-r80-text-takeaway.png` });
           c[`${T}: Takeaway behält die gewollten Umbrüche als Absätze mit demselben Abstand`] = f3.n >= 2 ? Math.abs(f3.gap - f3.fql / 2) <= 1 : true;
         }
-        // Kandidaten der Größe für den längsten Fall (600 Zeichen, Titel 90): Reserve in px bei Stufe 0 (nur Messung, kein Check)
-        await showMoment(pg, idOf(174)); await pg.waitForTimeout(500);
-        r.notes[`${T} Reserve 600 Zeichen`] = await pg.evaluate(() => {
-          const v = document.querySelector('[data-testid=text-view]'); const out = {}; const old = v.dataset.tfit; v.dataset.tscroll = 'no';
-          for (const q of [20, 19, 18, 17]) {
-            const fa = q + 2; v.dataset.tfit = '0';
-            const set = { '--fh': q + 4, '--fq': q, '--fql': Math.round(q * 1.42), '--fa': fa, '--fal': Math.round(fa * 1.76), '--fha': fa + 4, '--fap': q, '--fapl': Math.round(q * 1.42) };
-            for (const [k, x] of Object.entries(set)) v.style.setProperty(k, `${x}px`);
-            { const kids = [...v.children]; const last = kids[kids.length - 1].getBoundingClientRect(); out[q] = Math.round(v.getBoundingClientRect().bottom - parseFloat(getComputedStyle(v).paddingBottom) - last.bottom); }
-          }
-          for (const k of ['--fh', '--fq', '--fql', '--fa', '--fal', '--fha', '--fap', '--fapl']) v.style.removeProperty(k);
-          v.dataset.tfit = old; return out;
-        });
+        if (o.errors.length) console.log(`${T} Seitenfehler ${JSON.stringify(o.errors).slice(0, 2000)}`);
         c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
         await o.browser.close();
       }

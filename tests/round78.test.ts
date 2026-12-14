@@ -44,7 +44,7 @@ describe('Runde 78: Text-Reiter', () => {
     expect(css).not.toContain("[data-tfit='2']");
     expect(css).not.toContain(".ptx-hook[data-size=");
     expect(css).toMatch(/--fh: 21px; --fq: 17px; --fql: 24px;/);
-    expect(css).toMatch(/\[data-tfit='1'\] \{[^}]*--fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 28px;/);
+    expect(css).toMatch(/\[data-tfit='1'\] \{[^}]*--fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 26px;/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-body \{[^}]*font-family: var\(--font-brain\); font-weight: 400;[^}]*color: var\(--w-ink\);/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-rtl \{ font-family: var\(--font-ar\);/);
   });
