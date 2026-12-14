@@ -514,10 +514,24 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.doubleTapKeepsLike = await page.evaluate((id) => window.__core.liked(id), op.id);
     await page.click('[data-testid=like]');
     c.likeButtonUndoes = await page.evaluate((id) => !window.__core.liked(id) && document.querySelector('[data-testid=like]').getAttribute('aria-pressed') === 'false', op.id);
+    // Runde 80: sichtbare Füllung der Taste. Mit schwebender Leiste (Handy): die Mitte des Symbols ist im Farbton der Taste gezeichnet (gefüllt, nicht Umriss). Ohne Leiste (Spalte): die Farbe der Taste unterscheidet sich von der einer ungedrückten.
+    const visibleFill = async (id) => {
+      const geo = await page.evaluate((i) => { const k = document.querySelector(`[data-testid=${i}]`); const sv = k?.querySelector('svg'); if (!k || !sv) return null; const b = sv.getBoundingClientRect(); return { bar: !!document.querySelector('.pb-bar'), x: b.left + b.width / 2 - 1, y: b.top + b.height / 2 - 1, col: getComputedStyle(k).color, other: getComputedStyle(document.querySelector('[data-testid=share]') ?? k).color }; }, id);
+      if (!geo) return false;
+      if (!geo.bar) return geo.col !== geo.other;
+      const b64 = (await page.screenshot({ clip: { x: geo.x, y: geo.y, width: 2, height: 2 } })).toString('base64');
+      const px = await page.evaluate(async (d) => { const im = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0); const p = cx.getImageData(im.width >> 1, im.height >> 1, 1, 1).data; return [p[0], p[1], p[2]]; }, b64);
+      const want = geo.col.match(/[\d.]+/g).map(Number).slice(0, 3);
+      return want.every((v, i) => Math.abs(v - px[i]) <= 6);
+    };
     await page.click('[data-testid=like]');
     c.likeButtonFills = await page.evaluate((id) => window.__core.liked(id), op.id);
+    await page.waitForTimeout(500);
+    c.likeButtonFillsVisible = await visibleFill('like');
     await page.click('[data-testid=save]');
     c.saveFills = await page.evaluate((id) => window.__core.saved(id) && document.querySelector('[data-testid=save]').getAttribute('aria-pressed') === 'true', op.id);
+    await page.waitForTimeout(500);
+    c.saveFillsVisible = await visibleFill('save');
     // Spalte: fünf Knöpfe (Brief 16: More öffnet das Blatt, der Wisch nach links gehört dem Reiterwechsel), Ziele mindestens 48 pt, Abstände, Beschriftung.
     // Issue 51: Abstand --s-2 (8 px) statt 16, damit die fünf Knöpfe nicht bis unter die Videokarte reichen
     const col = await page.evaluate(() => [...document.querySelectorAll('.vactions button, .pb-bar button')].filter((b) => b.dataset.testid !== 'ctl-play').map((b) => { const r = b.getBoundingClientRect(); return { id: b.dataset.testid, w: r.width, h: r.height, top: r.top, bottom: r.bottom, text: b.closest('.pb-bar') ? b.getAttribute('aria-label') : b.textContent, primary: b.dataset.primary }; }));

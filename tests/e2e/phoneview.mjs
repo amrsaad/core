@@ -11,7 +11,7 @@
 // Aufruf: node tests/e2e/phoneview.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview). E2E_BROWSERS=chromium,webkit
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
-import { deflateSync as zlibSync } from 'node:zlib';
+import { deflateSync as zlibSync, inflateSync as zlibInflate } from 'node:zlib';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
 
@@ -500,6 +500,97 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await o.browser.close();
       }
       throw new Error('PV_ONLY');
+    }
+
+    // ---------- Runde 80: Like und Save in der schwebenden Leiste zeigen den gedrückten Zustand sichtbar (gefülltes Symbol in Akzent) ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '80') {
+    sec('Runde 80: Like und Save sichtbar gefüllt');
+    {
+      const W80 = { brain: { bar: [44, 37, 128], acc: [184, 176, 255], ink: [241, 238, 255] }, body: { bar: [12, 84, 69], acc: [111, 227, 189], ink: [232, 255, 247] }, beat: { bar: [94, 50, 9], acc: [255, 197, 107], ink: [255, 243, 222] } };
+      const dist = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+      const lumC = (rgb) => { const f = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+      const ratio = (a, b) => { const x = lumC(a), y = lumC(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      // PNG (8 Bit, nicht verschachtelt) lesen und das mittlere Pixel liefern: gemessen wird, was gezeichnet ist
+      const midPixel = (buf) => {
+        let o = 8; let w = 0, h = 0, ch = 4; const idat = [];
+        while (o < buf.length) { const len = buf.readUInt32BE(o); const t = buf.toString('latin1', o + 4, o + 8); const d = buf.subarray(o + 8, o + 8 + len); if (t === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); ch = d[9] === 6 ? 4 : 3; } if (t === 'IDAT') idat.push(d); o += 12 + len; }
+        const raw = zlibInflate(Buffer.concat(idat)); const st = w * ch; const rows = []; let prev = Buffer.alloc(st);
+        for (let y = 0; y < h; y++) {
+          const f = raw[y * (st + 1)]; const line = Buffer.from(raw.subarray(y * (st + 1) + 1, (y + 1) * (st + 1)));
+          for (let i = 0; i < st; i++) {
+            const a = i >= ch ? line[i - ch] : 0, b = prev[i], cc = i >= ch ? prev[i - ch] : 0; const pa = Math.abs(b - cc), pb = Math.abs(a - cc), pc = Math.abs(a + b - 2 * cc);
+            line[i] = (line[i] + (f === 0 ? 0 : f === 1 ? a : f === 2 ? b : f === 3 ? (a + b) >> 1 : (pa <= pb && pa <= pc ? a : pb <= pc ? b : cc))) & 255;
+          }
+          rows.push(line); prev = line;
+        }
+        const y = h >> 1, x = (w >> 1) * ch; return [rows[y][x], rows[y][x + 1], rows[y][x + 2]];
+      };
+      const iconPx = async (pg, id) => { const b = await pg.locator(`[data-testid=${id}] svg`).first().boundingBox(); const buf = await pg.screenshot({ clip: { x: b.x + b.width / 2 - 1, y: b.y + b.height / 2 - 1, width: 2, height: 2 } }); return midPixel(buf); };
+      const keyState = async (pg, id) => ({ px: await iconPx(pg, id), on: await E(pg, id).getAttribute('data-on'), pressed: await E(pg, id).getAttribute('aria-pressed') });
+      const FORMS80 = [['video', POOL_V, [[142, 'brain'], [140, 'body'], [141, 'beat']]], ['audio', POOL_W, [[132, 'brain'], [130, 'body'], [131, 'beat']]], ['text', POOL_78, [[150, 'brain'], [151, 'body'], [159, 'beat']]]];
+      for (const [form, pool, ids] of FORMS80) {
+        for (const size of [SIZES[0], SIZES[1]]) {
+          const o = await open(type, size, { pool, tab: form });
+          const pg = o.pg;
+          const first = async (n) => { await showMoment(pg, idOf(n)); if (form === 'text') await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=text-body]'), idOf(n), 6000); else await waitFor(pg, () => window.__core.state() === 1, undefined, 6000, true); await pg.waitForTimeout(900); };
+          for (const [n, area] of ids) {
+            const T = `R80 ${form} ${size.name} ${area}`; const W = W80[area];
+            await first(n);
+            const barBg = await pg.evaluate(() => (getComputedStyle(document.querySelector('.pb-bar')).backgroundColor.match(/[\d.]+/g) || []).map(Number).slice(0, 3));
+            const keyCol = (id) => pg.evaluate((i) => (getComputedStyle(document.querySelector(`[data-testid=${i}]`)).color.match(/[\d.]+/g) || []).map(Number).slice(0, 3), id);
+            const v0 = await keyState(pg, 'like');
+            c[`${T} Like vor dem Tipp: Symbol nicht gefüllt (Mitte des Herzens ist Leistengrund), nicht gedrückt`] = dist(v0.px, W.bar) <= 12 && v0.on === null && v0.pressed === 'false';
+            if (area === 'brain') await pg.screenshot({ path: `${out}/${name}-r80-${form}-${size.name}-${area}-vorher.png` });
+            const sv0 = await keyState(pg, 'save');
+            c[`${T} Save vor dem Tipp: nicht gefüllt`] = dist(sv0.px, W.bar) <= 12 && sv0.on === null && sv0.pressed === 'false';
+            await E(pg, 'like').click(); await pg.waitForTimeout(600);
+            const v1 = await keyState(pg, 'like');
+            c[`${T} Like nach Tipp auf die Taste: gefüllt in Akzent, data-on, aria-pressed true`] = dist(v1.px, W.acc) <= 12 && v1.on === '1' && v1.pressed === 'true';
+            const kc = await keyCol('like');
+            c[`${T} Like gedrückt: Farbe gegen Leistengrund mindestens 3:1`] = dist(kc, W.acc) <= 1 && ratio(kc, barBg) >= 3;
+            r.notes[`${T} Messung`] = { vorher: v0.px, nachher: v1.px, kontrast: +ratio(kc, barBg).toFixed(2), altKontrastTinteGegenAkzent: +ratio(W.ink, W.acc).toFixed(2) };
+            await pg.screenshot({ path: `${out}/${name}-r80-${form}-${size.name}-${area}-nachher.png` });
+            await E(pg, 'like').click(); await pg.waitForTimeout(500);
+            const v2 = await keyState(pg, 'like');
+            c[`${T} Like zweiter Tipp: wieder Umriss, data-on weg, aria-pressed false`] = dist(v2.px, W.bar) <= 12 && v2.on === null && v2.pressed === 'false';
+            await E(pg, 'save').click(); await pg.waitForTimeout(600);
+            const s1 = await keyState(pg, 'save');
+            c[`${T} Save nach Tipp: Lesezeichen gefüllt in Akzent, data-on, aria-pressed true, Kontrast mindestens 3:1`] = dist(s1.px, W.acc) <= 12 && s1.on === '1' && s1.pressed === 'true' && ratio(await keyCol('save'), barBg) >= 3;
+            await E(pg, 'save').click(); await pg.waitForTimeout(500);
+            const s2 = await keyState(pg, 'save');
+            c[`${T} Save zweiter Tipp: wieder Umriss`] = dist(s2.px, W.bar) <= 12 && s2.on === null && s2.pressed === 'false';
+            if (area !== 'brain') continue;
+            // Doppeltipp auf den Inhalt, dann Wisch weiter und zurück
+            const area0 = form === 'text' ? { x: size.width / 2, y: size.height / 2 - 40 } : form === 'audio' ? await center(pg, '[data-testid=ph-lyrics]') : await (async () => { const v = await center(pg, '[data-testid=ph-video]'); return { x: v.x, y: v.b.y + v.b.height - 140 }; })();
+            const i0 = await idx(pg);
+            // Im Video- und Audio-Reiter schaltet der erste Tipp nur den Ton frei und zählt nicht als Doppeltipp: erst ein Einzeltipp, dann der Doppeltipp
+            if (form !== 'text') { await pg.mouse.click(area0.x, area0.y); await pg.waitForTimeout(900); }
+            await pg.mouse.dblclick(area0.x, area0.y); await pg.waitForTimeout(700);
+            const d1 = await keyState(pg, 'like');
+            c[`${T} Doppeltipp auf den Inhalt: Like gefüllt in Akzent, data-on, aria-pressed true`] = dist(d1.px, W.acc) <= 12 && d1.on === '1' && d1.pressed === 'true';
+            await pg.screenshot({ path: `${out}/${name}-r80-${form}-${size.name}-${area}-doppeltipp.png` });
+            if (form === 'text') await touchSwipe(pg, '[data-testid=text-view]', 200, 520, 200); else await swipe(pg, area0.x, area0.y + 120, area0.y - 120);
+            const moved = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 5000);
+            await pg.waitForTimeout(900);
+            const n1 = await keyState(pg, 'like');
+            const nArea = await pg.evaluate(() => document.querySelector('.vfeed').dataset.area);
+            c[`${T} nach Wisch zum nächsten Moment: Umriss (die Leiste zeigt den neuen Moment)`] = moved && dist(n1.px, (W80[nArea] ?? W).bar) <= 12 && n1.on === null && n1.pressed === 'false';
+            if (form === 'text') await touchSwipe(pg, '[data-testid=text-view]', 200, 200, 520); else await swipe(pg, area0.x, area0.y - 120, area0.y + 120);
+            const back = await waitFor(pg, (i) => window.__core.idx() === i, i0, 5000);
+            await pg.waitForTimeout(900);
+            const b1 = await keyState(pg, 'like');
+            c[`${T} nach Wisch zurück: wieder gefüllt in Akzent`] = back && dist(b1.px, W.acc) <= 12 && b1.on === '1' && b1.pressed === 'true';
+            await E(pg, 'like').click(); await pg.waitForTimeout(500);
+            const b2 = await keyState(pg, 'like');
+            c[`${T} Tipp auf die Taste nimmt den Doppeltipp-Like zurück`] = dist(b2.px, W.bar) <= 12 && b2.pressed === 'false';
+            c[`${T} Share und Mehr unverändert (kein data-on, kein aria-pressed)`] = (await E(pg, 'share').getAttribute('data-on')) === null && (await E(pg, 'more').getAttribute('data-on')) === null && (await E(pg, 'share').getAttribute('aria-pressed')) === null;
+          }
+          c[`R80 ${form} ${size.name} keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '80') throw new Error('PV_ONLY');
     }
 
     // ---------- Runde 78: Text-Reiter, Farbwelt, Meta-Zeile, Lesetext in Source Serif 4, Lesefortschritt, schwebende Leiste ohne Play, Blatt Mehr, Abrufkarte ----------
