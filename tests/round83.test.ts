@@ -133,3 +133,15 @@ describe('Runde 83 Teil C: Fließtext an den zwei Reststellen', () => {
     expect(feedCss).toContain('.recall-peektext.recall-peekflow { white-space: normal;');
   });
 });
+
+describe('Runde 83 Nachbesserung: Meta-Gruppe und ruhige Vorschau', () => {
+  it('Tempo-Taste: Breite nach Inhalt, Quelle-Taste stößt daran (kein Überdecken), Symbol direkt links von "2x"', () => {
+    expect(css).toMatch(/\.pv-meta \.pv-rate \{[^}]*width: auto;[^}]*padding: 0;/);
+    expect(css).toContain('.pv-meta .ph-src:has(+ .pv-rate) { margin-right: -8px; }');
+  });
+  it('Nachbarkarte ohne Standbild: ruhige Fläche statt Bruchbild (nur Handy-Ansicht, nicht der aktuelle Slot)', () => {
+    expect(feed).toContain('data-bad aria-hidden="true"');
+    expect(feed).toContain('ph && offset !== 0');
+    expect(feed).toContain('calm={calm}');
+  });
+});

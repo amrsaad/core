@@ -584,6 +584,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await pg.mouse.move(x, y0); await pg.mouse.down();
         for (let i = 1; i <= 8; i++) { await pg.mouse.move(x, y0 + ((y1 - y0) * i) / 8); await pg.waitForTimeout(16); }
         await pg.waitForTimeout(40);
+        // Vorschau der ankommenden Karte: kein sichtbares Bild ohne Inhalt (naturalWidth 0), die Videofläche der Nachbarkarte ohne Rahmen
+        const pv = await pg.evaluate(() => {
+          const vis = (e) => { const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0 && b.width > 0 && b.height > 0 && b.bottom > 0 && b.top < innerHeight; };
+          const broken = [...document.querySelectorAll('.vfeed img')].filter((i) => vis(i) && i.naturalWidth === 0 && !!i.getAttribute('src'));
+          const nb = [...document.querySelectorAll('.vslot[aria-hidden=true] .vposter')].filter(vis).map((e) => { const cs = getComputedStyle(e); return { tag: e.tagName, bw: cs.borderTopWidth + cs.borderRightWidth + cs.borderBottomWidth + cs.borderLeftWidth, ol: cs.outlineStyle, olw: cs.outlineWidth }; });
+          return { broken: broken.map((i) => i.className), nb };
+        });
+        r.notes[`${T} Vorschau Mitte`] = pv;
+        c[`${T}: in der Mitte des Wechsels kein sichtbares Bild mit naturalWidth 0 (kein Bruchbild)`] = pv.broken.length === 0;
+        c[`${T}: Videofläche der Vorschau ohne Rahmen (border-width 0, outline none)`] = pv.nb.every((x) => /^(0px)+$/.test(x.bw) && (x.ol === 'none' || x.olw === '0px'));
         await pg.screenshot({ path: `${out}/${name}-r83-mitte-wechsel-${form}.png` });
         await pg.mouse.up();
         await waitFor(pg, () => !window.__core.motion().busy, undefined, 3000, true);
@@ -746,7 +756,26 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${T}: Tempo-Taste "2x" liegt am rechten Rand der Meta-Zeile (rechter Rand höchstens 24 px vom rechten Inhaltsrand)`] = !!b.rate && b.rateText === '2x' && b.rate.r <= b.W - 24 + 0.5 && b.rate.r >= b.W - 24 - 24;
         c[`${T}: Tempo-Taste steht rechts von Bereich und Quelle, in der Meta-Zeile`] = !!b.rate && !!b.kick && b.rate.l >= b.kick.l && b.rate.t >= b.meta.t - 12 && b.rate.b <= b.meta.b + 12;
         await pg.screenshot({ path: `${out}/${name}-r83-video-tempo-${size.name}.png` });
+        // Runde 83 (Nachbesserung): Symbol und "2x" bilden rechts eine Gruppe (Lücke höchstens 24 px), das äußere Zeichen schließt bündig mit dem rechten Rand des Titels ab, mit und ohne Tempo-Taste
+        const GRP = () => {
+          const q = (x) => document.querySelector(x);
+          const svg = q('[data-testid=source] svg'); const btn = q('[data-testid=source]'); const rt = q('[data-testid=rate]'); const hk = q('[data-testid=hook]'); const kk = q('[data-testid=speaker-line]');
+          const sr = svg?.getBoundingClientRect(); const br = btn?.getBoundingClientRect(); const hr = hk?.getBoundingClientRect(); const kr = kk?.getBoundingClientRect();
+          let tr = null; if (rt) { const rg = document.createRange(); rg.selectNodeContents(rt); const b = rg.getBoundingClientRect(); tr = { l: b.left, r: b.right, t: b.top, b: b.bottom }; }
+          const rb = rt?.getBoundingClientRect();
+          const hit = (a, b) => !!a && !!b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+          return { sr: sr && { l: sr.left, r: sr.right, t: sr.top, b: sr.bottom }, br: br && { w: br.width, h: br.height }, tr, hookR: hr?.right ?? null, cy: kr ? (kr.top + kr.bottom) / 2 : null, hitBoxes: hit(br, rb), hasRate: !!rt };
+        };
+        const g1 = await pg.evaluate(GRP);
+        r.notes[`${T} Gruppe mit Tempo`] = g1;
+        c[`${T}: mit Tempo-Taste ist die Lücke zwischen Symbol und "2x" höchstens 24 px (und positiv)`] = g1.hasRate && !!g1.sr && !!g1.tr && g1.tr.l - g1.sr.r <= 24 && g1.tr.l - g1.sr.r >= 0;
+        c[`${T}: mit Tempo-Taste schließt "2x" höchstens 2 px neben dem rechten Rand des Titels ab`] = !!g1.tr && Math.abs(g1.tr.r - g1.hookR) <= 2;
+        c[`${T}: Symbol und "2x" stehen mittig auf einer Linie mit der Meta-Zeile (höchstens 3 px)`] = !!g1.sr && !!g1.tr && Math.abs((g1.sr.t + g1.sr.b) / 2 - g1.cy) <= 3 && Math.abs((g1.tr.t + g1.tr.b) / 2 - g1.cy) <= 3;
+        c[`${T}: Tippflächen von Quelle-Taste und Tempo-Taste verdecken sich nicht, Quelle-Taste mindestens 44 x 44`] = !g1.hitBoxes && !!g1.br && g1.br.w >= 44 && g1.br.h >= 44;
         await rateSteps(pg, 1);
+        const g0 = await pg.evaluate(GRP);
+        r.notes[`${T} Gruppe ohne Tempo`] = g0;
+        c[`${T}: ohne Tempo-Taste schließt das Symbol höchstens 2 px neben dem rechten Rand des Titels ab`] = !g0.hasRate && !!g0.sr && Math.abs(g0.sr.r - g0.hookR) <= 2;
         // Moment ohne Zeilen: Titel groß wie bisher, kein Feld
         await showMoment(pg, idOf(182));
         await pg.waitForTimeout(900);
