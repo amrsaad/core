@@ -53,6 +53,16 @@ window.YT = { PlayerState: { ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED
         return;
       }
     }
+    // Runde 84 (nur Tests, window.__ytDelay[videoId] in ms oder window.__ytStartDelay für alle): das erste Bild kommt verzögert (Zustand 3 bis dahin), ohne Fehler.
+    // Ohne diese Schalter ändert sich nichts.
+    const dl = (window.__ytDelay && window.__ytDelay[vid]) || window.__ytStartDelay || 0;
+    if (dl) {
+      clearInterval(timer);
+      set(3);
+      const v0 = vid;
+      setTimeout(() => { if (vid === v0 && st === 3) run(); }, dl);
+      return;
+    }
     run();
   };
   this.loadVideoById = (a) => {

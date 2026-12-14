@@ -1,5 +1,5 @@
 import { describeMedia, holdsNeighbor, needsLoad, type MediaItem } from './slotplan';
-import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_NO_YT_WAIT, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs, type Reach } from './neighborGate';
+import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_GIVEUP_MS, START_NO_YT_WAIT, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs, type Reach } from './neighborGate';
 import { notesRow } from './notesrow';
 import { diagLog, netType } from '../lib/diag';
 import { markFirstPlay, setFeedLoading, setPlayPhase, setWeakNet } from '../lib/sync/firstPlay';
@@ -767,6 +767,12 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
   const slotFor = (j: number) => slots.current[single ? 0 : ((j % 3) + 3) % 3];
   const current = () => slotFor(idxRef.current);
+  /** Der Moment an Stelle k ist ein Stream-Moment (HLS) mit erstem Bild und kann einen hängenden Moment ersetzen (switchCall) */
+  const hlsReadyAt = (k: number): boolean => {
+    const nm = queue.current[k];
+    const ns = slotFor(k);
+    return !!nm && nm.form !== 'text' && !nm.audio && !AUDIO_ONLY.has(nm.videoId) && HLS.has(nm.videoId) && !bad.current.has(nm.videoId) && ns.index === k && ns.mid === nm.id && ns.ready && !ns.broken && (ns.preloadLogged || !!ns.player?.isBuffered?.());
+  };
   /**
    * Runde 84: Brücke zum YouTube-Deck. Alles liest Refs und das DOM beim Aufruf, darum bleibt es über Renderläufe gültig. Der Slot des Stellvertreters wird über sein Element gefunden.
    * Das Deck liegt nur über der Videofläche, wenn der Slot der aktuelle Moment ist, der Player spielt (data-live) und nichts darüber liegt (Standbild bei Pause, Tippfläche, Abrufkarte, Für dich).
@@ -923,6 +929,12 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       if (!stuck()) return;
       const now = performance.now();
       const c = startWatchCall({ st: sl.st, tries, sinceCmdMs: now - t0, sinceTryMs: lastTryAt ? now - lastTryAt : 0, noGesture });
+      // Runde 84: automatisch erreichter Moment im schwachen Netz: der Wechsel auf einen bereiten Stream-Nachbarn kommt erst nach SWITCH_AUTO_WEAK_MS (6 s). Die Tippfläche nach START_GIVEUP_MS
+      // käme gleichzeitig und verhinderte ihn: sie wartet, solange ein bereiter Nachbar da ist, höchstens 1,5 s länger (der Wechsel ist dann schon gefallen oder der Nachbar nicht mehr bereit).
+      if (c.call === 'tap' && noGesture && reachVia.current === 'auto' && now - t0 < START_GIVEUP_MS + 1500 && (hlsReadyAt(idxRef.current + 1) || hlsReadyAt(idxRef.current + 2))) {
+        sl.startTimer = window.setTimeout(step, START_POLL_MS);
+        return;
+      }
       if (c.call === 'tap') {
         diag.current.push(c.auto ? `yt: needs tap (auto advance) ${mid} st=${sl.st} after ${Math.round(now - t0)} ms` : `yt: no start ${mid} st=${sl.st} after ${Math.round(now - t0)} ms`);
         showTapPlay(sl);
@@ -2842,11 +2854,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         // wechselt die App auf ihn (ohne Wertung als Skip, der verlassene Moment bleibt ungesehen). Ist keiner bereit, steht eine Zeile in der Diag, und der nächste Nachbar lädt (neighborTick).
         if (!hidden && form !== 'audio' && !m.audio && m.form !== 'text') {
           const waitedSw = Math.min(Date.now() - since.current, Date.now() - visAt.current);
-          const readyAt = (k: number): boolean => {
-            const nm = queue.current[k];
-            const ns = slotFor(k);
-            return !!nm && nm.form !== 'text' && !nm.audio && !AUDIO_ONLY.has(nm.videoId) && HLS.has(nm.videoId) && !bad.current.has(nm.videoId) && ns.index === k && ns.mid === nm.id && ns.ready && !ns.broken && (ns.preloadLogged || !!ns.player?.isBuffered?.());
-          };
+          const readyAt = hlsReadyAt;
           const sw = switchCall({ tapped: tappedMid.current === sl.mid, waitedMs: waitedSw, playedBefore: sl.playedAt > 0, userPaused: userPaused.current, ready1: readyAt(idxRef.current + 1), ready2: readyAt(idxRef.current + 2), stream: streamKind(m) !== 'youtube', reach: reachVia.current, weakNet: poorRef.current || weakNow(), playerError: sl.broken });
           // Runde 84: ein vom Nutzer angesteuerter Moment, der noch lädt, wird nicht ersetzt. Der Ladezustand bleibt, nach USER_LOAD_GRACE_MS steht die Tippfläche (kein Skip).
           if (sw.call === 'hold' && !holdNoted.current.has(m.id)) {
