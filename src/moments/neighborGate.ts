@@ -290,7 +290,7 @@ export function aheadOf(ranges: readonly (readonly [number, number])[], t: numbe
 
 /**
  * Runde 87: Start-Gate vor dem ersten play() eines aktiven HLS-Moments (Gerätebefund: bei 6 von 6 Starts kam direkt nach dem ersten playing ein waiting,
- * rs=2, Puffer 0,2 bis 5,8 s). play() erst, wenn genug Puffer an der Zielposition liegt, höchstens START_GATE_MAX_MS nach loadedmetadata.
+ * Die Frist des Gates läuft ab loadedmetadata, die Fristen SWITCH_STREAM_MS, STILL_MS und die Messung SLOW_START_MS ab dem Wechsel auf den Moment. Ein spätes loadedmetadata verschiebt das erste Bild also um bis zu START_GATE_MAX_MS plus ein Intervall (100 ms).
  * Bleibt unter der Frist SWITCH_STREAM_MS (2500) und STILL_MS (6000), die ab dem Wechsel auf den Moment laufen.
  */
 export const START_AHEAD_S = 2.0;
@@ -302,10 +302,20 @@ export type StartGateCall = 'play' | 'wait';
 export type GateWhy = 'ahead' | 'timeout' | 'off';
 
 /** play, wenn das Gate aus ist, genug Puffer (rs 3 oder mehr, ahead ab START_AHEAD_S) da ist oder die Frist seit loadedmetadata abgelaufen ist */
-export function startGateCall(o: { rs: number; ahead: number; sinceMetaMs: number; disabled: boolean }): StartGateCall {
+export function startGateCall(o: { rs: number; ahead: number; sinceMetaMs: number; disabled: boolean; maxMs?: number }): StartGateCall {
   if (o.disabled) return 'play';
   if (o.rs >= 3 && o.ahead >= START_AHEAD_S) return 'play';
-  return o.sinceMetaMs >= START_GATE_MAX_MS ? 'play' : 'wait';
+  return o.sinceMetaMs >= (o.maxMs ?? START_GATE_MAX_MS) ? 'play' : 'wait';
+}
+
+/** Auflage des Prüfers (Runde 87): Laden bis loadedmetadata plus Gate bleiben zusammen unter dieser Zeit, damit SWITCH_STREAM_MS (2500) und SLOW_START_MS (3000) durch das Gate nicht reißen */
+export const START_TOTAL_MS = 2000;
+/** Unter dieser Frist war das Gate kein fairer Versuch, ein Zeitablauf zählt dann nicht für die Selbstabschaltung */
+export const GATE_FAIR_MS = 400;
+
+/** Frist des Gates für diesen Start: START_GATE_MAX_MS, gekürzt um das, was das Laden bis loadedmetadata schon gekostet hat (nie unter 0) */
+export function gateBudget(metaMs: number): number {
+  return Math.max(0, Math.min(START_GATE_MAX_MS, START_TOTAL_MS - metaMs));
 }
 
 /** Grund einer Öffnung (nur sinnvoll, wenn startGateCall 'play' meldet) */

@@ -11,7 +11,7 @@ import { installGestures, onGesture } from '../moments/gesture';
 import { netType } from '../lib/diag';
 import { QUALITY_UP_MS, startQuality } from './warmup';
 import { abortAction } from '../moments/slotplan';
-import { aheadOf, gateStrikes, gateWhy, skipsReload, startGateCall } from '../moments/neighborGate';
+import { aheadOf, GATE_FAIR_MS, gateBudget, gateStrikes, gateWhy, skipsReload, startGateCall } from '../moments/neighborGate';
 
 /** Runde 87: Zeitabläufe des Start-Gates in Folge in dieser Sitzung (nur Modulvariable, kein Speicher). Ab GATE_OFF_AFTER ist das Gate für die Sitzung aus. */
 let gateStrikeCount = 0;
@@ -900,6 +900,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     /** Runde 87: Start des aktiven Moments erst bei genug Puffer, spätestens START_GATE_MAX_MS nach loadedmetadata. */
     const startGated = (): void => {
       const t0 = performance.now();
+      // Auflage des Prüfers: kam loadedmetadata spät, wartet das Gate entsprechend kürzer (Laden plus Gate unter START_TOTAL_MS)
+      const maxMs = gateBudget(t0 - loadedAt);
       let stopped = false;
       let timer = 0;
       const evs = ['progress', 'canplay', 'seeked'] as const;
@@ -919,17 +921,18 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         const since = performance.now() - t0;
         const rs = el.readyState;
         const ahead = aheadAtTarget();
-        if (startGateCall({ rs, ahead, sinceMetaMs: since, disabled: gateOffForSession }) === 'wait') return true;
+        if (startGateCall({ rs, ahead, sinceMetaMs: since, disabled: gateOffForSession, maxMs }) === 'wait') return true;
         stop();
         const why = gateWhy({ rs, ahead, disabled: gateOffForSession });
         diag(`hls gate open ${id} rs=${rs} ahead=${ahead.toFixed(1)}s after ${Math.round(since)} ms (why: ${why})`);
-        const g = gateStrikes(gateStrikeCount, why);
+        // ein Zeitablauf mit stark gekürzter Frist war kein fairer Versuch und zählt nicht
+        const g = gateStrikes(gateStrikeCount, why === 'timeout' && maxMs < GATE_FAIR_MS ? 'off' : why);
         gateStrikeCount = g.strikes;
         if (g.off && !gateOffForSession) {
           gateOffForSession = true;
           diag('hls gate off for this session (2 timeouts in a row)');
         }
-        if (play || wantPlay) tryPlay('loadedmetadata');
+        if (wantPlay) tryPlay('loadedmetadata');
         return false;
       }
       stopGate = stop;
@@ -948,8 +951,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       }
       trialFailed = null;
       seek();
-      // Issue 59: wantPlay statt nur play beim Laden. Ein Cue-Nachbar, dem der Wisch danach playVideo gab, wartete sonst auf einen Start, der nie kam (CUED statt Spielen).
-      if (play || wantPlay) {
+      // Issue 59: wantPlay statt nur play beim Laden. Ein Cue-Nachbar, dem der Wisch danach playVideo gab, wartete sonst auf einen Start, der nie kam (CUED statt Spielen). Runde 87, Auflage des Prüfers: nur wantPlay. Es startet mit play und fällt bei pauseVideo auf false, eine Pause vor dem Start bleibt so eine Pause.
+      if (wantPlay) {
         // Runde 87: Messzeile je Start, sobald playing kommt (Millisekunden seit load)
         if (el.paused) {
           const onPlaying = () => {
@@ -976,7 +979,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       diag(`hls canplay ${vstate()} +${Math.round(performance.now() - loadedAt)}ms ahead=${aheadNow()}s`);
       seek();
       // Runde 87: solange das Gate wartet, entscheidet es (es prüft auch bei canplay)
-      if ((play || wantPlay) && el.paused && hlsState !== STATE.PAUSED && !stopGate) tryPlay('canplay');
+      if (wantPlay && el.paused && hlsState !== STATE.PAUSED && !stopGate) tryPlay('canplay');
     };
     // Listener eines früheren, nie abgeschlossenen Ladens (Fehler, Rückfall) entfernen, sonst feuern sie beim nächsten Laden mit alten Argumenten
     pending.get(el)?.();

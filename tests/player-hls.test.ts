@@ -401,6 +401,22 @@ describe('Runde 87: Start-Gate', () => {
     expect(w.ls.filter((l) => ['progress', 'seeked'].includes(l.type) && l.f.name === 'check').length).toBe(0);
   });
 
+  it('Pause während das Gate wartet: ein spätes canplay startet nichts, playVideo danach startet wieder', async () => {
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    v.emit('loadedmetadata');
+    p.pauseVideo();
+    v.readyState = 4;
+    buf(v, 30);
+    v.emit('canplay');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(v.playCalls).toBe(0);
+    p.playVideo();
+    await vi.advanceTimersByTimeAsync(50);
+    expect(v.playCalls).toBe(1);
+  });
+
   it('spätes canplay des alten Ladens nach destroy oder Wechsel auf einen YouTube-Moment startet nichts', async () => {
     const p = mk([]);
     const v = active(p);

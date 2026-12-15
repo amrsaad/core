@@ -1,6 +1,6 @@
 // Runde 15: Vorrang für den aktiven Stream-Moment. Wann darf welcher Nachbar laden, wann wird angehalten, Frist, Erholung, kein doppeltes Laden.
 import { describe, expect, it } from 'vitest';
-import { gateStrikes, gateWhy, GATE_OFF_AFTER, START_AHEAD_S, START_GATE_MAX_MS, startGateCall, aheadOf, DEADLINE_MS, needsYtBeforeStart, START_NO_YT_WAIT, YT_START_WAIT_MS, isStable, isStalled, neighborCall, recoverCall, skipsReload, youtubeObs, STABLE_PLAYING_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
+import { gateBudget, START_TOTAL_MS, gateStrikes, gateWhy, GATE_OFF_AFTER, START_AHEAD_S, START_GATE_MAX_MS, startGateCall, aheadOf, DEADLINE_MS, needsYtBeforeStart, START_NO_YT_WAIT, YT_START_WAIT_MS, isStable, isStalled, neighborCall, recoverCall, skipsReload, youtubeObs, STABLE_PLAYING_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
 
 const act = (o: Partial<ActiveObs> = {}): ActiveObs => ({ playedBefore: false, playing: false, playingMs: 0, waitingMs: 0, rs: 0, ahead: 0, userPaused: false, sinceMs: 0, ...o });
 const nb = (o: Partial<NeighborObs> = {}): NeighborObs => ({ rank: 1, started: false, canplay: false, prevCanplay: true, prevStartedMs: 0, ...o });
@@ -219,5 +219,23 @@ describe('Runde 87: Start-Gate', () => {
   });
   it('off ändert den Zähler nicht', () => {
     expect(gateStrikes(2, 'off')).toEqual({ strikes: 2, off: true });
+  });
+});
+
+describe('Runde 87: Frist des Gates hängt an der Ladezeit', () => {
+  it('schnelles loadedmetadata: volle Frist', () => {
+    expect(gateBudget(0)).toBe(START_GATE_MAX_MS);
+    expect(gateBudget(START_TOTAL_MS - START_GATE_MAX_MS)).toBe(START_GATE_MAX_MS);
+  });
+  it('spätes loadedmetadata: gekürzte Frist, nie unter 0', () => {
+    expect(gateBudget(START_TOTAL_MS - 300)).toBe(300);
+    expect(gateBudget(START_TOTAL_MS)).toBe(0);
+    expect(gateBudget(5000)).toBe(0);
+  });
+  it('die gekürzte Frist öffnet das Gate früher', () => {
+    const o = { rs: 2, ahead: 0.2, disabled: false };
+    expect(startGateCall({ ...o, sinceMetaMs: 300, maxMs: 300 })).toBe('play');
+    expect(startGateCall({ ...o, sinceMetaMs: 300 })).toBe('wait');
+    expect(startGateCall({ ...o, sinceMetaMs: 0, maxMs: 0 })).toBe('play');
   });
 });
