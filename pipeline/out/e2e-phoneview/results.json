@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T06:59:13.370Z",
+ "at": "2026-12-15T10:13:28.086Z",
  "runs": [
   {
    "browser": "chromium",
@@ -2461,10 +2461,10 @@
     },
     "R83 A video 390x844 Messung": {
      "frames": 84,
-     "drag": 21,
+     "drag": 22,
      "rel": 18,
-     "endMs": 315,
-     "minY": -843.42919921875,
+     "endMs": 313,
+     "minY": -843.3804931640625,
      "mid": {
       "y": -420,
       "lo": 0.800948,
@@ -2480,16 +2480,16 @@
     "R83 A video 390x844 Zurückschnappen": {
      "frames": 19,
      "first": -60,
-     "max": -0.43183720111846924
+     "max": -0.4300141930580139
     },
     "R83 A video 390x844 automatisch": {
      "frames": 21,
      "dur": 333,
-     "minY": -843.5831909179688,
+     "minY": -843.5759887695312,
      "mono": true,
      "mats": true,
-     "minLo": 0.600198,
-     "minGo": 0.600757,
+     "minLo": 0.600201,
+     "minGo": 0.600376,
      "lastLo": 1,
      "idx": 3
     },
@@ -2501,8 +2501,8 @@
      "frames": 89,
      "drag": 22,
      "rel": 19,
-     "endMs": 323,
-     "minY": -843.5195922851562,
+     "endMs": 321,
+     "minY": -843.4930419921875,
      "mid": {
       "y": -420,
       "lo": 0.800948,
@@ -2518,16 +2518,16 @@
     "R83 A audio 390x844 Zurückschnappen": {
      "frames": 19,
      "first": -60,
-     "max": -0.43275150656700134
+     "max": -0.44199979305267334
     },
     "R83 A audio 390x844 automatisch": {
      "frames": 20,
      "dur": 317,
-     "minY": -843.4580688476562,
+     "minY": -843.4688110351562,
      "mono": true,
      "mats": true,
-     "minLo": 0.600257,
-     "minGo": 0.614637,
+     "minLo": 0.600252,
+     "minGo": 0.616634,
      "lastLo": 1,
      "idx": 3
     },
@@ -2544,7 +2544,7 @@
      }
     },
     "R83 A text 390x844 reduced Messung": {
-     "frames": 37,
+     "frames": 36,
      "minO": 0.6,
      "maxY": 0,
      "last": {
@@ -4919,13 +4919,13 @@
       "deck play#1 unlock rs=4 muted=false t=100.0",
       "lock: handlers set (playing)",
       "slot0 test0000040:100 state 1",
-      "start: test0000040:100 first sound 67 ms after tab open (yt api waited 0 ms)",
+      "start: test0000040:100 first sound 73 ms after tab open (yt api waited 0 ms)",
       "slot0 test0000040:100 loud: lufs none, gain 0.0 dB (unchanged: off)",
       "deck play skipped (play): one in flight rs=4 muted=false t=100.0",
       "audio: play in gesture test0000040:100 (tap)",
       "deck play#1 ok",
-      "wait: test0000040:100 245 ms to play",
-      "deck: all unlocked 6/6 after 617 ms",
+      "wait: test0000040:100 239 ms to play",
+      "deck: all unlocked 6/6 after 621 ms",
       "deck: gesture unlock 6 elements ok=5 rejected=0 timeout=1 after 315 ms",
       "deck: gesture swipe unlocked 6/6",
       "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=750,818 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=0",
@@ -4935,7 +4935,7 @@
     },
     "76 Rückweg Diag": [
      "ui: tab switch text to audio via swipe",
-     "deck: start ctx via=swipe gestSeen=1 soundOff=0 unlocked=1 lastGesture=swipe actAge=346",
+     "deck: start ctx via=swipe gestSeen=1 soundOff=0 unlocked=1 lastGesture=swipe actAge=348",
      "deck play#2 start rs=4 muted=false t=100.0",
      "deck play#2 ok"
     ],
@@ -4943,7 +4943,7 @@
      "video: start ctx via=auto gestSeen=0 soundOff=1 unlocked=0 lastGesture=none actAge=n/a",
      "video: preload gate open (first playing), 0 waiting",
      "ui: tab switch video to audio via swipe",
-     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=pointerup actAge=7",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=pointerup actAge=8",
      "deck play#1 start rs=4 muted=false t=100.0",
      "video: preload gate open (first playing), 0 waiting",
      "deck play#1 ok"
@@ -4996,7 +4996,7 @@
     "R75 393x852 Fortschritt": {
      "seek30": true,
      "frac": 0.3125,
-     "fill": 0.31114620938628157,
+     "fill": 0.3125,
      "radius": "2px",
      "trackBg": "color(srgb 0.180392 0.560784 0.454902 / 0.5)",
      "trackOp": "1"
@@ -5083,7 +5083,7 @@
     "R75 375x667 Fortschritt": {
      "seek30": true,
      "frac": 0.3125,
-     "fill": 0.3111727799227799,
+     "fill": 0.3136462355212355,
      "radius": "2px",
      "trackBg": "color(srgb 0.180392 0.560784 0.454902 / 0.5)",
      "trackOp": "1"
@@ -5545,7 +5545,7 @@
     "R75 Auflagen 2 393x852 Leiste 50 Prozent beat": {
      "seeked": true,
      "frac": 0.51,
-     "fill": 0.5139891696750902,
+     "fill": 0.5129738267148014,
      "bar": {
       "l": 24,
       "t": 750,
@@ -5727,24 +5727,24 @@
      "cc": "fill"
     },
     "57 A 393x852 lat-bild": {
-     "frames": 145,
+     "frames": 146,
      "iRow": 36,
-     "iGone": 39,
+     "iGone": 38,
      "D": {
       "art": {
-       "n": 145,
+       "n": 146,
        "d": 0
       },
       "hook": {
-       "n": 145,
+       "n": 146,
        "d": 0
       },
       "body": {
-       "n": 145,
+       "n": 146,
        "d": 0
       },
       "card": {
-       "n": 145,
+       "n": 146,
        "d": 0
       }
      },
@@ -5760,7 +5760,7 @@
     "57 A 393x852 lat-ohne": {
      "frames": 144,
      "iRow": 35,
-     "iGone": 37,
+     "iGone": 36,
      "D": {
       "art": {
        "n": 144,
@@ -5820,24 +5820,24 @@
      ]
     },
     "57 A 393x852 ar-ohne": {
-     "frames": 144,
-     "iRow": 35,
-     "iGone": 37,
+     "frames": 145,
+     "iRow": 36,
+     "iGone": 38,
      "D": {
       "art": {
-       "n": 144,
+       "n": 145,
        "d": 0
       },
       "hook": {
-       "n": 144,
+       "n": 145,
        "d": 0
       },
       "body": {
-       "n": 144,
+       "n": 145,
        "d": 0
       },
       "card": {
-       "n": 144,
+       "n": 145,
        "d": 0
       }
      },
@@ -5851,24 +5851,24 @@
      ]
     },
     "57 C 375x667 lat-bild": {
-     "frames": 143,
+     "frames": 144,
      "iRow": 35,
      "iGone": 39,
      "D": {
       "art": {
-       "n": 143,
+       "n": 144,
        "d": 0
       },
       "hook": {
-       "n": 143,
+       "n": 144,
        "d": 0
       },
       "body": {
-       "n": 143,
+       "n": 144,
        "d": 0
       },
       "card": {
-       "n": 143,
+       "n": 144,
        "d": 0
       }
      },
@@ -5884,7 +5884,7 @@
     "57 C 375x667 lat-ohne": {
      "frames": 142,
      "iRow": 34,
-     "iGone": 36,
+     "iGone": 37,
      "D": {
       "art": {
        "n": 142,
@@ -5913,24 +5913,24 @@
      ]
     },
     "57 C 375x667 ar-bild": {
-     "frames": 141,
-     "iRow": 34,
-     "iGone": 38,
+     "frames": 145,
+     "iRow": 35,
+     "iGone": 39,
      "D": {
       "art": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 145,
        "d": 0
       }
      },
@@ -5944,24 +5944,24 @@
      ]
     },
     "57 C 375x667 ar-ohne": {
-     "frames": 141,
+     "frames": 143,
      "iRow": 34,
      "iGone": 38,
      "D": {
       "art": {
-       "n": 141,
+       "n": 143,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 143,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 143,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 143,
        "d": 0
       }
      },
@@ -6417,11 +6417,11 @@
     },
     "lyric": {
      "cur": "Dritte Zeile mit einem Satz, der ebenfalls umbricht.",
-     "curTop": 234.01914978027344,
+     "curTop": 238.74867248535156,
      "curFont": 36,
      "prevFont": 36,
      "nextFont": 36,
-     "curColor": "rgb(141, 134, 214)",
+     "curColor": "rgb(130, 122, 209)",
      "prevColor": "rgb(111, 102, 201)"
     },
     "390 audio ohne Untertitel Auszug": {
@@ -11480,9 +11480,9 @@
     "Gerät 51d Farben": {
      "audio": {
       "short": true,
-      "html": "rgb(30, 23, 73)",
-      "body": "rgb(30, 23, 73)",
-      "bar": "rgb(30, 23, 73)",
+      "html": "rgb(30, 23, 74)",
+      "body": "rgb(30, 23, 74)",
+      "bar": "rgb(30, 23, 74)",
       "recall": null,
       "end": null,
       "feedSurface": "rgb(20, 23, 29)"
@@ -11667,7 +11667,7 @@
      },
      "d": [
       "cover: test0000068:100 late 600ms",
-      "cover: test0000068:100 arrived 4309ms"
+      "cover: test0000068:100 arrived 4295ms"
      ]
     },
     "390x844 Titelbild-Platz kaputt": {
@@ -11877,7 +11877,7 @@
      },
      "d": [
       "cover: test0000068:100 late 600ms",
-      "cover: test0000068:100 arrived 4299ms"
+      "cover: test0000068:100 arrived 4309ms"
      ]
     },
     "393x905 Titelbild-Platz kaputt": {
@@ -12525,7 +12525,7 @@
      "hangendeTransformUebergaenge": 0
     },
     "393x852 Verlauf Zeilenwechsel 4x": {
-     "frames": 333,
+     "frames": 332,
      "maxDt": 16.800000000000182,
      "changes": [
       {
@@ -12613,17 +12613,17 @@
     "51e Messwerte": {
      "393x852 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.8586826347304286,
+      "v": 2.3674698795180316,
       "a": 0.0009765625,
       "b": 0.00048828125,
       "c": 0,
-      "d": 47.74000000000024,
-      "dRaw": 47.74000000000024,
+      "d": 39.30000000000018,
+      "dRaw": 39.30000000000018,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000055,
+      "fz": 133.40000000000146,
       "m": 110,
-      "fz05": 116.70000000000073,
+      "fz05": 116.80000000000018,
       "curHs": [
        40,
        120,
@@ -12661,11 +12661,11 @@
        },
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
-        "gap": 77.76666666666763
+        "gap": 77.76666666666642
        }
       ],
       "minGap": 15.999755859375,
@@ -12674,44 +12674,44 @@
        "dev": 0.0005,
        "gap": 16.0005,
        "pair": [
-        22,
-        23
+        24,
+        25
        ],
-       "sinceChangeMs": 100,
-       "frame": 148
+       "sinceChangeMs": 217,
+       "frame": 259
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 47.74,
-       "dtMs": 16.7,
-       "frame": 883
+       "step": 39.3,
+       "dtMs": 16.6,
+       "frame": 871
       },
       "dw": {
-       "step": 47.74,
-       "dtMs": 16.7,
-       "frame": 883,
-       "y0": -3222.83,
-       "y1": -3270.57
+       "step": 39.3,
+       "dtMs": 16.6,
+       "frame": 871,
+       "y0": -3027.81,
+       "y1": -3067.11
       },
       "k": "11",
       "kfill": 0,
-      "frames": 1105
+      "frames": 1101
      },
      "393x852 lateinisch mit Titelbild": {
       "changes": 25,
-      "v": 2.858433734939713,
+      "v": 2.858083832335517,
       "a": 0.0009765625,
-      "b": 0.00048828125,
+      "b": 0.000244140625,
       "c": 0,
-      "d": 47.45000000000027,
-      "dRaw": 47.45000000000027,
+      "d": 47.73000000000002,
+      "dRaw": 47.73000000000002,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000055,
+      "fz": 133.5,
       "m": 110,
-      "fz05": 116.70000000000073,
+      "fz05": 116.80000000000018,
       "curHs": [
        40,
        120,
@@ -12745,43 +12745,43 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.19999999999952
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 122.23333333333358
+        "gap": 122.23333333333296
        },
        {
         "n": 4,
         "gap": 77.76666666666642
        }
       ],
-      "minGap": 15.99951171875,
+      "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0005,
-       "gap": 15.9995,
+       "dev": 0.0002,
+       "gap": 16.0002,
        "pair": [
-        22,
-        23
+        21,
+        22
        ],
-       "sinceChangeMs": 100,
-       "frame": 138
+       "sinceChangeMs": 67,
+       "frame": 27
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 47.45,
-       "dtMs": 16.6,
-       "frame": 873
+       "step": 47.73,
+       "dtMs": 16.7,
+       "frame": 872
       },
       "dw": {
-       "step": 47.45,
-       "dtMs": 16.6,
-       "frame": 873,
-       "y0": -3222.87,
-       "y1": -3270.32
+       "step": 47.73,
+       "dtMs": 16.7,
+       "frame": 872,
+       "y0": -3222.86,
+       "y1": -3270.59
       },
       "k": "11",
       "kfill": 0,
@@ -12789,17 +12789,17 @@
      },
      "393x852 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.4227544910178334,
+      "v": 2.4228915662652604,
       "a": 0.0009765625,
       "b": 0.00048828125,
       "c": 0,
-      "d": 40.45999999999958,
-      "dRaw": 40.45999999999958,
+      "d": 40.32999999999993,
+      "dRaw": 40.32999999999993,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000146,
+      "fz": 133.40000000000055,
       "m": 52,
-      "fz05": 116.70000000000073,
+      "fz05": 116.80000000000018,
       "curHs": [
        124,
        186,
@@ -12841,7 +12841,7 @@
        },
        {
         "n": 4,
-        "gap": 77.79999999999927
+        "gap": 77.76666666666763
        }
       ],
       "minGap": 15.99951171875,
@@ -12860,20 +12860,20 @@
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 40.46,
-       "dtMs": 16.7,
+       "step": 40.22,
+       "dtMs": 16.6,
        "frame": 856
       },
       "dw": {
-       "step": 40.46,
+       "step": 40.33,
        "dtMs": 16.7,
-       "frame": 856,
-       "y0": -4015.26,
-       "y1": -4055.72
+       "frame": 759,
+       "y0": -3409.35,
+       "y1": -3449.68
       },
       "k": "7",
       "kfill": 2,
-      "frames": 1097
+      "frames": 1096
      },
      "393x852 arabisch mit Titelbild": {
       "changes": 25,
@@ -12885,9 +12885,9 @@
       "dRaw": 40.4699999999998,
       "e": 1,
       "f": 0,
-      "fz": 133.39999999999964,
+      "fz": 133.40000000000055,
       "m": 52,
-      "fz05": 116.79999999999927,
+      "fz05": 116.70000000000073,
       "curHs": [
        124,
        186,
@@ -12921,7 +12921,7 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.19999999999952
+        "gap": 122.23333333333296
        },
        {
         "n": 4,
@@ -12929,20 +12929,20 @@
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 77.76666666666763
        }
       ],
-      "minGap": 15.999755859375,
+      "minGap": 15.99951171875,
       "overlap": 0,
       "bw": {
        "dev": 0.0005,
-       "gap": 16.0005,
+       "gap": 15.9995,
        "pair": [
         17,
         18
        ],
-       "sinceChangeMs": 250,
-       "frame": 92
+       "sinceChangeMs": 17,
+       "frame": 131
       },
       "bl": 0,
       "ol": 0,
@@ -12950,14 +12950,14 @@
       "vw": {
        "step": 40.47,
        "dtMs": 16.7,
-       "frame": 856
+       "frame": 855
       },
       "dw": {
        "step": 40.47,
        "dtMs": 16.7,
-       "frame": 856,
-       "y0": -4015.23,
-       "y1": -4055.7
+       "frame": 855,
+       "y0": -4015.46,
+       "y1": -4055.93
       },
       "k": "7",
       "kfill": 2,
@@ -12965,17 +12965,17 @@
      },
      "393x793 lateinisch mit Titelbild": {
       "changes": 25,
-      "v": 2.4614457831324836,
+      "v": 2.4975903614457304,
       "a": 0.0009765625,
-      "b": 0.000244140625,
+      "b": 0.00048828125,
       "c": 0,
-      "d": 40.86000000000013,
-      "dRaw": 40.86000000000013,
+      "d": 41.460000000000036,
+      "dRaw": 41.460000000000036,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000146,
+      "fz": 133.4000000000001,
       "m": 69,
-      "fz05": 116.79999999999927,
+      "fz05": 116.69999999999982,
       "curHs": [
        40,
        120,
@@ -13009,43 +13009,43 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.19999999999952
+        "gap": 122.23333333333358
        },
        {
         "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 77.80000000000048
        }
       ],
       "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 15.9998,
+       "dev": 0.0005,
+       "gap": 16.0005,
        "pair": [
-        21,
-        22
+        24,
+        25
        ],
-       "sinceChangeMs": 67,
-       "frame": 28
+       "sinceChangeMs": 217,
+       "frame": 252
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 40.86,
+       "step": 41.46,
        "dtMs": 16.6,
        "frame": 864
       },
       "dw": {
-       "step": 40.86,
+       "step": 41.46,
        "dtMs": 16.6,
        "frame": 864,
-       "y0": -3013.64,
-       "y1": -3054.5
+       "y0": -3054.71,
+       "y1": -3096.17
       },
       "k": "10",
       "kfill": 0,
@@ -13053,12 +13053,12 @@
      },
      "375x667 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 1.8922155688622149,
+      "v": 1.891566265060205,
       "a": 0.0009765625,
-      "b": 0.000244140625,
+      "b": 0.00048828125,
       "c": 0,
-      "d": 31.600000000000364,
-      "dRaw": 31.600000000000364,
+      "d": 31.40000000000009,
+      "dRaw": 31.40000000000009,
       "e": 1,
       "f": 0,
       "fz": 133.40000000000146,
@@ -13101,57 +13101,57 @@
        },
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 122.19999999999952
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 77.79999999999927
        }
       ],
       "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 16.0002,
+       "dev": 0.0005,
+       "gap": 16.0005,
        "pair": [
-        11,
-        12
+        24,
+        25
        ],
-       "sinceChangeMs": 83,
-       "frame": 147
+       "sinceChangeMs": 217,
+       "frame": 261
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 31.6,
-       "dtMs": 16.7,
-       "frame": 867
+       "step": 31.4,
+       "dtMs": 16.6,
+       "frame": 865
       },
       "dw": {
-       "step": 31.6,
-       "dtMs": 16.7,
-       "frame": 867,
-       "y0": -2883.16,
-       "y1": -2914.76
+       "step": 31.4,
+       "dtMs": 16.6,
+       "frame": 865,
+       "y0": -2883.38,
+       "y1": -2914.78
       },
       "k": "9",
       "kfill": 2,
-      "frames": 1105
+      "frames": 1103
      },
      "375x667 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.3614457831324946,
+      "v": 2.4155688622753253,
       "a": 0.0009765625,
-      "b": 0.000244140625,
+      "b": 0.00048828125,
       "c": 0,
-      "d": 39.20000000000027,
-      "dRaw": 39.20000000000027,
+      "d": 40.33999999999969,
+      "dRaw": 40.33999999999969,
       "e": 1,
       "f": 0,
-      "fz": 150,
+      "fz": 133.4000000000001,
       "m": 39,
-      "fz05": 133.29999999999995,
+      "fz05": 116.70000000000073,
       "curHs": [
        124,
        186,
@@ -13185,47 +13185,47 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.23333333333358
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 122.23333333333296
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 77.76666666666763
        }
       ],
-      "minGap": 15.999755859375,
+      "minGap": 15.99951171875,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 15.9998,
+       "dev": 0.0005,
+       "gap": 15.9995,
        "pair": [
-        16,
-        17
+        18,
+        19
        ],
-       "sinceChangeMs": 100,
-       "frame": 29
+       "sinceChangeMs": 183,
+       "frame": 142
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 39.2,
-       "dtMs": 16.6,
+       "step": 40.34,
+       "dtMs": 16.7,
        "frame": 759
       },
       "dw": {
-       "step": 39.2,
-       "dtMs": 16.6,
+       "step": 40.34,
+       "dtMs": 16.7,
        "frame": 759,
-       "y0": -3292.68,
-       "y1": -3331.88
+       "y0": -3285.3,
+       "y1": -3325.64
       },
       "k": "6",
       "kfill": 2,
-      "frames": 1097
+      "frames": 1095
      }
     },
     "51e Sprung": {
@@ -14627,8 +14627,8 @@
      "load: test0000044 pool ls=- fb=- md=1 cp=- sk=- total=1 conc=2 result=ready",
      "deck: pool ready test0000044 after 1 ms host=stream.test",
      "pool 3/5 ready",
-     "load: test0000045 pool ls=- fb=- md=1 cp=- sk=- total=1 conc=2 result=ready",
-     "deck: pool ready test0000045 after 1 ms host=stream.test",
+     "load: test0000045 pool ls=- fb=- md=0 cp=- sk=- total=0 conc=2 result=ready",
+     "deck: pool ready test0000045 after 0 ms host=stream.test",
      "pool 4/5 ready",
      "cover: pre test0000043:100 error",
      "ui: overlay vfeed opacity=1.00 bg=1.00 after tab feed/audio",
