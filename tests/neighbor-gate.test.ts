@@ -1,6 +1,6 @@
 // Runde 15: Vorrang für den aktiven Stream-Moment. Wann darf welcher Nachbar laden, wann wird angehalten, Frist, Erholung, kein doppeltes Laden.
 import { describe, expect, it } from 'vitest';
-import { aheadOf, DEADLINE_MS, needsYtBeforeStart, START_NO_YT_WAIT, YT_START_WAIT_MS, isStable, isStalled, neighborCall, recoverCall, skipsReload, youtubeObs, STABLE_PLAYING_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
+import { gateStrikes, gateWhy, GATE_OFF_AFTER, START_AHEAD_S, START_GATE_MAX_MS, startGateCall, aheadOf, DEADLINE_MS, needsYtBeforeStart, START_NO_YT_WAIT, YT_START_WAIT_MS, isStable, isStalled, neighborCall, recoverCall, skipsReload, youtubeObs, STABLE_PLAYING_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
 
 const act = (o: Partial<ActiveObs> = {}): ActiveObs => ({ playedBefore: false, playing: false, playingMs: 0, waitingMs: 0, rs: 0, ahead: 0, userPaused: false, sinceMs: 0, ...o });
 const nb = (o: Partial<NeighborObs> = {}): NeighborObs => ({ rank: 1, started: false, canplay: false, prevCanplay: true, prevStartedMs: 0, ...o });
@@ -177,5 +177,47 @@ describe('needsYtBeforeStart (Runde 42)', () => {
   it('feste Obergrenze, unabhängig vom Netz', () => {
     expect(YT_START_WAIT_MS).toBe(3000);
     expect(START_NO_YT_WAIT).toBe(true);
+  });
+});
+
+describe('Runde 87: Start-Gate', () => {
+  const o = (x: Partial<{ rs: number; ahead: number; sinceMetaMs: number; disabled: boolean }> = {}) => ({ rs: 2, ahead: 0.2, sinceMetaMs: 0, disabled: false, ...x });
+  it('Konstanten', () => {
+    expect(START_AHEAD_S).toBe(2);
+    expect(START_GATE_MAX_MS).toBe(800);
+    expect(START_GATE_MAX_MS).toBeLessThan(2500);
+  });
+  it('aus: immer play', () => {
+    expect(startGateCall(o({ disabled: true }))).toBe('play');
+  });
+  it('Puffer reicht (rs 3, ahead 2 s): play', () => {
+    expect(startGateCall(o({ rs: 3, ahead: 2 }))).toBe('play');
+    expect(startGateCall(o({ rs: 4, ahead: 5.8 }))).toBe('play');
+  });
+  it('rs zu klein oder Puffer zu klein: wait', () => {
+    expect(startGateCall(o({ rs: 2, ahead: 9 }))).toBe('wait');
+    expect(startGateCall(o({ rs: 3, ahead: 1.9 }))).toBe('wait');
+  });
+  it('Zeitablauf: play ab 800 ms', () => {
+    expect(startGateCall(o({ sinceMetaMs: 799 }))).toBe('wait');
+    expect(startGateCall(o({ sinceMetaMs: 800 }))).toBe('play');
+  });
+  it('Grund der Öffnung', () => {
+    expect(gateWhy({ rs: 3, ahead: 3, disabled: false })).toBe('ahead');
+    expect(gateWhy({ rs: 2, ahead: 3, disabled: false })).toBe('timeout');
+    expect(gateWhy({ rs: 3, ahead: 3, disabled: true })).toBe('off');
+  });
+  it('zwei Zeitabläufe in Folge schalten ab', () => {
+    expect(GATE_OFF_AFTER).toBe(2);
+    const a = gateStrikes(0, 'timeout');
+    expect(a).toEqual({ strikes: 1, off: false });
+    expect(gateStrikes(a.strikes, 'timeout')).toEqual({ strikes: 2, off: true });
+  });
+  it('Öffnung wegen Puffer setzt zurück', () => {
+    expect(gateStrikes(1, 'ahead')).toEqual({ strikes: 0, off: false });
+    expect(gateStrikes(gateStrikes(1, 'ahead').strikes, 'timeout').off).toBe(false);
+  });
+  it('off ändert den Zähler nicht', () => {
+    expect(gateStrikes(2, 'off')).toEqual({ strikes: 2, off: true });
   });
 });

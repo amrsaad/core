@@ -2,7 +2,7 @@
 // Der Nachbau verhält sich wie ein Browser, wo es zählt: pause() und load() lehnen ein ausstehendes play() mit AbortError ab,
 // src ist nur mit gesetztem Attribut eine Quelle, Ereignisse kommen nur durch emit.
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createPlayer, deckGesture, deckPrime, audioDeck, registerHls, setDeckForm } from '../src/video/ytApi';
+import { createPlayer, deckGesture, deckPrime, audioDeck, registerHls, resetStartGate, setDeckForm } from '../src/video/ytApi';
 
 class FakeMedia {
   tagName = 'VIDEO';
@@ -123,6 +123,7 @@ beforeAll(() => {
 beforeEach(() => {
   vi.useFakeTimers();
   made.length = 0;
+  resetStartGate();
   host.kids = [];
   g.window = globalThis;
   g.location = { origin: 'http://app.test' };
@@ -280,5 +281,206 @@ describe('Runde 65: Freischalten je Element höchstens einmal', () => {
     expect(r.errs.NotSupportedError).toBe(1);
     expect(r.errs.NotAllowedError).toBeUndefined();
     expect(r.errs.timer ?? 0).toBe(r.timeout - 1);
+  });
+});
+
+// Runde 87: Start-Gate vor dem ersten play() des aktiven Moments
+describe('Runde 87: Start-Gate', () => {
+  const buf = (v: FakeMedia, end: number) => {
+    (v as unknown as { buffered: unknown }).buffered = { length: end > 0 ? 1 : 0, start: () => 0, end: () => end };
+  };
+  const active = (p: ReturnType<typeof mk>, id = 'vid-h1') => {
+    p.loadVideoById({ videoId: id, startSeconds: 10 });
+    return made.find((m) => m.getAttribute('src') === `https://stream.test/${id.replace('vid-', '')}.m3u8`)!;
+  };
+
+  it('Puffer unter 2 s: play() kommt nicht bei loadedmetadata, erst nach 800 ms (Zeitablauf, Zeile why: timeout)', async () => {
+    const diag: string[] = [];
+    const p = mk(diag);
+    const v = active(p);
+    v.readyState = 2;
+    buf(v, 11);
+    v.emit('loadedmetadata');
+    expect(v.playCalls).toBe(0);
+    await vi.advanceTimersByTimeAsync(700);
+    expect(v.playCalls).toBe(0);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(v.playCalls).toBe(1);
+    expect(diag.some((l) => /^hls gate open vid-h1 rs=2 ahead=1\.0s after 8\d\d ms \(why: timeout\)$/.test(l))).toBe(true);
+  });
+
+  it('ausreichender Puffer (rs 3, 2 s oder mehr an der Zielposition): play() sofort, why: ahead', () => {
+    const diag: string[] = [];
+    const p = mk(diag);
+    const v = active(p);
+    v.readyState = 3;
+    buf(v, 13);
+    v.emit('loadedmetadata');
+    expect(v.playCalls).toBe(1);
+    expect(diag.some((l) => /^hls gate open vid-h1 rs=3 ahead=3\.0s after 0 ms \(why: ahead\)$/.test(l))).toBe(true);
+  });
+
+  it('wachsender Puffer öffnet bei progress, nicht erst nach 800 ms', async () => {
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    buf(v, 10.5);
+    v.emit('loadedmetadata');
+    await vi.advanceTimersByTimeAsync(300);
+    expect(v.playCalls).toBe(0);
+    v.readyState = 3;
+    buf(v, 14);
+    v.emit('progress');
+    expect(v.playCalls).toBe(1);
+  });
+
+  it('Puffer reicht, aber rs unter 3: Gate wartet bis zur Frist', async () => {
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    buf(v, 20);
+    v.emit('loadedmetadata');
+    expect(v.playCalls).toBe(0);
+    await vi.advanceTimersByTimeAsync(800);
+    expect(v.playCalls).toBe(1);
+  });
+
+  it('Element mit Ton, nie freigeschaltet: kein Gate (das Fenster der Geste bliebe sonst nicht offen), play() sofort', () => {
+    const diag: string[] = [];
+    const p = mk(diag);
+    const v = active(p);
+    v.muted = false;
+    v.readyState = 2;
+    buf(v, 10.2);
+    v.emit('loadedmetadata');
+    expect(v.playCalls).toBe(1);
+    expect(diag.some((l) => /^hls gate skipped vid-h1 \(element not unlocked\)$/.test(l))).toBe(true);
+  });
+
+  it('Wiederholungsanstoß playVideo() während das Gate wartet umgeht es nicht', async () => {
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    buf(v, 10.2);
+    v.emit('loadedmetadata');
+    p.playVideo();
+    expect(v.playCalls).toBe(0);
+    await vi.advanceTimersByTimeAsync(800);
+    expect(v.playCalls).toBe(1);
+  });
+
+  it('Slotwechsel während das Gate wartet: kein play() für den alten Moment', async () => {
+    registerHls([{ videoId: 'vid-h2', hls: 'https://stream.test/h2.m3u8', form: 'video' }]);
+    const p = mk([]);
+    const v1 = active(p);
+    v1.readyState = 2;
+    buf(v1, 10.2);
+    v1.emit('loadedmetadata');
+    p.cueVideoById({ videoId: 'vid-h2', startSeconds: 5 });
+    await vi.advanceTimersByTimeAsync(2000);
+    for (const m of made) expect(m.playCalls).toBe(0);
+  });
+
+  it('pauseVideo, Neuladen und destroy räumen das Gate ab', async () => {
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    buf(v, 10.2);
+    v.emit('loadedmetadata');
+    p.pauseVideo();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(v.playCalls).toBe(0);
+    const p2 = mk([]);
+    const w = active(p2);
+    w.readyState = 2;
+    w.emit('loadedmetadata');
+    p2.destroy();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(w.playCalls).toBe(0);
+    // keine übrigen Listener auf progress, canplay, seeked
+    expect(w.ls.filter((l) => ['progress', 'seeked'].includes(l.type) && l.f.name === 'check').length).toBe(0);
+  });
+
+  it('spätes canplay des alten Ladens nach destroy oder Wechsel auf einen YouTube-Moment startet nichts', async () => {
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    v.emit('loadedmetadata');
+    p.destroy();
+    v.readyState = 4;
+    v.emit('canplay');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(v.playCalls).toBe(0);
+    registerHls([{ videoId: 'vid-h3', hls: 'https://stream.test/h3.m3u8', form: 'video' }]);
+    const p2 = mk([]);
+    await vi.advanceTimersByTimeAsync(10); // IFrame meldet bereit, sonst wartet der YouTube-Moment (ytLater) und gibt das Element nicht frei
+    p2.loadVideoById({ videoId: 'vid-h3', startSeconds: 0 });
+    const w = made.find((m) => m.getAttribute('src') === 'https://stream.test/h3.m3u8')!;
+    w.readyState = 2;
+    w.emit('loadedmetadata');
+    p2.loadVideoById({ videoId: 'dQw4w9WgXcQ', startSeconds: 0 });
+    w.readyState = 4;
+    w.emit('canplay');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(w.playCalls).toBe(0);
+  });
+
+  it('Nachbar-Cue ruft nie play(), auch nicht nach Ablauf der Gate-Frist', async () => {
+    const p = mk([]);
+    p.cueVideoById({ videoId: 'vid-h1', startSeconds: 10 });
+    const v = made.find((m) => m.getAttribute('src'))!;
+    v.readyState = 3;
+    buf(v, 30);
+    v.emit('loadedmetadata');
+    v.emit('canplay');
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(v.playCalls).toBe(0);
+  });
+
+  it('zwei Zeitabläufe in Folge schalten das Gate ab (einmalige Zeile), danach play() sofort wie vorher', async () => {
+    const diag: string[] = [];
+    const p = mk(diag);
+    for (let i = 0; i < 2; i++) {
+      const v = active(p);
+      v.readyState = 2;
+      buf(v, 10.2);
+      v.emit('loadedmetadata');
+      await vi.advanceTimersByTimeAsync(800);
+      expect(v.playCalls).toBe(1);
+      v.playCalls = 0;
+      p.pauseVideo();
+      await flush();
+      delete v.dataset.src;
+      v.removeAttribute('src');
+    }
+    expect(diag.filter((l) => l === 'hls gate off for this session (2 timeouts in a row)').length).toBe(1);
+    const v = active(p);
+    v.readyState = 2;
+    buf(v, 10.2);
+    v.emit('loadedmetadata');
+    expect(v.playCalls).toBe(1);
+    expect(diag.some((l) => /\(why: off\)$/.test(l))).toBe(true);
+    expect(diag.filter((l) => /gate off for this session/.test(l)).length).toBe(1);
+  });
+
+  it('Messzeile je Start, sobald playing kam, ohne URL', async () => {
+    const diag: string[] = [];
+    const p = mk(diag);
+    const v = active(p);
+    v.readyState = 1;
+    await vi.advanceTimersByTimeAsync(120);
+    v.emit('loadedmetadata');
+    v.readyState = 3;
+    buf(v, 14);
+    v.emit('canplay');
+    expect(v.playCalls).toBe(1);
+    await vi.advanceTimersByTimeAsync(50);
+    v.emit('playing');
+    const l = diag.filter((x) => x.startsWith('hls start '));
+    expect(l.length).toBe(1);
+    expect(l[0]).toMatch(/^hls start vid-h1 meta 120 ms, seek yes, canplay 120 ms, playing 170 ms, ahead \d+\.\ds$/);
+    expect(l[0]).not.toMatch(/https?:|stream\.test/);
+    v.emit('playing');
+    expect(diag.filter((x) => x.startsWith('hls start ')).length).toBe(1);
   });
 });

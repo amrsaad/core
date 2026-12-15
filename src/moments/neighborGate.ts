@@ -288,6 +288,38 @@ export function aheadOf(ranges: readonly (readonly [number, number])[], t: numbe
   return 0;
 }
 
+/**
+ * Runde 87: Start-Gate vor dem ersten play() eines aktiven HLS-Moments (Gerätebefund: bei 6 von 6 Starts kam direkt nach dem ersten playing ein waiting,
+ * rs=2, Puffer 0,2 bis 5,8 s). play() erst, wenn genug Puffer an der Zielposition liegt, höchstens START_GATE_MAX_MS nach loadedmetadata.
+ * Bleibt unter der Frist SWITCH_STREAM_MS (2500) und STILL_MS (6000), die ab dem Wechsel auf den Moment laufen.
+ */
+export const START_AHEAD_S = 2.0;
+export const START_GATE_MAX_MS = 800;
+/** Zwei Öffnungen in Folge nur wegen Zeitablauf: das Gate bringt auf diesem Gerät und Netz nichts und ist für die Sitzung aus */
+export const GATE_OFF_AFTER = 2;
+
+export type StartGateCall = 'play' | 'wait';
+export type GateWhy = 'ahead' | 'timeout' | 'off';
+
+/** play, wenn das Gate aus ist, genug Puffer (rs 3 oder mehr, ahead ab START_AHEAD_S) da ist oder die Frist seit loadedmetadata abgelaufen ist */
+export function startGateCall(o: { rs: number; ahead: number; sinceMetaMs: number; disabled: boolean }): StartGateCall {
+  if (o.disabled) return 'play';
+  if (o.rs >= 3 && o.ahead >= START_AHEAD_S) return 'play';
+  return o.sinceMetaMs >= START_GATE_MAX_MS ? 'play' : 'wait';
+}
+
+/** Grund einer Öffnung (nur sinnvoll, wenn startGateCall 'play' meldet) */
+export function gateWhy(o: { rs: number; ahead: number; disabled: boolean }): GateWhy {
+  if (o.disabled) return 'off';
+  return o.rs >= 3 && o.ahead >= START_AHEAD_S ? 'ahead' : 'timeout';
+}
+
+/** Zählregel: Zeitablauf zählt hoch, Puffer setzt zurück, off ändert nichts. off: ab GATE_OFF_AFTER Zeitabläufen in Folge. */
+export function gateStrikes(prev: number, why: GateWhy): { strikes: number; off: boolean } {
+  const strikes = why === 'ahead' ? 0 : why === 'timeout' ? prev + 1 : prev;
+  return { strikes, off: strikes >= GATE_OFF_AFTER };
+}
+
 export type RecoverCall = { call: 'none' } | { call: 'play' } | { call: 'nudge' };
 
 /**

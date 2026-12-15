@@ -11,7 +11,16 @@ import { installGestures, onGesture } from '../moments/gesture';
 import { netType } from '../lib/diag';
 import { QUALITY_UP_MS, startQuality } from './warmup';
 import { abortAction } from '../moments/slotplan';
-import { aheadOf, skipsReload } from '../moments/neighborGate';
+import { aheadOf, gateStrikes, gateWhy, skipsReload, startGateCall } from '../moments/neighborGate';
+
+/** Runde 87: Zeitabläufe des Start-Gates in Folge in dieser Sitzung (nur Modulvariable, kein Speicher). Ab GATE_OFF_AFTER ist das Gate für die Sitzung aus. */
+let gateStrikeCount = 0;
+let gateOffForSession = false;
+/** Nur für Tests: Gate-Zähler zurücksetzen */
+export function resetStartGate(): void {
+  gateStrikeCount = 0;
+  gateOffForSession = false;
+}
 
 /** gainDb: Anpassung der Lautheit des Moments in dB (Entscheidung 16), fehlt sie, bleibt der Moment unverändert */
 export type YTLoad = string | { videoId: string; startSeconds?: number; endSeconds?: number; gainDb?: number; suggestedQuality?: string };
@@ -666,6 +675,15 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   /** Wiederholungsstarts nach AbortError seit dem letzten Laden (höchstens einer) und wer das Element zuletzt angehalten oder neu geladen hat (Ursache des AbortError in der Diag) */
   let abortRetries = 0;
   let killedBy = '';
+  /** Runde 87: laufendes Start-Gate und Messung "hls start" des aktiven Moments. Genau eins je Player, killStart räumt beide ab (neuer Moment, pause, Freigabe, destroy). */
+  let stopGate: (() => void) | null = null;
+  let stopLog: (() => void) | null = null;
+  const killStart = () => {
+    stopGate?.();
+    stopLog?.();
+    stopGate = null;
+    stopLog = null;
+  };
   const tryPlay = (why: string) => {
     if (skipPlay({ paused: media.paused, inflightAt: playInflightAt }, performance.now(), why)) return;
     playInflightAt = performance.now();
@@ -736,6 +754,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
 
   /** Quelle freigeben und load(), damit der Speicher frei wird. Nie src = '' (löst einen Fehler aus). */
   const releaseEl = (e: HTMLMediaElement) => {
+    killStart();
     if (!e.getAttribute('src')) return;
     killedBy = 'release';
     e.pause();
@@ -820,6 +839,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     // und setzte currentTime, die Nachbarn meldeten loadedmetadata je zweimal). Gleiche Quelle, gleiches Element, gleicher Ausschnitt, kein Abspielwunsch.
     const nextArgs = { id, start, end };
     if (skipsReload(prevArgs, nextArgs, { sameEl: next === media, sameSrc: media.dataset.src === src, play, wantPlay, rs: media.readyState })) return;
+    // Runde 87: ein Start des vorigen Moments (Gate, Messung) endet hier, bevor Element oder Quelle wechseln
+    killStart();
     // Zeile "hls reload": die Quelle dieses Moments war schon geladen und wird erneut gesetzt. Im Normalfall erscheint sie nie.
     if (hadSrc && prevArgs && prevArgs.id === id && (why0 || (prevArgs.start === start && prevArgs.end === end))) {
       diag(`hls reload ${id} reason=${why0 || (next !== media ? 'lane switch' : 'same source again')}`);
@@ -849,6 +870,9 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     endAt = (end ?? Infinity) - offset;
     const el = media;
     let sought = false;
+    const seekTarget = Math.max(0, seekTo - offset);
+    let metaMs = -1;
+    let canplayMs = -1;
     const seek = () => {
       if (!sought) {
         try {
@@ -865,8 +889,57 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         return aheadOf(r, el.currentTime).toFixed(1);
       } catch { return '?'; }
     };
+    /** Runde 87: Puffer in Sekunden an der Zielposition (nach dem Seek currentTime, davor das Ziel) */
+    const aheadAtTarget = (): number => {
+      try {
+        const r: [number, number][] = [];
+        for (let i = 0; i < el.buffered.length; i++) r.push([el.buffered.start(i), el.buffered.end(i)]);
+        return aheadOf(r, sought ? el.currentTime : seekTarget);
+      } catch { return 0; }
+    };
+    /** Runde 87: Start des aktiven Moments erst bei genug Puffer, spätestens START_GATE_MAX_MS nach loadedmetadata. */
+    const startGated = (): void => {
+      const t0 = performance.now();
+      let stopped = false;
+      let timer = 0;
+      const evs = ['progress', 'canplay', 'seeked'] as const;
+      const stop = () => {
+        stopped = true;
+        window.clearInterval(timer);
+        for (const e of evs) el.removeEventListener(e, check);
+        if (stopGate === stop) stopGate = null;
+      };
+      // Prüft bei jedem Anlass, ob dieses Gate noch das gültige ist (kein play() auf einem inzwischen anderen Moment)
+      function check(): boolean {
+        if (stopped) return false;
+        if (stopGate !== stop || el !== media || deckMode || mode !== 'hls' || el.dataset.src !== src) {
+          stop();
+          return false;
+        }
+        const since = performance.now() - t0;
+        const rs = el.readyState;
+        const ahead = aheadAtTarget();
+        if (startGateCall({ rs, ahead, sinceMetaMs: since, disabled: gateOffForSession }) === 'wait') return true;
+        stop();
+        const why = gateWhy({ rs, ahead, disabled: gateOffForSession });
+        diag(`hls gate open ${id} rs=${rs} ahead=${ahead.toFixed(1)}s after ${Math.round(since)} ms (why: ${why})`);
+        const g = gateStrikes(gateStrikeCount, why);
+        gateStrikeCount = g.strikes;
+        if (g.off && !gateOffForSession) {
+          gateOffForSession = true;
+          diag('hls gate off for this session (2 timeouts in a row)');
+        }
+        if (play || wantPlay) tryPlay('loadedmetadata');
+        return false;
+      }
+      stopGate = stop;
+      if (!check()) return;
+      for (const e of evs) el.addEventListener(e, check);
+      timer = window.setInterval(check, 100);
+    };
     const onMeta = () => {
-      if (el !== media) return; // inzwischen auf das andere Element gewechselt
+      if (el !== media || el.dataset.src !== src) return; // inzwischen auf das andere Element oder eine andere Quelle gewechselt (Runde 87: auch freigegeben oder zerstört)
+      metaMs = Math.round(performance.now() - loadedAt);
       diag(`hls loadedmetadata ${vstate()} +${Math.round(performance.now() - loadedAt)}ms`);
       // Die Quelle lud in der geregelten Spur: der Host erlaubt CORS. Lud sie erst nach einem Fehler dort unverändert: er erlaubt es nicht.
       if (!loc) {
@@ -876,15 +949,34 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       trialFailed = null;
       seek();
       // Issue 59: wantPlay statt nur play beim Laden. Ein Cue-Nachbar, dem der Wisch danach playVideo gab, wartete sonst auf einen Start, der nie kam (CUED statt Spielen).
-      if (play || wantPlay) tryPlay('loadedmetadata');
-      else setHlsState(STATE.CUED);
+      if (play || wantPlay) {
+        // Runde 87: Messzeile je Start, sobald playing kommt (Millisekunden seit load)
+        if (el.paused) {
+          const onPlaying = () => {
+            stopLog = null;
+            if (el !== media || deckMode) return;
+            diag(`hls start ${id} meta ${metaMs} ms, seek ${seekTarget > 0.05 ? 'yes' : 'no'}, canplay ${canplayMs < 0 ? '-' : canplayMs} ms, playing ${Math.round(performance.now() - loadedAt)} ms, ahead ${aheadNow()}s`);
+          };
+          el.addEventListener('playing', onPlaying, { once: true });
+          stopLog = () => el.removeEventListener('playing', onPlaying);
+        }
+        // Ein Element mit Ton, das noch nie in einer Geste gespielt hat (nicht freigeschaltet), darf nur im Fenster der Geste starten (iOS: etwa 1 s).
+        // Ein Warten im Gate risse das Fenster und der Start würde abgelehnt (Tippfläche). Darum dort kein Gate, der Start läuft wie vor Runde 87.
+        if (!el.muted && !unlockedEls.has(el)) {
+          diag(`hls gate skipped ${id} (element not unlocked)`);
+          tryPlay('loadedmetadata');
+        } else startGated();
+      } else setHlsState(STATE.CUED);
     };
     // Zweiter Anstoß, wenn Daten da sind und das erste play() nichts bewirkt hat (iOS verwirft play() vor den Metadaten manchmal still)
     const onCanPlay = () => {
-      if (el !== media) return;
+      // Runde 87: ein nie gestartetes Gate liess das Element pausiert zurück, ein später canplay des alten Ladens startete dann einen freigegebenen oder zerstörten Moment
+      if (el !== media || el.dataset.src !== src) return;
+      if (canplayMs < 0) canplayMs = Math.round(performance.now() - loadedAt);
       diag(`hls canplay ${vstate()} +${Math.round(performance.now() - loadedAt)}ms ahead=${aheadNow()}s`);
       seek();
-      if ((play || wantPlay) && el.paused && hlsState !== STATE.PAUSED) tryPlay('canplay');
+      // Runde 87: solange das Gate wartet, entscheidet es (es prüft auch bei canplay)
+      if ((play || wantPlay) && el.paused && hlsState !== STATE.PAUSED && !stopGate) tryPlay('canplay');
     };
     // Listener eines früheren, nie abgeschlossenen Ladens (Fehler, Rückfall) entfernen, sonst feuern sie beim nächsten Laden mit alten Argumenten
     pending.get(el)?.();
@@ -943,6 +1035,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   };
 
   const route = (arg: YTLoad, play: boolean) => {
+    killStart();
     const id = typeof arg === 'string' ? arg : arg.videoId;
     const gain = typeof arg === 'string' ? 0 : clampGain(arg.gainDb);
     if (HLS.has(id)) {
@@ -1025,7 +1118,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       else if (!media.src) return;
       else {
         wantPlay = true;
-        tryPlay('playVideo');
+        // Runde 87: ein Start wartet im Gate, das Gate startet ihn (sonst umgingen Wiederholungsanstöße des Feeds den Puffer)
+        if (!stopGate) tryPlay('playVideo');
       }
     },
     pauseVideo: () => {
@@ -1033,6 +1127,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       else if (deckMode) audioDeck.pause(sink);
       else {
         wantPlay = false;
+        killStart();
         killedBy = 'pauseVideo';
         media.pause();
       }
@@ -1165,6 +1260,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       // Nur ein Element, das nicht spielt und nichts abspielen soll. Quelle freigeben (removeAttribute und load()) beendet die Anfragen sicher,
       // preload auf none hält ein schon laufendes natives HLS nicht zuverlässig an.
       if (mode !== 'hls' || deckMode || wantPlay || !media.getAttribute('src') || !media.paused) return false;
+      killStart();
       const el = media;
       pending.get(el)?.();
       pending.delete(el);
@@ -1215,12 +1311,15 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     },
     destroy: () => {
       wantPlay = false;
+      killStart();
       rateTimers.forEach(clearTimeout);
       window.clearTimeout(qualityTimer);
       offUnlock();
       offState();
       leaveDeck();
       for (const e of all) {
+        pending.get(e)?.();
+        pending.delete(e);
         e.pause();
         e.removeAttribute('src');
         e.load();

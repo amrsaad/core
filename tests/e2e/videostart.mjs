@@ -83,6 +83,8 @@ async function scenario(type, name, view) {
         return num(this) === window.__hangN ? new Promise(() => {}) : Pl.call(this);
       };
       Object.defineProperty(P, 'readyState', { configurable: true, get() { return this.__rs ?? 0; } });
+      // Runde 87: realistische buffered-Werte zur Attrappe. Mit readyState 3 oder mehr liegt der Clip ganz im Puffer, sonst nichts (das Start-Gate liest buffered).
+      Object.defineProperty(P, 'buffered', { configurable: true, get() { const on = (this.__rs ?? 0) >= 3; return { length: on ? 1 : 0, start: () => 0, end: () => (on ? 600 : 0) }; } });
     }, NEIGHBOR_READY_MS);
     const errors = [];
     page.on('pageerror', onPageError(errors));
