@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T06:15:20.507Z",
+ "at": "2026-12-15T09:29:42.031Z",
  "runs": [
   {
    "browser": "webkit",
@@ -153,7 +153,7 @@
     "bg: deck while hidden 7 s: timeupdate 69, ended 0, clip ends 2, play calls 2, stuck checks 4, refills 0/0/0",
     "bg: back bgaudio5:0"
    ],
-   "bgPoolFiveMs": 260,
+   "bgPoolFiveMs": 329,
    "bgPoolStart": {
     "fill": 10,
     "ok": 36,
@@ -238,7 +238,7 @@
      "deck: swap bgaudio7 ready=true pool=1",
      "bg: refill bgaudio4 (pool 1/0, target 2)",
      "deck: pool load bgaudio4 src=net",
-     "bg: refill ready bgaudio4 after 31 ms",
+     "bg: refill ready bgaudio4 after 30 ms",
      "deck: pool refill 2/5",
      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
      "deck: swap target bgaudio8 real=1 via=silent carrier=pool",
@@ -291,11 +291,11 @@
     "bgstock1"
    ],
    "bgNextFiveMs": [
-    29,
+    39,
     16,
-    10,
-    10,
-    10
+    24,
+    16,
+    12
    ],
    "bgNextSkipLines": [
     "go 0->1",
@@ -308,27 +308,27 @@
     {
      "sync": true,
      "src": "https://stream.test/bgstock0.mp3",
-     "stack": "kick@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-CYIaht1 < swapEntry@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js < swapNext@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js: < Eu@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:494 < @http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:10131"
+     "stack": "kick@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-BXHMRst < swapEntry@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js < swapNext@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js: < Au@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:494 < @http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:10133"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock8.mp3",
-     "stack": "kick@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-CYIaht1 < swapEntry@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js < swapNext@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js: < Eu@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:494 < @http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:10131"
+     "stack": "kick@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-BXHMRst < swapEntry@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js < swapNext@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js: < Au@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:494 < @http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:10133"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock4.mp3",
-     "stack": "kick@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-CYIaht1 < swapEntry@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js < swapNext@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js: < Eu@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:494 < @http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:10131"
+     "stack": "kick@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-BXHMRst < swapEntry@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js < swapNext@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js: < Au@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:494 < @http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:10133"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock10.mp3",
-     "stack": "kick@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-CYIaht1 < swapEntry@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js < swapNext@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js: < Eu@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:494 < @http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:10131"
+     "stack": "kick@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-BXHMRst < swapEntry@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js < swapNext@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js: < Au@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:494 < @http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:10133"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock1.mp3",
-     "stack": "kick@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-CYIaht1 < swapEntry@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js < swapNext@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js: < Eu@http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:494 < @http://127.0.0.1:4178/core/assets/main-CYIaht1S.js:13:10131"
+     "stack": "kick@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:1:68 < playAfterJump@http://127.0.0.1:4178/core/assets/main-BXHMRst < swapEntry@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js < swapNext@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js: < Au@http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:494 < @http://127.0.0.1:4178/core/assets/main-BXHMRstk.js:13:10133"
     }
    ],
    "bgNextQueuedLines": [
@@ -343,18 +343,18 @@
     "lock next: queued swap bgstock9",
     "go 5->6",
     "deck play#7 ok",
-    "deck: pool ready bgnet2 after 34 ms host=stream.test",
+    "deck: pool ready bgnet2 after 35 ms host=stream.test",
     "pool 1/5 ready",
     "deck: pool fill 3/5 (local 0, net 3)",
     "deck: pool ready bgstock3 after 31 ms host=stream.test",
     "pool 2/5 ready",
     "deck: pool fill 4/5 (local 0, net 4)",
-    "deck: pool ready bgstock5 after 30 ms host=stream.test",
+    "deck: pool ready bgstock5 after 31 ms host=stream.test",
     "pool 3/5 ready",
     "deck: pool fill 5/5 (local 0, net 5)",
-    "deck: pool ready bgnet0 after 31 ms host=stream.test",
+    "deck: pool ready bgnet0 after 30 ms host=stream.test",
     "pool 4/5 ready",
-    "deck: pool ready bgstock7 after 30 ms host=stream.test",
+    "deck: pool ready bgstock7 after 31 ms host=stream.test",
     "pool 5/5 ready"
    ],
    "bgHungLog": [
@@ -373,8 +373,8 @@
     "lock: stuck, stay"
    ],
    "bgDeadMs": {
-    "toSwitch": 9964,
-    "toPlaying": 11484
+    "toSwitch": 9968,
+    "toPlaying": 11489
    },
    "bgDeadLog": [
     "bg: inline next bgstock0 (pool empty)",
@@ -383,10 +383,10 @@
     "bg: inline next bgstock8 (pool empty)",
     "bg: dead next bgstock0:0 not seen, switched to bgstock8",
     "go 1->2",
-    "bg: inline next playing bgstock8 after 1523 ms",
-    "bg: dead next ok bgstock8 playing after 1523 ms (try 1/3)"
+    "bg: inline next playing bgstock8 after 1521 ms",
+    "bg: dead next ok bgstock8 playing after 1522 ms (try 1/3)"
    ],
-   "bgStallVisibleMs": 8251,
+   "bgStallVisibleMs": 8250,
    "bgStallVisibleLog": [
     "deck: ready first bgstock4:0 over bgstock8:0 (stall)",
     "deck: swap target bgstock4 real=1 via=silent carrier=pool",
@@ -556,7 +556,7 @@
     "bg: deck while hidden 7 s: timeupdate 69, ended 0, clip ends 2, play calls 2, stuck checks 4, refills 0/0/0",
     "bg: back bgaudio5:0"
    ],
-   "bgPoolFiveMs": 178,
+   "bgPoolFiveMs": 191,
    "bgPoolStart": {
     "fill": 10,
     "ok": 30,
@@ -694,10 +694,10 @@
     "bgstock1"
    ],
    "bgNextFiveMs": [
-    8,
+    15,
+    11,
+    10,
     9,
-    6,
-    6,
     7
    ],
    "bgNextSkipLines": [
@@ -711,27 +711,27 @@
     {
      "sync": true,
      "src": "https://stream.test/bgstock0.mp3",
-     "stack": "at P.play (<anonymous>:9:134) < at O0.kick (http://127.0.0.1:4178/core/assets/main-CYIaht1S. < at O0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at O0.swapEntry (http://127.0.0.1:4178/core/assets/main-CYIa < at O0.swapNext (http://127.0.0.1:4178/core/assets/main-CYIah < at Object.Eu [as current] (http://127.0.0.1:4178/core/assets"
+     "stack": "at P.play (<anonymous>:9:134) < at B0.kick (http://127.0.0.1:4178/core/assets/main-BXHMRstk. < at B0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at B0.swapEntry (http://127.0.0.1:4178/core/assets/main-BXHM < at B0.swapNext (http://127.0.0.1:4178/core/assets/main-BXHMR < at Object.Au [as current] (http://127.0.0.1:4178/core/assets"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock8.mp3",
-     "stack": "at P.play (<anonymous>:9:134) < at O0.kick (http://127.0.0.1:4178/core/assets/main-CYIaht1S. < at O0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at O0.swapEntry (http://127.0.0.1:4178/core/assets/main-CYIa < at O0.swapNext (http://127.0.0.1:4178/core/assets/main-CYIah < at Object.Eu [as current] (http://127.0.0.1:4178/core/assets"
+     "stack": "at P.play (<anonymous>:9:134) < at B0.kick (http://127.0.0.1:4178/core/assets/main-BXHMRstk. < at B0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at B0.swapEntry (http://127.0.0.1:4178/core/assets/main-BXHM < at B0.swapNext (http://127.0.0.1:4178/core/assets/main-BXHMR < at Object.Au [as current] (http://127.0.0.1:4178/core/assets"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock4.mp3",
-     "stack": "at P.play (<anonymous>:9:134) < at O0.kick (http://127.0.0.1:4178/core/assets/main-CYIaht1S. < at O0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at O0.swapEntry (http://127.0.0.1:4178/core/assets/main-CYIa < at O0.swapNext (http://127.0.0.1:4178/core/assets/main-CYIah < at Object.Eu [as current] (http://127.0.0.1:4178/core/assets"
+     "stack": "at P.play (<anonymous>:9:134) < at B0.kick (http://127.0.0.1:4178/core/assets/main-BXHMRstk. < at B0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at B0.swapEntry (http://127.0.0.1:4178/core/assets/main-BXHM < at B0.swapNext (http://127.0.0.1:4178/core/assets/main-BXHMR < at Object.Au [as current] (http://127.0.0.1:4178/core/assets"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock10.mp3",
-     "stack": "at P.play (<anonymous>:9:134) < at O0.kick (http://127.0.0.1:4178/core/assets/main-CYIaht1S. < at O0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at O0.swapEntry (http://127.0.0.1:4178/core/assets/main-CYIa < at O0.swapNext (http://127.0.0.1:4178/core/assets/main-CYIah < at Object.Eu [as current] (http://127.0.0.1:4178/core/assets"
+     "stack": "at P.play (<anonymous>:9:134) < at B0.kick (http://127.0.0.1:4178/core/assets/main-BXHMRstk. < at B0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at B0.swapEntry (http://127.0.0.1:4178/core/assets/main-BXHM < at B0.swapNext (http://127.0.0.1:4178/core/assets/main-BXHMR < at Object.Au [as current] (http://127.0.0.1:4178/core/assets"
     },
     {
      "sync": true,
      "src": "https://stream.test/bgstock1.mp3",
-     "stack": "at P.play (<anonymous>:9:134) < at O0.kick (http://127.0.0.1:4178/core/assets/main-CYIaht1S. < at O0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at O0.swapEntry (http://127.0.0.1:4178/core/assets/main-CYIa < at O0.swapNext (http://127.0.0.1:4178/core/assets/main-CYIah < at Object.Eu [as current] (http://127.0.0.1:4178/core/assets"
+     "stack": "at P.play (<anonymous>:9:134) < at B0.kick (http://127.0.0.1:4178/core/assets/main-BXHMRstk. < at B0.playAfterJump (http://127.0.0.1:4178/core/assets/main- < at B0.swapEntry (http://127.0.0.1:4178/core/assets/main-BXHM < at B0.swapNext (http://127.0.0.1:4178/core/assets/main-BXHMR < at Object.Au [as current] (http://127.0.0.1:4178/core/assets"
     }
    ],
    "bgNextQueuedLines": [
@@ -786,17 +786,17 @@
     "bg: inline next bgstock8 (pool empty)",
     "bg: dead next bgstock0:0 not seen, switched to bgstock8",
     "go 1->2",
-    "bg: inline next playing bgstock8 after 1520 ms",
+    "bg: inline next playing bgstock8 after 1521 ms",
     "bg: dead next ok bgstock8 playing after 1521 ms (try 1/3)"
    ],
-   "bgStallVisibleMs": 8211,
+   "bgStallVisibleMs": 8213,
    "bgStallVisibleLog": [
     "deck: ready first bgstock4:0 over bgstock8:0 (stall)",
     "deck: swap target bgstock4 real=1 via=silent carrier=pool",
     "deck: swap bgstock4 ready=true pool=4",
     "deck: stall switch bgstock8:0 no progress 8 s, switched to bgstock4:0"
    ],
-   "bgStallHiddenMs": 8019,
+   "bgStallHiddenMs": 8020,
    "bgStallHiddenLog": [
     "deck: stall switch bgstock2 no progress 8 s (hidden), ready element (pool 5)",
     "deck: swap target bgstock0 real=1 via=silent carrier=pool",
