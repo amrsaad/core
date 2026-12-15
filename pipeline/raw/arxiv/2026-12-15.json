@@ -1,0 +1,783 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-15",
+ "records": [
+  {
+   "sourceId": "arxiv:2612.20965",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20965",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Curriculum-Aligned Formal Program Specification Using a Locally Fine-Tuned Small Language Model: Benchmark Evaluation and Student Perceptions",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Curriculum-Aligned Formal Program Specification Using a Locally Fine-Tuned Small Language Model: Benchmark Evaluation and Student Perceptions",
+    "abstract": "As generative AI increasingly supports code generation, problem formulation and formal specification remain essential skills in programming education, yet general-purpose model responses may bypass these foundational stages of problem solving. This study evaluated whether local, parameter-efficient fine-tuning improves alignment with course-defined Input, Output, Preconditions, and Postconditions and examined student perceptions of the resulting learning support. An instruction-tuned Gemma 2 2B model was adapted using Low-Rank Adaptation (LoRA) and a dataset of 3,000 instruction-response instances covering summation and counting patterns (2,700 training; 300 validation). Fine-tuning was conducted on an Apple M1 Pro computer with 16 GB of unified memory, and the adapted model was deployed as a Program Specification Knowledge Base within the Canvas-integrated Ask ME assistant. For technical evaluation, the base and fine-tuned models each generated responses to the same 200 held-out tasks; expert rubric scoring distinguished semantic correctness from formal representation. Student perceptions were examined through specification-specific items selected from the original post-course survey (101 respondents), supplemented by optional satisfaction ratings for in-scope interactions. The fine-tuned model achieved 83.4% of the maximum rubric score, compared with 43.8% for the base model; formal-representation scores were 84.9% and 17.3%, respectively. Agreement across the four survey dimensions ranged from 81.2% to 92.1%, and 93.4% of submitted ratings for in-scope interactions were four or five stars. The findings indicate that a locally adapted small language model can generate more course-aligned formal specifications within a bounded task domain, alongside positive student perceptions. Whether this support improves independent learning outcomes or generalizes beyond summation and counting re.."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:56:24Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20962",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20962",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "QVăn-30B: A Unified Bidirectional Vietnamese Speech, Historical Woodblock Vision, and Chu Nôm Cultural Heritage Model",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "QVăn-30B: A Unified Bidirectional Vietnamese Speech, Historical Woodblock Vision, and Chu Nôm Cultural Heritage Model",
+    "abstract": "Preserving Vietnam's millennium-old Chu Nom (Han-Nom) documentary heritage requires simultaneous mastery of rare CJK Extension A-F ideographs, degraded vertical woodblock scans, bidirectional Chu Nom <-> Quoc ngu philology, and tonal Vietnamese speech. We introduce QVan-30B (vantbhp/QVan-30B, ~29B parameters), a single-repository multimodal open-weight model uniting a Stage-1 LoRA-merged PhoWhisper-large speech encoder, a SwiGLUAudioProjector (1280->5120), an expanded 260,096-token Qwen3.8-27B backbone (+6,144 Chu Nom ideographs; 48 Linear Gated-DeltaNet + 16 Full-Attention layers), and a 6-tone F0-aligned ProsodyHiddenProjector paired with 48 kHz VieNeu-TTS-v3-Turbo. We further contribute a 2D Kronecker Fused Triton TurboQuant kernel (FWHT + Lloyd-Max + 1-bit QJL) compressing only attention KV tensors while preserving linear/SSM states intact, alongside a controlled A/B cross-domain multi-agent evaluation pairing QVan-30B with VME-LTF-Large-1.1 across 24 held-out tasks. On held-out NVIDIA H100 NVL benchmarks, QVan-30B reduces Chu Nom token fertility by 1.177x (1.118->0.950 tok/char), achieves 88.32% character accuracy (16.83% CER) on NomNaOCR historical woodblocks, 16.56% CER on Nom -> Quoc ngu (31.0% exact line match on Quoc ngu -> Nom), 95.56% empty-system-prompt guardrail pass rate (100% sovereignty, 100% identity), 37.64 dB mean SNR with 3.49% PhoWhisper round-trip CER across 12 generated 48 kHz dialogue WAVs, and 16.31 tok/s E2E throughput (5.172x KV compression) via Fused Triton TurboQuant. We transparently document v1.0 limitations--specifically 30s Whisper padding hallucination in zero-shot Audio-In ASR and single-character over-decomposition on Vietnamese reduplicatives during <think> traces--to guide reproducible v1.1 improvements."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:51:51Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20951",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20951",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "AGenCode: Agents Synthesize Generalizable Low-Level Code Policies for Dexterous Manipulation and Humanoid Control",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "AGenCode: Agents Synthesize Generalizable Low-Level Code Policies for Dexterous Manipulation and Humanoid Control",
+    "abstract": "Learning policies for dexterous manipulation and humanoid control requires collecting representative data and tuning training procedures, both of which are challenging in high-dimensional state and action spaces. Recent advances in vision-language models (VLMs) suggest a different approach to policy learning. Can VLM-based coding agents synthesize non-neural closed-loop policies that generalize to unseen task instances? We present AGenCode, a framework for synthesizing code policies through agent-driven development. Given a task, agents generate candidate policy scripts, execute them on training instances, and revise the code based on execution feedback, with access to web search and collaboration. The resulting scripts implement closed-loop policies that map robot observations to actions. We evaluate the resulting frozen policies on held-out test instances of five tasks spanning dexterous manipulation and humanoid control: dexterous grasping, bimanual lifting, in-hand manipulation, and two humanoid control tasks (motion tracking and box carrying). The synthesized code policies achieve promising performance across all five tasks in simulation, with real-world experiments on selected tasks further demonstrating their practical effectiveness."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:38:54Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20946",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20946",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Keep Feeding: Accelerating AI Agents via Rolling-Horizon Action Speculation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Keep Feeding: Accelerating AI Agents via Rolling-Horizon Action Speculation",
+    "abstract": "Large language model (LLM)-based agents typically solve tasks through sequential decision processes, repeatedly observing context and reasoning about the next action. Speculative planning (SP) accelerates this process by drafting and executing multiple actions in parallel, but the SP and dynamic SP baselines remain round-based, starting the next iteration only after the current action batch has been verified. Although dynamic-horizon SP methods trade off short-horizon action starvation against long-horizon mismatch-induced waste, they still decide how many actions to draft per round rather than when to generate new candidates, leaving cross-round parallelism underexploited. In this paper, we introduce RH-Spec, a Rolling-Horizon action Speculation scheduler that replaces isolated speculation rounds with a temporal rolling window and spatial branch-list rescue to enhance draft-verify overlap. The rolling window lets a faster draft model advance through consecutive candidates while adapting the window size based on recent verifier feedback. Moreover, to enable quick recovery after draft-verify mismatches, RH-Spec prepares multiple alternative speculative branches at each lookahead position in the rolling window, with the branch budget controlled by a cost-aware multi-armed bandit. Our empirical evaluations demonstrate that RH-Spec achieves the lowest average normalized latency across four agent setting-model combinations, reducing latency over SP (k = 2) by 32.5%, 16.5%, 34.0%, and 19.5%, respectively. Ablations show that rolling refill reduces latency by 1.2%-7.5% for fixed-horizon SP and by 8.3%-25.4% for RH-Spec with branch-list rescue, relative to their respective round-based variants."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:37:57Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20946": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20941",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20941",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "TravelPlanner: Intelligent Multimodal Route Optimization and LLM-Driven Personalized Itinerary Generation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "TravelPlanner: Intelligent Multimodal Route Optimization and LLM-Driven Personalized Itinerary Generation",
+    "abstract": "Travel planning requires coordinating multiple heterogeneous services, often leading to fragmented user experiences. We present TravelPlanner, a cloud-based full-stack system that integrates large language models (LLMs) with real-time data services to generate personalized, end-to-end travel itineraries. The system combines (i) Gemini-based itinerary generation, (ii) a schedule-aware multimodal route optimization module using A* search, and (iii) cloud-native data services for scalable personalization via user historical data. Unlike traditional recommenders, TravelPlanner produces coherent day-by-day plans directly from natural language inputs while respecting constraints such as budget, duration, and transport availability. The comparative route analysis demonstrates fastest, cheapest, and balanced routes with respect to travel time and overall cost."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:33:22Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20932",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20932",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap",
+    "abstract": "Reinforcement learning with verifiable rewards (RLVR) improves reasoning models by optimizing an automatic verifier, but the policy may learn wrong answers the verifier accepts while the reward keeps rising. While existing approaches primarily focus on verifier type or policy drift, how to know when to trust the reward without labeling every answer remains an important challenge. Our analysis reveals that hacking is decided not by the verifier alone but by how often it accepts a wrong answer relative to how often the policy solves the problem. Based on this finding, we propose a static screen that compares the two rates before training, and the accept-weighted error (AWE), which monitors training with a probe trained once on sparse labels. Experiments demonstrate that the same code unit tests resist hacking on problems the policy can solve and are hacked on the rest, as the screen largely predicts for held-out policies. AWE detects hacking where the policy-side detectors we test stay weak, late, or non-discriminative, and can fire before hacking reaches its midpoint on LLM judges."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:20:34Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20932": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20925",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20925",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "GeoReact: Learning and Evaluating Geometry-Conditioned Physical Video Continuation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "GeoReact: Learning and Evaluating Geometry-Conditioned Physical Video Continuation",
+    "abstract": "Physical video continuation requires predicting how observed motion evolves under the constraints imposed by scene geometry. Recent studies have examined how geometric variations affect generated events and trajectories, but mainly in image-to-video (I2V) settings conditioned on a single initial frame, which depicts scene geometry without providing a temporal record of incoming object motion. Consequently, how models continue observed motion under different geometric conditions remains underexplored. We present GeoReact, a framework for learning and evaluating geometry-conditioned physical video continuation. We construct GeoReact-Train, a simulation dataset of approximately 6.3K videos organized into 1.5K groups of controlled geometric variations. We further establish GeoReact-Bench, comprising 123 videos and 95 registered pairs across 28 groups and 11 rigid-body interaction mechanisms, to evaluate trajectory accuracy, motion responses to geometric changes, motion preservation, and paired physical compatibility. To improve geometry awareness in future prediction, we introduce Geometry-Read, a training-time spatial attention objective that guides future-object queries toward geometry-changed context regions. Experiments across four video backbones show that GeoReact lowers trajectory error, reduces paired response error by 16.7%-54.2%, and increases the paired physical compatibility pass rate by 2.1-26.3 percentage points relative to their respective baselines. Evaluating Cosmos-Nano with GeoReact on CRONOS and Physics-IQ Verified further demonstrates gains beyond our benchmark."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:12:54Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20925": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20920",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20920",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CliGen: Layer-Contrastive Intervention for Grammar-Constrained Generation of Large Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CliGen: Layer-Contrastive Intervention for Grammar-Constrained Generation of Large Language Models",
+    "abstract": "Grammar-constrained decoding is widely used to generate structured outputs that must satisfy explicit formal constraints. However, grammatical validity alone does not resolve semantic competition among multiple legal structural branches. Standard grammar-constrained decoders primarily enforce validity by eliminating invalid tokens, but do not revise the model's preferences among the remaining legal alternatives. Consequently, a model may select a task-inconsistent yet grammatically legal branch, producing an output that satisfies the grammar but fails the task. To address this limitation, we propose \\emph{\\textbf{CliGen}}, short for \\emph{\\textbf{Layer-Contrastive Intervention for Grammar-Constrained Generation}}, a training-free decoding method for improving branch selection in grammar-constrained generation. CliGen aggregates layer-wise legal-token predictions into a grammar-induced action space, dynamically selects the intermediate layer that maximally disagrees with the final-layer action distribution, and selectively reweights legal actions when this disagreement exceeds a threshold. The adjusted action distribution is then projected back to the legal-token space through a minimum-KL projection that preserves within-action token proportions. CliGen requires no parameter updates, additional Transformer forward passes, backtracking, or regeneration. Experiments on Text-to-SQL, privacy-preserving generation, and natural language-to-visualization across seven models from three model families show that CliGen improves task-specific performance with low inference overhead. On Text-to-SQL, compared with validator-guided backtracking, CliGen improves execution accuracy by up to 33.7 percentage points while reducing inference latency by up to 71.9\\%."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T16:09:13Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20907",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20907",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SORCERER: A Systematic Methodology For Deriving Contextual Legal Requirements",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SORCERER: A Systematic Methodology For Deriving Contextual Legal Requirements",
+    "abstract": "As AI agents increasingly support users in everyday tasks with legal implications, such as tax filing and estate planning, there is a growing need to capture legal requirements that apply to users' specific circumstances. Existing work on legal requirements engineering has focused primarily on statutory law, such as the GDPR. Case law remains comparatively underexplored, in part because judicial decisions are difficult to operationalize as requirements. Yet case law is where general legal principles are applied to specific factual contexts, and it can therefore inform which requirements apply to a particular user and situation. To address this gap, we propose SORCERER, a systematic methodology for deriving contextual legal requirements from case law in common-law jurisdictions. SORCERER combines precedent-aware case selection, expert annotation grounded in case-briefing practice, and LLM-assisted extraction of legal issues, rules, and the material facts to which courts applied them. It produces expert-validated reference data and a larger, automatically extracted knowledge base. We instantiated SORCERER for Ontario estate-planning case law. In this instantiation, expert validation of extractions from 22 decisions yielded ground truth of 295 rules and 452 facts, and the refined extraction process built a knowledge base from 220 decisions. Used as the knowledge layer of a retrieval-augmented legal assistant, the extracted requirements led an LLM-as-a-judge to prefer the assistant's answers for legal accuracy over those of the same model without retrieval in 73.5% and 91.1% of decisive comparisons for questions about indexed decisions, and in 68.2% and 70.5% for questions about held-out decisions (Gemma 4 E4B and Claude Sonnet 4.6, respectively)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T15:56:05Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20880",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20880",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Beyond Task Success: Benchmarking and Improving Manipulation Safety in Cluttered Scenes",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Beyond Task Success: Benchmarking and Improving Manipulation Safety in Cluttered Scenes",
+    "abstract": "Existing robotic manipulation benchmarks primarily focus on simple, single-target tasks in sparse scenes, offering limited coverage of real-world occlusion, restricted clearance, and collision risks. Moreover, existing evaluations often emphasize task success, failing to adequately capture execution safety: a robot may complete its task despite knocking over surrounding objects, yet such high-risk behavior is undesirable in practice. To address this gap, we build a cluttered manipulation evaluation suite, named RoboClutter, on LIBERO comprising 24 tasks and 432 layouts with obstacles that introduce collision risks and visual occlusion. Its evaluation protocol combines task success, hazard disturbance, and low-disturbance success with phase-local outcomes and exposure-normalized contact frequency. Benchmark evaluations show that dense object arrangements and occlusion during execution substantially reduce both task success and execution safety. To tackle these challenges, we propose OCC-WAM, which jointly predicts future complete occupancy, video, and actions conditioned on a history of observable surface geometry and video available up to the current timestep. In closed-loop evaluation, OCC-WAM improves task success and low-disturbance success by 5.21 and 6.90 percentage points over fine-tuned DreamZero, while reducing hazard disturbance across all six clutter conditions (4.91 percentage points overall and up to 9.72 points in dense clutter with additional obstacles). Within-backbone diagnostics show reduced contact frequency and stage disturbance during task interaction and disengagement/re-approach. Project page: https://github.com/Linzeyin/RoboClutter."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T15:36:57Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20880": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20878",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20878",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks",
+    "abstract": "On-policy distillation (OPD) mitigates exposure bias by training on student-generated rollouts while providing dense token-level teacher supervision. However, because the teacher signal is conditioned on student prefixes, it remains local and provides limited guidance on how intermediate decisions affect the final answer. Existing privileged OPD methods introduce additional information during training but typically conflate heterogeneous signals and optimize them at the same granularity. We propose DIGE, a granularity-decoupled on-policy post-training framework for reasoning tasks, consisting of two stages. In Stage I, DIGE uses the ground-truth answer as privileged information and decomposes the privileged distillation signal into an imitation signal and an information signal. The former captures the distributional discrepancy between the student and teacher, whereas the latter measures how each token changes the teacher's belief in the ground-truth answer. DIGE optimizes the imitation signal at the token level and the information signal at the reasoning-step level. It further uses discounted future-information returns to assign credit from later reasoning steps to earlier ones. Stage II removes the teacher and continues self-improvement through reinforcement learning with verifiable rewards (RLVR). Across nine benchmarks, DIGE achieves the highest average performance among all evaluated post-training baselines for both model sizes, improving the initial 4B and 8B models by 24.33 and 21.77 percentage points, respectively. The resulting non-thinking models attain comparable performance to their thinking-mode counterparts."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T15:35:41Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20878": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20864",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20864",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
+    "abstract": "Egocentric human videos offer a scalable source of demonstrations for dexterous robot learning. Turning these videos into 3D interaction data, however, requires recovering hands, objects, and how they move relative to each other. Although multi-stage recovery pipelines are increasingly used, existing benchmarks mainly test individual components or assume that object annotations are provided. It remains unclear whether complete pipelines work reliably across diverse videos. We introduce EgoHOIR, a system-level benchmark for complete hand-object interaction recovery from egocentric RGB video. Given only video and an object name, EgoHOIR evaluates hand pose, object geometry and motion, their spatial relationships, and the availability of valid outputs across multiple datasets. We evaluate five hand estimators, two complete pipelines, and exploratory agentic methods. The results reveal substantial limitations: even the higher-coverage end-to-end pipeline passes geometric validity checks on only 53% of clips, while large interaction errors in accepted reconstructions make it difficult to reliably recover fine-grained hand-object interactions and contact relationships. Current recovery pipelines are also too slow to support large-scale video processing. EgoHOIR establishes a unified foundation for evaluating and advancing complete HOI recovery. Our findings further motivate more reliable and efficient recovery pipelines and HOI-specific foundation models that jointly capture hands, objects, and their interactions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T15:19:52Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20864": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20859",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20859",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CogSpace: Unleashing Spatial Intelligence in MLLMs via Decoupled Cognitive Agent",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CogSpace: Unleashing Spatial Intelligence in MLLMs via Decoupled Cognitive Agent",
+    "abstract": "Building upon Multimodal Large Language Models (MLLMs), visual agents have attracted much attention in the 3D spatial intelligence research community. However, existing works typically expose low-level computer vision APIs and complex geometric calculations directly to MLLMs, resulting in severe coupling among perception, reasoning, and computation, and thus limiting generalization performance. To address this challenge, we propose an agent framework CogSpace that adopts a deep decoupling scheme and fundamentally aligns with processes of human spatial cognition. In particular, we first introduce Spatial Mirror, an external, interactively constructed metric-level 3D representation module that explicitly simulates human mental modeling to provide a globally consistent physical foundation. Furthermore, we design a suite of spatial cognitive primitives that abstract away low-level geometric operations and form the required spatial abilities for subsequent reasoning. This empowers the agent to formulate logical planning as programmatic pseudocode in a manner more closely aligned with human cognitive logic, while deterministic computation is delegated to an execution engine. Experiments across seven benchmarks demonstrate that CogSpace, equipped with a novel motion-aware spatially uniform keyframe sampling strategy for optimal multi-view observation, achieves SOTA or highly competitive results, with gains on several evaluated spatial reasoning tasks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T15:13:36Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20859": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20844",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20844",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+    "abstract": "Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present \\textbf{Delta-Softmax Attention}, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking $0.0\\text{ B/tok}$ $3{:}1$ hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves $8\\times$ super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with $0.38\\%$ added parameters, outperforming full memory on LongBench v2 ($54.87\\%$ vs.\\ $53.28\\%$ in $2048\\text{ MB}$) and compressing $262\\text{K}$-token state by $12.0\\times$ to $689\\text{ MB}$ at $0.0\\text{ B/tok}$."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T15:00:41Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20844": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20841",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20841",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Can Token Backbones Read Fixed Affective Features?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Can Token Backbones Read Fixed Affective Features?",
+    "abstract": "Many affective-computing benchmarks provide fixed text, acoustic, and visual feature vectors produced upstream, then compare downstream readers of those released coordinates. This changes the question in experiments with large multimodal models (LMMs): without the native perception stack, is a pretrained token backbone doing multimodal understanding, or is it reading a non-native dense evidence code? We formulate this regime as an external dense evidence interface problem and use coordinate-native feature-space readers to mark supervised reading without token translation. On IEMOCAP and CMU-MOSEI, we use direct feature-to-token projection as a baseline and test how performance varies with token-statistic compatibility, evidence-slot bandwidth, missing-evidence semantics, reader routing, and dataset evidence structure. We instantiate this view with TEAL (Tokenized Evidence Alignment), a family of typed evidence-token interfaces with native-statistic calibration, learned missing tokens, slot expansion, semantic heads, and optional low-rank adaptation (LoRA) of the reader. Boundary controls show that no-backbone and random-init readers can match or exceed pretrained-frozen readers, so pretraining alone is not a stable source of performance in this short fixed-feature protocol. IEMOCAP shows an interface-sensitive gap reduction: widened evidence slots and reader adaptation reduce the token-translation gap. CMU-MOSEI gives the boundary case: gains are weaker and less monotonic, consistent with released features that are more text concentrated. These results position fixed-feature affective recognition as a diagnostic testbed for reading non-native dense evidence with token backbones."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T14:56:58Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20841": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20818",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20818",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Evaluation Framework of Mathematical Reasoning in Vision and Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Evaluation Framework of Mathematical Reasoning in Vision and Language Models",
+    "abstract": "Mathematical reasoning has multiple dimensions that cover the spectrum of the subject itself, including canonically arriving at the correct final answer. This work advocates for a multi-task evaluation framework that assesses mathematical reasoning beyond answer accuracy. A system that truly understands mathematics should respond consistently to equivalent formulations of the same problem, reliably verify proposed solutions, and recognize when a problem has no solution or multiple solutions. Accordingly, a multi-faceted evaluation framework comprising four complementary tasks is proposed: (i) Answer Accuracy, the standard protocol; (ii) Identical-Question consistency, measuring whether a model returns the same answer for mathematically identical questions; (iii) Answer Verification, assessing a model's ability to judge the correctness of a given question - answer pair; and (iv) Non-unique solution detection, testing whether a model can identify problems that have no solution or infinitely many solutions. The evaluation covers models from four model families (LLaVA-OneVision, InternLM-XComposer, Qwen, and VL-Rethinker) across five datasets. To support this evaluation, PARALLELMATH, a geometry dataset consisting of 782 samples involving polygons and parallel lines, and NoUni, a 600-sample dataset of problems with no unique solution, is introduced. The results show that 70B vision-language models outperform 7B models across three datasets, while qwen2.5-vl-7B performs best on PARALLELMATH. These findings highlight the need for broader, multi-dimensional assessment of mathematical reasoning in (M)LLMs for greater reliability and usability."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T14:37:53Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20818": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20811",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20811",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Learning Where to Learn: Scenario Evolution for Multi-Agent Pathfinding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Learning Where to Learn: Scenario Evolution for Multi-Agent Pathfinding",
+    "abstract": "Multi-Agent Pathfinding (MAPF) is a fundamental coordination problem in which multiple agents must navigate to individual goals without collisions. Learning-based solvers shift much of the computation from online planning to offline training by learning decentralized policies from expert trajectories, and large-scale imitation learning has produced increasingly capable MAPF models. However, predefined scenario families can leave some coordination problems underrepresented in the training data. When those problems arise on unfamiliar maps, the learned policy may struggle to guide all agents to their goals. To expose agents to a wider range of coordination problems during training, we introduce Evo-MAPF, an LLM-guided evolutionary framework that synthesizes executable code for procedural MAPF scenario generators. The performance gap between the policy and the expert guides fine-tuning allocation, and validation sum-of-costs reduction scores adapted generators and governs policy updates. We fine-tune a state-of-the-art learnable MAPF policy on expert demonstrations from the evolved generators while keeping its architecture fixed. The fine-tuned policy matches or exceeds the original policy's success rate in every held-out test setting, with gains of up to 59.4 percentage points. On solved scenarios, it also reduces relative sum of costs by up to 52%"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T14:29:13Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20811": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20803",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20803",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "One Model, Two Failure Modes: Near-Orthogonal Hallucination Directions in Large Vision-Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "One Model, Two Failure Modes: Near-Orthogonal Hallucination Directions in Large Vision-Language Models",
+    "abstract": "Large vision-language models (LVLMs) hallucinate objects in two regimes: open generation (free-form captioning) and factual probes (binary existence judgment). Mitigations validated in one regime routinely fail to transfer to the other; the reason is unknown. Here we give a geometric answer. Across three architectures, the hallucination subspace of open generation and the evidence subspace of factual probes sit at mean principal angles of 79 to 86.5 degrees at every probed layer, within a few degrees of a random baseline yet far above within-task split-half angles. The separation is causal: factual directions leave open-generation CHAIRs essentially unchanged while the aligned direction reaches 12.5% from 22.5%, and the open-generation direction changes at most one of 9,000 POPE decisions. As a corollary, ORBIT combines task-aligned soft-gated steering (ORBIT-SG) with conservative claim verification (ORBIT-CV), training-free on one frozen model. On LLaVA-1.5 it reduces CHAIRs from 59.6% to 11.8% under the 512-token protocol, an 80% relative reduction with captions longer than base. Evaluation paradigm, more than model family or method design, is the first-order variable in object-hallucination mitigation."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T14:22:00Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20803": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20788",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20788",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy Search to Execution",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy Search to Execution",
+    "abstract": "Cloud-based foundation models have become a powerful reasoning backbone for robot-use agents (RUA), but repeated API calls incur substantial costs and latency. Model collaboration offers a promising alternative by delegating routine decisions to a smaller model while invoking cloud big models when needed. Existing collaboration methods follow two main strategies. (1) Generate-then-verify methods use edge models to generate candidate responses for cloud verification, incurring additional computation from sampling multiple candidates. (2) Route-then-generate methods use a dedicated router to select between edge and cloud models before generation, adding latency to each decision. These overheads introduce additional computational and latency costs under the resource constraints of edge deployment for robot-use agents. To address these issues, we present APXInf-RACE with three contributions: (1) Importance-Guided Routing Search. We organize planning, periodic invocation, and tool-error recovery into an importance-pruned configuration tree. (2) Model-Sharing Concurrent Search System. Concurrent search workers share a resident VLA instance through a request queue, overlapping inference with API and tool waits. (3) Runtime-Assisted Tool Interface Compaction. We remove redundant tool arguments and response fields through runtime binding and filtering. We evaluate RACE on Libero-Pro, RoboCasa365, and RoboTwin. Relative to cloud-only reasoning, it reduces GPT-6 Astra calls per successful episode by 4.9x, 9.7x, and 14.0$\\times$, respectively, while reducing cloud API cost per successful episode by 53.8%, 62.5\\%, and 89.3\\%. Real-world experiments on a Franka robot with Jetson Thor further demonstrate 18.3% and 49.1% lower end-to-end latency with 6x and 7x fewer cloud calls on two tasks. The source codes are available at https://github.com/RLinf/APXinf-robo"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T14:03:39Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20777",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20777",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems",
+    "abstract": "Users do not experience a streaming vision-language assistant as a collection of isolated responses. They experience a continuous interaction trajectory in which the assistant watches a changing scene, decides when to speak or stay silent, reacts with some delay, and remembers information over time. The quality of this interaction therefore depends not only on what the assistant says, but also on how its behavior is aligned with the evolving visual context. To better evaluate these interaction demands, we introduce SVI-Bench, a trajectory-centric benchmark for streaming vision-language interaction. SVI-Bench evaluates five user-observable aspects: proactive triggering, silence correctness, latency, response correctness, and delegation with long-horizon memory. It contains 75 expert-authored items across nine realistic interaction categories, with 272 anchored dimension-level criteria. Central to SVI-Bench is InteractFlow, a trace-based evaluation framework that synchronizes model outputs with the visual states visible when they occur. This turns temporal interaction from abstract metadata into directly inspectable multimodal evidence and allows responses to be judged in the visual context in which they actually occurred. It also preserves each system's streaming behavior and supports traceable rescoring. Across five deployed configurations, JoyAI-VL-Interaction achieves the highest Overall score. The results also show that current systems are much better at staying silent than at speaking when needed. SVI-Bench therefore shifts streaming evaluation from scoring individual responses to evaluating the complete interaction experienced by the user. All videos, item-specific scoring criteria, recordings, and InteractFlow will be released."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:54:34Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20777": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20774",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20774",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Swiss-Bench PII (SBP-004): HelveticPII, a Multi-Layer Benchmark for Offline Multilingual Swiss Document Redaction Beyond Flat-Text NER",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Swiss-Bench PII (SBP-004): HelveticPII, a Multi-Layer Benchmark for Offline Multilingual Swiss Document Redaction Beyond Flat-Text NER",
+    "abstract": "Flat-text PII benchmarks miss three failure classes in Swiss document redaction: checksum identifiers next to legal citations that must stay readable, non-text leaks (QR-bills, scans, embedded images), and spreadsheets. HelveticPII is a versioned benchmark that tests all three, with synthetic, external, and forensic suites and 318 human-verified real Swiss files. I compare six open-source detector configurations and nine local LLMs, including the Swiss Apertus models, with CH-RefStack, a closed-source reference pipeline. In a held-out evaluation, CH-RefStack was frozen and run once on new public documents in five languages, annotated by a frontier language model and verified by the author. On the 80 documents of the main analysis, it masks 99.1% of core PII characters (names, contacts, birth dates, case IDs) and misses 5 of 924 core entities entirely, against 65.1-85.6% and 175-411 for the open detectors; its all-PII F1 is 85.2% against 48.3-64.1%. On the three failure classes: it leaves 0 of 101 AHV numbers exposed in private files and keeps 86.1% of legal-citation characters readable; it passes 98 of 100 preregistered export tests, 68 of which fail without its QR and embedded-media guards; and local LLMs reading spreadsheets as flat text leak 56-88% of entities. On private prose, local LLMs of up to 169 GiB trail the 0.78 GiB pipeline by 14-56 points of recall. On 124 public documents, the two Apertus 8B models (community 8-bit conversions) leak 53.4% and 75.0% of entities against 18.3% for CH-RefStack; the newer one erases only 2.8% of legal citations. The cost is precision: mmBERT-base masks less non-PII text (0.8% vs. 2.6%). In a timed pilot with one reviewer on ten complete municipal documents, correcting the pipeline's marks took 61% less time than marking by hand. Code, scorers, and frozen results are released; version 1.0 is a first release that will grow."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:50:58Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20759",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20759",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Plan commitment: Replanning versus plan repair",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Plan commitment: Replanning versus plan repair",
+    "abstract": "While executing its plan in a dynamic environment where multiple agents are operating, an autonomous agent may suffer a failure due to discrepancies between the expected and actual context and thus must replace its obsolete plan. In its endeavour to fix the failure and reach its original goals, the agent may unknowingly disrupt other agents executing their plans in the same environment. We present a property for plan repair called plan commitment to ensure a responsible repair policy among agents that aims to minimise the negative impact on others. We present arguments to support the claim that plan commitment is a valuable property when an agent may have made bookings and commitments to others. We then propose C-TFLAP, an implementation of a plan repair heuristic that allows adapting a failed plan to the new context while committing as much as possible to the original plan. We demonstrate empirically that: (1) our plan repair achieves more committed plans than plan-stability repair when an agent has made bookings and commitments to others, and (2) compared to typical replanning and plan-stability repair, it can reduce the revisions among agents when failures are avoidable and can decrease the time-loss otherwise. In addition, to demonstrate extensibility, we integrate context-aware knowledge extension with committed repairing to increase the agent's chances of repairing."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:29:40Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20759": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20757",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20757",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Beyond Uniform Rewards: Shaping Margins at Decision Boundaries for Group Relative Policy Optimization",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Beyond Uniform Rewards: Shaping Margins at Decision Boundaries for Group Relative Policy Optimization",
+    "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has emerged as an effective paradigm for eliciting reasoning capabilities in large language models (LLMs), yet its application to classification tasks with limited label spaces remains challenging. Existing RLVR methods either rely on binary correctness rewards, which provide insufficient discrimination among trajectories, or leverage likelihood-based rewards that optimize absolute confidence while ignoring the competition among candidate labels. To address this issue, we propose MARPO, a Margin-Aware Relative Policy Optimization framework that aligns reward optimization with the inherent decision process of classification tasks by explicitly modeling the relative advantage between the gold label and its top incorrect label. Specifically, MARPO introduces a margin-aware reward based on length-normalized token-level likelihood differences and further employs a margin-aware curriculum learning strategy that dynamically prioritizes challenging samples near the decision boundary for optimization. Extensive experiments across diverse classification benchmarks demonstrate that MARPO consistently outperforms existing RLVR approaches, achieving substantial improvements over standard GRPO and strong baselines, and validating the effectiveness of decision-aligned reward design for improving LLM reasoning on classification tasks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:25:06Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20757": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20754",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20754",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SSGraph: Learning Visually Grounded Scene Graphs for Surgical Understanding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SSGraph: Learning Visually Grounded Scene Graphs for Surgical Understanding",
+    "abstract": "Surgical scene understanding requires identifying interactions and spatial relations among instruments and anatomical structures. Scene graphs encode these relationships, but instrument-anatomy combinations alone do not determine current actions, making visual grounding essential for relation prediction. We introduce SSGraph, an instrument-centered scene graph representation that organizes localized entities around surgical instruments and explicitly encodes their action and spatial relations. Building on this representation, we develop SSGraph-R1, an 8B vision-language model for visually grounded surgical scene graph generation.In Stage I, Visually Grounded Supervised Fine-Tuning augments graph supervision with local feature recovery and an image-attention constraint to encourage relation predictions grounded in current visual evidence. Stage II, Graph-Centered Reinforcement Learning, uses GRPO with a graph-quality reward to address the mismatch between token-level supervision and graph-level evaluation, while a quality-gated visual-attention reward maintains visual guidance. We curate SSGraph-Scenes, a laparoscopic cholecystectomy image-graph dataset for graph generation, and introduce SSGraph-Bench, a multitask visual question-answering benchmark for downstream understanding. With generated graphs as context, our approach achieves 70.20% average accuracy across the seven task families in SSGraph-Bench, exceeding its backbone and GPT-6 Astra by 17.93 and 11.35 percentage points, respectively."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:23:37Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20754": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20738",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20738",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Extracting Token-Level Rules from Frozen Transformers with BP-SOM",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Extracting Token-Level Rules from Frozen Transformers with BP-SOM",
+    "abstract": "We revisit BP-SOM, a learning algorithm from the 1990s that trains a hidden layer together with a self-organising map (SOM) of its activations, as a tool for reading a frozen Transformer. A small probe, shared by all layers, assigns every token an evidence vector; a sentence is classified by the sum of its tokens' evidence, so the probe learns from sentence labels which tokens matter. The SOM turns the probe's hidden layer into $20 \\times 20$ discrete cells. Cells whose tokens come almost only from sentences of one class become class cells. On sentiment (SST-2), question classification (TREC) and subject-verb agreement in GPT-2, class cells are 90-98% precise, and removing their tokens from the input changes the decision two to five times as often as removing random tokens. In GPT-2, swapping the grammatical number of the tokens in class cells flips the model's own next-token choice in 96% of prompts, against 27% for random tokens. Two case studies show that the cell of a token is determined by its context in a way that can be tested by deletion: a quantity word after how moves it from a description cell to a numeric cell, and a negator before a polar word removes it from its polarity cell without moving it to the opposite one. We also report what does not work. Class cells select the same tokens as the probe's own strongest evidence, the BP-SOM training signal helps over a silent SOM on only part of the measures, and on natural language inference no class cell forms at all."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:11:34Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20738": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20734",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20734",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Trust-Region Residual Alignment: Dynamic Meta-Alignment for Embodied Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Trust-Region Residual Alignment: Dynamic Meta-Alignment for Embodied Agents",
+    "abstract": "Many ways of aligning an embodied agent with human input, including behavior cloning, inverse reinforcement learning, preference fine-tuning, and fixed-blend shared autonomy, reduce the question of how much to trust a person to a single global weight. A human teacher is not uniformly reliable. Guidance can be clear in one state and ambiguous or unsafe to extrapolate in another, and across several users genuine preferences conflict. We present Trust-Region Residual Alignment (TRRA), a meta-alignment architecture that picks an alignment strategy per state. A conformal calibration over human input certifies a reliable region, where the agent imitates under a trust-region constraint, and a frontier, where it falls back to an independent safety layer and to human oversight. We are careful about what the certificate means. It gives distribution-free marginal coverage for an input-consistency score and not a guarantee of intent, action safety, or per-state reliability. A spectral consensus step with an explicit sign test separates preferences shared across users from individual ones and feeds both into the objective. We give the conditions under which training reaches an approximate stationary point, state the assumptions the safety layer needs, and treat the manipulation boundary as a design principle backed by an audit. Across five simulated benchmarks with a shared safety layer, two multi-operator corpora, and a counterbalanced study with 22 analyzed participants, TRRA raises task success by 5.1% over the strongest safety-matched baseline and lifts worst-user satisfaction from 0.49 to 0.74 at no cost to the mean."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:10:47Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20734": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20729",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20729",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Confidence-Guided Candidate Elimination and Cross-Stage Dense Routing for Convolutional Differentiable Logic Networks",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Confidence-Guided Candidate Elimination and Cross-Stage Dense Routing for Convolutional Differentiable Logic Networks",
+    "abstract": "Differentiable logic gate networks (DLGNs) directly learn Boolean circuits, making them attractive for resource-constrained edge inference. However, the residual initialization used to train deep convolutional DLGNs can strongly dominate the resulting architecture. We observe that 82.67% of the discretized gates remain the initialized identity operation after training, revealing insufficient architectural adaptation. To address this issue, we propose CLEAR (Confidence-guided Logic candidate Elimination And Retraining), together with CSDLR (Cross-Stage Dense Logic Routing). CLEAR improves the exploration and competition of Boolean candidates, while CSDLR enhances information and gradient propagation across logic stages. These two stages respectively improve gradient propagation and gate exploration, and can be jointly incorporated into convolutional DLGNs. Experimental analysis shows that the proposed framework reduces the proportion of identity gates to 28.49%, resulting in a less initialization-dominated gate distribution. On CIFAR-10, the small and large models achieve 78.13% accuracy with 3.14M gates and 87.61% accuracy with 60.34M gates, respectively. At a comparable gate budget, the large model surpasses LogicTreeNet-G by 1.32%. On CIFAR-100, the proposed framework improves accuracy from 39.53% to 50.05% at the same 11.84M deployed-gate count. These results demonstrate that CLEAR and CSDLR effectively alleviate initialization dominance and improve the accuracy-gate-count trade-off while retaining efficient, deterministic Boolean-circuit inference."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:06:17Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20728",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20728",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Keep Defeating Defaults? An Update to a Worrying Analysis of Reproducibility and Progress in Recommender Systems",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Keep Defeating Defaults? An Update to a Worrying Analysis of Reproducibility and Progress in Recommender Systems",
+    "abstract": "In 2019, an alarming reproducibility study of then-recent recommendation models identified major shortcomings in common research practices. Beyond limited reproducibility, the authors found that progress in the field was largely hampered by experimental designs in which newly proposed models were compared against weak or insufficiently tuned baselines. Half a decade later, we revisit these concerns to assess whether the community has adopted more rigorous methodological standards and whether claims of outperforming the state-of-the-art can be validated more reliably today. To this end, we attempted to reproduce the results of seven papers published at a premier venue for recommender systems research. We also refine the methodology of previous reproducibility studies through a three-way comparison of published measurements, results obtained from the original source code, and repeated executions of validated ported implementations. Combined with a reproducibility criterion based on relative error across repeated runs and statistical significance testing, this approach enables a more detailed investigation of the potential causes of non-reproducibility and the empirical evidence supporting claimed improvements. Our findings are sobering. Reproducibility remains an unresolved challenge, with many results proving difficult to reproduce. More concerningly, the reported effectiveness gains largely disappear when the proposed methods are compared with properly tuned baseline methods from the literature: of the seven analyzed methods, only one approach reliably outperformed baselines in most, though not all, evaluated settings. These findings suggest that methodological weaknesses continue to persist in the field and highlight the need for greater rigor throughout the scientific process, including experimental design, research reporting, and peer review."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:06:14Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  },
+  {
+   "sourceId": "arxiv:2612.20727",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20727",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Domain-Specific Robustness Evaluation of Vision-Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Domain-Specific Robustness Evaluation of Vision-Language Models",
+    "abstract": "Robustness evaluation of computer vision and vision-language models (VLMs) remains a critical challenge, particularly when models are deployed in domain-specific settings that differ significantly from their training distributions. While existing benchmarks target generic corruptions or adversarial attacks, they offer limited insight into how models perform under realistic visual conditions, such as lighting variability in handheld photography or anatomical variation in medical imaging. In this work, we introduce DeepBench, a framework for evaluating domain-specific robustness without requiring labeled data. Given a high-level description of the deployment environment, a large language model (LLM) selects a context-relevant corruption set that simulates expected visual variability. The framework supports both standard accuracy-based metrics and an unsupervised measure of prediction consistency, the label-flip probability (LFP), enabling robustness analysis even in data-scarce applications. We systematically benchmark five popular VLMs (CLIP, SigLIP, ALIGN, LLaVA, and Gemma 3) across six real-world domains. Our results show that robustness and performance vary significantly by use case: no single model dominates across all domains, and we report every comparison with bootstrap confidence intervals and per-domain significance tests. To check that the synthetic corruptions reflect real degradation, we further show that ranking models by their synthetic robustness agrees with ranking them by their accuracy drop under a genuine day-to-night distribution shift. Furthermore, we validate LFP as a practical proxy for accuracy under corruption: it separates robust from non-robust models across domains, although we identify and characterise a failure mode in which over-confident, poorly calibrated errors go undetected."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T13:06:09Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.20727": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.20711",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.20711",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "P$^3$GPT: A Dynamic Penetration Path Planning Framework for Cybersecurity Assessment Driven by LLMs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "P$^3$GPT: A Dynamic Penetration Path Planning Framework for Cybersecurity Assessment Driven by LLMs",
+    "abstract": "With the growing scale and complexity of modern network systems, ensuring cybersecurity has become an increasingly formidable challenge. Penetration testing path planning is a core component of penetration testing, which is the most widely adopted approach for proactively identifying threats and assessing system security. However, traditional methods suffer from limited adaptability, poor interpretability, and weak generalization, restricting their practical applicability. We propose P$^3$GPT, which autonomously plans penetration testing paths by leveraging LLMs' reasoning and global perception capabilities. P$^3$GPT integrates a structured workflow, a tailored vulnerability exploitation agent, and a dynamic feedback mechanism to emulate human decision-making, and further performs cybersecurity assessment based on actual exploitation histories. Experiments across multiple real-world scenarios show that P$^3$GPT achieves assessment results close to those of human experts while requiring only 4.436% of the time and 0.283% of the monetary cost. Overall, P$^3$GPT provides an efficient, scalable, and practical solution for penetration testing path planning and security assessment in modern network systems."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-13T12:38:00Z"
+   },
+   "fetchedAt": "2026-12-15T04:07:27.850Z"
+  }
+ ]
+}

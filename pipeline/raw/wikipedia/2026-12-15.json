@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-15",
+ "records": [
+  {
+   "sourceId": "wiki:de:Wendisch-Deutsche Doppelkirche",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Wendisch-Deutsche_Doppelkirche",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/15",
+    "status": 200
+   },
+   "title": "Wendisch-Deutsche Doppelkirche",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Wendisch-Deutsche Doppelkirche ist eine Doppelkirche in Vetschau/Spreewald. Die evangelische Kirche verfügt über einen Kirchturm, der nur zur Wendischen Kirche gehört und über eine gemeinsame Sakristei. Die beiden Kirchenschiffe liegen nebeneinander. Das gesamte Kirchengebäude steht unter Denkmalschutz."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-15T04:08:17.852Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Wendisch-Deutsche_Doppelkirche": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Bell Hooks",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Bell_Hooks",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/15",
+    "status": 200
+   },
+   "title": "Bell Hooks",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "bell hooks war eine US-amerikanische Hochschullehrerin, Literaturwissenschaftlerin und Autorin. Sie war eine Verfechterin intersektionaler, feministischer, antirassistischer und kapitalismuskritischer Ansätze. Ihr Pseudonym war der Name ihrer indigenen Urgroßmutter, den sie bewusst und konsequent in Kleinschreibung gebrauchte."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-15T04:08:17.852Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Bell_Hooks": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Schiefer Turm von Pisa",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Schiefer_Turm_von_Pisa",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/15",
+    "status": 200
+   },
+   "title": "Schiefer Turm von Pisa",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Schiefe Turm von Pisa ist das wohl bekannteste geneigte Gebäude der Welt und Wahrzeichen der Stadt Pisa in Italien."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-15T04:08:17.852Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Schiefer_Turm_von_Pisa": 200
+   }
+  }
+ ]
+}
