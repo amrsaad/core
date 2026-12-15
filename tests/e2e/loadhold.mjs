@@ -69,11 +69,15 @@ try {
     c['B: B kommt von selbst an die Reihe'] = await waitFor(pg, (id) => window.__core.moment()?.id === id, B, 15000);
     const tB = Date.now();
     c['B: nach dem Ladehänger wechselt die App auf einen bereiten Stream-Moment'] = await waitFor(pg, (id) => window.__core.moment()?.id !== id, B, 14000);
+    // der Wechsel muss ankommen: für den angesteuerten Moment steht danach die Zeile "video: switch ok <id> ..." im Protokoll (Muster wie in videoswitch.mjs)
+    const to = /^video: switch \S+ -> (\S+) after /.exec((await diag(pg)).slice(n0).find((l) => l.startsWith(`video: switch ${B} -> `)) ?? '')?.[1];
+    const arrived = to ? await waitFor(pg, (t) => window.__core.diag().some((l) => l.startsWith(`video: switch ok ${t} `)), to, 10000) : false;
     const d = (await diag(pg)).slice(n0);
     const sw = d.find((l) => l.startsWith(`video: switch ${B} -> `));
     const ms = Number(/after (\d+) ms/.exec(sw ?? '')?.[1] ?? 0);
     results.notes.B = { ms, waitedLocal: Date.now() - tB, lines: d.filter((l) => /no skip|switch|skip|net poor/.test(l)) };
     c['B: Zeile "video: switch B -> ..." mit mindestens 2,5 s ohne Bild'] = !!sw && ms >= 2500;
+    c['B: nach dem Wechsel steht "video: switch ok <Ziel> first frame" für den angesteuerten Moment'] = arrived && d.some((l) => !!to && l.startsWith(`video: switch ok ${to} first frame `));
     c['B: keine Zeile "no skip while loading" für B'] = !d.some((l) => l.startsWith('video: no skip while loading') && l.includes(B));
     c['B: keine Seitenfehler'] = errors.length === 0;
     await cx.close();

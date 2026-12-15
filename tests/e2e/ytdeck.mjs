@@ -4,7 +4,7 @@
 // 3: danach Wisch nach Audio und zurück: spielt ohne Tippfläche und ohne Tipp, Zeile "ytd: tab back ... unlocked=1".
 // 4: senkrechte Wische YouTube zu YouTube, YouTube zu Stream und zurück: jeder Moment spielt, keiner wird übersprungen, das Deck liegt deckungsgleich (1 px) auf der Videofläche,
 //    ist bei Stream-Momenten und in anderen Reitern nicht sichtbar und fängt keine Tipps ab.
-// 5: das Standbild bleibt sichtbar, bis der Player spielt: in keinem Bild (rAF) fehlt beides, solange ein YouTube-Moment aktuell ist und keine Tippfläche steht (Lücken unter 3 Bilder in Folge je Wechsel zulässig? nein: 0).
+// 5: das Standbild bleibt sichtbar, bis der Player spielt: in keinem Bild (rAF) fehlt beides, solange ein YouTube-Moment aktuell ist und keine Tippfläche steht (Regel mit Reserve, siehe GAPS_OK: höchstens 2 Lücken in Folge und höchstens 1 Prozent der Bilder).
 // 6: ohne Parameter (Modus slots): kein Deck-Element, keine Zeile "ytd:", YouTube spielt in den Slots wie bisher.
 // Aufruf: node tests/e2e/ytdeck.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview)
 import { mkdirSync, writeFileSync } from 'node:fs';
