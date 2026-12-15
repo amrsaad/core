@@ -1,6 +1,6 @@
 // Runde 15: Vorrang für den aktiven Stream-Moment. Wann darf welcher Nachbar laden, wann wird angehalten, Frist, Erholung, kein doppeltes Laden.
 import { describe, expect, it } from 'vitest';
-import { gateBudget, START_TOTAL_MS, gateStrikes, gateWhy, GATE_OFF_AFTER, START_AHEAD_S, START_GATE_MAX_MS, startGateCall, aheadOf, DEADLINE_MS, needsYtBeforeStart, START_NO_YT_WAIT, YT_START_WAIT_MS, isStable, isStalled, neighborCall, recoverCall, skipsReload, youtubeObs, STABLE_PLAYING_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
+import { gateBudget, gateCounts, START_TOTAL_MS, gateStrikes, gateWhy, GATE_OFF_AFTER, START_AHEAD_S, START_GATE_MAX_MS, startGateCall, aheadOf, DEADLINE_MS, needsYtBeforeStart, START_NO_YT_WAIT, YT_START_WAIT_MS, isStable, isStalled, neighborCall, recoverCall, skipsReload, youtubeObs, STABLE_PLAYING_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
 
 const act = (o: Partial<ActiveObs> = {}): ActiveObs => ({ playedBefore: false, playing: false, playingMs: 0, waitingMs: 0, rs: 0, ahead: 0, userPaused: false, sinceMs: 0, ...o });
 const nb = (o: Partial<NeighborObs> = {}): NeighborObs => ({ rank: 1, started: false, canplay: false, prevCanplay: true, prevStartedMs: 0, ...o });
@@ -237,5 +237,19 @@ describe('Runde 87: Frist des Gates hängt an der Ladezeit', () => {
     expect(startGateCall({ ...o, sinceMetaMs: 300, maxMs: 300 })).toBe('play');
     expect(startGateCall({ ...o, sinceMetaMs: 300 })).toBe('wait');
     expect(startGateCall({ ...o, sinceMetaMs: 0, maxMs: 0 })).toBe('play');
+  });
+});
+
+describe('Runde 88: gateCounts', () => {
+  const base = { fair: true, sameAsLast: false, hidden: false };
+  it('Zeitablauf zählt nur fair, bei neuem Moment und sichtbarem Dokument', () => {
+    expect(gateCounts({ ...base, why: 'timeout' })).toBe(true);
+    expect(gateCounts({ ...base, why: 'timeout', fair: false })).toBe(false);
+    expect(gateCounts({ ...base, why: 'timeout', sameAsLast: true })).toBe(false);
+    expect(gateCounts({ ...base, why: 'timeout', hidden: true })).toBe(false);
+  });
+  it('Puffer-Erfolg zählt immer (setzt zurück), off nie', () => {
+    expect(gateCounts({ fair: false, sameAsLast: true, hidden: true, why: 'ahead' })).toBe(true);
+    expect(gateCounts({ ...base, why: 'off' })).toBe(false);
   });
 });

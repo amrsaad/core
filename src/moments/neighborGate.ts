@@ -330,6 +330,17 @@ export function gateStrikes(prev: number, why: GateWhy): { strikes: number; off:
   return { strikes, off: strikes >= GATE_OFF_AFTER };
 }
 
+/**
+ * Runde 88: Zählentscheidung für einen Zeitablauf. Er zählt nur, wenn das Gate fair war, der Moment nicht schon der zuletzt gezählte war
+ * (Reload, Abbruch und Wiederholung derselben Quelle) und das Dokument während des Gates nicht verborgen war (App im Hintergrund).
+ * Ein Puffer-Erfolg ('ahead') zählt immer (setzt zurück), 'off' nie.
+ */
+export function gateCounts(o: { why: GateWhy; fair: boolean; sameAsLast: boolean; hidden: boolean }): boolean {
+  if (o.why === 'ahead') return true;
+  if (o.why === 'off') return false;
+  return o.fair && !o.sameAsLast && !o.hidden;
+}
+
 export type RecoverCall = { call: 'none' } | { call: 'play' } | { call: 'nudge' };
 
 /**

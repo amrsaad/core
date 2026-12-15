@@ -441,6 +441,29 @@ describe('Runde 87: Start-Gate', () => {
     expect(w.playCalls).toBe(0);
   });
 
+  it('Runde 88: YouTube-Moment vor onReady des IFrames räumt den Stream ab, späte Ereignisse starten nichts, danach läuft das aufgeschobene route', async () => {
+    const loadSpy = vi.spyOn((YT as unknown as { Player: { prototype: { loadVideoById: (a: unknown) => void } } }).Player.prototype, 'loadVideoById');
+    const p = mk([]);
+    const v = active(p);
+    v.readyState = 2;
+    v.emit('loadedmetadata'); // Gate wartet
+    // IFrame ist noch nicht bereit (kein Timer gelaufen), der Nutzer wechselt auf einen YouTube-Moment
+    loadSpy.mockClear();
+    p.loadVideoById({ videoId: 'dQw4w9WgXcQ', startSeconds: 0 });
+    expect(v.getAttribute('src')).toBeNull();
+    v.readyState = 4;
+    buf(v, 30);
+    v.emit('canplay');
+    v.emit('progress');
+    expect(v.playCalls).toBe(0);
+    expect(v.paused).toBe(true);
+    expect(loadSpy).not.toHaveBeenCalled(); // wartet auf onReady
+    await vi.advanceTimersByTimeAsync(2000); // onReady kommt, aufgeschobenes route läuft
+    expect(loadSpy).toHaveBeenCalledTimes(1);
+    expect(v.playCalls).toBe(0);
+    loadSpy.mockRestore();
+  });
+
   it('Nachbar-Cue ruft nie play(), auch nicht nach Ablauf der Gate-Frist', async () => {
     const p = mk([]);
     p.cueVideoById({ videoId: 'vid-h1', startSeconds: 10 });
@@ -453,11 +476,12 @@ describe('Runde 87: Start-Gate', () => {
     expect(v.playCalls).toBe(0);
   });
 
-  it('zwei Zeitabläufe in Folge schalten das Gate ab (einmalige Zeile), danach play() sofort wie vorher', async () => {
+  it('zwei Zeitabläufe zweier verschiedener Momente in Folge schalten das Gate ab (einmalige Zeile), danach play() sofort wie vorher', async () => {
+    registerHls([{ videoId: 'vid-h2', hls: 'https://stream.test/h2.m3u8', form: 'video' }]);
     const diag: string[] = [];
     const p = mk(diag);
-    for (let i = 0; i < 2; i++) {
-      const v = active(p);
+    for (const id of ['vid-h1', 'vid-h2']) {
+      const v = active(p, id);
       v.readyState = 2;
       buf(v, 10.2);
       v.emit('loadedmetadata');
@@ -477,6 +501,49 @@ describe('Runde 87: Start-Gate', () => {
     expect(v.playCalls).toBe(1);
     expect(diag.some((l) => /\(why: off\)$/.test(l))).toBe(true);
     expect(diag.filter((l) => /gate off for this session/.test(l)).length).toBe(1);
+  });
+
+  it('Runde 88: derselbe Moment läuft zweimal in den Zeitablauf, das Gate bleibt an', async () => {
+    const diag: string[] = [];
+    const p = mk(diag);
+    for (let i = 0; i < 3; i++) {
+      const v = active(p);
+      v.readyState = 2;
+      buf(v, 10.2);
+      v.emit('loadedmetadata');
+      await vi.advanceTimersByTimeAsync(800);
+      expect(v.playCalls).toBe(1);
+      v.playCalls = 0;
+      p.pauseVideo();
+      await flush();
+      delete v.dataset.src;
+      v.removeAttribute('src');
+    }
+    expect(diag.some((l) => /hls gate off/.test(l))).toBe(false);
+    expect(diag.filter((l) => /\(why: timeout\)$/.test(l)).length).toBe(3);
+  });
+
+  it('Runde 88: Zeitablauf bei verborgenem Dokument zählt nicht', async () => {
+    registerHls([{ videoId: 'vid-h2', hls: 'https://stream.test/h2.m3u8', form: 'video' }]);
+    const diag: string[] = [];
+    const p = mk(diag);
+    const doc = g.document as { visibilityState: string };
+    for (const id of ['vid-h1', 'vid-h2']) {
+      const v = active(p, id);
+      v.readyState = 2;
+      buf(v, 10.2);
+      v.emit('loadedmetadata');
+      doc.visibilityState = 'hidden';
+      await vi.advanceTimersByTimeAsync(800);
+      doc.visibilityState = 'visible';
+      expect(v.playCalls).toBe(1);
+      v.playCalls = 0;
+      p.pauseVideo();
+      await flush();
+      delete v.dataset.src;
+      v.removeAttribute('src');
+    }
+    expect(diag.some((l) => /hls gate off/.test(l))).toBe(false);
   });
 
   it('Messzeile je Start, sobald playing kam, ohne URL', async () => {

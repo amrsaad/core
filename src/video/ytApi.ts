@@ -11,15 +11,18 @@ import { installGestures, onGesture } from '../moments/gesture';
 import { netType } from '../lib/diag';
 import { QUALITY_UP_MS, startQuality } from './warmup';
 import { abortAction } from '../moments/slotplan';
-import { aheadOf, GATE_FAIR_MS, gateBudget, gateStrikes, gateWhy, skipsReload, startGateCall } from '../moments/neighborGate';
+import { aheadOf, GATE_FAIR_MS, GATE_OFF_AFTER, gateBudget, gateCounts, gateStrikes, gateWhy, skipsReload, startGateCall } from '../moments/neighborGate';
 
 /** Runde 87: Zeitabläufe des Start-Gates in Folge in dieser Sitzung (nur Modulvariable, kein Speicher). Ab GATE_OFF_AFTER ist das Gate für die Sitzung aus. */
 let gateStrikeCount = 0;
 let gateOffForSession = false;
+/** Runde 88: Moment (id), dessen Zeitablauf zuletzt gezählt wurde. Derselbe Moment zählt in Folge nicht noch einmal, ein Puffer-Erfolg löscht ihn. */
+let lastStrikeId: string | null = null;
 /** Nur für Tests: Gate-Zähler zurücksetzen */
 export function resetStartGate(): void {
   gateStrikeCount = 0;
   gateOffForSession = false;
+  lastStrikeId = null;
 }
 
 /** gainDb: Anpassung der Lautheit des Moments in dB (Entscheidung 16), fehlt sie, bleibt der Moment unverändert */
@@ -904,10 +907,15 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       const maxMs = gateBudget(t0 - loadedAt);
       let stopped = false;
       let timer = 0;
+      // Runde 88: war das Dokument beim Start oder zwischendurch verborgen, zählt ein Zeitablauf nicht
+      let hidden = document.visibilityState === 'hidden';
+      const onVis = () => { if (document.visibilityState === 'hidden') hidden = true; };
+      document.addEventListener?.('visibilitychange', onVis);
       const evs = ['progress', 'canplay', 'seeked'] as const;
       const stop = () => {
         stopped = true;
         window.clearInterval(timer);
+        document.removeEventListener?.('visibilitychange', onVis);
         for (const e of evs) el.removeEventListener(e, check);
         if (stopGate === stop) stopGate = null;
       };
@@ -918,6 +926,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
           stop();
           return false;
         }
+        if (document.visibilityState === 'hidden') hidden = true;
         const since = performance.now() - t0;
         const rs = el.readyState;
         const ahead = aheadAtTarget();
@@ -925,12 +934,15 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         stop();
         const why = gateWhy({ rs, ahead, disabled: gateOffForSession });
         diag(`hls gate open ${id} rs=${rs} ahead=${ahead.toFixed(1)}s after ${Math.round(since)} ms (why: ${why})`);
-        // ein Zeitablauf mit stark gekürzter Frist war kein fairer Versuch und zählt nicht
-        const g = gateStrikes(gateStrikeCount, why === 'timeout' && maxMs < GATE_FAIR_MS ? 'off' : why);
+        // Zeitablauf zählt nicht bei stark gekürzter Frist, bei derselben Quelle wie der zuletzt gezählte und bei verborgenem Dokument (Runde 88)
+        const counts = gateCounts({ why, fair: maxMs >= GATE_FAIR_MS, sameAsLast: lastStrikeId === id, hidden });
+        const g = gateStrikes(gateStrikeCount, counts ? why : 'off');
         gateStrikeCount = g.strikes;
+        if (why === 'ahead') lastStrikeId = null;
+        else if (why === 'timeout' && counts) lastStrikeId = id;
         if (g.off && !gateOffForSession) {
           gateOffForSession = true;
-          diag('hls gate off for this session (2 timeouts in a row)');
+          diag(`hls gate off for this session (${GATE_OFF_AFTER} timeouts in a row)`);
         }
         if (wantPlay) tryPlay('loadedmetadata');
         return false;
@@ -1055,6 +1067,11 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     } else {
       // Ein Slot, der früher als Audio-Slot bereit gemeldet hat, bekommt den YouTube-Moment erst, wenn der IFrame Methoden hat
       if (!ytReady) {
+        // Runde 88: das alte Stream-Element räumen, sonst läuft es oder startet per spätem canplay, obwohl der Nutzer schon beim YouTube-Moment ist (ohne yt.*, der IFrame hat noch keine Methoden)
+        wantPlay = false;
+        for (const e of all) releaseEl(e);
+        leaveDeck();
+        show('yt');
         ytLater = () => route(arg, play);
         return;
       }
