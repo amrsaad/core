@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T09:49:46.710Z",
+ "at": "2026-12-15T15:29:07.840Z",
  "checks": {
   "1 im Audio-Reiter (kalt) steht schon genau ein Deck mit einem YouTube-Element": true,
   "1 Zeilen \"ytd: mode deck\" und \"ytd: iframe ready after\"": true,
@@ -55,8 +55,8 @@
  "notes": {
   "tap": [
    "video: waiting for tap vd000000000:100 (no activation)",
-   "ytd: unlock tap vd000000000 gestureAge=113",
-   "ytd: load vd000000000 via=tap gestureAge=113 unlocked=0 cued=1",
+   "ytd: unlock tap vd000000000 gestureAge=116",
+   "ytd: load vd000000000 via=tap gestureAge=116 unlocked=0 cued=1",
    "ytd: first playing vd000000000 after 0 ms muted=0",
    "ytd: unlock ok after 0 ms",
    "yt: play in gesture vd000000000:100 (tap)"
@@ -64,12 +64,12 @@
   "back": [
    "ytd: summary n=1 auto_ok=0 swipe_ok=0 tab_ok=0 taps_needed=1 slow=0 skipped=0 tap_ok=1",
    "deck: waiting for tap au-1 (no gesture or sound off)",
-   "ytd: load vd000000001 via=tab gestureAge=14 unlocked=1 cued=0",
+   "ytd: load vd000000001 via=tab gestureAge=16 unlocked=1 cued=0",
    "ytd: tab back vd000000001 unlocked=1",
    "ytd: first playing vd000000001 after 0 ms muted=0"
   ],
   "frames": {
-   "frames": 258,
+   "frames": 261,
    "gaps": 0,
    "info": []
   },
@@ -79,10 +79,10 @@
   },
   "mix": {
    "lines": [
-    "ytd: load vd000000001 via=swipe gestureAge=299 unlocked=1 cued=0",
+    "ytd: load vd000000001 via=swipe gestureAge=297 unlocked=1 cued=0",
     "ytd: first playing vd000000001 after 0 ms muted=0",
     "ytd: hls after yt hv-0:100 ok",
-    "ytd: load vd000000002 via=swipe gestureAge=299 unlocked=1 cued=0",
+    "ytd: load vd000000002 via=swipe gestureAge=298 unlocked=1 cued=0",
     "ytd: first playing vd000000002 after 0 ms muted=0",
     "ytd: yt after hls vd000000002 ok",
     "ytd: load vd000000001 via=swipe gestureAge=299 unlocked=1 cued=0",
@@ -91,7 +91,7 @@
    ],
    "gaps": {
     "gaps": 0,
-    "frames": 506,
+    "frames": 509,
     "info": []
    }
   },
