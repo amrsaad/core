@@ -464,6 +464,84 @@ describe('Runde 87: Start-Gate', () => {
     loadSpy.mockRestore();
   });
 
+  it('Runde 88, Auflage des Prüfers: playVideo und pauseVideo vor onReady gehen nicht an den IFrame, der letzte Wunsch entscheidet über load oder cue', async () => {
+    const proto = (YT as unknown as { Player: { prototype: Record<string, (a?: unknown) => void> } }).Player.prototype;
+    const load = vi.spyOn(proto, 'loadVideoById');
+    const cue = vi.spyOn(proto, 'cueVideoById');
+    const play = vi.spyOn(proto, 'playVideo');
+    const pause = vi.spyOn(proto, 'pauseVideo');
+    // cue, dann Abspielwunsch: nach onReady wird geladen
+    const p1 = mk([]);
+    active(p1);
+    for (const s of [load, cue, play, pause]) s.mockClear();
+    p1.cueVideoById({ videoId: 'dQw4w9WgXcQ', startSeconds: 0 });
+    p1.playVideo();
+    expect(play).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(cue).not.toHaveBeenCalled();
+    // load, dann Pause (Nutzer wischt weg): nach onReady wird nur gecuet
+    const p2 = mk([]);
+    active(p2);
+    for (const s of [load, cue, play, pause]) s.mockClear();
+    p2.loadVideoById({ videoId: 'dQw4w9WgXcQ', startSeconds: 0 });
+    p2.pauseVideo();
+    expect(pause).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(cue).toHaveBeenCalledTimes(1);
+    expect(load).not.toHaveBeenCalled();
+    for (const s of [load, cue, play, pause]) s.mockRestore();
+  });
+
+  it('Runde 88, Auflage des Prüfers: YouTube-Moment, dann wieder Stream, dann onReady: der Stream bleibt, das alte YouTube-Laden verfällt', async () => {
+    const proto = (YT as unknown as { Player: { prototype: Record<string, (a?: unknown) => void> } }).Player.prototype;
+    const load = vi.spyOn(proto, 'loadVideoById');
+    const cue = vi.spyOn(proto, 'cueVideoById');
+    const p = mk([]);
+    active(p);
+    load.mockClear();
+    cue.mockClear();
+    p.loadVideoById({ videoId: 'dQw4w9WgXcQ', startSeconds: 0 });
+    p.loadVideoById({ videoId: 'vid-h1', startSeconds: 10 });
+    const v = made.find((m) => m.getAttribute('src'))!;
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(load).not.toHaveBeenCalled();
+    expect(cue).not.toHaveBeenCalled();
+    expect(v.getAttribute('src')).not.toBeNull();
+    load.mockRestore();
+    cue.mockRestore();
+  });
+
+  it('Runde 88: kurz verborgen und vor dem Zeitablauf wieder sichtbar zählt nicht, der Listener wird entfernt', async () => {
+    registerHls([{ videoId: 'vid-h2', hls: 'https://stream.test/h2.m3u8', form: 'video' }]);
+    const ls = new Set<() => void>();
+    const doc = g.document as { visibilityState: string; addEventListener?: (t: string, f: () => void) => void; removeEventListener?: (t: string, f: () => void) => void };
+    doc.addEventListener = (t, f) => { if (t === 'visibilitychange') ls.add(f); };
+    doc.removeEventListener = (t, f) => { if (t === 'visibilitychange') ls.delete(f); };
+    const diag: string[] = [];
+    const p = mk(diag);
+    for (const id of ['vid-h1', 'vid-h2']) {
+      const v = active(p, id);
+      v.readyState = 2;
+      buf(v, 10.2);
+      v.emit('loadedmetadata');
+      expect(ls.size).toBe(1);
+      doc.visibilityState = 'hidden';
+      for (const f of [...ls]) f();
+      doc.visibilityState = 'visible';
+      for (const f of [...ls]) f();
+      await vi.advanceTimersByTimeAsync(800);
+      expect(v.playCalls).toBe(1);
+      expect(ls.size).toBe(0);
+      v.playCalls = 0;
+      p.pauseVideo();
+      await flush();
+      delete v.dataset.src;
+      v.removeAttribute('src');
+    }
+    expect(diag.some((l) => /hls gate off/.test(l))).toBe(false);
+  });
+
   it('Nachbar-Cue ruft nie play(), auch nicht nach Ablauf der Gate-Frist', async () => {
     const p = mk([]);
     p.cueVideoById({ videoId: 'vid-h1', startSeconds: 10 });

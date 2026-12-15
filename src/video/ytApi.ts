@@ -610,7 +610,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   // Nur echte YouTube-IDs an den IFrame-Player. Text- und Podcast-IDs ohne Stream werfen sonst "Invalid video id".
   /** Der YouTube-IFrame hat onReady gemeldet (erst dann hat er Methoden). Ein Laden, das davor kam, wartet in ytLater. */
   let ytReady = false;
-  let ytLater: (() => void) | null = null;
+  let ytLater: { arg: YTLoad; play: boolean } | null = null;
   const fireReady = () => {
     if (!readyFired) {
       readyFired = true;
@@ -620,10 +620,10 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
   const yt = ytPlayer(YT, el, mode === 'yt' && isYtId(videoId) ? videoId : undefined, {
     onReady: () => {
       ytReady = true;
+      fireReady();
       const later = ytLater;
       ytLater = null;
-      fireReady();
-      later?.();
+      if (later) route(later.arg, later.play);
     },
     onState: (st) => {
       if (mode === 'yt') events.onState?.(st);
@@ -1051,6 +1051,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
 
   const route = (arg: YTLoad, play: boolean) => {
     killStart();
+    // Runde 88: ein aufgeschobener YouTube-Moment gilt nur, bis der Slot etwas anderes bekommt
+    ytLater = null;
     const id = typeof arg === 'string' ? arg : arg.videoId;
     const gain = typeof arg === 'string' ? 0 : clampGain(arg.gainDb);
     if (HLS.has(id)) {
@@ -1072,7 +1074,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
         for (const e of all) releaseEl(e);
         leaveDeck();
         show('yt');
-        ytLater = () => route(arg, play);
+        ytLater = { arg, play };
         return;
       }
       wantPlay = false;
@@ -1132,8 +1134,11 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     loadVideoById: (arg) => route(arg, true),
     cueVideoById: (arg) => route(arg, false),
     playVideo: () => {
-      if (mode !== 'hls') yt.playVideo();
-      else if (deckMode) deckPlay();
+      if (mode !== 'hls') {
+        // Runde 88: IFrame hat noch keine Methoden, den Wunsch merken, das aufgeschobene route startet damit
+        if (ytLater) ytLater.play = true;
+        else yt.playVideo();
+      } else if (deckMode) deckPlay();
       // Issue 59: ein Slot ohne Quelle spielt nichts (noch nicht zugewiesen). Der Aufruf gäbe nur "play#1 playVideo rs=0 ns=0" und state 3 ohne Moment in die Diag.
       else if (!media.src) return;
       else {
@@ -1143,8 +1148,10 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       }
     },
     pauseVideo: () => {
-      if (mode !== 'hls') yt.pauseVideo();
-      else if (deckMode) audioDeck.pause(sink);
+      if (mode !== 'hls') {
+        if (ytLater) ytLater.play = false;
+        else yt.pauseVideo();
+      } else if (deckMode) audioDeck.pause(sink);
       else {
         wantPlay = false;
         killStart();
