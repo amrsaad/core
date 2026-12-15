@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T23:36:10.893Z",
+ "at": "2026-12-15T04:19:06.085Z",
  "runs": [
   {
    "browser": "webkit",
@@ -108,7 +108,7 @@
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
      "deck: probe done spare ok=1 dur=600.0 t=0.3",
-     "deck: gesture unlock 5 elements ok=5 rejected=0 timeout=0 after 305 ms",
+     "deck: gesture unlock 5 elements ok=5 rejected=0 timeout=0 after 304 ms",
      "deck: pool start after unlock ok=5/10",
      "deck: gesture pointerup unlocked 6/6"
     ],
@@ -125,7 +125,7 @@
      ],
      "n": 57
     },
-    "rfSwipeMs": 317,
+    "rfSwipeMs": 311,
     "bgLines": [
      "bg: mediasession none to playing (feed paused=false) hidden=false",
      "bg: deck page hidden: paused=false ended=false t=0.1 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
@@ -166,57 +166,52 @@
      "bg: started atshort2:0",
      "bg: next atshort2:0",
      "bg: refill atshort13 (pool 1/0, target 2)",
-     "bg: refill ready atshort13 after 30 ms"
+     "bg: refill ready atshort13 after 32 ms"
     ],
     "tempoWaiting": 0,
     "tempoPaused": 1,
     "cue": {
-     "worst": 0,
-     "n": 317,
+     "worst": 1,
+     "n": 254,
      "shownLate": 0,
      "shownNow": 0,
      "gaps": [
       [
-       "4.54",
-       46,
-       46
+       "0.14",
+       2,
+       2
       ],
       [
-       "2.19",
-       22,
-       22
+       "3.44",
+       35,
+       35
       ],
       [
-       "4.64",
-       47,
-       47
+       "6.35",
+       64,
+       64
       ],
       [
-       "6.97",
-       70,
-       70
+       "9.47",
+       95,
+       95
       ],
       [
-       "9.54",
-       96,
-       96
+       "12.67",
+       127,
+       127
       ],
       [
-       "12.07",
-       121,
-       121
-      ],
-      [
-       "14.62",
-       147,
-       147
+       "15.84",
+       159,
+       159
       ]
      ],
      "rate": 2
     },
     "cueTempo": {
      "worst": 0,
-     "n": 271,
+     "n": 223,
      "rates": [
       1,
       1.5,
@@ -232,7 +227,7 @@
       "bg: deck page hidden: paused=false ended=false t=0.0 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
       "bg: left atrecall0:0",
       "bg: deck page hidden +1 s: paused=false ended=false t=1.0 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
-      "bg: deck clip end via timeupdate hidden=true pool=3 onAdvance=true advance=yes rs=0 muted=false t=4.0",
+      "bg: deck clip end via timeupdate hidden=true pool=4 onAdvance=true advance=yes rs=0 muted=false t=4.0",
       "bg: ms playbackState playing (swap)",
       "bg: deck advance atrecall0 to atrecall1: swap and play() in this handler, new element true, next from storage false, readyState 0",
       "bg: ended atrecall0:0",
@@ -240,13 +235,11 @@
       "bg: next atrecall1:0",
       "bg: deck page hidden +5 s: paused=true ended=false t=4.0 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
       "bg: deck advance to atrecall1: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
-      "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
+      "bg: deck clip end via timeupdate hidden=true pool=3 onAdvance=true advance=yes rs=0 muted=false t=4.0",
       "bg: deck advance atrecall1 to atrecall7: swap and play() in this handler, new element true, next from storage false, readyState 0",
       "bg: ended atrecall1:0",
       "bg: started atrecall7:0",
       "bg: next atrecall7:0",
-      "bg: refill atrecall8 (pool 1/0, target 2)",
-      "bg: refill ready atrecall8 after 33 ms",
       "bg: deck advance to atrecall7: NOT playing after 3 s, rs=0 muted=false t=3.0 error none",
       "bg: deck clip end via timeupdate hidden=true pool=2 onAdvance=true advance=yes rs=0 muted=false t=4.0",
       "bg: deck advance atrecall7 to atrecall3: swap and play() in this handler, new element true, next from storage false, readyState 0",
@@ -254,7 +247,7 @@
       "bg: started atrecall3:0",
       "bg: next atrecall3:0",
       "bg: refill atrecall2 (pool 1/0, target 2)",
-      "bg: refill ready atrecall2 after 32 ms"
+      "bg: refill ready atrecall2 after 31 ms"
      ]
     }
    },
@@ -352,7 +345,7 @@
     "openCardNotBackOnReturn": true
    },
    "notes": {
-    "iosTapMs": 2,
+    "iosTapMs": 1,
     "iosGestureLines": [
      "deck: waiting for tap atshort1 (no gesture or sound off)",
      "deck: probe done spare ok=0 dur=600.0 t=0.0",
@@ -383,7 +376,7 @@
      ],
      "n": 52
     },
-    "rfSwipeMs": 303,
+    "rfSwipeMs": 306,
     "bgLines": [
      "bg: mediasession none to playing (feed paused=false) hidden=false",
      "bg: deck page hidden: paused=false ended=false t=0.1 rs=0 rate=1 src=net lane=plain want=true done=false mediaSession=playing as=n/a",
@@ -435,62 +428,62 @@
      "shownNow": 0,
      "gaps": [
       [
-       "3.37",
+       "3.38",
        34,
        34
       ],
       [
-       "4.70",
-       47,
-       47
+       "4.71",
+       48,
+       48
       ],
       [
-       "0.94",
+       "0.96",
        10,
        10
       ],
       [
-       "2.27",
+       "2.29",
        23,
        23
       ],
       [
-       "3.60",
+       "3.63",
        37,
        37
       ],
       [
-       "4.94",
+       "4.96",
        50,
        50
       ],
       [
-       "6.27",
+       "6.29",
        63,
        63
       ],
       [
-       "7.60",
+       "7.63",
        77,
        77
       ],
       [
-       "8.94",
+       "8.96",
        90,
        90
       ],
       [
-       "10.27",
+       "10.29",
        103,
        103
       ],
       [
-       "11.60",
+       "11.63",
        117,
        117
       ],
       [
-       "12.94",
+       "12.96",
        130,
        130
       ]
@@ -585,7 +578,7 @@
     "pillCountedInSignals": true
    },
    "notes": {
-    "firstSoundMs": 2683,
+    "firstSoundMs": 2715,
     "diag": [
      "deck: start order none first=pod-0006:82 heads=6 usable=6 stock=0",
      "deck: src net pod-0006",
@@ -624,7 +617,7 @@
      "want": "https://i.ytimg.com/vi/pod-0013/hqdefault.jpg",
      "id": "pod-0013:82"
     },
-    "lockNextMs": 17,
+    "lockNextMs": 19,
     "lockNextLines": [
      "deck: swap target pod-0013 real=0 via=silent carrier=pool",
      "deck: swap pod-0013 ready=true pool=1",
