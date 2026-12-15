@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T04:33:16.345Z",
+ "at": "2026-12-15T06:34:39.300Z",
  "checks": {
   "A Vorbedingung: B ist der nächste Moment": true,
   "A Wisch: B ist aktuell": true,
@@ -13,6 +13,7 @@
   "B: B kommt von selbst an die Reihe": true,
   "B: nach dem Ladehänger wechselt die App auf einen bereiten Stream-Moment": true,
   "B: Zeile \"video: switch B -> ...\" mit mindestens 2,5 s ohne Bild": true,
+  "B: nach dem Wechsel steht \"video: switch ok <Ziel> first frame\" für den angesteuerten Moment": true,
   "B: keine Zeile \"no skip while loading\" für B": true,
   "B: keine Seitenfehler": true,
   "C nach 5 s: derselbe Moment noch aktuell": true,
@@ -37,17 +38,17 @@
  },
  "notes": {
   "A": {
-   "ms": 10302,
+   "ms": 10296,
    "lines": [
     "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 0 ms",
-    "video: no skip while loading vd000000002:100 via=swipe waited=3126"
+    "video: no skip while loading vd000000002:100 via=swipe waited=3113"
    ]
   },
   "B": {
-   "ms": 3276,
-   "waitedLocal": 3307,
+   "ms": 3260,
+   "waitedLocal": 3311,
    "lines": [
-    "video: switch vd000000002:100 -> hv-1:100 after 3276 ms without first frame (youtube, next+1 ready, net 4g)",
+    "video: switch vd000000002:100 -> hv-1:100 after 3260 ms without first frame (youtube, next+1 ready, net 4g)",
     "skipped (not seen) vd000000002:100",
     "skip: vd000000002:100 not counted (never ready)",
     "video: switch ok hv-1:100 first frame 1 ms after the switch"
@@ -58,7 +59,7 @@
    "lines": [
     "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 0 ms",
     "video: no skip while loading vd000000002:100 via=swipe waited=3111",
-    "yt: no start vd000000002:100 st=3 after 6004 ms",
+    "yt: no start vd000000002:100 st=3 after 6000 ms",
     "yt: tap to play vd000000002:100"
    ]
   },
