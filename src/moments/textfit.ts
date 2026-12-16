@@ -122,8 +122,8 @@ export const sameFit = (a: TextFit, b: TextFit): boolean => a.step === b.step &&
 /** Der Text ist gekürzt, der Rest steht im Blatt. Erst dort am Ende gilt der Moment als gesehen. */
 export const isTruncated = (f: TextFit): boolean => f.cut !== null || f.clamp;
 
-/** Runde 48: Text-Reiter der iPhone-Ansicht. Runde 80: eine feste Größe für alle Texte (Stufe 0) und genau eine Ausweichstufe (Stufe 1, 2 px kleiner), danach Scrollen. Die Größen stehen in phone.css. */
-export const PHONE_TEXT_STEPS = 2;
+/** Runde 48: Text-Reiter der iPhone-Ansicht. Runde 89: vier feste Stufen (0 = Standard 20/29 px, 3 = kleinste 15/21 px), danach Scrollen. Die Größen stehen in phone.css. */
+export const PHONE_TEXT_STEPS = 4;
 
 /**
  * Stufe für den Text-Reiter am Handy. fits[i] sagt, ob der ganze Inhalt in Stufe i ohne Scrollen in die Fläche passt (von groß nach klein gemessen).

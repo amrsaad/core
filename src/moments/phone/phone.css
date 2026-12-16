@@ -306,14 +306,15 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
 
 
 /* ---------- Text: Meta-Zeile, Titel, Lesetext, Herkunft, Apply today ----------
-   Runde 48: jeder Text steht auf einer Seite, ohne inneres Scrollen. usePhoneTextFit wählt die Stufe (data-tfit 0 oder 1) nach einer Messung je Moment.
-   Runde 80: EINE feste Größe für alle Texte (Lesetext 17/24 px, Titel 21 px, Gewicht 600, Arabisch 17/30 px, Titel 21 px) und genau eine Ausweichstufe (data-tfit 1: 15/21, Titel 19, Arabisch 16/26, Titel 20, kleinere Abstände), danach Scrollen. Kurze Texte werden nicht größer gesetzt.
+   Runde 48: jeder Text steht auf einer Seite, ohne inneres Scrollen. usePhoneTextFit wählt die Stufe (data-tfit 0 bis 3) nach einer Messung je Moment.
+   Runde 89: vier feste Stufen, gemessen von groß nach klein, die erste passende gilt (0: Lesetext 20/29 px, Titel 25, Arabisch 20/35. 1: 18/26, Titel 23, Arabisch 18/31. 2: 17/24, Titel 21, Arabisch 17/30. 3: 15/21, Titel 19, Arabisch 16/26, kleinere Abstände), danach Scrollen. Kurze Texte werden nie größer als Stufe 0.
+   Runde 80 (überholt durch Runde 89): EINE feste Größe für alle Texte (Lesetext 17/24 px, Titel 21 px, Gewicht 600, Arabisch 17/30 px, Titel 21 px) und genau eine Ausweichstufe (damals data-tfit 1, jetzt Stufe 3: 15/21, Titel 19, Arabisch 16/26, Titel 20, kleinere Abstände), danach Scrollen. Kurze Texte werden nicht größer gesetzt.
    Runde 78: Aufbau von Audio und Video in der Farbwelt. Rand links 24 px, rechts 36 px (rechts bleibt Platz für den Lesefortschritt, Strich 14 px vom Rand), oben 24 px.
    Lesetext in Source Serif 4, Gewicht 400, Tinte. (Vor Runde 80 gab es sechs Stufen von 27 bis 15 px.)
    Arabisch in der Schrift des Reiters (Noto Sans Arabic, Verse in Amiri), Größen siehe oben. Keine Rahmen, keine Karten.
-   Passt auch Stufe 1 nicht (data-tscroll="yes"), scrollt der Bereich als letzter Ausweg, Meta-Zeile und Titel bleiben dann oben stehen. */
+   Passt auch Stufe 3 nicht (data-tscroll="yes"), scrollt der Bereich als letzter Ausweg, Meta-Zeile und Titel bleiben dann oben stehen. */
 .vfeed[data-phone] .vtext {
-  --fh: 21px; --fq: 17px; --fql: 24px; --fa: 17px; --fal: 30px; --fha: 21px; --fap: 17px; --fapl: 24px; --fgap: 18px; --fpt: 24px; --fpb: 16px; --fhead: 8px;
+  --fh: 25px; --fq: 20px; --fql: 29px; --fa: 20px; --fal: 35px; --fha: 25px; --fap: 20px; --fapl: 29px; --fgap: 20px; --fpt: 24px; --fpb: 16px; --fhead: 8px;
   --read-ar: var(--fa);
   inset: var(--ph-top) 0 calc(var(--ph-dock-h) + var(--ph-notes) + var(--ph-status)) 0;
   box-sizing: border-box;
@@ -328,7 +329,9 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
   background: var(--stage);
   color: var(--w-ink);
 }
-.vfeed[data-phone] .vtext[data-tfit='1'] { --fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 26px; --fha: 20px; --fap: 15px; --fapl: 21px; --fgap: 14px; --fpb: 12px; --fhead: 6px; }
+.vfeed[data-phone] .vtext[data-tfit='1'] { --fh: 23px; --fq: 18px; --fql: 26px; --fa: 18px; --fal: 31px; --fha: 23px; --fap: 18px; --fapl: 26px; --fgap: 18px; }
+.vfeed[data-phone] .vtext[data-tfit='2'] { --fh: 21px; --fq: 17px; --fql: 24px; --fa: 17px; --fal: 30px; --fha: 21px; --fap: 17px; --fapl: 24px; --fgap: 18px; }
+.vfeed[data-phone] .vtext[data-tfit='3'] { --fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 26px; --fha: 20px; --fap: 15px; --fapl: 21px; --fgap: 14px; --fpb: 12px; --fhead: 6px; }
 .vfeed[data-phone] .vtext[data-tscroll='yes'] { overflow-y: auto; padding-top: 0; }
 .vfeed[data-phone] .vtext > * { flex: none; }
 /* Letzter Ausweg: Meta-Zeile und Titel bleiben beim Scrollen oben stehen, nichts rutscht halb unter die Reiterleiste */

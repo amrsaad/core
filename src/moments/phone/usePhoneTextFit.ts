@@ -2,8 +2,8 @@ import { useLayoutEffect, type RefObject } from 'react';
 import { PHONE_TEXT_STEPS, phoneFitLine, pickPhoneStep } from '../textfit';
 
 /**
- * Runde 48: Text-Reiter der iPhone-Ansicht, jeder Text auf eine Seite. Ein Messschritt nach dem Layout: Stufe 0 (feste Größe für alle Texte) und Stufe 1 (eine Ausweichstufe, 2 px kleiner) (data-tfit am Textbereich),
- * die erste, bei der der Inhalt ohne Scrollen passt. Passt keine, bleibt Stufe 1 und data-tscroll="yes" (Überschrift bleibt oben stehen, siehe phone.css).
+ * Runde 48: Text-Reiter der iPhone-Ansicht, jeder Text auf eine Seite. Ein Messschritt nach dem Layout: Runde 89: vier feste Stufen 0 bis 3 (data-tfit am Textbereich, Größen in phone.css), von groß nach klein gemessen,
+ * die erste, bei der der Inhalt ohne Scrollen passt. Passt keine, bleibt Stufe 3 und data-tscroll="yes" (Überschrift bleibt oben stehen, siehe phone.css).
  * Das Ergebnis wird je Moment-ID, Breite und Höhe gemerkt: beim Wischen wird nicht neu gemessen. Neu gemessen wird nur, wenn sich die Fläche ändert oder eine Schrift nachkommt.
  */
 const memo = new Map<string, { step: number; scroll: boolean }>();

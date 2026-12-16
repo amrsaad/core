@@ -39,12 +39,14 @@ describe('Runde 78: Text-Reiter', () => {
     expect(text).toContain('className="pa-kicker" data-testid="speaker-line"');
     expect(css).toMatch(/\.ptx-hook \{[^}]*font-family: var\(--font-brain\);[^}]*font-weight: 600;/);
   });
-  it('Runde 80: eine feste Größe für Lesetext und Titel, genau eine Ausweichstufe, keine Längenstufen des Titels', () => {
-    expect(css.match(/\.vtext\[data-tfit='\d'\]/g)).toHaveLength(1);
-    expect(css).not.toContain("[data-tfit='2']");
+  it('Runde 89: vier feste Stufen für Lesetext und Titel (0 bis 3), keine Längenstufen des Titels', () => {
+    expect(css.match(/\.vtext\[data-tfit='\d'\]/g)).toHaveLength(3);
+    expect(css).not.toContain("[data-tfit='4']");
     expect(css).not.toContain(".ptx-hook[data-size=");
-    expect(css).toMatch(/--fh: 21px; --fq: 17px; --fql: 24px;/);
-    expect(css).toMatch(/\[data-tfit='1'\] \{[^}]*--fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 26px;/);
+    expect(css).toMatch(/\.vtext \{\s*--fh: 25px; --fq: 20px; --fql: 29px; --fa: 20px; --fal: 35px; --fha: 25px; --fap: 20px; --fapl: 29px; --fgap: 20px;/);
+    expect(css).toMatch(/\[data-tfit='1'\] \{[^}]*--fh: 23px; --fq: 18px; --fql: 26px; --fa: 18px; --fal: 31px; --fha: 23px; --fap: 18px; --fapl: 26px; --fgap: 18px;/);
+    expect(css).toMatch(/\[data-tfit='2'\] \{[^}]*--fh: 21px; --fq: 17px; --fql: 24px; --fa: 17px; --fal: 30px; --fha: 21px; --fap: 17px; --fapl: 24px; --fgap: 18px;/);
+    expect(css).toMatch(/\[data-tfit='3'\] \{[^}]*--fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 26px;/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-body \{[^}]*font-family: var\(--font-brain\); font-weight: 400;[^}]*color: var\(--w-ink\);/);
     expect(css).toMatch(/\.vfeed\[data-phone\] \.vtext-rtl \{ font-family: var\(--font-ar\);/);
   });
