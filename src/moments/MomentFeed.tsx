@@ -36,7 +36,7 @@ import { addSample } from './latency';
 import { captionLines, captionsShown, hasCues } from './captions';
 import { CueClock, cueIndexAt } from './cueClock';
 import { countGotIt, countSeen, todayLine } from './today';
-import { answer, lastReadDay, pickRecall, ReadClock, readMinMs, recallQuiet, skipCard, wordCount } from './recall';
+import { answer, lastReadDay, pickRecall, ReadClock, readMinMs, recallQuiet, skipCard, TEXT_SEEN_MS, wordCount } from './recall';
 import { RecallCard, RecallTag, RecallTextPeek, type RecallCtl } from './RecallCard';
 import { gateBack, gateLeave, gateShown, newGate, type Gate } from './recallgate';
 import { canShowRecall, type QueueEntry } from './recallqueue';
@@ -323,6 +323,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   }, [form]);
   /** Im Textmodus: Textende des aktuellen Moments war sichtbar */
   const textSeen = useRef(-1);
+  /** Runde 89: Index des Textes, dessen Ende sichtbar war. Gebucht wird erst, wenn zusätzlich TEXT_SEEN_MS Vordergrundzeit gelaufen sind (bookText). */
+  const textEnd = useRef(-1);
+  const bookTextRef = useRef<() => void>(() => {});
   const textBox = useRef<HTMLDivElement>(null);
 
   const queue = useRef<Moment[]>([]);
@@ -1829,7 +1832,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const readRunning = () => textRef.current && activeRef.current && !isBackground(document.visibilityState) && !recallRef.current && !forYouRef.current && !noteRef.current && !deskRef.current?.help && !deskRef.current?.sheet;
   const readTick = () => readClk.current.set(textRef.current ? queue.current[idxRef.current]?.id ?? null : null, readRunning(), Date.now());
   useEffect(() => {
-    const t = window.setInterval(readTick, 250);
+    // Runde 89: derselbe Takt bucht einen Text, sobald Ende sichtbar und 4 s Vordergrundzeit erreicht sind. Verdeckt, Blatt, Wechsel und Unmount stoppen die Uhr oder den Takt.
+    const t = window.setInterval(() => {
+      readTick();
+      bookTextRef.current();
+    }, 250);
     return () => window.clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -1969,6 +1976,20 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           });
         }
       }
+      // Runde 89: Text, der vor 4 s Vordergrundzeit verlassen wird, ist nicht gesehen. Er verhält sich wie ein weggewischter, nicht gespielter Audio- oder Video-Moment (noteUnplayed): Zähler, beim zweiten Mal 30 Tage gesperrt.
+      if (prevM && textRef.current) {
+        bookText(prevM, prev);
+        if (textSeen.current !== prev && !stateRef.current.momentSeen[prevM.id] && !unplayedNoted.current.has(prevM.id)) {
+          unplayedNoted.current.add(prevM.id);
+          diag.current.push(`text: skimmed ${prevM.id} after ${(readClk.current.ms(prevM.id, Date.now()) / 1000).toFixed(1)}s`);
+          if (!bad.current.has(prevM.videoId)) {
+            const nowSw = clockNow().getTime();
+            const r = swipeIfReady(stateRef.current, prevM.id, nowSw, true);
+            if (r.blocked) diag.current.push(`skip: ${prevM.id} blocked ${SWIPE_BLOCK_DAYS} d (${r.n} skips)`);
+            update((s) => swipeIfReady(s, prevM.id, nowSw, true).state);
+          }
+        }
+      }
       if (prevM && endedAt.current !== prev) log(prevM, readOk ? { read: true } : {});
       prevWasYt.current = !!prevM && prevM.form !== 'text' && !prevM.audio && streamKind(prevM) === 'youtube';
       prevWasHls.current = !!prevM && prevM.form !== 'text' && !prevM.audio && streamKind(prevM) !== 'youtube';
@@ -2033,6 +2054,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       }
       // Gesehen zählt nicht beim Ankommen (Entscheidung 45), sondern nach einer Sekunde Spielzeit (Abfrage unten) oder beim Ende (finish)
       textSeen.current = -1;
+      textEnd.current = -1;
       if (textBox.current) textBox.current.scrollTop = 0;
       if (!textRef.current) soundGuard(next);
       // Runde 72 (iOS): automatisches Weiterschalten ohne Geste auf einen YouTube-Moment, der nicht anspielt: eigene Startüberwachung, früh die Tippfläche, nie ein Skip
@@ -3055,9 +3077,17 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Textmodus: gesehen erst, wenn das Ende des Textes sichtbar ist */
   const markTextSeen = () => {
     if (textSeen.current === idxRef.current) return;
-    textSeen.current = idxRef.current;
-    markSeen(queue.current[idxRef.current], 'text');
+    textEnd.current = idxRef.current;
+    bookText();
   };
+  /** Runde 89: gebucht wird, wenn das Ende sichtbar war UND der Text TEXT_SEEN_MS im Vordergrund offen war (Messung der Lesezeit, ReadClock). */
+  const bookText = (m: Moment | undefined = queue.current[idxRef.current], i = idxRef.current) => {
+    if (!m || !textRef.current || textSeen.current === i || textEnd.current !== i) return;
+    if (readClk.current.ms(m.id, Date.now()) < TEXT_SEEN_MS) return;
+    textSeen.current = i;
+    markSeen(m, 'text');
+  };
+  bookTextRef.current = bookText;
   const checkTextEnd = () => {
     const el = textBox.current;
     if (!textRef.current || !el || textSeen.current === idxRef.current) return;

@@ -52,6 +52,9 @@ export const READ_MS_PER_WORD = 125;
 export const READ_MIN_FLOOR_MS = 4000;
 export const READ_MIN_CEIL_MS = 20_000;
 
+/** Runde 89: ein Text zählt erst als gesehen, wenn er so lange (ms) im Vordergrund offen war (Messung: ReadClock) */
+export const TEXT_SEEN_MS = 4000;
+
 /** Wörter eines angezeigten Textes (durch Leerraum getrennt) */
 export const wordCount = (text: string): number => (text.trim() ? text.trim().split(/\s+/).length : 0);
 
