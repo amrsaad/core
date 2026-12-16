@@ -1,0 +1,75 @@
+name: align
+# Rechenlauf, Teil 1 der erzwungenen Ausrichtung. Auftrag in jobs/align.json:
+# [{"id":"<hash>","audio":"<url>","len":<sekunden>,"windows":[[start,end],...],"k2":[<fensterindex>,...]}]
+# Je Matrix-Eintrag mehrere Folgen (höchstens 20 Einträge). Ergebnis je Eintrag als Artefakt "al-<index>":
+#   al-<index>.bin  hybrid verschlüsselt (AES-256-GCM, Schlüssel mit RSA-OAEP und keys/align.pub), enthält Emissionen, Pausen, Einsätze, seekShift
+#   stats.json      nur Zahlen (Fenster, Dauern, Fehlerzähler, Bitratenart, seekShift)
+# Kein Text im Lauf, kein Audio im Artefakt. In den Logs nur Zähler und Hash-IDs.
+on:
+  push:
+    branches: [claude/compute]
+    paths: ['jobs/align.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          set +x
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          jobs = json.load(open('jobs/align.json'))
+          n = max(1, min(20, len(jobs)))
+          print('matrix=' + json.dumps({'include': [{'idx': i, 'n': n} for i in range(n)]}))
+          PY
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Werkzeuge
+        run: |
+          set +x
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          python3 -m pip install -q numpy==1.26.4 cryptography==43.0.3
+          python3 -m pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Modellgewichte
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/torch/hub/checkpoints
+          key: mms-fa-weights-v1
+      - name: Selbsttest
+        run: python3 pipeline/align/run_align.py selftest
+      - name: Ausrichten (nur akustisches Modell)
+        run: |
+          set +x
+          mkdir -p work/out
+          python3 pipeline/align/run_align.py run --jobs jobs/align.json --chunk ${{ matrix.idx }} --chunks ${{ matrix.n }} --pub keys/align.pub --out work/out
+      - name: Audio löschen
+        if: always()
+        run: rm -rf work/audio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: al-${{ matrix.idx }}
+          path: |
+            work/out/al-${{ matrix.idx }}.bin
+            work/out/stats.json
+          retention-days: 5
