@@ -1979,9 +1979,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       // Runde 89: Text, der vor 4 s Vordergrundzeit verlassen wird, ist nicht gesehen. Er verhält sich wie ein weggewischter, nicht gespielter Audio- oder Video-Moment (noteUnplayed): Zähler, beim zweiten Mal 30 Tage gesperrt.
       if (prevM && textRef.current) {
         bookText(prevM, prev);
-        if (textSeen.current !== prev && !stateRef.current.momentSeen[prevM.id] && !unplayedNoted.current.has(prevM.id)) {
+        // Auflage des Prüfers: überflogen heißt unter 4 s offen. Ein lange offener Text, dessen Ende nicht registriert wurde, bleibt ungesehen, bekommt aber keinen Wegwischer.
+        const openMs = readClk.current.ms(prevM.id, Date.now());
+        if (textSeen.current !== prev && openMs < TEXT_SEEN_MS && !stateRef.current.momentSeen[prevM.id] && !unplayedNoted.current.has(prevM.id)) {
           unplayedNoted.current.add(prevM.id);
-          diag.current.push(`text: skimmed ${prevM.id} after ${(readClk.current.ms(prevM.id, Date.now()) / 1000).toFixed(1)}s`);
+          diag.current.push(`text: skimmed ${prevM.id} after ${(openMs / 1000).toFixed(1)}s`);
           if (!bad.current.has(prevM.videoId)) {
             const nowSw = clockNow().getTime();
             const r = swipeIfReady(stateRef.current, prevM.id, nowSw, true);
@@ -3087,13 +3089,17 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     textSeen.current = i;
     markSeen(m, 'text');
   };
-  bookTextRef.current = bookText;
   const checkTextEnd = () => {
     const el = textBox.current;
     if (!textRef.current || !el || textSeen.current === idxRef.current) return;
     // Handy: der Text steht auf einem Bildschirm. Das Ende ist sichtbar, wenn nichts gekürzt wurde, sonst erst am Ende des Blatts mit dem ganzen Text (Tipp auf den Text).
     // Desktop: der Text scrollt, gesehen am Ende des Scrollwegs.
     if (deskRef.current || phoneRef.current ? textEndReached(el.scrollTop, el.clientHeight, el.scrollHeight) : !truncRef.current) markTextSeen();
+  };
+  // Runde 89, Auflage des Prüfers: der Takt prüft auch das Textende neu (Layout kann sich ohne Scroll-Ereignis ändern: Schrift kommt nach, Stufe wechselt)
+  bookTextRef.current = () => {
+    checkTextEnd();
+    bookText();
   };
   useEffect(() => {
     if (form !== 'text') return;
@@ -3276,7 +3282,13 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         mot.current.undoWorld?.();
         mot.current.undoWorld = null;
         endMotion();
-      } else mot.current.undoWorld = null;
+      } else {
+        // Auflage des Prüfers: goTo kann den Nachfolger getauscht haben (pruneBad, readyFirst). React schreibt data-area nur bei geändertem Wert, darum hier auf den Moment stellen, der wirklich steht.
+        const undo = mot.current.undoWorld;
+        mot.current.undoWorld = null;
+        const nm = queue.current[next];
+        if (undo && nm && nm.form !== 'text') dragEl.current?.setAttribute('data-area', nm.area);
+      }
       endMeter(true);
     };
     if (dir === 0) {
@@ -4876,7 +4888,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       })}
       {/* Geister: der vorige Moment (nur Vorschaubild, er wird erst beim Zurückwischen zum Player) und hinter dem letzten Moment die Endseite */}
       {!single && form !== 'text' && queue.current[idx - 1] && (
-        <div className="vslot vghost" style={{ ['--off' as string]: -1 }} aria-hidden="true">
+        <div className="vslot vghost" data-world={ph && queue.current[idx - 1].form !== 'text' ? queue.current[idx - 1].area : undefined} style={{ ['--off' as string]: -1 }} aria-hidden="true">
           {posterOf(queue.current[idx - 1], ph && form === 'audio' ? 'none' : undefined, ph)}
         </div>
       )}
