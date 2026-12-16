@@ -64,7 +64,8 @@ import { HOOK_LINE_PT, hookStep } from './hook';
 import { cleanText, cutText, textParagraphs, FIT_FULL, fitCut, isTruncated, pickCutStep, pickStep, sameFit, sentenceEnds, TEXT_STEPS, versePieces, type TextFit } from './textfit';
 import { makeRng } from './rng';
 import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
-import { addFrames, atRest, CARD_FADE, cardProgress, commitVelocity, dragY, frameSample, incomingOpacity, incomingShift, outgoingOpacity, release, SPRING_BACK, SPRING_BACK_WIDE, SPRING_COMMIT, SPRING_COMMIT_WIDE, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
+import { addFrames, atRest, CARD_FADE, commitVelocity, dragY, frameSample, incomingShift, release, SPRING_BACK_WIDE, SPRING_COMMIT_WIDE, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
+import { decideRelease, dragOffset, FingerVelocity, GLIDE_EASE, GLIDE_SAFETY_MS, glideDuration } from './swipeMotion';
 import { saveGate } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
 import { atEnd, EndLedger, isBackground, onLeave } from './background';
@@ -442,9 +443,12 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Wischübergang: Bühne mit den Seiten und Ebene mit den Overlays bewegen sich gemeinsam, nur transform, direkt geschrieben (ohne React) */
   const stageEl = useRef<HTMLDivElement>(null);
   const uiEl = useRef<HTMLDivElement>(null);
-  const mot = useRef({ y: 0, raf: 0, busy: false });
+  // Runde 89: stop hält die laufende Schlussbewegung an der gezeigten Stelle an (Finger fängt die Karte)
+  const mot = useRef({ y: 0, raf: 0, busy: false, stop: null as null | (() => void) });
   const dragging = useRef(false);
   const vel = useRef(new Velocity());
+  /** Runde 89: Tempo des Fingers aus den letzten 80 ms (Handy-Ansicht) */
+  const vel89 = useRef(new FingerVelocity());
   const pendingRender = useRef(false);
   /** Wechsel mit Feder, auch aus Code, der vor der Definition von navigate steht (useCallback) */
   const navRef = useRef<(next: number) => void>(() => {});
@@ -3086,44 +3090,14 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   // Der Moment folgt dem Finger 1:1. Beim Loslassen entscheiden Strecke (25 Prozent der Höhe) und Tempo (0,4 px/ms), der Rest ist eine Feder mit
   // Geschwindigkeitsübernahme. Am Anfang und Ende des Feeds Gummiband. Animiert wird nur transform. Player-Arbeit (goTo: laden, cue, Vorladen)
   // läuft erst, wenn die Feder zur Ruhe kam, nie währenddessen.
+  // Runde 89 (nur Handy-Ansicht im Hochformat): kein Tempo-Federn mehr. Die Karte folgt dem Finger 1:1 (Gummiband 0,35), beim Loslassen entscheiden 22 Prozent Strecke oder 0,45 px/ms
+  // (Tempo aus den letzten 80 ms), die Schlussbewegung ist eine CSS-transition nur auf transform (180 bis 320 ms, cubic-bezier(0.22, 0.9, 0.24, 1)). Die Vorschau der Nachbarkarte (.ph-ghost)
+  // liegt in .vui, bewegt sich mit der Ebene und ändert nichts je Bild (keine Deckkraft, kein Versatz). goTo läuft erst nach transitionend (oder nach 400 ms Sicherheits-Timeout).
   const paint = (y: number) => {
     mot.current.y = y;
     const t = y || moving() ? `translate3d(0, ${y}px, 0)` : '';
     if (stageEl.current) stageEl.current.style.transform = t;
     if (uiEl.current) uiEl.current.style.transform = t;
-    paintCards(y, !!t);
-  };
-  /**
-   * Runde 83 (Handy-Ansicht, Audio und Video): beim Kartenwechsel blendet die gehende Karte leicht aus (Deckkraft auf 0,6), der Inhalt der ankommenden Karte (Vorschau .ph-ghost in der Ebene
-   * der Oberfläche) blendet von 0,6 auf 1 ein und läuft aus 12 px Versatz auf 0. Nur opacity und transform, kein Layout. Der farbige Hintergrund und die Leisten bleiben unberührt.
-   * Gibt es in der Richtung keine ankommende Karte (Feedende, Gummiband), bleibt die Karte voll sichtbar. Ruhe: alle Angaben weg.
-   */
-  const paintCards = (y: number, on: boolean) => {
-    const feed = dragEl.current;
-    const ui = uiEl.current;
-    if (!feed || !ui) return;
-    if (on) feed.setAttribute('data-ghosts', '');
-    else feed.removeAttribute('data-ghosts');
-    const live = ui.querySelector<HTMLElement>(':scope > .ph-audio, :scope > .ph-video');
-    const gn = ui.querySelector<HTMLElement>(':scope > .ph-ghost[data-dir="next"] > *');
-    const gp = ui.querySelector<HTMLElement>(':scope > .ph-ghost[data-dir="prev"] > *');
-    const go = y < 0 ? gn : y > 0 ? gp : null;
-    const other = y < 0 ? gp : gn;
-    if (other) {
-      other.style.opacity = '';
-      other.style.transform = '';
-    }
-    if (!live || !go || !y) {
-      if (live) live.style.opacity = '';
-      for (const e of [gn, gp]) if (e) { e.style.opacity = ''; e.style.transform = ''; }
-      return;
-    }
-    const h = g.current.h || feed.clientHeight || window.innerHeight;
-    const p = cardProgress(y, h);
-    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    live.style.opacity = String(outgoingOpacity(p));
-    go.style.opacity = String(incomingOpacity(p));
-    go.style.transform = `translate3d(0, ${incomingShift(p, y < 0 ? 1 : -1, reduced)}px, 0)`;
   };
   /** Ebenen nur bewegen, solange gewischt wird (will-change per Attribut, siehe index.css) */
   const setMoving = (on: boolean) => {
@@ -3131,7 +3105,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     else dragEl.current?.removeAttribute('data-moving');
   };
   const stopMotion = () => {
-    window.cancelAnimationFrame(mot.current.raf);
+    // Runde 89: eine laufende Schlussbewegung (transition) bleibt an der gezeigten Stelle stehen
+    mot.current.stop?.();
+    mot.current.stop = null;
+    if (mot.current.raf > 0) window.cancelAnimationFrame(mot.current.raf);
     mot.current.raf = 0;
   };
   const canNext = () => idxRef.current < queue.current.length;
@@ -3170,22 +3147,69 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     };
     mot.current.raf = window.requestAnimationFrame(frame);
   };
+  /**
+   * Runde 89: Schlussbewegung der Handy-Ansicht. Bühne und Ebene fahren per transition auf transform zum Ziel (Compositor, kein Eingriff pro Bild im Hauptthread).
+   * Start im selben Bild wie das Loslassen: vorher ein Style-Flush, damit die Kurve von der gezeigten Stelle ausgeht (kein Sprung). v in px/ms, negativ nach oben.
+   * Ende: transitionend der Bühne oder nach GLIDE_SAFETY_MS. Reduzierte Bewegung: Dauer 0, direkter Wechsel.
+   */
+  const glideTo = (target: number, v: number, onEnd: () => void) => {
+    stopMotion();
+    const els = [stageEl.current, uiEl.current].filter((e): e is HTMLDivElement => !!e);
+    const from = mot.current.y;
+    const rest = Math.abs(target - from);
+    const toward = Math.max(0, target < from ? -v : v);
+    const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dur = els.length ? glideDuration(rest, toward, reduced) : 0;
+    mot.current.busy = true;
+    saveGate.busy = true;
+    if (dur <= 0) {
+      paint(target);
+      onEnd();
+      return;
+    }
+    let finished = false;
+    let timer = 0;
+    const clear = () => {
+      window.clearTimeout(timer);
+      els[0].removeEventListener('transitionend', onTe);
+      for (const e of els) e.style.transition = '';
+    };
+    const end = () => {
+      if (finished) return;
+      finished = true;
+      clear();
+      mot.current.raf = 0;
+      mot.current.stop = null;
+      paint(target);
+      onEnd();
+    };
+    const onTe = (ev: TransitionEvent) => {
+      if (ev.target === els[0] && ev.propertyName === 'transform') end();
+    };
+    // Der Finger fängt die Karte: an der gezeigten Stelle einfrieren (erst lesen, dann die transition entfernen)
+    mot.current.stop = () => {
+      if (finished) return;
+      finished = true;
+      const m = new DOMMatrixReadOnly(getComputedStyle(els[0]).transform);
+      clear();
+      mot.current.raf = 0;
+      paint(m.m42);
+    };
+    void els[0].offsetHeight;
+    els[0].addEventListener('transitionend', onTe);
+    timer = window.setTimeout(end, GLIDE_SAFETY_MS);
+    mot.current.raf = -1;
+    for (const e of els) e.style.transition = `transform ${dur}ms ${GLIDE_EASE}`;
+    paint(target);
+  };
   /** Seite wechseln (dir 1 nach oben, -1 nach unten) oder zurückfedern (0). v in px/ms, negativ nach oben. */
   const settle = (dir: 1 | -1 | 0, v: number) => {
     const H = g.current.h || dragEl.current?.clientHeight || window.innerHeight;
-    if (dir === 0) {
-      // Brief 23 (iOS): ein im Wisch-Handler gestarteter Nachbar bleibt nicht laufen, wenn die Seite zurückfedert
-      undoGesturePlay();
-      // Runde 83 (nur Handy-Ansicht): Tempo zum Ziel hin wird begrenzt, die Seite federt nie über die Ruhelage hinaus (kein Nachfedern). Mac und Querformat federn wie vor Runde 83.
-      const back = phoneRef.current ? SPRING_BACK : SPRING_BACK_WIDE;
-      springTo(0, phoneRef.current ? commitVelocity(mot.current.y, v * 1000, SPRING_BACK) : v * 1000, back, () => {
-        endMotion();
-        endMeter(true);
-      });
-      return;
-    }
-    const target = -dir * H;
-    springTo(target, commitVelocity(mot.current.y - target, v * 1000, phoneRef.current ? SPRING_COMMIT : SPRING_COMMIT_WIDE), phoneRef.current ? SPRING_COMMIT : SPRING_COMMIT_WIDE, () => {
+    const onBack = () => {
+      endMotion();
+      endMeter(true);
+    };
+    const onCommit = () => {
       const next = idxRef.current + dir;
       // Erst jetzt die Arbeit: Player laden, Nachbarn vorladen, Zustand schreiben. Die Bühne bleibt bis zur neuen Zeichnung am Ziel stehen.
       goTo(next);
@@ -3194,7 +3218,18 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         endMotion();
       }
       endMeter(true);
-    });
+    };
+    if (dir === 0) {
+      // Brief 23 (iOS): ein im Wisch-Handler gestarteter Nachbar bleibt nicht laufen, wenn die Seite zurückfedert
+      undoGesturePlay();
+      if (phoneRef.current) return glideTo(0, v, onBack);
+      // Mac und Querformat federn wie vor Runde 83
+      springTo(0, v * 1000, SPRING_BACK_WIDE, onBack);
+      return;
+    }
+    const target = -dir * H;
+    if (phoneRef.current) return glideTo(target, v, onCommit);
+    springTo(target, commitVelocity(mot.current.y - target, v * 1000, SPRING_COMMIT_WIDE), SPRING_COMMIT_WIDE, onCommit);
   };
   /** Wechsel ohne Finger (Moment zu Ende, Rückmeldung, For-you-Karte): mit derselben Feder, aus der Ruhe. Desktop, Text, Einzelplayer und reduzierte Bewegung wechseln sofort. */
   const navigate = (next: number) => {
@@ -3632,6 +3667,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     Object.assign(r, { x: e.clientX, y: e.clientY, t: Date.now(), moved: grabbed, axis: grabbed ? 'v' : '', base: mot.current.y, h: dragEl.current?.clientHeight || window.innerHeight, fired: false, dx: 0, dy: 0 });
     vel.current.reset();
     vel.current.push(e.timeStamp, e.clientY);
+    vel89.current.reset();
+    vel89.current.push(e.timeStamp, e.clientY);
     if (!single && !textRef.current) startMeter();
     if (grabbed) dragging.current = true;
     window.clearTimeout(r.long);
@@ -3661,6 +3698,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     r.dx = e.clientX - r.x;
     r.dy = e.clientY - r.y;
     vel.current.push(e.timeStamp, e.clientY);
+    vel89.current.push(e.timeStamp, e.clientY);
     if (Math.abs(r.dy) > 10 || Math.abs(r.dx) > 10) {
       r.moved = true;
       gestureUsed.current = true;
@@ -3675,7 +3713,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         saveGate.busy = true;
       }
     }
-    if (dragging.current && r.axis === 'v') paint(dragY(r.base + r.dy, r.h, canNext(), canPrev()));
+    if (dragging.current && r.axis === 'v') paint(phoneRef.current ? dragOffset(r.base + r.dy, r.h, canNext(), canPrev()) : dragY(r.base + r.dy, r.h, canNext(), canPrev()));
   };
   const onUp = (e: React.PointerEvent) => {
     const r = g.current;
@@ -3720,9 +3758,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       dragging.current = false;
       if (r.moved) {
         vel.current.push(e.timeStamp, e.clientY);
-        const v = vel.current.at(e.timeStamp);
+        vel89.current.push(e.timeStamp, e.clientY);
+        const ph89 = phoneRef.current;
+        const v = ph89 ? vel89.current.at() : vel.current.at(e.timeStamp);
         const y = mot.current.y;
-        const res = release(y, v, r.h, canNext(), canPrev());
+        const res = ph89 ? decideRelease(y, v, r.h, canNext(), canPrev()) : release(y, v, r.h, canNext(), canPrev());
         // Brief 23 (iOS): der Zielmoment startet jetzt, noch im Handler der Berührung, die Feder läuft derweil
         if (res === 'next') playInGesture(idxRef.current + 1);
         else if (res === 'prev') playInGesture(idxRef.current - 1);
@@ -4943,7 +4983,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       {ph && m && !forYou && form === 'video' && (
         <PhoneVideo m={m} live={active} speaker={speakerLine(m.channel)} info={phInfo} onSource={fullVideoUrl(m) ? openFull : undefined} cues={m.cues ?? NO_CUES} cueIdx={shownCue.current} captionsOn={captionsOn && hasCues(m)} rate={rateOf(state.settings)} notes={phNotes} />
       )}
-      {/* Runde 83: Vorschau der ankommenden Karte (voriger und nächster Moment) eine Höhe über und unter der echten Karte, sichtbar nur beim Kartenwechsel (siehe paintCards) */}
+      {/* Runde 83: Vorschau der ankommenden Karte (voriger und nächster Moment) eine Höhe über und unter der echten Karte, sichtbar nur beim Kartenwechsel (data-moving am Feed).
+          Runde 89: Aufbau wie die echte Karte (Quelle-Taste, Platz für die Notizzeile, Titelbild), damit beim Einrasten nichts umbricht oder nachrutscht. */}
       {ph && m && !forYou && (form === 'audio' || form === 'video') &&
         (['prev', 'next'] as const).map((side) => {
           const nb = queue.current[idx + (side === 'next' ? 1 : -1)];
@@ -4952,9 +4993,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           return (
             <div key={`${side}${nb.id}`} className="ph-ghost" data-dir={side} aria-hidden="true" {...({ inert: '' } as object)}>
               {form === 'audio' ? (
-                <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={-1} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={false} />
+                <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} onSource={fullVideoUrl(nb) ? noopSource : undefined} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={-1} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={phNotes} />
               ) : (
-                <PhoneVideo ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} cues={nb.cues ?? NO_CUES} cueIdx={-2} captionsOn={caps} rate={rateOf(state.settings)} notes={false} />
+                <PhoneVideo ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} onSource={fullVideoUrl(nb) ? noopSource : undefined} cues={nb.cues ?? NO_CUES} cueIdx={-2} captionsOn={caps} rate={rateOf(state.settings)} notes={phNotes} />
               )}
             </div>
           );
@@ -5133,6 +5174,8 @@ function ActionButton({ label, aria, testid, onClick, on, fill = true, icon, dis
 /** Runde 83: Vorschau der ankommenden Karte ist nicht bedienbar, diese Griffe tun nichts */
 const NO_INFO = { onPointerDown: () => {}, onPointerMove: () => {}, onPointerCancel: () => {} };
 const NO_CUES: readonly [number, string][] = [];
+/** Runde 89: die Vorschau trägt die Quelle-Taste wie die echte Karte (gleicher Aufbau), sie tut nichts (inert, keine Zeiger) */
+const noopSource = () => {};
 
 /** Vorschaubild eines Moments: Video über dem IFrame, Audio mit Cover. Text hat keins. */
 /** calm (Runde 83, Handy-Ansicht, Nachbarkarte): lädt das Standbild nicht, steht eine ruhige dunkle Fläche ohne Rahmen und ohne Bruchbild-Symbol */

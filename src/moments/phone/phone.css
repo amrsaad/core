@@ -201,13 +201,13 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
   .pvc-row[data-role='prev'] { display: none; }
 }
 
-/* Runde 83: Vorschau der ankommenden Karte beim Kartenwechsel. Sie liegt eine Höhe über oder unter der echten Karte in derselben Ebene (.vui), sichtbar nur, solange gewischt wird
-   (data-ghosts am Feed). Deckkraft und Versatz setzt der Feed je Bild (nur opacity und transform), die gehende Karte blendet in derselben Rechnung leicht aus. */
-.ph-ghost { position: absolute; inset: 0; display: none; pointer-events: none; }
-.vfeed[data-ghosts] .ph-ghost { display: block; }
+/* Runde 83: Vorschau der ankommenden Karte beim Kartenwechsel. Sie liegt eine Höhe über oder unter der echten Karte in derselben Ebene (.vui) und fährt mit ihr, ohne eigene Bewegung.
+   Runde 89: die Vorschau ist immer gelayoutet (visibility statt display none, damit Schriftstufe und Zeilenumbruch schon an der echten Breite gemessen sind) und sichtbar, solange data-moving
+   am Feed steht (ab dem Aufsetzen des Fingers, also vor dem ersten Bild der Bewegung). Keine Deckkraft, kein Versatz, kein will-change an den Karten (die Ebene .vui trägt es, siehe index.css). */
+.ph-ghost { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.vfeed[data-moving] .ph-ghost { visibility: visible; }
 .ph-ghost[data-dir='next'] { transform: translate3d(0, 100%, 0); }
 .ph-ghost[data-dir='prev'] { transform: translate3d(0, -100%, 0); }
-.vfeed[data-moving] .vui > .ph-audio, .vfeed[data-moving] .vui > .ph-video, .vfeed[data-moving] .ph-ghost > * { will-change: opacity, transform; }
 
 /* Audio: Feld mit dem mitlaufenden Text (Runde 51e, starre Spalte, siehe PhoneLyrics.tsx). Die Karte hat Innenabstand, oben optional das Titelbild (Quadrat), darunter .ph-lyr-body.
    Alle Zeilen haben dieselbe Schrift (22 px, Zeilenhöhe 30 px, Gewicht 600, arabisch Amiri 25 px, 400), dieselbe Klemmung (--clamp, eine für alle) und damit immer dieselbe Höhe: nur Farbe und Deckkraft unterscheiden

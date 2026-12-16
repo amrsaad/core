@@ -264,8 +264,8 @@ export function PhoneAudio(p: PhoneAudioProps) {
   const art = (
     <div className={head ? 'ph-art ph-art-head' : 'ph-art'} data-testid={T('ph-cover-slot')} data-state={phase} data-where={head ? 'head' : 'card'}>
       <Icon name="headphones" size={head ? '24px' : '40px'} className="ph-art-sym" />
-      {/* Runde 83: die Vorschau der Nachbarkarte lädt kein Bild (nur der aktive Moment fragt sein Titelbild an) */}
-      {src && !p.ghost && (
+      {/* Runde 89: auch die Vorschau der Nachbarkarte zeigt ihr Titelbild (die kleine Variante ist idx+1 vorgeladen, siehe coverAhead), sonst erschiene es erst beim Einrasten. Kein Diagnose-Eintrag (onCover fehlt). */}
+      {src && (
         <img
           key={`c${p.m.id}${orig ? 'o' : ''}`}
           ref={img}

@@ -550,7 +550,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const live = q('.vui > .ph-audio, .vui > .ph-video'); const gn = q('.vui > .ph-ghost[data-dir=next] > *');
           const mo = window.__core.motion();
           rec.s.push({ t, y: vui.top, bar: bar ? bar.top : null, head: head ? head.top : null, busy: mo.busy, raf: mo.raf, drag: mo.drag, lo: live ? +getComputedStyle(live).opacity : null,
-            go: gn ? +getComputedStyle(gn).opacity : null, gtxt: gn ? gn.textContent.slice(0, 80) : null, gshow: gn ? getComputedStyle(gn.parentElement).display : null,
+            go: gn ? +getComputedStyle(gn).opacity : null, gtxt: gn ? gn.textContent.slice(0, 80) : null, gshow: gn ? getComputedStyle(gn.parentElement).visibility : null, // Runde 89: Vorschau ist sichtbar (visible) oder verborgen (hidden), nicht mehr display
+
             mats: [q('.vui'), q('.vstage'), gn && gn.parentElement, gn, live].map(mat), idx: window.__core.idx() });
           requestAnimationFrame(loop);
         };
@@ -612,9 +613,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${T}: nach dem Loslassen ist die Bewegung nach höchstens 700 ms zu Ende (Feder rund 320 ms, Rest ist Reserve für langsame Rechner)`] = endT <= 700;
         c[`${T}: kein Überschwingen, die Karte läuft monoton auf das Ziel zu und nie mehr als 1 px darüber hinaus`] = rel.length >= 3 && monotone && Y.every((v) => v >= target - 1);
         c[`${T}: auf Ebene, Bühne und Vorschau wirkt nur eine Verschiebung (keine Skalierung, keine Drehung)`] = S.every((v) => v.mats.every(onlyTranslate));
-        c[`${T}: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und halb durchsichtig (0,6 bis unter 1), die gehende leicht ausgeblendet (über 0,6 bis unter 1)`] = !!mid && mid.gshow === 'block' && mid.go !== null && mid.go >= 0.6 - 0.001 && mid.go < 1 && mid.lo > 0.6 - 0.001 && mid.lo < 1;
+        // Runde 89: keine Überblendung mehr, beide Karten sind während der Bewegung voll deckend (Deckkraft genau 1), die Vorschau ist sichtbar
+        c[`${T}: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und voll deckend, die gehende ebenso (keine Überblendung)`] = !!mid && mid.gshow === 'visible' && mid.go === 1 && mid.lo === 1;
         c[`${T}: die ankommende Karte zeigt den nächsten Moment (Titel der Vorschau enthält seine Nummer)`] = !!mid && String(mid.gtxt).includes(String(nextNum));
-        c[`${T}: am Ende deckend (Deckkraft genau 1), Vorschau wieder weg, der nächste Moment steht`] = endS.lo === 1 && (endS.go === null || endS.gshow === 'none') && (await pg.evaluate((n) => window.__core.moment().id.includes(String(n).padStart(7, '0')), nextNum));
+        c[`${T}: am Ende deckend (Deckkraft genau 1), Vorschau wieder weg, der nächste Moment steht`] = endS.lo === 1 && (endS.go === null || endS.gshow === 'hidden') && (await pg.evaluate((n) => window.__core.moment().id.includes(String(n).padStart(7, '0')), nextNum));
         // zu kurzer Wisch: Zurückschnappen ohne Nachfedern
         {
           await pg.evaluate(REC83);
@@ -644,7 +646,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const Ya = busy.map((v) => v.y);
           let m2 = true; for (let i = 1; i < Ya.length; i++) if (Ya[i] > Ya[i - 1] + 0.5) m2 = false;
           r.notes[`${T} automatisch`] = { frames: busy.length, dur: Math.round(dur), minY: Math.min(...Ya), mono: m2, mats: au.s.every((v) => v.mats.every(onlyTranslate)), minLo: Math.min(...busy.map((v) => v.lo)), minGo: Math.min(...busy.map((v) => v.go ?? 9)), lastLo: au.s[au.s.length - 1].lo, idx: au.s[au.s.length - 1].idx };
-          c[`${T}: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, mit Überblendung`] = busy.length >= 3 && dur <= 700 && m2 && Ya.every((v) => v >= target - 1) && au.s.every((v) => v.mats.every(onlyTranslate)) && busy.some((v) => v.go !== null && v.go < 1 && v.lo < 1) && au.s[au.s.length - 1].lo === 1;
+          c[`${T}: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, ohne Überblendung (Runde 89)`] = busy.length >= 3 && dur <= 700 && m2 && Ya.every((v) => v >= target - 1) && au.s.every((v) => v.mats.every(onlyTranslate)) && busy.every((v) => v.lo === 1 && (v.go === null || v.go === 1)) && au.s[au.s.length - 1].lo === 1;
         }
         c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
         await o.browser.close();

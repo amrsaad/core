@@ -15,23 +15,17 @@ const feedCss = read('src/components/feed.css');
 const swipeSrc = read('src/moments/swipe.ts');
 
 describe('Runde 83 Teil A: Kartenwechsel', () => {
-  it('Federn: Seitenwechsel und Zurückschnappen kritisch gedämpft (damping 1)', () => {
+  it('Federn: Seitenwechsel und Zurückschnappen kritisch gedämpft (damping 1), Mac und Querformat unverändert (swipe.ts); die Handy-Ansicht nutzt seit Runde 89 swipeMotion.ts', () => {
     expect(swipeSrc).toMatch(/SPRING_COMMIT: Spring = \{ response: 0\.2, damping: 1 \}/);
     expect(swipeSrc).toMatch(/SPRING_BACK: Spring = \{ response: 0\.26, damping: 1 \}/);
-  });
-  it('Zurückschnappen übernimmt das Tempo des Fingers nur begrenzt (nie über die Ruhelage)', () => {
-    expect(feed).toContain('phoneRef.current ? commitVelocity(mot.current.y, v * 1000, SPRING_BACK) : v * 1000');
-    // Mac und Querformat behalten die Federn von vor Runde 83
     expect(swipeSrc).toMatch(/SPRING_COMMIT_WIDE: Spring = \{ response: 0\.28, damping: 1 \}/);
     expect(swipeSrc).toMatch(/SPRING_BACK_WIDE: Spring = \{ response: 0\.36, damping: 0\.86 \}/);
-    expect(feed).toContain('const back = phoneRef.current ? SPRING_BACK : SPRING_BACK_WIDE;');
+    expect(feed).toContain('springTo(0, v * 1000, SPRING_BACK_WIDE, onBack);');
   });
-  it('die Überblendung schreibt nur opacity und transform (kein Layout, keine Skalierung, keine Drehung)', () => {
-    const fn = feed.slice(feed.indexOf('const paintCards = '), feed.indexOf('/** Ebenen nur bewegen'));
-    expect(fn).toContain('.style.opacity');
-    expect(fn).toContain('.style.transform');
-    expect(fn).not.toMatch(/scale|rotate|\.style\.(top|left|height|width|margin|padding)/);
-    expect(fn).toContain('translate3d(0, ${incomingShift(');
+  it('Runde 89: die Überblendung der Karten ist weg, die Vorschau schreibt je Bild nichts (kein paintCards, keine Deckkraft)', () => {
+    expect(feed).not.toContain('const paintCards');
+    const paint = feed.slice(feed.indexOf('const paint = '), feed.indexOf('/** Ebenen nur bewegen'));
+    expect(paint).not.toMatch(/opacity|ghost|querySelector/);
   });
   it('Leisten und Reiterleiste liegen außerhalb der bewegten Ebenen (.vstage, .vui), die Vorschau liegt in .vui', () => {
     const ui = feed.indexOf('<div className="vui" ref={uiEl}>');
@@ -41,9 +35,9 @@ describe('Runde 83 Teil A: Kartenwechsel', () => {
     expect(ghost).toBeGreaterThan(ui);
     expect(ghost).toBeLessThan(bar);
   });
-  it('Vorschau: eine Höhe über und unter der Karte, nur beim Wischen sichtbar, ohne Skalierung', () => {
-    expect(css).toMatch(/\.ph-ghost \{ position: absolute; inset: 0; display: none; pointer-events: none; \}/);
-    expect(css).toContain(".vfeed[data-ghosts] .ph-ghost { display: block; }");
+  it('Vorschau: eine Höhe über und unter der Karte, nur beim Wischen sichtbar (data-moving), ohne Skalierung', () => {
+    expect(css).toContain('.ph-ghost { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }');
+    expect(css).toContain('.vfeed[data-moving] .ph-ghost { visibility: visible; }');
     expect(css).toContain(".ph-ghost[data-dir='next'] { transform: translate3d(0, 100%, 0); }");
     expect(css).toContain(".ph-ghost[data-dir='prev'] { transform: translate3d(0, -100%, 0); }");
     const r83 = css.slice(css.indexOf('Runde 83: Video mit Untertiteln'));
