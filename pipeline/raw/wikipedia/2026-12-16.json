@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-16",
+ "records": [
+  {
+   "sourceId": "wiki:de:Rastertunnelmikroskop",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Rastertunnelmikroskop",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/16",
+    "status": 200
+   },
+   "title": "Rastertunnelmikroskop",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Das Rastertunnelmikroskop gehört zu den Techniken der Rastersondenmikroskopie, welche es ermöglichen, die Flächen gleicher Elektronenzustandsdichte von Oberflächen abzubilden. Das Funktionsprinzip des RTMs basiert auf dem quantenmechanischen Tunneleffekt."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-16T03:57:19.410Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Rastertunnelmikroskop": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Umkhonto we Sizwe",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Umkhonto_we_Sizwe",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/16",
+    "status": 200
+   },
+   "title": "Umkhonto we Sizwe",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Umkhonto we Sizwe war der militärische Arm der Organisation African National Congress (ANC), der sich gegen die Apartheid in Südafrika einsetzte. Das Symbol des Speers wurde gewählt, weil schwarze Afrikaner mit dieser einfachen Waffe jahrhundertelang Kriege geführt haben. Der MK wurde im Jahr 1961 gegründet und legte 1990 die Waffen nieder."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-16T03:57:19.410Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Umkhonto_we_Sizwe": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Helsinki",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Helsinki",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/16",
+    "status": 200
+   },
+   "title": "Helsinki",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Helsinki ist die Hauptstadt Finnlands. Sie liegt in der Landschaft Uusimaa im Süden des Landes an der Küste des Finnischen Meerbusens und ist die nördlichste Hauptstadt eines EU-Mitgliedstaates. Mit 694.392 Einwohnern ist Helsinki die mit Abstand größte Stadt Finnlands und viertgrößte Stadt der Nordischen Länder, nach Kopenhagen, Stockholm und Oslo."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-16T03:57:19.410Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Helsinki": 200
+   }
+  }
+ ]
+}
