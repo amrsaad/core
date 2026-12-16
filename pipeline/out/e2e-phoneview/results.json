@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T04:44:25.986Z",
+ "at": "2026-12-16T09:35:10.180Z",
  "runs": [
   {
    "browser": "chromium",
@@ -10,11 +10,11 @@
     "R83 A video 390x844: nach dem Loslassen ist die Bewegung nach höchstens 700 ms zu Ende (Feder rund 320 ms, Rest ist Reserve für langsame Rechner)": true,
     "R83 A video 390x844: kein Überschwingen, die Karte läuft monoton auf das Ziel zu und nie mehr als 1 px darüber hinaus": true,
     "R83 A video 390x844: auf Ebene, Bühne und Vorschau wirkt nur eine Verschiebung (keine Skalierung, keine Drehung)": true,
-    "R83 A video 390x844: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und halb durchsichtig (0,6 bis unter 1), die gehende leicht ausgeblendet (über 0,6 bis unter 1)": true,
+    "R83 A video 390x844: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und voll deckend, die gehende ebenso (keine Überblendung)": true,
     "R83 A video 390x844: die ankommende Karte zeigt den nächsten Moment (Titel der Vorschau enthält seine Nummer)": true,
     "R83 A video 390x844: am Ende deckend (Deckkraft genau 1), Vorschau wieder weg, der nächste Moment steht": true,
     "R83 A video 390x844: zu kurzer Wisch federt ohne Nachfedern zurück (monoton, nie über die Ruhelage), Deckkraft am Ende 1": true,
-    "R83 A video 390x844: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, mit Überblendung": true,
+    "R83 A video 390x844: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, ohne Überblendung (Runde 89)": true,
     "R83 A video 390x844: keine Seitenfehler": true,
     "R83 A audio 390x844: in der Mitte des Wechsels kein sichtbares Bild mit naturalWidth 0 (kein Bruchbild)": true,
     "R83 A audio 390x844: Videofläche der Vorschau ohne Rahmen (border-width 0, outline none)": true,
@@ -22,11 +22,11 @@
     "R83 A audio 390x844: nach dem Loslassen ist die Bewegung nach höchstens 700 ms zu Ende (Feder rund 320 ms, Rest ist Reserve für langsame Rechner)": true,
     "R83 A audio 390x844: kein Überschwingen, die Karte läuft monoton auf das Ziel zu und nie mehr als 1 px darüber hinaus": true,
     "R83 A audio 390x844: auf Ebene, Bühne und Vorschau wirkt nur eine Verschiebung (keine Skalierung, keine Drehung)": true,
-    "R83 A audio 390x844: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und halb durchsichtig (0,6 bis unter 1), die gehende leicht ausgeblendet (über 0,6 bis unter 1)": true,
+    "R83 A audio 390x844: in der Mitte der Bewegung ist die ankommende Karte (Vorschau) sichtbar und voll deckend, die gehende ebenso (keine Überblendung)": true,
     "R83 A audio 390x844: die ankommende Karte zeigt den nächsten Moment (Titel der Vorschau enthält seine Nummer)": true,
     "R83 A audio 390x844: am Ende deckend (Deckkraft genau 1), Vorschau wieder weg, der nächste Moment steht": true,
     "R83 A audio 390x844: zu kurzer Wisch federt ohne Nachfedern zurück (monoton, nie über die Ruhelage), Deckkraft am Ende 1": true,
-    "R83 A audio 390x844: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, mit Überblendung": true,
+    "R83 A audio 390x844: automatischer Wechsel läuft in höchstens 700 ms, monoton, ohne Skalierung, ohne Überblendung (Runde 89)": true,
     "R83 A audio 390x844: keine Seitenfehler": true,
     "R83 A text 390x844: der neue Text blendet ein (Deckkraft zwischenzeitlich unter 1, nie unter 0,6), am Ende genau 1": true,
     "R83 A text 390x844: nur Verschiebung (keine Skalierung, keine Drehung), höchstens 12 px, am Ende 0": true,
@@ -298,8 +298,8 @@
     "R80 text 375x667 beat Save nach Tipp: Lesezeichen gefüllt in Akzent, data-on, aria-pressed true, Kontrast mindestens 3:1": true,
     "R80 text 375x667 beat Save zweiter Tipp: wieder Umriss": true,
     "R80 text 375x667 keine Seitenfehler": true,
-    "R80 393x852 Textgröße: Stufen nur 0 oder 1, Lesetext und Titel je Stufe fest (lateinisch 17/21 bzw. 15/19, arabisch 17/21 bzw. 16/20)": true,
-    "R80 393x852 Textgröße: lateinische Texte bis 450 Zeichen stehen in der festen Größe (Stufe 0)": true,
+    "R80 393x852 Textgröße: Runde 89: Stufen nur 0 bis 3, Lesetext und Titel je Stufe fest (20/25, 18/23, 17/21, 15/19, arabisch in Stufe 3 16/20)": true,
+    "R80 393x852 Textgröße: lateinische Texte bis 450 Zeichen stehen höchstens in Stufe 2 (Runde 89)": true,
     "R80 393x852 Textgröße: kein lateinischer Text scrollt (320 bis 600 Zeichen), Reserve nicht negativ": true,
     "R80 393x852 Textgröße: Titel größer als Lesetext (lateinisch und arabisch)": true,
     "R80 393x852 Textgröße: arabischer Text mit 450 Zeichen scrollt nicht": true,
@@ -310,20 +310,20 @@
     "R80 393x852 Textgröße: Leerzeile in den Daten gibt zwei Absätze, Abstand eine halbe Zeilenhöhe (1 px Toleranz)": true,
     "R80 393x852 Textgröße: Takeaway behält die gewollten Umbrüche als Absätze mit demselben Abstand": true,
     "R80 393x852 Textgröße: keine Seitenfehler": true,
-    "R80 390x844 Textgröße: Stufen nur 0 oder 1, Lesetext und Titel je Stufe fest (lateinisch 17/21 bzw. 15/19, arabisch 17/21 bzw. 16/20)": true,
-    "R80 390x844 Textgröße: lateinische Texte bis 450 Zeichen stehen in der festen Größe (Stufe 0)": true,
+    "R80 390x844 Textgröße: Runde 89: Stufen nur 0 bis 3, Lesetext und Titel je Stufe fest (20/25, 18/23, 17/21, 15/19, arabisch in Stufe 3 16/20)": true,
+    "R80 390x844 Textgröße: lateinische Texte bis 450 Zeichen stehen höchstens in Stufe 2 (Runde 89)": true,
     "R80 390x844 Textgröße: kein lateinischer Text scrollt (320 bis 600 Zeichen), Reserve nicht negativ": true,
     "R80 390x844 Textgröße: Titel größer als Lesetext (lateinisch und arabisch)": true,
     "R80 390x844 Textgröße: arabischer Text mit 450 Zeichen scrollt nicht": true,
     "R80 390x844 Textgröße: keine Seitenfehler": true,
-    "R80 375x667 Textgröße: Stufen nur 0 oder 1, Lesetext und Titel je Stufe fest (lateinisch 17/21 bzw. 15/19, arabisch 17/21 bzw. 16/20)": true,
+    "R80 375x667 Textgröße: Runde 89: Stufen nur 0 bis 3, Lesetext und Titel je Stufe fest (20/25, 18/23, 17/21, 15/19, arabisch in Stufe 3 16/20)": true,
     "R80 375x667 Textgröße: keine Seitenfehler": true,
     "R78 390x844 brain Farbwelt des Bereichs über den ganzen Bildschirm (Feed, html, body) und theme-color": true,
     "R78 390x844 brain Meta-Zeile \"Brain · Kanal\": 13/16 px, Gewicht 500, Farbe weich, Rand links 24": true,
     "R78 390x844 brain Text in Source Serif 4, Gewicht 400, Farbe Tinte": true,
     "R78 390x844 brain Titel in Source Serif 4, Gewicht 600, Farbe Tinte": true,
     "R78 390x844 brain Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)": true,
-    "R78 390x844 brain Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21": true,
+    "R78 390x844 brain Text fest 20/29 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 bis 3 (18/26, 17/24, 15/21)": true,
     "R78 390x844 brain kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)": true,
     "R78 390x844 brain Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)": true,
     "R78 390x844 brain keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
@@ -340,7 +340,7 @@
     "R78 390x844 body Text in Source Serif 4, Gewicht 400, Farbe Tinte": true,
     "R78 390x844 body Titel in Source Serif 4, Gewicht 600, Farbe Tinte": true,
     "R78 390x844 body Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)": true,
-    "R78 390x844 body Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21": true,
+    "R78 390x844 body Text fest 20/29 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 bis 3 (18/26, 17/24, 15/21)": true,
     "R78 390x844 body kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)": true,
     "R78 390x844 body Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)": true,
     "R78 390x844 body keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
@@ -357,7 +357,7 @@
     "R78 390x844 beat Text in Source Serif 4, Gewicht 400, Farbe Tinte": true,
     "R78 390x844 beat Titel in Source Serif 4, Gewicht 600, Farbe Tinte": true,
     "R78 390x844 beat Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)": true,
-    "R78 390x844 beat Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21": true,
+    "R78 390x844 beat Text fest 20/29 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 bis 3 (18/26, 17/24, 15/21)": true,
     "R78 390x844 beat kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)": true,
     "R78 390x844 beat Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)": true,
     "R78 390x844 beat keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
@@ -372,9 +372,10 @@
     "R78 390x844 Tasten und Gesten Like schaltet um": true,
     "R78 390x844 Tasten und Gesten Save schaltet um": true,
     "R78 390x844 Tasten und Gesten Share öffnet das Blatt": true,
+    "R78 390x844 Tasten und Gesten Doppeltipp trifft den Lesetext, nicht die Quellenzeile, kein zweiter Tab": true,
     "R78 390x844 Tasten und Gesten Doppeltipp auf den Text zeigt das Herz und markiert Like": true,
     "R78 390x844 Tasten und Gesten Wisch nach oben geht zum nächsten, nach unten zum vorigen Text": true,
-    "R78 390x844 langer Text feste Größe (Stufe 0 oder die eine Ausweichstufe 1), kein Scrollen, Strich nicht sichtbar": true,
+    "R78 390x844 langer Text feste Größe (Stufe 0 bis 3), kein Scrollen, Strich nicht sichtbar": true,
     "R78 390x844 langer Text keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
     "R78 390x844 langer Text Textfeld ganz zwischen Kopf und Leiste": true,
     "R78 390x844 langer Text Inhalt links im Rand, höchstens bis 36 px vor dem rechten Fensterrand, ab 24 px links": true,
@@ -392,7 +393,7 @@
     "R78 390x844 langer Titel kurzer Text arabisch Inhalt rechts im Rand, höchstens bis 36 px vor dem rechten Fensterrand, ab 24 px links": true,
     "R78 390x844 langer Titel kurzer Text arabisch nichts abgeschnitten (Inhalt passt in das Textfeld)": true,
     "R78 390x844 langer Titel kurzer Text arabisch Leiste im Fenster": true,
-    "R78 390x844 scrollender Text Ausweichstufe 15/21, scrollt (letzter Ausweg)": true,
+    "R78 390x844 scrollender Text Stufe 3 mit 15/21, scrollt (letzter Ausweg)": true,
     "R78 390x844 scrollender Text Strich sichtbar: 3 px breit, 14 px vom rechten Rand, gleiche Ober- und Unterkante wie das Textfeld": true,
     "R78 390x844 scrollender Text Strich: Grund in Leistenfarbe, Füllung in Akzentfarbe": true,
     "R78 390x844 scrollender Text Fortschritt am Anfang 0": true,
@@ -467,7 +468,7 @@
     "R78 375x667 brain Text in Source Serif 4, Gewicht 400, Farbe Tinte": true,
     "R78 375x667 brain Titel in Source Serif 4, Gewicht 600, Farbe Tinte": true,
     "R78 375x667 brain Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)": true,
-    "R78 375x667 brain Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21": true,
+    "R78 375x667 brain Text fest 20/29 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 bis 3 (18/26, 17/24, 15/21)": true,
     "R78 375x667 brain kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)": true,
     "R78 375x667 brain Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)": true,
     "R78 375x667 brain keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
@@ -484,7 +485,7 @@
     "R78 375x667 body Text in Source Serif 4, Gewicht 400, Farbe Tinte": true,
     "R78 375x667 body Titel in Source Serif 4, Gewicht 600, Farbe Tinte": true,
     "R78 375x667 body Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)": true,
-    "R78 375x667 body Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21": true,
+    "R78 375x667 body Text fest 20/29 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 bis 3 (18/26, 17/24, 15/21)": true,
     "R78 375x667 body kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)": true,
     "R78 375x667 body Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)": true,
     "R78 375x667 body keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
@@ -501,7 +502,7 @@
     "R78 375x667 beat Text in Source Serif 4, Gewicht 400, Farbe Tinte": true,
     "R78 375x667 beat Titel in Source Serif 4, Gewicht 600, Farbe Tinte": true,
     "R78 375x667 beat Rand links 24 und rechts 36 (Polster und gemessene Kanten des Textes)": true,
-    "R78 375x667 beat Text fest 17/24 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 mit 15/21": true,
+    "R78 375x667 beat Text fest 20/29 px (Stufe 0, auch der kurze Text wird nicht größer gesetzt), nur bei Platzmangel Stufe 1 bis 3 (18/26, 17/24, 15/21)": true,
     "R78 375x667 beat kein Rahmen, keine Karte (Strich am Zitat 0, keine Fläche)": true,
     "R78 375x667 beat Strich passt der Text auf eine Seite: nicht sichtbar (kein Scrollen, kein messbarer Fortschritt)": true,
     "R78 375x667 beat keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
@@ -516,9 +517,10 @@
     "R78 375x667 Tasten und Gesten Like schaltet um": true,
     "R78 375x667 Tasten und Gesten Save schaltet um": true,
     "R78 375x667 Tasten und Gesten Share öffnet das Blatt": true,
+    "R78 375x667 Tasten und Gesten Doppeltipp trifft den Lesetext, nicht die Quellenzeile, kein zweiter Tab": true,
     "R78 375x667 Tasten und Gesten Doppeltipp auf den Text zeigt das Herz und markiert Like": true,
     "R78 375x667 Tasten und Gesten Wisch nach oben geht zum nächsten, nach unten zum vorigen Text": true,
-    "R78 375x667 langer Text feste Größe (Stufe 0 oder die eine Ausweichstufe 1), kein Scrollen, Strich nicht sichtbar": true,
+    "R78 375x667 langer Text feste Größe (Stufe 0 bis 3), kein Scrollen, Strich nicht sichtbar": true,
     "R78 375x667 langer Text keine Überschneidung (Meta-Zeile, Titel, Text, Fuß, Strich, Leiste, Kopf)": true,
     "R78 375x667 langer Text Textfeld ganz zwischen Kopf und Leiste": true,
     "R78 375x667 langer Text Inhalt links im Rand, höchstens bis 36 px vor dem rechten Fensterrand, ab 24 px links": true,
@@ -536,7 +538,7 @@
     "R78 375x667 langer Titel kurzer Text arabisch Inhalt rechts im Rand, höchstens bis 36 px vor dem rechten Fensterrand, ab 24 px links": true,
     "R78 375x667 langer Titel kurzer Text arabisch nichts abgeschnitten (Inhalt passt in das Textfeld)": true,
     "R78 375x667 langer Titel kurzer Text arabisch Leiste im Fenster": true,
-    "R78 375x667 scrollender Text Ausweichstufe 15/21, scrollt (letzter Ausweg)": true,
+    "R78 375x667 scrollender Text Stufe 3 mit 15/21, scrollt (letzter Ausweg)": true,
     "R78 375x667 scrollender Text Strich sichtbar: 3 px breit, 14 px vom rechten Rand, gleiche Ober- und Unterkante wie das Textfeld": true,
     "R78 375x667 scrollender Text Strich: Grund in Leistenfarbe, Füllung in Akzentfarbe": true,
     "R78 375x667 scrollender Text Fortschritt am Anfang 0": true,
@@ -2460,16 +2462,16 @@
      ]
     },
     "R83 A video 390x844 Messung": {
-     "frames": 89,
-     "drag": 21,
-     "rel": 19,
-     "endMs": 322,
-     "minY": -843.5127563476562,
+     "frames": 90,
+     "drag": 22,
+     "rel": 21,
+     "endMs": 351,
+     "minY": -844,
      "mid": {
       "y": -420,
-      "lo": 0.800948,
-      "go": 0.799052,
-      "show": "block",
+      "lo": 1,
+      "go": 1,
+      "show": "visible",
       "txt": "Body · Kanal body · Dr. Test 3Testmoment 183 body, ein kurzer Satz"
      },
      "last": {
@@ -2478,18 +2480,18 @@
      }
     },
     "R83 A video 390x844 Zurückschnappen": {
-     "frames": 19,
+     "frames": 20,
      "first": -60,
-     "max": -0.44199979305267334
+     "max": -0.0003959474270232022
     },
     "R83 A video 390x844 automatisch": {
      "frames": 21,
      "dur": 333,
-     "minY": -843.5747680664062,
+     "minY": -844,
      "mono": true,
      "mats": true,
-     "minLo": 0.600202,
-     "minGo": 0.600376,
+     "minLo": 1,
+     "minGo": 1,
      "lastLo": 1,
      "idx": 3
     },
@@ -2498,16 +2500,16 @@
      "nb": []
     },
     "R83 A audio 390x844 Messung": {
-     "frames": 84,
-     "drag": 21,
-     "rel": 18,
-     "endMs": 315,
-     "minY": -843.42919921875,
+     "frames": 90,
+     "drag": 22,
+     "rel": 20,
+     "endMs": 348,
+     "minY": -844,
      "mid": {
       "y": -420,
-      "lo": 0.800948,
-      "go": 0.799052,
-      "show": "block",
+      "lo": 1,
+      "go": 1,
+      "show": "visible",
       "txt": "Body · Kanal body · Dr. Test 2Testmoment 130 body, ein Satz mit etwas mehr Text "
      },
      "last": {
@@ -2516,23 +2518,23 @@
      }
     },
     "R83 A audio 390x844 Zurückschnappen": {
-     "frames": 19,
+     "frames": 20,
      "first": -60,
-     "max": -0.44013479351997375
+     "max": -0.00038913165917620063
     },
     "R83 A audio 390x844 automatisch": {
-     "frames": 20,
-     "dur": 317,
-     "minY": -843.5419921875,
+     "frames": 21,
+     "dur": 333,
+     "minY": -844,
      "mono": true,
      "mats": true,
-     "minLo": 0.600217,
-     "minGo": 0.634133,
+     "minLo": 1,
+     "minGo": 1,
      "lastLo": 1,
      "idx": 3
     },
     "R83 A text 390x844 Messung": {
-     "frames": 36,
+     "frames": 37,
      "minO": 0.6,
      "maxY": 12,
      "last": {
@@ -3286,29 +3288,29 @@
       "n": 171,
       "tfit": "0",
       "tscroll": "no",
-      "body": 17,
-      "bodyLh": 24,
-      "hook": 21,
-      "spare": 192,
+      "body": 20,
+      "bodyLh": 29,
+      "hook": 25,
+      "spare": 68,
       "len": 317,
       "hookLen": 93,
       "lang": "ltr"
      },
      {
       "n": 172,
-      "tfit": "0",
+      "tfit": "1",
       "tscroll": "no",
-      "body": 17,
-      "bodyLh": 24,
-      "hook": 21,
-      "spare": 120,
+      "body": 18,
+      "bodyLh": 26,
+      "hook": 23,
+      "spare": 34,
       "len": 448,
       "hookLen": 93,
       "lang": "ltr"
      },
      {
       "n": 173,
-      "tfit": "0",
+      "tfit": "2",
       "tscroll": "no",
       "body": 17,
       "bodyLh": 24,
@@ -3320,7 +3322,7 @@
      },
      {
       "n": 174,
-      "tfit": "0",
+      "tfit": "2",
       "tscroll": "no",
       "body": 17,
       "bodyLh": 24,
@@ -3332,19 +3334,19 @@
      },
      {
       "n": 175,
-      "tfit": "0",
+      "tfit": "1",
       "tscroll": "no",
-      "body": 17,
-      "bodyLh": 30,
-      "hook": 21,
-      "spare": 63,
+      "body": 18,
+      "bodyLh": 31,
+      "hook": 23,
+      "spare": 12,
       "len": 457,
       "hookLen": 92,
       "lang": "rtl"
      },
      {
       "n": 176,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "no",
       "body": 16,
       "bodyLh": 26,
@@ -3356,67 +3358,67 @@
      }
     ],
     "R80 393x852 Textgröße arabisch 560 Zeichen": {
-     "tfit": "1",
+     "tfit": "3",
      "tscroll": "no",
      "spare": 73
     },
     "R80 393x852 Textgröße Fließtext 4 Sätze": {
      "paras": 1,
      "notAtStart": true,
-     "lines": 10,
-     "lastWords": 7,
+     "lines": 8,
+     "lastWords": 2,
      "pretty": true,
      "ws": "normal",
      "gap": null,
-     "fql": 24,
+     "fql": 29,
      "bodyTW": "pretty",
      "hookTW": "balance"
     },
     "R80 393x852 Textgröße Absätze": {
      "paras": 2,
-     "notAtStart": true,
-     "lines": 5,
-     "lastWords": 7,
+     "notAtStart": false,
+     "lines": 6,
+     "lastWords": 5,
      "pretty": true,
      "ws": "normal",
-     "gap": 12,
-     "fql": 24,
+     "gap": 14.5,
+     "fql": 29,
      "bodyTW": "pretty",
      "hookTW": "balance"
     },
     "R80 393x852 Textgröße Takeaway": {
      "n": 1,
      "gap": null,
-     "fql": 24
+     "fql": 29
     },
     "R80 390x844 Textgröße Messung": [
      {
       "n": 171,
       "tfit": "0",
       "tscroll": "no",
-      "body": 17,
-      "bodyLh": 24,
-      "hook": 21,
-      "spare": 184,
+      "body": 20,
+      "bodyLh": 29,
+      "hook": 25,
+      "spare": 60,
       "len": 317,
       "hookLen": 93,
       "lang": "ltr"
      },
      {
       "n": 172,
-      "tfit": "0",
+      "tfit": "1",
       "tscroll": "no",
-      "body": 17,
-      "bodyLh": 24,
-      "hook": 21,
-      "spare": 88,
+      "body": 18,
+      "bodyLh": 26,
+      "hook": 23,
+      "spare": 26,
       "len": 448,
       "hookLen": 93,
       "lang": "ltr"
      },
      {
       "n": 173,
-      "tfit": "0",
+      "tfit": "2",
       "tscroll": "no",
       "body": 17,
       "bodyLh": 24,
@@ -3428,7 +3430,7 @@
      },
      {
       "n": 174,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "no",
       "body": 15,
       "bodyLh": 21,
@@ -3440,19 +3442,19 @@
      },
      {
       "n": 175,
-      "tfit": "0",
+      "tfit": "1",
       "tscroll": "no",
-      "body": 17,
-      "bodyLh": 30,
-      "hook": 21,
-      "spare": 55,
+      "body": 18,
+      "bodyLh": 31,
+      "hook": 23,
+      "spare": 4,
       "len": 457,
       "hookLen": 92,
       "lang": "rtl"
      },
      {
       "n": 176,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "no",
       "body": 16,
       "bodyLh": 26,
@@ -3464,14 +3466,14 @@
      }
     ],
     "R80 390x844 Textgröße arabisch 560 Zeichen": {
-     "tfit": "1",
+     "tfit": "3",
      "tscroll": "no",
      "spare": 65
     },
     "R80 375x667 Textgröße Messung": [
      {
       "n": 171,
-      "tfit": "0",
+      "tfit": "2",
       "tscroll": "no",
       "body": 17,
       "bodyLh": 24,
@@ -3483,7 +3485,7 @@
      },
      {
       "n": 172,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "no",
       "body": 15,
       "bodyLh": 21,
@@ -3495,7 +3497,7 @@
      },
      {
       "n": 173,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "no",
       "body": 15,
       "bodyLh": 21,
@@ -3507,7 +3509,7 @@
      },
      {
       "n": 174,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "yes",
       "body": 15,
       "bodyLh": 21,
@@ -3519,7 +3521,7 @@
      },
      {
       "n": 175,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "yes",
       "body": 16,
       "bodyLh": 26,
@@ -3531,7 +3533,7 @@
      },
      {
       "n": 176,
-      "tfit": "1",
+      "tfit": "3",
       "tscroll": "yes",
       "body": 16,
       "bodyLh": 26,
@@ -3546,12 +3548,12 @@
      "kick": "Brain · Kanal brain · Dr. Test 2",
      "hook": [
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      21,
+      25,
       600
      ],
      "body": [
-      17,
-      24,
+      20,
+      29,
       400,
       "0",
       "no"
@@ -3570,25 +3572,25 @@
        "l": 24,
        "t": 151,
        "r": 354,
-       "b": 177.25,
+       "b": 182.25,
        "w": 330,
-       "h": 26.25
+       "h": 31.25
       },
       "body": {
        "l": 24,
-       "t": 195.25,
+       "t": 202.25,
        "r": 354,
-       "b": 243.25,
+       "b": 289.25,
        "w": 330,
-       "h": 48
+       "h": 87
       },
       "origin": null,
       "apply": null,
       "src": {
        "l": 24,
-       "t": 261.25,
+       "t": 309.25,
        "r": 354,
-       "b": 305.25,
+       "b": 353.25,
        "w": 330,
        "h": 44
       }
@@ -3624,12 +3626,12 @@
      "kick": "Body · Kanal body · Dr. Test 3",
      "hook": [
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      21,
+      25,
       600
      ],
      "body": [
-      17,
-      24,
+      20,
+      29,
       400,
       "0",
       "no"
@@ -3648,25 +3650,25 @@
        "l": 24,
        "t": 151,
        "r": 354,
-       "b": 203.5,
+       "b": 213.5,
        "w": 330,
-       "h": 52.5
+       "h": 62.5
       },
       "body": {
        "l": 24,
-       "t": 221.5,
+       "t": 233.5,
        "r": 354,
-       "b": 365.5,
+       "b": 407.5,
        "w": 330,
-       "h": 144
+       "h": 174
       },
       "origin": null,
       "apply": null,
       "src": {
        "l": 24,
-       "t": 383.5,
+       "t": 427.5,
        "r": 354,
-       "b": 427.5,
+       "b": 471.5,
        "w": 330,
        "h": 44
       }
@@ -3702,12 +3704,12 @@
      "kick": "Beat · Kanal beat · Dr. Test 3",
      "hook": [
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      21,
+      25,
       600
      ],
      "body": [
-      17,
-      24,
+      20,
+      29,
       400,
       "0",
       "no"
@@ -3726,25 +3728,25 @@
        "l": 24,
        "t": 151,
        "r": 354,
-       "b": 177.25,
+       "b": 213.5,
        "w": 330,
-       "h": 26.25
+       "h": 62.5
       },
       "body": {
        "l": 24,
-       "t": 195.25,
+       "t": 233.5,
        "r": 354,
-       "b": 267.25,
+       "b": 320.5,
        "w": 330,
-       "h": 72
+       "h": 87
       },
       "origin": null,
       "apply": null,
       "src": {
        "l": 24,
-       "t": 285.25,
+       "t": 340.5,
        "r": 354,
-       "b": 329.25,
+       "b": 384.5,
        "w": 330,
        "h": 44
       }
@@ -3780,24 +3782,24 @@
      "step": "0",
      "scroll": "no",
      "size": [
-      17,
-      24
+      20,
+      29
      ]
     },
     "R78 390x844 langer Titel kurzer Text lateinisch Messung": {
-     "titel": 21,
-     "text": 17,
+     "titel": 25,
+     "text": 20,
      "step": "0",
      "len": 112
     },
     "R78 390x844 langer Titel kurzer Text arabisch Messung": {
-     "titel": 21,
-     "text": 17,
+     "titel": 25,
+     "text": 20,
      "step": "0",
      "len": 101
     },
     "R78 390x844 scrollender Text Messung": {
-     "step": "1",
+     "step": "3",
      "scroll": "yes",
      "prog": {
       "l": 373,
@@ -3841,16 +3843,16 @@
      "scroll": "no",
      "body": [
       "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
-      17,
-      30
+      20,
+      35
      ],
      "hook": [
       "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
-      21
+      25
      ]
     },
     "R78 390x844 arabisch lang Messung": {
-     "step": "1",
+     "step": "3",
      "scroll": "yes",
      "body": [
       "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
@@ -3878,33 +3880,33 @@
        "l": 24,
        "t": 151,
        "r": 354,
-       "b": 177.25,
+       "b": 213.5,
        "w": 330,
-       "h": 26.25
+       "h": 62.5
       },
       "body": {
        "l": 24,
-       "t": 195.25,
+       "t": 233.5,
        "r": 354,
-       "b": 219.25,
+       "b": 262.5,
        "w": 330,
-       "h": 24
+       "h": 29
       },
       "origin": {
        "l": 24,
-       "t": 237.25,
+       "t": 282.5,
        "r": 354,
-       "b": 255.25,
+       "b": 300.5,
        "w": 330,
        "h": 18
       },
       "apply": {
        "l": 24,
-       "t": 273.25,
+       "t": 320.5,
        "r": 354,
-       "b": 317.25,
+       "b": 369.5,
        "w": 330,
-       "h": 44
+       "h": 49
       },
       "src": null
      },
@@ -3923,7 +3925,7 @@
        222
       ],
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      17
+      20
      ]
     },
     "R78 390x844 Takeaway lang Messung": {
@@ -3942,33 +3944,33 @@
        "l": 24,
        "t": 151,
        "r": 354,
-       "b": 177.25,
+       "b": 213.5,
        "w": 330,
-       "h": 26.25
+       "h": 62.5
       },
       "body": {
        "l": 24,
-       "t": 195.25,
+       "t": 233.5,
        "r": 354,
-       "b": 219.25,
+       "b": 262.5,
        "w": 330,
-       "h": 24
+       "h": 29
       },
       "origin": {
        "l": 24,
-       "t": 237.25,
+       "t": 282.5,
        "r": 354,
-       "b": 255.25,
+       "b": 300.5,
        "w": 330,
        "h": 18
       },
       "apply": {
        "l": 24,
-       "t": 273.25,
+       "t": 320.5,
        "r": 354,
-       "b": 509.25,
+       "b": 630.5,
        "w": 330,
-       "h": 236
+       "h": 310
       },
       "src": null
      },
@@ -3987,7 +3989,7 @@
        255
       ],
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      17
+      20
      ]
     },
     "R78 390x844 langer Titel Messung": {
@@ -4000,7 +4002,7 @@
       "h": 315
      },
      "size": 21,
-     "step": "0",
+     "step": "2",
      "scroll": "no"
     },
     "R78 390x844 Blatt Mehr": {
@@ -4071,12 +4073,12 @@
      "kick": "Brain · Kanal brain · Dr. Test 2",
      "hook": [
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      21,
+      25,
       600
      ],
      "body": [
-      17,
-      24,
+      20,
+      29,
       400,
       "0",
       "no"
@@ -4095,25 +4097,25 @@
        "l": 24,
        "t": 112,
        "r": 339,
-       "b": 138.25,
+       "b": 143.25,
        "w": 315,
-       "h": 26.25
+       "h": 31.25
       },
       "body": {
        "l": 24,
-       "t": 156.25,
+       "t": 163.25,
        "r": 339,
-       "b": 204.25,
+       "b": 250.25,
        "w": 315,
-       "h": 48
+       "h": 87
       },
       "origin": null,
       "apply": null,
       "src": {
        "l": 24,
-       "t": 222.25,
+       "t": 270.25,
        "r": 339,
-       "b": 266.25,
+       "b": 314.25,
        "w": 315,
        "h": 44
       }
@@ -4149,12 +4151,12 @@
      "kick": "Body · Kanal body · Dr. Test 3",
      "hook": [
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      21,
+      25,
       600
      ],
      "body": [
-      17,
-      24,
+      20,
+      29,
       400,
       "0",
       "no"
@@ -4173,25 +4175,25 @@
        "l": 24,
        "t": 112,
        "r": 339,
-       "b": 164.5,
+       "b": 205.75,
        "w": 315,
-       "h": 52.5
+       "h": 93.75
       },
       "body": {
        "l": 24,
-       "t": 182.5,
+       "t": 225.75,
        "r": 339,
-       "b": 326.5,
+       "b": 428.75,
        "w": 315,
-       "h": 144
+       "h": 203
       },
       "origin": null,
       "apply": null,
       "src": {
        "l": 24,
-       "t": 344.5,
+       "t": 448.75,
        "r": 339,
-       "b": 388.5,
+       "b": 492.75,
        "w": 315,
        "h": 44
       }
@@ -4227,12 +4229,12 @@
      "kick": "Beat · Kanal beat · Dr. Test 3",
      "hook": [
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      21,
+      25,
       600
      ],
      "body": [
-      17,
-      24,
+      20,
+      29,
       400,
       "0",
       "no"
@@ -4251,25 +4253,25 @@
        "l": 24,
        "t": 112,
        "r": 339,
-       "b": 138.25,
+       "b": 174.5,
        "w": 315,
-       "h": 26.25
+       "h": 62.5
       },
       "body": {
        "l": 24,
-       "t": 156.25,
+       "t": 194.5,
        "r": 339,
-       "b": 228.25,
+       "b": 310.5,
        "w": 315,
-       "h": 72
+       "h": 116
       },
       "origin": null,
       "apply": null,
       "src": {
        "l": 24,
-       "t": 246.25,
+       "t": 330.5,
        "r": 339,
-       "b": 290.25,
+       "b": 374.5,
        "w": 315,
        "h": 44
       }
@@ -4302,7 +4304,7 @@
      0
     ],
     "R78 375x667 langer Text Messung": {
-     "step": "0",
+     "step": "2",
      "scroll": "no",
      "size": [
       17,
@@ -4310,19 +4312,19 @@
      ]
     },
     "R78 375x667 langer Titel kurzer Text lateinisch Messung": {
-     "titel": 21,
-     "text": 17,
+     "titel": 25,
+     "text": 20,
      "step": "0",
      "len": 112
     },
     "R78 375x667 langer Titel kurzer Text arabisch Messung": {
-     "titel": 21,
-     "text": 17,
+     "titel": 25,
+     "text": 20,
      "step": "0",
      "len": 101
     },
     "R78 375x667 scrollender Text Messung": {
-     "step": "1",
+     "step": "3",
      "scroll": "yes",
      "prog": {
       "l": 358,
@@ -4366,16 +4368,16 @@
      "scroll": "no",
      "body": [
       "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
-      17,
-      30
+      20,
+      35
      ],
      "hook": [
       "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
-      21
+      25
      ]
     },
     "R78 375x667 arabisch lang Messung": {
-     "step": "1",
+     "step": "3",
      "scroll": "yes",
      "body": [
       "\"Noto Sans Arabic\", \"Geeza Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
@@ -4403,33 +4405,33 @@
        "l": 24,
        "t": 112,
        "r": 339,
-       "b": 138.25,
+       "b": 174.5,
        "w": 315,
-       "h": 26.25
+       "h": 62.5
       },
       "body": {
        "l": 24,
-       "t": 156.25,
+       "t": 194.5,
        "r": 339,
-       "b": 180.25,
+       "b": 223.5,
        "w": 315,
-       "h": 24
+       "h": 29
       },
       "origin": {
        "l": 24,
-       "t": 198.25,
+       "t": 243.5,
        "r": 339,
-       "b": 216.25,
+       "b": 261.5,
        "w": 315,
        "h": 18
       },
       "apply": {
        "l": 24,
-       "t": 234.25,
+       "t": 281.5,
        "r": 339,
-       "b": 278.25,
+       "b": 359.5,
        "w": 315,
-       "h": 44
+       "h": 78
       },
       "src": null
      },
@@ -4448,11 +4450,11 @@
        222
       ],
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      17
+      20
      ]
     },
     "R78 375x667 Takeaway lang Messung": {
-     "step": "0",
+     "step": "1",
      "scroll": "no",
      "rects": {
       "kick": {
@@ -4467,33 +4469,33 @@
        "l": 24,
        "t": 112,
        "r": 339,
-       "b": 138.25,
+       "b": 140.75,
        "w": 315,
-       "h": 26.25
+       "h": 28.75
       },
       "body": {
        "l": 24,
-       "t": 156.25,
+       "t": 158.75,
        "r": 339,
-       "b": 180.25,
+       "b": 184.75,
        "w": 315,
-       "h": 24
+       "h": 26
       },
       "origin": {
        "l": 24,
-       "t": 198.25,
+       "t": 202.75,
        "r": 339,
-       "b": 216.25,
+       "b": 220.75,
        "w": 315,
        "h": 18
       },
       "apply": {
        "l": 24,
-       "t": 234.25,
+       "t": 238.75,
        "r": 339,
-       "b": 470.25,
+       "b": 518.75,
        "w": 315,
-       "h": 236
+       "h": 280
       },
       "src": null
      },
@@ -4512,7 +4514,7 @@
        255
       ],
       "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
-      17
+      18
      ]
     },
     "R78 375x667 langer Titel Messung": {
@@ -4525,7 +4527,7 @@
       "h": 261.25
      },
      "size": 19,
-     "step": "1",
+     "step": "3",
      "scroll": "no"
     },
     "R78 375x667 Blatt Mehr": {
@@ -4919,14 +4921,14 @@
       "deck play#1 unlock rs=4 muted=false t=100.0",
       "lock: handlers set (playing)",
       "slot0 test0000040:100 state 1",
-      "start: test0000040:100 first sound 47 ms after tab open (yt api waited 0 ms)",
+      "start: test0000040:100 first sound 73 ms after tab open (yt api waited 0 ms)",
       "slot0 test0000040:100 loud: lufs none, gain 0.0 dB (unchanged: off)",
       "deck play skipped (play): one in flight rs=4 muted=false t=100.0",
       "audio: play in gesture test0000040:100 (tap)",
       "deck play#1 ok",
-      "wait: test0000040:100 261 ms to play",
-      "deck: all unlocked 6/6 after 610 ms",
-      "deck: gesture unlock 6 elements ok=5 rejected=0 timeout=1 after 309 ms",
+      "wait: test0000040:100 240 ms to play",
+      "deck: all unlocked 6/6 after 626 ms",
+      "deck: gesture unlock 6 elements ok=5 rejected=0 timeout=1 after 315 ms",
       "deck: gesture swipe unlocked 6/6",
       "vp: iw=393 ih=852 vvh=852 ch=852 sw=390 sh=844 st=59 sb=34 standalone=no ios=16 head=0,103 bar=750,818 feed=0,852 dh=852 sy=0 top=DIV.head band=none pt=DIV.head short=no sbs=none clear=0",
       "ui: overlay vfeed opacity=1.00 bg=1.00 after tab feed/audio",
@@ -4935,7 +4937,7 @@
     },
     "76 Rückweg Diag": [
      "ui: tab switch text to audio via swipe",
-     "deck: start ctx via=swipe gestSeen=1 soundOff=0 unlocked=1 lastGesture=swipe actAge=334",
+     "deck: start ctx via=swipe gestSeen=1 soundOff=0 unlocked=1 lastGesture=swipe actAge=351",
      "deck play#2 start rs=4 muted=false t=100.7",
      "deck play#2 ok"
     ],
@@ -4943,7 +4945,7 @@
      "video: start ctx via=auto gestSeen=0 soundOff=1 unlocked=0 lastGesture=none actAge=n/a",
      "video: preload gate open (first playing), 0 waiting",
      "ui: tab switch video to audio via swipe",
-     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=pointerup actAge=6",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=pointerup actAge=9",
      "deck play#1 start rs=4 muted=false t=100.0",
      "video: preload gate open (first playing), 0 waiting",
      "deck play#1 ok"
@@ -5083,7 +5085,7 @@
     "R75 375x667 Fortschritt": {
      "seek30": true,
      "frac": 0.3125,
-     "fill": 0.3125,
+     "fill": 0.3136462355212355,
      "radius": "2px",
      "trackBg": "color(srgb 0.180392 0.560784 0.454902 / 0.5)",
      "trackOp": "1"
@@ -5545,7 +5547,7 @@
     "R75 Auflagen 2 393x852 Leiste 50 Prozent beat": {
      "seeked": true,
      "frac": 0.51,
-     "fill": 0.5109995487364621,
+     "fill": 0.5129738267148014,
      "bar": {
       "l": 24,
       "t": 750,
@@ -5727,24 +5729,24 @@
      "cc": "fill"
     },
     "57 A 393x852 lat-bild": {
-     "frames": 141,
-     "iRow": 34,
-     "iGone": 40,
+     "frames": 145,
+     "iRow": 35,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 145,
        "d": 0
       }
      },
@@ -5758,24 +5760,24 @@
      ]
     },
     "57 A 393x852 lat-ohne": {
-     "frames": 143,
-     "iRow": 34,
-     "iGone": 38,
+     "frames": 147,
+     "iRow": 36,
+     "iGone": 35,
      "D": {
       "art": {
-       "n": 143,
+       "n": 147,
        "d": 0
       },
       "hook": {
-       "n": 143,
+       "n": 147,
        "d": 0
       },
       "body": {
-       "n": 143,
+       "n": 147,
        "d": 0
       },
       "card": {
-       "n": 143,
+       "n": 147,
        "d": 0
       }
      },
@@ -5789,24 +5791,24 @@
      ]
     },
     "57 A 393x852 ar-bild": {
-     "frames": 141,
-     "iRow": 34,
-     "iGone": 40,
+     "frames": 146,
+     "iRow": 36,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 141,
+       "n": 146,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 146,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 146,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 146,
        "d": 0
       }
      },
@@ -5820,24 +5822,24 @@
      ]
     },
     "57 A 393x852 ar-ohne": {
-     "frames": 142,
-     "iRow": 34,
-     "iGone": 40,
+     "frames": 146,
+     "iRow": 36,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 142,
+       "n": 146,
        "d": 0
       },
       "hook": {
-       "n": 142,
+       "n": 146,
        "d": 0
       },
       "body": {
-       "n": 142,
+       "n": 146,
        "d": 0
       },
       "card": {
-       "n": 142,
+       "n": 146,
        "d": 0
       }
      },
@@ -5851,24 +5853,24 @@
      ]
     },
     "57 C 375x667 lat-bild": {
-     "frames": 139,
-     "iRow": 34,
-     "iGone": 40,
+     "frames": 143,
+     "iRow": 35,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 139,
+       "n": 143,
        "d": 0
       },
       "hook": {
-       "n": 139,
+       "n": 143,
        "d": 0
       },
       "body": {
-       "n": 139,
+       "n": 143,
        "d": 0
       },
       "card": {
-       "n": 139,
+       "n": 143,
        "d": 0
       }
      },
@@ -5882,24 +5884,24 @@
      ]
     },
     "57 C 375x667 lat-ohne": {
-     "frames": 139,
-     "iRow": 34,
-     "iGone": 38,
+     "frames": 143,
+     "iRow": 35,
+     "iGone": 37,
      "D": {
       "art": {
-       "n": 139,
+       "n": 143,
        "d": 0
       },
       "hook": {
-       "n": 139,
+       "n": 143,
        "d": 0
       },
       "body": {
-       "n": 139,
+       "n": 143,
        "d": 0
       },
       "card": {
-       "n": 139,
+       "n": 143,
        "d": 0
       }
      },
@@ -5913,24 +5915,24 @@
      ]
     },
     "57 C 375x667 ar-bild": {
-     "frames": 141,
-     "iRow": 35,
-     "iGone": 41,
+     "frames": 145,
+     "iRow": 36,
+     "iGone": 38,
      "D": {
       "art": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 145,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 145,
        "d": 0
       }
      },
@@ -5944,24 +5946,24 @@
      ]
     },
     "57 C 375x667 ar-ohne": {
-     "frames": 141,
+     "frames": 144,
      "iRow": 35,
-     "iGone": 41,
+     "iGone": 38,
      "D": {
       "art": {
-       "n": 141,
+       "n": 144,
        "d": 0
       },
       "hook": {
-       "n": 141,
+       "n": 144,
        "d": 0
       },
       "body": {
-       "n": 141,
+       "n": 144,
        "d": 0
       },
       "card": {
-       "n": 141,
+       "n": 144,
        "d": 0
       }
      },
@@ -6288,10 +6290,10 @@
      "fit": "0",
      "scroll": "no",
      "viewB": 726,
-     "srcB": 357.75,
+     "srcB": 447,
      "actT": 742,
-     "hookSize": 21,
-     "bodySize": 17
+     "hookSize": 25,
+     "bodySize": 20
     },
     "390x844 text Text lang": {
      "sh": 623,
@@ -6301,17 +6303,17 @@
      "fit": "0",
      "scroll": "no",
      "viewB": 726,
-     "srcB": 573.75,
+     "srcB": 708,
      "actT": 742,
-     "hookSize": 21,
-     "bodySize": 17
+     "hookSize": 25,
+     "bodySize": 20
     },
     "390x844 text Text sehr lang": {
      "sh": 623,
      "ch": 623,
      "hookTop": 149,
      "headB": 103,
-     "fit": "1",
+     "fit": "3",
      "scroll": "no",
      "viewB": 726,
      "srcB": 649.25,
@@ -6327,17 +6329,17 @@
      "fit": "0",
      "scroll": "no",
      "viewB": 567,
-     "srcB": 318.75,
+     "srcB": 408,
      "actT": 583,
-     "hookSize": 21,
-     "bodySize": 17
+     "hookSize": 25,
+     "bodySize": 20
     },
     "375x667 text Text lang": {
      "sh": 503,
      "ch": 503,
      "hookTop": 112,
      "headB": 64,
-     "fit": "0",
+     "fit": "2",
      "scroll": "no",
      "viewB": 567,
      "srcB": 534.75,
@@ -6353,10 +6355,10 @@
      "fit": "0",
      "scroll": "no",
      "viewB": 814,
-     "srcB": 357.75,
+     "srcB": 386.75,
      "actT": 830,
-     "hookSize": 21,
-     "bodySize": 17
+     "hookSize": 25,
+     "bodySize": 20
     },
     "430x932 text Text lang": {
      "sh": 711,
@@ -6366,23 +6368,23 @@
      "fit": "0",
      "scroll": "no",
      "viewB": 814,
-     "srcB": 549.75,
+     "srcB": 647.75,
      "actT": 830,
-     "hookSize": 21,
-     "bodySize": 17
+     "hookSize": 25,
+     "bodySize": 20
     },
     "430x932 text Text sehr lang": {
      "sh": 711,
      "ch": 711,
      "hookTop": 151,
      "headB": 103,
-     "fit": "0",
+     "fit": "1",
      "scroll": "no",
      "viewB": 814,
-     "srcB": 693.75,
+     "srcB": 759.25,
      "actT": 830,
-     "hookSize": 21,
-     "bodySize": 17
+     "hookSize": 23,
+     "bodySize": 18
     },
     "390 video Wischen runter wechselt": {
      "i0": 0,
@@ -6417,7 +6419,7 @@
     },
     "lyric": {
      "cur": "Dritte Zeile mit einem Satz, der ebenfalls umbricht.",
-     "curTop": 242.43382263183594,
+     "curTop": 242.420654296875,
      "curFont": 36,
      "prevFont": 36,
      "nextFont": 36,
@@ -6589,7 +6591,7 @@
       "vis": true
      },
      "count": 0,
-     "small": 0,
+     "small": 1,
      "hook": {
       "l": 84,
       "t": 92,
@@ -7330,7 +7332,7 @@
       "w": 327,
       "h": 411
      },
-     "areaB": 0,
+     "areaB": -120,
      "cardInner": {
       "l": 24,
       "r": 351,
@@ -7387,12 +7389,12 @@
      "next2": null,
      "next3": null,
      "note": {
-      "l": 0,
-      "t": 0,
-      "r": 0,
-      "b": 0,
-      "w": 0,
-      "h": 0
+      "l": 24,
+      "t": -256.5,
+      "r": 351,
+      "b": -234.5,
+      "w": 327,
+      "h": 22
      },
      "noteText": "Captions are off. Turn them on in the menu.",
      "slot": {
@@ -7641,7 +7643,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 1,
+     "small": 2,
      "hook": {
       "l": 84,
       "t": 92,
@@ -7875,7 +7877,7 @@
        "vis": true
       },
       "count": 1,
-      "small": 1,
+      "small": 2,
       "hook": {
        "l": 84,
        "t": 92,
@@ -8122,7 +8124,7 @@
       "vis": true
      },
      "count": 0,
-     "small": 0,
+     "small": 1,
      "hook": {
       "l": 84,
       "t": 92,
@@ -8323,7 +8325,7 @@
       "vis": true
      },
      "count": 0,
-     "small": 0,
+     "small": 1,
      "hook": {
       "l": 84,
       "t": 184,
@@ -9064,7 +9066,7 @@
       "w": 345,
       "h": 445
      },
-     "areaB": 0,
+     "areaB": -120,
      "cardInner": {
       "l": 24,
       "r": 369,
@@ -9121,12 +9123,12 @@
      "next2": null,
      "next3": null,
      "note": {
-      "l": 0,
-      "t": 0,
-      "r": 0,
-      "b": 0,
-      "w": 0,
-      "h": 0
+      "l": 24,
+      "t": -273.5,
+      "r": 369,
+      "b": -251.5,
+      "w": 345,
+      "h": 22
      },
      "noteText": "Captions are off. Turn them on in the menu.",
      "slot": {
@@ -9375,7 +9377,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 1,
+     "small": 2,
      "hook": {
       "l": 84,
       "t": 184,
@@ -9609,7 +9611,7 @@
        "vis": true
       },
       "count": 1,
-      "small": 1,
+      "small": 2,
       "hook": {
        "l": 84,
        "t": 184,
@@ -9856,7 +9858,7 @@
       "vis": true
      },
      "count": 0,
-     "small": 0,
+     "small": 1,
      "hook": {
       "l": 84,
       "t": 184,
@@ -10089,7 +10091,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 1,
+     "small": 2,
      "hook": {
       "l": 84,
       "t": 92,
@@ -10328,7 +10330,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 1,
+     "small": 2,
      "hook": {
       "l": 84,
       "t": 92,
@@ -10394,7 +10396,7 @@
       "w": 327,
       "h": 411
      },
-     "areaB": 0,
+     "areaB": -120,
      "cardInner": {
       "l": 24,
       "r": 351,
@@ -10465,7 +10467,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 0,
+     "small": 1,
      "hook": {
       "l": 32,
       "t": 463,
@@ -10698,7 +10700,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 1,
+     "small": 2,
      "hook": {
       "l": 84,
       "t": 184,
@@ -10937,7 +10939,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 1,
+     "small": 2,
      "hook": {
       "l": 84,
       "t": 184,
@@ -11003,7 +11005,7 @@
       "w": 345,
       "h": 445
      },
-     "areaB": 0,
+     "areaB": -120,
      "cardInner": {
       "l": 24,
       "r": 369,
@@ -11074,7 +11076,7 @@
       "vis": true
      },
      "count": 1,
-     "small": 0,
+     "small": 1,
      "hook": {
       "l": 24,
       "t": 589,
@@ -11480,9 +11482,9 @@
     "Gerät 51d Farben": {
      "audio": {
       "short": true,
-      "html": "rgb(31, 23, 72)",
-      "body": "rgb(31, 23, 72)",
-      "bar": "rgb(31, 23, 72)",
+      "html": "rgb(29, 23, 75)",
+      "body": "rgb(29, 23, 75)",
+      "bar": "rgb(29, 23, 75)",
       "recall": null,
       "end": null,
       "feedSurface": "rgb(20, 23, 29)"
@@ -11555,7 +11557,7 @@
       "head": 156,
       "tabs": 112,
       "hookT": 204,
-      "hookB": 282.75,
+      "hookB": 329,
       "tvT": 156,
       "clear": "53px",
       "top": "calc(calc(59px + 53px) + 44px)",
@@ -11565,7 +11567,7 @@
       "head": 183,
       "tabs": 139,
       "hookT": 231,
-      "hookB": 309.75,
+      "hookB": 356,
       "tvT": 183,
       "clear": "80px",
       "top": "calc(calc(59px + 80px) + 44px)",
@@ -11620,7 +11622,7 @@
     },
     "390x844 Titelbild-Platz Einblendung nach atLine": {
      "sameImg": true,
-     "opAfterLine": 0.99991,
+     "opAfterLine": 1,
      "settled": true
     },
     "390x844 Titelbild-Platz nach dem Laden": {
@@ -11637,7 +11639,7 @@
       "vis": true
      },
      "img": {
-      "op": 0.99991,
+      "op": 1,
       "nw": 96
      },
      "cur": {
@@ -11667,7 +11669,7 @@
      },
      "d": [
       "cover: test0000068:100 late 600ms",
-      "cover: test0000068:100 arrived 4281ms"
+      "cover: test0000068:100 arrived 4299ms"
      ]
     },
     "390x844 Titelbild-Platz kaputt": {
@@ -11830,7 +11832,7 @@
     },
     "393x905 Titelbild-Platz Einblendung nach atLine": {
      "sameImg": true,
-     "opAfterLine": 0.999909,
+     "opAfterLine": 0.999908,
      "settled": true
     },
     "393x905 Titelbild-Platz nach dem Laden": {
@@ -11847,7 +11849,7 @@
       "vis": true
      },
      "img": {
-      "op": 0.999909,
+      "op": 1,
       "nw": 96
      },
      "cur": {
@@ -11877,7 +11879,7 @@
      },
      "d": [
       "cover: test0000068:100 late 600ms",
-      "cover: test0000068:100 arrived 4289ms"
+      "cover: test0000068:100 arrived 4305ms"
      ]
     },
     "393x905 Titelbild-Platz kaputt": {
@@ -12525,7 +12527,7 @@
      "hangendeTransformUebergaenge": 0
     },
     "393x852 Verlauf Zeilenwechsel 4x": {
-     "frames": 332,
+     "frames": 331,
      "maxDt": 16.800000000000182,
      "changes": [
       {
@@ -12613,12 +12615,12 @@
     "51e Messwerte": {
      "393x852 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.3680722891565713,
-      "a": 0.000732421875,
+      "v": 2.889820359281297,
+      "a": 0.0009765625,
       "b": 0.000244140625,
       "c": 0,
-      "d": 39.309999999999945,
-      "dRaw": 39.309999999999945,
+      "d": 48.25999999999976,
+      "dRaw": 48.25999999999976,
       "e": 1,
       "f": 0,
       "fz": 133.40000000000146,
@@ -12638,6 +12640,270 @@
        360,
        40,
        40
+      ],
+      "i": 0,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 116.66666666666667
+       },
+       {
+        "n": 4,
+        "gap": 122.20000000000012
+       },
+       {
+        "n": 4,
+        "gap": 83.36666666666618
+       }
+      ],
+      "minGap": 15.999755859375,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0002,
+       "gap": 15.9998,
+       "pair": [
+        21,
+        22
+       ],
+       "sinceChangeMs": 50,
+       "frame": 38
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 48.26,
+       "dtMs": 16.7,
+       "frame": 990
+      },
+      "dw": {
+       "step": 48.26,
+       "dtMs": 16.7,
+       "frame": 990,
+       "y0": -4002.71,
+       "y1": -4050.97
+      },
+      "k": "11",
+      "kfill": 0,
+      "frames": 1104
+     },
+     "393x852 lateinisch mit Titelbild": {
+      "changes": 25,
+      "v": 2.368263473053773,
+      "a": 0.000732421875,
+      "b": 0.000244140625,
+      "c": 0,
+      "d": 39.54999999999973,
+      "dRaw": 39.54999999999973,
+      "e": 1,
+      "f": 0,
+      "fz": 133.40000000000146,
+      "m": 110,
+      "fz05": 116.80000000000018,
+      "curHs": [
+       40,
+       120,
+       120,
+       200,
+       200,
+       40,
+       200,
+       120,
+       360,
+       200,
+       360,
+       40,
+       40
+      ],
+      "i": 0,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 122.20000000000012
+       },
+       {
+        "n": 4,
+        "gap": 122.23333333333358
+       },
+       {
+        "n": 4,
+        "gap": 77.76666666666763
+       }
+      ],
+      "minGap": 15.999755859375,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0002,
+       "gap": 16.0002,
+       "pair": [
+        21,
+        22
+       ],
+       "sinceChangeMs": 50,
+       "frame": 26
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 39.55,
+       "dtMs": 16.7,
+       "frame": 864
+      },
+      "dw": {
+       "step": 39.55,
+       "dtMs": 16.7,
+       "frame": 864,
+       "y0": -3027.8,
+       "y1": -3067.35
+      },
+      "k": "11",
+      "kfill": 0,
+      "frames": 1093
+     },
+     "393x852 arabisch ohne Titelbild": {
+      "changes": 25,
+      "v": 2.4215568862277066,
+      "a": 0.0009765625,
+      "b": 0.00048828125,
+      "c": 0,
+      "d": 40.440000000000055,
+      "dRaw": 40.440000000000055,
+      "e": 1,
+      "f": 0,
+      "fz": 133.40000000000055,
+      "m": 52,
+      "fz05": 116.70000000000073,
+      "curHs": [
+       124,
+       186,
+       186,
+       248,
+       248,
+       124,
+       248,
+       186,
+       434,
+       248,
+       434,
+       124,
+       124
+      ],
+      "i": 0,
+      "labs": {
+       "1 auf 1": 1,
+       "1 auf 2": 1,
+       "2 auf 2": 1,
+       "2 auf 3": 1,
+       "3 auf 3": 1,
+       "3 auf 1": 2,
+       "1 auf 3": 1,
+       "3 auf 2": 1,
+       "2 auf 6": 1,
+       "6 auf 3": 1,
+       "3 auf 6": 1,
+       "6 auf 1": 1
+      },
+      "cl": [
+       {
+        "n": 4,
+        "gap": 122.23333333333296
+       },
+       {
+        "n": 4,
+        "gap": 122.20000000000012
+       },
+       {
+        "n": 4,
+        "gap": 77.76666666666642
+       }
+      ],
+      "minGap": 15.99951171875,
+      "overlap": 0,
+      "bw": {
+       "dev": 0.0005,
+       "gap": 15.9995,
+       "pair": [
+        20,
+        21
+       ],
+       "sinceChangeMs": 367,
+       "frame": 260
+      },
+      "bl": 0,
+      "ol": 0,
+      "rowTr": 0,
+      "vw": {
+       "step": 40.44,
+       "dtMs": 16.7,
+       "frame": 855
+      },
+      "dw": {
+       "step": 40.44,
+       "dtMs": 16.7,
+       "frame": 855,
+       "y0": -4015.07,
+       "y1": -4055.51
+      },
+      "k": "7",
+      "kfill": 2,
+      "frames": 1094
+     },
+     "393x852 arabisch mit Titelbild": {
+      "changes": 25,
+      "v": 2.4227544910181247,
+      "a": 0.0009765625,
+      "b": 0.00048828125,
+      "c": 0,
+      "d": 40.460000000000036,
+      "dRaw": 40.460000000000036,
+      "e": 1,
+      "f": 0,
+      "fz": 133.40000000000146,
+      "m": 52,
+      "fz05": 116.70000000000073,
+      "curHs": [
+       124,
+       186,
+       186,
+       248,
+       248,
+       124,
+       248,
+       186,
+       434,
+       248,
+       434,
+       124,
+       124
       ],
       "i": 0,
       "labs": {
@@ -12661,57 +12927,57 @@
        },
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 122.16666666666667
        },
        {
         "n": 4,
         "gap": 77.76666666666642
        }
       ],
-      "minGap": 15.999755859375,
+      "minGap": 15.99951171875,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 15.9998,
+       "dev": 0.0005,
+       "gap": 15.9995,
        "pair": [
-        21,
-        22
+        17,
+        18
        ],
-       "sinceChangeMs": 67,
-       "frame": 41
+       "sinceChangeMs": 267,
+       "frame": 92
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 39.31,
-       "dtMs": 16.6,
-       "frame": 878
+       "step": 40.46,
+       "dtMs": 16.7,
+       "frame": 855
       },
       "dw": {
-       "step": 39.31,
-       "dtMs": 16.6,
-       "frame": 878,
-       "y0": -3027.79,
-       "y1": -3067.1
+       "step": 40.46,
+       "dtMs": 16.7,
+       "frame": 855,
+       "y0": -4015.24,
+       "y1": -4055.7
       },
-      "k": "11",
-      "kfill": 0,
-      "frames": 1106
+      "k": "7",
+      "kfill": 2,
+      "frames": 1090
      },
-     "393x852 lateinisch mit Titelbild": {
+     "393x793 lateinisch mit Titelbild": {
       "changes": 25,
-      "v": 2.4616766467067555,
+      "v": 2.497604790419055,
       "a": 0.0009765625,
       "b": 0.00048828125,
       "c": 0,
-      "d": 41.11000000000013,
-      "dRaw": 41.11000000000013,
+      "d": 41.710000000000036,
+      "dRaw": 41.710000000000036,
       "e": 1,
       "f": 0,
-      "fz": 133.40000000000055,
-      "m": 110,
-      "fz05": 116.80000000000018,
+      "fz": 133.39999999999964,
+      "m": 69,
+      "fz05": 116.70000000000073,
       "curHs": [
        40,
        120,
@@ -12749,95 +13015,7 @@
        },
        {
         "n": 4,
-        "gap": 116.63333333333382
-       },
-       {
-        "n": 4,
-        "gap": 77.76666666666642
-       }
-      ],
-      "minGap": 15.99951171875,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0005,
-       "gap": 15.9995,
-       "pair": [
-        22,
-        23
-       ],
-       "sinceChangeMs": 100,
-       "frame": 138
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 41.11,
-       "dtMs": 16.7,
-       "frame": 864
-      },
-      "dw": {
-       "step": 41.11,
-       "dtMs": 16.7,
-       "frame": 864,
-       "y0": -3013.41,
-       "y1": -3054.52
-      },
-      "k": "11",
-      "kfill": 0,
-      "frames": 1095
-     },
-     "393x852 arabisch ohne Titelbild": {
-      "changes": 25,
-      "v": 2.4227544910178334,
-      "a": 0.0009765625,
-      "b": 0.00048828125,
-      "c": 0,
-      "d": 40.45999999999958,
-      "dRaw": 40.45999999999958,
-      "e": 1,
-      "f": 0,
-      "fz": 133.39999999999964,
-      "m": 52,
-      "fz05": 116.79999999999927,
-      "curHs": [
-       124,
-       186,
-       186,
-       248,
-       248,
-       124,
-       248,
-       186,
-       434,
-       248,
-       434,
-       124,
-       124
-      ],
-      "i": 0,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333358
-       },
-       {
-        "n": 4,
-        "gap": 116.66666666666667
+        "gap": 122.20000000000012
        },
        {
         "n": 4,
@@ -12850,218 +13028,42 @@
        "dev": 0.0005,
        "gap": 16.0005,
        "pair": [
-        16,
-        17
+        24,
+        25
        ],
-       "sinceChangeMs": 150,
-       "frame": 33
+       "sinceChangeMs": 217,
+       "frame": 251
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 40.46,
+       "step": 41.71,
        "dtMs": 16.7,
-       "frame": 857
+       "frame": 863
       },
       "dw": {
-       "step": 40.46,
+       "step": 41.71,
        "dtMs": 16.7,
-       "frame": 857,
-       "y0": -4015.26,
-       "y1": -4055.72
-      },
-      "k": "7",
-      "kfill": 2,
-      "frames": 1095
-     },
-     "393x852 arabisch mit Titelbild": {
-      "changes": 25,
-      "v": 2.4227544910178334,
-      "a": 0.0009765625,
-      "b": 0.00048828125,
-      "c": 0,
-      "d": 40.45999999999958,
-      "dRaw": 40.45999999999958,
-      "e": 1,
-      "f": 0,
-      "fz": 133.40000000000146,
-      "m": 52,
-      "fz05": 116.70000000000073,
-      "curHs": [
-       124,
-       186,
-       186,
-       248,
-       248,
-       124,
-       248,
-       186,
-       434,
-       248,
-       434,
-       124,
-       124
-      ],
-      "i": 0,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333296
-       },
-       {
-        "n": 4,
-        "gap": 116.66666666666667
-       },
-       {
-        "n": 4,
-        "gap": 77.76666666666642
-       }
-      ],
-      "minGap": 15.99951171875,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0005,
-       "gap": 15.9995,
-       "pair": [
-        20,
-        21
-       ],
-       "sinceChangeMs": 17,
-       "frame": 294
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 40.46,
-       "dtMs": 16.7,
-       "frame": 856
-      },
-      "dw": {
-       "step": 40.46,
-       "dtMs": 16.7,
-       "frame": 856,
-       "y0": -4015.26,
-       "y1": -4055.72
-      },
-      "k": "7",
-      "kfill": 2,
-      "frames": 1095
-     },
-     "393x793 lateinisch mit Titelbild": {
-      "changes": 25,
-      "v": 2.4622754491016825,
-      "a": 0.0009765625,
-      "b": 0.00048828125,
-      "c": 0,
-      "d": 41.11999999999989,
-      "dRaw": 41.11999999999989,
-      "e": 1,
-      "f": 0,
-      "fz": 133.40000000000055,
-      "m": 69,
-      "fz05": 116.80000000000018,
-      "curHs": [
-       40,
-       120,
-       120,
-       200,
-       200,
-       40,
-       200,
-       120,
-       360,
-       200,
-       360,
-       40,
-       40
-      ],
-      "i": 0,
-      "labs": {
-       "1 auf 1": 1,
-       "1 auf 2": 1,
-       "2 auf 2": 1,
-       "2 auf 3": 1,
-       "3 auf 3": 1,
-       "3 auf 1": 2,
-       "1 auf 3": 1,
-       "3 auf 2": 1,
-       "2 auf 6": 1,
-       "6 auf 3": 1,
-       "3 auf 6": 1,
-       "6 auf 1": 1
-      },
-      "cl": [
-       {
-        "n": 4,
-        "gap": 122.23333333333296
-       },
-       {
-        "n": 4,
-        "gap": 116.66666666666667
-       },
-       {
-        "n": 4,
-        "gap": 77.80000000000048
-       }
-      ],
-      "minGap": 15.99951171875,
-      "overlap": 0,
-      "bw": {
-       "dev": 0.0005,
-       "gap": 15.9995,
-       "pair": [
-        22,
-        23
-       ],
-       "sinceChangeMs": 100,
-       "frame": 138
-      },
-      "bl": 0,
-      "ol": 0,
-      "rowTr": 0,
-      "vw": {
-       "step": 41.12,
-       "dtMs": 16.7,
-       "frame": 864
-      },
-      "dw": {
-       "step": 41.12,
-       "dtMs": 16.7,
-       "frame": 864,
-       "y0": -3013.58,
-       "y1": -3054.7
+       "frame": 863,
+       "y0": -3054.45,
+       "y1": -3096.16
       },
       "k": "10",
       "kfill": 0,
-      "frames": 1095
+      "frames": 1094
      },
      "375x667 lateinisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.367664670658577,
+      "v": 1.8257485029941183,
       "a": 0.0009765625,
-      "b": 0.000244140625,
+      "b": 0.00048828125,
       "c": 0,
-      "d": 39.539999999999964,
-      "dRaw": 39.539999999999964,
+      "d": 30.48999999999978,
+      "dRaw": 30.48999999999978,
       "e": 1,
       "f": 0,
-      "fz": 133.4000000000001,
+      "fz": 133.40000000000055,
       "m": 35,
       "fz05": 116.79999999999927,
       "curHs": [
@@ -13097,7 +13099,7 @@
       "cl": [
        {
         "n": 4,
-        "gap": 122.20000000000012
+        "gap": 116.63333333333321
        },
        {
         "n": 4,
@@ -13105,51 +13107,51 @@
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 83.29999999999927
        }
       ],
       "minGap": 15.999755859375,
       "overlap": 0,
       "bw": {
-       "dev": 0.0002,
-       "gap": 15.9998,
+       "dev": 0.0005,
+       "gap": 16.0005,
        "pair": [
-        12,
-        13
+        22,
+        23
        ],
-       "sinceChangeMs": 167,
-       "frame": 155
+       "sinceChangeMs": 100,
+       "frame": 148
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 39.54,
+       "step": 30.49,
        "dtMs": 16.7,
-       "frame": 878
+       "frame": 868
       },
       "dw": {
-       "step": 39.54,
+       "step": 30.49,
        "dtMs": 16.7,
-       "frame": 878,
-       "y0": -3027.59,
-       "y1": -3067.13
+       "frame": 868,
+       "y0": -2893.11,
+       "y1": -2923.6
       },
       "k": "9",
       "kfill": 2,
-      "frames": 1106
+      "frames": 1102
      },
      "375x667 arabisch ohne Titelbild": {
       "changes": 25,
-      "v": 2.3608433734939274,
+      "v": 2.4265060240963443,
       "a": 0.0009765625,
       "b": 0.00048828125,
       "c": 0,
-      "d": 39.190000000000055,
-      "dRaw": 39.190000000000055,
+      "d": 40.36999999999989,
+      "dRaw": 40.36999999999989,
       "e": 1,
       "f": 0,
-      "fz": 133.4000000000001,
+      "fz": 133.40000000000055,
       "m": 39,
       "fz05": 116.70000000000073,
       "curHs": [
@@ -13189,39 +13191,39 @@
        },
        {
         "n": 4,
-        "gap": 116.70000000000012
+        "gap": 122.26666666666642
        },
        {
         "n": 4,
-        "gap": 77.76666666666642
+        "gap": 77.80000000000048
        }
       ],
-      "minGap": 15.999755859375,
+      "minGap": 15.99951171875,
       "overlap": 0,
       "bw": {
        "dev": 0.0005,
-       "gap": 16.0005,
+       "gap": 15.9995,
        "pair": [
         18,
         19
        ],
-       "sinceChangeMs": 183,
-       "frame": 142
+       "sinceChangeMs": 167,
+       "frame": 140
       },
       "bl": 0,
       "ol": 0,
       "rowTr": 0,
       "vw": {
-       "step": 39.19,
+       "step": 40.28,
        "dtMs": 16.6,
-       "frame": 759
+       "frame": 758
       },
       "dw": {
-       "step": 39.19,
-       "dtMs": 16.6,
+       "step": 40.37,
+       "dtMs": 16.8,
        "frame": 759,
-       "y0": -3292.52,
-       "y1": -3331.71
+       "y0": -3324.15,
+       "y1": -3364.52
       },
       "k": "6",
       "kfill": 2,
@@ -13231,7 +13233,7 @@
     "51e Sprung": {
      "c0": 0,
      "c1": 8,
-     "frames": 73,
+     "frames": 72,
      "bigStep": 2,
      "bigVisible": 0,
      "minCo": 0,
@@ -13260,7 +13262,7 @@
      ]
     },
     "Bildanfragen audio": {
-     "n": 8,
+     "n": 11,
      "ytimg": 0,
      "strays": [],
      "allowed": [
@@ -13273,6 +13275,7 @@
       58
      ],
      "urls": [
+      "https://img.test/cover40.png",
       "https://img.test/broken43.png",
       "https://img.test/cover42.png",
       "https://img.test/cover58.png",
@@ -14187,43 +14190,43 @@
       "l": 24,
       "t": 127,
       "r": 354,
-      "b": 177.25,
+      "b": 213.5,
       "w": 330,
-      "h": 50.25
+      "h": 86.5
      },
      "hook": {
       "l": 24,
       "t": 151,
       "r": 354,
-      "b": 177.25,
+      "b": 213.5,
       "w": 330,
-      "h": 26.25
+      "h": 62.5
      },
      "quote": {
       "l": 24,
-      "t": 195.25,
+      "t": 233.5,
       "r": 354,
-      "b": 219.25,
+      "b": 262.5,
       "w": 330,
-      "h": 24
+      "h": 29
      },
      "body": "„Ein kurzes Testzitat.“",
      "meta": {
       "l": 24,
-      "t": 237.25,
+      "t": 282.5,
       "r": 354,
-      "b": 255.25,
+      "b": 300.5,
       "w": 330,
       "h": 18
      },
      "metaText": "Testquelle Eintrag 1, 01.01.2026 · Nr. 57",
      "card": {
       "l": 24,
-      "t": 273.25,
+      "t": 320.5,
       "r": 354,
-      "b": 317.25,
+      "b": 369.5,
       "w": 330,
-      "h": 44
+      "h": 49
      },
      "actions": {
       "l": 24,
@@ -14247,9 +14250,9 @@
      "ch": 623
     },
     "390x844 Takeaway mit Zitat Abstände": [
-     18,
-     18,
-     18
+     20,
+     20,
+     20
     ],
     "390x844 Takeaway ohne Zitat (alter Pool)": {
      "id": "test0000064:100",
@@ -14263,43 +14266,43 @@
       "l": 24,
       "t": 127,
       "r": 354,
-      "b": 177.25,
+      "b": 213.5,
       "w": 330,
-      "h": 50.25
+      "h": 86.5
      },
      "hook": {
       "l": 24,
       "t": 151,
       "r": 354,
-      "b": 177.25,
+      "b": 213.5,
       "w": 330,
-      "h": 26.25
+      "h": 62.5
      },
      "quote": {
       "l": 24,
-      "t": 195.25,
+      "t": 233.5,
       "r": 354,
-      "b": 219.25,
+      "b": 262.5,
       "w": 330,
-      "h": 24
+      "h": 29
      },
      "body": "„Ein kurzes Testzitat.“",
      "meta": {
       "l": 24,
-      "t": 237.25,
+      "t": 282.5,
       "r": 354,
-      "b": 255.25,
+      "b": 300.5,
       "w": 330,
       "h": 18
      },
      "metaText": "Testquelle Eintrag 1, 01.01.2026 · Nr. 57",
      "card": {
       "l": 24,
-      "t": 273.25,
+      "t": 320.5,
       "r": 354,
-      "b": 317.25,
+      "b": 369.5,
       "w": 330,
-      "h": 44
+      "h": 49
      },
      "actions": {
       "l": 24,
@@ -14323,9 +14326,9 @@
      "ch": 623
     },
     "390x844 Takeaway ohne Zitat (alter Pool) Abstände": [
-     18,
-     18,
-     18
+     20,
+     20,
+     20
     ],
     "390x844 Status text": {
      "st": {
@@ -14405,43 +14408,43 @@
       "l": 24,
       "t": 127,
       "r": 357,
-      "b": 177.25,
+      "b": 182.25,
       "w": 333,
-      "h": 50.25
+      "h": 55.25
      },
      "hook": {
       "l": 24,
       "t": 151,
       "r": 357,
-      "b": 177.25,
+      "b": 182.25,
       "w": 333,
-      "h": 26.25
+      "h": 31.25
      },
      "quote": {
       "l": 24,
-      "t": 195.25,
+      "t": 202.25,
       "r": 357,
-      "b": 219.25,
+      "b": 231.25,
       "w": 333,
-      "h": 24
+      "h": 29
      },
      "body": "„Ein kurzes Testzitat.“",
      "meta": {
       "l": 24,
-      "t": 237.25,
+      "t": 251.25,
       "r": 357,
-      "b": 255.25,
+      "b": 269.25,
       "w": 333,
       "h": 18
      },
      "metaText": "Testquelle Eintrag 1, 01.01.2026 · Nr. 57",
      "card": {
       "l": 24,
-      "t": 273.25,
+      "t": 289.25,
       "r": 357,
-      "b": 317.25,
+      "b": 338.25,
       "w": 333,
-      "h": 44
+      "h": 49
      },
      "actions": {
       "l": 24,
@@ -14465,9 +14468,9 @@
      "ch": 631
     },
     "393x852 Takeaway mit Zitat Abstände": [
-     18,
-     18,
-     18
+     20,
+     20,
+     20
     ],
     "393x852 Takeaway ohne Zitat (alter Pool)": {
      "id": "test0000064:100",
@@ -14481,43 +14484,43 @@
       "l": 24,
       "t": 127,
       "r": 357,
-      "b": 177.25,
+      "b": 182.25,
       "w": 333,
-      "h": 50.25
+      "h": 55.25
      },
      "hook": {
       "l": 24,
       "t": 151,
       "r": 357,
-      "b": 177.25,
+      "b": 182.25,
       "w": 333,
-      "h": 26.25
+      "h": 31.25
      },
      "quote": {
       "l": 24,
-      "t": 195.25,
+      "t": 202.25,
       "r": 357,
-      "b": 219.25,
+      "b": 231.25,
       "w": 333,
-      "h": 24
+      "h": 29
      },
      "body": "„Ein kurzes Testzitat.“",
      "meta": {
       "l": 24,
-      "t": 237.25,
+      "t": 251.25,
       "r": 357,
-      "b": 255.25,
+      "b": 269.25,
       "w": 333,
       "h": 18
      },
      "metaText": "Testquelle Eintrag 1, 01.01.2026 · Nr. 57",
      "card": {
       "l": 24,
-      "t": 273.25,
+      "t": 289.25,
       "r": 357,
-      "b": 317.25,
+      "b": 338.25,
       "w": 333,
-      "h": 44
+      "h": 49
      },
      "actions": {
       "l": 24,
@@ -14541,9 +14544,9 @@
      "ch": 631
     },
     "393x852 Takeaway ohne Zitat (alter Pool) Abstände": [
-     18,
-     18,
-     18
+     20,
+     20,
+     20
     ],
     "393x852 Status text": {
      "st": {
