@@ -51,7 +51,7 @@ describe('Runde 75: Farbwelt', () => {
   });
   it('der Übergang beim Momentwechsel steht in der Liste von :root (600 ms), die Werte sind mit @property registriert', () => {
     for (const n of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) {
-      expect(tokens).toContain(`--w-${n} 600ms var(--ease)`);
+      expect(tokens).toContain(`--w-${n} var(--w-dur, 600ms) var(--w-ease, var(--ease))`);
       expect(tokens).toContain(`@property --w-${n} {`);
     }
   });

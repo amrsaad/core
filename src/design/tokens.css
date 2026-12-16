@@ -329,7 +329,8 @@
   }
 }
 
-/* Überblendung 400 ms beim Stimmungswechsel. Reduced motion schneidet. */
+/* Runde 89b: die Dauer des Bereichswechsels (--w-dur, --w-ease) setzt der Feed beim Loslassen auf die Dauer der Schlussbewegung, sonst 600 ms.
+   Überblendung 400 ms beim Stimmungswechsel. Reduced motion schneidet. */
 :root {
   transition:
     --bg var(--dur-mood) var(--ease),
@@ -345,12 +346,12 @@
     --kicker var(--dur-mood) var(--ease),
     --hairline var(--dur-mood) var(--ease),
     --tab-off var(--dur-mood) var(--ease),
-    --w-bg 600ms var(--ease),
-    --w-bar 600ms var(--ease),
-    --w-dim 600ms var(--ease),
-    --w-soft 600ms var(--ease),
-    --w-acc 600ms var(--ease),
-    --w-ink 600ms var(--ease);
+    --w-bg var(--w-dur, 600ms) var(--w-ease, var(--ease)),
+    --w-bar var(--w-dur, 600ms) var(--w-ease, var(--ease)),
+    --w-dim var(--w-dur, 600ms) var(--w-ease, var(--ease)),
+    --w-soft var(--w-dur, 600ms) var(--w-ease, var(--ease)),
+    --w-acc var(--w-dur, 600ms) var(--w-ease, var(--ease)),
+    --w-ink var(--w-dur, 600ms) var(--w-ease, var(--ease));
 }
 
 @media (prefers-reduced-motion: reduce) {

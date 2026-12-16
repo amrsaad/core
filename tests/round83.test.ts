@@ -40,7 +40,7 @@ describe('Runde 83 Teil A: Kartenwechsel', () => {
     expect(css).toContain('.vfeed[data-moving] .ph-ghost { visibility: visible; }');
     expect(css).toContain(".ph-ghost[data-dir='next'] { transform: translate3d(0, 100%, 0); }");
     expect(css).toContain(".ph-ghost[data-dir='prev'] { transform: translate3d(0, -100%, 0); }");
-    const r83 = css.slice(css.indexOf('Runde 83: Video mit Untertiteln'));
+    const r83 = css.slice(css.indexOf('Runde 83: Video mit Untertiteln'), css.indexOf('Runde 83: Vorschau der ankommenden Karte'));
     expect(r83).not.toMatch(/scale\(|rotate\(|zoom/);
   });
   it('Text-Reiter: Einblenden über die Web-Animation, nur Deckkraft und Verschiebung, reduzierte Bewegung nur Überblenden', () => {
@@ -105,7 +105,7 @@ describe('Runde 83 Teil B: Untertitelfeld im Video-Reiter', () => {
     expect(css).toMatch(/\.ph-video \.pv-hook \{[^}]*font-size: 32px; line-height: 36px/);
   });
   it('Wiedergabe, Vorladen und Videofläche unberührt: kein Eingriff in die Startlogik', () => {
-    const r83 = css.slice(css.indexOf('Runde 83: Video mit Untertiteln'));
+    const r83 = css.slice(css.indexOf('Runde 83: Video mit Untertiteln'), css.indexOf('Runde 83: Vorschau der ankommenden Karte'));
     expect(r83).not.toMatch(/\.(vframe|vposter|vcover|vgesture|vslot)\b/);
   });
 });

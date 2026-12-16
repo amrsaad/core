@@ -122,7 +122,7 @@ describe('Runde 89: Verdrahtung (Quelltext)', () => {
     expect(feed).toContain('phoneRef.current ? dragOffset(');
     expect(feed).toContain('ph89 ? decideRelease(');
     expect(feed).toContain('ph89 ? vel89.current.at() :');
-    expect(feed).toContain('if (phoneRef.current) return glideTo(target, v, onCommit);');
+    expect(feed).toContain('if (phoneRef.current) return glideTo(target, v, onCommit, (dur) => worldToward(dir, dur));');
     expect(feed).toContain('springTo(target, commitVelocity(mot.current.y - target, v * 1000, SPRING_COMMIT_WIDE), SPRING_COMMIT_WIDE, onCommit);');
   });
   it('goTo (Laden, Starten des neuen Moments) läuft erst im Ende-Rückruf der Schlussbewegung, playInGesture bleibt synchron im Loslassen', () => {
@@ -137,5 +137,35 @@ describe('Runde 89: Verdrahtung (Quelltext)', () => {
     expect(css).toContain('.ph-ghost { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }');
     expect(css).toContain('.vfeed[data-moving] .ph-ghost { visibility: visible; }');
     expect(css).not.toMatch(/will-change: opacity/);
+  });
+});
+
+describe('Runde 89b: Farbwelt wandert mit der Karte (Quelltext)', () => {
+  const css = read('src/moments/phone/phone.css');
+  const tokens = read('src/design/tokens.css');
+  const feed = read('src/moments/MomentFeed.tsx');
+  const content = read('src/moments/phone/PhoneContent.tsx');
+  it('die Werte der drei Welten gelten am html-Element und an jeder Karte mit data-world, ohne Verdopplung', () => {
+    for (const a of ['brain', 'body', 'beat']) {
+      expect(css).toContain(`:is(html:has(.vfeed[data-phone][data-form][data-area='${a}']), [data-world='${a}']) { --w-bg: var(--world-${a}-bg);`);
+      expect(css.split(`--w-bg: var(--world-${a}-bg)`).length).toBe(2);
+    }
+  });
+  it('Slot der Bühne, Vorschau und Kartenwurzeln tragen data-world', () => {
+    expect(feed).toContain("data-world={ph && mm && mm.form !== 'text' ? mm.area : undefined}");
+    expect(feed).toContain('data-dir={side} data-world={nb.area}');
+    expect(content).toContain('className="ph-audio" data-world={p.m.area}');
+    expect(content).toContain('className="ph-video" ref={box} data-world={p.m.area}');
+    expect(css).toContain('.vslot[data-world] { --stage: var(--w-bg); }');
+    expect(css).toMatch(/\.vslot\[data-world\]::before \{ content: ''; position: absolute; inset: 0; background: var\(--w-bg\);/);
+  });
+  it('feste Teile: Dauer und Verlauf des Farbwechsels kommen aus --w-dur und --w-ease (Standard 600 ms), der Feed setzt sie beim Loslassen', () => {
+    for (const k of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) expect(tokens).toContain(`--w-${k} var(--w-dur, 600ms) var(--w-ease, var(--ease))`);
+    const fn = feed.slice(feed.indexOf('const worldToward = '), feed.indexOf('const canNext'));
+    expect(fn).toContain("setProperty('--w-dur'");
+    expect(fn).toContain("hasAttribute('data-recall')");
+    expect(feed).toContain('(dur) => worldToward(dir, dur)');
+    // Abbruch: alte Welt zurück
+    expect(feed).toContain('mot.current.undoWorld?.();');
   });
 });

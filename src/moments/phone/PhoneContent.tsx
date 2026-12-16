@@ -294,7 +294,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
     </div>
   );
   return (
-    <div className="ph-audio" data-testid={T('ph-audio')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
+    <div className="ph-audio" data-world={p.m.area} data-testid={T('ph-audio')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
       <div className="pa-meta" data-testid={T('pa-meta')} data-fill={fill ? '' : undefined}>
         {head && art}
         <div className="pa-text">
@@ -362,7 +362,7 @@ export function PhoneVideo(p: PhoneVideoProps) {
   // Mit Untertiteln keine Größenstufen für den Titel (klein, fest, zwei Zeilen per CSS), ohne wie bisher
   useHookFit(box, hook, 0, p.m.id, 0, true, p.captionsOn);
   return (
-    <div className="ph-video" ref={box} data-testid={T('ph-video')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} data-caps={p.captionsOn ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
+    <div className="ph-video" ref={box} data-world={p.m.area} data-testid={T('ph-video')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} data-caps={p.captionsOn ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
       <div className="pv-meta" data-testid={T('pv-meta')}>
         <div className="ph-tap" data-testid={T('info-tap')} {...p.info}>
           <div className="pa-kicker" data-testid={T('speaker-line')}>

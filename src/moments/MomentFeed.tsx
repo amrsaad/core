@@ -444,7 +444,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const stageEl = useRef<HTMLDivElement>(null);
   const uiEl = useRef<HTMLDivElement>(null);
   // Runde 89: stop hält die laufende Schlussbewegung an der gezeigten Stelle an (Finger fängt die Karte)
-  const mot = useRef({ y: 0, raf: 0, busy: false, stop: null as null | (() => void) });
+  const mot = useRef({ y: 0, raf: 0, busy: false, stop: null as null | (() => void), undoWorld: null as null | (() => void) });
   const dragging = useRef(false);
   const vel = useRef(new Velocity());
   /** Runde 89: Tempo des Fingers aus den letzten 80 ms (Handy-Ansicht) */
@@ -3108,14 +3108,39 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // Runde 89: eine laufende Schlussbewegung (transition) bleibt an der gezeigten Stelle stehen
     mot.current.stop?.();
     mot.current.stop = null;
+    // Runde 89b: fängt der Finger die Karte, bleibt die alte Farbwelt (die Leisten laufen zurück)
+    mot.current.undoWorld?.();
+    mot.current.undoWorld = null;
     if (mot.current.raf > 0) window.cancelAnimationFrame(mot.current.raf);
     mot.current.raf = 0;
+  };
+  /** Runde 89b: Dauer und Verlauf des Farbwechsels der festen Teile zurück auf den Standard (600 ms) */
+  const clearWorldVars = () => {
+    document.documentElement.style.removeProperty('--w-dur');
+    document.documentElement.style.removeProperty('--w-ease');
+  };
+  /**
+   * Runde 89b: steht der Wechsel fest (Loslassen), wechselt die Farbwelt der festen Teile (Reiterleiste, untere Leiste, Fläche hinter der Statusleiste) sofort auf die der ankommenden Karte,
+   * mit der Dauer und dem Verlauf der Schlussbewegung. Die Karten selbst tragen ihre eigene Welt (data-world) und ändern sich nie. Bricht der Finger die Bewegung ab, kommt die alte Welt zurück.
+   */
+  const worldToward = (dir: 1 | -1, dur: number) => {
+    const feed = dragEl.current;
+    const nb = queue.current[idxRef.current + dir];
+    if (!feed || !nb || nb.form === 'text' || feed.hasAttribute('data-recall')) return;
+    const from = feed.getAttribute('data-area');
+    if (!from || from === nb.area) return;
+    const root = document.documentElement;
+    root.style.setProperty('--w-dur', `${dur}ms`);
+    root.style.setProperty('--w-ease', GLIDE_EASE);
+    feed.setAttribute('data-area', nb.area);
+    mot.current.undoWorld = () => feed.setAttribute('data-area', from);
   };
   const canNext = () => idxRef.current < queue.current.length;
   const canPrev = () => idxRef.current > 0;
   /** Ruhe: Bühne auf 0, Ebenen frei geben, aufgeschobene Arbeit nachholen */
   const endMotion = () => {
     mot.current.busy = false;
+    clearWorldVars();
     paint(0);
     setMoving(false);
     flushDeferred();
@@ -3152,7 +3177,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    * Start im selben Bild wie das Loslassen: vorher ein Style-Flush, damit die Kurve von der gezeigten Stelle ausgeht (kein Sprung). v in px/ms, negativ nach oben.
    * Ende: transitionend der Bühne oder nach GLIDE_SAFETY_MS. Reduzierte Bewegung: Dauer 0, direkter Wechsel.
    */
-  const glideTo = (target: number, v: number, onEnd: () => void) => {
+  const glideTo = (target: number, v: number, onEnd: () => void, onPlan?: (dur: number) => void) => {
     stopMotion();
     const els = [stageEl.current, uiEl.current].filter((e): e is HTMLDivElement => !!e);
     const from = mot.current.y;
@@ -3162,6 +3187,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     const dur = els.length ? glideDuration(rest, toward, reduced) : 0;
     mot.current.busy = true;
     saveGate.busy = true;
+    onPlan?.(dur);
     if (dur <= 0) {
       paint(target);
       onEnd();
@@ -3214,9 +3240,11 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       // Erst jetzt die Arbeit: Player laden, Nachbarn vorladen, Zustand schreiben. Die Bühne bleibt bis zur neuen Zeichnung am Ziel stehen.
       goTo(next);
       if (idxRef.current !== next) {
-        // goTo hat abgelehnt (Ende der Liste): Bühne zurück
+        // goTo hat abgelehnt (Ende der Liste): Bühne und Farbwelt zurück
+        mot.current.undoWorld?.();
+        mot.current.undoWorld = null;
         endMotion();
-      }
+      } else mot.current.undoWorld = null;
       endMeter(true);
     };
     if (dir === 0) {
@@ -3228,7 +3256,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       return;
     }
     const target = -dir * H;
-    if (phoneRef.current) return glideTo(target, v, onCommit);
+    if (phoneRef.current) return glideTo(target, v, onCommit, (dur) => worldToward(dir, dur));
     springTo(target, commitVelocity(mot.current.y - target, v * 1000, SPRING_COMMIT_WIDE), SPRING_COMMIT_WIDE, onCommit);
   };
   /** Wechsel ohne Finger (Moment zu Ende, Rückmeldung, For-you-Karte): mit derselben Feder, aus der Ruhe. Desktop, Text, Einzelplayer und reduzierte Bewegung wechseln sofort. */
@@ -4774,6 +4802,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             ref={(el) => (slot.el = el)}
             className="vslot"
             data-slot={s}
+            // Runde 89b: jede Karte der Bühne trägt ihre eigene Farbwelt (Handy-Ansicht), sie wandert mit der Karte
+            data-world={ph && mm && mm.form !== 'text' ? mm.area : undefined}
             style={{ ['--off' as string]: offset }}
             aria-hidden={!isCur}
             // Issue 46: Pausiert der YouTube-Player, zeigt iOS darüber Logo, Titel, Avatar und die nächste Folge. Das Standbild deckt die Karte dann ab, der Player pausiert darunter.
@@ -4991,7 +5021,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           if (!nb || nb.form === 'text') return null;
           const caps = hasCues(nb) && (deskCaps ?? captionsShown(form === 'audio' ? 'on' : state.settings.captionMode, nb));
           return (
-            <div key={`${side}${nb.id}`} className="ph-ghost" data-dir={side} aria-hidden="true" {...({ inert: '' } as object)}>
+            <div key={`${side}${nb.id}`} className="ph-ghost" data-dir={side} data-world={nb.area} aria-hidden="true" {...({ inert: '' } as object)}>
               {form === 'audio' ? (
                 <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} onSource={fullVideoUrl(nb) ? noopSource : undefined} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={-1} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={phNotes} />
               ) : (
