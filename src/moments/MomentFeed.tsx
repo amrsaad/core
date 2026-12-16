@@ -1452,9 +1452,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     }
   }, []);
 
-  const log = (m: Moment, patch: { ended?: boolean; feedback?: Feedback; read?: true }) =>
+  const log = (m: Moment, patch: { ended?: boolean; feedback?: Feedback; read?: true }) => {
+    // Runde 89: Dauer sofort messen, nicht erst im verzögert laufenden Updater. goTo setzt since direkt nach dem Aufruf zurück, verlassene Momente standen sonst mit 0 s im Protokoll.
+    const watched = Math.round((Date.now() - since.current) / 1000);
     update((s) => {
-      const watched = Math.round((Date.now() - since.current) / 1000);
       const entries = [...s.momentLog];
       // Tag frisch von der Uhr: ohne neues Rendern über Mitternacht bekäme der Eintrag sonst den Vortag und wäre sofort Kandidat
       const day = dayKey(clockNow());
@@ -1463,6 +1464,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       else entries.push({ id: m.id, day, ended: false, watched, ...patch });
       return { ...s, momentLog: entries.slice(-LOG_MAX) };
     });
+  };
 
   const markSeen = (m: Moment | undefined, via = 'poll') => {
     if (!m) return;
