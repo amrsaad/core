@@ -197,7 +197,8 @@ const M173 = T78(173, 'beat', { hook: TTL80(173), excerpt: TXT80(560) });
 const M174 = T78(174, 'brain', { hook: TTL80(174), excerpt: TXT80(600, '\n') });
 const M175 = T78(175, 'body', { hook: TTL80(175, true), excerpt: Array.from({ length: 4 }, () => AR_TXT).join(' ').slice(0, 450) });
 const M176 = T78(176, 'body', { hook: TTL80(176, true), excerpt: Array.from({ length: 6 }, () => AR_TXT).join('\n').slice(0, 560) });
-const M177 = T78(177, 'brain', { hook: 'Vier Sätze, kein Absatz', excerpt: SENT78(4, '\n') });
+// Runde 89: bei 20 px bricht der Standardsatz (SENT78) bei 393 px genau nach drei Zeilen, jeder Satzanfang fiele zufällig auf einen Zeilenanfang. Darum vier Sätze unterschiedlicher Länge, wie echte Texte (der Umbruch in den Daten bleibt)
+const M177 = T78(177, 'brain', { hook: 'Vier Sätze, kein Absatz', excerpt: ['Sentence 1 of the checked excerpt is short.', 'Sentence 2 of the checked excerpt is a little longer and runs on into a second line of the reading column.', 'Sentence 3 is brief.', 'Sentence 4 of the checked excerpt closes the text with a few more words.'].join('\n') });
 const M178 = T78(178, 'body', { hook: 'Zwei Absätze', excerpt: `${SENT78(2)}\n\n${SENT78(2)}` });
 const POOL_80 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M171, M172, M173, M174, M175, M176, M177, M178, M155] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 // Runde 83: Video-Momente mit Untertitelzeilen für das Untertitelfeld (frei erfundene Testtexte). Zeilen im Abstand von 1,5 s (der Zeitraffer der Nachbildung läuft in Echtzeit):
@@ -1251,7 +1252,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${T} Share öffnet das Blatt`] = await waitFor(pg, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 3000, true);
           await pg.mouse.click(200, 30); await pg.waitForTimeout(500);
           // Doppeltipp auf den Text: Herz
-          await pg.mouse.dblclick(size.width / 2, size.height / 2 - 40); await pg.waitForTimeout(300);
+          // Runde 89: Mitte des Lesetextes statt fester Bildschirmmitte. Mit 20 px bricht die Quellenzeile bei 375 px auf zwei Zeilen und lag unter dem festen Punkt: der Doppeltipp öffnete den Quellenlink in einem neuen Tab, die Seite lag im Hintergrund und lieferte kaum Bilder (Blatt und Abrufkarte blieben mitten im Übergang)
+          const bodyBox = await E(pg, 'text-body').boundingBox();
+          await pg.mouse.dblclick(bodyBox.x + bodyBox.width / 2, bodyBox.y + bodyBox.height / 2); await pg.waitForTimeout(300);
+          c[`${T} Doppeltipp trifft den Lesetext, nicht die Quellenzeile, kein zweiter Tab`] = (await pg.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-testid=text-view]') && !document.elementFromPoint(x, y)?.closest('a'), [bodyBox.x + bodyBox.width / 2, bodyBox.y + bodyBox.height / 2])) && pg.context().pages().length === 1;
           c[`${T} Doppeltipp auf den Text zeigt das Herz und markiert Like`] = (await pg.locator('[data-testid=heart-burst]').count()) > 0 || (await E(pg, 'like').getAttribute('aria-pressed')) === 'true';
           if ((await E(pg, 'like').getAttribute('aria-pressed')) === 'true') await E(pg, 'like').click();
           await pg.waitForTimeout(300);
