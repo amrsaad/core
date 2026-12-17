@@ -417,13 +417,12 @@ html:has(.vfeed[data-phone]) .sheet-body { padding-bottom: calc(max(var(--safe-b
    Der Slot malt seine volle Fläche in der eigenen Weltfarbe (--stage für .vaudio, ::before für Video). Ruhe: gleiche Werte wie am html-Element, also keine sichtbare Änderung. */
 .vslot[data-world] { --stage: var(--w-bg); }
 .vslot[data-world]::before { content: ''; position: absolute; inset: 0; background: var(--w-bg); pointer-events: none; }
-/* Runde 90: die festen Teile (Kopfzeile, Reiter, Statuszeile, Leiste) blenden den Farbwechsel mit eigenen Übergängen auf Hintergrund und Schrift ein. Die Variablen am html-Element springen sofort,
-   es läuft kein Übergang einer vererbten Variable mehr (der rechnete je Bild das ganze Dokument neu). Die Karten tragen ihre Farbe selbst und bewegen sich mit. Wurzel, Seite und Fläche des Feeds wechseln hart (hinter den Karten). */
-.vfeed[data-phone][data-form][data-area] :is(.head.ph-head, .ph-tabs button, .ph-today, .status, .vtap, .vnotes, .pb-bar, .pb-key, .pb-play, .pb-line, .pb-fill) {
-  transition: background-color var(--w-fade, 260ms) var(--ease), color var(--w-fade, 260ms) var(--ease);
-}
+/* Runde 90: die Variablen am html-Element springen sofort, es läuft kein Übergang einer vererbten Variable mehr (der rechnete je Bild das ganze Dokument neu, Style 218 ms in der Schlussbewegung).
+   Die Karten tragen ihre Farbe selbst und bewegen sich mit. Nur die drei großen festen Flächen (Kopfzeile, Statuszeile, Leiste) blenden ihren Hintergrund mit einem eigenen Übergang, Schrift und Symbole
+   (alle hell) springen. Jede weitere Übergangsfläche kostete im Messlauf Style-Zeit. Wurzel, Seite und Fläche des Feeds wechseln hart (liegen hinter den Karten). */
+.vfeed[data-phone][data-form][data-area] :is(.head.ph-head, .status, .pb-bar) { transition: background-color 260ms var(--ease); }
 @media (prefers-reduced-motion: reduce) {
-  .vfeed[data-phone][data-form][data-area] :is(.head.ph-head, .ph-tabs button, .ph-today, .status, .vtap, .vnotes, .pb-bar, .pb-key, .pb-play, .pb-line, .pb-fill) { transition: none; }
+  .vfeed[data-phone][data-form][data-area] :is(.head.ph-head, .status, .pb-bar) { transition: none; }
 }
 /* Runde 75: Abrufkarte im Audio-Reiter: Grund schwarz (--world-recall-bg) über den ganzen Bildschirm, Kopfzeile neutral hellgrau. Die Variablen laufen wie beim Bereichswechsel mit 0,6 s über. */
 html:has(.vfeed[data-phone][data-form][data-area][data-recall]) { --w-bg: var(--world-recall-bg); --w-bar: var(--world-recall-bar); --w-dim: var(--world-recall-dim); --w-soft: var(--world-recall-soft); --w-acc: var(--world-recall-acc); --w-ink: var(--world-recall-ink); }

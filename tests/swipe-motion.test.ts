@@ -163,7 +163,7 @@ describe('Runde 89b: Farbwelt wandert mit der Karte (Quelltext)', () => {
     for (const k of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) expect(tokens).not.toContain(`--w-${k} var(--w-dur`);
     // Stimmungs-Überblendung nur ohne Handy-Feed
     expect(tokens).toContain(':root:not(:has(.vfeed[data-phone])) {');
-    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form\]\[data-area\] :is\(\.head\.ph-head[^)]*\.pb-bar[^)]*\) \{\s*transition: background-color/);
+    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form\]\[data-area\] :is\(\.head\.ph-head[^)]*\.pb-bar\) \{ transition: background-color/);
     const fn = feed.slice(feed.indexOf('const worldToward = '), feed.indexOf('const canNext'));
     expect(fn).not.toContain('setProperty');
     expect(fn).toContain("hasAttribute('data-recall')");
