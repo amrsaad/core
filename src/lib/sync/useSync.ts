@@ -67,9 +67,16 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
     });
     sync.current = s;
     const vis = () => s.visible(document.visibilityState === 'visible');
+    // Runde 90: iOS schickt beim Verdecken der installierten App nicht immer visibilitychange, dann kommt pagehide (oder gar nichts mehr). Beides öffnet das Warten auf den ersten Upload und schreibt sofort.
+    const hide = () => s.visible(false);
+    const show = (e: PageTransitionEvent) => {
+      if (e.persisted) vis();
+    };
     const on = () => s.online();
     const off = () => s.offline();
     document.addEventListener('visibilitychange', vis);
+    window.addEventListener('pagehide', hide);
+    window.addEventListener('pageshow', show);
     window.addEventListener('online', on);
     window.addEventListener('offline', off);
     if (typeof navigator !== 'undefined' && navigator.onLine === false) s.offline();
@@ -77,6 +84,8 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
     void s.start();
     return () => {
       document.removeEventListener('visibilitychange', vis);
+      window.removeEventListener('pagehide', hide);
+      window.removeEventListener('pageshow', show);
       window.removeEventListener('online', on);
       window.removeEventListener('offline', off);
       s.stop();

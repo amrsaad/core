@@ -48,6 +48,9 @@ export const SYNC_PLAY_MIN_MS = 5_000;
 /** So lange wartet ein Upload bei stockendem Moment bis zur nächsten Prüfung (ms) */
 export const SYNC_STALL_RECHECK_MS = 1_000;
 
+/** Runde 90: wer nur liest (Text-Reiter), spielt nie Audio oder Video und löste nie einen Upload aus. Nach SYNC_READ_MS am Stück im Vordergrund lesen ist der erste Upload frei. */
+export const SYNC_READ_MS = 60_000;
+
 export type PlayPhase = 'playing' | 'stalled' | 'idle';
 
 /** Wie lange muss ein Upload jetzt noch warten (ms, 0: darf)? Spielt der aktive Moment: bis er SYNC_PLAY_MIN_MS am Stück spielt. Stockt er: nächste Prüfung. Sonst (Pause, nichts läuft): sofort. */
@@ -82,6 +85,17 @@ export function setPlayPhase(p: PlayPhase, nowMs: number = Date.now()): void {
   if (p === 'playing' && !stableDone) stableTimer = setTimeout(openStable, SYNC_STABLE_MS);
 }
 
+let readTimer: ReturnType<typeof setTimeout> | undefined;
+/**
+ * Runde 90: der Feed meldet, ob gerade ein Text im Vordergrund gelesen wird (Text-Reiter, App sichtbar). Nach SYNC_READ_MS am Stück ist der erste Upload frei (wie nach 20 s stabilem Spielen).
+ * Ein Wechsel des Reiters, ein Verdecken der App oder das Verlassen der Ansicht (false) setzt die Zeit zurück.
+ */
+export function setReading(on: boolean): void {
+  clearTimeout(readTimer);
+  readTimer = undefined;
+  if (on && !stableDone) readTimer = setTimeout(openStable, SYNC_READ_MS);
+}
+
 /** Wartezeit eines weiteren Uploads wegen des aktiven Moments (ms), siehe playGate */
 export const playGateNow = (nowMs: number = Date.now()): number => playGate({ phase, sinceMs: nowMs - phaseAt });
 
@@ -106,4 +120,6 @@ export function resetFirstPlay(): void {
   clearTimeout(stableTimer);
   stableTimer = undefined;
   stableWaiters.clear();
+  clearTimeout(readTimer);
+  readTimer = undefined;
 }

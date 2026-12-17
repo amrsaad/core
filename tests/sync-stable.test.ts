@@ -7,6 +7,8 @@ import {
   playGate,
   playGateNow,
   resetFirstPlay,
+  setReading,
+  SYNC_READ_MS,
   setPlayPhase,
   SYNC_AFTER_STABLE,
   SYNC_FIRST_MAX_MS,
@@ -236,5 +238,54 @@ describe('Sync: erster Upload nach stabilem Spielen', () => {
     setPlayPhase('playing');
     setPlayPhase('idle');
     expect(playGateNow()).toBe(0);
+  });
+});
+
+describe('Runde 90: Lesen im Text-Reiter öffnet den ersten Upload', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    resetFirstPlay();
+  });
+  afterEach(() => {
+    resetFirstPlay();
+    vi.useRealTimers();
+  });
+  it('nach 60 s am Stück lesen ist der erste Upload frei, ohne dass je etwas gespielt hat', async () => {
+    expect(SYNC_READ_MS).toBe(60_000);
+    let freed = false;
+    void waitStablePlay().then(() => (freed = true));
+    setReading(true);
+    await vi.advanceTimersByTimeAsync(59_000);
+    expect(freed).toBe(false);
+    expect(hasStablePlayed()).toBe(false);
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(freed).toBe(true);
+    expect(hasStablePlayed()).toBe(true);
+  });
+  it('Reiterwechsel oder Verdecken (false) setzt die Zeit zurück', async () => {
+    setReading(true);
+    await vi.advanceTimersByTimeAsync(40_000);
+    setReading(false);
+    await vi.advanceTimersByTimeAsync(40_000);
+    expect(hasStablePlayed()).toBe(false);
+    setReading(true);
+    await vi.advanceTimersByTimeAsync(SYNC_READ_MS + 10);
+    expect(hasStablePlayed()).toBe(true);
+  });
+});
+
+describe('Runde 90: Verdecken der App öffnet das Warten auf den ersten Upload (Quelltext)', () => {
+  it('useSync hängt pagehide und pageshow an, der Feed meldet das Lesen im Vordergrund', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sync = readFileSync(new URL('../src/lib/sync/useSync.ts', import.meta.url), 'utf8');
+    expect(sync).toContain("window.addEventListener('pagehide', hide)");
+    expect(sync).toContain('const hide = () => s.visible(false)');
+    const feed = readFileSync(new URL('../src/moments/MomentFeed.tsx', import.meta.url), 'utf8');
+    expect(feed).toContain("setReading(form === 'text' && active && fgTick && !forYou)");
+  });
+  it('controller: Verdecken ruft openFirstWrite (app left), auch bei offenem Warten', async () => {
+    const { readFileSync } = await import('node:fs');
+    const c = readFileSync(new URL('../src/lib/sync/controller.ts', import.meta.url), 'utf8');
+    expect(c.match(/openFirstWrite\('app left'\)/g)?.length).toBe(2);
   });
 });

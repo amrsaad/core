@@ -113,3 +113,44 @@ describe('Runde 90, Punkt 5: Einrasten entlasten (Quelltext)', () => {
     expect(up).toContain('playInGesture(idxRef.current + 1)');
   });
 });
+
+describe('Runde 90, Punkt 6: eine Diagnosezeile je Wisch', () => {
+  const ts = (n: number, step: number, from = 1000) => Array.from({ length: n }, (_, i) => from + i * step);
+  it('zählt verlorene Frames je Phase und den längsten Abstand, ohne Moment-ID', async () => {
+    const { swipeLine, swipePhases } = await import('../src/moments/swipeDiag');
+    // 60 Hz: Ziehen 10 Frames, bei 1200 eine Lücke von 50 ms (2 verloren), Gleiten bis 1500, danach ein Abstand von 33 ms
+    const a = ts(12, 16.67);
+    const b = [a[a.length - 1] + 50, a[a.length - 1] + 66.7, a[a.length - 1] + 83.4];
+    const t = [...a, ...b];
+    const rel = a[a.length - 1] + 40;
+    const end = b[2];
+    const i = { tab: 'audio' as const, ts: [...t, end + 16.67, end + 50, end + 66.7], release: rel, glideEnd: end, finger: 1.2, start: 1.18, dur: 300 };
+    const p = swipePhases(i);
+    expect(p.hz).toBe(60);
+    expect(p.drag).toBe(0);
+    expect(p.glide).toBe(2);
+    expect(p.after).toBe(1);
+    expect(p.gap).toBe(50);
+    const line = swipeLine(i);
+    expect(line).toBe('swipe: audio v 1.20 s0 1.18 d 300ms lost 0/2/1 gap 50ms 60Hz');
+    expect(line).not.toMatch(/\d{4}-\d|shar|mom/i);
+  });
+  it('120 Hz wird erkannt', async () => {
+    const { swipePhases } = await import('../src/moments/swipeDiag');
+    expect(swipePhases({ ts: ts(30, 8.33), release: 1100, glideEnd: 1200 }).hz).toBe(120);
+  });
+  it('die ersten 40 Wische je Sitzung alle, danach jeder dritte', async () => {
+    const { swipeLogged } = await import('../src/moments/swipeDiag');
+    const n = Array.from({ length: 100 }, (_, i) => i + 1).filter(swipeLogged).length;
+    expect(swipeLogged(1) && swipeLogged(40)).toBe(true);
+    expect(swipeLogged(41) || swipeLogged(42)).toBe(false);
+    expect(swipeLogged(43)).toBe(true);
+    expect(n).toBe(40 + 20);
+  });
+  it('Verdrahtung: eine Zeile je Wisch aus stopMeter, nur Handy, über diag.current.push', () => {
+    const body = feed.slice(feed.indexOf('const stopMeter'), feed.indexOf('const endMeter'));
+    expect(body).toContain('si.on && phoneRef.current');
+    expect(body).toContain('diag.current.push(swipeLine(');
+    expect(body).toContain('swipeLogged(si.n)');
+  });
+});

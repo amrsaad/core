@@ -2,7 +2,7 @@ import { describeMedia, holdsNeighbor, needsLoad, type MediaItem } from './slotp
 import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_GIVEUP_MS, START_NO_YT_WAIT, START_REACH, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs, type Reach } from './neighborGate';
 import { notesRow } from './notesrow';
 import { diagLog, netType } from '../lib/diag';
-import { markFirstPlay, setFeedLoading, setPlayPhase, setWeakNet } from '../lib/sync/firstPlay';
+import { markFirstPlay, setFeedLoading, setPlayPhase, setReading, setWeakNet } from '../lib/sync/firstPlay';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { dayKey, now as clockNow } from '../lib/clock';
@@ -65,6 +65,7 @@ import { cleanText, cutText, textParagraphs, FIT_FULL, fitCut, isTruncated, pick
 import { makeRng } from './rng';
 import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
 import { addFrames, atRest, CARD_FADE, commitVelocity, dragY, frameSample, incomingShift, release, SPRING_BACK_WIDE, SPRING_COMMIT_WIDE, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
+import { swipeLine, swipeLogged } from './swipeDiag';
 import { decideRelease, dragOffset, FingerVelocity, GLIDE_SAFETY_MS, glideFrames, glidePlan } from './swipeMotion';
 import { saveGate } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
@@ -523,7 +524,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   /** Runde 84: was das YouTube-Deck vom Feed wissen muss (Slot des Stellvertreters, Fläche, Sichtbarkeit). Wird mit jedem Render neu gesetzt, das Deck liest es beim Aufruf. */
   const deckBinderRef = useRef<DeckBinder | null>(null);
   const upRef = useRef<(e: React.PointerEvent) => void>(() => {});
-  const meter = useRef({ on: false, raf: 0, last: 0, deltas: [] as number[], tail: 0 });
+  const meter = useRef({ on: false, raf: 0, last: 0, deltas: [] as number[], ts: [] as number[], tail: 0 });
+  /** Runde 90: Daten für die Diagnosezeile je Wisch (Zähler je Sitzung) */
+  const swipeInfo = useRef({ n: 0, release: 0, glideEnd: 0, finger: 0, start: 0, dur: 0, on: false });
   /** Während Ziehen und Auslaufen keine React-Arbeit: keine Neuzeichnung, kein Speichern, kein Polling */
   const moving = () => mot.current.busy || dragging.current;
 
@@ -2888,6 +2891,17 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
 
   // Runde 46: der Feed verschwindet (Reiterwechsel, Einstellungen): nichts spielt mehr, der Sync wartet nicht auf ihn
   useEffect(() => () => setPlayPhase('idle'), []);
+  // Runde 90: Lesen im Text-Reiter (Vordergrund) zählt für den ersten Sync-Upload wie 20 s stabiles Spielen, nach 60 s ist er frei
+  const [fgTick, setFgTick] = useState(() => document.visibilityState === 'visible');
+  useEffect(() => {
+    const on = () => setFgTick(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  useEffect(() => {
+    setReading(form === 'text' && active && fgTick && !forYou);
+    return () => setReading(false);
+  }, [form, active, fgTick, forYou]);
 
   // Runde 15: Vorrang für den aktiven Stream-Moment, Nachbarn freigeben oder anhalten
   useEffect(() => {
@@ -3291,6 +3305,16 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     const plan = els.length && typeof els[0].animate === 'function' ? glidePlan(rest, toward, reduced) : { duration: 0, k: 0 };
     mot.current.busy = true;
     saveGate.busy = true;
+    {
+      const si = swipeInfo.current;
+      const now = performance.now();
+      si.on = plan.duration > 0;
+      si.release = now;
+      si.glideEnd = now + plan.duration;
+      si.finger = toward;
+      si.start = rest > 0 && plan.duration > 0 ? (plan.k * rest) / plan.duration : 0;
+      si.dur = plan.duration;
+    }
     onPlan?.();
     if (plan.duration <= 0) {
       paint(target);
@@ -3394,9 +3418,12 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     m.on = true;
     m.last = 0;
     m.deltas = [];
+    m.ts = [];
+    swipeInfo.current.on = false;
     const loop = (t: number) => {
       if (!m.on) return;
       if (m.last) m.deltas.push(t - m.last);
+      m.ts.push(t);
       m.last = t;
       m.raf = window.requestAnimationFrame(loop);
     };
@@ -3415,6 +3442,12 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     // Hängt die Seite im Hintergrund (ein Abstand über 1 s), zählt die Messung nicht
     if (!keep || m.deltas.length < 10 || m.deltas.some((d) => d > 1000)) return;
     const sample = frameSample(m.deltas, Date.now());
+    const si = swipeInfo.current;
+    if (si.on && phoneRef.current) {
+      si.on = false;
+      si.n += 1;
+      if (swipeLogged(si.n)) diag.current.push(swipeLine({ tab: formRef.current, ts: m.ts, release: si.release, glideEnd: si.glideEnd, finger: si.finger, start: si.start, dur: si.dur }));
+    }
     later(() => updateRef.current((x) => ({ ...x, swipeFrames: addFrames(x.swipeFrames, sample) })));
   };
   const endMeter = (keep: boolean) => {
