@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-17",
+ "seed": false,
+ "candidates": 31,
+ "accepted": 29,
+ "rejectedCount": 2,
+ "passRate": 0.935,
+ "selected": 16,
+ "selectedByArea": {
+  "brain": 14,
+  "body": 0,
+  "beat": 2
+ },
+ "total": 4196,
+ "rejected": [
+  {
+   "id": "arxiv:2612.26929",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 404",
+   "headline": "Human brain maps shape psychological response profiles in LLMs"
+  },
+  {
+   "id": "arxiv:2612.26658",
+   "rule": 1,
+   "reason": "source.url lieferte HTTP 404",
+   "headline": "Reassessing the value of explainable AI (XAI) in medicine: Current and future perspective"
+  }
+ ],
+ "skippedByBuilder": [
+  {
+   "id": "arxiv:2612.26885",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.26870",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.26774",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.26721",
+   "reason": "Titel zu lang für Headline"
+  }
+ ]
+}

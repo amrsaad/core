@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-17",
+ "records": [
+  {
+   "sourceId": "wiki:de:Macrobius Ambrosius Theodosius",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Macrobius_Ambrosius_Theodosius",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/17",
+    "status": 200
+   },
+   "title": "Macrobius Ambrosius Theodosius",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Macrobius Ambrosius Theodosius war ein vorzüglich gebildeter spätantiker römischer Philosoph und Grammatiker. Sein Werk spielte im Mittelalter bei der Vermittlung antiken Bildungsguts eine wichtige Rolle. Sicher ist, dass er ein hoher Beamter war, doch die Frage, ob er mit einem der bekannten gleichnamigen Amtsträger identifiziert werden kann, wird in der Forschung seit Jahrzehnten kontrovers diskutiert und bleibt weiterhin offen. Er war ein konservativer Vertreter der neuplatonischen Weltanschauung. Zum Christentum äußerte er sich nicht."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-17T04:08:31.100Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Macrobius_Ambrosius_Theodosius": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Emil Staiger",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Emil_Staiger",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/17",
+    "status": 200
+   },
+   "title": "Emil Staiger",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Emil Staiger war ein Schweizer Professor der Germanistik an der Universität Zürich."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-17T04:08:31.100Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Emil_Staiger": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Liechtenstein",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Liechtenstein",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/17",
+    "status": 200
+   },
+   "title": "Liechtenstein",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Liechtenstein [ˈlɪçtn̩ˌʃtaɪ̯n] ist ein Binnenstaat im Alpenraum Mitteleuropas und der sechstkleinste Staat der Erde. Laut seiner Verfassung ist es ein Fürstentum, das als konstitutionelle Erbmonarchie auf demokratisch-parlamentarischer Grundlage organisiert ist. Das Haus Liechtenstein, nach dem das Land benannt ist, stellt den Landesfürsten; die Souveränität ist gleichermassen zwischen Fürst und Volk geteilt."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-17T04:08:31.100Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Liechtenstein": 200
+   }
+  }
+ ]
+}
