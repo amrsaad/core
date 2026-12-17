@@ -1,4 +1,4 @@
-// Runde 90: Kartenwechsel (Text-Reiter bewegt sich, Vorschau gleich echte Karte, Einrasten entlastet), Diagnosezeile und Teilen mit Link. Reine Funktionen und Quelltext-Prüfungen, kein Browser.
+// Runde 90: Kartenwechsel (Text-Reiter bewegt sich, Vorschau gleich echte Karte, Einrasten entlastet) und Teilen mit Link. Reine Funktionen und Quelltext-Prüfungen, kein Browser.
 // Die Messwerte (Bildfolgen, Hauptthread) liefern tests/e2e/r90-*.mjs, die Pixelgleichheit tests/e2e/r90-ghost.mjs.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';

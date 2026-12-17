@@ -44,3 +44,19 @@ Risiko mittel bis hoch (drei volle Karten als Ebenen, Textkarte mit eigenem Scro
 iOS Standalone Fallen. Scrollen löst `pointercancel` aus und gibt vermutlich keine Aktivierung für Medienstart (`playInGesture` bricht, Gerät prüfen). Verschachtelter Scroll im Text kettet nicht in dieselbe Geste. Fensterhöhe in Standalone weicht von der Bildschirmhöhe ab (793 gegen 852, siehe phoneview Gerätefehler, `dvh` ist unzuverlässig). Gummiband am Listenende, `scrollend` fehlt in älteren Safari, Position nach Hintergrund. Vorteil bleibt, die Bewegung gehört dem System (120 Hz, Trägheit).
 ## Vorschlag Diagnoseprotokoll (nur Vorschlag, `diag.current.push`, schreibt `diagLog.push` in src/lib/diag.ts:53, Ort MomentFeed.tsx:3335-3352)
 1. `swipe: v finger, v start, dur, rest` (Tempo beim Loslassen und erstes Bild der Schlussbewegung). 2. `swipe: lost drag/glide/settle, longest frame ms je Phase`. 3. `swipe: snap goTo ms, bis Layout-Effekt fertig ms, commits`. 4. `swipe: cover +ms, erste Zeile oder erstes Bild +ms nach Einrasten`. 5. `swipe: Vorschau-ID gleich Ziel-ID (ja, getauscht), Sprung der Bühne beim Einrasten px`. Kein longtask (fehlt in WebKit), darum Bildabstände.
+
+## Nach Runde 90
+Messung wie oben (Chromium 60 Hz, 4x CPU, Median von 6 bis 8 Wischen, r90-trace, r90-frames, r90-ghost, r90-layers). Bilder: `docs/r90-bilder/08` bis `11` (Text und Audio, vorher und nachher). Gerät (iPhone, 120 Hz) nicht geprüft.
+
+| Ziel | vorher | nachher | erreicht |
+|---|---|---|---|
+| 1 Style in der Schlussbewegung unter 40 ms | 202 bis 218 ms | Audio 47 bis 50 (einmal 39), Text 45 bis 47, Video 53 bis 78 | nein (rund 4x besser, Ziel verfehlt) |
+| 1 Verlorene Bilder in der Schlussbewegung 0 bis 1 | 5,5 bis 9,5 | 0 bis 1 | ja |
+| 2 Tempo erstes Bild gegen Finger 0,8 bis 1,25 | 3,5 bis 4,8 | Mittel der ersten zwei Bilder 0,93 bis 1,25 in 4 von 6 Läufen, 0,69 (Text langsam) und 0,78 (Video schnell) außerhalb; einzelne Bilder 0,45 bis 1,48 (Bildphase) | teilweise |
+| 3 Text bewegt sich, Vorschau gleich echte Karte (höchstens 1 % Pixel) | 0 px Bewegung | Bewegung ja, Pixelabweichung 0 bis 0,94 % (ein Lauf zeigte durch Eigenscrollen einen anderen Moment, Testartefakt) | ja |
+| 4 Audio Vorschau pixelgleich | Cover-Blitz +50 ms, Textblock +67 ms | 0 % in 4 von 4 Läufen, Video ebenso | ja |
+| 5 Längste Aufgabe beim Einrasten unter 25 ms | 42 bis 55 ms | Audio 31 bis 51, Video 31 bis 34, Text 27 bis 33 | nein |
+| 5 Verlorene Bilder in 500 ms nach dem Einrasten höchstens 4 | 11 bis 14 | 1 bis 3,5 | ja |
+| 5/6 Ebenenfläche beim Wisch unter 200 % neu | Audio 1482 % | Audio 1824 %, Video 1313 %, Text 1311 % | nein |
+
+Gesamtbild: Farbwelt-Übergang, Tempo-Sprung, fehlende Textbewegung und die Vorschau-Abweichung sind behoben, das Einrasten ist von 11 bis 14 auf 1 bis 3 verlorene Bilder gefallen. Offen bleiben der Style-Rest in der Schlussbewegung (Ursache nicht belegt, Verdacht: Wechsel von `data-area` am Wurzelknoten), die längste Aufgabe beim Einrasten (React-Commit mit Karte und Vorschauen) und die Ebenenfläche (Text und Audio haben nun je drei bewegte Ebenen). Weitere Schritte: Karte mit eigenem Farbumfeld statt `data-area` am Wurzelknoten, Commit der Vorschauen teilen, Ebenen dauerhaft halten (kostet Speicher, getestet 1282 % im Leerlauf).
