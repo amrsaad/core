@@ -3152,24 +3152,16 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     if (mot.current.raf > 0) window.cancelAnimationFrame(mot.current.raf);
     mot.current.raf = 0;
   };
-  /** Runde 89b: Dauer und Verlauf des Farbwechsels der festen Teile zurück auf den Standard (600 ms) */
-  const clearWorldVars = () => {
-    document.documentElement.style.removeProperty('--w-dur');
-    document.documentElement.style.removeProperty('--w-ease');
-  };
   /**
    * Runde 89b: steht der Wechsel fest (Loslassen), wechselt die Farbwelt der festen Teile (Reiterleiste, untere Leiste, Fläche hinter der Statusleiste) sofort auf die der ankommenden Karte,
-   * mit der Dauer und dem Verlauf der Schlussbewegung. Die Karten selbst tragen ihre eigene Welt (data-world) und ändern sich nie. Bricht der Finger die Bewegung ab, kommt die alte Welt zurück.
+   * (Runde 90: die Variablen springen, die festen Teile blenden mit eigenen Übergängen, siehe phone.css). Die Karten selbst tragen ihre eigene Welt (data-world) und ändern sich nie. Bricht der Finger die Bewegung ab, kommt die alte Welt zurück.
    */
-  const worldToward = (dir: 1 | -1, dur: number) => {
+  const worldToward = (dir: 1 | -1) => {
     const feed = dragEl.current;
     const nb = queue.current[idxRef.current + dir];
     if (!feed || !nb || nb.form === 'text' || feed.hasAttribute('data-recall')) return;
     const from = feed.getAttribute('data-area');
     if (!from || from === nb.area) return;
-    const root = document.documentElement;
-    root.style.setProperty('--w-dur', `${dur}ms`);
-    root.style.setProperty('--w-ease', GLIDE_EASE);
     feed.setAttribute('data-area', nb.area);
     mot.current.undoWorld = () => feed.setAttribute('data-area', from);
   };
@@ -3178,7 +3170,6 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Ruhe: Bühne auf 0, Ebenen frei geben, aufgeschobene Arbeit nachholen */
   const endMotion = () => {
     mot.current.busy = false;
-    clearWorldVars();
     paint(0);
     setMoving(false);
     flushDeferred();
@@ -3300,7 +3291,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       return;
     }
     const target = -dir * H;
-    if (phoneRef.current) return glideTo(target, v, onCommit, (dur) => worldToward(dir, dur));
+    if (phoneRef.current) return glideTo(target, v, onCommit, () => worldToward(dir));
     springTo(target, commitVelocity(mot.current.y - target, v * 1000, SPRING_COMMIT_WIDE), SPRING_COMMIT_WIDE, onCommit);
   };
   /** Wechsel ohne Finger (Moment zu Ende, Rückmeldung, For-you-Karte): mit derselben Feder, aus der Ruhe. Desktop, Text, Einzelplayer und reduzierte Bewegung wechseln sofort. */

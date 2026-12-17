@@ -122,7 +122,7 @@ describe('Runde 89: Verdrahtung (Quelltext)', () => {
     expect(feed).toContain('phoneRef.current ? dragOffset(');
     expect(feed).toContain('ph89 ? decideRelease(');
     expect(feed).toContain('ph89 ? vel89.current.at() :');
-    expect(feed).toContain('if (phoneRef.current) return glideTo(target, v, onCommit, (dur) => worldToward(dir, dur));');
+    expect(feed).toContain('if (phoneRef.current) return glideTo(target, v, onCommit, () => worldToward(dir));');
     expect(feed).toContain('springTo(target, commitVelocity(mot.current.y - target, v * 1000, SPRING_COMMIT_WIDE), SPRING_COMMIT_WIDE, onCommit);');
   });
   it('goTo (Laden, Starten des neuen Moments) läuft erst im Ende-Rückruf der Schlussbewegung, playInGesture bleibt synchron im Loslassen', () => {
@@ -159,12 +159,15 @@ describe('Runde 89b: Farbwelt wandert mit der Karte (Quelltext)', () => {
     expect(css).toContain('.vslot[data-world] { --stage: var(--w-bg); }');
     expect(css).toMatch(/\.vslot\[data-world\]::before \{ content: ''; position: absolute; inset: 0; background: var\(--w-bg\);/);
   });
-  it('feste Teile: Dauer und Verlauf des Farbwechsels kommen aus --w-dur und --w-ease (Standard 600 ms), der Feed setzt sie beim Loslassen', () => {
-    for (const k of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) expect(tokens).toContain(`--w-${k} var(--w-dur, 600ms) var(--w-ease, var(--ease))`);
+  it('Runde 90: kein Übergang der Farbwelt-Variablen am Wurzelelement, die festen Teile blenden mit eigenen Übergängen, der Feed setzt keine Dauer mehr', () => {
+    for (const k of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) expect(tokens).not.toContain(`--w-${k} var(--w-dur`);
+    // Stimmungs-Überblendung nur ohne Handy-Feed
+    expect(tokens).toContain(':root:not(:has(.vfeed[data-phone])) {');
+    expect(css).toMatch(/\.vfeed\[data-phone\]\[data-form\]\[data-area\] :is\(\.head\.ph-head[^)]*\.pb-bar[^)]*\) \{\s*transition: background-color/);
     const fn = feed.slice(feed.indexOf('const worldToward = '), feed.indexOf('const canNext'));
-    expect(fn).toContain("setProperty('--w-dur'");
+    expect(fn).not.toContain('setProperty');
     expect(fn).toContain("hasAttribute('data-recall')");
-    expect(feed).toContain('(dur) => worldToward(dir, dur)');
+    expect(feed).toContain('() => worldToward(dir)');
     // Abbruch: alte Welt zurück
     expect(feed).toContain('mot.current.undoWorld?.();');
   });

@@ -49,9 +49,9 @@ describe('Runde 75: Farbwelt', () => {
   it('die Seite hinter dem Feed (html, body, #root) trägt die Grundfarbe, auch hinter der Abrufkarte', () => {
     expect(css).toMatch(/html:has\(\.vfeed\[data-phone\]\[data-form\]\[data-area\]\) #root \{ background: var\(--w-bg\); \}/);
   });
-  it('der Übergang beim Momentwechsel steht in der Liste von :root (600 ms), die Werte sind mit @property registriert', () => {
+  it('Runde 90: kein Übergang der Werte am Wurzelelement mehr (die festen Teile blenden selbst), die Werte sind mit @property registriert', () => {
     for (const n of ['bg', 'bar', 'dim', 'soft', 'acc', 'ink']) {
-      expect(tokens).toContain(`--w-${n} var(--w-dur, 600ms) var(--w-ease, var(--ease))`);
+      expect(tokens).not.toContain(`--w-${n} var(--w-dur`);
       expect(tokens).toContain(`@property --w-${n} {`);
     }
   });
