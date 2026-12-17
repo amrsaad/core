@@ -17,3 +17,4 @@
 .clip-passage p { font-size: var(--t-reading); line-height: var(--t-reading-lh); }
 .clip[dir='rtl'] .clip-passage p, .clip[dir='rtl'] .clip-caption p { font-family: var(--font-ar); font-size: var(--t-ar); line-height: var(--t-ar-lh); }
 .clip-link { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--hit); color: var(--text); font-size: var(--t-row); text-decoration: underline; }
+.share-hint { margin: 0 0 var(--s-3); color: var(--muted); font-size: var(--t-meta); line-height: var(--t-meta-lh); }

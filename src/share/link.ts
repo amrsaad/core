@@ -267,15 +267,30 @@ export function shareData(b: ShareBundle): ShareData {
   return { title: b.title, text: b.textPlain };
 }
 
+/**
+ * Runde 90: "Share link", nur Text mit Link, ohne Datei. Der Link steht nur im Feld url (nicht auch im Text), sonst käme er in WhatsApp doppelt an.
+ * Text: Überschrift und Zeile "<Kanal> · <Folgentitel>" (textPlain ohne die Link-Zeile).
+ */
+export function shareLinkData(b: ShareBundle): ShareData {
+  const text = b.textPlain
+    .split('\n')
+    .filter((l) => l !== b.url)
+    .join('\n');
+  return { title: b.title, text, url: b.url };
+}
+
+/** Runde 90: Nachricht mit Link für die Zwischenablage beim Teilen der Karte (WhatsApp verwirft bei einer Datei den Text, der Nutzer fügt sie als Bildunterschrift ein) */
+export const shareClipboardText = (b: ShareBundle): string => b.text;
+
 /** Text, Link und Karte zu einem Moment. Asynchron wegen Kompression (langer Link) und Karte, beides entsteht schon beim Öffnen des Blatts. */
 export async function shareOf(m: Moment, origin: string, base: string): Promise<ShareBundle | null> {
   const p = payloadOf(m);
   if (!p) return null;
   // Runde 66: mit Geheimnis (sk) der kurze Link, der Inhalt liegt verschlüsselt in moments/clips/<xx>.json. Sonst wie bisher der lange.
-  const [url, card] = await Promise.all([
-    m.sk && /^[A-Za-z0-9_-]{16}$/.test(m.sk) ? clipIdOf(m.id).then((cid) => shortClipUrl(cid, m.sk!, origin, base)) : clipUrl(p, origin, base),
-    renderCard({ hook: p.hook, channel: p.channel ?? '', area: m.area, seconds: Math.max(0, m.end - m.start), rtl: p.dir === 'rtl' }),
-  ]);
+  const short = !!m.sk && /^[A-Za-z0-9_-]{16}$/.test(m.sk);
+  const url = short ? shortClipUrl(await clipIdOf(m.id), m.sk!, origin, base) : await clipUrl(p, origin, base);
+  // Runde 90: der kurze Link steht sichtbar auf der Karte (der lange passt nicht auf die Fläche)
+  const card = await renderCard({ hook: p.hook, channel: p.channel ?? '', area: m.area, seconds: Math.max(0, m.end - m.start), rtl: p.dir === 'rtl', link: short ? url : undefined });
   return { title: p.hook, text: shareMessage(p, url, true), textPlain: shareMessage(p, url, false), url, card };
 }
 

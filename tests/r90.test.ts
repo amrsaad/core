@@ -2,6 +2,8 @@
 // Die Messwerte (Bildfolgen, Hauptthread) liefern tests/e2e/r90-*.mjs, die Pixelgleichheit tests/e2e/r90-ghost.mjs.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { cardLink, CARD_LINK_MAX, linkSize } from '../src/share/card';
+import { shareClipboardText, shareLinkData, type ShareBundle } from '../src/share/link';
 import { createPreloader, isCoverReady, markCoverReady, type ImgLike } from '../src/moments/coverPreload';
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -111,6 +113,50 @@ describe('Runde 90, Punkt 5: Einrasten entlasten (Quelltext)', () => {
     // Der Medienstart bleibt in der Geste
     const up = feed.slice(feed.indexOf('const res = ph89'), feed.indexOf('settle(res ===', feed.indexOf('const res = ph89')));
     expect(up).toContain('playInGesture(idxRef.current + 1)');
+  });
+});
+
+describe('Runde 90, Punkt 7: Teilen mit Link', () => {
+  const b: ShareBundle = {
+    title: 'Hook',
+    text: 'Channel · Episode\nexample.org/core/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa',
+    textPlain: 'Hook\nChannel · Episode\nexample.org/core/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa',
+    url: 'example.org/core/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa',
+    card: null,
+  };
+  it('Share link: Titel, Text ohne die Link-Zeile, Link nur im Feld url, keine Datei', () => {
+    const d = shareLinkData(b);
+    expect(d).toEqual({ title: 'Hook', text: 'Hook\nChannel · Episode', url: b.url });
+    expect(d.files).toBeUndefined();
+    expect(d.text).not.toContain(b.url);
+  });
+  it('Zwischenablage beim Teilen der Karte: die Nachricht mit Link (zwei Zeilen)', () => {
+    expect(shareClipboardText(b)).toBe(b.text);
+    expect(shareClipboardText(b).split('\n')).toHaveLength(2);
+    expect(shareClipboardText(b)).toContain(b.url);
+  });
+  it('Karte: Link ohne Schema, nur wenn kurz, Schrift passt sich der Spalte an (22 bis 30 px)', () => {
+    expect(cardLink('https://example.org/core/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa')).toBe('example.org/core/clip/#sAb3x9Qz.Kd82mNq0PzLw71Xa');
+    expect(cardLink('http://x.org/a')).toBe('x.org/a');
+    expect(cardLink(undefined)).toBe('');
+    expect(cardLink(`https://example.org/${'a'.repeat(CARD_LINK_MAX)}`)).toBe('');
+    expect(linkSize(500, 888)).toBe(30);
+    expect(linkSize(960, 888)).toBe(27);
+    expect(linkSize(5000, 888)).toBe(22);
+  });
+  it('Blatt: zwei klare Wahlen Share card und Share link, Copy bleibt, Hinweis in US English, Zwischenablage vor navigator.share', () => {
+    const sheet = read('src/components/ShareSheet.tsx');
+    expect(sheet).toMatch(/data-testid="share-system">\s*<Icon name="export" \/>\s*Share card/);
+    expect(sheet).toMatch(/data-testid="share-link">\s*<Icon name="link" \/>\s*Share link/);
+    expect(sheet).toMatch(/data-testid="share-copy">\s*<Icon name="copy" \/>\s*Copy\s/);
+    expect(feed).toContain("'Link copied. Paste it as the caption.'");
+    const sys = feed.slice(feed.indexOf('const systemShare = async'), feed.indexOf('const shareLink = async'));
+    expect(sys.indexOf('shareClipboardText(shareBundle)')).toBeGreaterThan(-1);
+    expect(sys.indexOf('shareClipboardText(shareBundle)')).toBeLessThan(sys.indexOf('navigator.share(shareData(shareBundle))'));
+    expect(sys).toContain('.catch(() => {})');
+    const link = feed.slice(feed.indexOf('const shareLink = async'), feed.indexOf('/** Blatt schließen'));
+    expect(link).toContain('navigator.share(shareLinkData(shareBundle))');
+    expect(link).not.toContain('files');
   });
 });
 

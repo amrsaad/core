@@ -86,7 +86,7 @@ import { auditCovers, isCover, measureLayers } from '../lib/overlayAudit';
 import { coverKey, coverStart, coverStep } from './coverState';
 import { fullVideoUrl, isArabic, thumbOf, type Feedback, type Moment } from './types';
 import { ShareSheet } from '../components/ShareSheet';
-import { payloadOf, shareData, shareOf, type ShareBundle } from '../share/link';
+import { payloadOf, shareClipboardText, shareData, shareLinkData, shareOf, type ShareBundle } from '../share/link';
 
 /** Desktop-Modus ab 1181 px: Panel rechts, Übersicht, Seitenblatt. Fehlt das Feld, gilt das mobile Verhalten unverändert. */
 export interface DeskProps {
@@ -3699,14 +3699,38 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       show('Copy failed');
     }
   };
+  /** Runde 90: Hinweis im Teilen-Blatt, nachdem die Nachricht mit Link in der Zwischenablage liegt */
+  const [shareHint, setShareHint] = useState('');
+  useEffect(() => setShareHint(''), [share]);
   const systemShare = async () => {
     if (!shareBundle) return;
     if (typeof navigator.share !== 'function') return copyShare();
+    // Runde 90: WhatsApp (iPhone) verwirft bei einer geteilten Datei den Text. Darum liegt die Nachricht mit Link zusätzlich in der Zwischenablage, im selben Tipp und vor navigator.share
+    // (der Aufruf beginnt synchron, die Geste bleibt für das Teilen erhalten). Ein Fehler dabei verhindert das Teilen nie.
+    try {
+      void navigator.clipboard
+        .writeText(shareClipboardText(shareBundle))
+        .then(() => setShareHint('Link copied. Paste it as the caption.'))
+        .catch(() => {});
+    } catch {
+      /* ohne Zwischenablage: nur teilen */
+    }
     try {
       await navigator.share(shareData(shareBundle));
       setShare(null);
     } catch (e) {
       // Abbruch durch den Nutzer ist kein Fehler, alles andere fällt auf die Zwischenablage zurück
+      if ((e as { name?: string })?.name !== 'AbortError') await copyShare();
+    }
+  };
+  /** Runde 90: "Share link", nur Text mit Link (kein Bild), navigator.share({ title, text, url }) */
+  const shareLink = async () => {
+    if (!shareBundle) return;
+    if (typeof navigator.share !== 'function') return copyShare();
+    try {
+      await navigator.share(shareLinkData(shareBundle));
+      setShare(null);
+    } catch (e) {
       if ((e as { name?: string })?.name !== 'AbortError') await copyShare();
     }
   };
@@ -5468,7 +5492,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         </button>
       )}
 
-      {share && shareBundle && <ShareSheet info={{ hook: share.hook, channel: share.channel, url: shareBundle.url }} onShare={() => void systemShare()} onCopy={() => void copyShare()} onClose={() => setShare(null)} />}
+      {share && shareBundle && <ShareSheet info={{ hook: share.hook, channel: share.channel, url: shareBundle.url }} onShare={() => void systemShare()} onShareLink={() => void shareLink()} onCopy={() => void copyShare()} onClose={() => setShare(null)} hint={shareHint} />}
       {focusSheet && <FocusSheet current={focus} now={clockNow().getTime()} onClose={() => setFocusSheet(false)} />}
       {note && <NoteSheet key={note.id} m={note} speaker={speakerLine(note.channel)} onChip={(c, t) => saveNote(note, c, t)} onInput={(c, v) => saveInput(note, c, v)} onDone={(t) => saveNote(note, null, t)} onAsk={() => ask(note)} onCancel={cancelNote} confirm={confirmText} onUndo={undoChannel ? undoMute : null} keys={!!desk} ctl={noteCtl} playback={ph ? { rate: form !== 'text' ? rateOf(state.settings) : undefined, onRate: form !== 'text' ? cycleRate : undefined, cc: form !== 'text' && hasCues(note) ? { on: captionsOn, onToggle: toggleCaps } : undefined, canPrev: idx > 0, onPrev: () => { cancelNote(); phoneGo(idxRef.current - 1); }, onNext: () => { cancelNote(); phoneGo(idxRef.current + 1); } } : undefined} />}
     </div>

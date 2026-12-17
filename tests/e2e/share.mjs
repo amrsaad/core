@@ -120,7 +120,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     await page.click('[data-testid=share]');
     c.sheetOpens = await waitFor(page, () => !!document.querySelector('[data-testid=share-sheet]'), undefined, 5000);
     await page.screenshot({ path: `${out}/${name}-1-share-sheet.png` });
-    const sheet = await page.evaluate(() => ({ url: document.querySelector('[data-testid=share-url]')?.dataset.url ?? '', shown: document.querySelector('[data-testid=share-url]')?.textContent ?? '', hook: document.querySelector('.share-hook')?.textContent ?? '', rows: [...document.querySelectorAll('[data-testid=share-system],[data-testid=share-copy]')].map((b) => b.disabled) }));
+    const sheet = await page.evaluate(() => ({ url: document.querySelector('[data-testid=share-url]')?.dataset.url ?? '', shown: document.querySelector('[data-testid=share-url]')?.textContent ?? '', hook: document.querySelector('.share-hook')?.textContent ?? '', rows: [...document.querySelectorAll('[data-testid=share-system],[data-testid=share-link],[data-testid=share-copy]')].map((b) => b.disabled) }));
     r.sheet = { url: sheet.url.slice(0, 80), hook: sheet.hook };
     c.linkUnderBase = sheet.url.startsWith(`${url}clip/#`);
     // Im Blatt steht nur der Anfang des Links (Host, Pfad, Hash-Anfang), damit die Zeilen Share und Copy im Blatt bleiben
@@ -137,7 +137,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     r.linkLength = sheet.url.length;
     c.linkCompressed = sheet.url.split('#')[1]?.[0] === 'z';
     c.linkShort = sheet.url.length < 250;
-    c.sheetRowsActive = sheet.rows.length === 2 && sheet.rows.every((d) => d === false) && sheet.hook === m0.hook;
+    c.sheetRowsActive = sheet.rows.length === 3 && sheet.rows.every((d) => d === false) && sheet.hook === m0.hook;
     await page.click('[data-testid=share-copy]');
     c.copiedToast = await waitFor(page, () => document.querySelector('[data-testid=toast]')?.textContent === 'Copied', undefined, 3000);
     c.sheetClosesAfterCopy = await waitFor(page, () => !document.querySelector('[data-testid=share-sheet]'), undefined, 3000);
@@ -237,10 +237,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
         const isBg = (x, y) => { const i = (y * W + x) * 4; return Math.abs(data[i] - 11) <= 8 && Math.abs(data[i + 1] - 14) <= 8 && Math.abs(data[i + 2] - 19) <= 8; };
         let outside = 0;
         for (let y = 0; y < bmp.height; y++) for (let x = 0; x < W; x++) if ((x < 94 || x >= 986 || y < 94 || y >= 986) && !isBg(x, y)) outside++;
-        // Überschrift: Zeilenbänder zwischen oberer Zeile (bis y 143) und unterem Block (ab y 890)
+        // Überschrift: Zeilenbänder zwischen oberer Zeile (bis y 143) und unterem Block (ab y 843, mit Link-Zeile Runde 90)
         const rows = [];
         let minX = 9999, maxX = -1;
-        for (let y = 150; y < 880; y++) {
+        for (let y = 150; y < 838; y++) {
           let any = false;
           for (let x = 96; x < 984; x++) if (!isBg(x, y)) { any = true; if (x < minX) minX = x; if (x > maxX) maxX = x; }
           rows.push(any);
@@ -257,7 +257,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
         const dot = { l: px(106, 119), r: px(974, 119) };
         const png = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
         const ms = performance.getEntriesByName('core-share-card').map((e) => e.duration);
-        return { w: bmp.width, h: bmp.height, type: f.type, name: f.name, files: d.files.length, text: d.text, outside, bands: bands.length, inkTop, inkBottom, minX, maxX, dot, whiteBottom: find(895, 984, [255, 255, 255]), mutedBottom: find(895, 984, [154, 163, 173]), mutedTop: find(96, 144, [154, 163, 173]), png, ms };
+        return { w: bmp.width, h: bmp.height, type: f.type, name: f.name, files: d.files.length, text: d.text, outside, bands: bands.length, inkTop, inkBottom, minX, maxX, dot, whiteBottom: find(848, 984, [255, 255, 255]), mutedBottom: find(848, 984, [154, 163, 173]), mutedTop: find(96, 144, [154, 163, 173]), png, ms };
       }, COLORS);
       if (a.png) writeFileSync(`${out}/${name}-card-${tag}.png`, Buffer.from(a.png.split(',')[1], 'base64'));
       return { reached, shared, a, mm, sheetUrl };
@@ -307,7 +307,28 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]]) {
     await page.waitForSelector('[data-testid=share-sheet]');
     await page.click('[data-testid=share-system]');
     await page.waitForTimeout(500);
-    c.abortSilent = (await page.evaluate(() => window.__copied)) === null && !(await page.evaluate(() => document.querySelector('[data-testid=toast]')?.textContent));
+    // Runde 90: die Nachricht mit Link liegt schon vor dem Teilen in der Zwischenablage (Antwort auf: WhatsApp verwirft den Text bei Dateien). Bei Abbruch bleibt es dabei, ohne Meldung.
+    c.abortSilent = !(await page.evaluate(() => document.querySelector('[data-testid=toast]')?.textContent)) && (await page.evaluate(() => window.__copied ?? '')).includes('clip/#');
+    await page.evaluate(() => { window.__copied = null; window.__order = []; Object.defineProperty(navigator, 'share', { value: (d) => { window.__order.push('share'); window.__shared = d; return new Promise(() => {}); }, configurable: true }); const w = navigator.clipboard.writeText; Object.defineProperty(navigator.clipboard, 'writeText', { value: (t) => { window.__order.push('clip'); window.__copied = t; return Promise.resolve(); }, configurable: true }); });
+    if (!(await page.$('[data-testid=share-sheet]'))) await openShareFor(idOf(17));
+    await page.waitForSelector('[data-testid=share-sheet]');
+    await page.evaluate(() => { window.__shared = null; });
+    await page.click('[data-testid=share-system]');
+    c.clipBeforeShare = await waitFor(page, () => window.__order?.length >= 2, undefined, 4000) && (await page.evaluate(() => window.__order.join(','))) === 'clip,share';
+    c.shareHintShown = await waitFor(page, () => document.querySelector('[data-testid=share-hint]')?.textContent === 'Link copied. Paste it as the caption.', undefined, 4000);
+    c.shareHintNoDash = !/[\u2013\u2014]/.test((await page.evaluate(() => document.querySelector('[data-testid=share-hint]')?.textContent ?? '')));
+    // Zwischenablage ohne Funktion darf das Teilen nicht verhindern
+    await page.evaluate(() => { window.__order = []; window.__shared = null; Object.defineProperty(navigator.clipboard, 'writeText', { value: () => { throw new Error('nope'); }, configurable: true }); });
+    await page.click('[data-testid=share-system]');
+    c.clipErrorStillShares = await waitFor(page, () => window.__order?.includes('share'), undefined, 4000);
+    // "Share link": nur Text, kein Bild, title/text/url getrennt
+    await page.evaluate(() => { window.__order = []; window.__shared = null; });
+    await page.click('[data-testid=share-link]');
+    c.shareLinkCalled = await waitFor(page, () => !!window.__shared, undefined, 4000);
+    const sl = await page.evaluate(() => ({ keys: Object.keys(window.__shared ?? {}).sort().join(','), files: window.__shared?.files, title: window.__shared?.title ?? '', text: window.__shared?.text ?? '', url: window.__shared?.url ?? '', sheetUrl: document.querySelector('[data-testid=share-url]')?.dataset.url ?? '' }));
+    r.shareLink = { keys: sl.keys, title: sl.title.length, text: sl.text.length };
+    c.shareLinkNoFile = sl.keys === 'text,title,url' && sl.files === undefined;
+    c.shareLinkFields = sl.url === sl.sheetUrl && sl.url.includes('clip/#') && sl.title.length > 0 && !sl.text.includes(sl.url);
     await page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
 
     // ---- Clip-Seite ----

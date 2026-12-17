@@ -19,7 +19,18 @@ export interface CardInput {
   /** Länge des Ausschnitts in Sekunden */
   seconds: number;
   rtl: boolean;
+  /** Runde 90: kurzer Link, steht unter "<Länge> · core" (ohne https://). Fehlt er oder ist er länger als CARD_LINK_MAX Zeichen, bleibt die Zeile weg. */
+  link?: string;
 }
+
+/** Runde 90: Link ohne Schema, für die Karte */
+export const cardLink = (url: string | undefined): string => {
+  const l = (url ?? '').trim().replace(/^https?:\/\//i, '');
+  return l && Array.from(l).length <= CARD_LINK_MAX ? l : '';
+};
+export const CARD_LINK_MAX = 90;
+/** Schriftgröße der Link-Zeile: 30 px, schmaler gerechnet, bis der Link in die Spalte passt, nie unter 22 px */
+export const linkSize = (width30: number, maxWidth: number): number => Math.max(22, Math.min(30, Math.floor((30 * maxWidth) / Math.max(1, width30))));
 
 /** Größe der Überschrift nach Länge: bis 60 Zeichen 76 px, bis 100 Zeichen 64 px, darüber 54 px */
 export const hookSize = (chars: number): number => (chars <= 60 ? 76 : chars <= 100 ? 64 : 54);
@@ -77,6 +88,9 @@ export interface CardLayout {
   hookY: number;
   channel: string;
   meta: string;
+  /** Runde 90: Link-Zeile (leer: keine) und ihre Schriftgröße */
+  link: string;
+  linkPx: number;
 }
 
 /** Schrift laden (nur Arabisch braucht die eigene Datei), höchstens zwei Sekunden warten */
@@ -139,7 +153,12 @@ export function drawCard(canvas: HTMLCanvasElement, c: CardInput): CardLayout {
   ctx.font = font(36, 600);
   const channel = fitEllipsis(c.channel.trim(), W, (s) => ctx.measureText(s).width);
   const meta = metaLine(c.seconds);
-  const botH = 36 * CARD_LINE_HEIGHT + 8 + 30 * CARD_LINE_HEIGHT;
+  const link = cardLink(c.link);
+  // Link-Zeile: in der UI-Schrift, links (lateinisch, auch auf der arabischen Karte), Breite auf die Spalte angepasst
+  ctx.font = `400 30px ${FONT_UI}`;
+  const linkPx = link ? linkSize(ctx.measureText(link).width, W) : 30;
+  const linkH = link ? 8 + linkPx * CARD_LINE_HEIGHT : 0;
+  const botH = 36 * CARD_LINE_HEIGHT + 8 + 30 * CARD_LINE_HEIGHT + linkH;
   const botY = S - M - botH;
   ctx.fillStyle = fg;
   ctx.fillText(channel, x, botY + (36 * CARD_LINE_HEIGHT - 36) / 2);
@@ -148,6 +167,11 @@ export function drawCard(canvas: HTMLCanvasElement, c: CardInput): CardLayout {
   // "<Länge> · core" bleibt in dieser Reihenfolge lesbar, auch rechtsbündig auf der arabischen Karte
   ctx.direction = 'ltr';
   ctx.fillText(meta, x, botY + 36 * CARD_LINE_HEIGHT + 8 + (30 * CARD_LINE_HEIGHT - 30) / 2);
+  if (link) {
+    ctx.font = `400 ${linkPx}px ${FONT_UI}`;
+    ctx.fillStyle = fg;
+    ctx.fillText(link, x, botY + 36 * CARD_LINE_HEIGHT + 8 + 30 * CARD_LINE_HEIGHT + 8 + (linkPx * CARD_LINE_HEIGHT - linkPx) / 2);
+  }
   ctx.direction = c.rtl ? 'rtl' : 'ltr';
 
   // Mitte: Überschrift, im Raum zwischen oberer und unterer Zeile senkrecht zentriert
@@ -157,7 +181,7 @@ export function drawCard(canvas: HTMLCanvasElement, c: CardInput): CardLayout {
   ctx.font = font(size);
   ctx.fillStyle = fg;
   lines.forEach((l, i) => ctx.fillText(l, x, hookY + i * lh + (lh - size) / 2));
-  return { width: S, height: S, rtl: c.rtl, size, lines, hookY, channel, meta };
+  return { width: S, height: S, rtl: c.rtl, size, lines, hookY, channel, meta, link, linkPx };
 }
 
 /** Die Karte als PNG-Datei oder null (kein Canvas, Schrift oder Kodierung fehlt). Misst die Zeit als performance.measure("core-share-card"). */
