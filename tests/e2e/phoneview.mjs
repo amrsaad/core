@@ -2620,10 +2620,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           const artSize = frames.find((x) => x.art)?.art?.slice(2) ?? null;
           console.error(`57 ${pn} ${tag}: ${frames.length} Bilder (erste Zeile ab Bild ${iRow}, Statuszeile weg ab Bild ${iGone}, vorher Status "${pre.status}"), Abweichung Quadrat ${D.art.absent ? 'keines (Karte zu klein)' : D.art.d + ' px'}${artSize ? ` ${artSize.map(Math.round).join('x')}` : ''}, Titel ${D.hook.d} px, Zeilenfläche ${D.body.d} px, Karte ${D.card.d} px, K ${JSON.stringify(kof)}, erste Zeile oben ${frames[iRow]?.cur ? Math.round(frames[iRow].cur[1] * 10) / 10 : 'n/a'}`);
           r.notes[`57 ${pn} ${tag}`] = { frames: frames.length, iRow, iGone, D, kof, artSize };
-          c[`${t57}: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging`] = frames.length >= 40 && gotRow && gone && iRow > 0 && pre.status !== null;
+          c[`${t57}: Bilder gemessen, erste Zeile kam, Statuszeile stand und ging`] = frames.length >= 40 && gotRow && gone && iRow >= 0 && pre.status !== null; // Runde 90: die erste Zeile steht schon beim Einrasten (wie die Vorschau), darum ab Bild 0 erlaubt
           c[`${t57}: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px`] = D.art.d <= 1 && D.hook.d <= 1 && D.body.d <= 1 && D.card.d <= 1;
           const before = frames.slice(0, Math.max(iRow, 0));
-          c[`${t57}: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)`] = before.length > 0 && before.every((x) => x.vis);
+          c[`${t57}: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)`] = before.every((x) => x.vis); // Runde 90: ohne Bilder vor der ersten Zeile (Zeile ab Bild 0) gibt es nichts zu prüfen
           if (D.art.absent) c[`${t57}: Karte zu klein, nie ein Quadrat`] = true;
           c[`${t57}: keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();
@@ -4354,7 +4354,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await atLine('Zeta'); await rest();
         const z = await info();
         c[`${tag}: nach schnellen Wechseln Endzustand richtig (Zeta oben am Anker, keine nächste Zeile, alte Zeile ausgeblendet)`] = z.cur.text.startsWith('Zeta') && (!z.next || z.next.op === 0) && (!z.out || z.out.op === 0) && Math.abs(z.cur.t - tops[0]) <= 1;
-        c[`${tag}: genau eine aktuelle Zeile, sonst nichts übrig`] = await pg.evaluate(() => document.querySelectorAll('[data-testid=caption]').length === 1 && document.querySelectorAll('.ph-row[data-role=cur]').length === 1);
+        c[`${tag}: genau eine aktuelle Zeile, sonst nichts übrig`] = await pg.evaluate(() => document.querySelectorAll('[data-testid=caption]').length === 1 && [...document.querySelectorAll('.ph-row[data-role=cur]')].filter((e) => !e.closest('[aria-hidden=true]')).length === 1); // Runde 90: die Vorschau (aria-hidden) zeigt jetzt auch die erste Zeile, gezählt wird nur die echte Karte
         // Sprung (Moment 40) und Wechsel des Moments: sofort, keine laufende Bewegung, kein Rest des alten Textes
         await showMoment(pg, idOf(40));
         const inst = await pg.evaluate(() => ({ anims: document.getAnimations().filter((x) => x.effect?.target?.closest?.('.ph-row, .ph-col')).length, txt: document.querySelector('[data-testid=ph-lyrics]')?.textContent ?? '' }));

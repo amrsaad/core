@@ -578,6 +578,8 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   // Untertitel (Issue 15): Uhr aus der Zeit des Elements, das Ton ausgibt, und Index der gezeigten Cue
   const clock = useRef(new CueClock());
   const shownCue = useRef(-2);
+  /** Runde 90: Untertitel-Zeile, die eine Audio-Karte der Handy-Ansicht beim Einrasten zeigt: die erste (wie die Vorschau, sonst erschiene der Textblock erst beim Start des Tons). Sonst -2 (noch keine). */
+  const startCue = (nm: Moment | undefined): number => (phoneRef.current && formRef.current === 'audio' && nm?.cues ? Math.max(-2, cueIndexAt(nm.cues, 0)) : -2);
   const [loading, setLoading] = useState(false);
   /** Brief 12: der aktuelle Moment hängt und der nächste ist spielbereit (Statuszeile "Next is ready", Tipp geht weiter) */
   const [nextReady, setNextReady] = useState(false);
@@ -1695,7 +1697,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     swipe.current = { j: at, t0: performance.now(), buffered: true };
     startWait(nm);
     setCaption('');
-    shownCue.current = -2;
+    shownCue.current = startCue(nm);
     clock.current.reset();
     setProgress(0);
     assign(sl, at, !textRef.current);
@@ -1944,7 +1946,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       const backM = queue.current[next];
       if (next < prev && backM) update((s) => ({ ...s, momentWeights: signal(s.momentWeights, backM, SIGNAL.back, nowMs) }));
       setCaption('');
-      shownCue.current = -2;
+      shownCue.current = startCue(queue.current[next]);
       clock.current.reset();
       waitSince.current = 0;
       setLoading(false);
@@ -5211,7 +5213,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
           return (
             <div key={`${side}${nb.id}`} className="ph-ghost" data-dir={side} data-world={nb.area} aria-hidden="true" {...({ inert: '' } as object)}>
               {form === 'audio' ? (
-                <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} onSource={fullVideoUrl(nb) ? noopSource : undefined} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={-1} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={phNotes} />
+                <PhoneAudio ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} onSource={fullVideoUrl(nb) ? noopSource : undefined} captionsOn={caps} hasCaptions={hasCues(nb)} cueIdx={startCue(nb)} fallbackText={hasCues(nb) ? '' : momentText(nb)} notes={phNotes} />
               ) : (
                 <PhoneVideo ghost m={nb} live={false} speaker={speakerLine(nb.channel)} info={NO_INFO} onSource={fullVideoUrl(nb) ? noopSource : undefined} cues={nb.cues ?? NO_CUES} cueIdx={-2} captionsOn={caps} rate={rateOf(state.settings)} notes={phNotes} />
               )}

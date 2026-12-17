@@ -6,6 +6,7 @@ import { PhoneLyrics } from './PhoneLyrics';
 import { PhoneVideoCaps } from './PhoneVideoCaps';
 import { cleanText } from '../textfit';
 import { coverSmall } from '../coverSmall';
+import { isCoverReady, markCoverReady } from '../coverPreload';
 
 /**
  * Runde 75: Farbwelt je Bereich im Audio-Reiter der Handy-Ansicht. Die Werte stehen in tokens.css (--world-<bereich>-bg und Verwandte), phone.css reicht sie an --w-bg weiter.
@@ -177,7 +178,8 @@ export function PhoneAudio(p: PhoneAudioProps) {
   // Runde 61: zuerst die kleine Variante (coverSmall), bei Fehler einmal die Originaladresse
   const small = coverSmall(thumb);
   const [st, setSt] = useState<{ src: string; p: CoverPhase; orig: boolean }>({ src: '', p: 'wait', orig: false });
-  const phase: CoverPhase = thumb ? (st.src === thumb ? st.p : 'wait') : 'error';
+  // Runde 90: ein vorgeladenes und dekodiertes Bild (Vorschau, Vorladen) steht sofort sichtbar da, ohne Platzhalter und ohne Einblenden
+  const phase: CoverPhase = thumb ? (st.src === thumb ? st.p : isCoverReady(small) ? 'ready' : 'wait') : 'error';
   const orig = st.src === thumb && st.orig;
   const src = thumb && phase !== 'error' ? (orig ? thumb : small) : '';
   const ready = !!src && phase === 'ready';
@@ -216,6 +218,7 @@ export function PhoneAudio(p: PhoneAudioProps) {
       arrivedFor.current = `${p.m.id}|${thumb}`;
       note(p.m.id, `arrived ${Math.round(ms)}ms`);
     }
+    markCoverReady(el.getAttribute('src') ?? '');
     setSt({ src: thumb, p: 'ready', orig });
   };
   useLayoutEffect(() => {

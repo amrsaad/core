@@ -10,7 +10,18 @@ export interface ImgLike {
   onload: ((ev: Event) => unknown) | null;
   onerror: ((ev: Event | string) => unknown) | null;
   src: string;
+  /** Runde 90: Bild dekodieren (img.decode), damit es beim Einblenden ohne Dekodierzeit steht */
+  decode?: () => Promise<void>;
 }
+
+/** Runde 90: Adressen, deren Bild geladen und dekodiert im Speicher liegt. Die Karte startet mit sichtbarem Bild statt mit Platzhalter und Einblenden. */
+const ready = new Set<string>();
+export const markCoverReady = (url: string): void => {
+  if (!url) return;
+  if (ready.size > 200) ready.clear();
+  ready.add(url);
+};
+export const isCoverReady = (url: string): boolean => !!url && ready.has(url);
 
 export type PreloadDone = (ok: boolean, ms: number) => void;
 
@@ -45,7 +56,13 @@ export function createPreloader(deps: PreloaderDeps) {
         job.done?.(ok, deps.now() - t0);
         pump();
       };
-      img.onload = () => end(true);
+      img.onload = () => {
+        // Runde 90: erst dekodieren, dann gilt das Bild als bereit (decoded). Ein Fehler beim Dekodieren zählt nicht als Ladefehler.
+        const d = img.decode?.();
+        if (d) d.then(() => markCoverReady(job.url), () => {});
+        else markCoverReady(job.url);
+        end(true);
+      };
       img.onerror = () => end(false);
       running.add(img);
       img.src = job.url;

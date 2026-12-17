@@ -2,6 +2,7 @@
 // Die Messwerte (Bildfolgen, Hauptthread) liefern tests/e2e/r90-*.mjs, die Pixelgleichheit tests/e2e/r90-ghost.mjs.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { createPreloader, isCoverReady, markCoverReady, type ImgLike } from '../src/moments/coverPreload';
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const feed = read('src/moments/MomentFeed.tsx');
@@ -38,5 +39,51 @@ describe('Runde 90, Punkt 3: Text-Reiter bewegt sich wie Audio (Quelltext)', () 
     expect(fit).toContain('known ? known.w : Math.round(el.clientWidth)');
     const prog = read('src/moments/phone/PhoneText.tsx');
     expect(prog).toContain("if (el.dataset.tscroll !== 'yes') {");
+  });
+});
+
+describe('Runde 90, Punkt 4: Vorschau gleich echte Karte bei Audio', () => {
+  it('Titelbild: vorgeladen und dekodiert gilt als bereit, die Karte startet sichtbar statt mit Platzhalter', () => {
+    expect(isCoverReady('')).toBe(false);
+    expect(isCoverReady('https://img.test/a.png')).toBe(false);
+    markCoverReady('https://img.test/a.png');
+    expect(isCoverReady('https://img.test/a.png')).toBe(true);
+    const pc = read('src/moments/phone/PhoneContent.tsx');
+    expect(pc).toContain("st.src === thumb ? st.p : isCoverReady(small) ? 'ready' : 'wait'");
+    expect(pc).toContain("markCoverReady(el.getAttribute('src') ?? '')");
+  });
+  it('Vorladen: erst decode, dann bereit (Fehler beim Dekodieren zählt nicht als Ladefehler)', async () => {
+    const imgs: ImgLike[] = [];
+    let decoded = 0;
+    const pre = createPreloader({
+      make: () => {
+        const i: ImgLike = { referrerPolicy: '', decoding: '', onload: null, onerror: null, src: '', decode: () => { decoded++; return Promise.resolve(); } };
+        imgs.push(i);
+        return i;
+      },
+      now: () => 0,
+    });
+    const done = vi.fn();
+    pre.request('https://img.test/pre-1.png', done);
+    imgs[0].onload?.({} as Event);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(decoded).toBe(1);
+    expect(done).toHaveBeenCalledWith(true, 0);
+    expect(isCoverReady('https://img.test/pre-1.png')).toBe(true);
+    // decode scheitert: Laden gilt trotzdem als gelungen, bereit wird es nicht
+    pre.request('https://img.test/pre-2.png', done);
+    imgs[1].decode = () => Promise.reject(new Error('x'));
+    imgs[1].onload?.({} as Event);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(done).toHaveBeenLastCalledWith(true, 0);
+    expect(isCoverReady('https://img.test/pre-2.png')).toBe(false);
+  });
+  it('Vorschau und echte Karte starten mit derselben Untertitelzeile (startCue), nicht mehr mit -1', () => {
+    expect(feed).toContain('cueIdx={startCue(nb)}');
+    expect(feed).toContain('shownCue.current = startCue(queue.current[next]);');
+    expect(feed).toContain('shownCue.current = startCue(nm);');
+    expect(feed).toContain("formRef.current === 'audio' && nm?.cues ? Math.max(-2, cueIndexAt(nm.cues, 0)) : -2");
   });
 });
