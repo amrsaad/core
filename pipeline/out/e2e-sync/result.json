@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T09:49:22.115Z",
+ "at": "2026-12-17T14:38:00.410Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,10 +109,10 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "2ozc sync: first upload released (sync now) after 3.2 s",
-    "2ozc sync: packed 2 kB to 1 kB in 13 ms",
-    "2ozc sync: PUT ok 2 kB in 0.0 s",
-    "2ozc app: hidden"
+    "p0ww sync: first upload released (sync now) after 3.2 s",
+    "p0ww sync: packed 2 kB to 1 kB in 10 ms",
+    "p0ww sync: PUT ok 2 kB in 0.0 s",
+    "p0ww app: hidden"
    ],
    "writeDelayMs": 10041,
    "keyProbeB": {
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 415,
+   "lastSyncShownMs": 359,
    "syncDisplay": [
     {
-     "at": 415,
+     "at": 358,
      "t": "Last sync: just now"
     }
    ],
@@ -265,10 +265,10 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "t9hl sync: first upload released (sync now) after 3.1 s",
-    "t9hl sync: packed 2 kB to 1 kB in 15 ms",
-    "t9hl sync: PUT ok 2 kB in 0.0 s",
-    "t9hl app: hidden"
+    "rafm sync: first upload released (sync now) after 3.1 s",
+    "rafm sync: packed 2 kB to 1 kB in 15 ms",
+    "rafm sync: PUT ok 2 kB in 0.0 s",
+    "rafm app: hidden"
    ],
    "writeDelayMs": 10025,
    "keyProbeB": {
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 161,
+   "lastSyncShownMs": 145,
    "syncDisplay": [
     {
-     "at": 161,
+     "at": 145,
      "t": "Last sync: just now"
     }
    ],
