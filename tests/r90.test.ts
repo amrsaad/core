@@ -37,7 +37,9 @@ describe('Runde 90, Punkt 3: Text-Reiter bewegt sich wie Audio (Quelltext)', () 
   it('Nachbarkarten werden im Leerlauf gemessen (kein Messen im Layout-Effekt des Wechsels), Schlüssel des Merkers ohne Layout-Lesen', () => {
     const fit = read('src/moments/phone/usePhoneTextFit.ts');
     expect(feed).toContain("queue.current[idx + 1]?.id, noopLog, true)");
-    expect(fit).toContain('if (defer) cancelIdle = idle(() => fit());');
+    expect(fit).toContain('cancelIdle = idle(fitDeferred);');
+    // Runde 90b: solange das verschobene Messen aussteht, misst der ResizeObserver nicht selbst
+    expect(fit).toContain('if (pending) return;');
     expect(fit).toContain('known ? known.w : Math.round(el.clientWidth)');
     const prog = read('src/moments/phone/PhoneText.tsx');
     expect(prog).toContain("if (el.dataset.tscroll !== 'yes') {");
