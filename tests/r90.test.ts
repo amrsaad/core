@@ -109,7 +109,7 @@ describe('Runde 90, Punkt 5: Einrasten entlasten (Quelltext)', () => {
     expect(feed).toContain('}, 300);');
     expect(feed).toContain('deferU.current = commitSwipe.current && phoneRef.current && !isBackground(document.visibilityState);');
     expect(feed).toContain('commitSwipe.current = true;');
-    expect(feed).toContain("window.addEventListener('pagehide', runLater);");
+    expect(feed).toContain("window.addEventListener('pagehide', runLater, true);");
     // Der Medienstart bleibt in der Geste
     const up = feed.slice(feed.indexOf('const res = ph89'), feed.indexOf('settle(res ===', feed.indexOf('const res = ph89')));
     expect(up).toContain('playInGesture(idxRef.current + 1)');
@@ -198,5 +198,28 @@ describe('Runde 90, Punkt 6: eine Diagnosezeile je Wisch', () => {
     expect(body).toContain('si.on && phoneRef.current');
     expect(body).toContain('diag.current.push(swipeLine(');
     expect(body).toContain('swipeLogged(si.n)');
+  });
+});
+
+describe('Runde 90, Prüferfunde (Quelltext)', () => {
+  it('Text-Touch-Effekt: Handler über Ref auf den jüngsten Render, Cleanup beendet eine laufende Geste ohne Kartenwechsel', () => {
+    const a = feed.indexOf('const tx = useRef({ settle,');
+    const eff = feed.slice(a, feed.indexOf('}, [ph, hasText]);', a));
+    expect(eff).toContain('tx.current = { settle,');
+    expect(eff).toContain('tx.current.settle(res ===');
+    expect(eff).not.toMatch(/[^.\w]settle\(res/);
+    const clean = eff.slice(eff.indexOf("el.removeEventListener('touchcancel', onCancel);"));
+    expect(clean).toContain('saveGate.busy = false;');
+    expect(clean).toContain('dragging.current = false;');
+    expect(clean).toContain('A.paint(0);');
+    expect(clean).not.toContain('settle');
+  });
+  it('glideTo-Bewegung endet beim Unmount ohne onEnd', () => {
+    expect(feed).toContain('mot.current.stop?.();\n      } catch {\n        /* Elemente schon weg */');
+  });
+  it('useAppState wendet Updater sofort auf latest an', () => {
+    const u = read('src/lib/useAppState.ts');
+    expect(u).toContain('const prev = latest.current;');
+    expect(u).not.toContain('setState((prev) => {\n      if (!prev) return prev;\n      // Zeitstempel');
   });
 });

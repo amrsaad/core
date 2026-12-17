@@ -65,13 +65,14 @@ export function useAppState(): [AppState | null, (fn: (s: AppState) => AppState,
   };
 
   const update = useCallback((fn: (s: AppState) => AppState, now?: boolean) => {
-    setState((prev) => {
-      if (!prev) return prev;
-      // Zeitstempel für den Geräte-Sync an einer Stelle: was sich geändert hat, bekommt die Zeit der Änderung
-      const next = stampChanges(prev, fn(prev), Date.now());
-      persist(next, now);
-      return next;
-    });
+    // Runde 90: der Updater läuft sofort auf dem jüngsten Zustand (latest), nicht erst im Render. So enthält latest beim Speichern
+    // (visibilitychange, pagehide) jeden Eintrag, auch aufgeschobene, die kurz davor angewendet wurden.
+    const prev = latest.current;
+    if (!prev) return;
+    // Zeitstempel für den Geräte-Sync an einer Stelle: was sich geändert hat, bekommt die Zeit der Änderung
+    const next = stampChanges(prev, fn(prev), Date.now());
+    persist(next, now);
+    setState(next);
   }, []);
 
   const replace = useCallback((s: AppState) => {
@@ -84,12 +85,12 @@ export function useAppState(): [AppState | null, (fn: (s: AppState) => AppState,
 
   /** Übernahme vom anderen Gerät: keine neuen Zeitstempel, sofort gespeichert, gleicher Zustand bleibt gleich */
   const adopt = useCallback((fn: (s: AppState) => AppState) => {
-    setState((prev) => {
-      if (!prev) return prev;
-      const next = fn(prev);
-      if (next !== prev) persist(next, true);
-      return next;
-    });
+    const prev = latest.current;
+    if (!prev) return;
+    const next = fn(prev);
+    if (next === prev) return;
+    persist(next, true);
+    setState(next);
   }, []);
 
   const access = useRef<SyncAccess>({ getState: () => latest.current, adopt });

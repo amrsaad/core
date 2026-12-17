@@ -2624,6 +2624,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           c[`${t57}: Quadrat (wo vorhanden), Titel, Zeilenfläche und Karte ändern sich über die ganze Folge höchstens 1 px`] = D.art.d <= 1 && D.hook.d <= 1 && D.body.d <= 1 && D.card.d <= 1;
           const before = frames.slice(0, Math.max(iRow, 0));
           c[`${t57}: vor der ersten Zeile ist Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)`] = before.every((x) => x.vis); // Runde 90: ohne Bilder vor der ersten Zeile (Zeile ab Bild 0) gibt es nichts zu prüfen
+          // Runde 90: ergänzt (die Prüfung davor ist bei erster Zeile ab Bild 0 leer): schon Bild 0 zeigt Quadrat oder Kopfhörer-Symbol sichtbar
+          c[`${t57}: Bild 0 zeigt Quadrat oder Kopfhörer-Symbol sichtbar (Deckkraft über 0,9, Fläche über 0)`] = frames.length > 0 && frames[0].vis === true;
           if (D.art.absent) c[`${t57}: Karte zu klein, nie ein Quadrat`] = true;
           c[`${t57}: keine Seitenfehler`] = o.errors.length === 0;
           await o.browser.close();

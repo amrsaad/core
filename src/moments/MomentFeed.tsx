@@ -298,15 +298,27 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     [runLater],
   );
   const update = useCallback((fn: (s: AppState) => AppState) => (deferU.current ? later(() => updateRef.current(fn)) : updateRef.current(fn)), [later]);
+  // Unmount: laufende Schlussbewegung beenden (Timer und Animation), ohne onEnd und damit ohne goTo
+  useEffect(
+    () => () => {
+      try {
+        mot.current.stop?.();
+      } catch {
+        /* Elemente schon weg */
+      }
+    },
+    [],
+  );
   useEffect(() => {
     const flush = () => {
       if (document.visibilityState === 'hidden') runLater();
     };
-    document.addEventListener('visibilitychange', flush);
-    window.addEventListener('pagehide', runLater);
+    // capture: die Nachzügler werden vor dem Speichern des App-Zustands (useAppState, gleiche Ereignisse) angewendet
+    document.addEventListener('visibilitychange', flush, true);
+    window.addEventListener('pagehide', runLater, true);
     return () => {
-      document.removeEventListener('visibilitychange', flush);
-      window.removeEventListener('pagehide', runLater);
+      document.removeEventListener('visibilitychange', flush, true);
+      window.removeEventListener('pagehide', runLater, true);
       runLater();
     };
   }, [runLater]);
@@ -4820,6 +4832,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   // Runde 90: Text-Reiter am Handy, die Karte folgt dem Finger wie im Audio-Reiter. Inneres Scrollen eines langen Textes bleibt: der Kartenwechsel beginnt nur, wenn der Text beim Aufsetzen
   // schon am Ende (Wisch nach oben) oder am Anfang (Wisch nach unten) stand. Waagerecht wechselt der Reiter wie bisher. Berührungs-Ereignisse statt Zeiger, weil der Browser sonst das Scrollen übernimmt.
   const hasText = form === 'text' && !!queue.current[idx] && !forYou;
+  // Die Handler des Effekts rufen immer die Fassung des jüngsten Renders (die Listener werden nur bei [ph, hasText] neu gebunden)
+  const tx = useRef({ settle, swipeTab, startMeter, stopMeter, stopMotion, paint, canNext, canPrev });
+  tx.current = { settle, swipeTab, startMeter, stopMeter, stopMotion, paint, canNext, canPrev };
   useEffect(() => {
     const el = textBox.current;
     if (!ph || !hasText || !el) return;
@@ -4831,7 +4846,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       if (mot.current.busy && !mot.current.raf) return;
       const grabbed = !!mot.current.raf;
       if (grabbed) {
-        stopMotion();
+        tx.current.stopMotion();
         mot.current.busy = false;
       }
       const c = e.touches[0];
@@ -4841,7 +4856,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       // eine Nachbarkarte, die der Leerlauf noch nicht gemessen hat, jetzt messen (vor dem ersten Bild der Bewegung)
       fitPhoneTextNow(textGhostNext.current);
       fitPhoneTextNow(textGhostPrev.current);
-      startMeter();
+      tx.current.startMeter();
       if (grabbed) {
         dragging.current = true;
         saveGate.busy = true;
@@ -4855,7 +4870,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       vel89.current.push(e.timeStamp, c.clientY);
       if (!t.mode && (Math.abs(t.dy) > 4 || Math.abs(t.dx) > 4)) {
         if (isFlat(t.dx, t.dy)) t.mode = 'h';
-        else if ((t.dy < 0 && t.end && canNext()) || (t.dy > 0 && t.top && canPrev())) {
+        else if ((t.dy < 0 && t.end && tx.current.canNext()) || (t.dy > 0 && t.top && tx.current.canPrev())) {
           t.mode = 'drag';
           dragging.current = true;
           saveGate.busy = true;
@@ -4863,7 +4878,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       }
       if (t.mode === 'drag') {
         if (e.cancelable) e.preventDefault();
-        paint(dragOffset(t.base + t.dy, t.h, canNext(), canPrev()));
+        tx.current.paint(dragOffset(t.base + t.dy, t.h, tx.current.canNext(), tx.current.canPrev()));
       }
     };
     const onEnd = (e: TouchEvent) => {
@@ -4874,20 +4889,20 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         dragging.current = false;
         const y = mot.current.y;
         const v = vel89.current.at();
-        const res = decideRelease(y, v, t.h, canNext(), canPrev());
-        settle(res === 'next' ? 1 : res === 'prev' ? -1 : 0, v);
+        const res = decideRelease(y, v, t.h, tx.current.canNext(), tx.current.canPrev());
+        tx.current.settle(res === 'next' ? 1 : res === 'prev' ? -1 : 0, v);
         return;
       }
-      stopMeter(false);
-      if (mode === 'h' && e.type === 'touchend') swipeTab(t.dx, t.dy);
+      tx.current.stopMeter(false);
+      if (mode === 'h' && e.type === 'touchend') tx.current.swipeTab(t.dx, t.dy);
     };
     const onCancel = (e: TouchEvent) => {
       const mode = t.mode;
       t.mode = 'off';
       if (mode === 'drag' && dragging.current) {
         dragging.current = false;
-        settle(0, 0);
-      } else stopMeter(false);
+        tx.current.settle(0, 0);
+      } else tx.current.stopMeter(false);
       void e;
     };
     el.addEventListener('touchstart', onStart, { passive: true });
@@ -4899,6 +4914,17 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       el.removeEventListener('touchmove', onMove);
       el.removeEventListener('touchend', onEnd);
       el.removeEventListener('touchcancel', onCancel);
+      // Endet der Effekt mitten im Ziehen (Drehen, Wechsel von ph, Reiter oder For-you): Bewegung sauber beenden, kein Kartenwechsel
+      if (t.mode === 'drag' || dragging.current) {
+        t.mode = 'off';
+        const A = tx.current;
+        A.stopMotion();
+        mot.current.busy = false;
+        dragging.current = false;
+        saveGate.busy = false;
+        A.paint(0);
+        A.stopMeter(false);
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ph, hasText]);
