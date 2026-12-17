@@ -63,13 +63,23 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
       memo.set(key, r);
       apply(r);
     };
+    // Runde 90b: solange das verschobene Messen einer Nachbarkarte noch aussteht, misst der ResizeObserver nicht selbst (sein erster Aufruf kommt gleich nach dem Anhängen,
+    // das Messen darin änderte die Größe schon beobachteter Flächen und WebKit meldete eine ResizeObserver-Schleife als Seitenfehler)
+    let pending = false;
+    const fitDeferred = () => {
+      pending = false;
+      fit();
+    };
     fitNow.set(el, () => {
       cancelIdle();
-      fit();
+      fitDeferred();
     });
     let cancelIdle = () => {};
-    if (defer) cancelIdle = idle(() => fit());
-    else fit();
+    if (defer) {
+      pending = true;
+      cancelIdle = idle(fitDeferred);
+    } else fit();
+    let seen: { w: number; h: number } | null = null;
     const ro =
       typeof ResizeObserver === 'undefined'
         ? null
@@ -78,6 +88,13 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
             const h = Math.round(el.clientHeight);
             const changed = !known || known.w !== w || known.h !== h;
             if (changed) known = { w, h };
+            const first = seen === null;
+            const same = !!seen && seen.w === w && seen.h === h;
+            seen = { w, h };
+            // Nachbarkarte, Messen steht noch aus: der Leerlauf (oder der aufsetzende Finger) misst
+            if (pending) return;
+            // Gleiche Größe wie beim letzten Aufruf: nichts zu tun (verhindert, dass das Messen sich über die eigene Fläche selbst wieder auslöst)
+            if (same && !first) return;
             // Die Größe ändert sich nur bei Drehen oder Fenstergröße: dann gelten alle gemerkten Ergebnisse nicht mehr (Schlüssel enthält die Größe, ohnehin getrennt)
             fit();
           });

@@ -290,6 +290,9 @@ async function open(type, size, { init, query = '', pool = POOL, tab = null } = 
   pg.setDefaultNavigationTimeout(15000);
   const errors = [];
   pg.on('pageerror', onPageError(errors));
+  // Runde 90b: WebKit meldet eine ResizeObserver-Schleife als Seitenfehler, Chromium nur als error-Ereignis am Fenster. Damit der lokale Chromium-Lauf dasselbe sieht wie die CI, zählt das Ereignis hier mit.
+  await pg.exposeFunction('__roLoop', (m) => { if (!errors.includes(m)) errors.push(m); }).catch(() => {});
+  await pg.addInitScript(() => window.addEventListener('error', (e) => { if (/ResizeObserver loop/.test(String(e.message))) window.__roLoop?.(String(e.message)); }));
   // Gerätefehler (Runde 50): screen.height größer als die Fensterhöhe, installierte App, Abstand oben per Schalter
   if (size.screenH || size.standalone || size.topClear) {
     await pg.addInitScript(({ sh, sa, tc }) => {

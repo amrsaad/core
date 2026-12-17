@@ -1085,11 +1085,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await skipRecall(ps, name, out);
       await ps.waitForTimeout(150);
       const i0 = await ps.evaluate(() => window.__core.idx());
+      const w0 = await ps.evaluate(() => JSON.stringify(window.__core.weights()));
       await ps.evaluate(() => { window.__core.markStart(); window.__core.next(); });
       await waitFor(ps, (i) => window.__core.idx() > i, i0);
+      // Runde 90b: idx() liest einen Ref (steht sofort), weights() den gerenderten Zustand (steht erst nach dem nächsten Render). Darum hier auf die geänderten Gewichte warten, die Werte selbst prüft der Test unverändert.
+      await waitFor(ps, (b) => JSON.stringify(window.__core.weights()) !== b, w0, 2000);
       return ps.evaluate(() => ({ w: JSON.parse(JSON.stringify(window.__core.weights())), taps: JSON.parse(JSON.stringify(window.__core.taps())) }));
     };
     const s1 = await skipNow();
+    r.soloFirstSkipDbg = JSON.stringify(s1.w).slice(0, 400);
     c.soloFirstSkip = Math.abs((s1.w.channel['Kanal solo'] ?? 1) - 0.97) < 0.001 && Math.abs((s1.w.topic.augen ?? 1) - 0.97) < 0.001 && !s1.w.until && Object.keys(s1.w.area).length === 0;
     const s2 = await skipNow();
     c.soloSecondSkipMild = Math.abs((s2.w.channel['Kanal solo'] ?? 1) - 0.97 * 0.97) < 0.001 && !s2.w.until && !s2.w.episode;
