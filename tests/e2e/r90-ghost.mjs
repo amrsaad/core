@@ -45,25 +45,45 @@ const diff = (a, b) => {
 };
 
 const result = {};
-for (const tab of ['audio', 'video']) {
+// Pixelvergleich zweier Ausschnitte (Vorschau gegen echte Karte): Anteil der Pixel, die sich um mehr als 24 je Kanal unterscheiden
+const PIX = async ([a, b]) => {
+  const load = (d) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = `data:image/png;base64,${d}`; });
+  const [ia, ib] = await Promise.all([load(a), load(b)]);
+  const px = (i) => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height).data; };
+  const da = px(ia), db = px(ib);
+  let n = 0;
+  const total = da.length / 4;
+  for (let k = 0; k < da.length; k += 4) if (Math.abs(da[k] - db[k]) > 24 || Math.abs(da[k + 1] - db[k + 1]) > 24 || Math.abs(da[k + 2] - db[k + 2]) > 24) n++;
+  return { w: ia.width === ib.width, diffPct: Math.round((n / total) * 10000) / 100 };
+};
+const TABS = (process.env.TABS ?? 'audio,video,text').split(',');
+const SEL = { audio: [".ph-ghost[data-dir=next] > div", '.vui > .ph-audio'], video: [".ph-ghost[data-dir=next] > div", '.vui > .ph-video'], text: ['.vtext-page[data-pos=next] > .vtext', '[data-testid=text-view]'] };
+for (const tab of TABS) {
   await L.gotoTab(pg, tab);
   result[tab] = [];
   for (let rep = 0; rep < 4; rep++) {
-    const hold = await L.touchHold(cdp, { y0: L.H * 0.86, frac: 0.7, ms: 500 });
-    const ghost = await pg.evaluate(SNAP, ".ph-ghost[data-dir=next] > div");
+    const hold = await L.touchHold(cdp, { y0: 822, frac: 669 / L.H, ms: 500 });
+    const ghost = await pg.evaluate(SNAP, SEL[tab][0]);
+    const gRect = await pg.evaluate((sel) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r ? { x: r.left, y: r.top, width: r.width, height: r.height } : null; }, SEL[tab][0]);
+    const gClip = gRect ? { x: Math.max(0, gRect.x), y: Math.max(0, gRect.y), width: Math.min(gRect.width, L.W), height: Math.min(gRect.height, 860 - Math.max(0, gRect.y)) } : null;
+    const gShot = gClip && gClip.height > 40 ? (await pg.screenshot({ clip: gClip, scale: 'css' })).toString('base64') : null;
     await pg.screenshot({ path: `${out}/${tab}-${rep}-ghost.png`, scale: 'css' });
-    const gid = await pg.evaluate(() => document.querySelector('.ph-ghost[data-dir=next] .ph-hook, .ph-ghost[data-dir=next] .pv-hook')?.textContent?.slice(0, 20));
+    const gid = await pg.evaluate(() => document.querySelector('.ph-ghost[data-dir=next] .ph-hook, .ph-ghost[data-dir=next] .pv-hook, .vtext-page[data-pos=next] .ptx-hook')?.textContent?.slice(0, 20));
     await hold.release();
     await L.waitIdle(pg, 5000);
     await L.sleep(1500);
-    const real = await pg.evaluate(SNAP, ".vui > .ph-audio, .vui > .ph-video");
+    const real = await pg.evaluate(SNAP, SEL[tab][1]);
+    const rTop = gClip ? await pg.evaluate((sel) => document.querySelector(sel).getBoundingClientRect().top, SEL[tab][1]) : 0;
+    const rShot = gClip && gShot ? (await pg.screenshot({ clip: { x: gClip.x, y: rTop, width: gClip.width, height: gClip.height }, scale: 'css' })).toString('base64') : null;
+    if (gShot && rShot) { writeFileSync(`${out}/${tab}-${rep}-clip-ghost.png`, Buffer.from(gShot, 'base64')); writeFileSync(`${out}/${tab}-${rep}-clip-real.png`, Buffer.from(rShot, 'base64')); }
+    const pix = gShot && rShot ? await pg.evaluate(PIX, [gShot, rShot]) : null;
     await pg.screenshot({ path: `${out}/${tab}-${rep}-real.png`, scale: 'css' });
-    const rid = await pg.evaluate(() => document.querySelector('.vui > .ph-audio .ph-hook, .vui > .ph-video .pv-hook')?.textContent?.slice(0, 20));
-    result[tab].push({ rep, ghostTop: ghost?.top, realTop: real?.top, ghostHook: gid, realHook: rid, sameMoment: gid === rid, diffs: ghost && real ? diff(ghost, real) : 'no snapshot', nGhost: ghost?.rows.length, nReal: real?.rows.length });
+    const rid = await pg.evaluate(() => (document.querySelector('.vui > .ph-audio .ph-hook, .vui > .ph-video .pv-hook') ?? document.querySelector('[data-testid=text-view] .ptx-hook'))?.textContent?.slice(0, 20));
+    result[tab].push({ rep, ghostTop: ghost?.top, realTop: real?.top, ghostHook: gid, realHook: rid, sameMoment: gid === rid, pix, diffs: ghost && real ? diff(ghost, real) : 'no snapshot', nGhost: ghost?.rows.length, nReal: real?.rows.length });
     await L.sleep(500);
   }
 }
 writeFileSync(`${out}/ghost-diff.json`, JSON.stringify(result, null, 1));
-for (const [tab, reps] of Object.entries(result)) for (const r of reps) console.log(tab, r.rep, 'sameMoment', r.sameMoment, JSON.stringify(r.ghostHook), JSON.stringify(r.realHook), 'elems', r.nGhost, r.nReal, 'diffs', Array.isArray(r.diffs) ? r.diffs.length : r.diffs);
+for (const [tab, reps] of Object.entries(result)) for (const r of reps) console.log(tab, r.rep, 'sameMoment', r.sameMoment, JSON.stringify(r.ghostHook), JSON.stringify(r.realHook), 'elems', r.nGhost, r.nReal, 'diffs', Array.isArray(r.diffs) ? r.diffs.length : r.diffs, 'pixel', JSON.stringify(r.pix));
 console.log('errors', errors);
 await browser.close();

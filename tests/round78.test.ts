@@ -36,7 +36,8 @@ describe('Runde 78: Text-Reiter', () => {
     expect(css).toContain(".pb-bar[data-play='none'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }");
   });
   it('Meta-Zeile wie in Audio und Video (gleiche Klassen), Titel in Source Serif 4 mit Gewicht 600', () => {
-    expect(text).toContain('className="pa-kicker" data-testid="speaker-line"');
+    // Runde 90: die Kennung fehlt nur an der Vorschau (ghost), die echte Karte trägt sie weiter
+    expect(text).toContain("className=\"pa-kicker\" data-testid={ghost ? undefined : 'speaker-line'}");
     expect(css).toMatch(/\.ptx-hook \{[^}]*font-family: var\(--font-brain\);[^}]*font-weight: 600;/);
   });
   it('Runde 89: vier feste Stufen für Lesetext und Titel (0 bis 3), keine Längenstufen des Titels', () => {
@@ -89,7 +90,9 @@ describe('Runde 78: Text-Reiter', () => {
     expect(sheet).toContain('{playback.rate !== undefined && (');
   });
   it('Wisch- und Gestenlogik des Textfelds bleibt (Touch, Doppeltipp, Gelesen-Zählung)', () => {
-    expect(feed).toContain('onTouchEnd={(e) => {');
+    // Runde 90: am Handy steuern native Berührungs-Ereignisse den Wechsel (die Karte folgt dem Finger), die React-Handler gelten für den Rest
+    expect(feed).toContain('onTouchEnd={ph ? undefined : (e) => {');
+    expect(feed).toContain("el.addEventListener('touchend', onEnd");
     expect(feed).toContain('onDoubleClick={(e) => {');
     expect(feed).toContain('onScroll={checkTextEnd}');
     expect(feed).toContain('usePhoneTextFit(textBox, ph && form === \'text\' && !forYou');

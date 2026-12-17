@@ -329,6 +329,17 @@ html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data
   background: var(--stage);
   color: var(--w-ink);
 }
+/* Runde 90: Text-Reiter bewegt sich wie Audio. Die Hülle trägt drei Seiten (voriger, aktueller, nächster Text, je eine volle Feldhöhe), sie fährt beim Wischen mit dem Finger. Die Nachbarkarten sind immer
+   gelayoutet und gemessen (visibility statt display none), sichtbar nur solange data-moving am Feed steht. Jede Karte trägt ihre Farbwelt selbst (data-world). */
+.vfeed[data-phone] .vtext-wrap { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.vfeed[data-phone] .vtext-page { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.vfeed[data-phone] .vtext-page[data-pos='prev'] { transform: translate3d(0, -100%, 0); visibility: hidden; }
+.vfeed[data-phone] .vtext-page[data-pos='next'] { transform: translate3d(0, 100%, 0); visibility: hidden; }
+.vfeed[data-moving] .vtext-page[data-pos] { visibility: visible; }
+.vfeed[data-phone] .vtext-page[data-pos='cur'] > .vtext { pointer-events: auto; }
+.vfeed[data-phone] .vtext[data-world] { --stage: var(--w-bg); }
+/* Karte ohne inneres Scrollen: der Browser nimmt keine Berührung für sich (Berührungs-Ereignisse im Feed steuern den Wechsel) */
+.vfeed[data-phone] .vtext[data-tscroll='no'] { touch-action: none; }
 .vfeed[data-phone] .vtext[data-tfit='1'] { --fh: 23px; --fq: 18px; --fql: 26px; --fa: 18px; --fal: 31px; --fha: 23px; --fap: 18px; --fapl: 26px; --fgap: 18px; }
 .vfeed[data-phone] .vtext[data-tfit='2'] { --fh: 21px; --fq: 17px; --fql: 24px; --fa: 17px; --fal: 30px; --fha: 21px; --fap: 17px; --fapl: 24px; --fgap: 18px; }
 .vfeed[data-phone] .vtext[data-tfit='3'] { --fh: 19px; --fq: 15px; --fql: 21px; --fa: 16px; --fal: 26px; --fha: 20px; --fap: 15px; --fapl: 21px; --fgap: 14px; --fpb: 12px; --fhead: 6px; }

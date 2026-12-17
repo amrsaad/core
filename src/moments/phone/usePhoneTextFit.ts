@@ -8,7 +8,27 @@ import { PHONE_TEXT_STEPS, phoneFitLine, pickPhoneStep } from '../textfit';
  */
 const memo = new Map<string, { step: number; scroll: boolean }>();
 
-export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, id: string | undefined, log: (line: string) => void) {
+/** Runde 90: Größe der Textfläche, aus dem ResizeObserver gemerkt. Der Schlüssel des Merkers braucht so beim Einrasten kein clientWidth und clientHeight (beides erzwingt Layout mitten im Kartenwechsel). */
+let known: { w: number; h: number } | null = null;
+const fitNow = new WeakMap<HTMLElement, () => void>();
+/** Runde 90: ein verschobenes Messen (Nachbarkarte) sofort nachholen, zum Beispiel wenn der Finger aufsetzt, bevor der Leerlauf kam */
+export function fitPhoneTextNow(el: HTMLElement | null): void {
+  if (el) fitNow.get(el)?.();
+}
+const idle = (f: () => void): (() => void) => {
+  const w = window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (n: number) => void };
+  if (w.requestIdleCallback) {
+    const n = w.requestIdleCallback(f, { timeout: 600 });
+    return () => w.cancelIdleCallback?.(n);
+  }
+  const n = window.setTimeout(f, 300);
+  return () => window.clearTimeout(n);
+};
+
+/**
+ * defer: die Karte steht außerhalb des Bildes (Nachbarkarte beim Wischen). Gemessen wird im Leerlauf, nicht im Layout-Effekt des Kartenwechsels.
+ */
+export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, id: string | undefined, log: (line: string) => void, defer = false) {
   useLayoutEffect(() => {
     const el = box.current;
     if (!enabled || !el || !id) return;
@@ -25,7 +45,7 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
     };
     const fit = (force = false) => {
       if (dead) return;
-      const key = `${id}|${Math.round(el.clientWidth)}|${Math.round(el.clientHeight)}`;
+      const key = `${id}|${known ? known.w : Math.round(el.clientWidth)}|${known ? known.h : Math.round(el.clientHeight)}`;
       const hit = force ? undefined : memo.get(key);
       if (hit) return apply(hit);
       const fits: boolean[] = [];
@@ -43,8 +63,24 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
       memo.set(key, r);
       apply(r);
     };
-    fit();
-    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => fit());
+    fitNow.set(el, () => {
+      cancelIdle();
+      fit();
+    });
+    let cancelIdle = () => {};
+    if (defer) cancelIdle = idle(() => fit());
+    else fit();
+    const ro =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => {
+            const w = Math.round(el.clientWidth);
+            const h = Math.round(el.clientHeight);
+            const changed = !known || known.w !== w || known.h !== h;
+            if (changed) known = { w, h };
+            // Die Größe ändert sich nur bei Drehen oder Fenstergröße: dann gelten alle gemerkten Ergebnisse nicht mehr (Schlüssel enthält die Größe, ohnehin getrennt)
+            fit();
+          });
     ro?.observe(el);
     // Schriften kommen nachgeladen: gemerkte Ergebnisse gelten dann nicht mehr
     const refit = () => {
@@ -52,10 +88,13 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
       fit(true);
     };
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-    fonts?.ready.then(refit).catch(() => {});
+    // Runde 90: nur wenn die Schriften noch laden. Sind sie da, gilt der Merker, und ein Leeren samt Neumessen bei jedem Kartenwechsel (jede neue Karte hängt diesen Haken neu an) kostete bis 40 ms beim Einrasten.
+    if (fonts && fonts.status !== 'loaded') fonts.ready.then(refit).catch(() => {});
     fonts?.addEventListener?.('loadingdone', refit);
     return () => {
       dead = true;
+      cancelIdle();
+      fitNow.delete(el);
       ro?.disconnect();
       fonts?.removeEventListener?.('loadingdone', refit);
     };

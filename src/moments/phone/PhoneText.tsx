@@ -7,17 +7,17 @@ import { cleanText } from '../textfit';
  * Runde 78: Kopf des Lesetexts der iPhone-Ansicht (Text-Reiter) im Aufbau von Audio und Video: Meta-Zeile "Bereich · Kanal" (gleiche Klassen wie dort), darunter der Titel in der Leseschrift.
  * Die Maße stehen in phone.css.
  */
-export function PhoneTextHead({ m, speaker }: { m: Moment; speaker: string }) {
+export function PhoneTextHead({ m, speaker, ghost }: { m: Moment; speaker: string; ghost?: boolean }) {
   return (
-    <header className="ptx-head" data-testid="ph-textmeta">
-      <div className="pa-kicker" data-testid="speaker-line">
+    <header className="ptx-head" data-testid={ghost ? undefined : 'ph-textmeta'}>
+      <div className="pa-kicker" data-testid={ghost ? undefined : 'speaker-line'}>
         <span className="pa-area">{AREA_LABEL[m.area]}</span>
         <span className="pa-sep" aria-hidden="true"> · </span>
         <span className="ph-speaker" dir="auto">
           {speaker}
         </span>
       </div>
-      <h1 className="ptx-hook" data-testid="hook" dir="auto">
+      <h1 className="ptx-hook" data-testid={ghost ? undefined : 'hook'} dir="auto">
         {cleanText(m.hook)}
       </h1>
     </header>
@@ -67,17 +67,17 @@ export function PhoneTextProgress({ box, id }: { box: RefObject<HTMLElement>; id
 }
 
 /** Runde 50: Fuß des Takeaway-Textes am Handy. Metazeile (Herkunft und Nummer, einmal) und der Absatz "Apply today" (einmal, Runde 78 ohne Karte). Gleiche Abstände wie der Rest der Seite (--fgap aus phone.css). */
-export function PhoneTextFoot({ meta, apply, area }: { meta: string; apply: string; area: Moment['area'] }) {
+export function PhoneTextFoot({ meta, apply, area, ghost }: { meta: string; apply: string; area: Moment['area']; ghost?: boolean }) {
   if (!meta && !apply) return null;
   return (
     <>
       {meta && (
-        <p className="dtx-origin ptx-meta" data-testid="ph-origin" dir="auto">
+        <p className="dtx-origin ptx-meta" data-testid={ghost ? undefined : 'ph-origin'} dir="auto">
           {cleanText(meta)}
         </p>
       )}
       {apply && (
-        <section className="dtx-apply" data-testid="ph-apply" data-area={area}>
+        <section className="dtx-apply" data-testid={ghost ? undefined : 'ph-apply'} data-area={area}>
           <h2>Apply today</h2>
           <p dir="auto">{cleanText(apply)}</p>
         </section>

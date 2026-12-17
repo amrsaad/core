@@ -53,7 +53,7 @@ import { coverSmall } from './coverSmall';
 import { preloadCover } from './coverPreload';
 import { coverAheadPlan } from './coverAhead';
 import { PhoneTextFoot, PhoneTextHead, PhoneTextProgress } from './phone/PhoneText';
-import { usePhoneTextFit } from './phone/usePhoneTextFit';
+import { fitPhoneTextNow, usePhoneTextFit } from './phone/usePhoneTextFit';
 import { usePhoneViewport } from './phone/usePhoneViewport';
 import { isTakeaway, takeawayParts } from './phone/takeaway';
 import { DeskSide } from './desk/DeskSide';
@@ -446,6 +446,10 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   /** Wischübergang: Bühne mit den Seiten und Ebene mit den Overlays bewegen sich gemeinsam, nur transform, direkt geschrieben (ohne React) */
   const stageEl = useRef<HTMLDivElement>(null);
   const uiEl = useRef<HTMLDivElement>(null);
+  /** Runde 90: Text-Reiter am Handy, Hülle mit der echten Textkarte und den Textkarten der Nachbarn (bewegt sich mit Bühne und Ebene) */
+  const textWrapEl = useRef<HTMLDivElement>(null);
+  const textGhostPrev = useRef<HTMLDivElement>(null);
+  const textGhostNext = useRef<HTMLDivElement>(null);
   // Runde 89: stop hält die laufende Schlussbewegung an der gezeigten Stelle an (Finger fängt die Karte)
   const mot = useRef({ y: 0, raf: 0, busy: false, stop: null as null | (() => void), undoWorld: null as null | (() => void) });
   const dragging = useRef(false);
@@ -3136,6 +3140,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     const t = y || moving() ? `translate3d(0, ${y}px, 0)` : '';
     if (stageEl.current) stageEl.current.style.transform = t;
     if (uiEl.current) uiEl.current.style.transform = t;
+    if (textWrapEl.current) textWrapEl.current.style.transform = t;
   };
   /** Ebenen nur bewegen, solange gewischt wird (will-change per Attribut, siehe index.css) */
   const setMoving = (on: boolean) => {
@@ -3159,7 +3164,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   const worldToward = (dir: 1 | -1) => {
     const feed = dragEl.current;
     const nb = queue.current[idxRef.current + dir];
-    if (!feed || !nb || nb.form === 'text' || feed.hasAttribute('data-recall')) return;
+    if (!feed || !nb || (nb.form === 'text' && form !== 'text') || feed.hasAttribute('data-recall')) return;
     const from = feed.getAttribute('data-area');
     if (!from || from === nb.area) return;
     feed.setAttribute('data-area', nb.area);
@@ -3209,7 +3214,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
    */
   const glideTo = (target: number, v: number, onEnd: () => void, onPlan?: () => void) => {
     stopMotion();
-    const els = [stageEl.current, uiEl.current].filter((e): e is HTMLDivElement => !!e);
+    const els = [stageEl.current, uiEl.current, textWrapEl.current].filter((e): e is HTMLDivElement => !!e);
     const from = mot.current.y;
     const rest = Math.abs(target - from);
     const toward = Math.max(0, target < from ? -v : v);
@@ -3276,7 +3281,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
         const undo = mot.current.undoWorld;
         mot.current.undoWorld = null;
         const nm = queue.current[next];
-        if (undo && nm && nm.form !== 'text') dragEl.current?.setAttribute('data-area', nm.area);
+        if (undo && nm && (nm.form !== 'text' || form === 'text')) dragEl.current?.setAttribute('data-area', nm.area);
       }
       endMeter(true);
     };
@@ -4674,6 +4679,94 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   }, [queue.current[idx]?.id, form, forYou]);
   // Runde 48: Text-Reiter am Handy, jeder Text auf eine Seite (Stufen, kein inneres Scrollen)
   usePhoneTextFit(textBox, ph && form === 'text' && !forYou, queue.current[idx]?.id, (l) => diag.current.push(l));
+  // Runde 90: die Textkarten der Nachbarn werden schon im Stand gemessen (gleiche Fläche, gleiches Ergebnis), damit sie beim Wischen fertig gesetzt ankommen
+  usePhoneTextFit(textGhostNext, ph && form === 'text' && !forYou, queue.current[idx + 1]?.id, noopLog, true);
+  usePhoneTextFit(textGhostPrev, ph && form === 'text' && !forYou, queue.current[idx - 1]?.id, noopLog, true);
+  // Runde 90: Text-Reiter am Handy, die Karte folgt dem Finger wie im Audio-Reiter. Inneres Scrollen eines langen Textes bleibt: der Kartenwechsel beginnt nur, wenn der Text beim Aufsetzen
+  // schon am Ende (Wisch nach oben) oder am Anfang (Wisch nach unten) stand. Waagerecht wechselt der Reiter wie bisher. Berührungs-Ereignisse statt Zeiger, weil der Browser sonst das Scrollen übernimmt.
+  const hasText = form === 'text' && !!queue.current[idx] && !forYou;
+  useEffect(() => {
+    const el = textBox.current;
+    if (!ph || !hasText || !el) return;
+    const t = { x: 0, y: 0, mode: '' as '' | 'drag' | 'scroll' | 'h' | 'off', top: false, end: false, base: 0, h: 0, dx: 0, dy: 0 };
+    const onStart = (e: TouchEvent) => {
+      t.mode = 'off';
+      if (e.touches.length !== 1) return;
+      // Der Seitenwechsel wird gerade übernommen (eine Zeichnung lang): kein neuer Griff
+      if (mot.current.busy && !mot.current.raf) return;
+      const grabbed = !!mot.current.raf;
+      if (grabbed) {
+        stopMotion();
+        mot.current.busy = false;
+      }
+      const c = e.touches[0];
+      Object.assign(t, { x: c.clientX, y: c.clientY, mode: grabbed ? 'drag' : '', top: el.scrollTop <= 0, end: textEndReached(el.scrollTop, el.clientHeight, el.scrollHeight), base: mot.current.y, h: dragEl.current?.clientHeight || window.innerHeight, dx: 0, dy: 0 });
+      vel89.current.reset();
+      vel89.current.push(e.timeStamp, c.clientY);
+      // eine Nachbarkarte, die der Leerlauf noch nicht gemessen hat, jetzt messen (vor dem ersten Bild der Bewegung)
+      fitPhoneTextNow(textGhostNext.current);
+      fitPhoneTextNow(textGhostPrev.current);
+      startMeter();
+      if (grabbed) {
+        dragging.current = true;
+        saveGate.busy = true;
+      }
+    };
+    const onMove = (e: TouchEvent) => {
+      if (t.mode === 'off' || e.touches.length < 1) return;
+      const c = e.touches[0];
+      t.dx = c.clientX - t.x;
+      t.dy = c.clientY - t.y;
+      vel89.current.push(e.timeStamp, c.clientY);
+      if (!t.mode && (Math.abs(t.dy) > 4 || Math.abs(t.dx) > 4)) {
+        if (isFlat(t.dx, t.dy)) t.mode = 'h';
+        else if ((t.dy < 0 && t.end && canNext()) || (t.dy > 0 && t.top && canPrev())) {
+          t.mode = 'drag';
+          dragging.current = true;
+          saveGate.busy = true;
+        } else t.mode = 'scroll';
+      }
+      if (t.mode === 'drag') {
+        if (e.cancelable) e.preventDefault();
+        paint(dragOffset(t.base + t.dy, t.h, canNext(), canPrev()));
+      }
+    };
+    const onEnd = (e: TouchEvent) => {
+      const mode = t.mode;
+      t.mode = 'off';
+      if (mode === 'off') return;
+      if (mode === 'drag' && dragging.current) {
+        dragging.current = false;
+        const y = mot.current.y;
+        const v = vel89.current.at();
+        const res = decideRelease(y, v, t.h, canNext(), canPrev());
+        settle(res === 'next' ? 1 : res === 'prev' ? -1 : 0, v);
+        return;
+      }
+      stopMeter(false);
+      if (mode === 'h' && e.type === 'touchend') swipeTab(t.dx, t.dy);
+    };
+    const onCancel = (e: TouchEvent) => {
+      const mode = t.mode;
+      t.mode = 'off';
+      if (mode === 'drag' && dragging.current) {
+        dragging.current = false;
+        settle(0, 0);
+      } else stopMeter(false);
+      void e;
+    };
+    el.addEventListener('touchstart', onStart, { passive: true });
+    el.addEventListener('touchmove', onMove, { passive: false });
+    el.addEventListener('touchend', onEnd, { passive: true });
+    el.addEventListener('touchcancel', onCancel, { passive: true });
+    return () => {
+      el.removeEventListener('touchstart', onStart);
+      el.removeEventListener('touchmove', onMove);
+      el.removeEventListener('touchend', onEnd);
+      el.removeEventListener('touchcancel', onCancel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ph, hasText]);
   // Runde 50: iPhone-App, Rückfall bei zu kurzem Fenster (data-ph-short), Abstand oben (--ph-clear), Diagnose-Zeile "vp: ..."
   usePhoneViewport(ph, (l) => diag.current.push(l));
   useLayoutEffect(() => {
@@ -4817,6 +4910,68 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
       
   ) : null;
 
+  /** Runde 90: Inhalt einer Textkarte (echte Karte und Vorschau der Nachbarn teilen denselben Aufbau, damit beim Einrasten nichts umbricht) */
+  const textBody = (m: Moment, ghost = false) => {
+    // Runde 50: Takeaway am Handy, Zitat, eine Metazeile, eine Karte (kein excerpt mit allem, keine zweite Quellenzeile)
+    const tk = ph && !desk && isTakeaway(m) ? takeawayParts(m, cleanText(momentText(m))) : null;
+    const t = tk ? cleanText(tk.body) : cleanText(momentText(m));
+    const ar = isArabic(t);
+    const sl = desk || tk ? null : sourceLine(m);
+    const deskText = !!desk || ph;
+    const label = sl ? `${sl.prefix}${sl.text}` : '';
+    // Arabisch (Entscheidung 22, Issue 43): Verse in { } in Amiri, Erklärtext in Noto Sans Arabic. Lateinisch bleibt ein Stück.
+    const pieces = (txt: string) => (ar ? versePieces(txt).map((pc, k) => (pc.verse ? <span key={k} className="verse" data-testid={ghost ? undefined : 'verse'}>{pc.text}</span> : <Fragment key={k}>{pc.text}</Fragment>)) : txt);
+    const bodyCls = `vtext-body ${ar ? 'vtext-rtl' : ''}`;
+    const shown = deskText ? t : cutText(t, textFit.cut);
+    // Runde 80: am Handy (nicht Mac) ein Absatzblock je Absatz der Daten, Sätze laufen im Fließtext hintereinander
+    const body = t && ph && !desk ? (
+      <div className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-testid={ghost ? undefined : 'text-body'}>
+        {textParagraphs(t, !!tk).map((pp, k) => (
+          <p key={k} className="ptx-para">{pieces(pp)}</p>
+        ))}
+      </div>
+    ) : t ? (
+      <p className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-cut={!deskText && isTruncated(textFit) ? '' : undefined} data-clamp={!deskText && textFit.clamp ? '' : undefined} data-testid={ghost ? undefined : 'text-body'}>
+        {pieces(shown)}
+      </p>
+    ) : (
+      <p className="vtext-body vtext-empty" data-testid={ghost ? undefined : 'text-body'}>No text for this moment yet.</p>
+    );
+    const content = (
+      <>
+        {!deskText && (
+          <>
+            <div className="vkicker">{AREA_LABEL[m.area]} · {topicLabel(m.topic)}</div>
+            <h2 className="vtext-hook">{cleanText(m.hook)}</h2>
+          </>
+        )}
+        {desk && <DeskTextHead m={m} speaker={speakerLine(m.channel)} />}
+        {ph && <PhoneTextHead m={m} speaker={speakerLine(m.channel)} ghost={ghost} />}
+        {deskText ? (
+          <div className="dtx-quote" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>{body}</div>
+        ) : (
+          /* Lesefläche: sichtbarer Text und darunter die unsichtbare Messkopie mit dem ganzen Text (gleiche Fläche, gleiche Stufe) */
+          <div className="vtext-read">
+            {body}
+            {t && (
+              <p className={`${bodyCls} vtext-measure`} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} aria-hidden="true">
+                <span className="vtext-measure-in">{pieces(t)}</span>
+              </p>
+            )}
+          </div>
+        )}
+        {sl &&
+          (sl.url ? (
+            <a className="vtext-source" data-testid={ghost ? undefined : 'text-source'} href={sl.url} target="_blank" rel="noopener noreferrer">{label}</a>
+          ) : (
+            <p className="vtext-source" data-testid={ghost ? undefined : 'text-source'}>{label}</p>
+          ))}
+        {tk ? <PhoneTextFoot meta={tk.meta} apply={tk.apply} area={m.area} ghost={ghost} /> : deskText && <DeskTextFoot m={m} />}
+      </>
+    );
+    return deskText ? content : <div className="vtext-col" data-step={textFit.step}>{content}</div>;
+  };
+
   /** Runde 45: Kopf der iPhone-Ansicht (Chip, Kanal, Hook): ein Tipp öffnet den Kontext, Wisch und langes Drücken gelten wie überall (wie infoEl) */
   const phInfo = { onPointerDown: (e: React.PointerEvent) => { onDown(e); infoDown.current = true; }, onPointerMove: onMove, onPointerCancel: cancelGesture };
   const phNotes = ph && notesRow(prompt, form, !forYou, unsent(state.feedbackNotes).length);
@@ -4890,19 +5045,78 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
 
       {!stackOn && !ph && <div className="vtrack" />}
       {headEl}
-      {form === 'text' && m && !forYou && (
+      {form === 'text' && m && !forYou && (ph ? (
+        // Runde 90: am Handy eine Hülle mit drei Seiten (voriger, aktueller, nächster Text). Die Hülle bewegt sich beim Wischen mit dem Finger, die Nachbarkarten stehen fertig gesetzt eine Höhe darüber und darunter.
+        <div className="vtext-wrap" ref={textWrapEl}>
+          <div className="vtext-page" data-pos="cur">
+            <div
+            ref={textBox}
+            tabIndex={desk ? 0 : undefined}
+            className="vtext no-callout"
+            data-area={m.area}
+            data-world={ph ? m.area : undefined}
+            data-testid="text-view"
+            onScroll={checkTextEnd}
+            onTouchStart={ph ? undefined : (e) => {
+              const el = e.currentTarget;
+              tt.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, top: !(desk || ph) || el.scrollTop <= 0, end: !(desk || ph) || textEndReached(el.scrollTop, el.clientHeight, el.scrollHeight) };
+            }}
+            onTouchEnd={ph ? undefined : (e) => {
+              const dx = e.changedTouches[0].clientX - tt.current.x;
+              const dy = e.changedTouches[0].clientY - tt.current.y;
+              if (swipeTab(dx, dy)) return;
+              const sw = swipeOf(dx, dy);
+              if (sw === 'next' && tt.current.end) goTo(idxRef.current + 1);
+              else if (sw === 'prev' && tt.current.top) goTo(idxRef.current - 1);
+            }}
+            onDoubleClick={(e) => {
+              window.clearTimeout(textTap.current);
+              likeAt(e.clientX, e.clientY);
+            }}
+            onClick={(e) => {
+              // Gekürzter Text (Brief 18): ein Tipp auf den Text öffnet das Blatt mit dem ganzen Text. Der Doppeltipp (Herz) fängt ihn in den ersten 300 ms ab.
+              // Die Quellenzeile (Link) und Knöpfe gehören sich selbst.
+              if (desk || ph || !truncRef.current || (e.target as Element).closest('a, button')) return;
+              window.clearTimeout(textTap.current);
+              textTap.current = window.setTimeout(() => setCapOpen(true), 300);
+            }}
+        >
+            {textBody(m)}
+        </div>
+          </div>
+          {/* Runde 90: die echte Karte steht zuerst im DOM (Tests und Lesehilfen finden sie zuerst), die Vorschauen folgen */}
+          {(['prev', 'next'] as const).map((side) => {
+            const nb = queue.current[idx + (side === 'next' ? 1 : -1)];
+            if (!nb) {
+              return side === 'next' && idx === queue.current.length - 1 ? (
+                <div key="end" className="vtext-page" data-pos="next" aria-hidden="true" {...({ inert: '' } as object)}>
+                  <EndPage form={form} counts={endCounts} waiting={waiting} setForm={setForm} focus={focusOn} onClearFocus={() => clearFocus()} ghost />
+                </div>
+              ) : null;
+            }
+            return (
+              <div key={`${side}${nb.id}`} className="vtext-page" data-pos={side} aria-hidden="true" {...({ inert: '' } as object)}>
+                <div ref={side === 'next' ? textGhostNext : textGhostPrev} className="vtext no-callout" data-area={nb.area} data-world={nb.area}>
+                  {textBody(nb, true)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
         <div
           ref={textBox}
           tabIndex={desk ? 0 : undefined}
           className="vtext no-callout"
           data-area={m.area}
+          data-world={ph ? m.area : undefined}
           data-testid="text-view"
           onScroll={checkTextEnd}
-          onTouchStart={(e) => {
+          onTouchStart={ph ? undefined : (e) => {
             const el = e.currentTarget;
             tt.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, top: !(desk || ph) || el.scrollTop <= 0, end: !(desk || ph) || textEndReached(el.scrollTop, el.clientHeight, el.scrollHeight) };
           }}
-          onTouchEnd={(e) => {
+          onTouchEnd={ph ? undefined : (e) => {
             const dx = e.changedTouches[0].clientX - tt.current.x;
             const dy = e.changedTouches[0].clientY - tt.current.y;
             if (swipeTab(dx, dy)) return;
@@ -4922,68 +5136,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
             textTap.current = window.setTimeout(() => setCapOpen(true), 300);
           }}
         >
-          {(() => {
-            // Runde 50: Takeaway am Handy, Zitat, eine Metazeile, eine Karte (kein excerpt mit allem, keine zweite Quellenzeile)
-            const tk = ph && !desk && isTakeaway(m) ? takeawayParts(m, cleanText(momentText(m))) : null;
-            const t = tk ? cleanText(tk.body) : cleanText(momentText(m));
-            const ar = isArabic(t);
-            const sl = desk || tk ? null : sourceLine(m);
-            const deskText = !!desk || ph;
-            const label = sl ? `${sl.prefix}${sl.text}` : '';
-            // Arabisch (Entscheidung 22, Issue 43): Verse in { } in Amiri, Erklärtext in Noto Sans Arabic. Lateinisch bleibt ein Stück.
-            const pieces = (txt: string) => (ar ? versePieces(txt).map((pc, k) => (pc.verse ? <span key={k} className="verse" data-testid="verse">{pc.text}</span> : <Fragment key={k}>{pc.text}</Fragment>)) : txt);
-            const bodyCls = `vtext-body ${ar ? 'vtext-rtl' : ''}`;
-            const shown = deskText ? t : cutText(t, textFit.cut);
-            // Runde 80: am Handy (nicht Mac) ein Absatzblock je Absatz der Daten, Sätze laufen im Fließtext hintereinander
-            const body = t && ph && !desk ? (
-              <div className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-testid="text-body">
-                {textParagraphs(t, !!tk).map((pp, k) => (
-                  <p key={k} className="ptx-para">{pieces(pp)}</p>
-                ))}
-              </div>
-            ) : t ? (
-              <p className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-cut={!deskText && isTruncated(textFit) ? '' : undefined} data-clamp={!deskText && textFit.clamp ? '' : undefined} data-testid="text-body">
-                {pieces(shown)}
-              </p>
-            ) : (
-              <p className="vtext-body vtext-empty" data-testid="text-body">No text for this moment yet.</p>
-            );
-            const content = (
-              <>
-                {!deskText && (
-                  <>
-                    <div className="vkicker">{AREA_LABEL[m.area]} · {topicLabel(m.topic)}</div>
-                    <h2 className="vtext-hook">{cleanText(m.hook)}</h2>
-                  </>
-                )}
-                {desk && <DeskTextHead m={m} speaker={speakerLine(m.channel)} />}
-                {ph && <PhoneTextHead m={m} speaker={speakerLine(m.channel)} />}
-                {deskText ? (
-                  <div className="dtx-quote" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>{body}</div>
-                ) : (
-                  /* Lesefläche: sichtbarer Text und darunter die unsichtbare Messkopie mit dem ganzen Text (gleiche Fläche, gleiche Stufe) */
-                  <div className="vtext-read">
-                    {body}
-                    {t && (
-                      <p className={`${bodyCls} vtext-measure`} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} aria-hidden="true">
-                        <span className="vtext-measure-in">{pieces(t)}</span>
-                      </p>
-                    )}
-                  </div>
-                )}
-                {sl &&
-                  (sl.url ? (
-                    <a className="vtext-source" data-testid="text-source" href={sl.url} target="_blank" rel="noopener noreferrer">{label}</a>
-                  ) : (
-                    <p className="vtext-source" data-testid="text-source">{label}</p>
-                  ))}
-                {tk ? <PhoneTextFoot meta={tk.meta} apply={tk.apply} area={m.area} /> : deskText && <DeskTextFoot m={m} />}
-              </>
-            );
-            return deskText ? content : <div className="vtext-col" data-step={textFit.step}>{content}</div>;
-          })()}
+          {textBody(m)}
         </div>
-      )}
+      ))}
       {ph && form === 'text' && m && !forYou && <AreaThemeColor area={m.area} live={active} />}
       {ph && form === 'text' && m && !forYou && <PhoneTextProgress box={textBox} id={m.id} />}
       {!forYou && !ph && !statusKind && !(prompt && unsent(state.feedbackNotes).length > 0) && (
@@ -5239,6 +5394,7 @@ const NO_INFO = { onPointerDown: () => {}, onPointerMove: () => {}, onPointerCan
 const NO_CUES: readonly [number, string][] = [];
 /** Runde 89: die Vorschau trägt die Quelle-Taste wie die echte Karte (gleicher Aufbau), sie tut nichts (inert, keine Zeiger) */
 const noopSource = () => {};
+const noopLog = (_l: string) => {};
 
 /** Vorschaubild eines Moments: Video über dem IFrame, Audio mit Cover. Text hat keins. */
 /** calm (Runde 83, Handy-Ansicht, Nachbarkarte): lädt das Standbild nicht, steht eine ruhige dunkle Fläche ohne Rahmen und ohne Bruchbild-Symbol */

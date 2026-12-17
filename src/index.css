@@ -95,7 +95,7 @@ body {
    nur Speicher und Zeichenarbeit (gemessen: im WebKit-Runner gingen im Stand fast die Hälfte der Frames verloren). */
 .vstage { position: absolute; inset: 0; }
 .vui { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
-.vfeed[data-moving] .vstage, .vfeed[data-moving] .vui { will-change: transform; }
+.vfeed[data-moving] .vstage, .vfeed[data-moving] .vui, .vfeed[data-moving] .vtext-wrap { will-change: transform; }
 .vui .vactions, .vui .vend { pointer-events: auto; }
 /* Geometrie von Bild, Poster, Caption, Info und Leiste: src/components/feed.css (Brief 06) */
 .vframe iframe {
