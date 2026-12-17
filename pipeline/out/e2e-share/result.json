@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T11:00:40.001Z",
+ "at": "2026-12-17T15:52:06.582Z",
  "runs": [
   {
    "variant": "webkit",
@@ -63,6 +63,13 @@
     "noFilesFallsBackToText": true,
     "noFilesThreeLines": true,
     "abortSilent": true,
+    "clipBeforeShare": true,
+    "shareHintShown": true,
+    "shareHintNoDash": true,
+    "clipErrorStillShares": true,
+    "shareLinkCalled": true,
+    "shareLinkNoFile": true,
+    "shareLinkFields": true,
     "clipRenders": true,
     "clipHook": true,
     "clipChannelEpisode": true,
@@ -153,8 +160,8 @@
      "text": "Kanal 7 · Folge 7\nhttp://127.0.0.1:4191/core/clip/#sjqWVmWw.2ns90_xc-4c8MZbt",
      "outside": 0,
      "bands": 1,
-     "inkTop": 348,
-     "inkBottom": 403,
+     "inkTop": 324,
+     "inkBottom": 379,
      "minX": 97,
      "maxX": 538,
      "dot": {
@@ -173,7 +180,7 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      40
+      89.00000000000091
      ],
      "estLines": 1
     },
@@ -186,8 +193,8 @@
      "text": "Kanal 6 · Folge 6\nhttp://127.0.0.1:4191/core/clip/#sjNbRDsY.MQIeDbbBB6w07e8j",
      "outside": 0,
      "bands": 4,
-     "inkTop": 248,
-     "inkBottom": 507,
+     "inkTop": 225,
+     "inkBottom": 483,
      "minX": 96,
      "maxX": 967,
      "dot": {
@@ -206,7 +213,7 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      67
+      101
      ],
      "estLines": 4
     },
@@ -219,8 +226,8 @@
      "text": "قناة 12 · الحلقة 12\nhttp://127.0.0.1:4191/core/clip/#siz0vRgg.raJ_HNzcGqeSxZmz",
      "outside": 0,
      "bands": 1,
-     "inkTop": 377,
-     "inkBottom": 462,
+     "inkTop": 353,
+     "inkBottom": 438,
      "minX": 494,
      "maxX": 979,
      "dot": {
@@ -239,7 +246,7 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      44
+      92
      ],
      "estLines": 1
     },
@@ -252,8 +259,8 @@
      "text": "قناة 13 · الحلقة 13\nhttp://127.0.0.1:4191/core/clip/#sqSHrECI.J7JlxLZZUnkfTJ5V",
      "outside": 0,
      "bands": 2,
-     "inkTop": 268,
-     "inkBottom": 512,
+     "inkTop": 245,
+     "inkBottom": 489,
      "minX": 186,
      "maxX": 981,
      "dot": {
@@ -272,10 +279,15 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      61
+      100
      ],
      "estLines": 4
     }
+   },
+   "shareLink": {
+    "keys": "text,title,url",
+    "title": 16,
+    "text": 36
    },
    "clip": {
     "form": "audio",
@@ -292,8 +304,8 @@
     "fg": "rgb(255, 255, 255)",
     "nothingLocked": true
    },
-   "audioT0": 3.009319818,
-   "audioT1": 5.000478873,
+   "audioT0": 3.012141485,
+   "audioT1": 5.004680572,
    "ar": {
     "dir": "rtl",
     "html": "rtl",
@@ -377,6 +389,13 @@
     "noFilesFallsBackToText": true,
     "noFilesThreeLines": true,
     "abortSilent": true,
+    "clipBeforeShare": true,
+    "shareHintShown": true,
+    "shareHintNoDash": true,
+    "clipErrorStillShares": true,
+    "shareLinkCalled": true,
+    "shareLinkNoFile": true,
+    "shareLinkFields": true,
     "clipRenders": true,
     "clipHook": true,
     "clipChannelEpisode": true,
@@ -467,8 +486,8 @@
      "text": "Kanal 7 · Folge 7\nhttp://127.0.0.1:4191/core/clip/#sjqWVmWw.2ns90_xc-4c8MZbt",
      "outside": 0,
      "bands": 1,
-     "inkTop": 336,
-     "inkBottom": 389,
+     "inkTop": 313,
+     "inkBottom": 366,
      "minX": 99,
      "maxX": 537,
      "dot": {
@@ -487,7 +506,7 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      16
+      16.59999999962747
      ],
      "estLines": 1
     },
@@ -500,8 +519,8 @@
      "text": "Kanal 6 · Folge 6\nhttp://127.0.0.1:4191/core/clip/#sjNbRDsY.MQIeDbbBB6w07e8j",
      "outside": 0,
      "bands": 4,
-     "inkTop": 240,
-     "inkBottom": 497,
+     "inkTop": 217,
+     "inkBottom": 473,
      "minX": 96,
      "maxX": 967,
      "dot": {
@@ -520,7 +539,7 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      17.09999999962747
+      19
      ],
      "estLines": 4
     },
@@ -533,8 +552,8 @@
      "text": "قناة 12 · الحلقة 12\nhttp://127.0.0.1:4191/core/clip/#siz0vRgg.raJ_HNzcGqeSxZmz",
      "outside": 0,
      "bands": 1,
-     "inkTop": 333,
-     "inkBottom": 418,
+     "inkTop": 310,
+     "inkBottom": 395,
      "minX": 495,
      "maxX": 979,
      "dot": {
@@ -553,7 +572,7 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      17.600000000558794
+      13.100000000558794
      ],
      "estLines": 1
     },
@@ -566,8 +585,8 @@
      "text": "قناة 13 · الحلقة 13\nhttp://127.0.0.1:4191/core/clip/#sqSHrECI.J7JlxLZZUnkfTJ5V",
      "outside": 0,
      "bands": 1,
-     "inkTop": 237,
-     "inkBottom": 488,
+     "inkTop": 214,
+     "inkBottom": 464,
      "minX": 189,
      "maxX": 981,
      "dot": {
@@ -586,10 +605,15 @@
      "mutedBottom": true,
      "mutedTop": true,
      "ms": [
-      16.90000000037253
+      19.799999999813735
      ],
      "estLines": 4
     }
+   },
+   "shareLink": {
+    "keys": "text,title,url",
+    "title": 16,
+    "text": 36
    },
    "clip": {
     "form": "audio",
@@ -607,7 +631,7 @@
     "nothingLocked": true
    },
    "audioT0": 3,
-   "audioT1": 5.011958,
+   "audioT1": 5.014263,
    "ar": {
     "dir": "rtl",
     "html": "rtl",
