@@ -50,9 +50,6 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
     const cur = c?.children[idx] as HTMLElement | undefined;
     if (!b || !c || !cur) return;
     const y = -Math.round(cur.offsetTop * 100) / 100;
-    const m = getComputedStyle(c).transform;
-    const now = m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0;
-    const dist = Math.abs(y - now);
     const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const j = jump.current;
     j.tok++;
@@ -63,7 +60,15 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
       c.style.transitionDuration = `${ms}ms`;
       c.style.transform = `translate3d(0, ${want.current}px, 0)`;
     };
-    if (instant || reduced || dist < 0.5) {
+    // Runde 90: sofort setzen (erster Aufbau, Größenänderung, reduzierte Bewegung) braucht die gezeigte Lage nicht, also kein getComputedStyle (erzwang Style-Berechnung beim Einrasten)
+    if (instant || reduced) {
+      set(0);
+      return;
+    }
+    const m = getComputedStyle(c).transform;
+    const now = m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0;
+    const dist = Math.abs(y - now);
+    if (dist < 0.5) {
       set(0);
     } else if (dist > 1.5 * b.clientHeight && typeof c.animate === 'function') {
       const tok = j.tok;

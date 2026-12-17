@@ -7,6 +7,13 @@ const W = 24;
 const H = 42;
 /** Runde 65: die Zeile "ambient skipped" steht einmal je Sitzung, nicht je Fläche */
 let skippedLogged = false;
+/** Runde 90: ob die Fläche ausgeblendet ist, wird nur einmal gelesen (getComputedStyle erzwingt Style-Berechnung mitten im Kartenwechsel) und bei Größenänderung neu */
+let hiddenKnown: boolean | null = null;
+const surfaceHidden = (cv: HTMLElement): boolean => (hiddenKnown ??= getComputedStyle(cv).display === 'none');
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', () => { hiddenKnown = null; });
+  window.addEventListener('orientationchange', () => { hiddenKnown = null; });
+}
 
 /**
  * Ambient hinter der Karte (Brief 06, Block 4): das Vorschaubild weich und dunkel.
@@ -36,6 +43,7 @@ export function Ambient({ src }: { src: string }) {
     const cv = ref.current;
     const redraw = () => {
       if (!skipped.current) return;
+      hiddenKnown = null;
       skipped.current = false;
       setK((x) => x + 1);
     };
@@ -49,7 +57,7 @@ export function Ambient({ src }: { src: string }) {
       return () => ro.disconnect();
     }
     const on = () => {
-      if (!skipped.current || !cv || getComputedStyle(cv).display === 'none') return;
+      if (!skipped.current || !cv || (hiddenKnown = null, surfaceHidden(cv))) return;
       redraw();
     };
     window.addEventListener('resize', on);
@@ -60,7 +68,7 @@ export function Ambient({ src }: { src: string }) {
     if (!cv || !src) return;
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    if (getComputedStyle(cv).display === 'none') {
+    if (surfaceHidden(cv)) {
       if (!skippedLogged) {
         skippedLogged = true;
         diagLog.push('ui: ambient skipped, surface hidden (no load, no draw)');

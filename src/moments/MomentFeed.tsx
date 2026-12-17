@@ -257,7 +257,58 @@ const mediaItems = (roleOf?: (el: Element) => string | null): MediaItem[] => {
 };
 const mediaWithSrc = (): number => mediaItems().length;
 
-export function MomentFeed({ pool: rawPool, state, update, active, onPausedChange, syncError = null, desk, phone }: Props) {
+export function MomentFeed({ pool: rawPool, state, update: updateProp, active, onPausedChange, syncError = null, desk, phone }: Props) {
+  // Runde 90: Zustandsschreiben, das nicht fürs erste Bild nach dem Einrasten nötig ist (Wertung, Paar, Reiterposition, Messwerte), läuft hinter der Bewegung: im Leerlauf, spätestens nach 600 ms,
+  // beim Verdecken der App sofort. Nur in der Handy-Ansicht und nur, solange goTo läuft (deferU). Die Reihenfolge der Schreibvorgänge bleibt, der nächste Wechsel holt Offenes zuerst nach.
+  const updateRef = useRef(updateProp);
+  updateRef.current = updateProp;
+  const deferU = useRef(false);
+  const commitSwipe = useRef(false);
+  const laterQ = useRef<(() => void)[]>([]);
+  const laterCancel = useRef<null | (() => void)>(null);
+  const runLater = useCallback(() => {
+    laterCancel.current?.();
+    laterCancel.current = null;
+    const q = laterQ.current;
+    laterQ.current = [];
+    for (const f of q) {
+      try {
+        f();
+      } catch {
+        /* ein Fehler beim Nachholen verhindert den Rest nicht */
+      }
+    }
+  }, []);
+  const later = useCallback(
+    (f: () => void) => {
+      laterQ.current.push(f);
+      if (laterCancel.current) return;
+      const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (n: number) => void };
+      let idleId = 0;
+      const t = window.setTimeout(() => {
+        if (w.requestIdleCallback) idleId = w.requestIdleCallback(runLater, { timeout: 600 });
+        else runLater();
+      }, 300);
+      laterCancel.current = () => {
+        window.clearTimeout(t);
+        if (idleId) w.cancelIdleCallback?.(idleId);
+      };
+    },
+    [runLater],
+  );
+  const update = useCallback((fn: (s: AppState) => AppState) => (deferU.current ? later(() => updateRef.current(fn)) : updateRef.current(fn)), [later]);
+  useEffect(() => {
+    const flush = () => {
+      if (document.visibilityState === 'hidden') runLater();
+    };
+    document.addEventListener('visibilitychange', flush);
+    window.addEventListener('pagehide', runLater);
+    return () => {
+      document.removeEventListener('visibilitychange', flush);
+      window.removeEventListener('pagehide', runLater);
+      runLater();
+    };
+  }, [runLater]);
   const single = state.settings.playerMode === 'single';
   const SLOTS = single ? 1 : 3;
   const stateRef = useRef(state);
@@ -743,7 +794,9 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // Brief 22: für Audio hält der Platten-Vorrat nichts mehr, Blob-URLs gibt es nur noch für Video
     void pre.warm(w);
     pre.trimWarm(new Set(w.map((x) => x.id)));
-    saveQueue();
+    // Runde 90: Speichern (localStorage, rund 13 ms bei 4x) hinter die Bewegung, wenn der Wechsel gerade läuft
+    if (deferU.current) later(saveQueue);
+    else saveQueue();
   };
 
   /** Pro gespieltem Moment eine Zeile "loud: lufs X, gain Y dB": gemessen und wirklich angewendet. Ändert sich der Weg (Rückfall), kommt die neue Zeile dazu. */
@@ -1868,7 +1921,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     openRecall({ id: pick.id, review: pick.review, dueAt: clockNow().getTime() });
   };
 
-  const goTo = useCallback(
+  const goToRun = useCallback(
     // fromEnd (Runde 47): die Warteschlange wurde hinter der Endseite neu aufgebaut, der Moment an idx ist neu. Es gibt keinen verlassenen Moment, nichts wird gewertet.
     (next: number, fromEnd = false) => {
       // Runde 84: Herkunft des Wechsels zuerst lesen und löschen, auch wenn goTo gleich zurückkehrt (sonst gälte sie für den nächsten Wechsel)
@@ -2088,6 +2141,20 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [ensureQueue, assign, single],
+  );
+
+  const goTo = useCallback(
+    (next: number, fromEnd = false) => {
+      runLater();
+      // nur der Wechsel durch einen Wisch (onCommit in settle) wird verzögert, Sprünge per Aufruf (Tests, Rückmeldung, Einzelplayer) schreiben sofort
+      deferU.current = commitSwipe.current && phoneRef.current && !isBackground(document.visibilityState);
+      try {
+        goToRun(next, fromEnd);
+      } finally {
+        deferU.current = false;
+      }
+    },
+    [goToRun, runLater],
   );
 
   skipRef.current = () => {
@@ -3272,7 +3339,12 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     const onCommit = () => {
       const next = idxRef.current + dir;
       // Erst jetzt die Arbeit: Player laden, Nachbarn vorladen, Zustand schreiben. Die Bühne bleibt bis zur neuen Zeichnung am Ziel stehen.
-      goTo(next);
+      commitSwipe.current = true;
+      try {
+        goTo(next);
+      } finally {
+        commitSwipe.current = false;
+      }
       if (idxRef.current !== next) {
         // goTo hat abgelehnt (Ende der Liste): Bühne und Farbwelt zurück
         mot.current.undoWorld?.();
@@ -3343,7 +3415,7 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     // Hängt die Seite im Hintergrund (ein Abstand über 1 s), zählt die Messung nicht
     if (!keep || m.deltas.length < 10 || m.deltas.some((d) => d > 1000)) return;
     const sample = frameSample(m.deltas, Date.now());
-    update((x) => ({ ...x, swipeFrames: addFrames(x.swipeFrames, sample) }));
+    later(() => updateRef.current((x) => ({ ...x, swipeFrames: addFrames(x.swipeFrames, sample) })));
   };
   const endMeter = (keep: boolean) => {
     window.clearTimeout(meter.current.tail);
@@ -4225,16 +4297,20 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
   useLayoutEffect(() => {
     const el = textBox.current;
     if (!(desk || ph) || form !== 'text' || !el) return;
-    const upd = () => el.toggleAttribute('data-end', scrolledToEnd(el.scrollTop, el.clientHeight, el.scrollHeight));
+    // Runde 90: am Handy braucht nur ein scrollender Text die Messung (die Auslaufmaske gilt nur dort). Ein Text ohne Scrollen ist am Ende, ohne scrollTop zu lesen (erzwang Layout beim Einrasten).
+    const upd = () => (ph && !desk && el.dataset.tscroll !== 'yes' ? el.toggleAttribute('data-end', true) : el.toggleAttribute('data-end', scrolledToEnd(el.scrollTop, el.clientHeight, el.scrollHeight)));
     upd();
     el.addEventListener('scroll', upd, { passive: true });
-    if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', upd);
+    const mo = typeof MutationObserver === 'undefined' ? null : new MutationObserver(upd);
+    mo?.observe(el, { attributes: true, attributeFilter: ['data-tscroll'] });
+    if (typeof ResizeObserver === 'undefined') return () => { el.removeEventListener('scroll', upd); mo?.disconnect(); };
     const ro = new ResizeObserver(upd);
     ro.observe(el);
     for (const c of el.children) ro.observe(c);
     return () => {
       el.removeEventListener('scroll', upd);
       ro.disconnect();
+      mo?.disconnect();
     };
   }, [!!desk, ph, form, queue.current[idx]?.id]);
 

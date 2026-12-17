@@ -38,6 +38,13 @@ export function PhoneTextProgress({ box, id }: { box: RefObject<HTMLElement>; id
     const f = fill.current;
     if (!el || !t || !f) return;
     const upd = () => {
+      // Runde 90: ein Text ohne Scrollen braucht keine Messung (scrollHeight und clientHeight erzwängen Layout mitten im Kartenwechsel)
+      if (el.dataset.tscroll !== 'yes') {
+        t.dataset.show = 'no';
+        f.style.transform = 'scaleY(0)';
+        t.setAttribute('aria-valuenow', '0');
+        return;
+      }
       const max = el.scrollHeight - el.clientHeight;
       const scrolls = el.dataset.tscroll === 'yes' && max > 1;
       t.dataset.show = scrolls ? 'yes' : 'no';

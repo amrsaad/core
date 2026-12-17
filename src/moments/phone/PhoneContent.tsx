@@ -12,7 +12,23 @@ import { isCoverReady, markCoverReady } from '../coverPreload';
  * Runde 75: Farbwelt je Bereich im Audio-Reiter der Handy-Ansicht. Die Werte stehen in tokens.css (--world-<bereich>-bg und Verwandte), phone.css reicht sie an --w-bg weiter.
  * Hier nur der Grundton für die Statusleisten-Farbe (theme-color), gelesen aus dem festen Wert (nicht aus --w-bg, der beim Wechsel 600 ms überblendet).
  */
-export const worldBg = (area: string): string => (typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(`--world-${area}-bg`).trim());
+const worldBgTable = new Map<string, string>();
+const readWorldBg = (area: string): string => (typeof document === 'undefined' ? '' : getComputedStyle(document.documentElement).getPropertyValue(`--world-${area}-bg`).trim());
+/** Runde 90: feste Tabelle statt getComputedStyle im Layout-Effekt jedes Kartenwechsels (erzwang Style-Berechnung). Die Werte werden einmal gelesen (im Leerlauf nach dem Start, spätestens beim ersten Aufruf) und gemerkt. */
+export const worldBg = (area: string): string => {
+  let v = worldBgTable.get(area);
+  if (v === undefined) {
+    v = readWorldBg(area);
+    if (v) worldBgTable.set(area, v);
+  }
+  return v;
+};
+if (typeof window !== 'undefined') {
+  const warm = () => { for (const a of ['beat', 'brain', 'body', 'recall']) worldBg(a); };
+  const ric = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback;
+  if (ric) ric(warm);
+  else window.setTimeout(warm, 1500);
+}
 
 /**
  * Runde 75: theme-color. Der Ausgangswert steht genau einmal in meta.dataset.coreBase (nur gesetzt, wenn leer). Farbwelt (Stufe 1) und Abrufkarte (Stufe 2) tragen sich mit einer Marke ein,

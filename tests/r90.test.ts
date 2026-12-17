@@ -87,3 +87,29 @@ describe('Runde 90, Punkt 4: Vorschau gleich echte Karte bei Audio', () => {
     expect(feed).toContain("formRef.current === 'audio' && nm?.cues ? Math.max(-2, cueIndexAt(nm.cues, 0)) : -2");
   });
 });
+
+describe('Runde 90, Punkt 5: Einrasten entlasten (Quelltext)', () => {
+  it('keine erzwungenen Layouts im Wischpfad: kein offsetHeight in glideTo, worldBg aus der Tabelle, Ambient liest die Fläche einmal', () => {
+    const glide = feed.slice(feed.indexOf('const glideTo = '), feed.indexOf('/** Seite wechseln (dir 1'));
+    expect(glide).not.toContain('offsetHeight');
+    const pc = read('src/moments/phone/PhoneContent.tsx');
+    expect(pc).toContain('const worldBgTable = new Map<string, string>();');
+    expect(pc).toContain('if (v === undefined) {');
+    const amb = read('src/moments/Ambient.tsx');
+    expect(amb).toContain('(hiddenKnown ??= getComputedStyle(cv).display ===');
+    expect(amb).not.toMatch(/useEffect\(\(\) => \{\s*const cv = ref\.current;\s*if \(!cv \|\| !src\) return;[\s\S]{0,200}getComputedStyle\(cv\)/);
+    const lyr = read('src/moments/phone/PhoneLyrics.tsx');
+    expect(lyr.indexOf('if (instant || reduced) {')).toBeLessThan(lyr.indexOf('getComputedStyle(c).transform'));
+  });
+  it('Zustandsschreiben des Wechsels läuft hinter der Bewegung (Leerlauf, Rückfall 300 ms), nur Handy, beim Verdecken sofort', () => {
+    expect(feed).toContain('const deferU = useRef(false);');
+    expect(feed).toContain('idleId = w.requestIdleCallback(runLater, { timeout: 600 })');
+    expect(feed).toContain('}, 300);');
+    expect(feed).toContain('deferU.current = commitSwipe.current && phoneRef.current && !isBackground(document.visibilityState);');
+    expect(feed).toContain('commitSwipe.current = true;');
+    expect(feed).toContain("window.addEventListener('pagehide', runLater);");
+    // Der Medienstart bleibt in der Geste
+    const up = feed.slice(feed.indexOf('const res = ph89'), feed.indexOf('settle(res ===', feed.indexOf('const res = ph89')));
+    expect(up).toContain('playInGesture(idxRef.current + 1)');
+  });
+});
