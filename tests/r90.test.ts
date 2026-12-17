@@ -29,10 +29,10 @@ describe('Runde 90, Punkt 3: Text-Reiter bewegt sich wie Audio (Quelltext)', () 
   });
   it('Wischen: Berührungs-Ereignisse mit decideRelease, Kartenwechsel erst am Textende (Wisch nach oben) oder Textanfang (nach unten), waagerecht bleibt der Reiterwechsel', () => {
     expect(feed).toContain("el.addEventListener('touchmove', onMove, { passive: false })");
-    expect(feed).toContain('(t.dy < 0 && t.end && canNext()) || (t.dy > 0 && t.top && canPrev())');
+    expect(feed).toContain('(t.dy < 0 && t.end && tx.current.canNext()) || (t.dy > 0 && t.top && tx.current.canPrev())');
     expect(feed).toContain("t.mode = 'scroll'");
-    expect(feed).toContain("if (mode === 'h' && e.type === 'touchend') swipeTab(t.dx, t.dy);");
-    expect(feed).toContain('const res = decideRelease(y, v, t.h, canNext(), canPrev());');
+    expect(feed).toContain("if (mode === 'h' && e.type === 'touchend') tx.current.swipeTab(t.dx, t.dy);");
+    expect(feed).toContain('const res = decideRelease(y, v, t.h, tx.current.canNext(), tx.current.canPrev());');
   });
   it('Nachbarkarten werden im Leerlauf gemessen (kein Messen im Layout-Effekt des Wechsels), Schlüssel des Merkers ohne Layout-Lesen', () => {
     const fit = read('src/moments/phone/usePhoneTextFit.ts');
