@@ -1,6 +1,6 @@
 /**
  * Runde 89: Rechenregeln für den Kartenwechsel in der Handy-Ansicht (Hochformat). Reine Funktionen, kein DOM.
- * Die Karte folgt dem Finger 1:1, beim Loslassen entscheiden Strecke und Tempo, die Schlussbewegung ist eine feste Kurve (transform) mit Dauer aus Reststrecke und Tempo.
+ * Die Karte folgt dem Finger 1:1, beim Loslassen entscheiden Strecke und Tempo. Runde 90: die Schlussbewegung startet mit dem Tempo des Fingers (Kurve mit Anfangssteigung gleich Fingertempo und Endsteigung 0, Web Animations auf transform).
  * Mac-Ansicht und Querformat bleiben bei swipe.ts (Feder).
  */
 
@@ -14,15 +14,15 @@ export const MIN_FLICK_PX = 10;
 export const RUBBER_FACTOR = 0.35;
 /** Fenster, aus dem das Tempo beim Loslassen berechnet wird */
 export const VELOCITY_WINDOW_MS = 80;
-/** Schlussbewegung: kürzeste und längste Dauer in ms */
-export const GLIDE_MIN_MS = 180;
-export const GLIDE_MAX_MS = 320;
-/** Verlauf der Schlussbewegung (CSS-Schreibweise) */
-export const GLIDE_EASE = 'cubic-bezier(0.22, 0.9, 0.24, 1)';
-/** Steigung der Kurve am Anfang (Kurvenhöhe je Zeit, normiert): 0,9 / 0,22. Der Start der Bewegung ist so viel schneller als ihr Durchschnitt. */
-export const GLIDE_START_SLOPE = 0.9 / 0.22;
-/** Sicherheits-Timeout für das Ende der Schlussbewegung (transitionend kann ausbleiben, zum Beispiel im Hintergrund) */
-export const GLIDE_SAFETY_MS = 400;
+/** Schlussbewegung (Runde 90): Grenzen der Dauer in ms */
+export const GLIDE_MIN_MS = 220;
+export const GLIDE_MAX_MS = 420;
+/** Reststrecke in px, unter der nichts mehr gefahren wird */
+export const GLIDE_REST_PX = 0.5;
+/** Abstand der Stützpunkte der Animation in ms (Compositor überblendet linear dazwischen) */
+export const GLIDE_STEP_MS = 8;
+/** Sicherheits-Timeout nach dem Ende der Dauer (das finish-Ereignis kann ausbleiben, zum Beispiel im Hintergrund) */
+export const GLIDE_SAFETY_MS = 250;
 
 /** Verschiebung beim Ziehen. raw ist der Weg des Fingers seit dem Aufsetzen (plus Übernahme), negativ = nach oben. Ohne Nachbarkarte Gummiband mit Faktor 0,35. */
 export function dragOffset(raw: number, h: number, canNext: boolean, canPrev: boolean): number {
@@ -50,16 +50,58 @@ export function decideRelease(y: number, v: number, h: number, canNext: boolean,
   return canPrev ? 'prev' : 'stay';
 }
 
+export interface GlidePlan {
+  /** Dauer in ms, 0 = ohne Bewegung (reduzierte Bewegung oder nichts zu fahren) */
+  duration: number;
+  /** Anfangssteigung der normierten Kurve (Anteil der Strecke je Anteil der Dauer): Starttempo mal Dauer durch Reststrecke */
+  k: number;
+}
+
+/** Kürzeste Dauer, auch bei sehr schnellem Finger über kurzer Reststrecke */
+export const GLIDE_FLOOR_MS = 90;
+
 /**
- * Dauer der Schlussbewegung in ms. rest ist die Reststrecke in px, speed das Tempo des Fingers in Richtung Ziel in px/ms (nie negativ).
- * Die Kurve startet mit GLIDE_START_SLOPE mal dem Durchschnittstempo: die Dauer ist so gewählt, dass das Starttempo dem Tempo des Fingers entspricht.
- * Begrenzt auf 180 bis 320 ms. Reduzierte Bewegung oder nichts zu fahren: 0.
+ * Plan der Schlussbewegung. rest ist die Reststrecke in px, speed das Tempo des Fingers in Richtung Ziel in px/ms (nie negativ).
+ * Die Kurve beginnt mit genau dem Tempo des Fingers und endet mit Tempo 0, ohne Überschwingen (siehe glideProgress).
+ * Dauer: das 1,5-fache der Zeit, die der Finger bei seinem Tempo bräuchte (dann bremst die Kurve von Anfang an), begrenzt auf 220 bis 420 ms und bei kurzer Reststrecke auf 220 + 0,35 mal Reststrecke.
+ * Bei sehr hohem Tempo über kurzer Reststrecke wird sie kürzer als 220 ms (sonst wäre das Starttempo nicht zu halten), nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
  */
-export function glideDuration(rest: number, speed: number, reduced = false): number {
-  if (reduced || !(rest > 0.5)) return 0;
-  const v = Math.max(speed, 0.001);
-  const ms = (rest * GLIDE_START_SLOPE) / v;
-  return Math.round(Math.min(GLIDE_MAX_MS, Math.max(GLIDE_MIN_MS, ms)));
+export function glidePlan(rest: number, speed: number, reduced = false): GlidePlan {
+  if (reduced || !(rest > GLIDE_REST_PX)) return { duration: 0, k: 0 };
+  const v = Math.max(0, speed);
+  const hi = Math.min(GLIDE_MAX_MS, GLIDE_MIN_MS + 0.35 * rest);
+  let dur = Math.min(hi, Math.max(GLIDE_MIN_MS, (1.5 * rest) / Math.max(v, 0.05)));
+  let k = (v * dur) / rest;
+  if (k > 3) {
+    dur = Math.max(GLIDE_FLOOR_MS, (3 * rest) / v);
+    k = (v * dur) / rest;
+  }
+  return { duration: Math.round(dur), k };
+}
+
+/**
+ * Anteil der Strecke nach dem Anteil tau der Dauer. Anfangssteigung k, Endsteigung 0, monoton (kein Überschwingen).
+ * Bis k = 3 kubisch (Hermite: k tau + (3 - 2k) tau^2 + (k - 2) tau^3), darüber 1 - (1 - tau)^k.
+ */
+export function glideProgress(tau: number, k: number): number {
+  const t = Math.min(1, Math.max(0, tau));
+  if (k <= 3) return k * t + (3 - 2 * k) * t * t + (k - 2) * t * t * t;
+  return 1 - Math.pow(1 - t, k);
+}
+
+/**
+ * Stützpunkte für element.animate: Verschiebung in px, alle step ms, der letzte Punkt liegt genau im Ziel.
+ * from ist die gezeigte Lage, target das Ziel, plan aus glidePlan.
+ */
+export function glideFrames(from: number, target: number, plan: GlidePlan, step = GLIDE_STEP_MS): { offset: number; y: number }[] {
+  const n = Math.max(1, Math.ceil(plan.duration / step));
+  const out: { offset: number; y: number }[] = [];
+  for (let i = 0; i <= n; i++) {
+    const last = i === n;
+    const tau = last ? 1 : (i * step) / plan.duration;
+    out.push({ offset: tau, y: last ? target : from + (target - from) * glideProgress(tau, plan.k) });
+  }
+  return out;
 }
 
 /** Messpunkte des Fingers (Zeit in ms, y in px) und Tempo aus den letzten 80 ms */

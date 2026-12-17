@@ -1,7 +1,7 @@
 // Runde 89: Rechenregeln des Kartenwechsels in der Handy-Ansicht (swipeMotion.ts) und ihre Verdrahtung im Feed (Quelltext-Prüfung, kein Browser).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COMMIT_FRACTION, COMMIT_VELOCITY, decideRelease, dragOffset, FingerVelocity, GLIDE_EASE, GLIDE_MAX_MS, GLIDE_MIN_MS, GLIDE_SAFETY_MS, GLIDE_START_SLOPE, glideDuration, RUBBER_FACTOR, VELOCITY_WINDOW_MS } from '../src/moments/swipeMotion';
+import { COMMIT_FRACTION, COMMIT_VELOCITY, decideRelease, dragOffset, FingerVelocity, GLIDE_MAX_MS, GLIDE_MIN_MS, GLIDE_REST_PX, GLIDE_SAFETY_MS, GLIDE_FLOOR_MS, glideFrames, glidePlan, glideProgress, RUBBER_FACTOR, VELOCITY_WINDOW_MS } from '../src/moments/swipeMotion';
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const H = 956;
@@ -80,30 +80,76 @@ describe('Runde 89: Tempo aus den letzten 80 ms', () => {
   });
 });
 
-describe('Runde 89: Schlussbewegung', () => {
-  it('Verlauf und Grenzen', () => {
-    expect(GLIDE_EASE).toBe('cubic-bezier(0.22, 0.9, 0.24, 1)');
-    expect(GLIDE_MIN_MS).toBe(180);
-    expect(GLIDE_MAX_MS).toBe(320);
-    expect(GLIDE_SAFETY_MS).toBe(400);
-    expect(GLIDE_START_SLOPE).toBeCloseTo(0.9 / 0.22, 10);
+describe('Runde 90: Schlussbewegung mit dem Tempo des Fingers', () => {
+  it('Grenzen', () => {
+    expect(GLIDE_MIN_MS).toBe(220);
+    expect(GLIDE_MAX_MS).toBe(420);
+    expect(GLIDE_FLOOR_MS).toBe(90);
+    expect(GLIDE_SAFETY_MS).toBe(250);
   });
-  it('Dauer aus Reststrecke und Tempo, begrenzt auf 180 bis 320 ms', () => {
-    // langsam oder lang: Obergrenze
-    expect(glideDuration(700, 0)).toBe(320);
-    expect(glideDuration(700, 1)).toBe(320);
-    // kurze Reststrecke, hohes Tempo: Untergrenze
-    expect(glideDuration(30, 2)).toBe(180);
-    // dazwischen: Starttempo der Kurve gleicht dem Tempo des Fingers (rest 60 px, 1,0 px/ms: 60 mal 4,09 durch 1 gleich 245 ms)
-    expect(glideDuration(60, 1)).toBe(Math.round((60 * GLIDE_START_SLOPE) / 1));
-    expect(glideDuration(60, 1)).toBeGreaterThan(180);
-    expect(glideDuration(60, 1)).toBeLessThan(320);
-    // schnellerer Finger: kürzer
-    expect(glideDuration(60, 1.2)).toBeLessThan(glideDuration(60, 1));
+  it('Dauer aus Reststrecke und Tempo, 220 bis 420 ms bei normalem Tempo', () => {
+    for (const [rest, speed] of [[380, 1.38], [700, 1.9], [600, 0.5], [300, 0.1], [500, 2.5], [700, 0]] as const) {
+      const d = glidePlan(rest, speed).duration;
+      expect(d).toBeGreaterThanOrEqual(GLIDE_MIN_MS);
+      expect(d).toBeLessThanOrEqual(GLIDE_MAX_MS);
+    }
+    // schneller Finger über kurzer Reststrecke: kürzer als 220, nie unter 90
+    const fast = glidePlan(40, 3);
+    expect(fast.duration).toBeLessThan(GLIDE_MIN_MS);
+    expect(fast.duration).toBeGreaterThanOrEqual(GLIDE_FLOOR_MS);
   });
-  it('reduzierte Bewegung und nichts zu fahren: 0 ms', () => {
-    expect(glideDuration(500, 1, true)).toBe(0);
-    expect(glideDuration(0, 1)).toBe(0);
+  it('reduzierte Bewegung und nichts zu fahren: Dauer 0', () => {
+    expect(glidePlan(500, 1, true).duration).toBe(0);
+    expect(glidePlan(0, 1).duration).toBe(0);
+    expect(glidePlan(GLIDE_REST_PX, 1).duration).toBe(0);
+  });
+  it('Starttempo gleich Fingertempo, in der Kurve und im ersten Bild (17 ms)', () => {
+    for (const [rest, speed] of [[380, 1.38], [717, 1.91], [600, 0.8], [90, 2.5], [250, 4.8]] as const) {
+      const plan = glidePlan(rest, speed);
+      // Anfangssteigung: k mal Strecke durch Dauer gleich Tempo
+      expect((plan.k * rest) / plan.duration).toBeCloseTo(speed, 1);
+      const at = (ms: number) => rest * glideProgress(ms / plan.duration, plan.k);
+      const v17 = (at(17) - at(0)) / 17;
+      expect(v17 / speed).toBeGreaterThan(0.8);
+      expect(v17 / speed).toBeLessThan(1.25);
+    }
+  });
+  it('kein Überschwingen: monoton gegen das Ziel, nie über das Ziel hinaus, Endtempo 0, letzter Punkt genau im Ziel', () => {
+    for (const k of [0, 0.3, 1, 1.5, 2.9, 3, 4, 6]) {
+      let prev = 0;
+      for (let i = 1; i <= 200; i++) {
+        const p = glideProgress(i / 200, k);
+        expect(p).toBeGreaterThanOrEqual(prev - 1e-12);
+        expect(p).toBeLessThanOrEqual(1 + 1e-12);
+        prev = p;
+      }
+      expect(glideProgress(0, k)).toBe(0);
+      expect(glideProgress(1, k)).toBeCloseTo(1, 10);
+      expect((glideProgress(1, k) - glideProgress(1 - 1e-6, k)) / 1e-6).toBeLessThan(1e-3);
+    }
+    for (const [from, target, v] of [[-380, 0, 1.38], [-717, 0, 3], [-60, 0, 2.5], [200, 0, -2], [-100, -956, -1.5], [-300, -956, 0]] as const) {
+      const rest = Math.abs(target - from);
+      const plan = glidePlan(rest, Math.max(0, target > from ? v : -v));
+      const f = glideFrames(from, target, plan);
+      const sgn = Math.sign(from - target);
+      let prev = Math.abs(from - target);
+      for (const p of f) {
+        const d = (p.y - target) * sgn;
+        expect(d).toBeGreaterThanOrEqual(-1e-9);
+        expect(d).toBeLessThanOrEqual(prev + 1e-9);
+        prev = d;
+      }
+      expect(f[0].offset).toBe(0);
+      expect(f[f.length - 1].offset).toBe(1);
+      expect(f[f.length - 1].y).toBe(target);
+      expect(f[0].y).toBeCloseTo(from, 6);
+    }
+  });
+  it('Tempo gegen die Bewegungsrichtung zählt als 0 (kein Rückwärtsstart)', () => {
+    const plan = glidePlan(400, 0);
+    expect(plan.k).toBe(0);
+    const f = glideFrames(-400, 0, plan);
+    expect(f[1].y).toBeGreaterThanOrEqual(f[0].y - 1e-9);
   });
 });
 
@@ -111,11 +157,13 @@ describe('Runde 89: Verdrahtung (Quelltext)', () => {
   const feed = read('src/moments/MomentFeed.tsx');
   const css = read('src/moments/phone/phone.css');
   const fn = feed.slice(feed.indexOf('const glideTo = '), feed.indexOf('/** Seite wechseln (dir 1'));
-  it('Schlussbewegung: nur transition auf transform, Start nach Style-Flush, Ende über transitionend mit Sicherheits-Timeout', () => {
-    expect(fn).toContain('`transform ${dur}ms ${GLIDE_EASE}`');
-    expect(fn).toContain('void els[0].offsetHeight');
-    expect(fn).toContain("addEventListener('transitionend'");
-    expect(fn).toContain('window.setTimeout(end, GLIDE_SAFETY_MS)');
+  it('Schlussbewegung: element.animate nur auf transform (linear, Stützpunkte aus der Feder), Ende über finish mit Sicherheits-Timeout, kein Style-Flush', () => {
+    expect(fn).toContain('e.animate(frames, { duration: plan.duration, easing: \'linear\', fill: \'forwards\' })');
+    expect(fn).toContain('transform: `translate3d(0, ${f.y}px, 0)`');
+    expect(fn).toContain('anims[0].onfinish = end');
+    expect(fn).toContain('window.setTimeout(end, plan.duration + GLIDE_SAFETY_MS)');
+    expect(fn).not.toContain('offsetHeight');
+    expect(fn).not.toContain('.style.transition');
     expect(fn).not.toMatch(/opacity|scale|\.style\.(top|left|height|width|margin|filter|boxShadow)/);
   });
   it('die Phone-Ansicht nutzt die neuen Regeln, Mac und Querformat die Feder', () => {

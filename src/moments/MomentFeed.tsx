@@ -65,7 +65,7 @@ import { cleanText, cutText, textParagraphs, FIT_FULL, fitCut, isTruncated, pick
 import { makeRng } from './rng';
 import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
 import { addFrames, atRest, CARD_FADE, commitVelocity, dragY, frameSample, incomingShift, release, SPRING_BACK_WIDE, SPRING_COMMIT_WIDE, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
-import { decideRelease, dragOffset, FingerVelocity, GLIDE_EASE, GLIDE_SAFETY_MS, glideDuration } from './swipeMotion';
+import { decideRelease, dragOffset, FingerVelocity, GLIDE_SAFETY_MS, glideFrames, glidePlan } from './swipeMotion';
 import { saveGate } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
 import { atEnd, EndLedger, isBackground, onLeave } from './background';
@@ -3202,60 +3202,58 @@ export function MomentFeed({ pool: rawPool, state, update, active, onPausedChang
     mot.current.raf = window.requestAnimationFrame(frame);
   };
   /**
-   * Runde 89: Schlussbewegung der Handy-Ansicht. Bühne und Ebene fahren per transition auf transform zum Ziel (Compositor, kein Eingriff pro Bild im Hauptthread).
-   * Start im selben Bild wie das Loslassen: vorher ein Style-Flush, damit die Kurve von der gezeigten Stelle ausgeht (kein Sprung). v in px/ms, negativ nach oben.
-   * Ende: transitionend der Bühne oder nach GLIDE_SAFETY_MS. Reduzierte Bewegung: Dauer 0, direkter Wechsel.
+   * Runde 90: Schlussbewegung der Handy-Ansicht. Bühne und Ebene fahren mit element.animate auf transform (Compositor, kein Eingriff pro Bild im Hauptthread).
+   * Die Stützpunkte kommen aus einer Kurve (swipeMotion.ts), deren Starttempo gleich dem Tempo des Fingers ist und die mit Tempo 0 endet: kein Ruck beim Loslassen, kein Überschwingen.
+   * Die Animation startet mit der gezeigten Lage (Offset 0 gleich from), darum braucht es keinen Style-Flush. v in px/ms, negativ nach oben.
+   * Ende: finish der Bühnen-Animation oder nach Dauer plus GLIDE_SAFETY_MS. Reduzierte Bewegung: Dauer 0, direkter Wechsel.
    */
-  const glideTo = (target: number, v: number, onEnd: () => void, onPlan?: (dur: number) => void) => {
+  const glideTo = (target: number, v: number, onEnd: () => void, onPlan?: () => void) => {
     stopMotion();
     const els = [stageEl.current, uiEl.current].filter((e): e is HTMLDivElement => !!e);
     const from = mot.current.y;
     const rest = Math.abs(target - from);
     const toward = Math.max(0, target < from ? -v : v);
     const reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dur = els.length ? glideDuration(rest, toward, reduced) : 0;
+    const plan = els.length && typeof els[0].animate === 'function' ? glidePlan(rest, toward, reduced) : { duration: 0, k: 0 };
     mot.current.busy = true;
     saveGate.busy = true;
-    onPlan?.(dur);
-    if (dur <= 0) {
+    onPlan?.();
+    if (plan.duration <= 0) {
       paint(target);
       onEnd();
       return;
     }
+    const frames = glideFrames(from, target, plan).map((f) => ({ offset: f.offset, transform: `translate3d(0, ${f.y}px, 0)` }));
     let finished = false;
     let timer = 0;
+    let anims: Animation[] = [];
     const clear = () => {
       window.clearTimeout(timer);
-      els[0].removeEventListener('transitionend', onTe);
-      for (const e of els) e.style.transition = '';
+      for (const a of anims) a.cancel();
     };
     const end = () => {
       if (finished) return;
       finished = true;
-      clear();
       mot.current.raf = 0;
       mot.current.stop = null;
+      // erst die Endlage als Stil setzen, dann die Animationen entfernen (kein Bild ohne Transform)
       paint(target);
+      clear();
       onEnd();
     };
-    const onTe = (ev: TransitionEvent) => {
-      if (ev.target === els[0] && ev.propertyName === 'transform') end();
-    };
-    // Der Finger fängt die Karte: an der gezeigten Stelle einfrieren (erst lesen, dann die transition entfernen)
+    // Der Finger fängt die Karte: an der gezeigten Stelle einfrieren (erst lesen, dann die Animation entfernen)
     mot.current.stop = () => {
       if (finished) return;
       finished = true;
       const m = new DOMMatrixReadOnly(getComputedStyle(els[0]).transform);
-      clear();
       mot.current.raf = 0;
       paint(m.m42);
+      clear();
     };
-    void els[0].offsetHeight;
-    els[0].addEventListener('transitionend', onTe);
-    timer = window.setTimeout(end, GLIDE_SAFETY_MS);
     mot.current.raf = -1;
-    for (const e of els) e.style.transition = `transform ${dur}ms ${GLIDE_EASE}`;
-    paint(target);
+    anims = els.map((e) => e.animate(frames, { duration: plan.duration, easing: 'linear', fill: 'forwards' }));
+    anims[0].onfinish = end;
+    timer = window.setTimeout(end, plan.duration + GLIDE_SAFETY_MS);
   };
   /** Seite wechseln (dir 1 nach oben, -1 nach unten) oder zurückfedern (0). v in px/ms, negativ nach oben. */
   const settle = (dir: 1 | -1 | 0, v: number) => {
