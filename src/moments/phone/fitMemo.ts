@@ -99,3 +99,9 @@ export function cancelDeferredFit(owner: object): void {
 export function flushDeferredFits(): void {
   if (pending.size) runPending();
 }
+
+// Runde 91a (Auflage des Prüfers): Schriften können fertig laden, während keine Karte mit eigenem Hörer eingehängt ist (Text-Reiter, Video mit Untertiteln).
+// Ein Hörer auf Modulebene leert die Merker darum immer. Er hängt vor den Hörern der Karten, die danach neu messen.
+if (typeof document !== 'undefined') {
+  (document as Document & { fonts?: FontFaceSet }).fonts?.addEventListener?.('loadingdone', clearAllFitMemos);
+}
