@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-18",
+ "records": [
+  {
+   "sourceId": "wiki:de:Schillerpromenade",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Schillerpromenade",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/18",
+    "status": 200
+   },
+   "title": "Schillerpromenade",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Schillerpromenade im Berliner Ortsteil Neukölln ist die zentrale Straße des Schillerkiezes, eines Gründerzeitviertels mit einer rechteckigen Planfläche. Mit einer breiten Mittelpromenade und Schmuck-Fassaden um das Jahr 1900 als Viertel für gutsituierte Bürger angelegt, befinden sich die Straße und der Kiez heute in einem Gentrifizierungsprozess. Das Viertel hat sich in der Zwischenzeit auch zu einem Drogenhotspot entwickelt."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-18T04:34:59.522Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Schillerpromenade": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Goa",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Goa",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/18",
+    "status": 200
+   },
+   "title": "Goa",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Goa ist der kleinste indische Bundesstaat. Er liegt an der mittleren Westküste Indiens, hat eine Fläche von 3702 Quadratkilometern und knapp 1,5 Millionen Einwohner. Die Hauptstadt Goas ist Panaji, von den Portugiesen Pangim, von den Briten Panjim genannt."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-18T04:34:59.522Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Goa": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Neue Künstlervereinigung München",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Neue_K%C3%BCnstlervereinigung_M%C3%BCnchen",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/18",
+    "status": 200
+   },
+   "title": "Neue Künstlervereinigung München",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Neue Künstlervereinigung München (N.K.V.M.) war eine expressionistische Künstlergruppe, die in München ihren Sitz hatte."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-18T04:34:59.522Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Neue_K%C3%BCnstlervereinigung_M%C3%BCnchen": 200
+   }
+  }
+ ]
+}
