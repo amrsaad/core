@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T04:42:10.815Z",
+ "at": "2026-12-18T09:35:56.704Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "uenh sync: first upload released (sync now) after 3.1 s",
-    "uenh sync: packed 2 kB to 1 kB in 8 ms",
-    "uenh sync: PUT ok 2 kB in 0.0 s",
-    "uenh app: hidden"
+    "dqtg sync: first upload released (sync now) after 3.2 s",
+    "dqtg sync: packed 2 kB to 1 kB in 11 ms",
+    "dqtg sync: PUT ok 2 kB in 0.0 s",
+    "dqtg app: hidden"
    ],
-   "writeDelayMs": 10030,
+   "writeDelayMs": 10043,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 231,
+   "lastSyncShownMs": 366,
    "syncDisplay": [
     {
-     "at": 231,
+     "at": 366,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "1n9i sync: first upload released (sync now) after 3.1 s",
-    "1n9i sync: packed 2 kB to 1 kB in 16 ms",
-    "1n9i sync: PUT ok 2 kB in 0.0 s",
-    "1n9i app: hidden"
+    "mnu4 sync: first upload released (sync now) after 3.1 s",
+    "mnu4 sync: packed 2 kB to 1 kB in 15 ms",
+    "mnu4 sync: PUT ok 2 kB in 0.0 s",
+    "mnu4 app: hidden"
    ],
-   "writeDelayMs": 10014,
+   "writeDelayMs": 10020,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 81,
+   "lastSyncShownMs": 145,
    "syncDisplay": [
     {
-     "at": 81,
+     "at": 145,
      "t": "Last sync: just now"
     }
    ],
