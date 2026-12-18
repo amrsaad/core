@@ -5,6 +5,7 @@ import { isArabic, type Moment } from '../types';
 import { PhoneLyrics } from './PhoneLyrics';
 import { PhoneVideoCaps } from './PhoneVideoCaps';
 import { cleanText } from '../textfit';
+import { FitMemo, cancelDeferredFit, clearAllFitMemos, deferFit, memoKey, sameBox, sigOf, type Box } from './fitMemo';
 import { coverSmall } from '../coverSmall';
 import { isCoverReady, markCoverReady } from '../coverPreload';
 
@@ -92,7 +93,16 @@ const lineProps = (s: string) => ({ dir: isArabic(s) ? ('rtl' as const) : ('ltr'
  * Der Hook wird nie gekürzt (im Audio und Video nur auf die verfügbaren ganzen Zeilen geklemmt, mit Auslassung, wenn auch die kleinste Stufe nicht passt). Er steht in der größten von drei Stufen (28, 24, 21 px im Audio, 32, 28, 24 px im Video), die in den Platz passt.
  * Platz = Höhe des Blocks minus Chip-Zeile, Abstände und der Mindestplatz darunter (reserve). Passt auch die kleinste nicht, bleibt sie und der Platz darunter schrumpft.
  */
-function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, reserve: number, key: string, fallback = reserve, clamp = false, off = false) {
+/** Runde 91a: Ergebnis der Titelstufe je Moment, Inhalt, Größe und Einstellungen (beim Kartenwechsel nicht neu messen) */
+interface HookFit {
+  step: number;
+  lines: number | null;
+}
+const hookMemo = new FitMemo<HookFit>();
+/** Runde 91a: Größe der Karte, wie der ResizeObserver sie zuletzt gemeldet hat (Vorschau und echte Karte haben dieselbe Fläche) */
+let hookKnown: Box | null = null;
+
+function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, reserve: number, key: string, fallback = reserve, clamp = false, off = false, extra = '', ghost = false) {
   useLayoutEffect(() => {
     const b = box.current;
     const h = hook.current;
@@ -104,7 +114,19 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
       delete h.dataset.step;
       return;
     }
-    const fit = () => {
+    let dead = false;
+    const apply = (r: HookFit) => {
+      h.dataset.step = String(r.step);
+      if (r.lines !== null) {
+        h.style.setProperty('--hook-lines', String(r.lines));
+        h.dataset.clamp = '';
+      } else {
+        h.style.removeProperty('--hook-lines');
+        delete h.dataset.clamp;
+      }
+    };
+    /** die eigentliche Messung (unverändert seit Runde 83): schreibt und liest abwechselnd, darum erzwingt sie Layout */
+    const measure = (): HookFit => {
       h.style.removeProperty('--hook-lines');
       delete h.dataset.clamp;
       const cs = getComputedStyle(b);
@@ -123,27 +145,79 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
       };
       const s = pick(reserve) ?? pick(fallback) ?? 2;
       h.dataset.step = String(s);
+      let lines: number | null = null;
       // Runde 50b (nur Audio): passt auch die kleinste Stufe nicht, werden die Hook-Zeilen geklemmt (Auslassung), damit die Karte ihre Mindesthöhe behält und nie die Leiste berührt
       if (clamp) {
         const room = avail - reserve - gap;
         const lhh = parseFloat(getComputedStyle(h).lineHeight) || 0;
-        if (lhh && h.scrollHeight > room + 0.5) {
-          h.style.setProperty('--hook-lines', String(Math.max(1, Math.floor((room + 0.5) / lhh))));
-          h.dataset.clamp = '';
-        }
+        if (lhh && h.scrollHeight > room + 0.5) lines = Math.max(1, Math.floor((room + 0.5) / lhh));
       }
+      return { step: s, lines };
     };
-    fit();
-    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
+    // Schlüssel: Moment, Text, Größe der Karte, Einstellungen. Die Größe kommt aus dem ResizeObserver (kein clientWidth und clientHeight beim Einrasten, beides erzwingt Layout).
+    let used: Box | null = null;
+    const keyOf = (bx: Box) => memoKey([key, sigOf([h.textContent ?? '']), bx.w, bx.h, reserve, fallback, clamp, extra]);
+    const sizeNow = (): Box => hookKnown ?? { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
+    const fit = (force = false) => {
+      if (dead) return;
+      const bx = sizeNow();
+      used = bx;
+      const hit = force ? undefined : hookMemo.get(keyOf(bx));
+      if (hit) return apply(hit);
+      // Gemessen wird mit der wirklichen Größe (das Layout steht dann ohnehin an), nie unter einer gemerkten, die veraltet sein könnte
+      const real: Box = { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
+      used = real;
+      hookKnown = real;
+      const r = measure();
+      hookMemo.set(keyOf(real), r);
+      apply(r);
+    };
+    // Vorschaukarte: gemessen wird im Leerlauf (oder wenn die Vorschau sichtbar wird), nicht im Layout-Effekt des Kartenwechsels
+    let waiting = false;
+    const run = () => {
+      waiting = false;
+      fit();
+    };
+    if (ghost && !hookMemo.get(keyOf(sizeNow()))) {
+      waiting = true;
+      deferFit(b, run);
+    } else fit();
+    let seen: Box | null = null;
+    const ro =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => {
+            const now: Box = { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
+            hookKnown = now;
+            const first = seen === null;
+            const same = sameBox(seen, now);
+            seen = now;
+            if (waiting) return;
+            // Runde 91a: erster Aufruf nach dem Anhängen mit der Größe, mit der schon gemessen oder aus dem Merker gesetzt wurde: nichts zu tun
+            if (first && sameBox(used, now)) return;
+            if (same && !first) return;
+            fit();
+          });
     ro?.observe(b);
+    const again = () => {
+      hookMemo.clear();
+      fit(true);
+    };
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-    fonts?.addEventListener?.('loadingdone', fit);
+    // Schriften kommen nachgeladen: gemerkte Ergebnisse gelten nicht mehr (Runde 91a: gilt für alle Merker)
+    const refit = () => {
+      clearAllFitMemos();
+      again();
+    };
+    fonts?.addEventListener?.('loadingdone', refit);
     return () => {
+      dead = true;
+      cancelDeferredFit(b);
       ro?.disconnect();
-      fonts?.removeEventListener?.('loadingdone', fit);
+      fonts?.removeEventListener?.('loadingdone', refit);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, reserve, off]);
+  }, [key, reserve, off, extra]);
 }
 
 export interface PhoneInfoHandlers {
@@ -379,7 +453,7 @@ export function PhoneVideo(p: PhoneVideoProps) {
   const box = useRef<HTMLDivElement>(null);
   const hook = useRef<HTMLHeadingElement>(null);
   // Mit Untertiteln keine Größenstufen für den Titel (klein, fest, zwei Zeilen per CSS), ohne wie bisher
-  useHookFit(box, hook, 0, p.m.id, 0, true, p.captionsOn);
+  useHookFit(box, hook, 0, p.m.id, 0, true, p.captionsOn, `${p.notes ? 'n' : ''}${p.rate !== undefined && p.rate !== 1 ? 'r' : ''}${p.onSource ? 's' : ''}`, !!p.ghost);
   return (
     <div className="ph-video" ref={box} data-world={p.m.area} data-testid={T('ph-video')} data-ghost={p.ghost ? '' : undefined} data-notes={p.notes ? '' : undefined} data-caps={p.captionsOn ? '' : undefined} style={{ ['--ad' as string]: AREA_COLOR[p.m.area] }}>
       <div className="pv-meta" data-testid={T('pv-meta')}>
