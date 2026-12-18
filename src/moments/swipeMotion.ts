@@ -15,8 +15,8 @@ export const RUBBER_FACTOR = 0.35;
 /** Fenster, aus dem das Tempo beim Loslassen berechnet wird */
 export const VELOCITY_WINDOW_MS = 80;
 /** Schlussbewegung (Runde 90): Grenzen der Dauer in ms */
-export const GLIDE_MIN_MS = 220;
-export const GLIDE_MAX_MS = 420;
+export const GLIDE_MIN_MS = 160;
+export const GLIDE_MAX_MS = 280;
 /** Reststrecke in px, unter der nichts mehr gefahren wird */
 export const GLIDE_REST_PX = 0.5;
 /** Abstand der Stützpunkte der Animation in ms (Compositor überblendet linear dazwischen) */
@@ -63,14 +63,14 @@ export const GLIDE_FLOOR_MS = 90;
 /**
  * Plan der Schlussbewegung. rest ist die Reststrecke in px, speed das Tempo des Fingers in Richtung Ziel in px/ms (nie negativ).
  * Die Kurve beginnt mit genau dem Tempo des Fingers und endet mit Tempo 0, ohne Überschwingen (siehe glideProgress).
- * Dauer: das 1,5-fache der Zeit, die der Finger bei seinem Tempo bräuchte (dann bremst die Kurve von Anfang an), begrenzt auf 220 bis 420 ms und bei kurzer Reststrecke auf 220 + 0,35 mal Reststrecke.
- * Bei sehr hohem Tempo über kurzer Reststrecke wird sie kürzer als 220 ms (sonst wäre das Starttempo nicht zu halten), nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
+ * Dauer: das 1,2-fache der Zeit, die der Finger bei seinem Tempo bräuchte (dann bremst die Kurve von Anfang an), begrenzt auf 160 bis 280 ms und bei kurzer Reststrecke auf 160 + 0,35 mal Reststrecke (Runde 90b: vorher 220 bis 420 ms, auf dem Gerät zu langsam).
+ * Bei sehr hohem Tempo über kurzer Reststrecke wird sie kürzer als 160 ms (sonst wäre das Starttempo nicht zu halten), nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
  */
 export function glidePlan(rest: number, speed: number, reduced = false): GlidePlan {
   if (reduced || !(rest > GLIDE_REST_PX)) return { duration: 0, k: 0 };
   const v = Math.max(0, speed);
   const hi = Math.min(GLIDE_MAX_MS, GLIDE_MIN_MS + 0.35 * rest);
-  let dur = Math.min(hi, Math.max(GLIDE_MIN_MS, (1.5 * rest) / Math.max(v, 0.05)));
+  let dur = Math.min(hi, Math.max(GLIDE_MIN_MS, (1.2 * rest) / Math.max(v, 0.05)));
   let k = (v * dur) / rest;
   if (k > 3) {
     dur = Math.max(GLIDE_FLOOR_MS, (3 * rest) / v);

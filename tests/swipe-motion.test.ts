@@ -82,18 +82,18 @@ describe('Runde 89: Tempo aus den letzten 80 ms', () => {
 
 describe('Runde 90: Schlussbewegung mit dem Tempo des Fingers', () => {
   it('Grenzen', () => {
-    expect(GLIDE_MIN_MS).toBe(220);
-    expect(GLIDE_MAX_MS).toBe(420);
+    expect(GLIDE_MIN_MS).toBe(160);
+    expect(GLIDE_MAX_MS).toBe(280);
     expect(GLIDE_FLOOR_MS).toBe(90);
     expect(GLIDE_SAFETY_MS).toBe(250);
   });
-  it('Dauer aus Reststrecke und Tempo, 220 bis 420 ms bei normalem Tempo', () => {
+  it('Dauer aus Reststrecke und Tempo, 160 bis 280 ms bei normalem Tempo', () => {
     for (const [rest, speed] of [[380, 1.38], [700, 1.9], [600, 0.5], [300, 0.1], [500, 2.5], [700, 0]] as const) {
       const d = glidePlan(rest, speed).duration;
       expect(d).toBeGreaterThanOrEqual(GLIDE_MIN_MS);
       expect(d).toBeLessThanOrEqual(GLIDE_MAX_MS);
     }
-    // schneller Finger über kurzer Reststrecke: kürzer als 220, nie unter 90
+    // schneller Finger über kurzer Reststrecke: kürzer als 160, nie unter 90
     const fast = glidePlan(40, 3);
     expect(fast.duration).toBeLessThan(GLIDE_MIN_MS);
     expect(fast.duration).toBeGreaterThanOrEqual(GLIDE_FLOOR_MS);
@@ -111,7 +111,7 @@ describe('Runde 90: Schlussbewegung mit dem Tempo des Fingers', () => {
       const at = (ms: number) => rest * glideProgress(ms / plan.duration, plan.k);
       const v17 = (at(17) - at(0)) / 17;
       expect(v17 / speed).toBeGreaterThan(0.8);
-      expect(v17 / speed).toBeLessThan(1.25);
+      expect(v17 / speed).toBeLessThan(1.4); // Runde 90b: kürzere Dauer, bei langsamem Finger über langer Strecke zieht die Kurve früher an
     }
   });
   it('kein Überschwingen: monoton gegen das Ziel, nie über das Ziel hinaus, Endtempo 0, letzter Punkt genau im Ziel', () => {

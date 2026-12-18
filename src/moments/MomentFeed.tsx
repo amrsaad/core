@@ -3228,8 +3228,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   // Geschwindigkeitsübernahme. Am Anfang und Ende des Feeds Gummiband. Animiert wird nur transform. Player-Arbeit (goTo: laden, cue, Vorladen)
   // läuft erst, wenn die Feder zur Ruhe kam, nie währenddessen.
   // Runde 89 (nur Handy-Ansicht im Hochformat): kein Tempo-Federn mehr. Die Karte folgt dem Finger 1:1 (Gummiband 0,35), beim Loslassen entscheiden 22 Prozent Strecke oder 0,45 px/ms
-  // (Tempo aus den letzten 80 ms), die Schlussbewegung ist eine CSS-transition nur auf transform (180 bis 320 ms, cubic-bezier(0.22, 0.9, 0.24, 1)). Die Vorschau der Nachbarkarte (.ph-ghost)
-  // liegt in .vui, bewegt sich mit der Ebene und ändert nichts je Bild (keine Deckkraft, kein Versatz). goTo läuft erst nach transitionend (oder nach 400 ms Sicherheits-Timeout).
+  // (Tempo aus den letzten 80 ms), die Schlussbewegung ist eine CSS-transition nur auf transform (seit Runde 90 per element.animate, Dauer aus glidePlan: 160 bis 280 ms). Die Vorschau der Nachbarkarte (.ph-ghost)
+  // liegt in .vui, bewegt sich mit der Ebene und ändert nichts je Bild (keine Deckkraft, kein Versatz). goTo läuft erst nach transitionend (oder nach Dauer plus GLIDE_SAFETY_MS).
   const paint = (y: number) => {
     mot.current.y = y;
     const t = y || moving() ? `translate3d(0, ${y}px, 0)` : '';
@@ -4703,7 +4703,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     col.getAnimations().forEach((a) => a.cancel());
     col.animate(
       reduced ? [{ opacity: CARD_FADE }, { opacity: 1 }] : [{ opacity: CARD_FADE, transform: `translate3d(0, ${incomingShift(0, dir)}px, 0)` }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
-      { duration: reduced ? 150 : 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      { duration: reduced ? 150 : 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queue.current[idx]?.id, form, ph, desk, forYou, !!recall]);
