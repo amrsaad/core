@@ -188,6 +188,8 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
         ? null
         : new ResizeObserver(() => {
             const now: Box = { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
+            // Runde 91a: verdeckte Fläche (Settings offen, Größe 0): nichts merken und nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
+            if (now.w === 0 || now.h === 0) return;
             hookKnown = now;
             const first = seen === null;
             const same = sameBox(seen, now);
