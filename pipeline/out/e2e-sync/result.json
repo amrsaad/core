@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T15:45:31.809Z",
+ "at": "2026-12-18T21:54:35.228Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "e2nj sync: first upload released (sync now) after 3.1 s",
-    "e2nj sync: packed 2 kB to 1 kB in 8 ms",
-    "e2nj sync: PUT ok 2 kB in 0.0 s",
-    "e2nj app: hidden"
+    "s0db sync: first upload released (sync now) after 3.2 s",
+    "s0db sync: packed 2 kB to 1 kB in 13 ms",
+    "s0db sync: PUT ok 2 kB in 0.0 s",
+    "s0db app: hidden"
    ],
-   "writeDelayMs": 10030,
+   "writeDelayMs": 10043,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 246,
+   "lastSyncShownMs": 388,
    "syncDisplay": [
     {
-     "at": 246,
+     "at": 388,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "zopp sync: first upload released (sync now) after 3.1 s",
-    "zopp sync: packed 2 kB to 1 kB in 15 ms",
-    "zopp sync: PUT ok 2 kB in 0.0 s",
-    "zopp app: hidden"
+    "u13n sync: first upload released (sync now) after 3.1 s",
+    "u13n sync: packed 2 kB to 1 kB in 15 ms",
+    "u13n sync: PUT ok 2 kB in 0.0 s",
+    "u13n app: hidden"
    ],
-   "writeDelayMs": 10016,
+   "writeDelayMs": 10026,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 92,
+   "lastSyncShownMs": 118,
    "syncDisplay": [
     {
-     "at": 92,
+     "at": 118,
      "t": "Last sync: just now"
     }
    ],
