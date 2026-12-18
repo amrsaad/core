@@ -1,8 +1,8 @@
 {
  "date": "2026-12-18",
  "seed": false,
- "candidates": 18,
- "accepted": 18,
+ "candidates": 30,
+ "accepted": 30,
  "rejectedCount": 0,
  "passRate": 1,
  "selected": 16,
@@ -11,9 +11,25 @@
   "body": 0,
   "beat": 2
  },
- "total": 4228,
+ "total": 4244,
  "rejected": [],
  "skippedByBuilder": [
+  {
+   "id": "arxiv:2612.29342",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.29329",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.29327",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "arxiv:2612.29323",
+   "reason": "Titel zu lang für Headline"
+  },
   {
    "id": "pmid:43050598",
    "reason": "Titel zu lang für Headline"
