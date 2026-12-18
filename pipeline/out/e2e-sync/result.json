@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T09:35:56.704Z",
+ "at": "2026-12-18T15:45:31.809Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "dqtg sync: first upload released (sync now) after 3.2 s",
-    "dqtg sync: packed 2 kB to 1 kB in 11 ms",
-    "dqtg sync: PUT ok 2 kB in 0.0 s",
-    "dqtg app: hidden"
+    "e2nj sync: first upload released (sync now) after 3.1 s",
+    "e2nj sync: packed 2 kB to 1 kB in 8 ms",
+    "e2nj sync: PUT ok 2 kB in 0.0 s",
+    "e2nj app: hidden"
    ],
-   "writeDelayMs": 10043,
+   "writeDelayMs": 10030,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 366,
+   "lastSyncShownMs": 246,
    "syncDisplay": [
     {
-     "at": 366,
+     "at": 246,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "mnu4 sync: first upload released (sync now) after 3.1 s",
-    "mnu4 sync: packed 2 kB to 1 kB in 15 ms",
-    "mnu4 sync: PUT ok 2 kB in 0.0 s",
-    "mnu4 app: hidden"
+    "zopp sync: first upload released (sync now) after 3.1 s",
+    "zopp sync: packed 2 kB to 1 kB in 15 ms",
+    "zopp sync: PUT ok 2 kB in 0.0 s",
+    "zopp app: hidden"
    ],
-   "writeDelayMs": 10020,
+   "writeDelayMs": 10016,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 145,
+   "lastSyncShownMs": 92,
    "syncDisplay": [
     {
-     "at": 145,
+     "at": 92,
      "t": "Last sync: just now"
     }
    ],
