@@ -42,6 +42,8 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
   const want = useRef(0);
   const jump = useRef<{ out?: Animation; inn?: Animation; tok: number }>({ tok: 0 });
   const seenCues = useRef<unknown>(null);
+  /** Runde 91a: verdeckt gemessen oder gesetzt, die Rückkehr holt es nach */
+  const dirty = useRef(false);
 
   const cueSig = useRef<{ cues: unknown; sig: string }>({ cues: null, sig: '' });
   const sigNow = () => {
@@ -62,6 +64,11 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
     const hit = force ? undefined : clampMemo.get(clampKey(sizeNow()));
     if (hit !== undefined) {
       c.style.setProperty('--clamp', String(hit));
+      return;
+    }
+    // Runde 91a (Auflage des Prüfers): verdeckt (Höhe 0) wird nicht gemessen und nichts gemerkt, die Rückkehr misst einmal nach
+    if (b.clientHeight === 0) {
+      dirty.current = true;
       return;
     }
     const lh = (e: Element | null) => (e ? parseFloat(getComputedStyle(e).lineHeight) || 0 : 0);
@@ -88,7 +95,9 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
     if (hitY !== undefined) y = hitY;
     else {
       y = -Math.round(cur.offsetTop * 100) / 100;
-      shiftMemo.set(shiftKey({ w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) }), y);
+      // Runde 91a (Auflage des Prüfers): verdeckt ist die Lage 0 und gilt nicht, nichts merken, die Rückkehr setzt neu
+      if (b.clientHeight === 0) dirty.current = true;
+      else shiftMemo.set(shiftKey({ w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) }), y);
     }
     const reduced = reducedNow;
     const j = jump.current;
@@ -152,8 +161,10 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
           const nh = Math.round(b.clientHeight);
           // Runde 91a: verdeckte Fläche (Settings offen, Größe 0): nichts merken und nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
           if (nw === 0 || nh === 0) return;
+          const redo = dirty.current;
+          dirty.current = false;
           lyrKnown = { w: nw, h: nh };
-          if (nw === w && nh === h) return;
+          if (nw === w && nh === h && !redo) return;
           w = nw;
           h = nh;
           // die ausstehende Messung der Vorschau nimmt die neue Größe selbst

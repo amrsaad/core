@@ -156,6 +156,7 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
     };
     // Schlüssel: Moment, Text, Größe der Karte, Einstellungen. Die Größe kommt aus dem ResizeObserver (kein clientWidth und clientHeight beim Einrasten, beides erzwingt Layout).
     let used: Box | null = null;
+    let dirty = false;
     const keyOf = (bx: Box) => memoKey([key, sigOf([h.textContent ?? '']), bx.w, bx.h, reserve, fallback, clamp, extra]);
     const sizeNow = (): Box => hookKnown ?? { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
     const fit = (force = false) => {
@@ -166,6 +167,11 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
       if (hit) return apply(hit);
       // Gemessen wird mit der wirklichen Größe (das Layout steht dann ohnehin an), nie unter einer gemerkten, die veraltet sein könnte
       const real: Box = { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
+      // Runde 91a (Auflage des Prüfers): verdeckt (Höhe 0) wird nicht gemessen und nichts gemerkt, die Rückkehr misst einmal nach
+      if (real.w === 0 || real.h === 0) {
+        dirty = true;
+        return;
+      }
       used = real;
       hookKnown = real;
       const r = measure();
@@ -190,14 +196,16 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
             const now: Box = { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
             // Runde 91a: verdeckte Fläche (Settings offen, Größe 0): nichts merken und nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
             if (now.w === 0 || now.h === 0) return;
+            const redo = dirty;
+            dirty = false;
             hookKnown = now;
             const first = seen === null;
             const same = sameBox(seen, now);
             seen = now;
             if (waiting) return;
             // Runde 91a: erster Aufruf nach dem Anhängen mit der Größe, mit der schon gemessen oder aus dem Merker gesetzt wurde: nichts zu tun
-            if (first && sameBox(used, now)) return;
-            if (same && !first) return;
+            if (first && sameBox(used, now) && !redo) return;
+            if (same && !first && !redo) return;
             fit();
           });
     ro?.observe(b);

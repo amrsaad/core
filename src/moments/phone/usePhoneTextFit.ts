@@ -48,6 +48,11 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
       const key = `${id}|${known ? known.w : Math.round(el.clientWidth)}|${known ? known.h : Math.round(el.clientHeight)}`;
       const hit = force ? undefined : memo.get(key);
       if (hit) return apply(hit);
+      // Runde 91a (Auflage des Prüfers): verdeckt (Höhe 0) wird nicht gemessen und nichts gemerkt, die Rückkehr misst einmal nach
+      if (el.clientHeight === 0) {
+        dirty = true;
+        return;
+      }
       const fits: boolean[] = [];
       // Beim Messen scrollt der Bereich nie von selbst: die Höhe des Inhalts ist scrollHeight
       el.dataset.tscroll = 'no';
@@ -66,6 +71,7 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
     // Runde 90b: solange das verschobene Messen einer Nachbarkarte noch aussteht, misst der ResizeObserver nicht selbst (sein erster Aufruf kommt gleich nach dem Anhängen,
     // das Messen darin änderte die Größe schon beobachteter Flächen und WebKit meldete eine ResizeObserver-Schleife als Seitenfehler)
     let pending = false;
+    let dirty = false;
     const fitDeferred = () => {
       pending = false;
       fit();
@@ -88,6 +94,8 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
             const h = Math.round(el.clientHeight);
             // Runde 91a: verdeckte Fläche (Settings offen, Größe 0): nichts merken und nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
             if (w === 0 || h === 0) return;
+            const redo = dirty;
+            dirty = false;
             const changed = !known || known.w !== w || known.h !== h;
             if (changed) known = { w, h };
             const first = seen === null;
@@ -96,7 +104,7 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
             // Nachbarkarte, Messen steht noch aus: der Leerlauf (oder der aufsetzende Finger) misst
             if (pending) return;
             // Gleiche Größe wie beim letzten Aufruf: nichts zu tun (verhindert, dass das Messen sich über die eigene Fläche selbst wieder auslöst)
-            if (same && !first) return;
+            if (same && !first && !redo) return;
             // Die Größe ändert sich nur bei Drehen oder Fenstergröße: dann gelten alle gemerkten Ergebnisse nicht mehr (Schlüssel enthält die Größe, ohnehin getrennt)
             fit();
           });
