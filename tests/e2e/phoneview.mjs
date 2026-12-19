@@ -3554,6 +3554,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         if (form === 'audio') {
           // Feld: vorige Zeile gedämpft, aktuelle groß, nächste gedämpft, feste Position der aktuellen Zeile
           await waitFor(pg, () => !!document.querySelector('[data-testid=ph-lyric-next]'), undefined, 6000);
+          // Runde 93: die nächste Zeile erscheint genau bei einem Zeilenwechsel, da läuft der Farbübergang der aktuellen Zeile gerade erst an (im ersten Bild sind beide Farben noch gleich, in WebKit einmal rot). Erst lesen, wenn die Farben auseinander sind, höchstens 2 s. Bleiben sie gleich, ist die Prüfung weiter rot
+          await waitFor(pg, () => { const a = document.querySelector('[data-testid=caption]'); const n = document.querySelector('[data-testid=ph-lyric-next]'); return !!a && !!n && getComputedStyle(a).color !== getComputedStyle(n).color; }, undefined, 2000);
           const L = await pg.evaluate(() => { const f = (s) => document.querySelector(`[data-testid=${s}]`); const fs = (e) => (e ? parseFloat(getComputedStyle(e).fontSize) : 0); const cur = f('caption'); return { cur: cur?.textContent ?? '', curTop: cur ? cur.getBoundingClientRect().top : null, curFont: fs(cur), prevFont: fs(f('ph-lyric-next')), nextFont: fs(f('ph-lyric-next')), curColor: cur ? getComputedStyle(cur).color : '', prevColor: f('ph-lyric-next') ? getComputedStyle(f('ph-lyric-next')).color : '' }; });
           r.notes.lyric = L;
           // Runde 50: eine Schrift für alle Zeilen (der Umbruch ändert sich nie), die Rolle zeigt nur Farbe und Deckkraft
