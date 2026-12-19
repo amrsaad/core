@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T22:09:19.653Z",
+ "at": "2026-12-19T04:35:55.984Z",
  "checks": {
   "A Vorbedingung: B ist der nächste Moment": true,
   "A Wisch: B ist aktuell": true,
@@ -38,15 +38,15 @@
  },
  "notes": {
   "A": {
-   "ms": 10300,
+   "ms": 10301,
    "lines": [
-    "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 0 ms",
+    "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 1 ms",
     "video: no skip while loading vd000000002:100 via=swipe waited=3111"
    ]
   },
   "B": {
    "ms": 3311,
-   "waitedLocal": 3311,
+   "waitedLocal": 3312,
    "lines": [
     "video: switch vd000000002:100 -> hv-1:100 after 3311 ms without first frame (youtube, next+1 ready, net 4g)",
     "skipped (not seen) vd000000002:100",
@@ -55,7 +55,7 @@
    ]
   },
   "D": {
-   "tapAtMs": 6298,
+   "tapAtMs": 6301,
    "lines": [
     "video: unlock 2 elements ok=2 rejected=0 timeout=0 skipped=0 after 1 ms",
     "video: no skip while loading vd000000002:100 via=swipe waited=3111",
