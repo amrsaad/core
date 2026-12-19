@@ -47,7 +47,7 @@ describe('Runde 83 Teil A: Kartenwechsel', () => {
     const fn = feed.slice(feed.indexOf('const textSeen83'), feed.indexOf('// Neuer Index: die Seiten bekommen neue Versätze'));
     expect(fn).toContain('opacity: CARD_FADE');
     expect(fn).toContain("transform: `translate3d(0, ${incomingShift(0, dir)}px, 0)`");
-    expect(fn).toContain('reduced ? 150 : 200');
+    expect(fn).toContain('reduced ? 100 : 120');
     expect(fn).not.toMatch(/scale|rotate/);
   });
   it('Vorschau trägt keine data-testid (die echte Karte ist die einzige mit Kennung)', () => {
