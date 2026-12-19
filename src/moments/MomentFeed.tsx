@@ -54,7 +54,6 @@ import { preloadCover } from './coverPreload';
 import { coverAheadPlan } from './coverAhead';
 import { PhoneTextFoot, PhoneTextHead, PhoneTextProgress } from './phone/PhoneText';
 import { fitPhoneTextNow, usePhoneTextFit } from './phone/usePhoneTextFit';
-import { flushDeferredFits } from './phone/fitMemo';
 import { usePhoneViewport } from './phone/usePhoneViewport';
 import { isTakeaway, takeawayParts } from './phone/takeaway';
 import { DeskSide } from './desk/DeskSide';
@@ -3240,8 +3239,6 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   };
   /** Ebenen nur bewegen, solange gewischt wird (will-change per Attribut, siehe index.css) */
   const setMoving = (on: boolean) => {
-    // Runde 91a: eine Vorschaukarte, deren Messung im Leerlauf noch aussteht, wird jetzt gemessen (sie wird gleich sichtbar)
-    if (on) flushDeferredFits();
     if (on) dragEl.current?.setAttribute('data-moving', '');
     else dragEl.current?.removeAttribute('data-moving');
   };
@@ -4693,8 +4690,6 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   // Deckkraft 0,6 auf 1 und höchstens 12 px Versatz auf 0 (Wisch nach oben: von unten), 300 ms, nur opacity und transform. Reduzierte Bewegung: nur Überblenden (150 ms).
   // Erster Aufbau, Reiterwechsel und Sprünge über mehr als einen Moment bleiben ohne Bewegung.
   const textSeen83 = useRef<{ id: string; idx: number } | null>(null);
-  // Runde 91a: die eigene Einblendung wird gemerkt statt mit getAnimations zu suchen (getAnimations erzwang Style-Berechnung mitten im Kartenwechsel)
-  const textFade83 = useRef<Animation | null>(null);
   useLayoutEffect(() => {
     const mm = queue.current[idx];
     const cur = ph && !desk && form === 'text' && !forYou && !recall && mm ? { id: mm.id, idx } : null;
@@ -4705,8 +4700,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     if (!col || typeof col.animate !== 'function') return;
     const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const dir = cur.idx > last.idx ? 1 : -1;
-    textFade83.current?.cancel();
-    textFade83.current = col.animate(
+    col.getAnimations().forEach((a) => a.cancel());
+    col.animate(
       reduced ? [{ opacity: CARD_FADE }, { opacity: 1 }] : [{ opacity: CARD_FADE, transform: `translate3d(0, ${incomingShift(0, dir)}px, 0)` }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
       { duration: reduced ? 100 : 120, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     );

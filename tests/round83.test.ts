@@ -101,8 +101,7 @@ describe('Runde 83 Teil B: Untertitelfeld im Video-Reiter', () => {
     const v = content.slice(content.indexOf('export function PhoneVideo'));
     expect(v.indexOf('pv-meta')).toBeLessThan(v.indexOf('pv-hook'));
     expect(v.indexOf('pv-hook')).toBeLessThan(v.indexOf('<PhoneVideoCaps'));
-    // Runde 91a: zwei weitere Argumente (Einstellungen für den Merker, Vorschau), die ersten sieben unverändert
-    expect(v).toContain('useHookFit(box, hook, 0, p.m.id, 0, true, p.captionsOn, ');
+    expect(v).toContain('useHookFit(box, hook, 0, p.m.id, 0, true, p.captionsOn)');
     expect(css).toMatch(/\.ph-video \.pv-hook \{[^}]*font-size: 32px; line-height: 36px/);
   });
   it('Wiedergabe, Vorladen und Videofläche unberührt: kein Eingriff in die Startlogik', () => {

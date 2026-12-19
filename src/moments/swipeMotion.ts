@@ -17,8 +17,6 @@ export const VELOCITY_WINDOW_MS = 80;
 /** Schlussbewegung (Runde 90): Grenzen der Dauer in ms */
 export const GLIDE_MIN_MS = 110;
 export const GLIDE_MAX_MS = 180;
-/** Runde 92: kleinste Anfangssteigung der Kurve. 3 heißt: mindestens so zügig wie 1 - (1 - tau)^3, nach 40 Prozent der Dauer sind 78 Prozent der Strecke gefahren */
-export const GLIDE_K_MIN = 3;
 /** Reststrecke in px, unter der nichts mehr gefahren wird */
 export const GLIDE_REST_PX = 0.5;
 /** Abstand der Stützpunkte der Animation in ms (Compositor überblendet linear dazwischen) */
@@ -64,10 +62,9 @@ export const GLIDE_FLOOR_MS = 90;
 
 /**
  * Plan der Schlussbewegung. rest ist die Reststrecke in px, speed das Tempo des Fingers in Richtung Ziel in px/ms (nie negativ).
- * Die Kurve endet mit Tempo 0, ohne Überschwingen (siehe glideProgress).
- * Dauer: das 1,2-fache der Zeit, die der Finger bei seinem Tempo bräuchte, begrenzt auf 110 bis 180 ms und bei kurzer Reststrecke auf 110 + 0,35 mal Reststrecke.
- * Runde 92 (auf dem Gerät zweimal als zu langsam gemeldet, vorher 160 bis 280 ms mit weichem Anlauf): die Kurve startet nie langsamer als GLIDE_K_MIN, die Karte springt beim Loslassen sofort los und bremst ins Ziel. Das Starttempo liegt damit beim Fingertempo oder darüber.
- * Bei sehr hohem Tempo über kurzer Reststrecke wird sie kürzer als 110 ms, nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
+ * Die Kurve beginnt mit genau dem Tempo des Fingers und endet mit Tempo 0, ohne Überschwingen (siehe glideProgress).
+ * Dauer: das 1,2-fache der Zeit, die der Finger bei seinem Tempo bräuchte (dann bremst die Kurve von Anfang an), begrenzt auf 110 bis 180 ms und bei kurzer Reststrecke auf 110 + 0,35 mal Reststrecke (Runde 93: vorher 160 bis 280 ms, auf dem Gerät zu langsam. Der feste schnelle Anlauf aus Runde 92 ist wieder draußen).
+ * Bei sehr hohem Tempo über kurzer Reststrecke wird sie kürzer als 110 ms (sonst wäre das Starttempo nicht zu halten), nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
  */
 export function glidePlan(rest: number, speed: number, reduced = false): GlidePlan {
   if (reduced || !(rest > GLIDE_REST_PX)) return { duration: 0, k: 0 };
@@ -79,7 +76,6 @@ export function glidePlan(rest: number, speed: number, reduced = false): GlidePl
     dur = Math.max(GLIDE_FLOOR_MS, (3 * rest) / v);
     k = (v * dur) / rest;
   }
-  k = Math.max(GLIDE_K_MIN, k);
   return { duration: Math.round(dur), k };
 }
 

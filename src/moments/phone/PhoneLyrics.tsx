@@ -1,6 +1,5 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { isArabic } from '../types';
-import { FitMemo, cancelDeferredFit, clearAllFitMemos, deferFit, memoKey, sigOf, type Box } from './fitMemo';
 
 /**
  * Runde 51e: mitlaufender Text der iPhone-Ansicht als starre Spalte (wie bei Songtexten).
@@ -17,14 +16,6 @@ const NEAR_PX = 120;
 const MASK_PX = 28;
 const DUR_MIN = 250;
 const DUR_MAX = 420;
-/**
- * Runde 91a: Klemmung K und Zeilenlage (Versatz y) werden je Moment, Zeilen, Größe der Fläche (und Nummer der Zeile) gemerkt. Die Vorschaukarte misst im Leerlauf,
- * die echte Karte setzt beim Einrasten beide Werte aus dem Merker, ohne getComputedStyle, clientHeight und offsetTop (jedes erzwang Layout im Kartenwechsel).
- * Die Größe kommt aus dem ResizeObserver (Vorschau und echte Karte haben dieselbe Fläche), die erste Meldung der neuen Karte prüft sie gegen die angenommene.
- */
-const clampMemo = new FitMemo<number>();
-const shiftMemo = new FitMemo<number>();
-let lyrKnown: Box | null = null;
 
 export interface PhoneLyricsProps {
   /** Moment-ID (neuer Moment: neuer Aufbau, die Ansicht wird je Moment neu eingehängt) */
@@ -42,64 +33,24 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
   const want = useRef(0);
   const jump = useRef<{ out?: Animation; inn?: Animation; tok: number }>({ tok: 0 });
   const seenCues = useRef<unknown>(null);
-  /** Runde 91a: verdeckt gemessen oder gesetzt, die Rückkehr holt es nach */
-  const dirty = useRef(false);
 
-  const cueSig = useRef<{ cues: unknown; sig: string }>({ cues: null, sig: '' });
-  const sigNow = () => {
-    if (cueSig.current.cues !== cues) cueSig.current = { cues, sig: sigOf(cues.map((q) => q[1])) };
-    return cueSig.current.sig;
-  };
-  const sizeNow = (): Box => {
-    const b = body.current;
-    return lyrKnown ?? { w: Math.round(b?.clientWidth ?? 0), h: Math.round(b?.clientHeight ?? 0) };
-  };
-  const clampKey = (bx: Box) => memoKey([id, sigNow(), bx.w, bx.h]);
-
-  /** Klemmung K: größte Zeilenzahl, die in die Fläche passt (mindestens 2), mit der größten Zeilenhöhe der Zeilen (arabisch höher). Aus dem Merker, wenn schon gemessen. */
-  const fit = (force = false) => {
+  /** Klemmung K: größte Zeilenzahl, die in die Fläche passt (mindestens 2), mit der größten Zeilenhöhe der Zeilen (arabisch höher) */
+  const fit = () => {
     const b = body.current;
     const c = col.current;
     if (!b || !c) return;
-    const hit = force ? undefined : clampMemo.get(clampKey(sizeNow()));
-    if (hit !== undefined) {
-      c.style.setProperty('--clamp', String(hit));
-      return;
-    }
-    // Runde 91a (Auflage des Prüfers): verdeckt (Höhe 0) wird nicht gemessen und nichts gemerkt, die Rückkehr misst einmal nach
-    if (b.clientHeight === 0) {
-      dirty.current = true;
-      return;
-    }
     const lh = (e: Element | null) => (e ? parseFloat(getComputedStyle(e).lineHeight) || 0 : 0);
     const l = Math.max(lh(c.firstElementChild), lh(c.querySelector('[lang=ar]'))) || 30;
-    const k = Math.max(2, Math.floor((b.clientHeight - MASK_PX) / l));
-    c.style.setProperty('--clamp', String(k));
-    // gemerkt wird unter der wirklichen Größe (clientHeight wurde eben gelesen, das Layout steht)
-    const real: Box = { w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) };
-    lyrKnown = real;
-    clampMemo.set(clampKey(real), k);
+    c.style.setProperty('--clamp', String(Math.max(2, Math.floor((b.clientHeight - MASK_PX) / l))));
   };
 
-  const place = (instant: boolean, force = false) => {
+  const place = (instant: boolean) => {
     const b = body.current;
     const c = col.current;
     const cur = c?.children[idx] as HTMLElement | undefined;
     if (!b || !c || !cur) return;
-    const reducedNow = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    // Runde 91a: Lage aus dem Merker, wenn sofort gesetzt wird (erster Aufbau, Größenänderung, reduzierte Bewegung) und diese Zeile bei dieser Klemmung und Größe schon gemessen ist
-    const kNow = c.style.getPropertyValue('--clamp');
-    const shiftKey = (bx: Box) => memoKey([id, sigNow(), bx.w, bx.h, idx, kNow]);
-    const hitY = (instant || reducedNow) && !force ? shiftMemo.get(shiftKey(sizeNow())) : undefined;
-    let y: number;
-    if (hitY !== undefined) y = hitY;
-    else {
-      y = -Math.round(cur.offsetTop * 100) / 100;
-      // Runde 91a (Auflage des Prüfers): verdeckt ist die Lage 0 und gilt nicht, nichts merken, die Rückkehr setzt neu
-      if (b.clientHeight === 0) dirty.current = true;
-      else shiftMemo.set(shiftKey({ w: Math.round(b.clientWidth), h: Math.round(b.clientHeight) }), y);
-    }
-    const reduced = reducedNow;
+    const y = -Math.round(cur.offsetTop * 100) / 100;
+    const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const j = jump.current;
     j.tok++;
     j.out?.cancel();
@@ -139,17 +90,12 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
-  // Runde 91a: Vorschaukarte, deren Messung im Leerlauf aussteht (der ResizeObserver misst dann nicht selbst)
-  const waiting = useRef(false);
-  const dead = useRef(false);
   // Fläche: K neu und sofort setzen, nur bei echter Größenänderung oder wenn Schriften nachgeladen sind (ein ResizeObserver je Moment)
   useLayoutEffect(() => {
     const b = body.current;
     if (!b) return;
-    // Runde 91a: Größe aus dem Merker des ResizeObservers statt clientWidth und clientHeight (kein Layout beim Einrasten), die erste Meldung der Karte prüft sie
-    const start = sizeNow();
-    let w = start.w;
-    let h = start.h;
+    let w = b.clientWidth;
+    let h = b.clientHeight;
     const again = () => {
       fitRef.current();
       placeRef.current(true);
@@ -157,67 +103,27 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
     const ro = typeof ResizeObserver === 'undefined'
       ? null
       : new ResizeObserver(() => {
-          const nw = Math.round(b.clientWidth);
-          const nh = Math.round(b.clientHeight);
-          // Runde 91a: verdeckte Fläche (Settings offen, Größe 0): nichts merken und nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
-          if (nw === 0 || nh === 0) return;
-          const redo = dirty.current;
-          dirty.current = false;
-          lyrKnown = { w: nw, h: nh };
-          if (nw === w && nh === h && !redo) return;
-          w = nw;
-          h = nh;
-          // die ausstehende Messung der Vorschau nimmt die neue Größe selbst
-          if (waiting.current) return;
+          if (b.clientWidth === w && b.clientHeight === h) return;
+          w = b.clientWidth;
+          h = b.clientHeight;
           again();
         });
     ro?.observe(b);
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-    // Schriften nachgeladen: alle gemerkten Ergebnisse verfallen, dann neu messen
-    const refit = () => {
-      clearAllFitMemos();
-      fitRef.current(true);
-      placeRef.current(true, true);
-    };
-    fonts?.addEventListener?.('loadingdone', refit);
+    fonts?.addEventListener?.('loadingdone', again);
     return () => {
       ro?.disconnect();
-      fonts?.removeEventListener?.('loadingdone', refit);
+      fonts?.removeEventListener?.('loadingdone', again);
     };
   }, [id]);
-
-  useLayoutEffect(() => {
-    dead.current = false;
-    const b = body.current;
-    return () => {
-      dead.current = true;
-      if (b) cancelDeferredFit(b);
-    };
-  }, []);
 
   const had = useRef(false);
   useLayoutEffect(() => {
     // Spalte neu im DOM (erste Zeile, erster Aufbau): sofort setzen. K nur neu, wenn die Zeilen andere sind (nie bei einem Zeilenwechsel).
     const now = !!col.current;
-    const first = !had.current;
-    const build = () => {
-      waiting.current = false;
-      if (dead.current) return;
-      if (col.current && (first || seenCues.current !== cues)) fit();
-      seenCues.current = cues;
-      place(first);
-      had.current = !!col.current;
-    };
-    // Runde 91a: Vorschaukarte ohne gemerktes Ergebnis misst im Leerlauf (oder wenn die Vorschau sichtbar wird), nicht beim Kartenwechsel
-    const b = body.current;
-    if (ghost && now && first && b && (clampMemo.get(clampKey(sizeNow())) === undefined)) {
-      waiting.current = true;
-      deferFit(b, build);
-      return;
-    }
-    if (now && (first || seenCues.current !== cues)) fit();
+    if (now && (!had.current || seenCues.current !== cues)) fit();
     seenCues.current = cues;
-    place(first);
+    place(!had.current);
     had.current = now;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, idx, cues]);

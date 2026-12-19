@@ -52,12 +52,7 @@ export function PhoneTextProgress({ box, id }: { box: RefObject<HTMLElement>; id
       f.style.transform = `scaleY(${frac.toFixed(4)})`;
       t.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
     };
-    // Runde 91a: beim Anhängen (Kartenwechsel) nicht messen: Stufe und Scroll-Zustand sind noch die des vorigen Textes und usePhoneTextFit setzt sie erst danach.
-    // Ein Messen hier erzwänge Layout und gleich darauf noch einmal (neue Stufe). Der Strich steht zunächst aus, die Messung kommt im nächsten Bild, vor dem Zeichnen.
-    t.dataset.show = 'no';
-    f.style.transform = 'scaleY(0)';
-    t.setAttribute('aria-valuenow', '0');
-    const first = window.requestAnimationFrame(upd);
+    upd();
     el.addEventListener('scroll', upd, { passive: true });
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(upd);
     ro?.observe(el);
@@ -66,7 +61,6 @@ export function PhoneTextProgress({ box, id }: { box: RefObject<HTMLElement>; id
     const mo = typeof MutationObserver === 'undefined' ? null : new MutationObserver(upd);
     mo?.observe(el, { attributes: true, attributeFilter: ['data-tscroll', 'data-tfit'] });
     return () => {
-      window.cancelAnimationFrame(first);
       el.removeEventListener('scroll', upd);
       ro?.disconnect();
       mo?.disconnect();
