@@ -43,8 +43,16 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
         log(line);
       }
     };
+    // Runde 93: bei verdeckter Fläche (Größe 0) wird nicht gemessen und nichts gemerkt. dirty sagt dem Beobachter, dass die Rückkehr einmal messen muss
+    let dirty: false | 'fit' | 'force' = false;
     const fit = (force = false) => {
       if (dead) return;
+      if (el.clientWidth === 0 || el.clientHeight === 0) {
+        dirty = force || dirty === 'force' ? 'force' : 'fit';
+        return;
+      }
+      if (dirty === 'force') force = true;
+      dirty = false;
       const key = `${id}|${known ? known.w : Math.round(el.clientWidth)}|${known ? known.h : Math.round(el.clientHeight)}`;
       const hit = force ? undefined : memo.get(key);
       if (hit) return apply(hit);
@@ -96,7 +104,7 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
             // Nachbarkarte, Messen steht noch aus: der Leerlauf (oder der aufsetzende Finger) misst
             if (pending) return;
             // Gleiche Größe wie beim letzten Aufruf: nichts zu tun (verhindert, dass das Messen sich über die eigene Fläche selbst wieder auslöst)
-            if (same && !first) return;
+            if (same && !first && !dirty) return;
             // Die Größe ändert sich nur bei Drehen oder Fenstergröße: dann gelten alle gemerkten Ergebnisse nicht mehr (Schlüssel enthält die Größe, ohnehin getrennt)
             fit();
           });

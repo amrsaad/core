@@ -96,7 +96,14 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
     if (!b) return;
     let w = b.clientWidth;
     let h = b.clientHeight;
+    // Runde 93: bei verdeckter Fläche (Größe 0) wird nicht gemessen. dirty sagt dem Beobachter, dass die Rückkehr einmal messen muss
+    let dirty = false;
     const again = () => {
+      if (b.clientWidth === 0 || b.clientHeight === 0) {
+        dirty = true;
+        return;
+      }
+      dirty = false;
       fitRef.current();
       placeRef.current(true);
     };
@@ -105,7 +112,7 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
       : new ResizeObserver(() => {
           // Runde 93: verdeckte Fläche (Settings offen, Größe 0) nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
           if (b.clientWidth === 0 || b.clientHeight === 0) return;
-          if (b.clientWidth === w && b.clientHeight === h) return;
+          if (b.clientWidth === w && b.clientHeight === h && !dirty) return;
           w = b.clientWidth;
           h = b.clientHeight;
           again();
