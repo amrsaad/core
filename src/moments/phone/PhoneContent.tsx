@@ -134,7 +134,14 @@ function useHookFit(box: RefObject<HTMLElement>, hook: RefObject<HTMLElement>, r
       }
     };
     fit();
-    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
+    // Runde 93: verdeckte Fläche (Settings offen, Größe 0) nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
+    const ro =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => {
+            if (b.clientWidth === 0 || b.clientHeight === 0) return;
+            fit();
+          });
     ro?.observe(b);
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
     fonts?.addEventListener?.('loadingdone', fit);

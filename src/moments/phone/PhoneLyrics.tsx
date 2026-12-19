@@ -103,6 +103,8 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
     const ro = typeof ResizeObserver === 'undefined'
       ? null
       : new ResizeObserver(() => {
+          // Runde 93: verdeckte Fläche (Settings offen, Größe 0) nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
+          if (b.clientWidth === 0 || b.clientHeight === 0) return;
           if (b.clientWidth === w && b.clientHeight === h) return;
           w = b.clientWidth;
           h = b.clientHeight;

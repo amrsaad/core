@@ -86,6 +86,8 @@ export function usePhoneTextFit(box: RefObject<HTMLElement>, enabled: boolean, i
         : new ResizeObserver(() => {
             const w = Math.round(el.clientWidth);
             const h = Math.round(el.clientHeight);
+            // Runde 93: verdeckte Fläche (Settings offen, Größe 0) nicht messen. Sonst misst die Rückkehr neu und ändert im Beobachter die Größe beobachteter Flächen (ResizeObserver-Schleife, in WebKit ein Seitenfehler)
+            if (w === 0 || h === 0) return;
             const changed = !known || known.w !== w || known.h !== h;
             if (changed) known = { w, h };
             const first = seen === null;
