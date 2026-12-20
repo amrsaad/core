@@ -3230,7 +3230,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   // Geschwindigkeitsübernahme. Am Anfang und Ende des Feeds Gummiband. Animiert wird nur transform. Player-Arbeit (goTo: laden, cue, Vorladen)
   // läuft erst, wenn die Feder zur Ruhe kam, nie währenddessen.
   // Runde 89 (nur Handy-Ansicht im Hochformat): kein Tempo-Federn mehr. Die Karte folgt dem Finger 1:1 (Gummiband 0,35), beim Loslassen entscheiden 22 Prozent Strecke oder 0,45 px/ms
-  // (Tempo aus den letzten 80 ms), die Schlussbewegung ist eine CSS-transition nur auf transform (seit Runde 90 per element.animate, Dauer aus glidePlan: 110 bis 180 ms). Die Vorschau der Nachbarkarte (.ph-ghost)
+  // (Tempo aus den letzten 80 ms), die Schlussbewegung ist eine CSS-transition nur auf transform (seit Runde 90 per element.animate, Dauer aus glidePlan: 90 bis 140 ms, kürzer bei schnellem Finger). Die Vorschau der Nachbarkarte (.ph-ghost)
   // liegt in .vui, bewegt sich mit der Ebene und ändert nichts je Bild (keine Deckkraft, kein Versatz). goTo läuft erst nach transitionend (oder nach Dauer plus GLIDE_SAFETY_MS).
   const paint = (y: number) => {
     mot.current.y = y;

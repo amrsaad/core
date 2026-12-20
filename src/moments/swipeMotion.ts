@@ -15,8 +15,11 @@ export const RUBBER_FACTOR = 0.35;
 /** Fenster, aus dem das Tempo beim Loslassen berechnet wird */
 export const VELOCITY_WINDOW_MS = 80;
 /** Schlussbewegung (Runde 90): Grenzen der Dauer in ms */
-export const GLIDE_MIN_MS = 110;
-export const GLIDE_MAX_MS = 180;
+export const GLIDE_MIN_MS = 90;
+export const GLIDE_MAX_MS = 140;
+/** Runde 94: Dauer bei schnellem Wisch (ab GLIDE_FAST_V px/ms) und dieses Tempo. Dazwischen fällt die Dauer linear von GLIDE_MAX_MS auf GLIDE_FAST_MS. */
+export const GLIDE_FAST_MS = 100;
+export const GLIDE_FAST_V = 1.5;
 /** Reststrecke in px, unter der nichts mehr gefahren wird */
 export const GLIDE_REST_PX = 0.5;
 /** Abstand der Stützpunkte der Animation in ms (Compositor überblendet linear dazwischen) */
@@ -63,20 +66,24 @@ export const GLIDE_FLOOR_MS = 90;
 /**
  * Plan der Schlussbewegung. rest ist die Reststrecke in px, speed das Tempo des Fingers in Richtung Ziel in px/ms (nie negativ).
  * Die Kurve beginnt mit genau dem Tempo des Fingers und endet mit Tempo 0, ohne Überschwingen (siehe glideProgress).
- * Dauer: das 1,2-fache der Zeit, die der Finger bei seinem Tempo bräuchte (dann bremst die Kurve von Anfang an), begrenzt auf 110 bis 180 ms und bei kurzer Reststrecke auf 110 + 0,35 mal Reststrecke (Runde 93: vorher 160 bis 280 ms, auf dem Gerät zu langsam. Der feste schnelle Anlauf aus Runde 92 ist wieder draußen).
- * Bei sehr hohem Tempo über kurzer Reststrecke wird sie kürzer als 110 ms (sonst wäre das Starttempo nicht zu halten), nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
+ * Dauer (Runde 94): fällt mit dem Tempo des Fingers linear von 140 ms (Finger steht) auf 100 ms (ab 1,5 px/ms), begrenzt auf 90 bis 140 ms, bei kurzer Reststrecke auf 90 + 0,35 mal Reststrecke und nie über dem 1,2-fachen der Zeit, die der Finger für die Strecke bräuchte (Dauer ganzzahlig, damit das Starttempo genau stimmt).
+ * Beispiele: Tempo 0,3 px/ms gibt 132 ms, 1,0 gibt 113 ms, 2,5 gibt 100 ms (vorher 110 bis 180 ms, nur von der Reststrecke abhängig, auf dem Gerät noch zu langsam).
+ * Bei sehr hohem Tempo über kurzer Reststrecke wird sie bis auf 90 ms kürzer (sonst wäre das Starttempo nicht zu halten), nie unter 90 ms. Reduzierte Bewegung oder nichts zu fahren: Dauer 0.
+ * Starttempo bleibt das Fingertempo. Ist der Finger langsamer als die Strecke in dieser Dauer verlangt, beschleunigt die Kurve sanft und bremst dann bis 0 (Spitze höchstens das 1,5-fache von Reststrecke durch Dauer, nie über das Ziel hinaus).
  */
 export function glidePlan(rest: number, speed: number, reduced = false): GlidePlan {
   if (reduced || !(rest > GLIDE_REST_PX)) return { duration: 0, k: 0 };
   const v = Math.max(0, speed);
   const hi = Math.min(GLIDE_MAX_MS, GLIDE_MIN_MS + 0.35 * rest);
-  let dur = Math.min(hi, Math.max(GLIDE_MIN_MS, (1.2 * rest) / Math.max(v, 0.05)));
+  const want = GLIDE_MAX_MS - (GLIDE_MAX_MS - GLIDE_FAST_MS) * Math.min(1, v / GLIDE_FAST_V);
+  // nie langsamer als das 1,2-fache der Zeit, die der Finger bei seinem Tempo bräuchte (dann bremst die Kurve von Anfang an, wie vor Runde 94)
+  let dur = Math.round(Math.min(hi, want, Math.max(GLIDE_MIN_MS, (1.2 * rest) / Math.max(v, 0.05))));
   let k = (v * dur) / rest;
   if (k > 3) {
-    dur = Math.max(GLIDE_FLOOR_MS, (3 * rest) / v);
+    dur = Math.round(Math.max(GLIDE_FLOOR_MS, (3 * rest) / v));
     k = (v * dur) / rest;
   }
-  return { duration: Math.round(dur), k };
+  return { duration: dur, k };
 }
 
 /**

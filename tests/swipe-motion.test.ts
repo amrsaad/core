@@ -1,7 +1,7 @@
 // Runde 89: Rechenregeln des Kartenwechsels in der Handy-Ansicht (swipeMotion.ts) und ihre Verdrahtung im Feed (Quelltext-Prüfung, kein Browser).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COMMIT_FRACTION, COMMIT_VELOCITY, decideRelease, dragOffset, FingerVelocity, GLIDE_MAX_MS, GLIDE_MIN_MS, GLIDE_REST_PX, GLIDE_SAFETY_MS, GLIDE_FLOOR_MS, glideFrames, glidePlan, glideProgress, RUBBER_FACTOR, VELOCITY_WINDOW_MS } from '../src/moments/swipeMotion';
+import { COMMIT_FRACTION, COMMIT_VELOCITY, decideRelease, dragOffset, FingerVelocity, GLIDE_FAST_MS, GLIDE_FAST_V, GLIDE_MAX_MS, GLIDE_MIN_MS, GLIDE_REST_PX, GLIDE_SAFETY_MS, GLIDE_FLOOR_MS, glideFrames, glidePlan, glideProgress, RUBBER_FACTOR, VELOCITY_WINDOW_MS } from '../src/moments/swipeMotion';
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const H = 956;
@@ -82,21 +82,71 @@ describe('Runde 89: Tempo aus den letzten 80 ms', () => {
 
 describe('Runde 90: Schlussbewegung mit dem Tempo des Fingers', () => {
   it('Grenzen', () => {
-    expect(GLIDE_MIN_MS).toBe(110);
-    expect(GLIDE_MAX_MS).toBe(180);
+    expect(GLIDE_MIN_MS).toBe(90);
+    expect(GLIDE_MAX_MS).toBe(140);
+    expect(GLIDE_FAST_MS).toBe(100);
+    expect(GLIDE_FAST_V).toBe(1.5);
     expect(GLIDE_FLOOR_MS).toBe(90);
     expect(GLIDE_SAFETY_MS).toBe(250);
   });
-  it('Dauer aus Reststrecke und Tempo, 110 bis 180 ms bei normalem Tempo', () => {
+  it('Dauer aus Reststrecke und Tempo, 90 bis 140 ms', () => {
     for (const [rest, speed] of [[380, 1.38], [700, 1.9], [600, 0.5], [300, 0.1], [500, 2.5], [700, 0]] as const) {
       const d = glidePlan(rest, speed).duration;
       expect(d).toBeGreaterThanOrEqual(GLIDE_MIN_MS);
       expect(d).toBeLessThanOrEqual(GLIDE_MAX_MS);
     }
-    // schneller Finger über kurzer Reststrecke: kürzer als 110, nie unter 90
+    // schneller Finger über kurzer Reststrecke: kurz, nie unter 90
     const fast = glidePlan(40, 3);
-    expect(fast.duration).toBeLessThan(GLIDE_MIN_MS);
+    expect(fast.duration).toBeLessThanOrEqual(GLIDE_FAST_MS);
     expect(fast.duration).toBeGreaterThanOrEqual(GLIDE_FLOOR_MS);
+  });
+  it('Runde 94: Dauer fällt mit dem Fingertempo, immer 90 bis 140 ms, Beispiele 132 / 113 / 100 ms', () => {
+    for (const rest of [200, 500, 700]) {
+      let prev = Infinity;
+      for (const v of [0, 0.3, 1.0, 1.5, 2.5, 4]) {
+        const d = glidePlan(rest, v).duration;
+        expect(d).toBeGreaterThanOrEqual(90);
+        expect(d).toBeLessThanOrEqual(140);
+        expect(d).toBeLessThanOrEqual(prev);
+        prev = d;
+      }
+      expect(glidePlan(rest, 0.3).duration).toBe(132);
+      expect(glidePlan(rest, 1.0).duration).toBe(113);
+      // bei kurzer Reststrecke begrenzt zusätzlich das 1,2-fache der Fingerzeit (200 px bei 2,5 px/ms: 96 ms)
+      expect(glidePlan(rest, 2.5).duration).toBe(rest >= 500 ? 100 : 96);
+      expect(glidePlan(rest, 0).duration).toBe(140);
+      // schneller Wisch (ab 1,5 px/ms) 90 bis 110 ms, langsames Loslassen höchstens 140 ms
+      expect(glidePlan(rest, 1.5).duration).toBeLessThanOrEqual(110);
+      expect(glidePlan(rest, 0.05).duration).toBeLessThanOrEqual(140);
+    }
+  });
+  it('Runde 94: Starttempo gleich Fingertempo, kein Überschwingen, Endpunkt exakt, Spitze begrenzt (v 0,3 / 1,0 / 2,5, Rest 200 / 500 / 700)', () => {
+    for (const rest of [200, 500, 700]) {
+      for (const v of [0.3, 1.0, 2.5]) {
+        const plan = glidePlan(rest, v);
+        expect((plan.k * rest) / plan.duration).toBeCloseTo(v, 6);
+        const f = glideFrames(-rest, 0, plan);
+        expect(f[f.length - 1].y).toBe(0);
+        let prev = rest;
+        let peak = 0;
+        for (let i = 1; i < f.length; i++) {
+          const d = -f[i].y;
+          expect(d).toBeGreaterThanOrEqual(0);
+          expect(d).toBeLessThanOrEqual(prev + 1e-9);
+          peak = Math.max(peak, (prev - d) / ((f[i].offset - f[i - 1].offset) * plan.duration));
+          prev = d;
+        }
+        // Spitze höchstens das Größere aus Fingertempo und dem 1,5-fachen der nötigen Durchschnittsgeschwindigkeit
+        expect(peak).toBeLessThanOrEqual(Math.max(v, (1.5 * rest) / plan.duration) * 1.01);
+        // Tempo fällt am Ende auf 0: letztes Stück langsamer als der Durchschnitt
+        const lastV = (f[f.length - 2].y - f[f.length - 1].y) / ((f[f.length - 1].offset - f[f.length - 2].offset) * plan.duration);
+        expect(Math.abs(lastV)).toBeLessThan(rest / plan.duration);
+      }
+    }
+  });
+  it('Runde 94: Rückfahrt bei abgebrochenem Wisch (kleine Reststrecke) nicht langsamer als vor Runde 94', () => {
+    const old = (rest: number, v: number) => { const hi = Math.min(180, 110 + 0.35 * rest); return Math.min(hi, Math.max(110, (1.2 * rest) / Math.max(v, 0.05))); };
+    for (const rest of [10, 40, 90, 150, 250, 380]) for (const v of [0, 0.3, 1, 2.5]) expect(glidePlan(rest, v).duration).toBeLessThanOrEqual(Math.round(old(rest, v)));
   });
   it('reduzierte Bewegung und nichts zu fahren: Dauer 0', () => {
     expect(glidePlan(500, 1, true).duration).toBe(0);
@@ -111,7 +161,7 @@ describe('Runde 90: Schlussbewegung mit dem Tempo des Fingers', () => {
       const at = (ms: number) => rest * glideProgress(ms / plan.duration, plan.k);
       const v17 = (at(17) - at(0)) / 17;
       expect(v17 / speed).toBeGreaterThan(0.8);
-      expect(v17 / speed).toBeLessThan(2.2); // Runde 93: Dauer höchstens 180 ms, bei langsamem Finger über langer Strecke zieht die Kurve im ersten Bild schon an
+      expect(v17 / speed).toBeLessThan(3.5); // Runde 93: 2,2. Seit Runde 94 (Dauer 90 bis 140 ms) braucht eine lange Reststrecke (600 bis 700 px) 5 bis 7 px/ms im Mittel, die Kurve zieht im ersten Bild darum bis zum 3,2-fachen des Fingertempos an (gemessen 3,18 bei 600 px und 0,8 px/ms)
     }
   });
   it('kein Überschwingen: monoton gegen das Ziel, nie über das Ziel hinaus, Endtempo 0, letzter Punkt genau im Ziel', () => {
