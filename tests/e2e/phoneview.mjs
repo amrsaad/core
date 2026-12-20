@@ -655,7 +655,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
         await o.browser.close();
       }
-      // Text-Reiter: der Text folgt nicht dem Finger, der neue Inhalt blendet beim Wechsel ein (Deckkraft unter 1 in der Mitte, am Ende 1, nur Verschiebung)
+      // Text-Reiter (Runde 94): nach dem Wisch steht die Nachbarkarte schon als Vorschau da, darum kein zweites Einblenden: nach dem Ankommen bleibt Deckkraft 1 und Versatz 0
       for (const reduced of [false, true]) {
         const size = reduced ? { ...SIZES[0], reduced: true, name: '390x844 reduced' } : SIZES[0];
         const o = await open(type, size, { pool: POOL_78, tab: 'text' });
@@ -669,7 +669,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         const bar0 = await pg.evaluate(() => document.querySelector('[data-testid=ph-bar]').getBoundingClientRect().top);
         await pg.evaluate(() => {
           window.__r83t = { on: true, s: [] };
-          const loop = () => { if (!window.__r83t.on) return; const v = document.querySelector('[data-testid=text-view]'); const cs = getComputedStyle(v); const m = new DOMMatrixReadOnly(cs.transform === 'none' ? undefined : cs.transform); window.__r83t.s.push({ o: +cs.opacity, m: [m.m11, m.m12, m.m21, m.m22].join(','), y: m.m42, bar: document.querySelector('[data-testid=ph-bar]').getBoundingClientRect().top, id: window.__core.moment().id }); requestAnimationFrame(loop); };
+          const loop = () => { if (!window.__r83t.on) return; const v = document.querySelector('[data-testid=text-view]'); const cs = getComputedStyle(v); const m = new DOMMatrixReadOnly(cs.transform === 'none' ? undefined : cs.transform); window.__r83t.s.push({ t: performance.now(), o: +cs.opacity, m: [m.m11, m.m12, m.m21, m.m22].join(','), y: m.m42, bar: document.querySelector('[data-testid=ph-bar]').getBoundingClientRect().top, id: window.__core.moment().id }); requestAnimationFrame(loop); };
           requestAnimationFrame(loop);
         });
         await touchSwipe(pg, '[data-testid=text-view]', 200, 520, 200);
@@ -677,15 +677,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await pg.waitForTimeout(600);
         const rt = await pg.evaluate(() => { window.__r83t.on = false; return window.__r83t.s; });
         const after = rt.filter((v) => v.id.includes('0000151'));
-        const minO = Math.min(...after.map((v) => v.o));
-        r.notes[`${T} Messung`] = { frames: rt.length, minO, maxY: Math.max(...after.map((v) => Math.abs(v.y))), last: rt[rt.length - 1] };
-        if (!reduced) {
-          c[`${T}: der neue Text blendet ein (Deckkraft zwischenzeitlich unter 1, nie unter 0,6), am Ende genau 1`] = after.length >= 3 && minO < 1 && minO >= 0.6 - 0.001 && rt[rt.length - 1].o === 1;
-          c[`${T}: nur Verschiebung (keine Skalierung, keine Drehung), höchstens 12 px, am Ende 0`] = rt.every((v) => v.m === '1,0,0,1') && after.every((v) => Math.abs(v.y) <= 12.01) && rt[rt.length - 1].y === 0;
-          c[`${T}: untere Leiste steht still`] = rt.every((v) => near(v.bar, bar0));
-        } else {
-          c[`${T}: reduzierte Bewegung: kein Versatz (Verschiebung immer 0), am Ende Deckkraft 1`] = rt.length > 3 && rt.every((v) => v.y === 0) && rt[rt.length - 1].o === 1;
-        }
+        const win = after.filter((v) => v.t - after[0].t <= 200);
+        const minO = Math.min(...win.map((v) => v.o));
+        r.notes[`${T} Messung`] = { frames: rt.length, win: win.length, minO, maxY: Math.max(...win.map((v) => Math.abs(v.y))), last: rt[rt.length - 1] };
+        // jede Abweichung ist rot: die ersten 200 ms nach dem Ankommen genau Deckkraft 1 und Versatz 0 (auch bei reduzierter Bewegung)
+        c[`${T}: nach dem Ankommen kein zweites Einblenden: 200 ms lang Deckkraft genau 1`] = win.length >= 3 && win.every((v) => v.o === 1) && rt[rt.length - 1].o === 1;
+        c[`${T}: nach dem Ankommen kein Sprung: 200 ms lang Versatz genau 0, keine Skalierung, keine Drehung`] = win.length >= 3 && win.every((v) => v.y === 0 && v.m === '1,0,0,1') && rt.every((v) => v.m === '1,0,0,1');
+        if (!reduced) c[`${T}: untere Leiste steht still`] = rt.every((v) => near(v.bar, bar0));
         c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
         await o.browser.close();
       }

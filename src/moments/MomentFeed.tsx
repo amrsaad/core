@@ -265,6 +265,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   updateRef.current = updateProp;
   const deferU = useRef(false);
   const commitSwipe = useRef(false);
+  // Runde 94: Id des Moments, zu dem ein Wisch mit sichtbarer Vorschau gerade gewechselt hat (settle, onCommit). Der Text-Einblend-Effekt (Runde 83) lässt ihn aus.
+  const previewCommitId = useRef<string | null>(null);
   const laterQ = useRef<(() => void)[]>([]);
   const laterCancel = useRef<null | (() => void)>(null);
   const runLater = useCallback(() => {
@@ -3376,6 +3378,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       const next = idxRef.current + dir;
       // Erst jetzt die Arbeit: Player laden, Nachbarn vorladen, Zustand schreiben. Die Bühne bleibt bis zur neuen Zeichnung am Ziel stehen.
       commitSwipe.current = true;
+      // Runde 94: die Nachbarkarte stand schon als fertige Vorschau (Handy, Text-Reiter), das Einsetzen blendet nichts mehr ein
+      previewCommitId.current = phoneRef.current ? (queue.current[next]?.id ?? null) : null;
       try {
         goTo(next);
       } finally {
@@ -3385,6 +3389,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         // goTo hat abgelehnt (Ende der Liste): Bühne und Farbwelt zurück
         mot.current.undoWorld?.();
         mot.current.undoWorld = null;
+        previewCommitId.current = null;
         endMotion();
       } else {
         // Auflage des Prüfers: goTo kann den Nachfolger getauscht haben (pruneBad, readyFirst). React schreibt data-area nur bei geändertem Wert, darum hier auf den Moment stellen, der wirklich steht.
@@ -4686,16 +4691,19 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     if (!deckForm) return;
     ytDeck().refresh();
   });
-  // Runde 83 (Handy, Text-Reiter): der Text folgt nicht dem Finger (er scrollt), beim Wechsel zu einem anderen Text blendet der neue Inhalt aber wie in Audio und Video ein:
-  // Deckkraft 0,6 auf 1 und höchstens 12 px Versatz auf 0 (Wisch nach oben: von unten), 300 ms, nur opacity und transform. Reduzierte Bewegung: nur Überblenden (150 ms).
-  // Erster Aufbau, Reiterwechsel und Sprünge über mehr als einen Moment bleiben ohne Bewegung.
+  // Runde 83 (Handy, Text-Reiter): der Text folgt nicht dem Finger (er scrollt). Beim Wechsel zu einem anderen Text ohne Vorschau blendet der neue Inhalt wie in Audio und Video ein:
+  // Deckkraft 0,6 auf 1 und höchstens 12 px Versatz auf 0 (Weiter von unten), 120 ms (100 ms bei reduzierter Bewegung), nur opacity und transform.
+  // Runde 94: Nach einem Wisch steht die Nachbarkarte seit Runde 90 schon als fertige Vorschau da (.vtext-page next bzw. prev). Dann kein Effekt, sonst fiele die sichtbare Karte auf 0,6 und spränge 12 px (Sprung am Ende).
+  // Der Effekt läuft nur noch für Wechsel ohne Vorschau (Tippen auf Weiter, Sprung um einen Moment, Tastatur). Erster Aufbau, Reiterwechsel und Sprünge über mehr als einen Moment bleiben ohne Bewegung.
   const textSeen83 = useRef<{ id: string; idx: number } | null>(null);
   useLayoutEffect(() => {
     const mm = queue.current[idx];
     const cur = ph && !desk && form === 'text' && !forYou && !recall && mm ? { id: mm.id, idx } : null;
     const last = textSeen83.current;
     textSeen83.current = cur;
-    if (!cur || !last || last.id === cur.id || Math.abs(cur.idx - last.idx) !== 1) return;
+    const previewed = !!cur && previewCommitId.current === cur.id;
+    previewCommitId.current = null;
+    if (previewed || !cur || !last || last.id === cur.id || Math.abs(cur.idx - last.idx) !== 1) return;
     const col = textBox.current;
     if (!col || typeof col.animate !== 'function') return;
     const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

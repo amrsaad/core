@@ -43,12 +43,17 @@ describe('Runde 83 Teil A: Kartenwechsel', () => {
     const r83 = css.slice(css.indexOf('Runde 83: Video mit Untertiteln'), css.indexOf('Runde 83: Vorschau der ankommenden Karte'));
     expect(r83).not.toMatch(/scale\(|rotate\(|zoom/);
   });
-  it('Text-Reiter: Einblenden über die Web-Animation, nur Deckkraft und Verschiebung, reduzierte Bewegung nur Überblenden', () => {
+  it('Text-Reiter: Einblenden (Web-Animation, nur Deckkraft und Verschiebung) nur ohne Vorschau, nach einem Wisch mit Vorschau (Runde 94) ausgelassen', () => {
     const fn = feed.slice(feed.indexOf('const textSeen83'), feed.indexOf('// Neuer Index: die Seiten bekommen neue Versätze'));
     expect(fn).toContain('opacity: CARD_FADE');
     expect(fn).toContain("transform: `translate3d(0, ${incomingShift(0, dir)}px, 0)`");
     expect(fn).toContain('reduced ? 100 : 120');
     expect(fn).not.toMatch(/scale|rotate/);
+    // Runde 94: settle (onCommit) merkt sich den Moment, der mit Vorschau ankommt, der Effekt lässt ihn aus und löscht die Marke
+    expect(feed).toContain('previewCommitId.current = phoneRef.current ? (queue.current[next]?.id ?? null) : null;');
+    expect(fn).toContain('const previewed = !!cur && previewCommitId.current === cur.id;');
+    expect(fn).toMatch(/if \(previewed \|\| !cur/);
+    expect(feed).not.toContain('300 ms, nur opacity');
   });
   it('Vorschau trägt keine data-testid (die echte Karte ist die einzige mit Kennung)', () => {
     expect(content).toContain('const T = (id: string) => (p.ghost ? undefined : id);');
