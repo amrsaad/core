@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T10:45:18.087Z",
+  "at": "2026-12-21T04:18:53.254Z",
   "swipes": 10,
   "windowMs": "down bis 600 ms nach up",
   "runs": [
@@ -26,96 +26,96 @@
       },
       "samples": [
         {
-          "lost": 12,
+          "lost": 13,
           "frames": 47,
-          "ms": 956,
-          "longest": 47,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 12,
-          "frames": 47,
-          "ms": 961.0000000000009,
+          "ms": 940.9999999999995,
           "longest": 43,
           "longTasks": [],
           "changed": true
         },
         {
           "lost": 12,
-          "frames": 46,
-          "ms": 921,
-          "longest": 45,
+          "frames": 47,
+          "ms": 940.9999999999991,
+          "longest": 46,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 12,
+          "frames": 48,
+          "ms": 947,
+          "longest": 38,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 11,
+          "frames": 47,
+          "ms": 919,
+          "longest": 47,
           "longTasks": [],
           "changed": true
         },
         {
           "lost": 11,
           "frames": 46,
-          "ms": 919,
-          "longest": 43,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 10,
-          "frames": 46,
-          "ms": 919,
-          "longest": 40,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 13,
-          "frames": 48,
-          "ms": 968,
-          "longest": 39,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 10,
-          "frames": 46,
-          "ms": 921,
-          "longest": 39,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 10,
-          "frames": 45,
           "ms": 907,
-          "longest": 40,
+          "longest": 42,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 12,
+          "frames": 48,
+          "ms": 947,
+          "longest": 44,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 11,
+          "frames": 47,
+          "ms": 907,
+          "longest": 42,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 11,
+          "frames": 47,
+          "ms": 934,
+          "longest": 47,
           "longTasks": [],
           "changed": true
         },
         {
           "lost": 10,
           "frames": 46,
-          "ms": 908,
-          "longest": 38,
+          "ms": 897,
+          "longest": 55,
           "longTasks": [],
           "changed": true
         },
         {
-          "lost": 10,
+          "lost": 11,
           "frames": 45,
-          "ms": 908,
-          "longest": 53,
+          "ms": 902.0000000000018,
+          "longest": 35,
           "longTasks": [],
           "changed": true
         }
       ],
       "idleFrameMs": 16,
       "hz": 63,
-      "lost": 110,
-      "frames": 462,
-      "lostPct": 19.2,
-      "worstSwipePct": 21.311475409836063,
-      "longestFrameMs": 53,
+      "lost": 114,
+      "frames": 468,
+      "lostPct": 19.6,
+      "worstSwipePct": 21.666666666666668,
+      "longestFrameMs": 55,
       "longTasks": [],
       "gated": true,
-      "floorPct": 17.5,
+      "floorPct": 16.7,
       "floorLimited": true,
       "midDrag": {
         "yMid": -264,
@@ -157,31 +157,7 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1085.6999999999534,
-          "longest": 17,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 0,
-          "frames": 64,
-          "ms": 1085,
-          "longest": 17,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 0,
-          "frames": 64,
-          "ms": 1085.8000000000466,
-          "longest": 17,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 0,
-          "frames": 64,
-          "ms": 1084.6999999999534,
+          "ms": 1084.8000000000466,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -197,23 +173,7 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1084.4000000000233,
-          "longest": 17,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 0,
-          "frames": 64,
-          "ms": 1085.0999999999767,
-          "longest": 17,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 0,
-          "frames": 64,
-          "ms": 1085.7999999999302,
+          "ms": 1084.2999999999302,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -229,7 +189,47 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1085.0999999999767,
+          "ms": 1084.7999999999302,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1084.0999999999767,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1084,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1084.1999999999534,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1085,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1084.1999999999534,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -273,17 +273,9 @@
       },
       "samples": [
         {
-          "lost": 1,
-          "frames": 64,
-          "ms": 1105.8000000000466,
-          "longest": 33,
-          "longTasks": [],
-          "changed": true
-        },
-        {
           "lost": 0,
           "frames": 64,
-          "ms": 1086.5999999999767,
+          "ms": 1085.6999999999534,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -291,23 +283,7 @@
         {
           "lost": 1,
           "frames": 63,
-          "ms": 1084.9000000000233,
-          "longest": 33,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 1,
-          "frames": 63,
-          "ms": 1087.3000000000466,
-          "longest": 33,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 1,
-          "frames": 63,
-          "ms": 1083.9000000000233,
+          "ms": 1090.9000000000233,
           "longest": 33,
           "longTasks": [],
           "changed": true
@@ -315,7 +291,7 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1084,
+          "ms": 1083.5999999999767,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -323,7 +299,7 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1084,
+          "ms": 1087.0999999999767,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -331,7 +307,7 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1086.9000000000233,
+          "ms": 1088.1000000000931,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -339,7 +315,7 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1085.5999999999767,
+          "ms": 1085.3999999999069,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -347,7 +323,31 @@
         {
           "lost": 0,
           "frames": 64,
-          "ms": 1086.9000000000233,
+          "ms": 1085.0999999999767,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1089.3999999999069,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1084.5999999999767,
+          "longest": 17,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 0,
+          "frames": 64,
+          "ms": 1085.4000000000233,
           "longest": 17,
           "longTasks": [],
           "changed": true
@@ -355,9 +355,9 @@
       ],
       "idleFrameMs": 16.7,
       "hz": 60,
-      "lost": 4,
-      "frames": 637,
-      "lostPct": 0.6,
+      "lost": 1,
+      "frames": 639,
+      "lostPct": 0.2,
       "worstSwipePct": 1.5625,
       "longestFrameMs": 33,
       "longTasks": [],
@@ -377,93 +377,93 @@
       },
       "samples": [
         {
-          "lost": 5,
-          "frames": 62,
-          "ms": 1148.8000000000466,
-          "longest": 67,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 3,
-          "frames": 62,
-          "ms": 1107.3000000000466,
-          "longest": 67,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 5,
-          "frames": 62,
-          "ms": 1139.1000000000931,
-          "longest": 67,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 4,
+          "lost": 2,
           "frames": 63,
-          "ms": 1139.2000000000698,
-          "longest": 67,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 4,
-          "frames": 61,
-          "ms": 1117.6000000000931,
-          "longest": 83,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 4,
-          "frames": 63,
-          "ms": 1141.5999999999767,
-          "longest": 67,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 3,
-          "frames": 63,
-          "ms": 1124.6999999999534,
-          "longest": 67,
-          "longTasks": [],
-          "changed": true
-        },
-        {
-          "lost": 3,
-          "frames": 62,
           "ms": 1104.8000000000466,
-          "longest": 67,
+          "longest": 50,
           "longTasks": [],
           "changed": true
         },
         {
-          "lost": 4,
+          "lost": 3,
           "frames": 63,
-          "ms": 1135.7000000000698,
+          "ms": 1121.0999999999767,
           "longest": 67,
           "longTasks": [],
           "changed": true
         },
         {
-          "lost": 4,
+          "lost": 3,
+          "frames": 63,
+          "ms": 1120.5999999999767,
+          "longest": 50,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 3,
+          "frames": 63,
+          "ms": 1136.3000000000466,
+          "longest": 50,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 2,
+          "frames": 63,
+          "ms": 1104.6999999999534,
+          "longest": 50,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 3,
+          "frames": 63,
+          "ms": 1120.1000000000931,
+          "longest": 67,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 3,
           "frames": 62,
-          "ms": 1134.3000000000466,
-          "longest": 83,
+          "ms": 1104,
+          "longest": 67,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 2,
+          "frames": 64,
+          "ms": 1116.6999999999534,
+          "longest": 50,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 2,
+          "frames": 63,
+          "ms": 1103.9000000000233,
+          "longest": 50,
+          "longTasks": [],
+          "changed": true
+        },
+        {
+          "lost": 2,
+          "frames": 63,
+          "ms": 1116.9000000000233,
+          "longest": 50,
           "longTasks": [],
           "changed": true
         }
       ],
       "idleFrameMs": 16.7,
       "hz": 60,
-      "lost": 39,
-      "frames": 623,
-      "lostPct": 5.9,
-      "worstSwipePct": 7.462686567164178,
-      "longestFrameMs": 83,
+      "lost": 25,
+      "frames": 630,
+      "lostPct": 3.8,
+      "worstSwipePct": 4.615384615384616,
+      "longestFrameMs": 67,
       "longTasks": [],
       "gated": false,
       "floorPct": 0,
