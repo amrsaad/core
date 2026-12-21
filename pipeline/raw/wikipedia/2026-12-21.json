@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-21",
+ "records": [
+  {
+   "sourceId": "wiki:de:General Dynamics F-111",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/General_Dynamics_F-111",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/21",
+    "status": 200
+   },
+   "title": "General Dynamics F-111",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die General Dynamics F-111 Aardvark war ein zweistrahliges Kampfflugzeug in der Zeit des Kalten Krieges aus US-amerikanischer Produktion. Sie war das erste in Serie produzierte Kampfflugzeug mit Schwenkflügeln. Die Bezeichnung Aardvark war während ihrer Dienstzeit der inoffizielle Spitzname, der bei ihrer Außerdienststellungszeremonie als offizieller Name der U.S. Air Force (USAF) übernommen wurde. Einziger Exportkunde war die Royal Australian Air Force (RAAF), dort erhielt sie den Spitznamen Pig."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-21T04:09:04.190Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/General_Dynamics_F-111": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Internationales Jahr des Kindes",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Internationales_Jahr_des_Kindes",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/21",
+    "status": 200
+   },
+   "title": "Internationales Jahr des Kindes",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Das Internationale Jahr des Kindes wurde von der UNO-Generalversammlung 1976 für das Jahr 1979 ausgerufen.\nDen Bedürfnissen der Kinder sollte weltweit mehr Beachtung geschenkt werden. 1979 wurden Arbeitsgruppen eingerichtet, die auf Initiative Polens bei der UNO-Menschenrechtskommission eine Konvention über die Rechte des Kindes (KRK) ausarbeiteten."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-21T04:09:04.190Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Internationales_Jahr_des_Kindes": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Cembalo",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Cembalo",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/21",
+    "status": 200
+   },
+   "title": "Cembalo",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Das Cembalo [ˈtʃɛmbalo] ist ein Tasteninstrument, das seine Blütezeit im 15. bis 18. Jahrhundert hatte. Sein Tonumfang ist kleiner als beim modernen Klavier, kann aber oft durch 4-Fuß-Register, manchmal auch durch 16- und 2-Fuß-Register erweitert werden. Das Cembalo zeichnet sich durch einen hellen, obertonreichen Klang aus. Anders als beim Klavier werden die Saiten nicht mit Hämmerchen angeschlagen, sondern mit Plektren – sogenannten Kielen – gezupft. Weil der Tastendruck keinen nennenswerten Einfluss auf die Lautstärke des Tons hat, ist die artikulatorische und agogische Gestaltung des Spiels umso wichtiger."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-21T04:09:04.190Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Cembalo": 200
+   }
+  }
+ ]
+}
