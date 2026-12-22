@@ -1,16 +1,17 @@
 // Offline Stufe 1: neue Versionen finden und ohne Störung laden.
 // Eine aus dem Hintergrund geholte PWA prüft von selbst nicht auf Updates, darum registration.update() beim Zurückkommen (höchstens stündlich).
-// Der neue Worker übernimmt wie bisher sofort (skipWaiting, clientsClaim). Nur das Neuladen der Seite wartet, solange etwas spielt.
+// Der neue Worker übernimmt wie bisher sofort (skipWaiting, clientsClaim). Die Seite lädt nur beim Start oder im Hintergrund neu:
+// die Pipeline deployt mehrmals täglich, ein Neuladen beim Lesen würde stören und die Leseposition kosten.
 // Spätestens der nächste Start lädt die neue Version, denn der neue Worker ist dann schon aktiv.
 import { diagLog } from './diag';
 
 export const UPDATE_EVERY_MS = 60 * 60 * 1000;
-/** Abstand der Ruheprüfung, solange ein Neuladen wartet */
-export const RELOAD_TICK_MS = 5000;
-/** So viele ruhige Prüfungen in Folge, damit die Lücke zwischen zwei Momenten nicht als Ruhe zählt */
-export const RELOAD_QUIET_TICKS = 2;
-/** Nach dem Wechsel in den Hintergrund: der Feed hat dann pausiert oder spielt dort weiter */
+/** Startfenster: so lange nach dem Laden der Seite darf ohne jede Eingabe sofort neu geladen werden */
+export const RELOAD_START_MS = 8000;
+/** Zweiter Versuch nach dem Wechsel in den Hintergrund: der Feed hat dann pausiert (iOS kann JS vorher einfrieren) */
 export const RELOAD_HIDDEN_MS = 1500;
+/** War die App so lange verborgen, wird beim Zurückkommen vor der ersten Eingabe neu geladen */
+export const RELOAD_AWAY_MS = 30_000;
 
 export interface CheckDeps {
   online: () => boolean;
@@ -35,36 +36,49 @@ export function createUpdateCheck(d: CheckDeps): () => Promise<void> {
 }
 
 export interface ReloadDeps {
+  /** Es spielt etwas oder ein Eingabefeld ist aktiv */
   busy: () => boolean;
+  /** Startfenster: Seite gerade geladen und noch keine Eingabe */
+  fresh: () => boolean;
+  isHidden: () => boolean;
+  now: () => number;
   reload: () => void;
   log: (line: string) => void;
 }
 
-/** Neuladen sofort, wenn nichts läuft, sonst beim nächsten ruhigen Moment oder im Hintergrund ohne Ton */
-export function createReloadGate(d: ReloadDeps): { request: () => void; hidden: () => void } {
+/**
+ * Neuladen nach einem Update: sofort nur im Startfenster, sonst nie bei sichtbarer App, sondern beim Wechsel in den Hintergrund
+ * (oder bei der Rückkehr nach langer Abwesenheit, bevor der Mensch etwas tut). Nie, solange etwas spielt.
+ */
+export function createReloadGate(d: ReloadDeps): { request: () => void; hidden: () => void; visible: () => void } {
   let pending = false;
-  let quiet = 0;
-  let timer: ReturnType<typeof setInterval> | undefined;
-  const go = () => {
+  let hiddenAt: number | null = null;
+  const go = (when: 'start' | 'hidden') => {
     pending = false;
-    clearInterval(timer);
-    d.log('sw: reload');
+    d.log(`sw: reload ${when}`);
     d.reload();
+  };
+  const tryHidden = () => {
+    if (pending && !d.busy()) go('hidden');
   };
   return {
     request() {
       if (pending) return;
-      if (!d.busy()) return go();
       pending = true;
-      quiet = 0;
-      d.log('sw: reload waits, playing');
-      timer = setInterval(() => {
-        quiet = d.busy() ? 0 : quiet + 1;
-        if (quiet >= RELOAD_QUIET_TICKS) go();
-      }, RELOAD_TICK_MS);
+      const busy = d.busy();
+      if (!busy && d.fresh()) return go('start');
+      if (!busy && d.isHidden()) return go('hidden');
+      d.log(`sw: reload waits, ${busy ? 'playing' : 'visible'}`);
     },
     hidden() {
-      if (pending) setTimeout(() => pending && !d.busy() && go(), RELOAD_HIDDEN_MS);
+      hiddenAt ??= d.now();
+      tryHidden();
+      if (pending) setTimeout(() => d.isHidden() && tryHidden(), RELOAD_HIDDEN_MS);
+    },
+    visible() {
+      const since = hiddenAt;
+      hiddenAt = null;
+      if (since !== null && d.now() - since >= RELOAD_AWAY_MS) tryHidden();
     },
   };
 }
@@ -91,7 +105,16 @@ export function startServiceWorker(register: (o: { immediate: boolean; onNeedRel
   const log = (line: string) => diagLog.push(line);
   const sw = typeof navigator !== 'undefined' && 'serviceWorker' in navigator ? navigator.serviceWorker : null;
   log(`sw: controlled ${sw?.controller ? 'yes' : 'no'}`);
-  const gate = createReloadGate({ busy: () => appBusy(), reload: () => window.location.reload(), log });
+  let touched = false;
+  for (const type of ['pointerdown', 'touchstart', 'keydown']) window.addEventListener(type, () => (touched = true), { capture: true, once: true, passive: true });
+  const gate = createReloadGate({
+    busy: () => appBusy(),
+    fresh: () => !touched && performance.now() <= RELOAD_START_MS,
+    isHidden: () => document.visibilityState === 'hidden',
+    now: () => Date.now(),
+    reload: () => window.location.reload(),
+    log,
+  });
   register({ immediate: true, onNeedReload: gate.request });
   if (!sw) return;
   const check = createUpdateCheck({ online: () => navigator.onLine !== false, now: () => Date.now(), update: () => sw.ready.then((r) => r.update()), log });
@@ -101,7 +124,9 @@ export function startServiceWorker(register: (o: { immediate: boolean; onNeedRel
     }),
   );
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') void check();
-    else gate.hidden();
+    if (document.visibilityState !== 'visible') return gate.hidden();
+    gate.visible();
+    void check();
   });
+  window.addEventListener('pagehide', () => gate.hidden());
 }
