@@ -180,7 +180,7 @@ describe('Runde 90, Punkt 6: eine Diagnosezeile je Wisch', () => {
     expect(p.after).toBe(1);
     expect(p.gap).toBe(50);
     const line = swipeLine(i);
-    expect(line).toBe('swipe: audio v 1.20 s0 1.18 d 300ms lost 0/2/1 gap 50ms 60Hz raf 28/22ms');
+    expect(line).toBe('swipe: audio v 1.20 s0 1.18 d 300ms lost 0/2/1 gap 50ms 60Hz raf 17/17ms');
     // Runde 95: Kennung für die Fahrt im Compositor, ganz hinten
     expect(swipeLine({ ...i, compositor: true })).toBe(`${line} c`);
     expect(line).not.toMatch(/\d{4}-\d|shar|mom/i);

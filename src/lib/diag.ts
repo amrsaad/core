@@ -5,6 +5,7 @@
 // die ältesten Zeilen fallen heraus. "Copy diagnostics" zeigt weiter nur die Zeilen dieser Sitzung.
 import type { AppState } from './state';
 import { lsKey } from './ns';
+import { median } from './median';
 
 /** Eine Zeile im Sync-Stand: t = Zeitpunkt (ms), d = Gerät, l = Text */
 export interface DiagEntry {
@@ -110,21 +111,28 @@ export function foldDiag(s: AppState, lines: readonly DiagEntry[] = diagLog.entr
 // ---------- Runde 95: Takt von requestAnimationFrame ----------
 // Belegt oder widerlegt auf dem Gerät, ob rAF zeitweise nur alle 33 ms kommt (Stromsparmodus, Rückkehr aus dem Hintergrund). Nur eine Zahl, keine Daten.
 
-/** So viele Bildabstände gehen in den Mittelwert ein */
+/** So viele Bildabstände werden ausgewertet. Der erste Abstand davor wird verworfen. */
 export const RAF_PROBE_FRAMES = 20;
 /** Wartezeit vor der Messung nach dem Start, damit der Aufbau der App nicht mitzählt */
 export const RAF_PROBE_START_MS = 1500;
 
-/** Misst den mittleren Abstand von RAF_PROBE_FRAMES Bildern und meldet ihn einmal. Gibt den Abbruch zurück. */
-export function probeRaf(raf: (cb: (t: number) => void) => number, cancel: (id: number) => void, done: (meanMs: number) => void): () => void {
-  let first: number | null = null;
-  let n = 0;
+/**
+ * Misst RAF_PROBE_FRAMES Bildabstände und meldet einmal Median und Maximum. Median, damit ein einzelner Hänger nicht wie eine Drosselung aussieht.
+ * Gibt den Abbruch zurück.
+ */
+export function probeRaf(raf: (cb: (t: number) => void) => number, cancel: (id: number) => void, done: (medianMs: number, maxMs: number) => void): () => void {
+  let last: number | null = null;
+  const d: number[] = [];
   let id = 0;
   let off = false;
   const step = (t: number) => {
     if (off) return;
-    if (first === null) first = t;
-    else if (++n >= RAF_PROBE_FRAMES) return done(Math.round((t - first) / n));
+    if (last !== null) d.push(t - last);
+    last = t;
+    if (d.length > RAF_PROBE_FRAMES) {
+      const kept = d.slice(1);
+      return done(Math.round(median(kept)), Math.round(Math.max(...kept)));
+    }
     id = raf(step);
   };
   id = raf(step);
@@ -134,26 +142,48 @@ export function probeRaf(raf: (cb: (t: number) => void) => number, cancel: (id: 
   };
 }
 
+export interface RafProbeEnv {
+  raf: (cb: (t: number) => void) => number;
+  cancel: (id: number) => void;
+  /** führt fn nach ms aus, gibt den Abbruch zurück */
+  delay: (fn: () => void, ms: number) => () => void;
+  visible: () => boolean;
+  onVisibility: (fn: () => void) => void;
+  log: (line: string) => void;
+}
+
+/** Eine Messung nach dem Start und eine je Sichtbarwerden. Eine neue Messung oder Verdecken verwirft die laufende. */
+export function installRafProbe(env: RafProbeEnv): void {
+  let stop = () => {};
+  const probe = (when: 'at start' | 'after resume') => {
+    stop();
+    stop = probeRaf(env.raf, env.cancel, (ms, max) => env.log(`raf: ${ms}ms ${when} max ${max}ms`));
+  };
+  const cancelStart = env.delay(() => env.visible() && probe('at start'), RAF_PROBE_START_MS);
+  // verdeckt kommt kein rAF, eine laufende Messung wird verworfen
+  env.onVisibility(() => {
+    cancelStart();
+    if (env.visible()) probe('after resume');
+    else stop();
+  });
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => diagLog.push('net: online'));
   window.addEventListener('offline', () => diagLog.push('net: offline'));
   document.addEventListener('visibilitychange', () => diagLog.push(`app: ${document.visibilityState}`));
   if (typeof window.requestAnimationFrame === 'function') {
-    let stop = () => {};
-    const probe = (when: 'at start' | 'after resume') => {
-      stop();
-      stop = probeRaf(
-        (cb) => window.requestAnimationFrame(cb),
-        (id) => window.cancelAnimationFrame(id),
-        (ms) => diagLog.push(`raf: ${ms}ms ${when}`),
-      );
-    };
-    const start = window.setTimeout(() => document.visibilityState === 'visible' && probe('at start'), RAF_PROBE_START_MS);
-    // nach der Zeile "app: visible" (Listener oben). Verdeckt kommt kein rAF, eine laufende Messung wird verworfen.
-    document.addEventListener('visibilitychange', () => {
-      window.clearTimeout(start);
-      if (document.visibilityState === 'visible') probe('after resume');
-      else stop();
+    // nach dem Listener oben, damit "raf: ... after resume" hinter "app: visible" steht
+    installRafProbe({
+      raf: (cb) => window.requestAnimationFrame(cb),
+      cancel: (id) => window.cancelAnimationFrame(id),
+      delay: (fn, ms) => {
+        const t = window.setTimeout(fn, ms);
+        return () => window.clearTimeout(t);
+      },
+      visible: () => document.visibilityState === 'visible',
+      onVisibility: (fn) => document.addEventListener('visibilitychange', fn),
+      log: (l) => diagLog.push(l),
     });
   }
 }
