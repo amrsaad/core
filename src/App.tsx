@@ -19,6 +19,7 @@ import type { MomentPool } from './moments/types';
 import { Settings } from './screens/Settings';
 import type { Form } from './moments/form';
 import { diagLog } from './lib/diag';
+import { keepPoolOffline } from './lib/offlinePool';
 import { auditCovers } from './lib/overlayAudit';
 import { countSlimmable, slimSaved } from './moments/saved';
 import { takeawayCounts, takeawayLine } from './moments/takeaways';
@@ -101,12 +102,15 @@ export default function App() {
       try {
         const key = await unlockKey();
         if (!key) return setVault({ status: 'locked' });
-        const pool = await decryptJson<MomentPool>(key, `${import.meta.env.BASE_URL}moments/pool.enc`);
+        const poolUrl = `${import.meta.env.BASE_URL}moments/pool.enc`;
+        const pool = await decryptJson<MomentPool>(key, poolUrl);
         // Vertragsprüfung: ungültige Momente werden aussortiert und gezählt, nie geworfen
         const check = validateMoments(pool?.moments);
         if (check.skipped) console.warn('Moments skipped', check.skipped, check.reasons);
         registerHls(check.moments);
         setVault({ status: 'open', skipped: check.skipped, pool: { updatedAt: pool?.updatedAt ?? '', lastRun: pool?.lastRun ?? null, moments: check.moments } });
+        // Offline Stufe 1: nach erfolgreichem Entschlüsseln den Pool im Cache sichern, ohne den Start aufzuhalten
+        if (pool) void keepPoolOffline(poolUrl);
       } catch (e) {
         setVault({ status: 'error', message: e instanceof Error ? e.message : String(e) });
       }
