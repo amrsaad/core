@@ -70,6 +70,7 @@ import { decideRelease, dragOffset, FingerVelocity, GLIDE_SAFETY_MS, glideFrames
 import { saveGate } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
 import { atEnd, EndLedger, isBackground, onLeave } from './background';
+import { setPlayingProbe } from '../lib/appUpdate';
 import { PlayTracker } from './played';
 import { setMood } from '../design/mood';
 import { Status } from '../components/Status';
@@ -3163,6 +3164,13 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   }, [active]);
 
   useEffect(() => onPausedChange(paused), [paused, onPausedChange]);
+  // Offline Stufe 1: ein Neuladen nach einem Update wartet, solange der Player läuft (ein YouTube-IFrame ist von außen nicht zu sehen)
+  const playingRef = useRef<() => boolean>(() => false);
+  playingRef.current = () => {
+    const st = current().st;
+    return st === STATE.PLAYING || (st === STATE.BUFFERING && !userPaused.current);
+  };
+  useEffect(() => setPlayingProbe(() => playingRef.current()), []);
 
   // Formwechsel: Text hält den Player an, Video und Audio spielen weiter
   useEffect(() => {

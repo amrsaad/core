@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { logStartup, watchRejections } from './lib/startDiag';
+import { startServiceWorker } from './lib/appUpdate';
 import { Preview } from './design/Preview';
 import './design/fonts.css';
 import './design/tokens.css';
@@ -17,8 +18,8 @@ import './moments/phone/phone.css';
 import './components/landscape.css';
 import './index.css';
 
-registerSW({ immediate: true });
 logStartup();
+startServiceWorker(registerSW);
 watchRejections();
 
 const design = new URLSearchParams(location.search).get('design');
