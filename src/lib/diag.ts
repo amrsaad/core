@@ -107,10 +107,55 @@ export function foldDiag(s: AppState, lines: readonly DiagEntry[] = diagLog.entr
   return diagEqual(merged, s.diag) ? s : { ...s, diag: merged };
 }
 
+// ---------- Runde 95: Takt von requestAnimationFrame ----------
+// Belegt oder widerlegt auf dem Gerät, ob rAF zeitweise nur alle 33 ms kommt (Stromsparmodus, Rückkehr aus dem Hintergrund). Nur eine Zahl, keine Daten.
+
+/** So viele Bildabstände gehen in den Mittelwert ein */
+export const RAF_PROBE_FRAMES = 20;
+/** Wartezeit vor der Messung nach dem Start, damit der Aufbau der App nicht mitzählt */
+export const RAF_PROBE_START_MS = 1500;
+
+/** Misst den mittleren Abstand von RAF_PROBE_FRAMES Bildern und meldet ihn einmal. Gibt den Abbruch zurück. */
+export function probeRaf(raf: (cb: (t: number) => void) => number, cancel: (id: number) => void, done: (meanMs: number) => void): () => void {
+  let first: number | null = null;
+  let n = 0;
+  let id = 0;
+  let off = false;
+  const step = (t: number) => {
+    if (off) return;
+    if (first === null) first = t;
+    else if (++n >= RAF_PROBE_FRAMES) return done(Math.round((t - first) / n));
+    id = raf(step);
+  };
+  id = raf(step);
+  return () => {
+    off = true;
+    cancel(id);
+  };
+}
+
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => diagLog.push('net: online'));
   window.addEventListener('offline', () => diagLog.push('net: offline'));
   document.addEventListener('visibilitychange', () => diagLog.push(`app: ${document.visibilityState}`));
+  if (typeof window.requestAnimationFrame === 'function') {
+    let stop = () => {};
+    const probe = (when: 'at start' | 'after resume') => {
+      stop();
+      stop = probeRaf(
+        (cb) => window.requestAnimationFrame(cb),
+        (id) => window.cancelAnimationFrame(id),
+        (ms) => diagLog.push(`raf: ${ms}ms ${when}`),
+      );
+    };
+    const start = window.setTimeout(() => document.visibilityState === 'visible' && probe('at start'), RAF_PROBE_START_MS);
+    // nach der Zeile "app: visible" (Listener oben). Verdeckt kommt kein rAF, eine laufende Messung wird verworfen.
+    document.addEventListener('visibilitychange', () => {
+      window.clearTimeout(start);
+      if (document.visibilityState === 'visible') probe('after resume');
+      else stop();
+    });
+  }
 }
 
 /** Netzart für die Video-Zeilen (Issue 22): navigator.connection.effectiveType, sonst "n/a" (Safari kennt es nicht) */

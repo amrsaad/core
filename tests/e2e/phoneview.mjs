@@ -875,6 +875,85 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     if (process.env.PV_ONLY === '83') throw new Error('PV_ONLY');
     }
 
+    // ---------- Runde 95: die Fahrt nach dem Loslassen läuft im Compositor (element.animate), auch wenn rAF nur alle 33 ms kommt ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '95') {
+    sec('Runde 95: Fahrt im Compositor, gedrosseltes rAF');
+    for (const slowRaf of [false, true]) {
+      // gedrosselt: jeder rAF-Rückruf der Seite kommt erst nach 33 ms (Stromsparmodus in WebKit). Die eigene Abtastung läuft über setTimeout.
+      const init = slowRaf ? () => {
+        window.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 33);
+        window.cancelAnimationFrame = (id) => clearTimeout(id);
+      } : undefined;
+      for (const [form, pool, first, next] of [['audio', POOL_W, 132, 130], ['text', POOL_78, 150, 151]]) {
+        const size = SIZES[0];
+        const o = await open(type, size, { pool, tab: form, init });
+        const pg = o.pg;
+        await showMoment(pg, idOf(first));
+        await pg.waitForTimeout(600);
+        await pg.evaluate((id) => window.__core.arrange([id]), idOf(next));
+        await pg.waitForTimeout(500);
+        const T = `R95 ${form}${slowRaf ? ' rAF 33 ms' : ''}`;
+        const want = await pg.evaluate(() => window.__core.queue()[window.__core.idx() + 1]);
+        if (form === 'text') await pg.evaluate(() => { const t = document.querySelector('[data-testid=text-view]'); if (t) t.scrollTop = t.scrollHeight; });
+        await pg.evaluate((release) => {
+          const stage = document.querySelector('.vstage');
+          const y = () => { const t = getComputedStyle(stage).transform; return t === 'none' ? 0 : new DOMMatrixReadOnly(t).m42; };
+          const R = (window.__r95 = { done: false, atUp: null, s: [] });
+          // Blasenphase am Fenster: die Handler der App (pointerup, touchend) sind dann gelaufen, die Fahrt ist gestartet
+          const up = () => {
+            if (R.atUp) return;
+            const a = stage.getAnimations();
+            const last = a[0]?.effect.getKeyframes().at(-1)?.transform ?? '';
+            R.atUp = { anims: a.length, state: a[0]?.playState ?? null, dur: a[0]?.effect.getTiming().duration ?? 0, last, y: y(), t: performance.now() };
+            const tick = () => {
+              R.s.push({ t: performance.now() - R.atUp.t, y: y(), busy: window.__core.motion().busy });
+              if (performance.now() - R.atUp.t < 600) setTimeout(tick, 0);
+              else R.done = true;
+            };
+            tick();
+          };
+          window.addEventListener(release, up);
+        }, form === 'text' ? 'touchend' : 'pointerup'); // Text hört auf Touch, pointerup käme dort vor dem Start der Fahrt
+        const x = size.width / 2;
+        if (form === 'audio') {
+          await pg.mouse.move(x, 650); await pg.mouse.down();
+          for (let i = 1; i <= 6; i++) { await pg.mouse.move(x, 650 - 50 * i); await pg.waitForTimeout(16); }
+          await pg.mouse.up();
+        } else {
+          // der Text-Reiter blättert per Touch (eigene Listener)
+          const cdp = await o.cx.newCDPSession(pg);
+          const touch = (kind, py) => cdp.send('Input.dispatchTouchEvent', { type: kind, touchPoints: kind === 'touchEnd' ? [] : [{ x, y: py }] });
+          await touch('touchStart', 650);
+          for (let i = 1; i <= 6; i++) { await touch('touchMove', 650 - 50 * i); await pg.waitForTimeout(16); }
+          await touch('touchEnd');
+        }
+        await waitFor(pg, () => window.__r95.done, undefined, 4000, true);
+        await waitFor(pg, () => !window.__core.motion().busy, undefined, 3000, true);
+        await pg.waitForTimeout(900);
+        const R = await pg.evaluate(() => window.__r95);
+        const end = await pg.evaluate(() => {
+          const els = [...document.querySelectorAll('.vstage, .vui, .vtext-wrap')];
+          return { inline: els.map((e) => e.style.transform), anims: els.reduce((n, e) => n + e.getAnimations().filter((a) => !(a instanceof CSSTransition)).length, 0), id: window.__core.moment().id, line: window.__core.diag().filter((l) => l.startsWith('swipe: ')).at(-1) ?? '' };
+        });
+        const target = -size.height;
+        const arrive = R.s.find((v) => Math.abs(v.y - target) <= 0.5 || !v.busy);
+        // Wechsel der gezeigten Lage während der Fahrt: Abstand der Zeitpunkte, an denen sich y ändert
+        const steps = [];
+        for (let i = 1; i < R.s.length && R.s[i].busy && R.s[i].y > target + 0.5; i++) if (Math.abs(R.s[i].y - R.s[i - 1].y) > 0.5) steps.push(R.s[i].t);
+        const gaps = steps.slice(1).map((t, i) => t - steps[i]);
+        r.notes[`${T} Messung`] = { atUp: R.atUp, arriveMs: arrive && Math.round(arrive.t), steps: steps.length, minGap: gaps.length ? Math.round(Math.min(...gaps)) : null, line: end.line };
+        c[`${T}: beim Loslassen läuft auf der Bühne eine Animation auf den Endwert (Compositor)`] = R.atUp?.anims === 1 && R.atUp.state === 'running' && R.atUp.dur >= 90 && R.atUp.dur <= 140 && R.atUp.last.includes(`${target}px`);
+        c[`${T}: nach dem Ankommen steht transform auf der Ruhelage, keine Animation hängt, die erwartete Karte steht`] = end.inline.every((v) => v === '') && end.anims === 0 && end.id === want;
+        c[`${T}: die Fahrt ist nach höchstens 300 ms am Ziel`] = !!arrive && arrive.t <= 300;
+        c[`${T}: Zeile endet mit rAF-Abstand und Kennung c`] = / \d+Hz raf (\d+|-)\/(\d+|-)ms c$/.test(end.line);
+        if (slowRaf) c[`${T}: die Bühne kommt in feineren Schritten als 33 ms voran (nicht an rAF gebunden)`] = steps.length >= 3 && Math.min(...gaps) < 25;
+        c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+        await o.browser.close();
+      }
+    }
+    if (process.env.PV_ONLY === '95') throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 81: Wisch in den Video-Reiter ohne Tipp zeigt die Tippfläche, kein Wechsel, kein skip, Tipp startet ----------
     if (!process.env.PV_ONLY || process.env.PV_ONLY === '81') {
     sec('Runde 81: Wisch in den Video-Reiter wartet mit der Tippfläche, Tipp startet mit Ton');

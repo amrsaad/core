@@ -3435,6 +3435,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   navRef.current = navigate;
 
   // Messung: verlorene Frames von Aufsetzen bis 600 ms nach dem Loslassen (gleiches Fenster wie tests/e2e/swipe.mjs)
+  // Runde 95: die rAF-Schleife misst nur den Hauptfaden. Die Schlussbewegung der Handy-Ansicht fährt per element.animate im Compositor (Kennung " c" in der Zeile),
+  // verlorene Frames in der Fahrt heißen dort nicht, dass die Karte sichtbar ruckelt.
   const startMeter = () => {
     const m = meter.current;
     window.clearTimeout(m.tail);
@@ -3471,7 +3473,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     if (si.on && phoneRef.current) {
       si.on = false;
       si.n += 1;
-      if (swipeLogged(si.n)) diag.current.push(swipeLine({ tab: formRef.current, ts: m.ts, release: si.release, glideEnd: si.glideEnd, finger: si.finger, start: si.start, dur: si.dur }));
+      if (swipeLogged(si.n)) diag.current.push(swipeLine({ tab: formRef.current, ts: m.ts, release: si.release, glideEnd: si.glideEnd, finger: si.finger, start: si.start, dur: si.dur, compositor: true }));
     }
     later(() => updateRef.current((x) => ({ ...x, swipeFrames: addFrames(x.swipeFrames, sample) })));
   };
