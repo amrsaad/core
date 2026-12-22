@@ -25,6 +25,7 @@ export function createUpdateCheck(d: CheckDeps): () => Promise<void> {
   return async () => {
     if (!d.online() || d.now() - last < UPDATE_EVERY_MS) return;
     last = d.now();
+    d.log('sw: update check');
     try {
       await d.update();
     } catch {
@@ -89,10 +90,16 @@ export function appBusy(doc: Pick<Document, 'querySelectorAll' | 'activeElement'
 export function startServiceWorker(register: (o: { immediate: boolean; onNeedReload: () => void }) => unknown): void {
   const log = (line: string) => diagLog.push(line);
   const sw = typeof navigator !== 'undefined' && 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+  log(`sw: controlled ${sw?.controller ? 'yes' : 'no'}`);
   const gate = createReloadGate({ busy: () => appBusy(), reload: () => window.location.reload(), log });
   register({ immediate: true, onNeedReload: gate.request });
   if (!sw) return;
   const check = createUpdateCheck({ online: () => navigator.onLine !== false, now: () => Date.now(), update: () => sw.ready.then((r) => r.update()), log });
+  void sw.ready.then((r) =>
+    r.addEventListener('updatefound', () => {
+      if (sw.controller) log('sw: update found');
+    }),
+  );
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void check();
     else gate.hidden();
