@@ -5324,7 +5324,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         </div>
       )}
       {!stackOn && !ph && <div className="vprogress" style={{ transform: `scaleX(${progress})` }} />}
-      {!forYou && <Status kind={statusKind} audio={form === 'audio'} />}
+      {!forYou && <Status kind={statusKind} form={form} />}
 
       <div
         className="vgesture no-callout"

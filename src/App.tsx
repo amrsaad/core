@@ -35,7 +35,7 @@ const ICONS: Record<Tab, JSX.Element> = {
 const NAMES: Record<Tab, string> = { feed: 'Feed', saved: 'Saved', settings: 'Settings' };
 const NAV_H = 56;
 
-type Vault = { status: 'loading' } | { status: 'locked' } | { status: 'error'; message: string } | { status: 'open'; pool: MomentPool; skipped: number };
+type Vault = { status: 'loading' } | { status: 'locked' } | { status: 'error'; message: string; offline: boolean } | { status: 'open'; pool: MomentPool; skipped: number };
 
 export default function App() {
   const [state, update, replace, access] = useAppState();
@@ -112,7 +112,7 @@ export default function App() {
         // Offline Stufe 1: nach erfolgreichem Entschlüsseln den Pool im Cache sichern, ohne den Start aufzuhalten
         if (pool) void keepPoolOffline(poolUrl);
       } catch (e) {
-        setVault({ status: 'error', message: e instanceof Error ? e.message : String(e) });
+        setVault({ status: 'error', message: e instanceof Error ? e.message : String(e), offline: navigator.onLine === false });
       }
     })();
   }, []);
@@ -158,7 +158,8 @@ export default function App() {
 
   if (!state || vault.status === 'loading' || review === null) return <div className="vload h-[100dvh]" style={{ background: 'var(--stage)' }} />;
   if (vault.status === 'locked') return <Unlock />;
-  if (vault.status === 'error') return <Locked text={`Could not load the pool (${vault.message}). The first start needs internet.`} />;
+  if (vault.status === 'error')
+    return <Locked text={vault.offline ? 'Offline and nothing saved yet. Open once with internet.' : `Could not load the pool (${vault.message}). The first start needs internet.`} />;
 
   const showBar = tab === 'feed' ? paused : true;
   const dark = tab === 'feed';

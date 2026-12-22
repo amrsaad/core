@@ -1,4 +1,5 @@
 import type { IconName } from './icons';
+import type { Form } from '../moments/form';
 
 /**
  * Status (Entscheidung 22E und 40, Ergänzung 03.11.): eine Zeile unter den Reitern, ein Zustand zugleich.
@@ -32,8 +33,18 @@ export function statusOf(i: StatusInput): StatusKind | null {
   return null;
 }
 
+/**
+ * Offline je Reiter, nur was der Code wirklich kann: Text liest aus dem Pool im Cache. Audio speichert nichts auf dem Gerät (Brief 22,
+ * der Vorrat sind Audio-Elemente im Speicher), Videos kommen von YouTube oder als Stream aus dem Netz.
+ */
+export const STATUS_TEXT_OFFLINE: Record<Form, string> = {
+  text: 'Offline, reading works',
+  audio: 'Offline, audio needs internet',
+  video: 'Offline, videos need internet',
+};
+
 export const STATUS_TEXT: Record<StatusKind, string> = {
-  offline: 'Offline, playing from your device',
+  offline: STATUS_TEXT_OFFLINE.text,
   sync: 'Sync failed, will retry',
   next: 'Next is ready',
   loading: 'Loading',
@@ -43,6 +54,13 @@ export const STATUS_TEXT: Record<StatusKind, string> = {
 
 /** Der Audio-Start aus dem Netz behält den Hinweis zum Bildschirm (iOS hält sonst den Ton an) */
 export const STATUS_TEXT_AUDIO_LOADING = 'Loading, keep screen on';
+
+/** Text der Zeile für den aktuellen Reiter */
+export function statusText(kind: StatusKind, form: Form): string {
+  if (kind === 'offline') return STATUS_TEXT_OFFLINE[form];
+  if (kind === 'loading' && form === 'audio') return STATUS_TEXT_AUDIO_LOADING;
+  return STATUS_TEXT[kind];
+}
 
 export const STATUS_ICON: Record<StatusKind, IconName> = {
   offline: 'wifi-slash',
