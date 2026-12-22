@@ -1,0 +1,40 @@
+{
+ "at": "2026-12-22T06:10:19.945Z",
+ "checks": {
+  "firstStart": true,
+  "workerControls": true,
+  "poolCached": true,
+  "textTabOnline": true,
+  "noOfflineLineOnline": true,
+  "workerIsOffline": true,
+  "offlineStart": true,
+  "offlineControlled": true,
+  "offlinePoolCached": true,
+  "cardShowsText": true,
+  "statusReading": true,
+  "swipeToNext": true,
+  "nextShowsText": true,
+  "markedRead": true,
+  "statusAudio": true,
+  "statusVideo": true,
+  "statusGoes": true,
+  "diagFirstStart": true,
+  "diagOfflineStart": true,
+  "noPageErrors": true
+ },
+ "notes": {
+  "cards": [
+   "os0:1",
+   "os1:1"
+  ],
+  "diag": [
+   "sw: controlled no",
+   "sw: pool cached no",
+   "sw: pool stored",
+   "sw: controlled yes",
+   "offline: start from cache",
+   "sw: pool cached yes"
+  ],
+  "errors": []
+ }
+}
