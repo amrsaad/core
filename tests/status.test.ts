@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STATUS_ORDER, STATUS_TEXT, statusOf, type StatusInput } from '../src/components/status';
+import { STATUS_ORDER, STATUS_TEXT, STATUS_TEXT_AUDIO_LOADING, STATUS_TEXT_OFFLINE, statusOf, statusText, type StatusInput } from '../src/components/status';
 
 const none: StatusInput = { offline: false, syncError: null, loading: false, background: false, muted: false };
 
@@ -26,7 +26,17 @@ describe('Status: ein Zustand, feste Rangfolge (Entscheidung 22E)', () => {
     }
     expect(seen).toEqual(STATUS_ORDER);
   });
+  it('Offline sagt je Reiter, was geht', () => {
+    expect(statusText('offline', 'text')).toBe('Offline, reading works');
+    expect(statusText('offline', 'audio')).toBe('Offline, audio needs internet');
+    expect(statusText('offline', 'video')).toBe('Offline, videos need internet');
+  });
+  it('die übrigen Texte hängen nur beim Laden im Audio am Reiter', () => {
+    expect(statusText('loading', 'audio')).toBe(STATUS_TEXT_AUDIO_LOADING);
+    expect(statusText('loading', 'video')).toBe(STATUS_TEXT.loading);
+    expect(statusText('muted', 'audio')).toBe(STATUS_TEXT.muted);
+  });
   it('Texte ohne Gedankenstrich und ohne Semikolon', () => {
-    for (const t of Object.values(STATUS_TEXT)) expect(t).not.toMatch(/[–—;]/);
+    for (const t of [...Object.values(STATUS_TEXT), ...Object.values(STATUS_TEXT_OFFLINE)]) expect(t).not.toMatch(/[–—;]/);
   });
 });
