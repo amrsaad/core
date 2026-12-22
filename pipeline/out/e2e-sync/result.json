@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T10:32:37.130Z",
+ "at": "2026-12-22T04:33:01.545Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "x0o2 sync: first upload released (sync now) after 3.2 s",
-    "x0o2 sync: packed 2 kB to 1 kB in 13 ms",
-    "x0o2 sync: PUT ok 2 kB in 0.0 s",
-    "x0o2 app: hidden"
+    "eco1 sync: first upload released (sync now) after 3.2 s",
+    "eco1 sync: packed 2 kB to 1 kB in 11 ms",
+    "eco1 sync: PUT ok 2 kB in 0.0 s",
+    "eco1 app: hidden"
    ],
-   "writeDelayMs": 10040,
+   "writeDelayMs": 10036,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 376,
+   "lastSyncShownMs": 350,
    "syncDisplay": [
     {
-     "at": 376,
+     "at": 350,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 26,
    "diagSample": [
-    "9se2 sync: first upload released (sync now) after 3.1 s",
-    "9se2 sync: packed 2 kB to 1 kB in 15 ms",
-    "9se2 sync: PUT ok 2 kB in 0.0 s",
-    "9se2 app: hidden"
+    "bbeo sync: first upload released (sync now) after 3.1 s",
+    "bbeo sync: packed 2 kB to 1 kB in 15 ms",
+    "bbeo sync: PUT ok 2 kB in 0.0 s",
+    "bbeo app: hidden"
    ],
-   "writeDelayMs": 10029,
+   "writeDelayMs": 10027,
    "keyProbeB": {
     "raw": true,
     "gh": true,
