@@ -1,0 +1,75 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-22",
+ "records": [
+  {
+   "sourceId": "wiki:de:St. Anton am Arlberg",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/St._Anton_am_Arlberg",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/22",
+    "status": 200
+   },
+   "title": "St. Anton am Arlberg",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "St. Anton am Arlberg ist eine Gemeinde mit 2296 Einwohnern im Bezirk Landeck im österreichischen Bundesland Tirol. Sie liegt am Fuße des Arlbergs an der Landesgrenze zwischen Tirol und Vorarlberg. Das Dorf St. Anton ist deren Hauptort und war ein bedeutender Passort. Das Gebiet ist durch das Skigebiet Ski Arlberg bekannt, das fünftgrößte weltweit, einer der bekanntesten Wintersportorte und gilt als eine Wiege des alpinen Skifahrens."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-22T04:25:17.536Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/St._Anton_am_Arlberg": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Galina Iwanowna Ustwolskaja",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Galina_Iwanowna_Ustwolskaja",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/22",
+    "status": 200
+   },
+   "title": "Galina Iwanowna Ustwolskaja",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Galina Iwanowna Ustwolskaja war eine russische Komponistin."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-22T04:25:17.536Z"
+  },
+  {
+   "sourceId": "wiki:de:Bonner Vereinbarung",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Bonner_Vereinbarung",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/22",
+    "status": 200
+   },
+   "title": "Bonner Vereinbarung",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Bonner Vereinbarung war eine Absichtserklärung, mit der die erste Afghanistan-Konferenz am 5. Dezember 2001 auf dem Petersberg bei Bonn abgeschlossen wurde. Sie diente dem Aufbau einer neuen staatlichen Struktur (Transition) in Afghanistan unter Leitung der Vereinten Nationen, um die unterschiedlichen Stammesinteressen im Innern zu befrieden."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-22T04:25:17.536Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Bonner_Vereinbarung": 200
+   }
+  }
+ ]
+}
