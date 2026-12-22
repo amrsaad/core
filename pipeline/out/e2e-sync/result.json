@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T04:33:01.545Z",
+ "at": "2026-12-22T06:08:01.446Z",
  "runs": [
   {
    "browser": "webkit",
@@ -107,14 +107,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 26,
+   "diagLines": 27,
    "diagSample": [
-    "eco1 sync: first upload released (sync now) after 3.2 s",
-    "eco1 sync: packed 2 kB to 1 kB in 11 ms",
-    "eco1 sync: PUT ok 2 kB in 0.0 s",
-    "eco1 app: hidden"
+    "217r sync: first upload released (sync now) after 3.2 s",
+    "217r sync: packed 2 kB to 1 kB in 11 ms",
+    "217r sync: PUT ok 2 kB in 0.0 s",
+    "217r app: hidden"
    ],
-   "writeDelayMs": 10036,
+   "writeDelayMs": 10040,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 350,
+   "lastSyncShownMs": 399,
    "syncDisplay": [
     {
-     "at": 350,
+     "at": 398,
      "t": "Last sync: just now"
     }
    ],
@@ -263,14 +263,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 26,
+   "diagLines": 27,
    "diagSample": [
-    "bbeo sync: first upload released (sync now) after 3.1 s",
-    "bbeo sync: packed 2 kB to 1 kB in 15 ms",
-    "bbeo sync: PUT ok 2 kB in 0.0 s",
-    "bbeo app: hidden"
+    "gvoh sync: first upload released (sync now) after 3.1 s",
+    "gvoh sync: packed 2 kB to 1 kB in 15 ms",
+    "gvoh sync: PUT ok 2 kB in 0.0 s",
+    "gvoh app: hidden"
    ],
-   "writeDelayMs": 10027,
+   "writeDelayMs": 10021,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 145,
+   "lastSyncShownMs": 144,
    "syncDisplay": [
     {
-     "at": 145,
+     "at": 144,
      "t": "Last sync: just now"
     }
    ],
