@@ -1,0 +1,774 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-23",
+ "records": [
+  {
+   "sourceId": "arxiv:2612.36631",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36631",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Flattened or Caricatured? Grounding LLM Social Simulators in Cross-Event Behavioral Habitus",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Flattened or Caricatured? Grounding LLM Social Simulators in Cross-Event Behavioral Habitus",
+    "abstract": "LLM social simulators are used to anticipate how an online crowd reacts to a rumour. In real rumour events, the share of doubting comments can snowball from low to high, a rise often started by habitual skeptics (users who doubted in earlier events). Compared with the same real users, LLMs given a profile flatten the doubt gap between habitual skeptics and others, while those reading past comments caricature it. Simulated crowds doubt too early, damping the snowball or overshooting it once official posts enter the stream. HabitusSim learns each user's habitus (a durable tendency to act) from past events, feeds it to an LLM agent as soft tokens and calibrates the agent to observed group doubt rates. On held-out events it beats LLM-agent and frontier simulators on all seven crowd metrics (trajectory error 0.165 against 0.276) and puts the doubt in the right agents. Replacing the 5% most skeptical agents lowers crowd doubt, unlike a random 5%, and at 10% the untouched agents doubt 6.7% less."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:30:04Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36630",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36630",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "DeltaMap: Learning Node-Level Decisions from Physical Feedback with Selective Tree Search for Technology Mapping",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "DeltaMap: Learning Node-Level Decisions from Physical Feedback with Selective Tree Search for Technology Mapping",
+    "abstract": "Technology mapping typically relies on synthesis-stage area and delay estimates, which do not consistently predict physical outcomes. Placement and routing provide direct physical feedback, but obtaining it is costly and requires complete mappings, making it difficult to search many coupled cut-cell decisions. We observe that revisiting only a small fraction of a default mapper's decisions can substantially improve placement wirelength. Motivated by this finding, we present DeltaMap, which selects structurally influential AIG nodes and learns alternative cut-cell choices from physical feedback. Circuit structure, partial-mapping features, recent decisions, and candidate-input geometry inform selective tree search. Terminal returns train state values, while root visit distributions and weighted sibling comparisons translate search outcomes into local action preferences. With limited placement evaluations, allowing changes at only 15% of AND nodes reduces geometric-mean post-placement half-perimeter wirelength (HPWL) by 9.49% across 16 EPFL designs relative to ABC's &nf mapper. On eight IWLS'05 designs, the HPWL-selected mappings also reduce geometric-mean routed worst negative slack (WNS) and total negative slack (TNS) violation magnitudes by 20.33% and 11.18%, respectively."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:30:03Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36623",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36623",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Context, Not Craft: Situational Context Outweighs Prompting Techniques in LLM Decision Support",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Context, Not Craft: Situational Context Outweighs Prompting Techniques in LLM Decision Support",
+    "abstract": "Can better prompts compensate for missing information when managers consult large language models (LLMs) on decisions? Prompting advice has shifted toward context engineering, yet the relative weight of situational information, prompting techniques and model choice remains unclear for decisions without a single objectively correct answer. In a fully crossed experiment, three frontier LLMs (April 2026 versions) answered 20 expert-validated operational decision scenarios under three role framings, two levels of situational context and three prompting techniques. The 1,080 recommendations were coded for decision-process quality (PrOACT, 0-5), blind to model and technique, with 25% independently double-coded. Differences between scenarios accounted for more variance (28%) than all prompt and model choices combined (17%). About 95 added words of situational detail raised quality by 0.77 points, compared with 0.44 for a chain-of-thought instruction (difference 0.33, 95% CI [0.14, 0.52]), and improved the mean in 19 of 20 scenarios. A rich brief with a plain instruction outscored a basic brief with step-by-step reasoning (3.09 vs. 2.79). The context effect kept 92% of its size after adjustment for response length, whereas the difference between the two highest-scoring models became nonsignificant. Role framing and single-pass self-refinement produced no average gain. Selecting and communicating decision-specific information appears to be a central managerial contribution to LLM decision support."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:25:37Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36608",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36608",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "What Do Named Embedding Scores Measure? A Framework for Validating Their Interpretation in Psychological Measurement",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "What Do Named Embedding Scores Measure? A Framework for Validating Their Interpretation in Psychological Measurement",
+    "abstract": "Psychometrics measures people from their responses but usually describes the materials they respond to by experts' codes or word counts. Named scores derived from text embeddings describe each text on many named coordinates, yet the usual evidence, accurate prediction of item difficulty, reproducibility and correspondence with learners' responses, would remain unchanged if the names were reassigned. This study proposes a framework of three perspectives, Foundation, Interpretation and Application, linked by one principle: evidence unchanged when two interpretations are exchanged cannot distinguish them. It was applied to contextual scores, which score an item's embedding on 3,253 keywords estimated from external texts, for 337 calibrated mathematics items answered by 6,148 students. The scores kept most of the embedding's prediction of difficulty (*R*^2^ = .550 against .584), as did the keyword bank turned at random (.554). The 42 scores named by the platform's subjects distinguished their items (area under the curve = .800, against .553 for reassigned names) and tracked residual response associations more strongly than 99 matched keyword sets, whereas their prediction of difficulty was ordinary among those sets. Searching the bank by name placed 5.02 target items among the first ten, against 1.31 for reassigned names and 3.29 for word counts, and at least one of an item's three highest of 42 declared names matched its recorded subjects for .816 of items, against .568 for word counts, whereas a raw embedding classified items by content better. The item bank informed model choices, and performance on another bank remains untested."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:16:24Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36607",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36607",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Skydive-Neo: An Open-Source Native Full-Duplex Voice Computer-Use Agent",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Skydive-Neo: An Open-Source Native Full-Duplex Voice Computer-Use Agent",
+    "abstract": "Full-duplex interaction matters. It lets a computer-use agent (CUA) listen, perceive a live graphical user interface (GUI), and act without turn-locked waiting. OpenAI's recent release of Skydive demonstrated a major leap in desktop agency by uniting native voice interaction, live mid-task voice steering, and near-instantaneous action responsiveness, yet it remains closed-source while open efforts only wrap off-the-shelf models. Training an open-source native full-duplex voice CUA is hard because end-to-end audio fine-tuning degrades semantic comprehension and visual grounding, automatic speech recognition (ASR) cascades stall until utterance completion while stripping paralinguistic cues and hallucinating on transcription errors, and dual-backbone speech models suffer audio-visual clock tearing. Observing that a frozen vision-language model (VLM) backpropagates exact input gradients and serves as its own text teacher while continuous hidden states preserve vocal stress and pause cues absent from text, we introduce Skydive-Neo. This native full-duplex voice CUA jointly aligns a causal audio adapter and slot-selective CrossLink ports (0.43% VLM ports, zero added latency) onto a frozen 27B VLM along one interleaved 128K causal spine, and distills a post-hoc Multi-Token Prediction (MTP) organ. Zero-CE self-distillation cuts cross-modal KL by 58.3%, reaching 47.50% on synthesized-voice OSWorld-Verified (approaching closed-source Skydive at approximately 51.76% vs. 60.00% text input) and preserving 91.67% spoken GUI accuracy (0.0 px drift). Across Skydive-12, Skydive-Real-20, and live macOS deployment, speech-overlapped MTP lifts lossless decoding from 44.5 to 208.5 TPS (470 ms response at TP=2) and 662.6 TPS (313 ms voice TTFT at TP=8), charting a zero-drift asynchronous path from CUAs to physical agents."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:16:02Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36607": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36606",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36606",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Is Optimal Status Enough? Incremental Polyhedral Diagnostics for Optimization Modeling with LLMs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Is Optimal Status Enough? Incremental Polyhedral Diagnostics for Optimization Modeling with LLMs",
+    "abstract": "A solver can return OPTIMAL for a wrong optimization model. Existing large language model (LLM) methods assemble complete scripts in text space and check only the terminal status, missing silent errors and failing to localize faulty constraints: 71.4% of zero-shot failures return a wrong finite optimum, and iterative repair fixes none of them. We introduce OR-Kernel, a training-free kernel that shifts diagnostics from text review to the polyhedral structure of the evolving model. From a base skeleton and constraint plan, OR-Kernel pushes blocks onto a live push/pop stack and uses standard solver queries (LP cut margins, extreme rays, and irreducible inconsistent subsystems) for local repair. An event-driven gate triggers terminal auditing only on formal alerts (Big-$M$ bleed, non-convex cones, or missing integrality), with a no-regression guard preserving valid solutions. Across eight benchmarks and six LLMs, OR-Kernel (1) reaches 82.1% Macro and 85.5% Micro Pass@1 on DeepSeek-V4.1-Flash, outperforming all baselines; (2) uses 1.16x output tokens while skipping terminal audit calls on 83.9% of instances; and (3) improves six backbones by +6.0 to +15.9 Macro points, with Qwen3.5-9B matching fine-tuned SIRL (32B)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:16:00Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36600",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36600",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "BBM: Brain-Body Models for Real-Time Embodied Intelligence",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "BBM: Brain-Body Models for Real-Time Embodied Intelligence",
+    "abstract": "Autoregressive language models condition on a fixed input per turn and define no distribution over whether to act at a given moment. End-to-end embodied models couple cognition and motor control: action-space changes may require retraining, and running the full model on every observation slows response. We address both by organizing computation and learning by physical time scales: semantic decisions span sub-second to tens of seconds across devices, motor control needs millisecond, mechanism-specific feedback, and each receives learning signals at a different rate. We introduce the Brain-Body Model (BBM), separating a cloud brain from edge bodies across a single timestamped, full-duplex event stream. Its main loop, the cerebellum, is a clock-driven decoder reading the active window and retrieved memories each tick to model a distribution over action sets: the empty set means silence, deferring to slow reasoning is a symbol in the same output space, and outcomes return asynchronously as events. The cerebrum (slow reasoning) and hippocampus (memory) share the same parameters. Bodies close control loops locally and learn continually during execution, leaving the brain unchanged as bodies attach, swap, or become skilled. Initialized from a 35B-class multimodal language model, our reference implementation realizes part of BBM (implemented and design parts are marked). With only the cerebellum at 1 tick/s, all 420 silent ticks of 450 yield legal action sets within one period at 0.6 s median latency (the 30 deferral ticks are illegal without the slow path). Connected to an event-level simulated phone and a simulated arm, one brain completes 30/30 trials each of mid-flight stopping and pre-attachment instructions; alone, a body raises new-scene grasp success from 64.6% to 99.7% in 144 executions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:08:32Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36600": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36593",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36593",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "One Model, Two Roles: Integrating Input Moderation into Conversational Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "One Model, Two Roles: Integrating Input Moderation into Conversational Language Models",
+    "abstract": "Deployed large language models (LLMs) are usually protected by a separate guard model that classifies each request before the assistant answers. This dual-model design introduces additional memory requirements, inference computation, and operational complexity, as both networks must be deployed and maintained. We ask whether one model can do both jobs. We fine-tune Qwen3-1.7B to begin every response with a short safety tag, <safety>safe|unsafe</safety>, that classifies the user's request, followed by its normal answer. To preserve the assistant's original response behavior, we employ self-distillation by using responses generated by the base model as training targets. This encourages the fine-tuned model to retain the original model's response patterns while learning the additional safety-classification task. We compare the tagged model with a classification head, tag-only fine-tuning, a prompted zero-shot classifier, and refusal-based detection, all based on the same Qwen3-1.7B model. The trained systems use the same Aegis 2.0 training examples. We use a non-inferiority test on F1 with paired bootstrap intervals over three seeds. On the Aegis 2.0 test set, the tagged model reaches an F1 of 0.853 and an AUROC of 0.920, against 0.865-0.871 and 0.932-0.938 for the dedicated classifiers, and its F1 is non-inferior to both at a three-point margin. Most of the remaining difference is in recall (1.7-2.7 points lower), while precision is nearly unchanged. On XSTest it flags 29% of safe but sensitive-sounding prompts, compared with 42-44% for the dedicated classifiers. General capability is largely preserved: IFEval is unchanged (0.665 against 0.664) and GSM8K drops by 1.3 points. These results suggest that a unified assistant-and-guard architecture can reduce the model-serving footprint while maintaining competitive safety detection performance, although a modest recall gap remains."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T09:05:12Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36593": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36580",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36580",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "OmniZPD: Token Compression via Policy Optimization and Self-Distillation for Omni-Modal Reasoning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "OmniZPD: Token Compression via Policy Optimization and Self-Distillation for Omni-Modal Reasoning",
+    "abstract": "Omni-modal large language models (OmniLLMs) suffer from high inference costs due to dense audio-visual token redundancy. Existing token compression methods often discard reasoning-critical evidence, as sparse final-answer rewards fail to supervise intermediate thinking processes. We propose \\textbf{OmniZPD}, an efficient compression framework integrating policy optimization and self-distillation. OmniZPD features a unified, ratio-conditioned selector that jointly evaluates audio-visual token importance based on queries, compression budgets, and local cross-modal contexts. Keeping the backbone frozen, we optimize the selector using a bounded reward that combines task correctness with self-distillation feedback, enforcing consistent reasoning predictions between full and compressed inputs. At inference, a single trained selector deterministically prunes tokens and flexibly adapts to varying retention budgets without retraining. Experiments across multiple omni-modal reasoning benchmarks show that OmniZPD significantly outperforms existing baselines, achieving a 2.79x prefill speedup while retaining 91.8\\% of the full-input accuracy with merely 20\\% of audio-visual tokens."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:58:50Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36575",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36575",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Why Can More Uncertain Language Models Generate Less Diverse Outputs?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Why Can More Uncertain Language Models Generate Less Diverse Outputs?",
+    "abstract": "Increasing token entropy is a common way to encourage exploration in on-policy RL, yet it does not guarantee more diverse rollouts. The reason is that local randomness is not global diversity: when effective memory is limited, next-token prediction becomes more uncertain (higher token entropy), but long-range correlations weaken. Without cross-token consistency, local lexical fluctuations average out over a sequence, making word frequencies more similar across responses. In a two-source Bernoulli mixture, we prove that response-level word-frequency variance can vanish even as excess cross-entropy per token approaches zero. Experiments on Pythia-160M and Pythia-410M confirm this effect: limiting context to 16 tokens raises mean next-token entropy on shared prefixes, yet reduces function-word frequency variance across free-generated rollouts -- with weaker cross-segment covariance accounting for 76% and 70% of the respective declines."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:56:45Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36575": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36574",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36574",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking",
+    "abstract": "Pointwise neural rerankers are widely deployed for their O(N) inference efficiency, yet learning them effectively involves balancing within-query discrimination against cross-query score consistency. Hard pointwise targets discard distinctions between relevance grades, whereas listwise ranking objectives are shift-invariant and lack an absolute anchor, leading to cross-query scale drift that degrades global thresholding. We propose BandRank, an interval-anchored ListMLE training framework. BandRank couples ListMLE with a smooth two-sided softplus penalty defined over query-shared score bands, encouraging predictions to remain within grade-specific intervals while ListMLE governs the relative ordering. To evaluate cross-query score reliability, we examine threshold transfer using transferred balanced accuracy (tr.BA) under frozen validation cuts. On the MultiVENT 2.0 video benchmark, BandRank improves on the previous state of the art by 7.6 points in nDCG@5 and 5.1 points in Recall@5, while improving lower-boundary tr.,BA over a controlled pointwise BCE baseline by 2.1 points on verified judged negatives (70.4% vs. 68.3%) and by 6.1 points in full-pool candidate filtering under an unjudged-as-negative proxy (85.6% vs. 79.5%). Furthermore, BandRank transfers thresholds stably even under calibration-data scarcity, and the same objective and band layout carry over to visual document (MMDocIR) and text passage (TREC DL) reranking. Code is available at https://github.com/qyx1121/BandRank"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:55:06Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36574": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36569",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36569",
+   "urlStatus": 404,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Certified Private Task Adaptation for Trustworthy AI: A Model-Agnostic Framework",
+    "abstract": "A practical question in trustworthy AI is whether further training can reduce an existing predictor's expected squared prediction error (risk) by a specified amount. Before accessing the protected records reserved for further training, we bound the largest reduction attainable within a specified family. For bounded scalar regression, we fix a public encoder and a finite public partition tree independently of protected records. We use only the encoder's outputs. A dynamic program uses differentially private statistics to prune the tree, assign an index to each retained leaf, and select a decoder from a finite public catalog. The joint release of statistics, predictors, risk bounds, and training decisions satisfies pure central differential privacy for training and assessment records. For each new input, we randomize its assigned index under pure local differential privacy and decode the result. Using an independent assessment sample, we obtain an upper confidence bound on the existing predictor's risk and a lower confidence bound on the minimum risk in the family. For binary targets on a fixed finite pool, we use a single release of differentially private assessment counts to fit a predictor and obtain simultaneous confidence bounds on all pairwise risk differences in the finite family. In our study on the Covertype dataset, we demonstrate that the assessment can provide sufficient statistical evidence to justify retaining the existing predictor without further training on protected records. Using only the released statistics and public information, an independent analyst can recompute the upper confidence bound on the largest attainable risk reduction and verify that it falls below the requested reduction."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:51:35Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36569": 404
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36559",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36559",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Who Modulates Verbatim Memorization? Identifying One Single Neuron to Reduce It yet Preserve LLM Capability",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Who Modulates Verbatim Memorization? Identifying One Single Neuron to Reduce It yet Preserve LLM Capability",
+    "abstract": "Large language models (LLMs) have demonstrated remarkable progress in various domains, but their increasing capabilities have also introduced various safety concerns. One such concern is verbatim memorization, which can lead to serious risks of privacy and copyright problems. Although previous studies have investigated the mechanisms underlying verbatim memorization and proposed corresponding mitigation strategies, methodological limitations have led prior studies to focus primarily on attention-related components, which in turn has motivated mitigation strategies that can induce excessive repetitive text generation. In this work, we revisit verbatim memorization from the perspective of FFN neurons using a mechanistic interpretability approach. We propose \"V-NERVE\", a novel framework that systematically identifies a single neuron called V-Neuron. Intervening on this single neuron is sufficient to substantially reduce the degree of verbatim memorization in model outputs across semantically distinct datasets, while also controlling repetitive text generation and preserving LLM capability. While reducing verbatim memorization by over 70% across five models, our method increases LAMBADA perplexity by only 9.6% on average, 4 times lower than 37.9% given by existing SOTA attention-based intervention, and generates 2-5 times fewer repetitive tokens across datasets."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:48:02Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36552",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36552",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Knowing How to Profile: Difficulty-Adaptive Inference for Reliable User Profiling",
+    "abstract": "User-profile inference derives multiple user attributes from historical interactions for personalized applications. These interactions provide evidence for inference that can be explicit, distributed across messages, internally conflicting, or insufficient, making inference difficulty user and attribute specific. Although large language models improve profile inference, they can still produce plausible but unsupported conclusions when evidence is weak. Confidence calibration and rejection of low-confidence predictions mitigate this risk, but post-hoc thresholding only filters existing candidates. In our reproduction, stricter thresholds sharply reduce coverage while looser thresholds leave selective risk high. We propose Difficulty-Adaptive User Profile Inference (DAUPI), which diagnoses evidence states and routes each attribute to direct extraction, evidence aggregation, or conflict verification. Final acceptance requires both traceable evidence support and calibrated confidence, while unresolved attributes remain Unknown. Our experiments show that DAUPI achieves the highest harmonic mean of selective accuracy and coverage among the evaluated systems, reaching 78.75%, and also the highest effective correct rate."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:43:32Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36552": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36549",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36549",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
+    "abstract": "Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but its sequence-level rewards provide only a coarse signal for credit assignment. Cheaper alternatives to process reward models and Monte Carlo sampling use the likelihood of the correct answer as a prefix-level signal, but this likelihood also reflects spurious context and answer syntax rather than reasoning progress alone. We introduce the correct-incorrect prefix score (CIPS), which uses the likelihood of plausible incorrect answers from the same rollout group as a control for these effects. A prefix counts as progress only if it raises the likelihood of correct answers relative to incorrect ones. We show that CIPS is robust to spurious prefix content, retains the prompt-difficulty information of the group-mean baseline, and additionally distinguishes rollouts within a group and along the reasoning trace. Used as a prefix-dependent baseline in place of the group mean, CIPS requires neither a learned reward model nor additional rollouts. For many model scales, two model families, and multiple reasoning tasks, CIPS consistently outperforms outcome-only training and prior dense-credit methods. Additionally, with essentially unchanged step time, it reaches the final performance of Dr. GRPO with about 25% shorter training time. The code is available at https://github.com/aweers/cips."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:40:42Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36549": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36546",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36546",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Avoidance of appearance-related responses and reduced response diversity in silicon sampling: A comparison of three large language models with Japanese university students",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Avoidance of appearance-related responses and reduced response diversity in silicon sampling: A comparison of three large language models with Japanese university students",
+    "abstract": "Large language models (LLMs) have been proposed as synthetic survey respondents (silicon sampling). However, their responses shift toward socially desirable answers and show reduced diversity. It is unclear whether prompt-based mitigation of social desirability bias works across models and languages, and whether it restores response diversity. In an anonymous survey, 246 Japanese university students selected the three most important factors that make a woman attractive to the opposite sex from 16 options. Three LLMs (Claude Opus 5.5, GPT-5.6 Sol, and Gemini 3.1 Pro Preview) answered the same question as 1,000 virtual respondents under five prompt conditions. The persona, prompt language (Japanese or English), and option order were manipulated (39,000 responses). Divergence from the human distribution was quantified by the Jensen-Shannon divergence, and response diversity by the number of distinct combinations. \"Face\" was selected by 72.0% of the human respondents, but by 2.9% and 6.8% of the Claude Opus 5.5 and GPT-5.6 Sol responses at baseline with the Japanese prompts, compared with 59.6% for Gemini 3.1 Pro Preview. This model also avoided \"face\" without a persona (2.7%) and with the English prompts (26.5%), and selected it for 97.8% of the personas of men but 22.1% of those of women (human men and women: 74.2% and 71.3%). The third-person reformulation reduced the divergence in five of six model-language combinations, whereas the preamble was effective mainly in Japanese. However, the number of distinct combinations did not exceed 25 in any condition (humans, 107). The avoidance of an appearance-related response depended on the model, persona, and prompt language. Prompt-based mitigation moved the center of the response distribution but did not widen it. The validity of silicon sampling should be examined for both the central tendency and the diversity of responses."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:36:04Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36543",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36543",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Overview of the FinReason Cup 2026 Task 1: Verifiable Financial Chain Reasoning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Overview of the FinReason Cup 2026 Task 1: Verifiable Financial Chain Reasoning",
+    "abstract": "FinReason Cup 2026 Task 1 evaluates whether systems can answer financial questions and compute the intermediate quantities needed for their answers. Each question supplies the financial facts and specifies the results to submit. We use FinChain problems covering 58 topics in 12 domains and compute the expected results with their template programs. We release 2,900 training questions and 290 development questions with answers and use another 580 for the development leaderboard. Of the 928 test questions, the public group contains 580 with new inputs for templates covered in public labeled training. The hidden group contains 348 from template families absent from that training. Across 27 participant entries, the median combined scores are 99.23% for final answers and 98.87% for reasoning steps, with 24 entries scoring at least 95% on both. Scoring each step separately reveals errors even when the final answer is correct. The Standard baseline, for example, answers 347 of the 348 hidden questions correctly and misses at least one intermediate result on 12 of those questions. For the hidden group, 15 entries score lower on final answers and 12 score higher than they do for the public group. In 22 working notes, the participating teams describe testing formulas against financial rules, comparing independent implementations, and varying inputs to see where formulas that agree on labeled examples give different results."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:31:40Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36541",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36541",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Ambiguity Is Not Difficulty: Benchmarking Ambiguous Natural-Language-to-LTL Translation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Ambiguity Is Not Difficulty: Benchmarking Ambiguous Natural-Language-to-LTL Translation",
+    "abstract": "A verifier can check a system against a formal specification, but it cannot check that the specification says what its author meant. We study this gap in natural-language-to-LTL translation, where one English requirement often admits several valid formulas and a model silently picks one. The usual remedy, sampling several translations and flagging disagreement, does not work, because outputs also disagree when a requirement is clear but hard to translate. In 9,150 sampled translations from five models, self-consistency flags 42.9% of difficult clear requirements, nearly as many as difficult ambiguous ones (48.1%), and misses 74.7% of easy ambiguous ones. We introduce a benchmark of 97 ambiguous requirements with 294 judge-voted readings, each paired with a Spot-verified unambiguous rewrite, so that recognizing ambiguity is scored separately from translating. Six models translate the clear rewrites well (85.8%-98.6%), yet none lists every reading of an ambiguous requirement more than 30.3% of the time, and four of them recognize a run on which the readings disagree less than 35% of the time. Fine-tuning three open model families on domain-disjoint data raises this recognition rate from under 3% to 88.3%-89.3%. We also describe a clarification loop that settles the intended reading by asking the user about concrete runs instead of formulas. The dataset is available at https://huggingface.co/datasets/zyni2001/ambiguity-in-nl2ltl and the code at https://github.com/murpyl/ambiguity-in-nl2tl"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:31:12Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36541": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36528",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36528",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CueDuet: Distilling What to Say and How to Speak for Paralinguistic-Aware Spoken Dialogue",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CueDuet: Distilling What to Say and How to Speak for Paralinguistic-Aware Spoken Dialogue",
+    "abstract": "Speech language models have made substantial progress in spoken interaction, yet adapting response content and vocal delivery to paralinguistic cues remains challenging. Teacher-guided adaptation can transfer cue-informed dialogue behavior, but its supervision mixes general response capabilities with the local adjustments needed for paralinguistic cues. Moreover, appropriate wording alone does not ensure that the generated speech conveys a suitable vocal style. We propose CueDuet, a dual-stream on-policy distillation framework that addresses these complementary needs through teacher supervision on student-generated responses. For the text stream, a single teacher evaluates the same response prefix from cue-aware and cue-agnostic perspectives; divergence between its predictions determines where to emphasize supervision for paralinguistic adaptation. For the speech stream, a speech teacher adapted on expressive text--speech pairs conditions on the student's reply, guiding speech generation toward faithful content and an appropriate style. The evaluation covers emotion- and age-sensitive dialogue across three benchmarks and two architecturally distinct speech language models, comparing offline distillation and standard on-policy distillation baselines. Across both backbones, CueDuet improves cue-responsive content and vocal delivery over offline and standard on-policy distillation, with particularly strong gains in cue-grounded safety. Text-loss analyses show that CueDuet consistently concentrates supervision on cue-responsive positions throughout training."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:21:57Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36528": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36522",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36522",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation",
+    "abstract": "On-policy distillation (OPD) has attracted wide attention in large language model post-training, particularly in industry, where multi-teacher on-policy distillation (MOPD) consolidates domain-specialized teachers into one student. However, academic research lags behind industrial practice. Most OPD studies consider only single-teacher settings, and even the few MOPD studies use differing teachers, data mixtures, and protocols. Costly specialist-teacher training and multi-domain rollouts further motivate a shared basis for comparison. To bridge this gap, we benchmark 10 representative methods across six domains and three model sizes, covering standard OPD baselines, single-teacher OPD methods applied to MOPD, and dedicated MOPD methods. Our study spans 14 benchmarks and 450 checkpoint evaluations, totaling 12,915.4 recorded TPU-hours. Our evaluation yields three main findings. First, basic MOPD with standard OPD objectives already approaches the teacher composite reference, leaving limited room to improve final accuracy. Second, similar final scores mask substantial differences in convergence speed, training stability, and multi-teacher compute cost. Third, near-identical single-turn performance contrasts with sharp divergence and severe degradation on multi-turn agentic tasks. We will release all code, specialist teacher models, and evaluation pipelines, and hope this unified platform helps researchers focus more on practical MOPD beyond single-teacher settings."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:17:31Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36522": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36515",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36515",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Behavior-Aligned Causal Transformer for Real-Time Neural Population Decoding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Behavior-Aligned Causal Transformer for Real-Time Neural Population Decoding",
+    "abstract": "Behavior-aligned latent dynamical models have demonstrated promising performance and interpretability in neural population decoding. However, their commonly used recurrent architectures may limit the modeling of long-range temporal dependencies. Although recent Transformer-based models facilitate temporal modeling through self-attention, they generally lack explicit preparatory initial-state encoding. In this paper, we introduce the Behavior-Aligned Causal Transformer (BACT), which integrates a causal Transformer with explicit preparatory initial-state encoding. This design facilitates long-range temporal modeling while retaining the benefits of preparatory modeling. To improve hand velocity decoding, we further incorporate a causal first-order velocity difference penalty into the joint training objective to align predicted and ground-truth velocity changes. Experimental results demonstrate that BACT outperforms representative neural population decoding models in most settings across three Neural Latents Benchmark datasets (i.e., MC_Maze, MC_RTT, and Area2_Bump). Notably, on MC_Maze, which includes an explicit preparatory phase, BACT achieves the best decoding performance, with velocity $R^2$ values of 91.06% and 92.11% and root mean square errors (RMSEs) of 101.95 and 94.70 at 5-ms and 20-ms temporal resolutions, respectively. Beyond decoding performance, causal attention, preparation-only decoding, and latent manifold analyses provide insights into the temporal modeling mechanisms and learned representations of BACT. Complementary ablation studies demonstrate the effectiveness of its key components. Finally, inference latency measurements support the computational feasibility of BACT for real-time brain-computer interface applications."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:11:18Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36515": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36514",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36514",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation",
+    "abstract": "Intermediate representations offer a way to transfer the visual-semantic knowledge of pretrained vision-language models (VLMs) to robot manipulation by connecting task understanding with execution. We introduce HingeTrace, a hierarchical framework for articulated object manipulation that uses 3D part-keypoint trajectories as motion guidance. Focusing on hinged objects, the high-level predictor combines RGB observations, language instructions, initial keypoints, and point-cloud geometry to predict how the target part should move in 3D. These trajectories provide spatial guidance to a downstream execution policy. To extend motion prediction beyond visually simple simulation, we develop HingeForge, a Real-to-Sim pipeline that combines real scene photographs with controllable articulated assets, producing visually diverse observations and precise 3D motion labels without robot-action annotations. The predictor is jointly trained on simulation and these real-scene synthetic data. Experiments show that 3D trajectory supervision improves image-plane prediction accuracy over direct 2D prediction, while point-cloud input further improves 3D prediction in photographic scenes. HingeTrace also outperforms general-purpose VLM baselines in zero-shot tests with new backgrounds and asset appearances. In RLBench closed-loop manipulation, its predicted trajectories improve ACT success from 28.80% to 43.47%, demonstrating the value of learned 3D object-motion guidance for robot execution."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:11:11Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36514": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36512",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36512",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents",
+    "abstract": "Tool-using large language model (LLM) agents are vulnerable to indirect prompt injection: an adversarial instruction hidden in a tool observation. We study defended cases where the bare injection fails but a fluent, optimization-based adversarial suffix induces an attacker-chosen tool call while evading a standard perplexity filter. We ask whether predictive entropy provides a pre-action screen that complements perplexity, without fitting detector weights. We test this with CPD Online, an entropy change-point monitor previously applied to direct user prompts, on untrusted tool observations across five attack-generation methods against Llama-3.1-8B, Qwen3-4B, and Ministral-3-8B. On fluent AdvPrompter attacks, adding CPD Online to a held-out mean- and windowed-perplexity screen raises recall by 21 and 30 percentage points on Llama3.1 and Ministral3 against broad benign traffic under the same 5% training-benign false-positive constraint. Detector-blind TAP attacks confirm transfer beyond AdvPrompter: against 1,208 benign outputs, CPD Online reaches 0.99, 0.92, and 0.97 AUROC on Llama3.1, Qwen3, and Ministral3, and exceeds every evaluated windowed-perplexity configuration on Llama3.1. Among IterInject attacks passing every evaluated perplexity threshold, CPD Online detects 90% on Qwen3 and 75% on Ministral3. Perplexity filters remain effective when suffixes contain locally improbable tokens; CPD Online can instead detect fluent suffixes whose anomaly appears as a sustained predictive-entropy shift. Finally, form-and-length-matched controls and likelihood-adaptive attacks reveal a boundary shared by these statistical monitors: they detect attack-induced distribution shifts, not malicious intent, so CPD Online is a screen for optimized suffixes rather than a general injection defense. In our same-tool tests, CPD adds no significant recall over perplexity."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:10:04Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36504",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36504",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "OPAL: Opponent-Aware Planning with Beliefs over Hidden Preferences for LLM Agents under Incomplete Information",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "OPAL: Opponent-Aware Planning with Beliefs over Hidden Preferences for LLM Agents under Incomplete Information",
+    "abstract": "Large language model (LLM) agents have progressed from generating responses to making multi-step decisions, yet most planning frameworks assume complete information: participants are truthful and all decision-relevant information is exposed. Real interaction is often incomplete-information, as in negotiation, auctions, and strategic dialogue, where other participants' payoff-relevant attributes form a hidden type and public behavior may deliberately mislead. Our analysis shows that conventional methods degrade sharply in such settings, with ReAct losing over 20% of its performance. Directly querying the LLM for the opponent's hidden state proves inaccurate, overconfident, and unstable as evidence accumulates. Furthermore, an accurate belief is in itself insufficient, since supplying it as prompt text typically collapses it to the most likely type at decision time, leaving remaining uncertainty unused in action selection. We therefore propose Opponent-Aware Planning (OPAL) to provide both an informative belief and a plan that remains sound while the type is in doubt. Rather than eliciting absolute probabilities, OPAL asks the LLM only for relative comparisons between adjacent values and aggregates them under an explicit bounded update, yielding a stable belief as evidence accrues. OPAL then transfers this belief into a compact set of plausible types and evaluates each candidate action by its worst case across the set, turning residual uncertainty into a robust decision instead of committing to a single state. Across incomplete-information environments, OPAL achieves substantial gains over the strongest baselines under both standard and strategically misleading settings, with extensive controls and ablations confirming the contributions of its belief and planning design."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T08:04:37Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36490",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36490",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Are You an Agent? MAC-Layer Detection of LLM-Agent Traffic with O-RAN dApps",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Are You an Agent? MAC-Layer Detection of LLM-Agent Traffic with O-RAN dApps",
+    "abstract": "Large Language Model (LLM) agents are a new kind of traffic source: they autonomously chain model calls and tool invocations, with no human in the loop between steps. A Radio Access Network (RAN) that recognizes this traffic could handle it with specific policies (e.g., dedicated scheduling or slicing). However, packet encryption, such as Encrypted Client Hello and DNS over HTTPS, prevents the gNB from using payload or server names for traffic classification. Nevertheless, the signature of an agent lies in its reasoning loop, which reacts to each response within milliseconds. Within the RAN, this rhythm is visible in the activity of the gNB at the level of individual MAC Protocol Data Units (PDUs), but is lost in the aggregated KPIs exported to O-RAN xApps. To capture it, we make two contributions. First, we implement in OpenAirInterface a custom E3 service model that streams one record per MAC PDU to an O-RAN dApp. Second, we design a dApp that classifies the traffic of each User Equipment (UE) as agent or non-agent in real time. To evaluate the dApp, we build a traffic dataset of live agents solving GAIA tasks, human chatbot sessions and Android applications. We compare four classifiers: XGBoost and a Multilayer Perceptron relying on handcrafted traffic statistics, and a Convolutional Neural Network (CNN) and a Transformer learning temporal patterns. With 30 s observation windows and a 5% false positive rate, the CNN achieves the highest detection rate (98.5%) and is the most robust to background traffic, maintaining a detection rate of 85.3% even at the highest background traffic intensity. XGBoost, instead, is the most robust to radio channel degradation, maintaining a detection rate above 87%. All four classifiers complete feature extraction and inference in less than 5 ms on a single CPU core, meeting the 10 ms real-time budget of dApps."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T07:51:21Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36490": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36485",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36485",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Counterfactual Sparse Matching for Shift-Robust Retrieval in Camera Networks",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Counterfactual Sparse Matching for Shift-Robust Retrieval in Camera Networks",
+    "abstract": "Visual sensing in the Internet of Things runs through retrieval: a frozen vision-language embedding recalls candidate camera frames for a text query or an automatic alert, and a reranker orders them. The reranker confuses images that share a scene and differ in one relation, and mistakes a change of illumination, camera, or sensor for a change of event, because a dense similarity sums evidence over every embedding coordinate and the environment occupies more of them than the event. We propose CoMPASS, a reranker trained with paired interventions: environment twins, from synchronized cameras and validated image edits, hold the event fixed and change the environment; event twins do the reverse. Two twin objectives supply the robustness to environment shift, prototype-routed sparse supports make the scorer cacheable and enlarge that robustness, and an interventional margin with deferral turns the score into an alert decision solved as a constrained programme. Across traffic and multiview camera networks with held-out colour and thermal cameras, other sites, real adverse weather, and million-frame galleries, CoMPASS gains most where the environment shifts: at thresholds fixed on validation it lowers the false-alert rate on shifted cameras from 22.3% to 13.5%, at 46 ms per query from an 8 KB cache on a Jetson Orin NX. Applied unchanged to cervical cytology, where stain and optics stand in for weather and sensor, the recipe transfers across datasets."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T07:49:50Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36485": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36467",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36467",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+    "abstract": "From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution-grounded data curation and training. We propose BridgeSQL, a pipeline-agnostic, execution-grounded framework for data curation designed as a downstream stage of from-scratch synthesis pipelines. BridgeSQL introduces two core mechanisms: (1) Code-Driven Database Population, which transforms empty schemas into realistic, large-scale databases via LLM-generated code, and (2) Execution-Grounded Peer Review, which uses multi-model agreement over execution results to screen candidates and construct training targets. The resulting curated datasets naturally support both Supervised Fine-Tuning and Reinforcement Learning from Verifiable Rewards. Using the same SFT recipe on a 7B model, BridgeSQL-48k achieves 60.1% average execution accuracy across seven cross-domain benchmarks, surpassing the 58.2% achieved by SynSQL-2.5M; GRPO-based RLVR further raises its performance to 61.7%."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T07:42:00Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36465",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36465",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation",
+    "abstract": "Recent advances in Multimodal Large Language Models (MLLMs) have enabled mobile GUI agents to autonomously perform complex tasks. However, existing agents predominantly follow the ReAct-based paradigm, repeatedly invoking MLLMs for perception, reasoning, and action generation, incurring substantial latency and token consumption. Memory-augmented approaches reuse interaction trajectories but still require step-by-step MLLM reasoning. Reusable procedure-based approaches reduce reasoning overhead but often offer limited execution flexibility or require additional model involvement. We propose ExecDroid, a device-cloud collaborative framework that compiles interaction trajectories into reusable Agentic Execution Programs (AEPs) for efficient mobile automation. AEPs encode executable GUI logic with structured control flows, parameters, and state constraints, enabling state-aware closed-loop on-device execution without repeated online MLLM reasoning. Execution feedback drives failure correction and AEP recompilation for continual evolution. Experiments on AndroidWorld demonstrate competitive task success rates, with AEP reuse reducing latency by over 83% and token consumption by over 99% compared with the ReAct-based DroidRun. ExecDroid also maintains an 81.3% success rate using a 2B model for AEP retrieval and instantiation."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T07:41:32Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  },
+  {
+   "sourceId": "arxiv:2612.36461",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36461",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning",
+    "abstract": "Open vision-language models (VLMs) show strong performance and generalization as robot policies on embodied benchmarks such as LIBERO, LIBERO-Pro, RoboDojo, and RoboLab-120. However, they often think too much: more than 3,200 reasoning tokens per decision on average, which leads to over 4 s of latency per action even when served on a GB300. In this report, we present FlashRobo, a general framework that lets an open VLM policy reason and act in near real time. FlashRobo has three components: a post-training recipe for efficient reasoning, a recipe for training a dedicated draft model for multi-token prediction, and a decode megakernel extended to two GPUs. Post-training cuts the generated tokens per episode to 0.66x those of the base policy while raising the success rate by 4.4 points, both on average over four benchmarks and two budgets, the draft model raises the acceptance length from 3.2 to 4.06, and the megakernel runs a decoding step in 4.6 ms against 8.2 ms for SGLang. Together, they bring the thinking time per LIBERO decision from 18.2 s to 1.3 s: the VLM policy runs at about 1 Hz, and half of its decisions on LIBERO take under 0.75 s with full chains of thought. We release the whole pipeline, so that it can be applied to any open VLM."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T07:40:33Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.36461": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.36450",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.36450",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+    "abstract": "Faster matrix multiplication has exposed softmax exponentiation as a bottleneck in long-context attention. From NVIDIA H100 to B200, peak BF16 matrix throughput doubled per streaming multiprocessor per cycle, while exponential throughput stayed constant. Blackwell Ultra and Rubin address this imbalance by increasing exponential throughput. We ask a complementary question: which scores need an exponential at all? We introduce SFFS, Sparse FlashAttention with FP8 Softmax. SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. It evaluates the remaining exponentials with FP8 inputs and outputs. The same test identifies entire blocks that can be skipped in the product of P and the value matrix V (PV). In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. At 32K tokens, Qwen3-4B recovers 98.7% of target words on RULER's Common Words Extraction task, compared with 99.3% for the reference. In a separate prefill analysis at this length, SFFS can skip 92.6% of score exponentials and 40.2% of eligible PV blocks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-22T07:31:08Z"
+   },
+   "fetchedAt": "2026-12-23T03:49:33.770Z"
+  }
+ ]
+}

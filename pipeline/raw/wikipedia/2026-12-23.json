@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-23",
+ "records": [
+  {
+   "sourceId": "wiki:de:Osmanische Verfassung",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Osmanische_Verfassung",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/23",
+    "status": 200
+   },
+   "title": "Osmanische Verfassung",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Osmanische Verfassung vom 23. Dezember 1876 war die erste und zusammen mit dem Verfassungsgesetz von 1921 („Doppelverfassungsperiode“) die letzte schriftlich fixierte Verfassung des Osmanischen Reiches. Kern der im Zuge des Konstitutionalismus ded 19. Jahrhunderts entstandenen Verfassung war die Einführung eines Zweikammernparlaments und damit der Weg in die konstitutionelle Monarchie. Der Sultan gab die alleinige Wahrnehmung gewisser Rechte auf, bestimmte aber weiterhin über Gesetzgebung und besonders durch sein unbeschränktes Verbannungsrecht aus Art. 113 Satz 3 über das Schicksal seiner Untertanen."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-23T03:50:25.794Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Osmanische_Verfassung": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Dick Rutan",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Dick_Rutan",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/23",
+    "status": 200
+   },
+   "title": "Dick Rutan",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Richard Glenn „Dick“ Rutan war ein US-amerikanischer Testpilot. Er war der Bruder von Burt Rutan und wurde berühmt durch seine Nonstop-Weltumrundung mit dem Langstreckenflugzeug Voyager."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-23T03:50:25.794Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Dick_Rutan": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Paris",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Paris",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/23",
+    "status": 200
+   },
+   "title": "Paris",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Paris ist die Hauptstadt der Französischen Republik und Hauptort der Region Île-de-France. Mit rund 2,1 Millionen Einwohnern ist Paris die viertgrößte Stadt der Europäischen Union. Mit einer vergleichsweise kleinen Stadtfläche von 105,40 Quadratkilometern ist Paris mit 19.960 Einwohnern pro Quadratkilometer die am dichtesten besiedelte Großstadt Europas. Paris ist eine Metropole und Global City. Das zusammenhängend bebaute städtische Siedlungsgebiet (Unité urbaine de Paris) reicht bis weit über die administrativen Grenzen der Stadt Paris hinaus und zählte 2023 11.013.774 Einwohner auf einer Fläche von 2.824 Quadratkilometern, womit Paris zu den Megastädten zählt. In der weiteren Metropolregion Paris (Aire d’attraction de Paris) lebten im Jahr 2023 13.277.552 Einwohner. Damit ist sie die größte Metropolregion der Europäischen Union."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-23T03:50:25.794Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Paris": 200
+   }
+  }
+ ]
+}
