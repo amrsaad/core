@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T04:12:04.885Z",
+ "at": "2026-12-24T10:16:30.310Z",
  "runs": [
   {
    "browser": "webkit",
@@ -31,21 +31,21 @@
     "ytNoErrors": true
    },
    "notes": {
-    "audioWallMs": 174,
-    "audioStartLine": "start: snaudio0:0 first sound 101 ms after tab open (yt api waited 0 ms)",
-    "audioFirstSoundMs": 101,
+    "audioWallMs": 265,
+    "audioStartLine": "start: snaudio0:0 first sound 136 ms after tab open (yt api waited 0 ms)",
+    "audioFirstSoundMs": 136,
     "audioDiag": [
      "deck: start order none first=snaudio0:0 heads=0 usable=0 stock=0",
-     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=click actAge=101",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=click actAge=135",
      "deck: src net snaudio0",
-     "start: snaudio0:0 first sound 101 ms after tab open (yt api waited 0 ms)",
+     "start: snaudio0:0 first sound 136 ms after tab open (yt api waited 0 ms)",
      "deck: src net snaudio0"
     ],
-    "hlsWallMs": 845,
-    "hlsStartLine": "start: snhls0:0 first sound 952 ms after tab open (yt api waited 0 ms)",
-    "hlsFirstSoundMs": 952,
-    "ytLateMs": 3035,
-    "ytStartLine": "start: snyt00000ab:0 first sound 6141 ms after tab open (yt api waited 3001 ms)"
+    "hlsWallMs": 863,
+    "hlsStartLine": "start: snhls0:0 first sound 988 ms after tab open (yt api waited 0 ms)",
+    "hlsFirstSoundMs": 988,
+    "ytLateMs": 3054,
+    "ytStartLine": "start: snyt00000ab:0 first sound 6179 ms after tab open (yt api waited 3001 ms)"
    },
    "ok": true
   },
@@ -79,21 +79,21 @@
     "ytNoErrors": true
    },
    "notes": {
-    "audioWallMs": 92,
-    "audioStartLine": "start: snaudio0:0 first sound 30 ms after tab open (yt api waited 0 ms)",
-    "audioFirstSoundMs": 30,
+    "audioWallMs": 105,
+    "audioStartLine": "start: snaudio0:0 first sound 36 ms after tab open (yt api waited 0 ms)",
+    "audioFirstSoundMs": 36,
     "audioDiag": [
      "deck: start order none first=snaudio0:0 heads=0 usable=0 stock=0",
-     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=click actAge=31",
+     "deck: start ctx via=tap gestSeen=1 soundOff=0 unlocked=1 lastGesture=click actAge=40",
      "deck: src net snaudio0",
-     "start: snaudio0:0 first sound 30 ms after tab open (yt api waited 0 ms)",
+     "start: snaudio0:0 first sound 36 ms after tab open (yt api waited 0 ms)",
      "deck: src net snaudio0"
     ],
-    "hlsWallMs": 814,
-    "hlsStartLine": "start: snhls0:0 first sound 854 ms after tab open (yt api waited 0 ms)",
-    "hlsFirstSoundMs": 854,
-    "ytLateMs": 3018,
-    "ytStartLine": "start: snyt00000ab:0 first sound 6060 ms after tab open (yt api waited 3000 ms)"
+    "hlsWallMs": 819,
+    "hlsStartLine": "start: snhls0:0 first sound 871 ms after tab open (yt api waited 0 ms)",
+    "hlsFirstSoundMs": 871,
+    "ytLateMs": 3022,
+    "ytStartLine": "start: snyt00000ab:0 first sound 6068 ms after tab open (yt api waited 3000 ms)"
    },
    "ok": true
   }
