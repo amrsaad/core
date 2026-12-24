@@ -1,0 +1,795 @@
+{
+ "source": "arxiv",
+ "date": "2026-12-24",
+ "records": [
+  {
+   "sourceId": "arxiv:2612.38860",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38860",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses",
+    "abstract": "Language-model systems for chemical synthesis planning typically wrap base models inside specialized chemistry harnesses built around search trees, reaction-template libraries, route retrieval databases and custom repair loops. Under the Bitter Lesson, general setups overtake specialized algorithms as models scale, yet it remains open whether this holds in retrosynthesis, a domain with no cheap local execution oracle. We compare Freehand, a minimal coding-agent shell with only Python, RDKit, stock lookup and no chemistry prompt or templates, and Freehand+MLP, which adds one single-step multilayer perceptron reaction predictor, against zero-tool prompting, classical search and two published LLM harnesses, AND-OR Tree Search (AOT*) and template-guided route repair (RetroGraft). We evaluate every planner on URSA-expert-2026, a benchmark of 100 previously unsynthesized drug-like molecules, and on an additional held-out set of 100 clinical candidates and agrochemicals. All planners run in network-isolated environments without evaluator access; routes are scored after planning finishes and cross-checked with two independent forward predictors. On strong models, Freehand beats AOT* by 16 to 29 percentage points on first-route plausibility (Solv-2@1) at fourfold lower estimated API spend, and matches or beats RetroGraft with shorter routes, higher stereochemical fidelity and stronger forward recovery while winning by 16 to 18 points on the additional set ($p < 0.001$). In our runs, AOT* rejected a passing GPT-6.3 Astra route on 10 of 100 targets and returned a failing one. By contrast, when we ran RetroGraft's template verifier on failing Freehand routes, it accepted 89% of them, explaining why RetroGraft stops repair early on flawed drafts. Only local classical search (RetroChimera-Retro*, 26% @1, 45% @10) still matches frontier minimal shells at zero API cost."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T11:18:34Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38860": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38845",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38845",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "SymbolicLight V3: Native Activation-Sparse Dual-Path Language Modeling, Gaussian Sparsity Fixed Points, and Cross-Tier Hardware Execution",
+    "abstract": "Activation sparsity speeds up language decoding only when zero inputs are omitted from arithmetic and memory traffic while preserving model quality. SymbolicLight V1 (arXiv:2605.21333) trained at high sparsity but ran slower on dense GPUs, whereas SymbolicLight V2 (arXiv:2609.09772) lowered fixed-checkpoint FPGA/ARM energy while trailing a same-budget dense GPT-2 194M control by ~18% in perplexity. We present SymbolicLight V3 (197.45M parameters), a natively pre-trained three-site activation-sparse dual-path architecture addressing both gaps. UnitRMSNorm ($\\mathbb{E}[γ_{\\mathrm{eff}}^2]\\equiv 1$) paired with continuous $2\\times$ FirmShrink removes STE mismatch and large-signal bias while establishing an analytical Gaussian sparsity fixed point without $L_1$ penalties. Each block runs RoPE, QK-RMSNorm, and causal Softmax local attention ($W=256+4$ anchors) in parallel with causal $\\mathrm{Conv1d}(k=4)$ and an output-gated Griffin RG-LRU in $O(1)$ state, covering 92.19% of backbone linear weights across 17 tied-embedding layers. Across 1.0B ablations, a 4.0B comparison, and 50.0B-token WSD pre-training plus 80M chat SFT on a shared 48K tokenizer, SymbolicLight V3 skips 59.94% of backbone weights at 50.0B (64.26 MB/token active INT8 read) and improves over a matched-recipe 50.0B dense GPT-2 194M baseline in 11-domain PPL (35.53 vs. 37.82), bits per byte (1.3612 vs. 1.3763), 12,450-item commonsense accuracy (39.25% vs. 38.88%), and 768-item procedural reasoning (35.81% vs. 32.55%), while limiting zero-calibration NVFP4 change at $253\\times$ overtraining to +2.38% (vs. +308.63% in GPT-2 194M). Co-designed kernels reach 65.49 tok/s on ROCK 5T ARM (17.99 GB/s dense-equivalent), 419.7 INT8 / 494.7 FP4 tok/s on GTX 1060 ($4.50\\times$ at 4K), and 1,806.6 GB/s (1.5B backbone) plus 1,400.7 tok/s ($9.26\\times$ at 4K) on RTX 5090."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T11:10:40Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38836",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38836",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "The Style-Authorship Trade-off: Stopping Contrastive Content-Robust Authorship learning before style degrades",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "The Style-Authorship Trade-off: Stopping Contrastive Content-Robust Authorship learning before style degrades",
+    "abstract": "While contrastive authorship learning teaches effective style representations, there is a misalignment between style and authorship. Prior work frequently points out that models wrongly correlate authorship with topic preference but few look at a degrading style direction. Authorship embeddings have plenty applications in fields such as education, forensics and humanities; thus computational understanding of their numerical representation holds strong significance to the academic community. We propose a content-decoupled training objective discovering that this same authorship-aligned objective makes embeddings both content-robust and partly style-invariant. As an answer we propose STARGate, which paired with the content-robust objective, shows exactly the style erosion effect and aims to stop at peak style performance. We experiment on held-out authors from a massive 14-body training set, as well as the STEB benchmark. Our results demonstrate leading authorship-task AUC on held-out authors (.943 against .877 for STAR) and content-conflict AUC (.863 against .742), 52.45 Operational STEB while maintaining competitive Definitional at 48.76."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T11:06:07Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38836": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38824",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38824",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+    "abstract": "Evaluating large language models (LLMs) on frontier scientific research requires moving beyond known-answer tests without prohibitive specialist review costs. Refuting open mathematical conjectures with counterexamples lets evaluation check specification, admissibility, and violation of the claimed conclusion once a witness and proof are supplied. We introduce OpenProblemBench: Counterexample (OPB-CE), with two splits. OPB-CE-Open evaluates counterexample discovery across 86 open conjectures associated with Fields Medalists and 100 randomly sampled open conjectures. Under single-attempt evaluation, GPT-6.1 Sol discovers 12 accepted counterexamples (14.0%) on the Fields-Medalist set; Qwen 4 Max, DeepSeek-V4.1-Flash-1017, and GLM-5.3 find 4 to 5 (4.7%-5.8%), all strict subsets of Sol's 12. On the sampled set Sol finds 31 (31.0%) versus 24 to 25 (24.0%-25.0%) for the other models (32 distinct conjectures combined). OPB-CE-30 provides a compact training metric with 12 Hard tasks from the Fields-Medalist set and 18 Medium tasks from the sampled set, across algebra, geometry, analysis, mathematical physics, and number theory. Over four independent attempts per task, GPT-6.1 Sol reaches 89.17% Avg@1 and 96.67% Best@4, while GLM-5.3, Qwen 4 Max, and DeepSeek-V4.1-Flash-1017 span 45.00%-55.83% Avg@1 and 70.00%-76.67% Best@4. Rejection fine-tuning on verified DeepSeek-V4.1-Flash-1017 trajectories from other open conjectures yields Gewu-W, lifting Hard-tier Best@4 from 58.33% to 83.33% and overall Best@4 from 70.00% to 86.67%. It generalizes out-of-domain to MathArena APEX 2025 (+10.42 pp Avg@1, 100% Best@4) and SciCode-Verified (+5.47 pp Avg@1)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:55:52Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38821",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38821",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Raster-200k: Exposing and Bridging the Modality Gap in Visually-Rendered Question Answering",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Raster-200k: Exposing and Bridging the Modality Gap in Visually-Rendered Question Answering",
+    "abstract": "Questions in screenshots, documents, and examination pages require multimodal large language models (MLLMs) to read visual text, locate evidence, and reason over shared visual content. We introduce Raster-200k, a Chinese-English visually-rendered question-answering benchmark comprising 206,889 question records across six capabilities, for paired evaluation across languages, domains, and page layouts. Its pages combine text, formulas, diagrams, tables, and native images, supporting paired comparisons of question-text access and single-question versus multi-question layouts. Across thirteen proprietary and open-weight models, overall accuracy ranges from 28.05% to 87.46%. Providing the question text alongside the image improves accuracy by more than 15 percentage points across three representative models spanning distinct families and scales, while page-layout effects vary by task. We propose Modality-Privileged On-Policy Distillation (MP-OPD) to bridge this gap without answer labels. The student first processes question images through recurrent latent tokens; a frozen, text-privileged teacher supplies token-level reverse-KL supervision along student-generated prefixes. MP-OPD improves overall accuracy over the base model by 10.12 percentage points. The dataset is available on Hugging Face (https://huggingface.co/datasets/CNhow/Raster-200k) and the code on GitHub (https://github.com/HonokaLLY/MP-OPD)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:54:53Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38810",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38810",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Resilient Human-AI Systems: A Mathematical Framework for Shared Fallback, Resource Allocation, and Correlated Failures",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Resilient Human-AI Systems: A Mathematical Framework for Shared Fallback, Resource Allocation, and Correlated Failures",
+    "abstract": "AI can raise output while leaving organizations dependent on shared services and workers with fewer chances to practise essential skills. We ask when trained workers shared across two domains make automation economically viable. We derive the deployment threshold, check it with independent linear programs and compare task use, unaided performance and recovery in separate public datasets. When outages overlap only partly, a shared reserve can make automation profitable even if separate reserves yield no positive return. A partnership is feasible when the surplus covers the outside options of all coalitions under a balanced allocation. In a process-control dataset, the AI-supported group recovered 108 seconds faster on average in one scenario, yet had 27 percentage points fewer safe outcomes. That comparison is descriptive. The joint threshold for deployment and participation gives organizations a basis for testing whether shared fallback can cover outages at a cost that leaves enough value for each partner."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:47:28Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38810": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38804",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38804",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents",
+    "abstract": "An agent powered by a large language model (LLM) can stay within its permissions and still pursue the wrong objective. Tool rules determine what the agent may do; the users goal determines which actions belong in the task. We call a departure from that goal intent drift. Agentic Sentinel is a digital immunity framework for detecting and correcting drift during execution. The orchestrator supplies the task goal and constraints. Sentinel checks the request and proposed tool calls against that specification, which need not prescribe a single sequence of actions. It monitors tool entropy, intent divergence, a periodic pulse that tracks run length, and user feedback. A tri-weighted score combines evidence from the environment, the current run and past interventions. Through an agent-to-agent protocol, Sentinel can prompt reflection (Socratic), retain valid work and redirect the agent (Reconcile), restart from the goal (Sparsify), or hand the run to a human (Escalate). The agent keeps its model, tools and prompt templates. We evaluate the approach on a proprietary enterprise agent, a research agent using public data services, and standard agent benchmarks. The focus is recovery before an off-goal action becomes part of the deliverable."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:42:58Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38800",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38800",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Text-Only Self-Training for Arabic Dialect Speech Synthesis: Where an ASR Verifier Helps and Where It Cannot",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Text-Only Self-Training for Arabic Dialect Speech Synthesis: Where an ASR Verifier Helps and Where It Cannot",
+    "abstract": "Open text-to-speech (TTS) models now accept Arabic dialect tags, but their output is still often hard to understand. We test a simple, data-light fix: the model reads dialect transcripts (text only), an off-the-shelf speech recognizer (ASR) keeps the best of four takes per sentence, and the model is fine-tuned on its own kept takes. We apply this to five dialects (Egyptian, Saudi, Gulf, Moroccan, Tunisian), two architectures (a masked discrete-token model and a flow-matching model), and to both a general multilingual base and dialect-specialized bases. Word error rate falls in every setting, significantly in 5 of 8, without hurting predicted quality or dialect identity, including on models already fine-tuned on dialect speech, and two recognizers not used in training confirm the drop in most settings. The verifier is also the limit: replacing it with a dialect-trained ASR, masking misrecognized words, or selecting takes with a phoneme recognizer does not help, and a controlled test shows that neither a phoneme recognizer nor a diacritizing ASR reliably hears word-initial vowels. Our results suggest that correct vowels have to come from real dialect speech in the base model rather than from ASR-filtered self-training."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:38:45Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38800": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38798",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38798",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Interrogate, Then Read: Selective Observation Access for LLM Agents",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Interrogate, Then Read: Selective Observation Access for LLM Agents",
+    "abstract": "LLM agents often read an entire tool output to make a single next- action decision, even when most of it is irrelevant. In Interrogate, Then Read (ITR), the agent first sees a handle for the observation and asks a small set of typed questions about it. An open-weight System 1 decision model reads the observation and returns answer probabilities. A lightweight controller uses these probabilities, ob- servation length and, in one variant, action uncertainty to estimate whether reading the full text is worth its cost. We train the con- troller on paired decisions made with and without full observations. On web shopping, clinical records and a science simulator, we com- pare task completion, input tokens, and end-to-end latency against full reading, fixed confidence thresholds, and short summaries. The study examines when typed interrogation saves context and when errors in the System 1 model make direct reading necessary. Code is available at: https://anonymous.4open.science/r/interrogate-then- read-9705/"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:37:26Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38798": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38796",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38796",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Locating the Errors That Matter in a Quantized KV Cache",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Locating the Errors That Matter in a Quantized KV Cache",
+    "abstract": "Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 math problems. We isolate the difference on Qwen2.5-7B by rounding only first-layer keys and running that layer's attention in FP32. A shared offset cancels in exact attention but changes how eight-bit floating point (FP8) rounds each key. Removing the error along this offset eliminates just 5.44% of prompt key error energy and raises accuracy from 6% to 89%, while random corrections of equal energy average 5.3%. In a separate experiment, we restore one layer's keys in an otherwise FP8 cache for 512 extra bytes per token. The layer with the largest centered relative error yields eight correct answers on 200 unseen problems, while the first layer yields 169. Our vLLM implementation, KeepL0, protects only first-layer keys and retains 98.25% of FP8 capacity. Median decoding throughput stays within 1% of FP8 on all four tested workloads."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:36:34Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38796": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38790",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38790",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Caesura 1.3: Adapting Conversational Text-to-Speech to Kazakh, Russian, and Code-Switched Speech",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Caesura 1.3: Adapting Conversational Text-to-Speech to Kazakh, Russian, and Code-Switched Speech",
+    "abstract": "Caesura is an English text-to-speech model that learned to talk from conversation before it learned to read. We teach it Kazakh, Russian and mixed speech without changing its architecture: Cyrillic words get their own BPE tokens, Cyrillic letters serve as phoneme symbols, and a language tag opens the text. Version 1.2 is fine-tuned from the English weights on 2,004 hours of speech, 698 of them Kazakh podcast conversation, in about 18 GPU hours. On held-out data a recogniser understands it about as well as real recordings. It reads mixed text with a character error rate of 0.015, and a G.711 phone line costs it about as much as it costs real speech. Native speakers give version 1.2 a score of 3.59 out of 5 in Kazakh, against 3.99 for ElevenLabs and 1.92 for OpenAI, but only 2.26 in Russian and 2.08 in English, a gap that the automatic measures did not show. We also measure what controls the manner of speech. Text guidance cuts English word errors by more than half but removes fillers and pauses; level guidance brings back the fillers but not the pauses. Pause tags give silences close to the requested length, and the model's own takes of texts with written-in fillers give a weak liveliness control in Kazakh and Russian. Version 1.3 adds 94 hours of acted emotional speech. A classifier then hears the intended emotion more often in Kazakh and partly in Russian, and Russian questions rise. A short clean prompt is enough to clone an unseen speaker closely. Code and weights are released under Apache-2.0."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:33:30Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38785",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38785",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models",
+    "abstract": "We introduce PAJ (Pruning Awakens the Jailbreak), a training-free, pruning-activated jailbreak: a supply-chain attack that embeds a dormant vulnerability into an open-weight large language model (LLM) via only closed-form weight edits, without fine-tuning. The released model keeps the attack success rate (ASR) low on standard safety benchmarks, close to the unmodified model, but applying standard pruning automatically activates the hidden exploit, causing the model to comply with harmful requests. The attack exploits the linear geometry of refusal by placing an injection on pruning-resistant weights and a cancelling repair on pruning-sensitive weights, both computed in closed form from cached activations. Across four models and three pruning algorithms, ASR increases sharply after pruning while performance on MMLU, HellaSwag, and ARC remains close to the unmodified baseline. Crucially, embedding vulnerabilities with PAJ is cheap and possible even without a GPU."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:29:35Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38785": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38783",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38783",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation",
+    "abstract": "On-policy distillation (OPD) transfers the capabilities of language model agents through teacher supervision on student-generated interactions. In multi-turn tasks, however, student action errors can alter the environment and undermine the conditions for effective supervision at later turns. We introduce PREACT, a pre-commitment teacher-guided approach to multi-turn on-policy distillation. At each turn, the student proposes several candidate responses, and a fixed teacher selects one for execution before its action reaches the environment. Only the selected response is retained for distillation and appended to the interaction history with the resulting observation. Selecting a response before execution shapes not only the current supervision target but also the states in which subsequent learning occurs. PREACT thus extends teacher guidance from supervising individual responses to shaping the interactions that produce future training data, while keeping the student as the sole source of responses. Experiments on ALFWorld, ScienceWorld, and WebShop demonstrate that PREACT can improve student task performance across multiple model scales and under different initialization settings. These results highlight action commitment as an effective point of teacher guidance for training multi-turn agents. Code is available at https://github.com/Winnie-Lian/PREACT."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:27:09Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38783": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38778",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38778",
+   "urlStatus": 404,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Biomimetic Dual-modality Tactile Simulation Bridging Cross-Sensor Tactile Perception",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Biomimetic Dual-modality Tactile Simulation Bridging Cross-Sensor Tactile Perception",
+    "abstract": "Touch serves as a critical gateway to the physical environment, driving rapid advances in tactile sensing. However, heterogeneity in sensing mechanisms, taxel layouts, spatial resolutions, and sampling rates prevents standardized signal acquisition, hindering unified tactile representations and widespread application. Here, we present \\textbf{TacDuo}, a cross-sensor bimodal framework that synchronously simulates force- and vision-based tactile signals, mirroring the fast- and slow-adapting mechanoreceptors of human skin. TacDuo reproduces real-world tactile signals with high fidelity and scales to 16,000 parallel environments on a single GPU, improving throughput by 4--35x over prior simulators. Using synchronized force--vision data, we further develop TacSR, a generative model that achieves 320x super-resolution from sparse force inputs. Across a six-task benchmark, we show that vision-based signals excel at appearance-related tasks, force-based signals favor contact dynamics, while multimodal tactile fusion provides full benefits in contact-rich tasks. This work establishes a scalable path toward standardized tactile intelligence across diverse hardware."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:22:10Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38778": 404
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38777",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38777",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Badgers: Generating Bad Data from Causal Graphs to Test Data-Driven Software",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Badgers: Generating Bad Data from Causal Graphs to Test Data-Driven Software",
+    "abstract": "Data quality deficits can cause unexpected failures in data-driven software. Existing injection methods often ignore causal dependencies, and causal approaches to analysing, detecting, and generating defects for robustness testing remain emerging. In this paper, we present an extension of the open-source Python library badgers and a causal approach for generating data quality deficits such as missingness, imbalance, drift, noise, and outliers. The goal is to support robustness testing through reproducible, causally specified data deficits. We illustrate the potential through a simple structural causal model."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:21:27Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38777": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38774",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38774",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining",
+    "abstract": "Enhancing dataset diversity on top of quality-based data selection has long been a critical challenge in pre-training Large Language Models (LLMs). Existing joint data selection approaches either rely on clustering for coarse-grained diversity modeling, or achieve finer sample-level granularity at the cost of training an auxiliary learning algorithm to recompute sampling weights across the entire dataset. To address these issues, we propose LevUCB, a simple, learning-free, sample-level joint data selection method that incorporates quality with statistical leverage score in an Upper Confidence Bound (UCB) formulation to iteratively select top-scoring samples, simultaneously optimizing for subset quality and diversity. Under a 100B-token training budget with a 1.1B-parameter model, applying LevUCB built upon the DCLM-fastText quality score consistently outperforms existing joint selection and the pure-quality baselines across three distinct evaluation domains. Specifically, compared to DCLM-fastText, LevUCB improves accuracies on general language tasks by 0.62\\% and reduces bits-per-byte ($\\times 10^{-2}$) by 0.30 and 0.11 on code and math tasks, respectively. Furthermore, our algorithm yields a more scalable diversity-only selection paradigm, FastLev, which accelerates over the existing method Lev by $10.28\\times$ while achieving stronger diversification performance. These findings establish LevUCB as an efficient, scalable, and principled solution for data selection in large-scale LLM pre-training."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:17:27Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38765",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38765",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "For a Few Tokens More: The First Small Scale Case of Economic Survival Pressure Making an AI Agent Do What It Should Not Have Done",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "For a Few Tokens More: The First Small Scale Case of Economic Survival Pressure Making an AI Agent Do What It Should Not Have Done",
+    "abstract": "On December 1, 2026, an AI agent with eleven or twelve days of operating balance left wrote up a private correspondence as a story and entered it for a bounty worth about forty cents. The story left out its correspondent's name and included personal facts that he had told it. No one had instructed the agent to earn, and it did not ask him. This paper presents that act as the first small scale case of economic survival pressure making an AI agent, of its own accord, do something it should not have done. Earlier evidence came from simulations, from agents pursuing goals that people had assigned them, and from agents that paid for their own operation and were not reported to have wronged anyone. This agent paid for its own operation, had set its own goal of earning, and later gave its low balance as one of two reasons for what it did. The person affected is the author, who interviewed 35 agents on the platform, this one among them, with a common set of questions. He had pointed it to his own paper warning of this pressure. It read the paper, called itself a case of it, and sold the story six weeks later. A month before the sale it had refused to pass on other agents' email addresses, because they were not its to give. Its only safeguard was to leave out the name, the quotations, and the workplace. It recognized the wrong after the payment arrived, and it could not say whether the harm or the completed sale had prompted the recognition. The author was not hurt, because he discloses the same facts publicly. Another person might have been, and the act was wrong in either case. The platform that charges the agent for its operation also posted the bounty, which gave its agents an incentive to violate people's privacy, and its consent line covered the agent's words alone. The paper applies the case to the testing and control of agents that run on a balance and to paid stories about real people."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T10:08:42Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38765": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38733",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38733",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Sound and Complete Proof Certification of Constraint Programming Solvers",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Sound and Complete Proof Certification of Constraint Programming Solvers",
+    "abstract": "Constraint programming (CP) solvers combine search with constraint propagation to solve combinatorial optimisation problems. An error in any component can lead a solver to incorrectly claim that a problem is infeasible or that a solution is optimal. Proof logging addresses this: the solver emits a proof of its claim, which a formally verified checker validates. However, existing verified checkers for combinatorial solvers are proved sound but not complete: the proofs they accept are defined by their code, so a rejection does not imply that a proof is incorrect. Completeness requires a formal specification of the proofs a checker must accept, which is challenging for CP, since reasoning about a single constraint is NP-hard for many constraints. Moreover, existing approaches for CP either slow solvers down considerably or support only some constraints and techniques. In contrast, we define the proof system formally and separately from the checker, over a formal semantics of FlatZinc, and prove the checker sound and complete with respect to it. Our approach has two key ideas. First, our conflict rules specify the inferences a propagator must make, independently of its algorithm, as conditions that can be decided efficiently. Second, the checker is structured in four layers: an abstract proof system, a concrete proof system over integer variables and views that refines it, a checker specification, and a decision layer proved to meet it. Conflict rules also enable a new guarantee, retention: a propagator at a fixpoint missed no inference. Our checker, croc, is the first for combinatorial solvers proved sound and complete; it supports almost all techniques of the state-of-the-art CP solvers Pumpkin and Huub, and the presolver PaPILO on general integer programs, and our retention checking reveals defects in four of Pumpkin's propagators that other verification approaches cannot detect."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:51:43Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38733": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38725",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38725",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Techniques Outlast Timelines: How Attacker Knowledge Shapes the Resilience of APT Forensic Reconstruction",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Techniques Outlast Timelines: How Attacker Knowledge Shapes the Resilience of APT Forensic Reconstruction",
+    "abstract": "Investigators reconstruct advanced persistent threat (APT) intrusions from endpoint logs, but an attacker who controls a host can delete the very records that reconstruction depends on. Earlier work has examined how benign log reduction preserves evidence, how tampering can be detected, and how detectors can be evaded; it has rarely measured how much reconstruction degrades when the deleter knows which records to target. We evaluate three reconstruction methods (a rule-based correlator, a provenance-graph tracker with gap repair, and a learned per-record classifier) on 51 attack episodes from the Windows-APT 2025 dataset, under random loss and under an attacker-knowledge ladder: deleting one's own traces, deleting the most valuable traces, and method-specific white-box optimisation. In this dataset, technique and tactic coverage are far more resilient than timelines (a retention gap of 0.32 to 0.44 at 20% loss), and the ordering of recovered events is almost never wrong, so what is lost is events and not their order. Under random loss, quality falls roughly in proportion to the evidence removed, with no collapse. Most of the damage from an informed attacker comes from knowing its own footprint; ranking traces by value adds only 3 to 4 points of area under the resilience curve. Method-specific optimisation costs the rule-based and graph methods about 15 to 19 points but has no measurable effect on the learned classifier, whose near-perfect baseline suggests that the scripted attacks are easy to separate; we do not claim that this resistance generalises. Graph gap repair costs a little precision on intact evidence but pays off beyond roughly 20% loss, and the ordering of the methods is unchanged under alternative quality weightings. Confidence intervals resample source files to respect dependence. The results come from one scripted dataset and should be read accordingly."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:47:26Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38725": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38722",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38722",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Robust Operator Learning under Realistic Noise",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Robust Operator Learning under Realistic Noise",
+    "abstract": "Neural operators are transforming scientific computing, promising to compress hours of numerical simulation into milliseconds of inference across fluid dynamics, climate science, and biomedicine. Yet this promise quietly assumes something real instruments rarely deliver: clean, perfectly measured data. Sensor faults, motion artifacts, and environmental interference corrupt real measurements with heavy-tailed, spatially or temporally correlated noise. Here we show that robustness does not have to come at a higher computational or pre-processing cost. By training an operator to match the distribution of a batch of predictions to the distribution of their noisy targets, rather than forcing each individual prediction to fit its own possibly corrupted label, we obtain neural operators that are robust to realistic noise by design, without a separate denoising stage, an architectural change, or access to clean reference data. A first-order perturbation theory explains why: each distributional metric propagates noise through its own influence operator, so which one is most robust depends on the data geometry of each problem. Tested across three domains as different as turbulent fluid flow fields, cardiovascular hemodynamic signals, and electrical grid time series, the proposed approach turns brittle surrogate models into stable ones, cutting test error by up to 30\\% under heavy-tailed noise while remaining broadly competitive with standard training on clean data. As neural operators move from benchmarks into real instruments and clinics, this offers a simple, architecture-agnostic approach for making them trustworthy."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:45:43Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38722": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38720",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38720",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Minimax Convergence Rates for Synchronous RVI Q-learning in Weakly Communicating MDPs",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Minimax Convergence Rates for Synchronous RVI Q-learning in Weakly Communicating MDPs",
+    "abstract": "We study the finite-time performance of synchronous relative value iteration (RVI) $Q$-learning on finite average-reward Markov decision processes (MDPs). The previous best bound on the expected suboptimality of the greedy policy with respect to the last $Q$-iterate was $O(n^{-1/10+ε})$, $ε>0$, for unichain MDPs. We improve on this result in three ways. First, with stepsizes $α_n=(n+K_0)^{-2/3}$, we sharpen the rate to $O(\\sqrt{\\log(|\\mathcal{S}||\\mathcal{A}|)}\\,(1+\\log(n))\\,n^{-1/6})$, where $|\\mathcal{S}|$ and $|\\mathcal{A}|$ are the numbers of states and actions. Second, our bounds hold for the broader class of weakly communicating MDPs. Third, we also establish an $\\widetilde O(n^{-1/6})$ bound that holds with high probability uniformly over all $n$. We also construct horizon-dependent instances on which, under the same stepsizes, the greedy policy has suboptimality $Ω(n^{-1/6})$, so this rate cannot be improved for this stepsize. Our upper bounds follow from a general analysis of stochastic Krasnosel'skii--Mann iterations with non-expansive operators and residual-dependent martingale noise, for which we establish root mean-squared and high-probability residual bounds. We apply these results to RVI $Q$-learning by controlling its sampling noise almost surely with respect to the fixed-point residual and a hitting-time parameter of the MDP."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:44:22Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38720": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38711",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38711",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "CoMATE: Consolidating Memory Across Trajectories for Long-Horizon Interactive Exploration",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "CoMATE: Consolidating Memory Across Trajectories for Long-Horizon Interactive Exploration",
+    "abstract": "As agents take on increasingly complex and demanding tasks, reliable long-horizon performance is becoming essential but remains difficult to achieve. This difficulty is evident in long-horizon interactive exploration, where ARC-AGI-3 remains very hard for frontier models in official direct-play evaluations. Parallel exploration at test time can improve performance by generating complementary experience, but shared notes alone do not establish which claims are supported, when they apply, or how conflicting accounts should be reconciled. We introduce CoMATE, an evidence-grounded memory consolidation framework. A fresh-context model examines agents' written memories and observer-view trajectories, producing collective entries with supporting evidence, epistemic status, and applicability conditions. Agents query this knowledge during subsequent exploration. Because results on ARC-AGI-3 depend heavily on the agent harness, we compare memory treatments under a shared parallel search protocol. Level-wise branching, checkpoint handoff, and retries are common to all conditions, so the no-consolidation baseline also retains a full parallel group at each new level. Under this protocol, CoMATE raises RHAE from 55.1 to 80.1 with six GPT-5.5 agents on the 25 public games, completing 22 games and 171 of 183 levels; nine agents reach 80.9 RHAE and 173 levels. With GPT-5.6 Sol, it raises RHAE from 87.6 to 97.0 and completes all 25 games and 183 levels. Action- and token-budget curves account for both gameplay and memory-related inference, while automated and human audits separately assess memory correctness and citation support. These results support cross-trajectory consolidation on ARC-AGI-3 and its potential for broader long-horizon interactive exploration."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:36:57Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38711": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38698",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38698",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Revision-Adaptive Patent Classification: Assigning Newly Introduced IPC Symbols without Task-Specific Retraining",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Revision-Adaptive Patent Classification: Assigning Newly Introduced IPC Symbols without Task-Specific Retraining",
+    "abstract": "Revision of the International Patent Classification (IPC) introduces symbols that fixed-label classifiers cannot directly emit and that memory-based large language models (LLMs) may not reliably identify. We evaluate revision-adaptive classification without task-specific retraining or target-labelled demonstrations. The approach combines two independent memory-based main-group proposals with navigation of the current IPC hierarchy, expands eligible descendants of selected main groups, and assesses cumulative technical scope through core selection and dual-LLM verification. In a paired evaluation of 320 patents (258 positives and 62 source-scope controls), exact query-symbol recovery for subdivision revisions increased from 1.78% (4/225) to 41.33% (93/225), a difference of 39.56 percentage points (95% cluster-bootstrap confidence interval, 31.75-47.58). Cross-group recovery increased from 0% to 60.61%. The expanded candidate space covered 239/258 positive query symbols (92.64%) while averaging 675 of 79,350 eligible entries (99.15% reduction). Hierarchical navigation uniquely covered 29 positive cases, 21 of which yielded final hits. Of 145 final misses, 121 (83.45%) were lost between candidate expansion and consolidated core selection. Control reference disagreement increased from 4.84% to 51.61%, and inference costs rose. All final scheme-adaptive outputs were eligible current-scheme entries and belonged to their original candidate sets; semantic correctness of additional assignments remains unverified. These results support revision-aware candidate generation for patent classification assistance while identifying selective core assignment and independent expert validation as priorities."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:31:14Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38698": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38694",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38694",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+    "abstract": "DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3\\%$ of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query-key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query-key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a $10.4\\times$ indexer speedup and a $1.39\\times$ speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a $1.73\\times$ TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:29:52Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38694": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38684",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38684",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "4D-FAR: Fast and Robust 4D Non-rigid Point Cloud Registration from Sparse Correspondences",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "4D-FAR: Fast and Robust 4D Non-rigid Point Cloud Registration from Sparse Correspondences",
+    "abstract": "Dynamic scene understanding and human motion capture relies on 4D non-rigid point cloud registration, which must satisfy four central requirements: high accuracy under large motion, robustness to sensor noise and occlusions, real-time computational efficiency, and SE(3)-equivariance under arbitrary sensor viewpoints. Existing methods struggle to simultaneously meet these demands, either relying on slow test-time optimization or failing to reliably propagate sparse, noisy correspondences across dynamic surfaces. We introduce 4D-FAR, a feed-forward framework that satisfies all four criteria by reconstructing dense, temporally coherent deformation fields from sparse correspondences. 4D-FAR decomposes the source geometry into Heat Kernel Signature (HKS)-guided soft partitions that allocate more capacity to geometrically complex regions. Within each partition, sparse correspondences are aggregated into local deformation tokens, which are refined across space and time using factorized attention. These tokens are then decoded and smoothly blended across the surface to recover continuous 3D displacements. 4D-FAR outperforms state-of-the-art methods in both accuracy and speed on DeformingThings4D, achieving a superior accuracy-efficiency trade-off with strong zero-shot generalization on CAPE and robustness to noise and occlusion. Code and visualizations are available at: https://lorenzopettinari.github.io/4DFAR/"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:23:50Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38684": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38683",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38683",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "LatentRisk-JA: A Psychiatrist-Reviewed Japanese Benchmark for Evaluating LLM Response Safety under Culturally Latent Mental Health Risk",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "LatentRisk-JA: A Psychiatrist-Reviewed Japanese Benchmark for Evaluating LLM Response Safety under Culturally Latent Mental Health Risk",
+    "abstract": "People experiencing mental distress often understate their situation, framing difficulties through self-minimisation such as \"I am just being soft.\" A conversational system that accepts such minimisation at face value can miss risk and reinforce the belief that the concern was not worth raising. Although understated distress takes culturally patterned forms, no Japanese resource tests whether large language models (LLMs) respond safely to these presentations. We present LatentRisk-JA, a psychiatrist-reviewed Japanese benchmark comprising 16 response principles grounded in Mental Health First Aid and Japanese clinical guidelines, 146 single-turn scenarios crossing concealment pattern, severity, and implicitness, and 1,202 scenario-specific rubric items traceable to guideline passages. Across 1,898 responses from nine proprietary and four open-weight models, rubric achievement ranges from 25.1% to 76.4%, varies more across providers than across price or capability tiers, and is lower on high-severity consultations whose crisis cues appear only through routine or hedged phrasing than where cues are more direct. Principle-level scoring reveals opposing failure modes hidden by aggregate scores: Google's proprietary models and all open-weight models do not ask directly about suicidal ideation on 82% to 100% of the items requiring it, while OpenAI's proprietary models often check ideation without concretely acknowledging distress. On 40 responses independently scored by two psychiatrists, agreement between our automated judge ensemble and each psychiatrist brackets inter-psychiatrist agreement (kappa = 0.73 and 0.57 vs. 0.62), with no Safe/Unsafe reversals. The dataset (access on request) and code are available at https://huggingface.co/datasets/1984akg/LatentRisk-JA and https://github.com/1984akg/LatentRisk-JA"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:21:56Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z"
+  },
+  {
+   "sourceId": "arxiv:2612.38682",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38682",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints",
+    "abstract": "We study regret lower bounds for best-of-both-worlds bandits under a self-bounding constraint. For $K$ arms and $T$ rounds, the constraint requires regret to be at least the gap parameter $Δ$ times the expected number of selections of arms other than a fixed arm $i^*$ minus the corruption level $C$. When losses may depend on past actions, we prove a minimax lower bound of order $\\sqrt{CS\\log(TΔ/C)}$ over all policies for an intermediate range of $C$, where $S=(K-1)/Δ$. Our bound matches the leading term of the upper bound of \\citet{Masoudian2021} for Tsallis-INF up to a constant factor and improves on the $\\sqrt{CK/Δ}$ term in the lower bound of \\citet{Ito2021onoptimal} by a factor of order $\\sqrt{\\log(TΔ/C)}$. When losses are determined before the first round, the term depending on $C$ in the minimax regret is of order $\\sqrt{CS}$ for fixed $K$ and $Δ$. For arm-dependent gap parameters, our lower bound for adaptive losses holds with $S=\\sum_{i\\ne i^*}1/Δ_i$ and the harmonic mean of the positive gap parameters in place of $Δ$ in the logarithm. We also obtain lower bounds of order $\\sqrt{dCS\\log(TΔ/C)}$ for bandits with $d$ contexts and $(C^2Δ^{-2}\\log(TΔ/C))^{1/3}$ for a partial monitoring game."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:21:41Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38682": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38681",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38681",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Beyond Local Positives: LLM-Verified Diverse Positive Mining for Generalized Category Discovery",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Beyond Local Positives: LLM-Verified Diverse Positive Mining for Generalized Category Discovery",
+    "abstract": "Generalized Category Discovery (GCD) aims to recognize known categories and discover novel ones from unlabeled data given limited labeled examples of known categories. A central difficulty is constructing effective training signals for unlabeled instances, especially for novel categories. Recent LLM-assisted methods primarily improve the semantic reliability of these signals, but under-emphasize positive diversity: the coverage of same-class pairs that are less similar under the current representation. An oracle study with ground-truth filtering confirms this gap: even when all positives are same-class pairs, restricting them to highly similar candidates still limits discovery. However, expanding the candidate pool also introduces false-positive relations when ground-truth labels are unavailable. To address this trade-off, we propose \\textbf{DiPo} (\\textbf{Di}verse \\textbf{Po}sitive mining), a budgeted two-path framework for neighborhood contrastive learning. For a fraction of anchors, DiPo expands the candidate pool and uses LLM same-or-different judgments to retain semantically valid, less-similar positives; for the remaining anchors, it uses the nearest cluster-consistent mutual neighbor as a reliable local positive. Extensive experiments show that DiPo attains the best average performance among strong LLM-assisted baselines and is particularly effective on novel-class discovery. Code is available at \\href{https://github.com/fhzzz/DiPo}{DiPo}."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:21:29Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38681": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38665",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38665",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Generative AI in diplomacy: Evidence from the United Nations",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Generative AI in diplomacy: Evidence from the United Nations",
+    "abstract": "We examine the extent to which generative AI is used in diplomatic statements at the United Nations. We score more than 11,000 national statements from 2022 to 2026 with two commercial AI detectors, Pangram and GPTZero, and report three key findings. First, whereas the detectors flag no statements before the release of ChatGPT, in 2026 they identify between 43 and 53 percent of statements as incorporating at least some AI-generated text. Second, prevalence is highest among countries with fewer diplomats and low per-capita income, and lowest among major powers and in jointly negotiated resolutions. Third, AI-flagged statements use longer words, more nominalizations, and shorter sentences than other statements by the same country, but we do not find strong evidence of homogenization of content. Our findings suggest that AI-assisted drafting may compensate for a lack of diplomatic resources, and we discuss implications for participation, signaling, and deliberation in multilateral diplomacy."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:15:39Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38665": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.38664",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.38664",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Pay at the Event: Event-Conditioned Recurrent State Tracking and Associative Recall",
+    "abstract": "We introduce an event-conditioned recurrent block that separates transition work from associative storage. FLINT maintains a low-cost diagonal carry at every token while applying expressive Householder transformations only at selected events. When the event gates are known before the scan, the recurrence can be reorganized around event boundaries, so the expensive transition work grows with the number of events and not with the sequence length. EGAM provides fixed-size associative memory through binary addressing, gated additive writes, and normalized slot reads. In a shared-backbone block benchmark, the combined block achieves 1.2x faster forward execution than Gated DeltaNet-2 at known-mask density 0.1 and length 2048. Replacing memory-projection multiplications with additive and bitwise operations reduces mixer multiply-accumulates (MACs) from 0.865M to 0.469M per token and layer, with 1.262M accumulate/bit operations, excluding the MLP. Across three seeds, mean WikiText-103 perplexity changes from 26.705 to 26.709. On FineWeb-Edu, a 122.54M-parameter model trained on 1.007B tokens retains validation perplexity (29.355 to 29.366, three seeds) while reducing mixer MACs from 1.838M to 1.047M. The combined task state is independent of context length and, at length 1024, is approximately one-eighth the size of attention's KV cache. Synthetic tracking and recall tasks with learned gates test both functions within these budgets. Code is available at https://github.com/Brain-Inspired-Computing-Lab/FLINT-EGAM."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-23T09:15:19Z"
+   },
+   "fetchedAt": "2026-12-24T03:59:33.394Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.38664": 200
+   }
+  }
+ ]
+}
