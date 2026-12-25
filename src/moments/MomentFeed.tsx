@@ -55,7 +55,7 @@ import { coverAheadPlan } from './coverAhead';
 import { PhoneTextFoot, PhoneTextHead, PhoneTextProgress } from './phone/PhoneText';
 import { fitPhoneTextNow, usePhoneTextFit } from './phone/usePhoneTextFit';
 import { usePhoneViewport } from './phone/usePhoneViewport';
-import { isTakeaway, takeawayParts, takeawayReadText } from './phone/takeaway';
+import { isTakeaway, takeawayParts } from './phone/takeaway';
 import { DeskSide } from './desk/DeskSide';
 import { coverLetter, fracOf, lyricLines, scrolledToEnd, queuedAfter, seekBy, seekPos, upNext, SEEK_S } from './desk/model';
 import { speakerLine } from './speaker';
@@ -2029,8 +2029,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         const t0 = Date.now();
         readClk.current.set(prevM.id, readRunning(), t0);
         const full = cleanText(momentText(prevM));
-        // Runde 96: Takeaway (Handy und Mac): Überschrift, Textkörper (kann leer sein) und Anwendungssatz
-        const shown = (phoneRef.current || deskRef.current) && isTakeaway(prevM) ? cleanText(takeawayReadText(prevM.hook, takeawayParts(prevM, full))) : full;
+        const shown = phoneRef.current && !deskRef.current && isTakeaway(prevM) ? cleanText(takeawayParts(prevM, full).body) : full;
         readOk = readClk.current.ms(prevM.id, t0) >= readMinMs(wordCount(shown));
       }
       if (next > prev && isBackground(document.visibilityState) && queue.current[next]) bgTouched.current.add(queue.current[next].id);
@@ -5092,8 +5091,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
 
   /** Runde 90: Inhalt einer Textkarte (echte Karte und Vorschau der Nachbarn teilen denselben Aufbau, damit beim Einrasten nichts umbricht) */
   const textBody = (m: Moment, ghost = false) => {
-    // Runde 50: Takeaway am Handy, Zitat, eine Metazeile, eine Karte (kein excerpt mit allem, keine zweite Quellenzeile). Runde 96: am Mac ebenso, ohne Zitat entfällt der Textkörper
-    const tk = (ph || desk) && isTakeaway(m) ? takeawayParts(m, cleanText(momentText(m))) : null;
+    // Runde 50: Takeaway am Handy, Zitat, eine Metazeile, eine Karte (kein excerpt mit allem, keine zweite Quellenzeile)
+    const tk = ph && !desk && isTakeaway(m) ? takeawayParts(m, cleanText(momentText(m))) : null;
     const t = tk ? cleanText(tk.body) : cleanText(momentText(m));
     const ar = isArabic(t);
     const sl = desk || tk ? null : sourceLine(m);
@@ -5114,7 +5113,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       <p className={bodyCls} dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'} data-cut={!deskText && isTruncated(textFit) ? '' : undefined} data-clamp={!deskText && textFit.clamp ? '' : undefined} data-testid={ghost ? undefined : 'text-body'}>
         {pieces(shown)}
       </p>
-    ) : tk ? null : (
+    ) : tk && (tk.meta || tk.apply) ? null : ( // Runde 96: kein Platzhalter, wenn der Takeaway-Fuß etwas zeigt
       <p className="vtext-body vtext-empty" data-testid={ghost ? undefined : 'text-body'}>No text for this moment yet.</p>
     );
     const content = (

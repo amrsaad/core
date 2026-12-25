@@ -9,6 +9,8 @@ import type { Moment } from '../types';
  * Runde 96: ohne quote bleibt oft nichts Eigenes übrig (excerpt ist nur Herkunft, "Heute anwenden", Anwendungssatz). Dann ist der Textkörper leer, nicht wieder der ganze excerpt.
  */
 const LABEL = /(?:^|\n)\s*(?:heute anwenden|apply today)\s*:?\s*(?=\n|$)/gi;
+/** Zeile ohne eigenen Inhalt: nur Leerraum, Satzzeichen (auch Anführungs- und Trennzeichen) oder "|" */
+const REST = /^[\s\p{P}|]*$/u;
 
 export interface TakeawayParts {
   /** Text des Zitatblocks */
@@ -39,10 +41,7 @@ export function takeawayParts(m: Pick<Moment, 'quote' | 'origin' | 'apply' | 'ta
     }
   }
   t = t.replace(LABEL, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n').trim();
-  // Nach dem Entfernen zählen nur Zeilen mit Buchstaben oder Ziffern: übrige Trennzeichen oder Anführungszeichen sind kein Inhalt
-  if (removed) return { body: t.split('\n').filter((l) => /[\p{L}\p{N}]/u.test(l)).join('\n'), meta, apply };
+  // Nach dem Entfernen fallen Zeilen weg, die nur aus Leerraum, Trennzeichen, Anführungszeichen oder Satzzeichen bestehen. Emoji und Zeichen wie U+FDFA sind Inhalt
+  if (removed) return { body: t.split('\n').filter((l) => !REST.test(l)).join('\n'), meta, apply };
   return { body: t || text, meta, apply };
 }
-
-/** Runde 96: Text, aus dessen Wortzahl die Lesezeit eines Takeaways kommt. Überschrift, Textkörper und Anwendungssatz, so zählt auch eine Karte ohne Textkörper nach derselben Regel. */
-export const takeawayReadText = (hook: string, p: Pick<TakeawayParts, 'body' | 'apply'>): string => [hook, p.body, p.apply].filter(Boolean).join(' ');

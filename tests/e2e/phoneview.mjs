@@ -585,6 +585,27 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       r.notes[`${T} gelesen`] = { seen: p.seen, log: p.log, skim: p.skim };
       c[`${T}: Karte lässt sich wischen`] = moved;
       c[`${T}: nach 4 s gesehen und als gelesen gebucht, nicht überflogen`] = !!p.seen && p.log.some((e) => e.read === true) && !p.skim;
+      // Vorschau der Nachbarkarte beim halben Ziehen: 162 liegt als vorige Karte darüber (synthetische Touch-Ereignisse ohne CDP, laufen auch in WebKit)
+      await showMoment(pg, idOf(162)); await showMoment(pg, idOf(150)); await pg.waitForTimeout(600);
+      const half = (type, y) => pg.evaluate(([ty, py]) => {
+        const el = document.querySelector('[data-testid=text-view]');
+        const pt = { identifier: 1, target: el, clientX: 200, clientY: py, pageX: 200, pageY: py, screenX: 200, screenY: py };
+        const ev = new Event(ty, { bubbles: true, cancelable: true });
+        const touches = ty === 'touchcancel' ? [] : [pt];
+        for (const [k, v] of [['touches', touches], ['targetTouches', touches], ['changedTouches', [pt]]]) Object.defineProperty(ev, k, { value: v });
+        el.dispatchEvent(ev);
+      }, [type, y]);
+      await half('touchstart', 200); await half('touchmove', 260); await half('touchmove', 200 + Math.round(size.height / 2));
+      await pg.waitForTimeout(250);
+      const gh = await pg.evaluate(([orig, app]) => {
+        const g = document.querySelector('.vtext-page[data-pos=prev]'); if (!g) return null;
+        const tx = g.textContent; const b = g.getBoundingClientRect(); const cnt = (x) => tx.split(x).length - 1;
+        return { originN: cnt(orig), applyN: cnt(app), heute: /heute anwenden/i.test(tx), applyHead: (tx.match(/Apply today/gi) ?? []).length, quoteEl: !!g.querySelector('.dtx-quote'), emptyP: [...g.querySelectorAll('p')].filter((p) => !p.textContent.trim()).length, parts: [...g.querySelectorAll('.ptx-head, .ptx-meta, .dtx-apply')].map((e) => e.className.split(' ').pop()), sichtbar: getComputedStyle(g).visibility === 'visible' && b.bottom > 100 };
+      }, [TK_O96, TK_A]);
+      r.notes[`${T} Vorschau`] = gh;
+      await pg.screenshot({ path: `${out}/${name}-r96-${size.name}-vorschau.png` });
+      await half('touchcancel', 200);
+      c[`${T}: Vorschau beim halben Ziehen sichtbar, Herkunft einmal, Anwendungssatz einmal, keine Zeile "Heute anwenden", kein Zitatblock`] = !!gh && gh.sichtbar && gh.originN === 1 && gh.applyN === 1 && !gh.heute && gh.applyHead === 1 && !gh.quoteEl && gh.emptyP === 0 && gh.parts.join() === 'ptx-head,ptx-meta,dtx-apply';
       c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
       await o.browser.close();
     }

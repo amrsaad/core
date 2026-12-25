@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readMinMs, wordCount } from '../src/moments/recall';
-import { takeawayParts, takeawayReadText } from '../src/moments/phone/takeaway';
+import { takeawayParts } from '../src/moments/phone/takeaway';
 import { cleanText } from '../src/moments/textfit';
 
 // Runde 96: Takeaway ohne Zitat zeigte Herkunft und Anwendungssatz doppelt (excerpt als Rückfall, darunter noch einmal der Fuß). Frei erfundene Testtexte.
@@ -38,13 +37,15 @@ describe('takeawayParts ohne Zitat (Runde 96)', () => {
     const o = 'Testquelle \\"Zwei\\"';
     expect(parts({ origin: o }, `${o}\nHeute anwenden\n${A}`).body).toBe('');
   });
-});
-
-describe('Lesezeit eines Takeaways (Runde 96)', () => {
-  it('leerer Textkörper zählt Überschrift und Anwendungssatz', () => {
-    const t = takeawayReadText('Testsatz eins. Testsatz zwei.', parts());
-    expect(t).toBe(`Testsatz eins. Testsatz zwei. ${A}`);
-    expect(wordCount(t)).toBe(9);
-    expect(readMinMs(wordCount(t))).toBe(4000);
+  it('ganz ohne Inhalt: Textkörper, Metazeile und Anwendung leer (Platzhalter bleibt)', () => {
+    expect(takeawayParts({ excerpt: '' }, '')).toEqual({ body: '', meta: '', apply: '' });
+  });
+  it('arabischer Resttext bleibt', () => {
+    expect(parts({}, `هذه جملة تجريبية.\n${RAW}`).body).toBe('هذه جملة تجريبية.');
+  });
+  it('Zeile nur aus Emoji oder U+FDFA bleibt, Zeile nur aus Trennzeichen entfällt', () => {
+    expect(parts({}, `🌿\n${RAW}`).body).toBe('🌿');
+    expect(parts({}, `\uFDFA\n${RAW}`).body).toBe('\uFDFA');
+    expect(parts({}, `|\n${RAW}`).body).toBe('');
   });
 });
