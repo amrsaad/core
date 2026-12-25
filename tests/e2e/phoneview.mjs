@@ -187,6 +187,12 @@ const M158 = T78(158, 'brain', { kind: 'takeaway', hook: 'Testsatz eins. Testsat
 const M160 = T78(160, 'brain', { hook: `Testmoment 160 brain, ein Titel mit etwa hundert Zeichen, der deutlich länger ist als der kurze Text darunter ok`, excerpt: SENT78(1) });
 const M161 = T78(161, 'body', { hook: Array.from({ length: 6 }, () => 'هذا عنوان تجريبي').join(' '), excerpt: 'هذه جملة تجريبية واحدة للاختبار.' });
 const POOL_78 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M159, M160, M161, M150, M151, M152, M153, M154, M155, M156, M157, M158] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
+// Runde 96: Takeaway OHNE Zitat, excerpt wie in den echten Daten (nur Herkunft, "Heute anwenden", Anwendungssatz), Herkunft mit Sonderzeichen. 163 ist dieselbe Karte mit Zitat als Vergleich.
+const TK_O96 = 'Testquelle | Eintrag 2, 01.01.2026';
+const TK96 = (i, extra) => T78(i, 'beat', { kind: 'takeaway', hook: 'Testsatz eins. Testsatz zwei.', origin: TK_O96, apply: TK_A, takeawayNr: 52, ref: 'Test-Takeaways, Nr. 52', excerpt: `${TK_O96}\nHeute anwenden\n${TK_A}`, ...extra });
+const M162 = TK96(162, {});
+const M163 = TK96(163, { quote: `„${TK_Q}“`, excerpt: `„${TK_Q}“\n${TK_O96}\nHeute anwenden\n${TK_A}` });
+const POOL_96 = await (async () => { const iv2 = crypto.getRandomValues(new Uint8Array(12)); const ct2 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv2 }, key, new TextEncoder().encode(JSON.stringify({ updatedAt: '2026-10-23T00:00:00Z', lastRun: '2026-10-23T00:00:00Z', moments: [M140, M162, M163, M150, M151] }))); return JSON.stringify({ v: 1, iv: Buffer.from(iv2).toString('base64url'), ct: Buffer.from(ct2).toString('base64url') }); })();
 // Runde 80: fünf Texte sehr unterschiedlicher Länge (frei erfundene Testtexte): 171 bis 174 lateinisch mit rund 320, 450, 560, 600 Zeichen, 175 arabisch mit rund 450, Titel je rund 90 Zeichen
 // sep '\n': so aufgebaut wie die echten Texte auf dem Gerät (ein Umbruch zwischen den Sätzen), die vor Runde 80 je Satz umbrachen
 const TXT80 = (n, sep = ' ') => { let t = ''; for (let k = 1; t.length < n + 40; k++) t += `Sentence ${k} of the checked excerpt, long enough to wrap over several lines in the reading column.${sep}`; const cut = t.slice(0, n); return cut.slice(0, cut.lastIndexOf(' ')).trimEnd() + '.'; };
@@ -532,6 +538,57 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await o.browser.close();
       }
       throw new Error('PV_ONLY');
+    }
+
+    // ---------- Runde 96: Takeaway ohne Zitat zeigt Herkunft und Anwendungssatz genau einmal ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '96') {
+    sec('Runde 96: Takeaway ohne Zitat');
+    for (const size of [SIZES[0], SIZES[1], { ...GER, height: 852, screenH: 0, standalone: false }]) {
+      const T = `R96 ${size.name}`;
+      const o = await open(type, size, { tab: 'text', pool: POOL_96 });
+      const pg = o.pg;
+      const read = () => pg.evaluate(([orig, app]) => {
+        const R = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom }; };
+        const v = document.querySelector('[data-testid=text-view]'); const tx = v.textContent;
+        const cnt = (x) => tx.split(x).length - 1;
+        return {
+          id: window.__core.moment().id, originN: cnt(orig), applyN: cnt(app), heute: /heute anwenden/i.test(tx), applyHead: (tx.match(/Apply today/gi) ?? []).length,
+          quoteEl: !!v.querySelector('.dtx-quote'), bodyEl: !!v.querySelector('[data-testid=text-body]'), emptyP: [...v.querySelectorAll('p')].filter((p) => !p.textContent.trim()).length,
+          head: R(v.querySelector('.ptx-head')), quote: R(v.querySelector('.dtx-quote')), meta: R(v.querySelector('[data-testid=ph-origin]')), card: R(v.querySelector('[data-testid=ph-apply]')),
+          metaText: v.querySelector('[data-testid=ph-origin]')?.textContent ?? null, scroll: v.dataset.tscroll,
+        };
+      }, [TK_O96, TK_A]);
+      await showMoment(pg, idOf(163)); await pg.waitForTimeout(300);
+      const q = await read();
+      await showMoment(pg, idOf(162)); await pg.waitForTimeout(300);
+      const t = await read();
+      r.notes[T] = { mitZitat: q, ohneZitat: t };
+      await pg.screenshot({ path: `${out}/${name}-r96-${size.name}-takeaway-ohne-zitat.png` });
+      c[`${T}: Herkunft genau einmal, Anwendungssatz genau einmal, "Heute anwenden" nie, "Apply today" einmal`] = t.id === idOf(162) && t.originN === 1 && t.applyN === 1 && !t.heute && t.applyHead === 1;
+      c[`${T}: kein Zitatblock, kein Textkörper, kein leerer Absatz`] = !t.quoteEl && !t.bodyEl && t.emptyP === 0;
+      c[`${T}: Metazeile mit Herkunft und Nr. 52`] = t.metaText === `${TK_O96} · Nr. 52`;
+      // Abstand Kopf zu Fuß wie Kopf zu Zitat auf der Karte mit Zitat (keine doppelte Lücke)
+      const g = t.meta.t - t.head.b, gq = q.quote.t - q.head.b;
+      r.notes[`${T} Abstände`] = { ohne: [g, t.card.t - t.meta.b], mit: [gq, q.meta.t - q.quote.b, q.card.t - q.meta.b] };
+      c[`${T}: Abstand Überschrift zu Metazeile und Metazeile zu Apply today wie mit Zitat (2 px)`] = g > 0 && Math.abs(g - gq) <= 2 && Math.abs((t.card.t - t.meta.b) - (q.card.t - q.meta.b)) <= 2;
+      c[`${T}: ohne Scrollen`] = t.scroll === 'no';
+      // Gelesen nach der üblichen Zeit (hier Untergrenze 4 s), dann weiterwischen: gesehen, gelesen, nicht überflogen
+      await pg.waitForTimeout(4600);
+      const i0 = await idx(pg);
+      // nur dieser Besuch zählt: die Karte kann vorher beim Öffnen schon kurz gestanden haben
+      const skims = () => pg.evaluate((i) => window.__core.diag().filter((l) => l.startsWith(`text: skimmed ${i}`)).length, idOf(162));
+      const skim0 = await skims();
+      await touchSwipe(pg, '[data-testid=text-view]', 200, 520, 200);
+      const moved = await waitFor(pg, (i) => window.__core.idx() === i + 1, i0, 5000);
+      await waitFor(pg, (i) => window.__core.probe(i).log.some((e) => e.read), idOf(162), 4000, true);
+      const p = { ...(await pg.evaluate((i) => window.__core.probe(i), idOf(162))), skim: (await skims()) > skim0 };
+      r.notes[`${T} gelesen`] = { seen: p.seen, log: p.log, skim: p.skim };
+      c[`${T}: Karte lässt sich wischen`] = moved;
+      c[`${T}: nach 4 s gesehen und als gelesen gebucht, nicht überflogen`] = !!p.seen && p.log.some((e) => e.read === true) && !p.skim;
+      c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+      await o.browser.close();
+    }
+    if (process.env.PV_ONLY === '96') throw new Error('PV_ONLY');
     }
 
     // ---------- Runde 83: Kartenwechsel ruhig (Überblendung, nichts federt nach), Untertitelfeld im Video-Reiter, Fließtext im Untertitel-Blatt und in der Textvorschau ----------
