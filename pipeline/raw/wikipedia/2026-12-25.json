@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-25",
+ "records": [
+  {
+   "sourceId": "wiki:de:Briefmarken-Jahrgang 1986 der Deutschen Bundespost Berlin",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Briefmarken-Jahrgang_1986_der_Deutschen_Bundespost_Berlin",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/25",
+    "status": 200
+   },
+   "title": "Briefmarken-Jahrgang 1986 der Deutschen Bundespost Berlin",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Briefmarken-Jahrgang 1986 der Deutschen Bundespost Berlin umfasste 20 Sondermarken und zwei Dauermarken.\nDie Briefmarken dieses Jahrganges waren bis zum 31. Dezember 1991 frankaturgültig."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-25T04:02:47.755Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Briefmarken-Jahrgang_1986_der_Deutschen_Bundespost_Berlin": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:James-Webb-Weltraumteleskop",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/James-Webb-Weltraumteleskop",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/25",
+    "status": 200
+   },
+   "title": "James-Webb-Weltraumteleskop",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Das James-Webb-Weltraumteleskop ist ein Weltraumteleskop für die Infrarotastronomie."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-25T04:02:47.755Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/James-Webb-Weltraumteleskop": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Taishō",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Taish%C5%8D",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/25",
+    "status": 200
+   },
+   "title": "Taishō",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Taishō war der 123. Tennō des Japanischen Kaiserreichs und der zweite der modernen Periode. Offiziell regierte er von 1912 bis 1926 (Taishō-Zeit), allerdings war er seit 1921 regierungsunfähig und Kronprinz Hirohito übte die Regentschaft für ihn aus. Sein Eigenname war Yoshihito, die Herrschaft stand unter der Devise Taishō."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-25T04:02:47.755Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Taish%C5%8D": 200
+   }
+  }
+ ]
+}
