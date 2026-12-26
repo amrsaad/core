@@ -15,6 +15,7 @@
  */
 import type { AppState, SavedMoment } from '../lib/state';
 import { applyDoc, canon, combineSaved, mergeLog, mergeNotes, mergeRecallItem, toDoc, type SyncDoc } from '../lib/sync/merge';
+import { mergeApplyDays } from './applydone';
 import type { RecallState } from './recall';
 import type { Moment } from './types';
 
@@ -94,6 +95,7 @@ function touches(d: SyncDoc, idx: AliasIndex): boolean {
     Object.keys(s.momentSeen).some((k) => has(idx, k)) ||
     Object.keys(s.savedMoments).some((k) => has(idx, k)) ||
     Object.keys(s.momentLiked).some((k) => has(idx, k)) ||
+    Object.keys(s.applyDone ?? {}).some((k) => has(idx, k)) ||
     Object.keys(s.momentAsked ?? {}).some((k) => has(idx, k)) ||
     Object.keys(s.recall).some((k) => has(idx, k) || has(idx, s.recall[k].id)) ||
     s.momentLog.some((e) => has(idx, e.id)) ||
@@ -149,6 +151,7 @@ export function migrateDoc(d: SyncDoc, idx: AliasIndex): SyncDoc {
       momentAsked: ak.obj,
       recall,
       feedbackNotes: notes,
+      ...(s.applyDone ? { applyDone: renameKeys(s.applyDone, idx, mergeApplyDays) } : {}),
     },
     ts,
   };

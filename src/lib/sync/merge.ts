@@ -18,6 +18,7 @@
  * - Wegwischer ohne Wiedergabe (Brief 24, momentSwipes): vereinigt je Moment-ID. Ein Wegwischen ist ein Ereignis, kein Zähler je Gerät: je ID das Maximum von n
  *   und die spätere Sperre, nie die Summe. Liegt das letzte Wegwischen einer Seite nach der abgelaufenen Sperre der anderen, gilt nur die spätere Seite (Neuanfang mit n = 1).
  * - Signale (moments/signals.ts): Zähler je Feld und Tag der größere Wert, missed vereinigt je Moment-ID mit dem jüngsten Eintrag, höchstens 20.
+ * - "Apply today" abgehakt (moments/applydone.ts, Runde 97): je Moment und Tag der jüngere Eintrag {done, at}, höchstens 60 Tage je Moment.
  * - Diagnose (lib/diag.ts, Entscheidung 31): Zeilen vereinigt nach Zeit, die letzten DIAG_MAX (2000) bleiben. Das Feld löst allein keinen Sync aus (nicht in syncedChanged).
  */
 import type { AppState, SavedMoment, SavedStub, Settings, Swipe } from '../state';
@@ -33,6 +34,7 @@ import type { DigestTap } from '../../moments/digest';
 import type { QueueEntry } from '../../moments/recallqueue';
 import { mergeSignals, signalsEmpty, type Signals } from '../../moments/signals';
 import { diagEqual, mergeDiag, type DiagEntry } from '../diag';
+import { mergeApplyDone, type ApplyDone } from '../../moments/applydone';
 
 export const SYNC_VERSION = 1;
 /** wie LOG_MAX in MomentFeed.tsx */
@@ -62,6 +64,8 @@ export interface SyncState {
   momentUnseen?: Record<string, number>;
   /** Brief 24: Wegwischer ohne Wiedergabe je Moment, je ID das Maximum (mergeSwipes). Fehlt bei Geräten ohne Wegwischer. */
   momentSwipes?: Record<string, Swipe>;
+  /** Runde 97: "Apply today" abgehakt, je Moment und Tag (moments/applydone.ts). Fehlt bei Geräten ohne Haken. */
+  applyDone?: ApplyDone;
   /** Diagnose-Zeilen aller Geräte (Entscheidung 31), Ringpuffer mit DIAG_MAX (2000) Zeilen, nach Zeit zusammengeführt. Fehlt bei Geräten ohne Zeilen. */
   diag?: DiagEntry[];
   momentLiked: Record<string, number>;
@@ -372,6 +376,8 @@ export function mergeDocs(a: SyncDoc, b: SyncDoc): SyncDoc {
   if (Object.keys(unseen).length) out.state.momentUnseen = unseen;
   const sw = mergeSwipes(x.momentSwipes, y.momentSwipes);
   if (sw) out.state.momentSwipes = sw;
+  const ap = mergeApplyDone(x.applyDone, y.applyDone);
+  if (ap) out.state.applyDone = ap;
   const dg = mergeDiag(x.diag, y.diag);
   if (dg) out.state.diag = dg;
   return out;
@@ -467,6 +473,7 @@ export function toDoc(s: AppState): SyncDoc {
   if (s.momentRejected && Object.keys(s.momentRejected).length) doc.state.momentRejected = s.momentRejected;
   if (s.momentUnseen && Object.keys(s.momentUnseen).length) doc.state.momentUnseen = s.momentUnseen;
   if (s.momentSwipes && Object.keys(s.momentSwipes).length) doc.state.momentSwipes = s.momentSwipes;
+  if (s.applyDone && Object.keys(s.applyDone).length) doc.state.applyDone = s.applyDone;
   if (s.diag?.length) doc.state.diag = s.diag;
   // Vereinigung mit dem leeren Dokument bringt Reihenfolge und Kürzungen in die gemeinsame Form
   return mergeDocs(doc, emptyDoc());
@@ -502,6 +509,7 @@ export function applyDoc(s: AppState, d: SyncDoc): AppState {
   if (next.momentRejected !== undefined && !eq(next.momentRejected, cur.momentRejected)) out.momentRejected = next.momentRejected;
   if (next.momentUnseen !== undefined && !eq(next.momentUnseen, cur.momentUnseen)) out.momentUnseen = next.momentUnseen;
   if (next.momentSwipes !== undefined && !eq(next.momentSwipes, cur.momentSwipes)) out.momentSwipes = next.momentSwipes;
+  if (next.applyDone !== undefined && !eq(next.applyDone, cur.applyDone)) out.applyDone = next.applyDone;
   if (next.diag !== undefined && !diagEqual(next.diag, cur.diag)) out.diag = next.diag;
   if (!eq(cur.settings, next.settings)) {
     const settings = { ...s.settings };
@@ -581,6 +589,7 @@ export function syncedChanged(a: AppState, b: AppState): boolean {
     a.momentRejected !== b.momentRejected ||
     a.momentUnseen !== b.momentUnseen ||
     a.momentSwipes !== b.momentSwipes ||
+    a.applyDone !== b.applyDone ||
     a.momentLiked !== b.momentLiked ||
     a.momentAsked !== b.momentAsked ||
     a.mutedChannels !== b.mutedChannels ||

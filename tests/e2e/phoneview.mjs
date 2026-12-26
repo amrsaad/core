@@ -540,6 +540,119 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       throw new Error('PV_ONLY');
     }
 
+    // ---------- Runde 97: "Apply today" abhaken (ohne CDP, läuft auch in WebKit) ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '97') {
+    sec('Runde 97: Apply today abhaken');
+    for (const size of [{ ...GER, height: 852, screenH: 0, standalone: false }, SIZES[1]]) {
+      const T = `R97 ${size.name}`;
+      const o = await open(type, size, { tab: 'text', pool: POOL_96 });
+      const pg = o.pg;
+      const BTN = '[data-testid=apply-check]';
+      const toCard = async () => { await showMoment(pg, idOf(163)); await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=apply-check]'), idOf(163), 6000); await pg.waitForTimeout(500); };
+      const read = () => pg.evaluate(() => {
+        const R = (e) => { const b = e.getBoundingClientRect(); return { l: Math.round(b.left * 10) / 10, t: Math.round(b.top * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 }; };
+        const card = document.querySelector('[data-testid=ph-apply]'); const btn = document.querySelector('[data-testid=apply-check]'); const h2 = card.querySelector('h2'); const p = card.querySelector('p');
+        const b = btn.getBoundingClientRect(); const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+        const hits = [[0, 0], [-21, 0], [21, 0], [0, -21], [0, 21]].every(([dx, dy]) => btn.contains(document.elementFromPoint(cx + dx, cy + dy)));
+        const h = h2.getBoundingClientRect(); const range = document.createRange(); range.selectNodeContents(h2); const tr = range.getBoundingClientRect();
+        return {
+          id: window.__core.moment().id, idx: window.__core.idx(), title: h2.textContent, pressed: btn.getAttribute('aria-pressed'), label: btn.getAttribute('aria-label'), btn: R(btn), card: R(card), h2: R(h2), hits,
+          rightOfTitle: tr.right <= b.left + 0.5 && Math.abs(h.top + h.height / 2 - cy) <= 1, deco: getComputedStyle(p).textDecorationLine,
+          like: document.querySelector('[data-testid=like]')?.getAttribute('aria-pressed') ?? null, heart: !!document.querySelector('[data-testid=heart-burst]'),
+          log: window.__core.diag().filter((l) => l.startsWith('apply: ')),
+        };
+      });
+      await toCard();
+      const a = await read();
+      await pg.screenshot({ path: `${out}/${name}-r97-${size.name}-offen.png` });
+      c[`${T}: Knopf sichtbar, mindestens 44 px, ganz treffbar, rechts neben dem Titel`] = a.btn.w >= 44 && a.btn.h >= 44 && a.hits && a.rightOfTitle;
+      c[`${T}: offen "Apply today", aria-pressed false, Beschriftung`] = a.title === 'Apply today' && a.pressed === 'false' && a.label === 'Mark as done today';
+      const bad0 = await pg.evaluate(CONTRAST);
+      await pg.locator(BTN).tap();
+      await pg.waitForTimeout(700);
+      const b = await read();
+      await pg.screenshot({ path: `${out}/${name}-r97-${size.name}-erledigt.png` });
+      r.notes[T] = { offen: a, erledigt: b };
+      c[`${T}: Tipp hakt ab, "Done today", aria-pressed, Beschriftung`] = b.title === 'Done today' && b.pressed === 'true' && b.label === 'Done today, tap to undo';
+      c[`${T}: Tipp wechselt die Karte nicht und setzt kein Like`] = b.id === a.id && b.idx === a.idx && b.like === a.like && b.like !== 'true';
+      c[`${T}: Block, Zeile und Knopf vor und nach dem Tipp gleich groß und an gleicher Stelle`] = JSON.stringify([a.card, a.h2, a.btn]) === JSON.stringify([b.card, b.h2, b.btn]);
+      c[`${T}: Satz nicht durchgestrichen, Kontrast nicht schlechter`] = b.deco === 'none' && (await pg.evaluate(CONTRAST)).length <= bad0.length;
+      c[`${T}: Protokollzeile "apply: done" ohne ID und Text`] = b.log.join() === 'apply: done';
+      // Doppeltipp auf den Knopf: zweimal umschalten, kein Herz, kein Like
+      await pg.locator(BTN).dblclick();
+      await pg.waitForTimeout(100);
+      const d = await read();
+      c[`${T}: Doppeltipp auf den Knopf setzt kein Like und wechselt nicht`] = d.like === a.like && !d.heart && d.idx === a.idx && d.pressed === 'true';
+      // Neuladen: weiter erledigt
+      await pg.waitForTimeout(800);
+      await pg.reload();
+      await waitFor(pg, () => !!window.__core?.moment(), undefined, 9000);
+      await gotoTab(pg, 'text'); await toCard();
+      const e = await read();
+      c[`${T}: nach Neuladen weiter erledigt`] = e.title === 'Done today' && e.pressed === 'true';
+      // Zweiter Tipp nimmt zurück, dann wieder abhaken
+      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
+      const f1 = await read();
+      c[`${T}: zweiter Tipp nimmt zurück, "apply: undone"`] = f1.title === 'Apply today' && f1.pressed === 'false' && f1.log.at(-1) === 'apply: undone' && f1.idx === e.idx;
+      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
+      // Nächster Tag bei laufender App (die Karte bleibt stehen, die Uhr der Seite springt um einen Tag, dann Rückkehr in den Vordergrund): wieder offen und neu abhakbar, zurück am alten Tag steht der alte Haken noch
+      const shift = async (ms) => {
+        await pg.evaluate((d) => { window.__realNow ??= Date.now.bind(Date); const real = window.__realNow; Date.now = () => real() + d; document.dispatchEvent(new Event('visibilitychange')); }, ms);
+        await pg.waitForTimeout(600);
+      };
+      await shift(86_400_000);
+      const n = await read();
+      c[`${T}: am nächsten Tag wieder offen`] = n.id === e.id && n.title === 'Apply today' && n.pressed === 'false';
+      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
+      c[`${T}: am nächsten Tag neu abhakbar`] = (await read()).pressed === 'true';
+      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
+      await shift(0);
+      c[`${T}: der Haken vom alten Tag bleibt davon unberührt`] = (await read()).pressed === 'true';
+      // Kleines Zittern auf dem Knopf bewegt die Karte nicht, derselbe Weg neben dem Knopf schon
+      const jitter = (sel) => pg.evaluate((q) => {
+        const el = document.querySelector(q); const bx = el.getBoundingClientRect(); const x = bx.left + bx.width / 2, y = bx.top + bx.height / 2;
+        const fire = (ty, py) => { const pt = { identifier: 1, target: el, clientX: x, clientY: py, pageX: x, pageY: py, screenX: x, screenY: py }; const ev = new Event(ty, { bubbles: true, cancelable: true }); const touches = ty === 'touchcancel' ? [] : [pt]; for (const [k, v] of [['touches', touches], ['targetTouches', touches], ['changedTouches', [pt]]]) Object.defineProperty(ev, k, { value: v }); el.dispatchEvent(ev); };
+        fire('touchstart', y); fire('touchmove', y - 8);
+        const moved = document.querySelector('.vtext-wrap').style.transform;
+        fire('touchcancel', y - 8);
+        return moved;
+      }, sel);
+      const onBtn = await jitter(BTN);
+      await pg.waitForTimeout(500);
+      const offBtn = await jitter('[data-testid=text-view] .ptx-hook');
+      await pg.waitForTimeout(500);
+      c[`${T}: 8 px auf dem Knopf bewegen die Karte nicht (daneben schon)`] = onBtn === '' && offBtn !== '';
+      // Die Karte lässt sich normal wischen, auch mit Beginn auf dem Knopf, der Wisch hakt nichts um
+      const before = await read();
+      const y = before.btn.t + before.btn.h / 2;
+      await touchSwipe(pg, BTN, before.btn.l + 22, y, y - 400);
+      const moved = await waitFor(pg, (i) => window.__core.idx() === i + 1, before.idx, 5000);
+      c[`${T}: Karte lässt sich wischen, auch vom Knopf aus`] = moved;
+      // Vorschau der Nachbarkarte beim halben Ziehen: zeigt den Zustand, keine zweite Test-ID, nicht bedienbar
+      await showMoment(pg, idOf(163)); await showMoment(pg, idOf(150)); await pg.waitForTimeout(600);
+      const half = (ty, py) => pg.evaluate(([t, y1]) => {
+        const el = document.querySelector('[data-testid=text-view]');
+        const pt = { identifier: 1, target: el, clientX: 200, clientY: y1, pageX: 200, pageY: y1, screenX: 200, screenY: y1 };
+        const ev = new Event(t, { bubbles: true, cancelable: true }); const touches = t === 'touchcancel' ? [] : [pt];
+        for (const [k, v] of [['touches', touches], ['targetTouches', touches], ['changedTouches', [pt]]]) Object.defineProperty(ev, k, { value: v });
+        el.dispatchEvent(ev);
+      }, [ty, py]);
+      await half('touchstart', 200); await half('touchmove', 260); await half('touchmove', 200 + Math.round(size.height / 2));
+      await pg.waitForTimeout(250);
+      const gh = await pg.evaluate(() => {
+        const g = document.querySelector('.vtext-page[data-pos=prev]'); if (!g) return null;
+        const btn = g.querySelector('.ptx-check');
+        return { title: g.querySelector('.dtx-apply h2')?.textContent ?? null, pressed: btn?.getAttribute('aria-pressed') ?? null, ids: g.querySelectorAll('[data-testid]').length, tab: btn?.tabIndex, inert: g.hasAttribute('inert'), pe: btn ? getComputedStyle(g).pointerEvents : null, dup: document.querySelectorAll('[data-testid=apply-check]').length };
+      });
+      r.notes[`${T} Vorschau`] = gh;
+      await half('touchcancel', 200);
+      c[`${T}: Vorschau zeigt "Done today", ohne Test-ID, nicht bedienbar`] = !!gh && gh.title === 'Done today' && gh.pressed === 'true' && gh.ids === 0 && gh.inert && gh.tab === -1 && gh.pe === 'none' && gh.dup === 0;
+      c[`${T}: keine Seitenfehler`] = o.errors.length === 0;
+      await o.browser.close();
+    }
+    if (process.env.PV_ONLY === '97') throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 96: Takeaway ohne Zitat zeigt Herkunft und Anwendungssatz genau einmal ----------
     if (!process.env.PV_ONLY || process.env.PV_ONLY === '96') {
     sec('Runde 96: Takeaway ohne Zitat');

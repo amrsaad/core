@@ -52,7 +52,8 @@ import { AreaThemeColor, PhoneAudio, PhoneVideo, RecallThemeColor, coverUrl } fr
 import { coverSmall } from './coverSmall';
 import { preloadCover } from './coverPreload';
 import { coverAheadPlan } from './coverAhead';
-import { PhoneTextFoot, PhoneTextHead, PhoneTextProgress } from './phone/PhoneText';
+import { APPLY_TAP_SLOP, PhoneTextFoot, PhoneTextHead, PhoneTextProgress } from './phone/PhoneText';
+import { isApplied, setApplied } from './applydone';
 import { fitPhoneTextNow, usePhoneTextFit } from './phone/usePhoneTextFit';
 import { usePhoneViewport } from './phone/usePhoneViewport';
 import { isTakeaway, takeawayParts } from './phone/takeaway';
@@ -4857,6 +4858,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     const el = textBox.current;
     if (!ph || !hasText || !el) return;
     const t = { x: 0, y: 0, mode: '' as '' | 'drag' | 'scroll' | 'h' | 'off', top: false, end: false, base: 0, h: 0, dx: 0, dy: 0 };
+    let tap = false;
     const onStart = (e: TouchEvent) => {
       t.mode = 'off';
       if (e.touches.length !== 1) return;
@@ -4868,6 +4870,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         mot.current.busy = false;
       }
       const c = e.touches[0];
+      // Runde 97: ein Griff auf einer eigenen Tippfläche (Haken) wird erst jenseits der Tipp-Schwelle zum Wisch
+      tap = !grabbed && !!(e.target as Element).closest?.('[data-taptarget]');
       Object.assign(t, { x: c.clientX, y: c.clientY, mode: grabbed ? 'drag' : '', top: el.scrollTop <= 0, end: textEndReached(el.scrollTop, el.clientHeight, el.scrollHeight), base: mot.current.y, h: dragEl.current?.clientHeight || window.innerHeight, dx: 0, dy: 0 });
       vel89.current.reset();
       vel89.current.push(e.timeStamp, c.clientY);
@@ -4886,6 +4890,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       t.dx = c.clientX - t.x;
       t.dy = c.clientY - t.y;
       vel89.current.push(e.timeStamp, c.clientY);
+      if (tap && !t.mode && Math.hypot(t.dx, t.dy) <= APPLY_TAP_SLOP) return;
       if (!t.mode && (Math.abs(t.dy) > 4 || Math.abs(t.dx) > 4)) {
         if (isFlat(t.dx, t.dy)) t.mode = 'h';
         else if ((t.dy < 0 && t.end && tx.current.canNext()) || (t.dy > 0 && t.top && tx.current.canPrev())) {
@@ -5089,6 +5094,17 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       
   ) : null;
 
+  /** Runde 97: "Apply today" für den Tag des Tipps abhaken oder zurücknehmen. Die Protokollzeile nennt weder Moment noch Text. */
+  const markApplied = (id: string, done: boolean) => {
+    navigator.vibrate?.(done ? 10 : 8);
+    const day = dayKey(clockNow());
+    update((s) => {
+      const next = setApplied(s.applyDone, id, day, done, Date.now());
+      return next === s.applyDone ? s : { ...s, applyDone: next };
+    });
+    diag.current.push(done ? 'apply: done' : 'apply: undone');
+  };
+
   /** Runde 90: Inhalt einer Textkarte (echte Karte und Vorschau der Nachbarn teilen denselben Aufbau, damit beim Einrasten nichts umbricht) */
   const textBody = (m: Moment, ghost = false) => {
     // Runde 50: Takeaway am Handy, Zitat, eine Metazeile, eine Karte (kein excerpt mit allem, keine zweite Quellenzeile)
@@ -5145,7 +5161,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
           ) : (
             <p className="vtext-source" data-testid={ghost ? undefined : 'text-source'}>{label}</p>
           ))}
-        {tk ? <PhoneTextFoot meta={tk.meta} apply={tk.apply} area={m.area} ghost={ghost} /> : deskText && <DeskTextFoot m={m} />}
+        {tk ? <PhoneTextFoot meta={tk.meta} apply={tk.apply} area={m.area} ghost={ghost} done={isApplied(state.applyDone, m.id, today)} onDone={ghost ? undefined : (next) => markApplied(m.id, next)} /> : deskText && <DeskTextFoot m={m} />}
       </>
     );
     return deskText ? content : <div className="vtext-col" data-step={textFit.step}>{content}</div>;

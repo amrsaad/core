@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, useRef, type PointerEvent, type RefObject } from 'react';
 import { AREA_LABEL } from '../../lib/labels';
 import type { Moment } from '../types';
 import { cleanText } from '../textfit';
@@ -73,8 +73,55 @@ export function PhoneTextProgress({ box, id }: { box: RefObject<HTMLElement>; id
   );
 }
 
+/** Ab diesem Weg ist eine Berührung des Haken-Knopfs ein Wisch, kein Tipp (px, wie die Schwelle der Gesten-Ebene) */
+export const APPLY_TAP_SLOP = 10;
+
+/**
+ * Runde 97: Haken neben "Apply today". Die Karte hört auf touchstart und touchmove (MomentFeed, erkennt data-taptarget und wartet dort APPLY_TAP_SLOP ab) und auf den Doppeltipp
+ * (Herz, hier abgefangen). Ein Griff auf dem Knopf, der weiter wandert, ist ein Wisch und hakt nichts ab. Die Vorschau der Nachbarkarte zeigt nur den Zustand.
+ */
+function ApplyCheck({ done, ghost, onDone }: { done: boolean; ghost?: boolean; onDone?: (next: boolean) => void }) {
+  const from = useRef<{ x: number; y: number } | null>(null);
+  const moved = useRef(false);
+  const track = (e: PointerEvent) => {
+    const f = from.current;
+    if (f && Math.hypot(e.clientX - f.x, e.clientY - f.y) > APPLY_TAP_SLOP) moved.current = true;
+  };
+  return (
+    <button
+      type="button"
+      className="ptx-check"
+      data-taptarget=""
+      data-testid={ghost ? undefined : 'apply-check'}
+      tabIndex={ghost ? -1 : undefined}
+      aria-pressed={done}
+      aria-label={done ? 'Done today, tap to undo' : 'Mark as done today'}
+      onPointerDown={(e) => {
+        from.current = { x: e.clientX, y: e.clientY };
+        moved.current = false;
+      }}
+      onPointerMove={track}
+      onPointerUp={track}
+      onClick={(e) => {
+        e.stopPropagation();
+        // detail 0: Tastatur oder Lesehilfe, ohne Weg
+        const swiped = e.detail !== 0 && moved.current;
+        from.current = null;
+        if (!swiped) onDone?.(!done);
+      }}
+      onDoubleClick={(e) => e.stopPropagation()}
+    >
+      <span className="ptx-check-dot" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="16" height="16">
+          <path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </button>
+  );
+}
+
 /** Runde 50: Fuß des Takeaway-Textes am Handy. Metazeile (Herkunft und Nummer, einmal) und der Absatz "Apply today" (einmal, Runde 78 ohne Karte). Gleiche Abstände wie der Rest der Seite (--fgap aus phone.css). */
-export function PhoneTextFoot({ meta, apply, area, ghost }: { meta: string; apply: string; area: Moment['area']; ghost?: boolean }) {
+export function PhoneTextFoot({ meta, apply, area, ghost, done = false, onDone }: { meta: string; apply: string; area: Moment['area']; ghost?: boolean; done?: boolean; onDone?: (next: boolean) => void }) {
   if (!meta && !apply) return null;
   return (
     <>
@@ -84,8 +131,9 @@ export function PhoneTextFoot({ meta, apply, area, ghost }: { meta: string; appl
         </p>
       )}
       {apply && (
-        <section className="dtx-apply" data-testid={ghost ? undefined : 'ph-apply'} data-area={area}>
-          <h2>Apply today</h2>
+        <section className="dtx-apply" data-testid={ghost ? undefined : 'ph-apply'} data-area={area} data-done={done ? '' : undefined}>
+          <h2>{done ? 'Done today' : 'Apply today'}</h2>
+          <ApplyCheck done={done} ghost={ghost} onDone={onDone} />
           <p dir="auto">{cleanText(apply)}</p>
         </section>
       )}

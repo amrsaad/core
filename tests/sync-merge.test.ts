@@ -509,3 +509,13 @@ describe('Dokument und Zustand', () => {
     same(toDoc(a), toDoc(b));
   });
 });
+
+describe('Runde 97: applyDone im Sync', () => {
+  const mark = (done: boolean, at: number) => ({ 'm1:1': { '2026-12-26': { done, at } } });
+  it('der jüngere Eintrag je Moment und Tag gewinnt, in jeder Reihenfolge', () => {
+    const a = doc({ applyDone: mark(true, 100) });
+    const b = doc({ applyDone: mark(false, 200) });
+    same(mergeDocs(a, b), doc({ applyDone: mark(false, 200) }));
+    same(mergeDocs(b, a), mergeDocs(a, b));
+  });
+});

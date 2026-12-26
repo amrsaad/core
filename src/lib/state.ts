@@ -1,4 +1,5 @@
 import type { Area, Card } from '../types';
+import type { ApplyDone } from '../moments/applydone';
 import type { Video } from '../videoTypes';
 import type { Moment, MomentLogEntry } from '../moments/types';
 import type { Weights } from '../moments/mix';
@@ -146,6 +147,8 @@ export interface AppState {
   /** Brief 24 (Ergänzung 45): Wegwischer ohne Wiedergabe je Moment, siehe Swipe. Zweimal weggewischt sperrt 30 Tage. Per Sync (mergeSwipes).
    *  Nicht zu verwechseln mit momentSkips (schnelle Skips nach Anspielen, nur an diesem Gerät). */
   momentSwipes?: Record<string, Swipe>;
+  /** Runde 97: "Apply today" abgehakt, je Moment und lokalem Tag (moments/applydone.ts). Per Sync, je Karte und Tag der jüngere Eintrag. */
+  applyDone?: ApplyDone;
   /** Wenn-dann-Plan pro Woche (Montag als YYYY-MM-DD), Punkt 7 */
   plans?: Record<string, WeekPlan>;
   /** Desktop-Modus: die Übersicht der Tasten wurde beim ersten Start schon gezeigt */
