@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-26",
+ "records": [
+  {
+   "sourceId": "wiki:de:Artur Brausewetter",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Artur_Brausewetter",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/26",
+    "status": 200
+   },
+   "title": "Artur Brausewetter",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Artur Brausewetter war ein deutscher evangelischer Theologe und Schriftsteller. Er gilt als einer der bekanntesten Danziger Theologen und als der wohl meistgelesene Danziger Schriftsteller in der ersten Hälfte des 20. Jahrhunderts."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-26T04:14:04.919Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Artur_Brausewetter": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Michail Sergejewitsch Gorbatschow",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Michail_Sergejewitsch_Gorbatschow",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/26",
+    "status": 200
+   },
+   "title": "Michail Sergejewitsch Gorbatschow",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Michail Sergejewitsch Gorbatschow war ein sowjetisch-russischer Politiker. Er war von März 1985 bis August 1991 Generalsekretär des Zentralkomitees der Kommunistischen Partei der Sowjetunion (KPdSU) und von März 1990 bis Dezember 1991 Staatspräsident der Sowjetunion. Er setzte mit Glasnost („Offenheit“), einem Bekenntnis zur Meinungsfreiheit, und Perestroika („Umbau“), insbesondere mit der Abschaffung der Planwirtschaft, neue Akzente in der sowjetischen Politik. In Abrüstungsverhandlungen mit den USA leitete er das Ende des Kalten Krieges ein. 1990 erhielt er den Friedensnobelpreis."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-26T04:14:04.919Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Michail_Sergejewitsch_Gorbatschow": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:George Fitzmaurice",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/George_Fitzmaurice",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/26",
+    "status": 200
+   },
+   "title": "George Fitzmaurice",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "George Fitzmaurice war ein US-amerikanischer Filmregisseur französisch-niederländischer Abstammung."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-26T04:14:04.919Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/George_Fitzmaurice": 200
+   }
+  }
+ ]
+}
