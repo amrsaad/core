@@ -58,6 +58,21 @@ describe('Runde 97: Apply today abhaken', () => {
     expect(isApplied(mergeApplyDone(undone, again), ID, D1)).toBe(true);
   });
 
+  it('gleicher Zeitpunkt: erledigt gewinnt, in jeder Reihenfolge', () => {
+    const done: ApplyDone = { [ID]: { [D1]: { done: true, at: 100 } } };
+    const open: ApplyDone = { [ID]: { [D1]: { done: false, at: 100 } } };
+    for (const m of [mergeApplyDone(done, open), mergeApplyDone(open, done)]) expect(isApplied(m, ID, D1)).toBe(true);
+  });
+
+  it('Gegenstelle ohne Feld nach Zurücknehmen: der Eintrag bleibt lokal und geht wieder mit hoch', () => {
+    const local = withMarks(setApplied(setApplied(undefined, ID, D1, true, 100), ID, D1, false, 200));
+    const remote = toDoc(emptyState());
+    const merged = mergeDocs(toDoc(local), remote);
+    expect(merged.state.applyDone?.[ID][D1]).toEqual({ done: false, at: 200 });
+    expect(applyDoc(local, merged).applyDone?.[ID][D1]).toEqual({ done: false, at: 200 });
+    expect(canon(merged)).not.toBe(canon(remote));
+  });
+
   it('im Sync-Dokument und zurück in den Zustand, auch mit Zurücknehmen', () => {
     const phone = withMarks(setApplied(undefined, ID, D1, true, 100));
     const laptop = applyDoc(emptyState(), toDoc(phone));

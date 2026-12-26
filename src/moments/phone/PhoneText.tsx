@@ -95,7 +95,7 @@ function ApplyCheck({ done, ghost, onDone }: { done: boolean; ghost?: boolean; o
       data-testid={ghost ? undefined : 'apply-check'}
       tabIndex={ghost ? -1 : undefined}
       aria-pressed={done}
-      aria-label={done ? 'Done today, tap to undo' : 'Mark as done today'}
+      aria-label="Done today"
       onPointerDown={(e) => {
         from.current = { x: e.clientX, y: e.clientY };
         moved.current = false;

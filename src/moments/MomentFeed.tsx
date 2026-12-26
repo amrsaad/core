@@ -688,6 +688,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   }, [rateOf(state.settings)]);
 
   const today = dayKey(clockNow());
+  /** Runde 97: der zuletzt gezeichnete Tag (Rückkehr in den Vordergrund, siehe dort) */
+  const shownDay = useRef(today);
+  shownDay.current = today;
   // Startmoment des Reiters zählen (Entscheidung 36), nach dem ersten Aufbau der Warteschlange, einmal je Einblendung des Reiters
   const startCounted = useRef(false);
   useEffect(() => {
@@ -4471,6 +4474,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       visRef.current(document.visibilityState);
       // Runde 62: zurück aus dem Hintergrund fehlende Titelbilder der nächsten Momente nachholen (verdeckt lief nichts)
       if (!isBackground(document.visibilityState)) preloadAheadRef.current();
+      // Runde 97: nach Mitternacht zurück, der Haken "Done today" von gestern verschwindet
+      if (!isBackground(document.visibilityState) && dayKey(clockNow()) !== shownDay.current) rerender();
     };
     document.addEventListener('visibilitychange', on);
     return () => document.removeEventListener('visibilitychange', on);
@@ -5094,10 +5099,17 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       
   ) : null;
 
-  /** Runde 97: "Apply today" für den Tag des Tipps abhaken oder zurücknehmen. Die Protokollzeile nennt weder Moment noch Text. */
-  const markApplied = (id: string, done: boolean) => {
-    navigator.vibrate?.(done ? 10 : 8);
+  /** Runde 97: "Apply today" für den Tag des Tipps abhaken oder zurücknehmen. Die Protokollzeile nennt weder Moment noch Text.
+   *  Während die Karte fährt, schaltet nichts. Ist seit dem Zeichnen ein neuer Tag angebrochen (shown), wird nur neu gezeichnet: der Tipp galt dem Stand von gestern. */
+  const markApplied = (id: string, done: boolean, shown: string) => {
+    if (moving()) return;
     const day = dayKey(clockNow());
+    if (day !== shown) {
+      rerender();
+      diag.current.push('apply: day changed');
+      return;
+    }
+    navigator.vibrate?.(done ? 10 : 8);
     update((s) => {
       const next = setApplied(s.applyDone, id, day, done, Date.now());
       return next === s.applyDone ? s : { ...s, applyDone: next };
@@ -5161,7 +5173,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
           ) : (
             <p className="vtext-source" data-testid={ghost ? undefined : 'text-source'}>{label}</p>
           ))}
-        {tk ? <PhoneTextFoot meta={tk.meta} apply={tk.apply} area={m.area} ghost={ghost} done={isApplied(state.applyDone, m.id, today)} onDone={ghost ? undefined : (next) => markApplied(m.id, next)} /> : deskText && <DeskTextFoot m={m} />}
+        {tk ? <PhoneTextFoot meta={tk.meta} apply={tk.apply} area={m.area} ghost={ghost} done={isApplied(state.applyDone, m.id, today)} onDone={ghost ? undefined : (next) => markApplied(m.id, next, today)} /> : deskText && <DeskTextFoot m={m} />}
       </>
     );
     return deskText ? content : <div className="vtext-col" data-step={textFit.step}>{content}</div>;

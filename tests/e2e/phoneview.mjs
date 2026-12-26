@@ -548,7 +548,10 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const o = await open(type, size, { tab: 'text', pool: POOL_96 });
       const pg = o.pg;
       const BTN = '[data-testid=apply-check]';
-      const toCard = async () => { await showMoment(pg, idOf(163)); await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=apply-check]'), idOf(163), 6000); await pg.waitForTimeout(500); };
+      const still = () => waitFor(pg, () => !window.__core.motion().busy && !window.__core.motion().drag, undefined, 6000);
+      const shows = (pressed) => waitFor(pg, (p) => document.querySelector('[data-testid=apply-check]')?.getAttribute('aria-pressed') === p, pressed, 6000);
+      const tapTo = async (pressed) => { await pg.locator(BTN).tap(); await shows(pressed); };
+      const toCard = async () => { await showMoment(pg, idOf(163)); await waitFor(pg, (i) => window.__core.moment()?.id === i && !!document.querySelector('[data-testid=apply-check]'), idOf(163), 6000); await still(); await settle(pg); };
       const read = () => pg.evaluate(() => {
         const R = (e) => { const b = e.getBoundingClientRect(); return { l: Math.round(b.left * 10) / 10, t: Math.round(b.top * 10) / 10, w: Math.round(b.width * 10) / 10, h: Math.round(b.height * 10) / 10 }; };
         const card = document.querySelector('[data-testid=ph-apply]'); const btn = document.querySelector('[data-testid=apply-check]'); const h2 = card.querySelector('h2'); const p = card.querySelector('p');
@@ -566,14 +569,14 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const a = await read();
       await pg.screenshot({ path: `${out}/${name}-r97-${size.name}-offen.png` });
       c[`${T}: Knopf sichtbar, mindestens 44 px, ganz treffbar, rechts neben dem Titel`] = a.btn.w >= 44 && a.btn.h >= 44 && a.hits && a.rightOfTitle;
-      c[`${T}: offen "Apply today", aria-pressed false, Beschriftung`] = a.title === 'Apply today' && a.pressed === 'false' && a.label === 'Mark as done today';
+      c[`${T}: offen "Apply today", aria-pressed false, Beschriftung`] = a.title === 'Apply today' && a.pressed === 'false' && a.label === 'Done today';
       const bad0 = await pg.evaluate(CONTRAST);
-      await pg.locator(BTN).tap();
-      await pg.waitForTimeout(700);
+      await tapTo('true');
+      await settle(pg);
       const b = await read();
       await pg.screenshot({ path: `${out}/${name}-r97-${size.name}-erledigt.png` });
       r.notes[T] = { offen: a, erledigt: b };
-      c[`${T}: Tipp hakt ab, "Done today", aria-pressed, Beschriftung`] = b.title === 'Done today' && b.pressed === 'true' && b.label === 'Done today, tap to undo';
+      c[`${T}: Tipp hakt ab, "Done today", aria-pressed, Beschriftung`] = b.title === 'Done today' && b.pressed === 'true' && b.label === 'Done today';
       c[`${T}: Tipp wechselt die Karte nicht und setzt kein Like`] = b.id === a.id && b.idx === a.idx && b.like === a.like && b.like !== 'true';
       c[`${T}: Block, Zeile und Knopf vor und nach dem Tipp gleich groß und an gleicher Stelle`] = JSON.stringify([a.card, a.h2, a.btn]) === JSON.stringify([b.card, b.h2, b.btn]);
       c[`${T}: Satz nicht durchgestrichen, Kontrast nicht schlechter`] = b.deco === 'none' && (await pg.evaluate(CONTRAST)).length <= bad0.length;
@@ -591,22 +594,28 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const e = await read();
       c[`${T}: nach Neuladen weiter erledigt`] = e.title === 'Done today' && e.pressed === 'true';
       // Zweiter Tipp nimmt zurück, dann wieder abhaken
-      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
+      await tapTo('false');
       const f1 = await read();
       c[`${T}: zweiter Tipp nimmt zurück, "apply: undone"`] = f1.title === 'Apply today' && f1.pressed === 'false' && f1.log.at(-1) === 'apply: undone' && f1.idx === e.idx;
-      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
-      // Nächster Tag bei laufender App (die Karte bleibt stehen, die Uhr der Seite springt um einen Tag, dann Rückkehr in den Vordergrund): wieder offen und neu abhakbar, zurück am alten Tag steht der alte Haken noch
-      const shift = async (ms) => {
-        await pg.evaluate((d) => { window.__realNow ??= Date.now.bind(Date); const real = window.__realNow; Date.now = () => real() + d; document.dispatchEvent(new Event('visibilitychange')); }, ms);
-        await pg.waitForTimeout(600);
-      };
-      await shift(86_400_000);
-      const n = await read();
-      c[`${T}: am nächsten Tag wieder offen`] = n.id === e.id && n.title === 'Apply today' && n.pressed === 'false';
-      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
-      c[`${T}: am nächsten Tag neu abhakbar`] = (await read()).pressed === 'true';
-      await pg.locator(BTN).tap(); await pg.waitForTimeout(500);
-      await shift(0);
+      await tapTo('true');
+      // Mitternacht ohne Neuzeichnen (Uhr der Seite verschoben, kein visibilitychange): der erste Tipp zeigt nur den neuen Tag, der zweite hakt ab.
+      // Uhr und Klick im selben Schritt: die Karte zeichnet sich sonst von selbst neu (Zeitgeber des Feeds), dann gäbe es keinen veralteten Stand mehr.
+      const shift = (ms, wake) => pg.evaluate(([d, w]) => { window.__realNow ??= Date.now.bind(Date); const real = window.__realNow; Date.now = () => real() + d; if (w) document.dispatchEvent(new Event('visibilitychange')); }, [ms, wake]);
+      const stale = await read();
+      await pg.evaluate((d) => { window.__realNow ??= Date.now.bind(Date); const real = window.__realNow; Date.now = () => real() + d; document.querySelector('[data-testid=apply-check]').click(); }, 86_400_000);
+      await shows('false');
+      const n1 = await read();
+      c[`${T}: nach Mitternacht ohne Neuzeichnen zeigt der erste Tipp "Apply today" (Protokoll "apply: day changed")`] = stale.pressed === 'true' && n1.title === 'Apply today' && n1.pressed === 'false' && n1.log.at(-1) === 'apply: day changed' && n1.log.length === stale.log.length + 1;
+      await tapTo('true');
+      const n2 = await read();
+      c[`${T}: der zweite Tipp hakt ab`] = n2.title === 'Done today' && n2.log.at(-1) === 'apply: done';
+      // Rückkehr in den Vordergrund an einem weiteren Tag: ohne Tipp wieder offen, zurück am alten Tag steht der alte Haken noch
+      await shift(2 * 86_400_000, true);
+      await shows('false');
+      const n3 = await read();
+      c[`${T}: Rückkehr in den Vordergrund am nächsten Tag zeigt wieder offen`] = n3.id === e.id && n3.title === 'Apply today' && n3.pressed === 'false';
+      await shift(0, true);
+      await shows('true');
       c[`${T}: der Haken vom alten Tag bleibt davon unberührt`] = (await read()).pressed === 'true';
       // Kleines Zittern auf dem Knopf bewegt die Karte nicht, derselbe Weg neben dem Knopf schon
       const jitter = (sel) => pg.evaluate((q) => {
@@ -622,6 +631,22 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       const offBtn = await jitter('[data-testid=text-view] .ptx-hook');
       await pg.waitForTimeout(500);
       c[`${T}: 8 px auf dem Knopf bewegen die Karte nicht (daneben schon)`] = onBtn === '' && offBtn !== '';
+      // Tipp während die Karte fährt: nichts schaltet (halbes Ziehen, loslassen, sofort klicken)
+      await still();
+      const fahrt = await pg.evaluate(() => {
+        const el = document.querySelector('[data-testid=text-view] .ptx-hook'); const n = () => window.__core.diag().filter((l) => l.startsWith('apply: ')).length;
+        const fire = (ty, py) => { const pt = { identifier: 1, target: el, clientX: 200, clientY: py, pageX: 200, pageY: py, screenX: 200, screenY: py }; const ev = new Event(ty, { bubbles: true, cancelable: true }); const touches = ty === 'touchend' ? [] : [pt]; for (const [k, v] of [['touches', touches], ['targetTouches', touches], ['changedTouches', [pt]]]) Object.defineProperty(ev, k, { value: v }); el.dispatchEvent(ev); };
+        const before = n();
+        // nach oben und ein Stück zurück: federt sicher zurück, ohne Kartenwechsel
+        fire('touchstart', 500); fire('touchmove', 440); fire('touchmove', 470); fire('touchend', 470);
+        const busy = window.__core.motion().busy;
+        document.querySelector('[data-testid=apply-check]').click();
+        return { busy, before, after: n() };
+      });
+      await still(); await settle(pg);
+      r.notes[`${T} Fahrt`] = fahrt;
+      c[`${T}: Tipp während der Fahrt schaltet nicht um`] = fahrt.busy && fahrt.after === fahrt.before;
+      await toCard();
       // Die Karte lässt sich normal wischen, auch mit Beginn auf dem Knopf, der Wisch hakt nichts um
       const before = await read();
       const y = before.btn.t + before.btn.h / 2;
