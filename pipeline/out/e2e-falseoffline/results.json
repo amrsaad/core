@@ -1,0 +1,36 @@
+{
+ "at": "2026-12-27T09:56:46.106Z",
+ "checks": {
+  "start": true,
+  "browserSaysOffline": true,
+  "statusGoes": true,
+  "probeReachedServer": true,
+  "gitHubReached": true,
+  "syncNoError": true,
+  "workerControls": true,
+  "controlledStart": true,
+  "controlledStatusGoes": true,
+  "controlledProbeReachedServer": true,
+  "controlledGitHubReached": true,
+  "pingNotCached": true,
+  "diagOverruled": true,
+  "offlineAgain": true,
+  "probeTriedWhileDown": true,
+  "pingFailsWhileDown": true,
+  "diagFailed": true,
+  "onlineAgain": true,
+  "noPageErrors": true
+ },
+ "notes": {
+  "diagUp": [
+   "net: browser offline",
+   "net: probe ok, treating as online"
+  ],
+  "offlineAfterS": 119,
+  "pings": {
+   "up": 3,
+   "down": 2
+  },
+  "errors": []
+ }
+}

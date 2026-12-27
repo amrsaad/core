@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T08:23:23.002Z",
+ "at": "2026-12-27T09:56:27.854Z",
  "checks": {
   "firstStart": true,
   "workerControls": true,
@@ -12,6 +12,7 @@
   "offlinePoolCached": true,
   "cardShowsText": true,
   "statusReading": true,
+  "statusStays": true,
   "swipeToNext": true,
   "nextShowsText": true,
   "markedRead": true,
@@ -19,6 +20,7 @@
   "statusVideo": true,
   "statusGoes": true,
   "diagFirstStart": true,
+  "diagProbe": true,
   "diagOfflineStart": true,
   "noPageErrors": true
  },
