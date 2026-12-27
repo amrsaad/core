@@ -45,3 +45,9 @@ export function takeawayParts(m: Pick<Moment, 'quote' | 'origin' | 'apply' | 'ta
   if (removed) return { body: t.split('\n').filter((l) => !REST.test(l)).join('\n'), meta, apply };
   return { body: t || text, meta, apply };
 }
+
+/** Runde 101: breite Ansicht. Der Zitatblock entfällt, wenn er nur wiederholt, was der Fuß darunter zeigt (Herkunft, "Apply today"). */
+export function takeawayQuoteRedundant(m: Parameters<typeof takeawayParts>[0] & Pick<Moment, 'kind'>, text: string): boolean {
+  if (!isTakeaway(m) || !(m.origin?.trim() || m.apply?.trim())) return false;
+  return !takeawayParts(m, text).body;
+}

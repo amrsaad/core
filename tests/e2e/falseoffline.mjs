@@ -130,7 +130,7 @@ try {
   c.probeTriedWhileDown = pings.down > 0;
   c.pingFailsWhileDown = await page.evaluate(() => fetch('/core/ping.txt?check', { cache: 'no-store' }).then(() => false, () => true));
   const gone = await diagLines(page);
-  c.diagConfirmed = gone.indexOf('net: probe slow, retrying') >= 0 && gone.indexOf('net: probe slow, retrying') < gone.lastIndexOf('net: probe failed');
+  c.diagConfirmed = gone.indexOf('net: probe missed, retrying') >= 0 && gone.indexOf('net: probe missed, retrying') < gone.lastIndexOf('net: probe failed');
   c.diagFailed = gone.includes('net: probe failed');
   await page.screenshot({ path: `${out}/chromium-2-offline.png` });
 

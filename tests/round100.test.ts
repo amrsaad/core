@@ -78,7 +78,7 @@ describe('Runde 100: Entprellung', () => {
     w.answer = 'fail';
     await run(120_000);
     expect(net.isOnline()).toBe(true);
-    expect(count(w.lines, 'net: probe slow, retrying')).toBe(2);
+    expect(count(w.lines, 'net: probe missed, retrying')).toBe(2);
     expect(count(w.lines, 'net: probe failed')).toBe(0);
   });
 
@@ -91,11 +91,11 @@ describe('Runde 100: Entprellung', () => {
     expect(w.seen).toEqual([true, false]);
     await run(20_000);
     expect(w.calls).toEqual([0, 120, 125, 130, 145]);
-    expect(count(w.lines, 'net: probe slow, retrying')).toBe(1);
+    expect(count(w.lines, 'net: probe missed, retrying')).toBe(1);
     expect(count(w.lines, 'net: probe failed')).toBe(1);
   });
 
-  it('Erstfall ohne erfolgreiche Probe: sofort offline, keine Zeile "slow"', async () => {
+  it('Erstfall ohne erfolgreiche Probe: sofort offline, keine Zeile "missed"', async () => {
     const { w, net, run } = world();
     net.start();
     await run(0);

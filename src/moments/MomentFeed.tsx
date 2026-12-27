@@ -56,7 +56,7 @@ import { APPLY_TAP_SLOP, PhoneTextFoot, PhoneTextHead, PhoneTextProgress } from 
 import { isApplied, setApplied } from './applydone';
 import { fitPhoneTextNow, usePhoneTextFit } from './phone/usePhoneTextFit';
 import { usePhoneViewport } from './phone/usePhoneViewport';
-import { isTakeaway, takeawayParts } from './phone/takeaway';
+import { isTakeaway, takeawayParts, takeawayQuoteRedundant } from './phone/takeaway';
 import { DeskSide } from './desk/DeskSide';
 import { coverLetter, fracOf, lyricLines, scrolledToEnd, queuedAfter, seekBy, seekPos, upNext, SEEK_S } from './desk/model';
 import { speakerLine } from './speaker';
@@ -5136,6 +5136,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     const ar = isArabic(t);
     const sl = desk || tk ? null : sourceLine(m);
     const deskText = !!desk || ph;
+    // Runde 101: breite Ansicht, Takeaway ohne eigenen Text: kein Zitatblock, Herkunft und Anwendung stehen im Fuß (Runde 96 am Handy)
+    const redundant = !!desk && takeawayQuoteRedundant(m, cleanText(momentText(m)));
     const label = sl ? `${sl.prefix}${sl.text}` : '';
     // Arabisch (Entscheidung 22, Issue 43): Verse in { } in Amiri, Erklärtext in Noto Sans Arabic. Lateinisch bleibt ein Stück.
     const pieces = (txt: string) => (ar ? versePieces(txt).map((pc, k) => (pc.verse ? <span key={k} className="verse" data-testid={ghost ? undefined : 'verse'}>{pc.text}</span> : <Fragment key={k}>{pc.text}</Fragment>)) : txt);
@@ -5166,7 +5168,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         {desk && <DeskTextHead m={m} speaker={speakerLine(m.channel)} />}
         {ph && <PhoneTextHead m={m} speaker={speakerLine(m.channel)} ghost={ghost} />}
         {deskText ? (
-          body && <div className="dtx-quote" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>{body}</div>
+          !redundant && body && <div className="dtx-quote" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>{body}</div>
         ) : (
           /* Lesefläche: sichtbarer Text und darunter die unsichtbare Messkopie mit dem ganzen Text (gleiche Fläche, gleiche Stufe) */
           <div className="vtext-read">
