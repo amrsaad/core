@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T15:20:37.624Z",
+ "at": "2026-12-27T17:37:11.605Z",
  "runs": [
   {
    "browser": "webkit",
@@ -309,10 +309,10 @@
    "recall": [
     {
      "id": "test0000029:100",
-     "due": 1792929618055,
+     "due": 1792929617631,
      "results": [
       {
-       "at": 1792756818055,
+       "at": 1792756817631,
        "got": false
       }
      ]
@@ -414,18 +414,18 @@
     "deck play#1 ok"
    ],
    "tapToFill": {
-    "measured": 32,
-    "recorded": 32
+    "measured": 30.000000000003638,
+    "recorded": 30
    },
-   "askPrompt": "Core moment from Kanal body 1, Testvideo, at 1:40.\nHook: Testmoment 89 body\nExcerpt: Sentence 1 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 2 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 3 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 4 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 5 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 6 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 7 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 8…\nContext: Context sentence one for Testmoment 89 body. Context sentence two names a term.\nSource: https://www.youtube.com/watch?v=test0000089&t=100\n\nMy question: ",
+   "askPrompt": "Core moment from Kanal beat 2, Testvideo, at 1:40.\nHook: Testmoment 10 beat\nExcerpt: Sentence 1 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 2 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 3 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 4 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 5 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 6 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 7 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 8…\nContext: Context sentence one for Testmoment 10 beat. Context sentence two names a term.\nSource: https://www.youtube.com/watch?v=test0000010&t=100\n\nMy question: ",
    "notesCount": 7,
    "posterCheck": {
-    "checksDone": 255,
+    "checksDone": 264,
     "violations": 0,
-    "endedSeen": 13
+    "endedSeen": 14
    },
    "posterState": {
-    "idx": 34,
+    "idx": 35,
     "qlen": 64,
     "end": false,
     "recall": false,
@@ -435,15 +435,30 @@
     "cls": "vfeed"
    },
    "posterDom": [
-    "<div class=\"vslot\" data-slot=\"0\" aria-hidden=\"true\" style=\"--off: 2;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing",
-    "<div class=\"vslot\" data-slot=\"1\" aria-hidden=\"false\" style=\"--off: 0;\" data-world=\"brain\" data-live=\"\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font",
-    "<div class=\"vslot\" data-slot=\"2\" aria-hidden=\"true\" style=\"--off: 1;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing",
+    "<div class=\"vslot\" data-slot=\"0\" aria-hidden=\"true\" style=\"--off: 1;\" data-world=\"brain\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizin",
+    "<div class=\"vslot\" data-slot=\"1\" aria-hidden=\"true\" style=\"--off: 2;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing",
+    "<div class=\"vslot\" data-slot=\"2\" aria-hidden=\"false\" style=\"--off: 0;\" data-world=\"body\" data-live=\"\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 18px; line-height: normal; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-",
     "<div class=\"vslot vghost\" data-world=\"brain\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><div class=\"vposter\" data-bad=\"true\" aria-hidden=\"true\"></div></div>"
    ],
    "posterRects": [
     {
      "p": [
       0,
+      703,
+      393,
+      221
+     ],
+     "h": [
+      0,
+      703,
+      393,
+      221
+     ],
+     "iw": 393
+    },
+    {
+     "p": [
+      0,
       1362,
       393,
       221
@@ -466,21 +481,6 @@
      "h": [
       0,
       44,
-      393,
-      221
-     ],
-     "iw": 393
-    },
-    {
-     "p": [
-      0,
-      703,
-      393,
-      221
-     ],
-     "h": [
-      0,
-      703,
       393,
       221
      ],
@@ -499,38 +499,38 @@
    "posterAllStates": {
     "unstarted": [
      "nb:poster",
-     "cur:poster",
      "nb:poster",
+     "cur:poster",
      "nb:poster"
     ],
     "ended": [
      "nb:poster",
-     "cur:poster",
      "nb:poster",
+     "cur:poster",
      "nb:poster"
     ],
     "paused": [
      "nb:poster",
-     "cur:poster",
      "nb:poster",
+     "cur:poster",
      "nb:poster"
     ],
     "buffering": [
      "nb:poster",
-     "cur:poster",
      "nb:poster",
+     "cur:poster",
      "nb:poster"
     ],
     "cued": [
      "nb:poster",
-     "cur:poster",
      "nb:poster",
+     "cur:poster",
      "nb:poster"
     ],
     "playing": [
      "nb:poster",
-     "cur:ohne-Poster",
      "nb:poster",
+     "cur:ohne-Poster",
      "nb:poster"
     ]
    },
@@ -545,8 +545,8 @@
     }
    },
    "latency": {
-    "cardDwell": 822,
-    "n": 47,
+    "cardDwell": 659,
+    "n": 48,
     "buffered": 2,
     "median": 1
    },
@@ -557,986 +557,11 @@
     "card": true,
     "overlap": false
    },
-   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000023:100 | Testmoment 23 brain | Weak | - | Video | 9278bd0 |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | 9278bd0 |\n| test0000089:100 | Testmoment 89 body | Already known | - | Video | 9278bd0 |\n| test0000054:100 | Testmoment 54 body | Wrong | - | Video | 9278bd0 |\n| test0000004:100 | Testmoment 4 beat | Weak | - | Video | 9278bd0 |\n| test0000075:100 | Testmoment 75 body | Not for me | - | Video | 9278bd0 |\n| test0000011:100 | Testmoment 11 beat | Mute speaker | - | Video | 9278bd0 |",
+   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000023:100 | Testmoment 23 brain | Weak | - | Video | 3a6458f |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | 3a6458f |\n| test0000010:100 | Testmoment 10 beat | Already known | - | Video | 3a6458f |\n| test0000054:100 | Testmoment 54 body | Wrong | - | Video | 3a6458f |\n| test0000004:100 | Testmoment 4 beat | Weak | - | Video | 3a6458f |\n| test0000075:100 | Testmoment 75 body | Not for me | - | Video | 3a6458f |\n| test0000011:100 | Testmoment 11 beat | Mute speaker | - | Video | 3a6458f |",
    "promptDbg": {
     "prompt": false,
-    "notes": "[{\"key\":\"test0000023:100#1798384870358\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384870358,\"sent\":1798384907265},{\"key\":\"test0000003:100#1798384871918\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384871918,\"sent\":1798384907265},{\"key\":\"test0000089:100#1798384875107\",\"id\":\"test0000089:100\",\"hook\":\"Testmoment 89 body\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384875107,\"sent\":1798384907265},{\"key\":\"test0000054:100#1798384884844\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384884844,\"sent\":1798384907265},{\"key\":\"test0000004:100#1798384887381\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384887381,\"sent\":1798384907265},{\"key\":\"test0000075:100#1798384889991\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384889991,\"sent\":1798384907265},{\"key\":\"test0000011:100#1798384892741\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384892741,\"sent\":1798384907265},{\"key\":\"test0000008:100#1798384907760\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384907760,\"sent\":1798384914966},{\"key\":\"test0000012:100#1798384912461\",\"id\":\"test0000012:100\",\"hook\":\"Testmoment 12 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384912461,\"sent\":1798384915034},{\"key\":\"test0000012:100#1798384914003\",\"id\":\"test0000012:100\",\"hook\":\"Testmoment 12 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384914003}]",
-    "notesP2": "[{\"key\":\"test0000023:100#1798384870358\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384870358,\"sent\":1798384907265},{\"key\":\"test0000003:100#1798384871918\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384871918,\"sent\":1798384907265},{\"key\":\"test0000089:100#1798384875107\",\"id\":\"test0000089:100\",\"hook\":\"Testmoment 89 body\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384875107,\"sent\":1798384907265},{\"key\":\"test0000054:100#1798384884844\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384884844,\"sent\":1798384907265},{\"key\":\"test0000004:100#1798384887381\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384887381,\"sent\":1798384907265},{\"key\":\"test0000075:100#1798384889991\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384889991,\"sent\":1798384907265},{\"key\":\"test0000011:100#1798384892741\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384892741,\"sent\":1798384907265},{\"key\":\"test0000008:100#1798384907760\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384907760,\"sent\":1798384914966},{\"key\":\"test0000012:100#1798384912461\",\"id\":\"test0000012:100\",\"hook\":\"Testmoment 12 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384912461,\"sent\":1798384915034},{\"key\":\"test0000012:100#1798384914003\",\"id\":\"test0000012:100\",\"hook\":\"Testmoment 12 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384914003}]"
-   },
-   "soloFirstSkipDbg": "{\"area\":{},\"channel\":{\"Kanal solo\":0.97},\"topic\":{\"augen\":0.97}}",
-   "badWalk": [
-    {
-     "idx": 2,
-     "id": "test0000050",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 3,
-     "id": "test0000014",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 4,
-     "id": "test0000049",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 5,
-     "id": "test0000000",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 6,
-     "id": "test0000019",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 7,
-     "id": "test0000048",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 8,
-     "id": "test0000001",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 9,
-     "id": "test0000053",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 10,
-     "id": "test0000004",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 11,
-     "id": "test0000018",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 12,
-     "id": "test0000003",
-     "card": false,
-     "end": false,
-     "err": false
-    },
-    {
-     "idx": 13,
-     "id": "test0000017",
-     "card": false,
-     "end": false,
-     "err": false
-    }
-   ],
-   "capLogs": [
-    {
-     "hk": {
-      "step": "2",
-      "clipped": false,
-      "full": true,
-      "size": 24,
-      "lines": 8,
-      "id": "test0000000:100"
-     },
-     "ctxShot": true,
-     "open": true,
-     "ctx": "ContextContext sentence one for Testmoment 0 beat. Context sentence two names a term.",
-     "mctx": "Context sentence one for Testmoment 0 beat. Context sentence two names a term.",
-     "ctxPx": 15,
-     "exPx": 15,
-     "ctxColor": "rgb(214, 204, 184)",
-     "exColor": "rgb(214, 204, 184)",
-     "ctxLabelPx": 13,
-     "ctxLabelColor": "rgb(212, 169, 76)",
-     "ctxCaps": "uppercase",
-     "ctxLabel": "Context",
-     "hook": true,
-     "exLen": 1180,
-     "exDir": "ltr",
-     "exAr": false,
-     "meta": "SpeakerKanal beat 0EpisodeTestvideoAt1:40AreaBeat",
-     "speaker": true,
-     "ep": true,
-     "at": true,
-     "order": [
-      "DIV",
-      "caption-hook",
-      "caption-excerpt",
-      "caption-context",
-      "caption-meta",
-      "caption-ask",
-      "caption-later"
-     ],
-     "playing": true,
-     "stillPlaying": true,
-     "ar": false,
-     "stClose0": 1,
-     "closed": true,
-     "stClose": 1,
-     "after": {
-      "st": 2,
-      "idx": 1,
-      "log": [
-       "rate 1",
-       "rate 1",
-       "unmute",
-       "unmute",
-       "volume 100",
-       "cue test0000016"
-      ]
-     }
-    },
-    {
-     "hk": {
-      "step": "2",
-      "clipped": false,
-      "full": true,
-      "size": 24,
-      "lines": 8,
-      "id": "test0000014:100"
-     },
-     "open": true,
-     "ctx": null,
-     "mctx": null,
-     "ctxPx": 0,
-     "exPx": 15,
-     "ctxColor": null,
-     "exColor": "rgb(217, 219, 227)",
-     "ctxLabelPx": 0,
-     "ctxLabelColor": null,
-     "ctxCaps": null,
-     "ctxLabel": null,
-     "hook": true,
-     "exLen": 1180,
-     "exDir": "ltr",
-     "exAr": false,
-     "meta": "SpeakerKanal brain 2EpisodeTestvideoAt1:40AreaBrain",
-     "speaker": true,
-     "ep": true,
-     "at": true,
-     "order": [
-      "DIV",
-      "caption-hook",
-      "caption-excerpt",
-      "caption-meta",
-      "caption-ask",
-      "caption-later"
-     ],
-     "playing": true,
-     "stillPlaying": true,
-     "ar": false,
-     "stClose0": 1,
-     "closed": true,
-     "stClose": 1,
-     "after": {
-      "st": 2,
-      "idx": 2,
-      "log": [
-       "rate 1",
-       "rate 1",
-       "unmute",
-       "unmute",
-       "volume 100",
-       "cue test0000063"
-      ]
-     }
-    },
-    {
-     "hk": {
-      "step": "2",
-      "clipped": false,
-      "full": true,
-      "size": 24,
-      "lines": 8,
-      "id": "test0000065:100"
-     },
-     "open": true,
-     "ctx": null,
-     "mctx": null,
-     "ctxPx": 0,
-     "exPx": 17,
-     "ctxColor": null,
-     "exColor": "rgb(200, 208, 214)",
-     "ctxLabelPx": 0,
-     "ctxLabelColor": null,
-     "ctxCaps": null,
-     "ctxLabel": null,
-     "hook": true,
-     "exLen": 419,
-     "exDir": "rtl",
-     "exAr": true,
-     "meta": "SpeakerKanal body 1EpisodeTestvideoAt1:40AreaBody",
-     "speaker": true,
-     "ep": true,
-     "at": true,
-     "order": [
-      "DIV",
-      "caption-hook",
-      "caption-excerpt",
-      "caption-meta",
-      "caption-ask",
-      "caption-later"
-     ],
-     "playing": true,
-     "stillPlaying": true,
-     "ar": true,
-     "stClose0": 1,
-     "closed": true,
-     "stClose": 1,
-     "after": {
-      "st": 2,
-      "idx": 3,
-      "log": [
-       "rate 1",
-       "rate 1",
-       "unmute",
-       "unmute",
-       "volume 100",
-       "cue test0000001"
-      ]
-     }
-    },
-    {
-     "hk": {
-      "step": "2",
-      "clipped": false,
-      "full": true,
-      "size": 24,
-      "lines": 8,
-      "id": "test0000016:100"
-     },
-     "open": true,
-     "ctx": "ContextContext sentence one for Testmoment 16 brain. Context sentence two names a term.",
-     "mctx": "Context sentence one for Testmoment 16 brain. Context sentence two names a term.",
-     "ctxPx": 15,
-     "exPx": 15,
-     "ctxColor": "rgb(217, 219, 227)",
-     "exColor": "rgb(217, 219, 227)",
-     "ctxLabelPx": 13,
-     "ctxLabelColor": "rgb(165, 148, 255)",
-     "ctxCaps": "uppercase",
-     "ctxLabel": "Context",
-     "hook": true,
-     "exLen": 1180,
-     "exDir": "ltr",
-     "exAr": false,
-     "meta": "SpeakerKanal brain 0EpisodeTestvideoAt1:40AreaBrain",
-     "speaker": true,
-     "ep": true,
-     "at": true,
-     "order": [
-      "DIV",
-      "caption-hook",
-      "caption-excerpt",
-      "caption-context",
-      "caption-meta",
-      "caption-ask",
-      "caption-later"
-     ],
-     "playing": true,
-     "stillPlaying": true,
-     "ar": false,
-     "stClose0": 1,
-     "closed": true,
-     "stClose": 1,
-     "after": {
-      "st": 2,
-      "idx": 4,
-      "log": [
-       "rate 1",
-       "rate 1",
-       "unmute",
-       "unmute",
-       "volume 100",
-       "cue test0000070"
-      ]
-     }
-    },
-    {
-     "hk": {
-      "step": "2",
-      "clipped": false,
-      "full": true,
-      "size": 24,
-      "lines": 8,
-      "id": "test0000063:100"
-     },
-     "open": true,
-     "ctx": "ContextContext sentence one for Testmoment 63 body. Context sentence two names a term.",
-     "mctx": "Context sentence one for Testmoment 63 body. Context sentence two names a term.",
-     "ctxPx": 15,
-     "exPx": 17,
-     "ctxColor": "rgb(200, 208, 214)",
-     "exColor": "rgb(200, 208, 214)",
-     "ctxLabelPx": 13,
-     "ctxLabelColor": "rgb(74, 222, 128)",
-     "ctxCaps": "uppercase",
-     "ctxLabel": "Context",
-     "hook": true,
-     "exLen": 419,
-     "exDir": "rtl",
-     "exAr": true,
-     "meta": "SpeakerKanal body 3EpisodeTestvideoAt1:40AreaBody",
-     "speaker": true,
-     "ep": true,
-     "at": true,
-     "order": [
-      "DIV",
-      "caption-hook",
-      "caption-excerpt",
-      "caption-context",
-      "caption-meta",
-      "caption-ask",
-      "caption-later"
-     ],
-     "playing": true,
-     "stillPlaying": true,
-     "ar": true,
-     "stClose0": 1,
-     "closed": true,
-     "stClose": 1,
-     "after": {
-      "st": 2,
-      "idx": 5,
-      "log": [
-       "rate 1",
-       "rate 1",
-       "unmute",
-       "unmute",
-       "volume 100",
-       "cue test0000049"
-      ]
-     }
-    }
-   ],
-   "noRecallDbg": {
-    "cardSeen": false,
-    "idx": 5
-   },
-   "cards": [
-    {
-     "ar": true,
-     "dir": "rtl"
-    },
-    {
-     "ar": false,
-     "dir": "ltr"
-    },
-    {
-     "ar": true,
-     "dir": "rtl"
-    },
-    {
-     "ar": false,
-     "dir": "ltr"
-    }
-   ],
-   "hit": {
-    "green": true,
-    "why": true,
-    "due7": true,
-    "grew": true
-   },
-   "skip": {
-    "how": "button",
-    "noRating": true
-   },
-   "tabsLoadsAfterReturn": {
-    "slot0": 1,
-    "slot1": 1
-   },
-   "tabsMax": {
-    "video1": 0,
-    "audio": 6,
-    "text": 6,
-    "video2": 3
-   },
-   "errors": [],
-   "ok": true
-  },
-  {
-   "browser": "chromium",
-   "checks": {
-    "lockedWithoutKey": true,
-    "feedAfterDecrypt": true,
-    "fragmentRemoved": true,
-    "keyInCache": true,
-    "firstArea": "beat",
-    "firstPlaying": true,
-    "hookShortNormal": true,
-    "soundIconShownWhileMuted": true,
-    "soundIconBottomRightOfBand": true,
-    "noSoundPill": true,
-    "soundOn": true,
-    "soundIconGoneAfterTap": true,
-    "soundIconNeverBack": true,
-    "forYouExactlyWhenSet": true,
-    "sawBothKinds": true,
-    "stoppedAtEnd": true,
-    "autoNext": true,
-    "recallAfter10Played": true,
-    "recallPlayerStopped": true,
-    "recallThreeFullWidthOptions": true,
-    "recallNothingBeforeChoice": true,
-    "recallOldControlsGone": true,
-    "recallLayout": true,
-    "recallColors": true,
-    "recallWhyAndNext": true,
-    "recallClosed": true,
-    "recallPlaysAgain": true,
-    "recallMissed2d": true,
-    "todayNoGotItForMiss": true,
-    "todayCount": true,
-    "captionsAutoRule": true,
-    "captionsArabicRtl": true,
-    "swipeNext": true,
-    "extraCard1Opens": true,
-    "extraCard2Opens": true,
-    "captionsSettingsOn": true,
-    "longPressRate15": true,
-    "noHoldFastBadge": true,
-    "embedNoZoom": true,
-    "embed16by9FullWidth": true,
-    "speedDefault1": true,
-    "speed15AfterLongPress": true,
-    "speedNeverAbove2": true,
-    "textView": true,
-    "textPaused": true,
-    "textNotSeenBeforeEnd": true,
-    "textNoReadMore": true,
-    "textNoOverflow": true,
-    "textSeenAtEnd": true,
-    "textStillPaused": true,
-    "textOnlyTextMoments": true,
-    "textHookShown": true,
-    "sourceLineAll": true,
-    "sourceLineFields": true,
-    "sourceLineQuoted": true,
-    "sourceLineLink": true,
-    "sourceLineOpens": true,
-    "textNeverLoadsPlayer": true,
-    "audioOnlyAudio": true,
-    "audioPlays": true,
-    "hlsDiagPerAttempt": true,
-    "audioCoverShown": true,
-    "audioBigCaption": true,
-    "audioNeverVideo": true,
-    "videoBack": true,
-    "videoNeverAudio": true,
-    "pausedForCheck": true,
-    "heartShown": true,
-    "heartAtTap": true,
-    "heartGoneAfter400": true,
-    "doubleTapLikes": true,
-    "doubleTapDoesNotSave": true,
-    "doubleTapKeepsLike": true,
-    "likeButtonUndoes": true,
-    "likeButtonFills": true,
-    "likeButtonFillsVisible": true,
-    "saveFills": true,
-    "saveFillsVisible": true,
-    "columnOrder": true,
-    "columnTargets48": true,
-    "columnSpacing": true,
-    "columnLabels": true,
-    "columnPrimary": true,
-    "noOptionsButton": true,
-    "fillImmediate": true,
-    "fillUnder100": true,
-    "tapRecorded": true,
-    "moreButtonOpensNote": true,
-    "moreButtonStaysOnMoment": true,
-    "noteEightChips": true,
-    "noteTextAndDone": true,
-    "noteNoSendButton": true,
-    "noteChipsLarge": true,
-    "noteSheetOneLevel": true,
-    "noteTypingDoesNotNavigate": true,
-    "noteConfirmLine": true,
-    "noteChipsLockedWhileConfirm": true,
-    "noteSheetClosed": true,
-    "noteGoesToNext": true,
-    "noteSavedLocally": true,
-    "noteWeakWeakensChannel": true,
-    "noteWeakNoToastNoHeart": true,
-    "noteNothingOpened": true,
-    "noteDoneClosesAndNext": true,
-    "noteTextSaved": true,
-    "noteOutsideCancels": true,
-    "noteEmptyDoneNoNote": true,
-    "rightSwipeAtFirstTabStays": true,
-    "shortLeftSwipeDoesNothing": true,
-    "noteNoNetwork": true,
-    "askButtonAboveChips": true,
-    "askOpensClaude": true,
-    "askUrlHasHook": true,
-    "askUrlEncoded": true,
-    "askClosesSheet": true,
-    "askSetsAskedAt": true,
-    "askLearns": true,
-    "askNoHeartNoNote": true,
-    "askPausesMoment": true,
-    "knownViaChip": true,
-    "knownNoWeights": true,
-    "knownMomentGone": true,
-    "wrongViaChip": true,
-    "wrongNoWeights": true,
-    "weakViaChip": true,
-    "weakChannel09": true,
-    "weakTopicKept": true,
-    "notForMeViaChip": true,
-    "notForMeMomentGone": true,
-    "notForMeEpisode03": true,
-    "notForMeTopic09": true,
-    "notForMeChannelKept": true,
-    "notForMeAreaKept": true,
-    "notForMeExpiry30Days": true,
-    "muteViaChip": true,
-    "muteLine": true,
-    "muteUndoChip": true,
-    "mutedChannelNow": true,
-    "muteNoToast": true,
-    "muteAdvanced": true,
-    "muteSaved": true,
-    "noteStillNoNetwork": true,
-    "posterWheneverNotPlaying": true,
-    "posterAllStates": true,
-    "posterDropsSynchronously": true,
-    "latencyMeasured": true,
-    "bufferedUnder300": true,
-    "latencyInDiag": true,
-    "unlockQr": true,
-    "keyBackupsBoth": true,
-    "speedOptions": true,
-    "tapInSettings": true,
-    "latencyInSettings": true,
-    "feedAfterReview": true,
-    "noWeeklyReview": true,
-    "notesUnsentBefore": true,
-    "promptLine": true,
-    "promptNotOverVideo": true,
-    "promptInThumbZone": true,
-    "promptOneIssue": true,
-    "issueTable": true,
-    "issueRowsHaveAllFields": true,
-    "issueTitleCount": true,
-    "promptMarksSent": true,
-    "badCutNoted": true,
-    "badCutLearnsNothing": true,
-    "newNoteUnsent": true,
-    "sourceInputOpens": true,
-    "sourceLabelAndHint": true,
-    "sourceAddNeedsText": true,
-    "sourceConfirmLine": true,
-    "sourceSheetCloses": true,
-    "sourceStaysOnMoment": true,
-    "sourceNoteSaved": true,
-    "topicLabel": true,
-    "sourceBackShowsChips": true,
-    "topicInputEmptyAfterBack": true,
-    "topicConfirmLine": true,
-    "topicNoteSaved": true,
-    "sendLineThree": true,
-    "sendFirstIsFeedback": true,
-    "sendLineStays": true,
-    "sendSecondIsSource": true,
-    "sendLineOneLeft": true,
-    "sendSplitMarksSent": true,
-    "reviewOnlyOnce": true,
-    "promptOncePerDay": true,
-    "skipWorks": true,
-    "noPrevPlan": true,
-    "cardShown": true,
-    "cardMax5": true,
-    "cardArrows": true,
-    "cardSortedDown": true,
-    "cardHasLessRows": true,
-    "cardTopicNeverBlocked": true,
-    "cardEpisodeBlocked": true,
-    "resetAsks": true,
-    "resetCancelKeeps": true,
-    "cardExpiryLifted": true,
-    "resetEmpties": true,
-    "resetClearsWeights": true,
-    "soloFeed": true,
-    "soloFirstSkip": true,
-    "soloSecondSkipMild": true,
-    "soloSkipCounted": true,
-    "p6Feed": true,
-    "emptyAudioLine": true,
-    "emptyKeepsSwitch": true,
-    "emptyTextLine": true,
-    "emptyBackToVideo": true,
-    "badFeedStarts": true,
-    "badFirstPlays": true,
-    "badNoErrorPage": true,
-    "badErrorsHappened": true,
-    "badNotStuckOnError": true,
-    "badNeverLoaded": true,
-    "badNeverShown": true,
-    "badSkippedLine": true,
-    "badPageErrors": true,
-    "throwFeedStarts": true,
-    "throwNoErrorPage": true,
-    "throwLogged": true,
-    "throwPlaysAfterSkip": true,
-    "throwStillNoErrorPage": true,
-    "throwPageErrors": true,
-    "p7Feed": true,
-    "hookLongSmallerNeverCut": true,
-    "captionOpensWithContent": true,
-    "captionOrder": true,
-    "captionShowsContext": true,
-    "captionContextBelowExcerpt": true,
-    "captionContextLabelled": true,
-    "captionKeepsPlaying": true,
-    "captionCloses": true,
-    "captionArabicRtl": true,
-    "noRecallNoCard": true,
-    "recallHit": true,
-    "recallSwipeSkipsWithoutRating": true,
-    "recallArabicRtl": true,
-    "recallEnglishLtr": true,
-    "tabsStart": true,
-    "tabsToAudio": true,
-    "tabsToText": true,
-    "tabsToVideo": true,
-    "tabsNeighborReadyBeforeSwipe": true,
-    "tabsNoDoubleLoad": true,
-    "tabsVideoMax6": true,
-    "tabsNoDeckInVideo": true,
-    "tabsNoMediaWarn": true,
-    "pageErrors": 0
-   },
-   "soundIcon": {
-    "h": 18,
-    "text": "Sound off, tap to turn on",
-    "under": true,
-    "left": 24,
-    "font": 12,
-    "icon": true,
-    "pillText": false
-   },
-   "card0": {
-    "n": 3,
-    "before": false,
-    "old": false,
-    "dir": "rtl",
-    "qar": true,
-    "fullWidth": true,
-    "order": [
-     "1",
-     "0",
-     "0"
-    ],
-    "cover": true,
-    "area": true,
-    "speaker": true,
-    "coverFirst": true,
-    "qBeforeOptions": true
-   },
-   "wrongChoice": {
-    "states": [
-     {
-      "c": "1",
-      "s": "right"
-     },
-     {
-      "c": "0",
-      "s": "wrong"
-     },
-     {
-      "c": "0",
-      "s": "rest"
-     }
-    ],
-    "col": [
-     "rgb(74, 222, 128)",
-     "rgb(229, 72, 77)",
-     "rgba(0, 0, 0, 0)"
-    ],
-    "why": "لأن هذا ما قيل في المقطع 29.",
-    "next": "Next",
-    "whyBelow": true
-   },
-   "recall": [
-    {
-     "id": "test0000029:100",
-     "due": 1792929617395,
-     "results": [
-      {
-       "at": 1792756817395,
-       "got": false
-      }
-     ]
-    }
-   ],
-   "today": "today 4 seen, 0 got it",
-   "captions": [
-    {
-     "ar": false,
-     "shown": false,
-     "rtl": false,
-     "size": 0,
-     "align": ""
-    },
-    {
-     "ar": false,
-     "shown": false,
-     "rtl": false,
-     "size": 0,
-     "align": ""
-    },
-    {
-     "ar": false,
-     "shown": false,
-     "rtl": false,
-     "size": 0,
-     "align": ""
-    },
-    {
-     "ar": false,
-     "shown": false,
-     "rtl": false,
-     "size": 0,
-     "align": ""
-    }
-   ],
-   "sequence": [
-    {
-     "id": "test0000000:100",
-     "has": true,
-     "fy": true,
-     "stoppedAtEnd": true
-    },
-    {
-     "id": "test0000014:100",
-     "has": false,
-     "fy": false,
-     "stoppedAtEnd": true
-    },
-    {
-     "id": "test0000065:100",
-     "has": false,
-     "fy": false,
-     "stoppedAtEnd": true
-    },
-    {
-     "id": "test0000015:100",
-     "has": false,
-     "fy": false,
-     "stoppedAtEnd": true
-    }
-   ],
-   "extraDbg1": {
-    "cardId": "test0000064:100",
-    "open": false,
-    "idx": 5,
-    "q": 37
-   },
-   "extraDbg2": {
-    "cardId": "test0000085:100",
-    "open": false,
-    "idx": 5,
-    "q": 37
-   },
-   "band": {
-    "bw": 393,
-    "bh": 221.0625,
-    "fw": 393,
-    "fh": 221.0625,
-    "dx": 0,
-    "dy": 0,
-    "vw": 393,
-    "phone": true
-   },
-   "rates": [
-    1,
-    1.5
-   ],
-   "textCut": {
-    "cut": false,
-    "clamp": false,
-    "sentenceEnd": true,
-    "overflow": false
-   },
-   "hlsDiag": [
-    "deck loadedmetadata rs=0 muted=false t=0.0",
-    "deck loadedmetadata rs=0 muted=false t=100.0",
-    "deck play#1 swap rs=0 muted=false t=100.0",
-    "deck play#1 ok"
-   ],
-   "tapToFill": {
-    "measured": 32,
-    "recorded": 32
-   },
-   "askPrompt": "Core moment from Kanal body 1, Testvideo, at 1:40.\nHook: Testmoment 89 body\nExcerpt: Sentence 1 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 2 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 3 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 4 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 5 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 6 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 7 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 8…\nContext: Context sentence one for Testmoment 89 body. Context sentence two names a term.\nSource: https://www.youtube.com/watch?v=test0000089&t=100\n\nMy question: ",
-   "notesCount": 7,
-   "posterCheck": {
-    "checksDone": 285,
-    "violations": 0,
-    "endedSeen": 16
-   },
-   "posterState": {
-    "idx": 34,
-    "qlen": 64,
-    "end": false,
-    "recall": false,
-    "forYou": false,
-    "text": false,
-    "url": "http://127.0.0.1:4173/core/?now=2026-10-23&seed=3",
-    "cls": "vfeed"
-   },
-   "posterDom": [
-    "<div class=\"vslot\" data-slot=\"0\" aria-hidden=\"true\" style=\"--off: 2;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000050 t=100 state 5 stumm</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolu",
-    "<div class=\"vslot\" data-slot=\"1\" aria-hidden=\"false\" style=\"--off: 0;\" data-world=\"brain\" data-live=\"\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000028 t=101 state 1 TON</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"pos",
-    "<div class=\"vslot\" data-slot=\"2\" aria-hidden=\"true\" style=\"--off: 1;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000061 t=100 state 5 stumm</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolu",
-    "<div class=\"vslot vghost\" data-world=\"brain\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><div class=\"vposter\" data-bad=\"true\" aria-hidden=\"true\"></div></div>"
-   ],
-   "posterRects": [
-    {
-     "p": [
-      0,
-      1362,
-      393,
-      221
-     ],
-     "h": [
-      0,
-      1362,
-      393,
-      221
-     ],
-     "iw": 393
-    },
-    {
-     "p": [
-      0,
-      44,
-      393,
-      221
-     ],
-     "h": [
-      0,
-      44,
-      393,
-      221
-     ],
-     "iw": 393
-    },
-    {
-     "p": [
-      0,
-      703,
-      393,
-      221
-     ],
-     "h": [
-      0,
-      703,
-      393,
-      221
-     ],
-     "iw": 393
-    },
-    {
-     "p": [
-      0,
-      -615,
-      393,
-      221
-     ],
-     "iw": 393
-    }
-   ],
-   "posterAllStates": {
-    "unstarted": [
-     "nb:poster",
-     "cur:poster",
-     "nb:poster",
-     "nb:poster"
-    ],
-    "ended": [
-     "nb:poster",
-     "cur:poster",
-     "nb:poster",
-     "nb:poster"
-    ],
-    "paused": [
-     "nb:poster",
-     "cur:poster",
-     "nb:poster",
-     "nb:poster"
-    ],
-    "buffering": [
-     "nb:poster",
-     "cur:poster",
-     "nb:poster",
-     "nb:poster"
-    ],
-    "cued": [
-     "nb:poster",
-     "cur:poster",
-     "nb:poster",
-     "nb:poster"
-    ],
-    "playing": [
-     "nb:poster",
-     "cur:ohne-Poster",
-     "nb:poster",
-     "nb:poster"
-    ]
-   },
-   "posterSync": {
-    "pauseVideo": {
-     "vorher": true,
-     "nachherSofort": false
-    },
-    "cueVideoById": {
-     "vorher": true,
-     "nachherSofort": false
-    }
-   },
-   "latency": {
-    "cardDwell": 644,
-    "n": 47,
-    "buffered": 2,
-    "median": 1
-   },
-   "promptPos": {
-    "form": "video",
-    "top": 511,
-    "H": 659,
-    "card": true,
-    "overlap": false
-   },
-   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000023:100 | Testmoment 23 brain | Weak | - | Video | 9278bd0 |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | 9278bd0 |\n| test0000089:100 | Testmoment 89 body | Already known | - | Video | 9278bd0 |\n| test0000054:100 | Testmoment 54 body | Wrong | - | Video | 9278bd0 |\n| test0000004:100 | Testmoment 4 beat | Weak | - | Video | 9278bd0 |\n| test0000075:100 | Testmoment 75 body | Not for me | - | Video | 9278bd0 |\n| test0000011:100 | Testmoment 11 beat | Mute speaker | - | Video | 9278bd0 |",
-   "promptDbg": {
-    "prompt": false,
-    "notes": "[{\"key\":\"test0000023:100#1798384976511\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384976511,\"sent\":1798385011582},{\"key\":\"test0000003:100#1798384978011\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384978011,\"sent\":1798385011582},{\"key\":\"test0000089:100#1798384980877\",\"id\":\"test0000089:100\",\"hook\":\"Testmoment 89 body\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384980877,\"sent\":1798385011582},{\"key\":\"test0000054:100#1798384990527\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384990527,\"sent\":1798385011582},{\"key\":\"test0000004:100#1798384993043\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384993043,\"sent\":1798385011582},{\"key\":\"test0000075:100#1798384995561\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384995561,\"sent\":1798385011582},{\"key\":\"test0000011:100#1798384998228\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384998228,\"sent\":1798385011582},{\"key\":\"test0000008:100#1798385011977\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798385011977,\"sent\":1798385018775},{\"key\":\"test0000024:100#1798385016426\",\"id\":\"test0000024:100\",\"hook\":\"Testmoment 24 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798385016426,\"sent\":1798385018808},{\"key\":\"test0000024:100#1798385017826\",\"id\":\"test0000024:100\",\"hook\":\"Testmoment 24 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798385017826}]",
-    "notesP2": "[{\"key\":\"test0000023:100#1798384976511\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384976511,\"sent\":1798385011582},{\"key\":\"test0000003:100#1798384978011\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384978011,\"sent\":1798385011582},{\"key\":\"test0000089:100#1798384980877\",\"id\":\"test0000089:100\",\"hook\":\"Testmoment 89 body\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384980877,\"sent\":1798385011582},{\"key\":\"test0000054:100#1798384990527\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384990527,\"sent\":1798385011582},{\"key\":\"test0000004:100#1798384993043\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384993043,\"sent\":1798385011582},{\"key\":\"test0000075:100#1798384995561\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384995561,\"sent\":1798385011582},{\"key\":\"test0000011:100#1798384998228\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798384998228,\"sent\":1798385011582},{\"key\":\"test0000008:100#1798385011977\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798385011977,\"sent\":1798385018775},{\"key\":\"test0000024:100#1798385016426\",\"id\":\"test0000024:100\",\"hook\":\"Testmoment 24 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798385016426,\"sent\":1798385018808},{\"key\":\"test0000024:100#1798385017826\",\"id\":\"test0000024:100\",\"hook\":\"Testmoment 24 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"9278bd0\",\"at\":1798385017826}]"
+    "notes": "[{\"key\":\"test0000023:100#1798393062322\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393062322,\"sent\":1798393090877},{\"key\":\"test0000003:100#1798393063871\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393063871,\"sent\":1798393090877},{\"key\":\"test0000010:100#1798393066802\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393066802,\"sent\":1798393090877},{\"key\":\"test0000054:100#1798393069335\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393069335,\"sent\":1798393090877},{\"key\":\"test0000004:100#1798393071897\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393071897,\"sent\":1798393090877},{\"key\":\"test0000075:100#1798393074591\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393074591,\"sent\":1798393090877},{\"key\":\"test0000011:100#1798393077160\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393077160,\"sent\":1798393090877},{\"key\":\"test0000008:100#1798393091265\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393091265,\"sent\":1798393098203},{\"key\":\"test0000074:100#1798393095808\",\"id\":\"test0000074:100\",\"hook\":\"Testmoment 74 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393095808,\"sent\":1798393098241},{\"key\":\"test0000074:100#1798393097250\",\"id\":\"test0000074:100\",\"hook\":\"Testmoment 74 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393097250}]",
+    "notesP2": "[{\"key\":\"test0000023:100#1798393062322\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393062322,\"sent\":1798393090877},{\"key\":\"test0000003:100#1798393063871\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393063871,\"sent\":1798393090877},{\"key\":\"test0000010:100#1798393066802\",\"id\":\"test0000010:100\",\"hook\":\"Testmoment 10 beat\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393066802,\"sent\":1798393090877},{\"key\":\"test0000054:100#1798393069335\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393069335,\"sent\":1798393090877},{\"key\":\"test0000004:100#1798393071897\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393071897,\"sent\":1798393090877},{\"key\":\"test0000075:100#1798393074591\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393074591,\"sent\":1798393090877},{\"key\":\"test0000011:100#1798393077160\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393077160,\"sent\":1798393090877},{\"key\":\"test0000008:100#1798393091265\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393091265,\"sent\":1798393098203},{\"key\":\"test0000074:100#1798393095808\",\"id\":\"test0000074:100\",\"hook\":\"Testmoment 74 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393095808,\"sent\":1798393098241},{\"key\":\"test0000074:100#1798393097250\",\"id\":\"test0000074:100\",\"hook\":\"Testmoment 74 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393097250}]"
    },
    "soloFirstSkipDbg": "{\"area\":{},\"channel\":{\"Kanal solo\":0.97},\"topic\":{\"augen\":0.97}}",
    "badWalk": [
@@ -1946,6 +971,981 @@
     "video1": 0,
     "audio": 6,
     "text": 0,
+    "video2": 3
+   },
+   "errors": [],
+   "ok": true
+  },
+  {
+   "browser": "chromium",
+   "checks": {
+    "lockedWithoutKey": true,
+    "feedAfterDecrypt": true,
+    "fragmentRemoved": true,
+    "keyInCache": true,
+    "firstArea": "beat",
+    "firstPlaying": true,
+    "hookShortNormal": true,
+    "soundIconShownWhileMuted": true,
+    "soundIconBottomRightOfBand": true,
+    "noSoundPill": true,
+    "soundOn": true,
+    "soundIconGoneAfterTap": true,
+    "soundIconNeverBack": true,
+    "forYouExactlyWhenSet": true,
+    "sawBothKinds": true,
+    "stoppedAtEnd": true,
+    "autoNext": true,
+    "recallAfter10Played": true,
+    "recallPlayerStopped": true,
+    "recallThreeFullWidthOptions": true,
+    "recallNothingBeforeChoice": true,
+    "recallOldControlsGone": true,
+    "recallLayout": true,
+    "recallColors": true,
+    "recallWhyAndNext": true,
+    "recallClosed": true,
+    "recallPlaysAgain": true,
+    "recallMissed2d": true,
+    "todayNoGotItForMiss": true,
+    "todayCount": true,
+    "captionsAutoRule": true,
+    "captionsArabicRtl": true,
+    "swipeNext": true,
+    "extraCard1Opens": true,
+    "extraCard2Opens": true,
+    "captionsSettingsOn": true,
+    "longPressRate15": true,
+    "noHoldFastBadge": true,
+    "embedNoZoom": true,
+    "embed16by9FullWidth": true,
+    "speedDefault1": true,
+    "speed15AfterLongPress": true,
+    "speedNeverAbove2": true,
+    "textView": true,
+    "textPaused": true,
+    "textNotSeenBeforeEnd": true,
+    "textNoReadMore": true,
+    "textNoOverflow": true,
+    "textSeenAtEnd": true,
+    "textStillPaused": true,
+    "textOnlyTextMoments": true,
+    "textHookShown": true,
+    "sourceLineAll": true,
+    "sourceLineFields": true,
+    "sourceLineQuoted": true,
+    "sourceLineLink": true,
+    "sourceLineOpens": true,
+    "textNeverLoadsPlayer": true,
+    "audioOnlyAudio": true,
+    "audioPlays": true,
+    "hlsDiagPerAttempt": true,
+    "audioCoverShown": true,
+    "audioBigCaption": true,
+    "audioNeverVideo": true,
+    "videoBack": true,
+    "videoNeverAudio": true,
+    "pausedForCheck": true,
+    "heartShown": true,
+    "heartAtTap": true,
+    "heartGoneAfter400": true,
+    "doubleTapLikes": true,
+    "doubleTapDoesNotSave": true,
+    "doubleTapKeepsLike": true,
+    "likeButtonUndoes": true,
+    "likeButtonFills": true,
+    "likeButtonFillsVisible": true,
+    "saveFills": true,
+    "saveFillsVisible": true,
+    "columnOrder": true,
+    "columnTargets48": true,
+    "columnSpacing": true,
+    "columnLabels": true,
+    "columnPrimary": true,
+    "noOptionsButton": true,
+    "fillImmediate": true,
+    "fillUnder100": true,
+    "tapRecorded": true,
+    "moreButtonOpensNote": true,
+    "moreButtonStaysOnMoment": true,
+    "noteEightChips": true,
+    "noteTextAndDone": true,
+    "noteNoSendButton": true,
+    "noteChipsLarge": true,
+    "noteSheetOneLevel": true,
+    "noteTypingDoesNotNavigate": true,
+    "noteConfirmLine": true,
+    "noteChipsLockedWhileConfirm": true,
+    "noteSheetClosed": true,
+    "noteGoesToNext": true,
+    "noteSavedLocally": true,
+    "noteWeakWeakensChannel": true,
+    "noteWeakNoToastNoHeart": true,
+    "noteNothingOpened": true,
+    "noteDoneClosesAndNext": true,
+    "noteTextSaved": true,
+    "noteOutsideCancels": true,
+    "noteEmptyDoneNoNote": true,
+    "rightSwipeAtFirstTabStays": true,
+    "shortLeftSwipeDoesNothing": true,
+    "noteNoNetwork": true,
+    "askButtonAboveChips": true,
+    "askOpensClaude": true,
+    "askUrlHasHook": true,
+    "askUrlEncoded": true,
+    "askClosesSheet": true,
+    "askSetsAskedAt": true,
+    "askLearns": true,
+    "askNoHeartNoNote": true,
+    "askPausesMoment": true,
+    "knownViaChip": true,
+    "knownNoWeights": true,
+    "knownMomentGone": true,
+    "wrongViaChip": true,
+    "wrongNoWeights": true,
+    "weakViaChip": true,
+    "weakChannel09": true,
+    "weakTopicKept": true,
+    "notForMeViaChip": true,
+    "notForMeMomentGone": true,
+    "notForMeEpisode03": true,
+    "notForMeTopic09": true,
+    "notForMeChannelKept": true,
+    "notForMeAreaKept": true,
+    "notForMeExpiry30Days": true,
+    "muteViaChip": true,
+    "muteLine": true,
+    "muteUndoChip": true,
+    "mutedChannelNow": true,
+    "muteNoToast": true,
+    "muteAdvanced": true,
+    "muteSaved": true,
+    "noteStillNoNetwork": true,
+    "posterWheneverNotPlaying": true,
+    "posterAllStates": true,
+    "posterDropsSynchronously": true,
+    "latencyMeasured": true,
+    "bufferedUnder300": true,
+    "latencyInDiag": true,
+    "unlockQr": true,
+    "keyBackupsBoth": true,
+    "speedOptions": true,
+    "tapInSettings": true,
+    "latencyInSettings": true,
+    "feedAfterReview": true,
+    "noWeeklyReview": true,
+    "notesUnsentBefore": true,
+    "promptLine": true,
+    "promptNotOverVideo": true,
+    "promptInThumbZone": true,
+    "promptOneIssue": true,
+    "issueTable": true,
+    "issueRowsHaveAllFields": true,
+    "issueTitleCount": true,
+    "promptMarksSent": true,
+    "badCutNoted": true,
+    "badCutLearnsNothing": true,
+    "newNoteUnsent": true,
+    "sourceInputOpens": true,
+    "sourceLabelAndHint": true,
+    "sourceAddNeedsText": true,
+    "sourceConfirmLine": true,
+    "sourceSheetCloses": true,
+    "sourceStaysOnMoment": true,
+    "sourceNoteSaved": true,
+    "topicLabel": true,
+    "sourceBackShowsChips": true,
+    "topicInputEmptyAfterBack": true,
+    "topicConfirmLine": true,
+    "topicNoteSaved": true,
+    "sendLineThree": true,
+    "sendFirstIsFeedback": true,
+    "sendLineStays": true,
+    "sendSecondIsSource": true,
+    "sendLineOneLeft": true,
+    "sendSplitMarksSent": true,
+    "reviewOnlyOnce": true,
+    "promptOncePerDay": true,
+    "skipWorks": true,
+    "noPrevPlan": true,
+    "cardShown": true,
+    "cardMax5": true,
+    "cardArrows": true,
+    "cardSortedDown": true,
+    "cardHasLessRows": true,
+    "cardTopicNeverBlocked": true,
+    "cardEpisodeBlocked": true,
+    "resetAsks": true,
+    "resetCancelKeeps": true,
+    "cardExpiryLifted": true,
+    "resetEmpties": true,
+    "resetClearsWeights": true,
+    "soloFeed": true,
+    "soloFirstSkip": true,
+    "soloSecondSkipMild": true,
+    "soloSkipCounted": true,
+    "p6Feed": true,
+    "emptyAudioLine": true,
+    "emptyKeepsSwitch": true,
+    "emptyTextLine": true,
+    "emptyBackToVideo": true,
+    "badFeedStarts": true,
+    "badFirstPlays": true,
+    "badNoErrorPage": true,
+    "badErrorsHappened": true,
+    "badNotStuckOnError": true,
+    "badNeverLoaded": true,
+    "badNeverShown": true,
+    "badSkippedLine": true,
+    "badPageErrors": true,
+    "throwFeedStarts": true,
+    "throwNoErrorPage": true,
+    "throwLogged": true,
+    "throwPlaysAfterSkip": true,
+    "throwStillNoErrorPage": true,
+    "throwPageErrors": true,
+    "p7Feed": true,
+    "hookLongSmallerNeverCut": true,
+    "captionOpensWithContent": true,
+    "captionOrder": true,
+    "captionShowsContext": true,
+    "captionContextBelowExcerpt": true,
+    "captionContextLabelled": true,
+    "captionKeepsPlaying": true,
+    "captionCloses": true,
+    "captionArabicRtl": true,
+    "noRecallNoCard": true,
+    "recallHit": true,
+    "recallSwipeSkipsWithoutRating": true,
+    "recallArabicRtl": true,
+    "recallEnglishLtr": true,
+    "tabsStart": true,
+    "tabsToAudio": true,
+    "tabsToText": true,
+    "tabsToVideo": true,
+    "tabsNeighborReadyBeforeSwipe": true,
+    "tabsNoDoubleLoad": true,
+    "tabsVideoMax6": true,
+    "tabsNoDeckInVideo": true,
+    "tabsNoMediaWarn": true,
+    "pageErrors": 0
+   },
+   "soundIcon": {
+    "h": 18,
+    "text": "Sound off, tap to turn on",
+    "under": true,
+    "left": 24,
+    "font": 12,
+    "icon": true,
+    "pillText": false
+   },
+   "card0": {
+    "n": 3,
+    "before": false,
+    "old": false,
+    "dir": "rtl",
+    "qar": true,
+    "fullWidth": true,
+    "order": [
+     "1",
+     "0",
+     "0"
+    ],
+    "cover": true,
+    "area": true,
+    "speaker": true,
+    "coverFirst": true,
+    "qBeforeOptions": true
+   },
+   "wrongChoice": {
+    "states": [
+     {
+      "c": "1",
+      "s": "right"
+     },
+     {
+      "c": "0",
+      "s": "wrong"
+     },
+     {
+      "c": "0",
+      "s": "rest"
+     }
+    ],
+    "col": [
+     "rgb(74, 222, 128)",
+     "rgb(229, 72, 77)",
+     "rgba(0, 0, 0, 0)"
+    ],
+    "why": "لأن هذا ما قيل في المقطع 29.",
+    "next": "Next",
+    "whyBelow": true
+   },
+   "recall": [
+    {
+     "id": "test0000029:100",
+     "due": 1792929617248,
+     "results": [
+      {
+       "at": 1792756817248,
+       "got": false
+      }
+     ]
+    }
+   ],
+   "today": "today 4 seen, 0 got it",
+   "captions": [
+    {
+     "ar": false,
+     "shown": false,
+     "rtl": false,
+     "size": 0,
+     "align": ""
+    },
+    {
+     "ar": false,
+     "shown": false,
+     "rtl": false,
+     "size": 0,
+     "align": ""
+    },
+    {
+     "ar": false,
+     "shown": false,
+     "rtl": false,
+     "size": 0,
+     "align": ""
+    },
+    {
+     "ar": false,
+     "shown": false,
+     "rtl": false,
+     "size": 0,
+     "align": ""
+    }
+   ],
+   "sequence": [
+    {
+     "id": "test0000000:100",
+     "has": true,
+     "fy": true,
+     "stoppedAtEnd": true
+    },
+    {
+     "id": "test0000014:100",
+     "has": false,
+     "fy": false,
+     "stoppedAtEnd": true
+    },
+    {
+     "id": "test0000065:100",
+     "has": false,
+     "fy": false,
+     "stoppedAtEnd": true
+    },
+    {
+     "id": "test0000015:100",
+     "has": false,
+     "fy": false,
+     "stoppedAtEnd": true
+    }
+   ],
+   "extraDbg1": {
+    "cardId": "test0000064:100",
+    "open": false,
+    "idx": 5,
+    "q": 37
+   },
+   "extraDbg2": {
+    "cardId": "test0000085:100",
+    "open": false,
+    "idx": 5,
+    "q": 37
+   },
+   "band": {
+    "bw": 393,
+    "bh": 221.0625,
+    "fw": 393,
+    "fh": 221.0625,
+    "dx": 0,
+    "dy": 0,
+    "vw": 393,
+    "phone": true
+   },
+   "rates": [
+    1,
+    1.5
+   ],
+   "textCut": {
+    "cut": false,
+    "clamp": false,
+    "sentenceEnd": true,
+    "overflow": false
+   },
+   "hlsDiag": [
+    "deck loadedmetadata rs=0 muted=false t=0.0",
+    "deck loadedmetadata rs=0 muted=false t=100.0",
+    "deck play#1 swap rs=0 muted=false t=100.0",
+    "deck play#1 ok"
+   ],
+   "tapToFill": {
+    "measured": 32.70000000001164,
+    "recorded": 33
+   },
+   "askPrompt": "Core moment from Kanal body 1, Testvideo, at 1:40.\nHook: Testmoment 89 body\nExcerpt: Sentence 1 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 2 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 3 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 4 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 5 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 6 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 7 of the checked excerpt, long enough to need scrolling on a phone screen. Sentence 8…\nContext: Context sentence one for Testmoment 89 body. Context sentence two names a term.\nSource: https://www.youtube.com/watch?v=test0000089&t=100\n\nMy question: ",
+   "notesCount": 7,
+   "posterCheck": {
+    "checksDone": 291,
+    "violations": 0,
+    "endedSeen": 16
+   },
+   "posterState": {
+    "idx": 34,
+    "qlen": 64,
+    "end": false,
+    "recall": false,
+    "forYou": false,
+    "text": false,
+    "url": "http://127.0.0.1:4173/core/?now=2026-10-23&seed=3",
+    "cls": "vfeed"
+   },
+   "posterDom": [
+    "<div class=\"vslot\" data-slot=\"0\" aria-hidden=\"true\" style=\"--off: 2;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000050 t=100 state 5 stumm</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolu",
+    "<div class=\"vslot\" data-slot=\"1\" aria-hidden=\"false\" style=\"--off: 0;\" data-world=\"brain\" data-live=\"\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000028 t=101 state 1 TON</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"pos",
+    "<div class=\"vslot\" data-slot=\"2\" aria-hidden=\"true\" style=\"--off: 1;\" data-world=\"body\"><div class=\"vframe\"><div style=\"position: relative;\"><div style=\"width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgb(255, 255, 255); font: 18px sans-serif; background: rgb(17, 34, 51);\">test0000061 t=100 state 5 stumm</div><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" style=\"position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; background: rgb(0, 0, 0); display: none; pointer-events: none;\"></video><video muted=\"\" playsinline=\"\" preload=\"auto\" webkit-playsinline=\"\" crossorigin=\"anonymous\" style=\"position: absolu",
+    "<div class=\"vslot vghost\" data-world=\"brain\" aria-hidden=\"true\" style=\"--off: -1;\"><canvas class=\"vambient\" width=\"24\" height=\"42\" aria-hidden=\"true\"></canvas><div class=\"vposter\" data-bad=\"true\" aria-hidden=\"true\"></div></div>"
+   ],
+   "posterRects": [
+    {
+     "p": [
+      0,
+      1362,
+      393,
+      221
+     ],
+     "h": [
+      0,
+      1362,
+      393,
+      221
+     ],
+     "iw": 393
+    },
+    {
+     "p": [
+      0,
+      44,
+      393,
+      221
+     ],
+     "h": [
+      0,
+      44,
+      393,
+      221
+     ],
+     "iw": 393
+    },
+    {
+     "p": [
+      0,
+      703,
+      393,
+      221
+     ],
+     "h": [
+      0,
+      703,
+      393,
+      221
+     ],
+     "iw": 393
+    },
+    {
+     "p": [
+      0,
+      -615,
+      393,
+      221
+     ],
+     "iw": 393
+    }
+   ],
+   "posterAllStates": {
+    "unstarted": [
+     "nb:poster",
+     "cur:poster",
+     "nb:poster",
+     "nb:poster"
+    ],
+    "ended": [
+     "nb:poster",
+     "cur:poster",
+     "nb:poster",
+     "nb:poster"
+    ],
+    "paused": [
+     "nb:poster",
+     "cur:poster",
+     "nb:poster",
+     "nb:poster"
+    ],
+    "buffering": [
+     "nb:poster",
+     "cur:poster",
+     "nb:poster",
+     "nb:poster"
+    ],
+    "cued": [
+     "nb:poster",
+     "cur:poster",
+     "nb:poster",
+     "nb:poster"
+    ],
+    "playing": [
+     "nb:poster",
+     "cur:ohne-Poster",
+     "nb:poster",
+     "nb:poster"
+    ]
+   },
+   "posterSync": {
+    "pauseVideo": {
+     "vorher": true,
+     "nachherSofort": false
+    },
+    "cueVideoById": {
+     "vorher": true,
+     "nachherSofort": false
+    }
+   },
+   "latency": {
+    "cardDwell": 568,
+    "n": 47,
+    "buffered": 2,
+    "median": 1
+   },
+   "promptPos": {
+    "form": "video",
+    "top": 511,
+    "H": 659,
+    "card": true,
+    "overlap": false
+   },
+   "notesIssueBody": "| Moment | Hook | Chips | Text | Tab | App |\n|---|---|---|---|---|---|\n| test0000023:100 | Testmoment 23 brain | Weak | - | Video | 3a6458f |\n| test0000003:100 | Testmoment 3 beat | - | The cut is two seconds late & the \"hook\" repeats. | Video | 3a6458f |\n| test0000089:100 | Testmoment 89 body | Already known | - | Video | 3a6458f |\n| test0000054:100 | Testmoment 54 body | Wrong | - | Video | 3a6458f |\n| test0000004:100 | Testmoment 4 beat | Weak | - | Video | 3a6458f |\n| test0000075:100 | Testmoment 75 body | Not for me | - | Video | 3a6458f |\n| test0000011:100 | Testmoment 11 beat | Mute speaker | - | Video | 3a6458f |",
+   "promptDbg": {
+    "prompt": false,
+    "notes": "[{\"key\":\"test0000023:100#1798393154823\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393154823,\"sent\":1798393189492},{\"key\":\"test0000003:100#1798393156257\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393156257,\"sent\":1798393189492},{\"key\":\"test0000089:100#1798393159089\",\"id\":\"test0000089:100\",\"hook\":\"Testmoment 89 body\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393159089,\"sent\":1798393189492},{\"key\":\"test0000054:100#1798393168722\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393168722,\"sent\":1798393189492},{\"key\":\"test0000004:100#1798393171205\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393171205,\"sent\":1798393189492},{\"key\":\"test0000075:100#1798393173689\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393173689,\"sent\":1798393189492},{\"key\":\"test0000011:100#1798393176355\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393176355,\"sent\":1798393189492},{\"key\":\"test0000008:100#1798393189907\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393189907,\"sent\":1798393196637},{\"key\":\"test0000072:100#1798393194322\",\"id\":\"test0000072:100\",\"hook\":\"Testmoment 72 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393194322,\"sent\":1798393196670},{\"key\":\"test0000072:100#1798393195700\",\"id\":\"test0000072:100\",\"hook\":\"Testmoment 72 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393195700}]",
+    "notesP2": "[{\"key\":\"test0000023:100#1798393154823\",\"id\":\"test0000023:100\",\"hook\":\"Testmoment 23 brain\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393154823,\"sent\":1798393189492},{\"key\":\"test0000003:100#1798393156257\",\"id\":\"test0000003:100\",\"hook\":\"Testmoment 3 beat\",\"chips\":[],\"text\":\"The cut is two seconds late & the \\\"hook\\\" repeats.\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393156257,\"sent\":1798393189492},{\"key\":\"test0000089:100#1798393159089\",\"id\":\"test0000089:100\",\"hook\":\"Testmoment 89 body\",\"chips\":[\"Already known\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393159089,\"sent\":1798393189492},{\"key\":\"test0000054:100#1798393168722\",\"id\":\"test0000054:100\",\"hook\":\"Testmoment 54 body\",\"chips\":[\"Wrong\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393168722,\"sent\":1798393189492},{\"key\":\"test0000004:100#1798393171205\",\"id\":\"test0000004:100\",\"hook\":\"Testmoment 4 beat\",\"chips\":[\"Weak\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393171205,\"sent\":1798393189492},{\"key\":\"test0000075:100#1798393173689\",\"id\":\"test0000075:100\",\"hook\":\"Testmoment 75 body\",\"chips\":[\"Not for me\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393173689,\"sent\":1798393189492},{\"key\":\"test0000011:100#1798393176355\",\"id\":\"test0000011:100\",\"hook\":\"Testmoment 11 beat\",\"chips\":[\"Mute speaker\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393176355,\"sent\":1798393189492},{\"key\":\"test0000008:100#1798393189907\",\"id\":\"test0000008:100\",\"hook\":\"Testmoment 8 beat\",\"chips\":[\"Bad cut\"],\"text\":\"\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393189907,\"sent\":1798393196637},{\"key\":\"test0000072:100#1798393194322\",\"id\":\"test0000072:100\",\"hook\":\"Testmoment 72 brain\",\"chips\":[],\"text\":\"source: https://example.org/eyes-podcast\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393194322,\"sent\":1798393196670},{\"key\":\"test0000072:100#1798393195700\",\"id\":\"test0000072:100\",\"hook\":\"Testmoment 72 brain\",\"chips\":[],\"text\":\"topic: IOL calculation after SMILE\",\"tab\":\"Video\",\"commit\":\"3a6458f\",\"at\":1798393195700}]"
+   },
+   "soloFirstSkipDbg": "{\"area\":{},\"channel\":{\"Kanal solo\":0.97},\"topic\":{\"augen\":0.97}}",
+   "badWalk": [
+    {
+     "idx": 2,
+     "id": "test0000050",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 3,
+     "id": "test0000014",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 4,
+     "id": "test0000049",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 5,
+     "id": "test0000000",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 6,
+     "id": "test0000019",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 7,
+     "id": "test0000048",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 8,
+     "id": "test0000001",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 9,
+     "id": "test0000053",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 10,
+     "id": "test0000004",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 11,
+     "id": "test0000018",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 12,
+     "id": "test0000003",
+     "card": false,
+     "end": false,
+     "err": false
+    },
+    {
+     "idx": 13,
+     "id": "test0000017",
+     "card": false,
+     "end": false,
+     "err": false
+    }
+   ],
+   "capLogs": [
+    {
+     "hk": {
+      "step": "2",
+      "clipped": false,
+      "full": true,
+      "size": 24,
+      "lines": 8,
+      "id": "test0000000:100"
+     },
+     "ctxShot": true,
+     "open": true,
+     "ctx": "ContextContext sentence one for Testmoment 0 beat. Context sentence two names a term.",
+     "mctx": "Context sentence one for Testmoment 0 beat. Context sentence two names a term.",
+     "ctxPx": 15,
+     "exPx": 15,
+     "ctxColor": "rgb(214, 204, 184)",
+     "exColor": "rgb(214, 204, 184)",
+     "ctxLabelPx": 13,
+     "ctxLabelColor": "rgb(212, 169, 76)",
+     "ctxCaps": "uppercase",
+     "ctxLabel": "Context",
+     "hook": true,
+     "exLen": 1180,
+     "exDir": "ltr",
+     "exAr": false,
+     "meta": "SpeakerKanal beat 0EpisodeTestvideoAt1:40AreaBeat",
+     "speaker": true,
+     "ep": true,
+     "at": true,
+     "order": [
+      "DIV",
+      "caption-hook",
+      "caption-excerpt",
+      "caption-context",
+      "caption-meta",
+      "caption-ask",
+      "caption-later"
+     ],
+     "playing": true,
+     "stillPlaying": true,
+     "ar": false,
+     "stClose0": 1,
+     "closed": true,
+     "stClose": 1,
+     "after": {
+      "st": 2,
+      "idx": 1,
+      "log": [
+       "unmute",
+       "rate 1",
+       "unmute",
+       "unmute",
+       "volume 100",
+       "cue test0000016"
+      ]
+     }
+    },
+    {
+     "hk": {
+      "step": "2",
+      "clipped": false,
+      "full": true,
+      "size": 24,
+      "lines": 8,
+      "id": "test0000014:100"
+     },
+     "open": true,
+     "ctx": null,
+     "mctx": null,
+     "ctxPx": 0,
+     "exPx": 15,
+     "ctxColor": null,
+     "exColor": "rgb(217, 219, 227)",
+     "ctxLabelPx": 0,
+     "ctxLabelColor": null,
+     "ctxCaps": null,
+     "ctxLabel": null,
+     "hook": true,
+     "exLen": 1180,
+     "exDir": "ltr",
+     "exAr": false,
+     "meta": "SpeakerKanal brain 2EpisodeTestvideoAt1:40AreaBrain",
+     "speaker": true,
+     "ep": true,
+     "at": true,
+     "order": [
+      "DIV",
+      "caption-hook",
+      "caption-excerpt",
+      "caption-meta",
+      "caption-ask",
+      "caption-later"
+     ],
+     "playing": true,
+     "stillPlaying": true,
+     "ar": false,
+     "stClose0": 1,
+     "closed": true,
+     "stClose": 1,
+     "after": {
+      "st": 2,
+      "idx": 2,
+      "log": [
+       "rate 1",
+       "rate 1",
+       "unmute",
+       "unmute",
+       "volume 100",
+       "cue test0000063"
+      ]
+     }
+    },
+    {
+     "hk": {
+      "step": "2",
+      "clipped": false,
+      "full": true,
+      "size": 24,
+      "lines": 8,
+      "id": "test0000065:100"
+     },
+     "open": true,
+     "ctx": null,
+     "mctx": null,
+     "ctxPx": 0,
+     "exPx": 17,
+     "ctxColor": null,
+     "exColor": "rgb(200, 208, 214)",
+     "ctxLabelPx": 0,
+     "ctxLabelColor": null,
+     "ctxCaps": null,
+     "ctxLabel": null,
+     "hook": true,
+     "exLen": 419,
+     "exDir": "rtl",
+     "exAr": true,
+     "meta": "SpeakerKanal body 1EpisodeTestvideoAt1:40AreaBody",
+     "speaker": true,
+     "ep": true,
+     "at": true,
+     "order": [
+      "DIV",
+      "caption-hook",
+      "caption-excerpt",
+      "caption-meta",
+      "caption-ask",
+      "caption-later"
+     ],
+     "playing": true,
+     "stillPlaying": true,
+     "ar": true,
+     "stClose0": 1,
+     "closed": true,
+     "stClose": 1,
+     "after": {
+      "st": 2,
+      "idx": 3,
+      "log": [
+       "rate 1",
+       "rate 1",
+       "unmute",
+       "unmute",
+       "volume 100",
+       "cue test0000001"
+      ]
+     }
+    },
+    {
+     "hk": {
+      "step": "2",
+      "clipped": false,
+      "full": true,
+      "size": 24,
+      "lines": 8,
+      "id": "test0000016:100"
+     },
+     "open": true,
+     "ctx": "ContextContext sentence one for Testmoment 16 brain. Context sentence two names a term.",
+     "mctx": "Context sentence one for Testmoment 16 brain. Context sentence two names a term.",
+     "ctxPx": 15,
+     "exPx": 15,
+     "ctxColor": "rgb(217, 219, 227)",
+     "exColor": "rgb(217, 219, 227)",
+     "ctxLabelPx": 13,
+     "ctxLabelColor": "rgb(165, 148, 255)",
+     "ctxCaps": "uppercase",
+     "ctxLabel": "Context",
+     "hook": true,
+     "exLen": 1180,
+     "exDir": "ltr",
+     "exAr": false,
+     "meta": "SpeakerKanal brain 0EpisodeTestvideoAt1:40AreaBrain",
+     "speaker": true,
+     "ep": true,
+     "at": true,
+     "order": [
+      "DIV",
+      "caption-hook",
+      "caption-excerpt",
+      "caption-context",
+      "caption-meta",
+      "caption-ask",
+      "caption-later"
+     ],
+     "playing": true,
+     "stillPlaying": true,
+     "ar": false,
+     "stClose0": 1,
+     "closed": true,
+     "stClose": 1,
+     "after": {
+      "st": 2,
+      "idx": 4,
+      "log": [
+       "rate 1",
+       "rate 1",
+       "unmute",
+       "unmute",
+       "volume 100",
+       "cue test0000070"
+      ]
+     }
+    },
+    {
+     "hk": {
+      "step": "2",
+      "clipped": false,
+      "full": true,
+      "size": 24,
+      "lines": 8,
+      "id": "test0000063:100"
+     },
+     "open": true,
+     "ctx": "ContextContext sentence one for Testmoment 63 body. Context sentence two names a term.",
+     "mctx": "Context sentence one for Testmoment 63 body. Context sentence two names a term.",
+     "ctxPx": 15,
+     "exPx": 17,
+     "ctxColor": "rgb(200, 208, 214)",
+     "exColor": "rgb(200, 208, 214)",
+     "ctxLabelPx": 13,
+     "ctxLabelColor": "rgb(74, 222, 128)",
+     "ctxCaps": "uppercase",
+     "ctxLabel": "Context",
+     "hook": true,
+     "exLen": 419,
+     "exDir": "rtl",
+     "exAr": true,
+     "meta": "SpeakerKanal body 3EpisodeTestvideoAt1:40AreaBody",
+     "speaker": true,
+     "ep": true,
+     "at": true,
+     "order": [
+      "DIV",
+      "caption-hook",
+      "caption-excerpt",
+      "caption-context",
+      "caption-meta",
+      "caption-ask",
+      "caption-later"
+     ],
+     "playing": true,
+     "stillPlaying": true,
+     "ar": true,
+     "stClose0": 1,
+     "closed": true,
+     "stClose": 1,
+     "after": {
+      "st": 2,
+      "idx": 5,
+      "log": [
+       "rate 1",
+       "rate 1",
+       "unmute",
+       "unmute",
+       "volume 100",
+       "cue test0000049"
+      ]
+     }
+    }
+   ],
+   "noRecallDbg": {
+    "cardSeen": false,
+    "idx": 5
+   },
+   "cards": [
+    {
+     "ar": true,
+     "dir": "rtl"
+    },
+    {
+     "ar": false,
+     "dir": "ltr"
+    },
+    {
+     "ar": true,
+     "dir": "rtl"
+    },
+    {
+     "ar": false,
+     "dir": "ltr"
+    }
+   ],
+   "hit": {
+    "green": true,
+    "why": true,
+    "due7": true,
+    "grew": true
+   },
+   "skip": {
+    "how": "button",
+    "noRating": true
+   },
+   "tabsLoadsAfterReturn": {
+    "slot0": 1,
+    "slot1": 1
+   },
+   "tabsMax": {
+    "video1": 0,
+    "audio": 6,
+    "text": 6,
     "video2": 3
    },
    "errors": [],
