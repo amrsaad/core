@@ -3890,10 +3890,13 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
    *  ein Tipp gehört der Taste. Ein Wisch oder langes Drücken löst die Taste nicht aus (gestureUsed, bis zum nächsten Griff). */
   const ctrlDown = useRef(false);
   const gestureUsed = useRef(false);
+  const secondFinger = useRef(-1);
   const onDown = (e: React.PointerEvent) => {
     infoDown.current = false;
     ctrlDown.current = false;
     gestureUsed.current = false;
+    // Runde 103: der zweite Finger, der einen Griff abgebrochen hat, beginnt selbst keinen
+    if (!e.isPrimary && e.pointerId === secondFinger.current) return;
     const r = g.current;
     // Der Seitenwechsel wird gerade übernommen (eine Zeichnung lang): kein neuer Griff
     if (mot.current.busy && !mot.current.raf) return;
@@ -4081,6 +4084,19 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   };
 
   upRef.current = onUp;
+  const cancelRef = useRef(cancelGesture);
+  cancelRef.current = cancelGesture;
+  // Runde 103: ein zweiter Finger (nie isPrimary), egal wo er aufsetzt, bricht den laufenden Griff ab: die Karte geht in die Ruhelage, sein Loslassen beendet nichts mehr.
+  useEffect(() => {
+    const second = (e: PointerEvent) => {
+      if (e.isPrimary || !(g.current.t || dragging.current)) return;
+      secondFinger.current = e.pointerId;
+      // Text-Reiter (kein Zeiger-Griff): dort bricht der Touch-Effekt das Ziehen ab
+      if (g.current.t) cancelRef.current();
+    };
+    window.addEventListener('pointerdown', second, true);
+    return () => window.removeEventListener('pointerdown', second, true);
+  }, []);
   // Der Griff endet immer: geht das Loslassen auf einer Ebene verloren, die es nicht weitergibt (Maus über einer Karte oder Schaltfläche, die sich unter den Zeiger geschoben hat),
   // bliebe der Wisch offen und der Feed hinge in der Mitte. Das Fenster sieht das Loslassen zuerst; onUp ist danach für dieselbe Geste wirkungslos (r.t ist null).
   useEffect(() => {
@@ -4944,11 +4960,17 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       } else tx.current.stopMeter(false);
       void e;
     };
+    // Runde 103: ein zweiter Finger (auch neben der Textkarte) bricht wie touchcancel ab, sonst bliebe die Karte verschoben stehen
+    const onSecond = (e: TouchEvent) => {
+      if (e.touches.length > 1 && t.mode !== 'off') onCancel(e);
+    };
+    window.addEventListener('touchstart', onSecond, { capture: true, passive: true });
     el.addEventListener('touchstart', onStart, { passive: true });
     el.addEventListener('touchmove', onMove, { passive: false });
     el.addEventListener('touchend', onEnd, { passive: true });
     el.addEventListener('touchcancel', onCancel, { passive: true });
     return () => {
+      window.removeEventListener('touchstart', onSecond, { capture: true });
       el.removeEventListener('touchstart', onStart);
       el.removeEventListener('touchmove', onMove);
       el.removeEventListener('touchend', onEnd);

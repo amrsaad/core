@@ -540,6 +540,78 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       throw new Error('PV_ONLY');
     }
 
+    // ---------- Runde 103: zweiter Finger oder abgebrochene Berührung beim Ziehen, die Karte geht in die Ruhelage ----------
+    if (!process.env.PV_ONLY || process.env.PV_ONLY === '103') {
+    sec('Runde 103: zweiter Finger und touchcancel beim Ziehen');
+    // nur Chromium: mehrere Finger und touchcancel gehen über CDP, das gibt es in WebKit nicht
+    if (type === chromium) {
+      for (const [form, pool, first] of [['audio', POOL_W, 130], ['text', POOL_78, 151]]) {
+        const size = SIZES[0];
+        // je Fall eine frische Seite, damit ein Fehlschlag die folgenden nicht mitzieht
+        for (let n = 0; n < 6; n++) {
+          const o = await open(type, size, { pool, tab: form });
+          const pg = o.pg;
+          await showMoment(pg, idOf(first));
+          await pg.waitForTimeout(600);
+          const cdp = await o.cx.newCDPSession(pg);
+          // touchEnd mit Punkten hebt in Chromium nur diese Finger ab, ohne Punkte alle
+          const send = (kind, pts = []) => cdp.send('Input.dispatchTouchEvent', { type: kind, touchPoints: pts });
+          const x = size.width / 2;
+          const f1 = (y) => ({ id: 1, x, y });
+          const f2 = (y, px = x) => ({ id: 2, x: px, y });
+          const look = () => pg.evaluate(() => {
+            const m = window.__core.motion();
+            const inline = [...document.querySelectorAll('.vstage, .vui, .vtext-wrap')].map((e) => e.style.transform);
+            return { id: window.__core.moment()?.id ?? null, i: window.__core.idx(), drag: m.drag, busy: m.busy, inline, moving: document.querySelector('.vfeed').hasAttribute('data-moving'), state: window.__core.state(), form: document.querySelector('.vfeed').dataset.form };
+          });
+          const rest = (a) => a.inline.every((v) => v === '') && !a.drag && !a.busy && !a.moving;
+          const tabBox = await pg.locator('[data-testid=form-switch] button').filter({ hasText: 'Video' }).boundingBox();
+          const tab = { px: tabBox.x + tabBox.width / 2, y: tabBox.y + tabBox.height / 2 };
+          // Wisch nach oben zum nächsten Moment
+          const d = -1;
+          const y0 = () => 600;
+          const at = (px) => y0() + d * px;
+          // zweiter Finger: im Text auf der Textkarte, sonst nahe am Aufsetzpunkt des ersten
+          const y2 = () => f2(form === 'text' ? 300 : at(-20));
+          const drag = async () => { await send('touchStart', [f1(y0())]); for (let i = 1; i <= 6; i++) { await send('touchMove', [f1(at(30 * i))]); await pg.waitForTimeout(16); } };
+          const cases = [
+            // der zweite Finger bleibt liegen, der erste zieht weit über die Schwelle weiter, dann hebt der zweite ab
+            ['zweiter Finger, erster zieht weiter', async () => { await drag(); await send('touchStart', [f1(at(180)), y2()]); await send('touchMove', [f1(at(480)), y2()]); await send('touchEnd', [y2()]); }],
+            ['zweiter Finger tippt', async () => { await drag(); await send('touchStart', [f1(at(180)), y2()]); await send('touchEnd', [y2()]); }],
+            ['erster Finger ab, zweiter liegt', async () => { await drag(); await send('touchStart', [f1(at(180)), y2()]); await send('touchEnd', [f1(at(180))]); }],
+            ['zweiter Finger auf der Reiterleiste', async () => { await drag(); await send('touchStart', [f1(at(180)), f2(tab.y, tab.px)]); await send('touchEnd', [f2(tab.y, tab.px)]); }],
+            ['zweiter Finger vor der Bewegung', async () => { await send('touchStart', [f1(y0())]); await send('touchStart', [f1(y0()), y2()]); for (let i = 1; i <= 6; i++) { await send('touchMove', [f1(at(30 * i)), y2()]); await pg.waitForTimeout(16); } }],
+            ['touchcancel', async () => { await drag(); await send('touchCancel'); }],
+          ];
+          const [name, run] = cases[n];
+          const T = `R103 ${form}, ${name}`;
+          const before = await look();
+          await run();
+          await pg.waitForTimeout(900);
+          // Finger liegen noch (außer nach touchcancel): die Karte muss schon jetzt ruhen
+          const held = await look();
+          if (name !== 'touchcancel') await send('touchEnd');
+          await pg.waitForTimeout(300);
+          const after = await look();
+          r.notes[T] = { before, held, after };
+          c[`${T}: Karte in Ruhelage, gleiche Karte, Ton- und Reiterzustand unverändert`] = [held, after].every((a) => rest(a) && a.id === before.id && a.state === before.state && a.form === before.form);
+          // folgender Wisch mit einem Finger: genau eine Karte
+          await send('touchStart', [f1(y0())]);
+          for (let i = 1; i <= 6; i++) { await send('touchMove', [f1(at(50 * i))]); await pg.waitForTimeout(16); }
+          await send('touchEnd');
+          await waitFor(pg, (i) => window.__core.idx() !== i && !window.__core.motion().busy, after.i, 3000, true);
+          await pg.waitForTimeout(900);
+          const next = await look();
+          r.notes[`${T} Wisch`] = next;
+          c[`${T}: der folgende Wisch wechselt genau eine Karte und endet in Ruhelage`] = next.i === after.i - d && next.id !== after.id && rest(next);
+          c[`R103 ${form}, ${name}: keine Seitenfehler`] = o.errors.length === 0;
+          await o.browser.close();
+        }
+      }
+    }
+    if (process.env.PV_ONLY === '103') throw new Error('PV_ONLY');
+    }
+
     // ---------- Runde 97: "Apply today" abhaken (ohne CDP, läuft auch in WebKit) ----------
     if (!process.env.PV_ONLY || process.env.PV_ONLY === '97') {
     sec('Runde 97: Apply today abhaken');
