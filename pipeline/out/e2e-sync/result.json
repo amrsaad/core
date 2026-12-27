@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T11:28:27.143Z",
+ "at": "2026-12-27T13:12:11.042Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 28,
    "diagSample": [
-    "n78u sync: first upload released (sync now) after 3.2 s",
-    "n78u sync: packed 3 kB to 1 kB in 13 ms",
-    "n78u sync: PUT ok 2 kB in 0.0 s",
-    "n78u app: hidden"
+    "wak2 sync: first upload released (sync now) after 3.2 s",
+    "wak2 sync: packed 3 kB to 1 kB in 13 ms",
+    "wak2 sync: PUT ok 2 kB in 0.0 s",
+    "wak2 app: hidden"
    ],
-   "writeDelayMs": 10036,
+   "writeDelayMs": 10037,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 370,
+   "lastSyncShownMs": 391,
    "syncDisplay": [
     {
-     "at": 370,
+     "at": 391,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 28,
    "diagSample": [
-    "et7u sync: first upload released (sync now) after 3.1 s",
-    "et7u sync: packed 3 kB to 1 kB in 15 ms",
-    "et7u sync: PUT ok 2 kB in 0.0 s",
-    "et7u app: hidden"
+    "ngte sync: first upload released (sync now) after 3.1 s",
+    "ngte sync: packed 3 kB to 1 kB in 15 ms",
+    "ngte sync: PUT ok 2 kB in 0.0 s",
+    "ngte app: hidden"
    ],
-   "writeDelayMs": 10028,
+   "writeDelayMs": 10026,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 146,
+   "lastSyncShownMs": 148,
    "syncDisplay": [
     {
-     "at": 146,
+     "at": 148,
      "t": "Last sync: just now"
     }
    ],
