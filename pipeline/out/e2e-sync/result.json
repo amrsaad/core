@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T05:49:28.740Z",
+ "at": "2026-12-27T08:21:05.539Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 28,
    "diagSample": [
-    "ujmu sync: first upload released (sync now) after 3.2 s",
-    "ujmu sync: packed 3 kB to 1 kB in 9 ms",
-    "ujmu sync: PUT ok 2 kB in 0.0 s",
-    "ujmu app: hidden"
+    "j9t8 sync: first upload released (sync now) after 3.2 s",
+    "j9t8 sync: packed 3 kB to 1 kB in 13 ms",
+    "j9t8 sync: PUT ok 2 kB in 0.0 s",
+    "j9t8 app: hidden"
    ],
-   "writeDelayMs": 10036,
+   "writeDelayMs": 10035,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 311,
+   "lastSyncShownMs": 379,
    "syncDisplay": [
     {
-     "at": 311,
+     "at": 379,
      "t": "Last sync: just now"
     }
    ],
@@ -265,12 +265,12 @@
    },
    "diagLines": 28,
    "diagSample": [
-    "lrms sync: first upload released (sync now) after 3.1 s",
-    "lrms sync: packed 3 kB to 1 kB in 16 ms",
-    "lrms sync: PUT ok 2 kB in 0.0 s",
-    "lrms app: hidden"
+    "i2ir sync: first upload released (sync now) after 3.1 s",
+    "i2ir sync: packed 3 kB to 1 kB in 15 ms",
+    "i2ir sync: PUT ok 2 kB in 0.0 s",
+    "i2ir app: hidden"
    ],
-   "writeDelayMs": 10019,
+   "writeDelayMs": 10023,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 105,
+   "lastSyncShownMs": 147,
    "syncDisplay": [
     {
-     "at": 105,
+     "at": 146,
      "t": "Last sync: just now"
     }
    ],
