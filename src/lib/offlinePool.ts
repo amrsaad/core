@@ -2,6 +2,7 @@
 // Beim allerersten Start lädt die App pool.enc, bevor der Worker die Seite kontrolliert, die Datei landet dann nicht im Cache "moments".
 // Darum nach erfolgreichem Entschlüsseln nachsehen und nur dann einmal nachladen, wenn der Eintrag fehlt. Nie blockierend, Fehler still.
 import { diagLog } from './diag';
+import { isOnline } from './net';
 
 /** Muss gleich heißen wie cacheName der pool.enc-Route in vite.config.ts (ohne Kanal-Zusatz, die Adresse trennt die Kanäle) */
 export const POOL_CACHE = 'moments';
@@ -16,7 +17,7 @@ export interface PoolDeps {
 }
 
 const browserDeps = (): PoolDeps => ({
-  online: () => navigator.onLine !== false,
+  online: () => isOnline(),
   ready: () => ('serviceWorker' in navigator && 'caches' in window ? navigator.serviceWorker.ready : null),
   open: (name) => caches.open(name),
   fetch: (url) => fetch(url),

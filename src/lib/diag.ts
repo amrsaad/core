@@ -169,8 +169,6 @@ export function installRafProbe(env: RafProbeEnv): void {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('online', () => diagLog.push('net: online'));
-  window.addEventListener('offline', () => diagLog.push('net: offline'));
   document.addEventListener('visibilitychange', () => diagLog.push(`app: ${document.visibilityState}`));
   if (typeof window.requestAnimationFrame === 'function') {
     // nach dem Listener oben, damit "raf: ... after resume" hinter "app: visible" steht

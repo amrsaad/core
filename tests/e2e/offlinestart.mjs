@@ -106,6 +106,9 @@ try {
   c.cardShowsText = await waitFor(page, (t) => (document.querySelector('[data-testid=text-view]')?.textContent ?? '').includes(t), `Short passage number ${n} `);
   c.statusReading = await waitFor(page, () => document.querySelector('.status[data-status=offline]')?.textContent?.trim() === 'Offline, reading works');
   await page.screenshot({ path: `${out}/chromium-1-offline-text.png` });
+  // Runde 99: die App prüft bei "offline" nach (sofort, dann nach 5 s). Die Probe scheitert am Netz, die Zeile bleibt.
+  await page.waitForTimeout(7000);
+  c.statusStays = (await statusText(page)) === 'Offline, reading works';
 
   // 3. Wisch zur nächsten Karte, diese lesen
   await touchSwipe(page, '[data-testid=text-view]', 200, 600, 200);
@@ -140,6 +143,7 @@ try {
   r.notes.diag = lines.filter((l) => /^(sw|offline):/.test(l));
   const has = (re) => lines.some((l) => re.test(l));
   c.diagFirstStart = has(/^sw: controlled no$/) && has(/^sw: pool cached (yes|no)/);
+  c.diagProbe = has(/^net: probe failed$/) && !has(/^net: probe ok/);
   c.diagOfflineStart = has(/^sw: controlled yes$/) && has(/^offline: start from cache$/) && has(/^sw: pool cached yes/);
   c.noPageErrors = errors.length === 0;
   r.notes.errors = errors.slice(0, 5);

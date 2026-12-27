@@ -177,7 +177,7 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       await waitFor(page, () => !!window.__copied, null, 5000);
       const diag = await page.evaluate(() => window.__copied ?? '');
       // Die Wiederaufnahme steht nur im Stream-Pool im Protokoll: der YouTube-Player läuft nach der Rückkehr von selbst weiter
-      c.diagLines = /net: offline/.test(diag) && /net: online/.test(diag) && (kind === 'youtube' || /net: recover slot\d+ \S+ ok/.test(diag));
+      c.diagLines = /net: browser offline/.test(diag) && /net: browser online/.test(diag) && (kind === 'youtube' || /net: recover slot\d+ \S+ ok/.test(diag));
       c.noPageErrors = errors.length === 0;
       r.notes.errors = errors;
       await page.screenshot({ path: `${out}/${name}-${kind}-settings.png`, fullPage: true });

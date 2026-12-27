@@ -4,6 +4,7 @@
 import { diagLog } from '../lib/diag';
 import { dbToLinear, LIMITER, type HostState } from './loudness';
 import { lsKey } from '../lib/ns';
+import { isOnline } from '../lib/net';
 
 const KEY_ON = lsKey('level.on');
 const KEY_CORS = lsKey('level.cors');
@@ -75,7 +76,7 @@ export function contextSettling(maxMs: number): Promise<boolean> | null {
  */
 export function verdictPending(url: string): boolean {
   if (!ctx || ctx.state === 'closed' || !hostOf(url) || isStreamUrl(url) || readHosts()[hostOf(url)]) return false;
-  return !(typeof navigator !== 'undefined' && navigator.onLine === false);
+  return isOnline();
 }
 /**
  * Erster Start eines Moments mit Messwert: wartet auf den Lauf des Kontexts (höchstens ctxMs) und auf das Urteil der Probe seines Hosts, beides
@@ -143,7 +144,7 @@ export function probeHost(url: string, fetchFn: typeof fetch = (...a) => fetch(.
   if (!h || isStreamUrl(url)) return Promise.resolve(undefined);
   const known = readHosts()[h];
   if (known) return Promise.resolve(known);
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(undefined);
+  if (!isOnline()) return Promise.resolve(undefined);
   const running = probing.get(h);
   if (running) return running;
   const once = async (mode: RequestMode): Promise<'readable' | 'opaque' | 'fail' | 'timeout'> => {

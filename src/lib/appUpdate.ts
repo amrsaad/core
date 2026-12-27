@@ -4,6 +4,7 @@
 // die Pipeline deployt mehrmals täglich, ein Neuladen beim Lesen würde stören und die Leseposition kosten.
 // Spätestens der nächste Start lädt die neue Version, denn der neue Worker ist dann schon aktiv.
 import { diagLog } from './diag';
+import { isOnline } from './net';
 
 export const UPDATE_EVERY_MS = 60 * 60 * 1000;
 /** Startfenster: so lange nach dem Laden der Seite darf ohne jede Eingabe sofort neu geladen werden */
@@ -117,7 +118,7 @@ export function startServiceWorker(register: (o: { immediate: boolean; onNeedRel
   });
   register({ immediate: true, onNeedReload: gate.request });
   if (!sw) return;
-  const check = createUpdateCheck({ online: () => navigator.onLine !== false, now: () => Date.now(), update: () => sw.ready.then((r) => r.update()), log });
+  const check = createUpdateCheck({ online: () => isOnline(), now: () => Date.now(), update: () => sw.ready.then((r) => r.update()), log });
   void sw.ready.then((r) =>
     r.addEventListener('updatefound', () => {
       if (sw.controller) log('sw: update found');

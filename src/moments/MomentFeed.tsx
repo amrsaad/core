@@ -83,6 +83,7 @@ import { atTime } from './hook';
 import { newSaved, resolveSaved } from './saved';
 import { focusTabText } from '../components/head';
 import { statusOf } from '../components/status';
+import { isOnline, onNetChange } from '../lib/net';
 import { Ambient } from './Ambient';
 import { auditCovers, isCover, measureLayers } from '../lib/overlayAudit';
 import { coverKey, coverStart, coverStep } from './coverState';
@@ -412,7 +413,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   const apiWaited = useRef(0);
   const startLogged = useRef(false);
   const [ytEpoch, setYtEpoch] = useState(0);
-  const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine);
+  const [online, setOnline] = useState(() => isOnline());
   const idxRef = useRef(0);
   const slots = useRef<Slot[]>(Array.from({ length: 3 }, newSlot));
   /** Ton gewünscht. Hat es auf der Seite schon irgendwo eine Geste gegeben (Reiter, Leiste), startet ein neu gebauter Feed mit Ton. */
@@ -2674,7 +2675,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
                 diag.current.push(`slot${s} ${slot.mid} error ${code}`);
                 // Netzfehler setzen den Slot nicht zurück und wechseln den Moment nie (Issue 9): warten oder an derselben Stelle weiter.
                 // Nur Inhaltsfehler und wiederholtes Scheitern überspringen den Moment.
-                const act = errorAction(code, navigator.onLine, slot.tries);
+                const act = errorAction(code, isOnline(), slot.tries);
                 if (act !== 'skip') {
                   slot.broken = true;
                   if (act === 'recover') {
@@ -2880,7 +2881,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       }
     };
     const onNet = () => {
-      const on = navigator.onLine;
+      const on = isOnline();
       setOnline(on);
       netAt.current = Date.now();
       check();
@@ -2891,18 +2892,19 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       for (const wait of [2000, 8000]) {
         window.setTimeout(() => {
           const cs = current();
-          if (!navigator.onLine || userPaused.current || textRef.current || forYouRef.current || recallRef.current || !queue.current[idxRef.current]) return;
+          if (!isOnline() || userPaused.current || textRef.current || forYouRef.current || recallRef.current || !queue.current[idxRef.current]) return;
           if (cs.st !== STATE.PLAYING && cs.st !== STATE.ENDED && cs.st !== STATE.PAUSED) recoverRef.current(cs, 'stalled');
         }, wait);
       }
     };
-    window.addEventListener('online', onNet);
-    window.addEventListener('offline', onNet);
+    // Runde 99: das zentrale Netz-Urteil statt der rohen Browser-Ereignisse
+    const offNet = onNetChange(onNet);
+    // Ein Wechsel zwischen Aufbau und Abo (Netz-Probe) geht nicht verloren
+    setOnline(isOnline());
     const off = pre?.subscribe(check);
     check();
     return () => {
-      window.removeEventListener('online', onNet);
-      window.removeEventListener('offline', onNet);
+      offNet();
       off?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2987,7 +2989,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       } else {
         waitSince.current ||= Date.now();
         // Ohne Netz, mit Netzfehler im Slot oder kurz nach einem Netzwechsel läuft die Hänge-Überwachung nicht: der Moment wartet, er wird nie übersprungen (Issue 9)
-        if (!navigator.onLine || sl.broken || Date.now() - netAt.current < 20_000) waitSince.current = Date.now() - 1000;
+        if (!isOnline() || sl.broken || Date.now() - netAt.current < 20_000) waitSince.current = Date.now() - 1000;
         const waited = Date.now() - waitSince.current;
         setLoading(waited > 400);
         // Runde 18: lädt der Moment, startet der Sync keinen Upload (Bandbreite für den Ton)
@@ -5637,9 +5639,9 @@ function Cover({ src, className, fallback, plain, calm }: { src: string; classNa
   const cur = coverStep(st, { type: 'src', src });
   if (cur !== st) setSt(cur);
   useEffect(() => {
-    const on = () => setSt((x) => coverStep(x, { type: 'online' }));
-    window.addEventListener('online', on);
-    return () => window.removeEventListener('online', on);
+    return onNetChange((v) => {
+      if (v) setSt((x) => coverStep(x, { type: 'online' }));
+    });
   }, [src]);
   if (cur.bad && fallback) return <>{fallback}</>;
   // Runde 83: ohne Bild keine Bruchbild-Darstellung (Symbol, heller Rahmen), die Klasse behält Größe und Hintergrund

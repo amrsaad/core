@@ -9,6 +9,7 @@ import { lsKey } from '../lib/ns';
 import { formOf } from './form';
 import { streamKind } from './preload';
 import type { Moment } from './types';
+import { isOnline } from '../lib/net';
 
 /** Ausschalter der Hintergrund-Probe. false: keine Abrufe, die Zählzeile bleibt. */
 export const AUDIO_PROBE = true;
@@ -212,7 +213,7 @@ export function startAudioOffline(moments: Moment[]): void {
     now: () => Date.now(),
     storage,
     visible: () => document.visibilityState === 'visible',
-    online: () => navigator.onLine,
+    online: () => isOnline(),
     busy: () =>
       performance.now() - touched < QUIET_MS ||
       !!document.querySelector('[data-moving]') ||

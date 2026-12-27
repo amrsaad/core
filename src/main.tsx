@@ -4,6 +4,7 @@ import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { logStartup, watchRejections } from './lib/startDiag';
 import { startServiceWorker } from './lib/appUpdate';
+import { startNet } from './lib/net';
 import { Preview } from './design/Preview';
 import './design/fonts.css';
 import './design/tokens.css';
@@ -19,6 +20,7 @@ import './components/landscape.css';
 import './index.css';
 
 logStartup();
+startNet();
 startServiceWorker(registerSW);
 watchRejections();
 

@@ -14,6 +14,7 @@ import { addNet, isPoorNet, keyOf, nextToLoad, planEviction, PRELOAD_CAP_BYTES, 
 import { headsKey, parseHeads, type Head } from './startHead';
 import type { Moment } from './types';
 import { dashName, lsKey } from '../lib/ns';
+import { isOnline, onNetChange } from '../lib/net';
 
 export const CACHE_NAME = dashName('core-preload-v1');
 const INDEX_KEY = lsKey('preload.v1');
@@ -670,7 +671,7 @@ export function browserPreloader(): Preloader | null {
     fetchFn: (...a) => fetch(...a),
     now: () => Date.now(),
     perfNow: () => performance.now(),
-    online: () => navigator.onLine,
+    online: () => isOnline(),
     conn: readConn,
     hidden: () => document.visibilityState === 'hidden',
     storage,
@@ -678,6 +679,8 @@ export function browserPreloader(): Preloader | null {
     revokeObjectURL: (u) => URL.revokeObjectURL(u),
     keyBase: new URL(import.meta.env.BASE_URL, location.origin).href,
   });
-  window.addEventListener('online', () => shared?.resume());
+  onNetChange((v) => {
+    if (v) shared?.resume();
+  });
   return shared;
 }

@@ -13,6 +13,7 @@ import { CryptoFail, decryptDoc, decryptLatest, encryptDoc, type PackStats } fro
 import { DIGEST_PATH, readRemote, SyncError, writeRemote } from './github';
 import type { DigestLatest } from '../../moments/digest';
 import { diagLog, type DiagEntry } from '../diag';
+import { isOnline as netOnline } from '../net';
 
 export const WRITE_DELAY_MS = 10_000;
 /**
@@ -26,7 +27,7 @@ export const UPLOAD_BUSY_RECHECK_MS = 5_000;
 export const UPLOAD_BUSY_MAX_MS = 30_000;
 /** Offline-Pause: Meldet der Browser das Netz nicht zurück (iOS lässt das online-Ereignis manchmal aus), endet sie nach 5 Minuten von selbst (Issue 45) */
 export const PAUSE_MAX_MS = 5 * 60_000;
-/** Runde 60: Abstand der Weckprüfung in der Offline-Pause (liest nur navigator.onLine, kein Netzabruf) */
+/** Runde 60: Abstand der Weckprüfung in der Offline-Pause (liest nur das Netz-Urteil, lib/net.ts prüft selbst) */
 export const OFFLINE_WAKE_MS = 30_000;
 /** Runde 60: meldet der Browser das Netz so lange als weg, geht trotzdem ein einzelner Versuch ab (iOS meldet onLine gelegentlich fälschlich false) */
 export const OFFLINE_PROBE_MS = 30 * 60_000;
@@ -71,7 +72,7 @@ export interface SyncDeps {
   diag?(): readonly DiagEntry[];
   /** Eine Zeile ins Diagnose-Protokoll (Issue 45). Ohne Angabe geht sie in lib/diag.ts. */
   log?(line: string): void;
-  /** Runde 60: ist das Gerät online? Ohne Angabe navigator.onLine (nur false gilt als offline). Offline startet der periodische Sync keinen Abruf. */
+  /** Runde 60: ist das Gerät online? Ohne Angabe das Netz-Urteil aus lib/net.ts. Offline startet der periodische Sync keinen Abruf. */
   isOnline?: () => boolean;
   /** Runde 12: löst sich, sobald der erste Audio- oder Video-Moment spielt. Der erste Upload dieser Sitzung wartet darauf (höchstens FIRST_WRITE_MAX_MS), beim Verlassen der App und bei Sync now nie. Ohne Angabe wartet nichts. */
   firstPlay?: () => Promise<void>;
@@ -119,7 +120,7 @@ export interface Sync {
 export function createSync(deps: SyncDeps): Sync {
   const now = deps.now ?? Date.now;
   const log = deps.log ?? ((line: string) => diagLog.push(line));
-  const isOnline = deps.isOnline ?? (() => typeof navigator === 'undefined' || navigator.onLine !== false);
+  const isOnline = deps.isOnline ?? netOnline;
   let st: SyncStatus = { hasToken: false, lastSync: null, error: null, running: false };
   let timer: ReturnType<typeof setTimeout> | undefined;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -226,7 +227,7 @@ export function createSync(deps: SyncDeps): Sync {
 
   /**
    * Runde 60: Weckprüfung in der Offline-Pause. iOS meldet das online-Ereignis nicht immer (Issue 45). Der Zeitgeber liest nur isOnline(), ohne Netzabruf,
-   * und startet den Sync, sobald der Browser das Netz wieder meldet. clearTimers() räumt ihn mit ab.
+   * und startet den Sync, sobald das Netz-Urteil wieder online sagt. clearTimers() räumt ihn mit ab.
    */
   let wakeTimer: ReturnType<typeof setTimeout> | undefined;
   const armWake = () => {

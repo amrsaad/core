@@ -7,6 +7,7 @@ import { createSync, type Sync, type SyncStatus } from './controller';
 import { canon, onlyFeedTimeChanged, syncedChanged, type SyncDoc } from './merge';
 import type { DigestLatest } from '../../moments/digest';
 import { diagLog } from '../diag';
+import { isOnline, onNetChange } from '../net';
 import { hasFirstPlayed, hasStablePlayed, isFeedLoading, isWeakNet, playGateNow, SYNC_AFTER_STABLE, SYNC_FIRST_MAX_MS, SYNC_STABLE_MS, waitFirstPlay, waitStablePlay } from './firstPlay';
 
 export interface SyncUi {
@@ -72,22 +73,19 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
     const show = (e: PageTransitionEvent) => {
       if (e.persisted) vis();
     };
-    const on = () => s.online();
-    const off = () => s.offline();
     document.addEventListener('visibilitychange', vis);
     window.addEventListener('pagehide', hide);
     window.addEventListener('pageshow', show);
-    window.addEventListener('online', on);
-    window.addEventListener('offline', off);
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) s.offline();
+    // Runde 99: Netz-Urteil der App, nicht navigator.onLine allein
+    const offNet = onNetChange((v) => (v ? s.online() : s.offline()));
+    if (!isOnline()) s.offline();
     (window as unknown as { __sync?: unknown }).__sync = { status: () => s.status(), syncNow: () => s.syncNow() };
     void s.start();
     return () => {
       document.removeEventListener('visibilitychange', vis);
       window.removeEventListener('pagehide', hide);
       window.removeEventListener('pageshow', show);
-      window.removeEventListener('online', on);
-      window.removeEventListener('offline', off);
+      offNet();
       s.stop();
       sync.current = null;
     };

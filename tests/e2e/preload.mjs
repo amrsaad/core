@@ -54,6 +54,8 @@ const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 const routes = async (ctx) => {
   await ctx.route('https://www.youtube.com/iframe_api', (x) => (net.ytDown ? x.abort('internetdisconnected') : x.fulfill({ contentType: 'text/javascript', body: FAKE_YT })));
   await ctx.route(/i\.ytimg\.com|fonts\.g/, (x) => x.abort());
+  // Runde 99: die App prüft bei "offline" mit ping.txt nach, ohne Netz scheitert auch dieser Abruf
+  await ctx.route(/\/ping\.txt/, (x) => (net.down ? x.abort('internetdisconnected') : x.continue()));
   await ctx.route(/moments\/pool\.enc/, (x) => x.fulfill({ contentType: 'application/json', body: poolBody }));
   await ctx.route('https://stream.test/**', async (route) => {
     const req = route.request();

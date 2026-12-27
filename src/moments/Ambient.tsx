@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AMBIENT_CAP, AMBIENT_MAX } from '../lib/ambientCap';
 import { diagLog } from '../lib/diag';
+import { onNetChange } from '../lib/net';
 
 // Größe des Bildes, das gezeichnet wird. Die Fläche skaliert es weich auf Bildschirmgröße, das ist der Weichzeichner.
 const W = 24;
@@ -28,13 +29,11 @@ export function Ambient({ src }: { src: string }) {
   const failed = useRef(false);
   const loggedSrc = useRef('');
   useEffect(() => {
-    const on = () => {
-      if (!failed.current) return;
+    return onNetChange((v) => {
+      if (!v || !failed.current) return;
       failed.current = false;
       setK((x) => x + 1);
-    };
-    window.addEventListener('online', on);
-    return () => window.removeEventListener('online', on);
+    });
   }, [src]);
   // Runde 65: die Fläche ist in der Handy-Ansicht und am Desktop ausgeblendet (display: none, phone.css, desk.css). Dann würde jedes Vorschaubild nur geladen, dekodiert und gezeichnet,
   // ohne je zu erscheinen (Gerätediag 06.12.: drei Bilder und drei Zeichnungen im Moment des Reiterwechsels, 171 bis 230 ms). Wird sie sichtbar (Drehen, Fenstergrösse), zeichnet sie nach.

@@ -24,6 +24,7 @@ import { startAudioOffline } from './moments/audioOffline';
 import { auditCovers } from './lib/overlayAudit';
 import { countSlimmable, slimSaved } from './moments/saved';
 import { takeawayCounts, takeawayLine } from './moments/takeaways';
+import { isOnline } from './lib/net';
 
 // v1 (Karten) und v2 (Shorts) bleiben im Code, sind aber nicht mehr in der Navigation.
 type Tab = 'feed' | 'saved' | 'settings';
@@ -115,7 +116,7 @@ export default function App() {
         // Runde 98: nur Messung fürs Protokoll, frühestens nach 5 s
         startAudioOffline(check.moments);
       } catch (e) {
-        setVault({ status: 'error', message: e instanceof Error ? e.message : String(e), offline: navigator.onLine === false });
+        setVault({ status: 'error', message: e instanceof Error ? e.message : String(e), offline: !isOnline() });
       }
     })();
   }, []);
