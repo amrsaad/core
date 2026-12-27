@@ -20,6 +20,7 @@ import { Settings } from './screens/Settings';
 import type { Form } from './moments/form';
 import { diagLog } from './lib/diag';
 import { keepPoolOffline } from './lib/offlinePool';
+import { startAudioOffline } from './moments/audioOffline';
 import { auditCovers } from './lib/overlayAudit';
 import { countSlimmable, slimSaved } from './moments/saved';
 import { takeawayCounts, takeawayLine } from './moments/takeaways';
@@ -111,6 +112,8 @@ export default function App() {
         setVault({ status: 'open', skipped: check.skipped, pool: { updatedAt: pool?.updatedAt ?? '', lastRun: pool?.lastRun ?? null, moments: check.moments } });
         // Offline Stufe 1: nach erfolgreichem Entschlüsseln den Pool im Cache sichern, ohne den Start aufzuhalten
         if (pool) void keepPoolOffline(poolUrl);
+        // Runde 98: nur Messung fürs Protokoll, frühestens nach 5 s
+        startAudioOffline(check.moments);
       } catch (e) {
         setVault({ status: 'error', message: e instanceof Error ? e.message : String(e), offline: navigator.onLine === false });
       }
