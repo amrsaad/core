@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T11:31:15.263Z",
+ "at": "2026-12-27T13:24:28.789Z",
  "checks": {
   "start": true,
   "browserSaysOffline": true,
@@ -17,6 +17,7 @@
   "offlineAgain": true,
   "probeTriedWhileDown": true,
   "pingFailsWhileDown": true,
+  "diagConfirmed": true,
   "diagFailed": true,
   "onlineAgain": true,
   "noPageErrors": true
@@ -26,10 +27,10 @@
    "net: browser offline",
    "net: probe ok, treating as online"
   ],
-  "offlineAfterS": 119,
+  "offlineAfterS": 19,
   "pings": {
    "up": 3,
-   "down": 2
+   "down": 3
   },
   "errors": []
  }
