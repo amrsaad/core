@@ -15,7 +15,7 @@ import { deckOn, ytDeck, type Binder as DeckBinder } from '../video/ytDeck';
 import { activate as activateVideo, ctxLine as videoCtxLine, markEntry, needsTap as videoNeedsTap, noteGesture as noteVideoGesture } from './videoActivation';
 import { activationAgeMs, clearFirstGesturePointer, firstGesturePointer, gestureSeen, isFlat, onGesture, tabAfterSwipe, tabSwipe, type Gesture } from './gesture';
 import { hintVisible, SOUND_NONE } from './soundHint';
-import { errorAction, recoverDelay, resumePos } from './netrecover';
+import { errorAction, recoverDelay, resumePos, PERMANENT_ERRORS } from './netrecover';
 import { isYtId } from './contract';
 import { beep, contextForTest, levelEnabled, probeHost, setTempo, unlockAudio } from './audioGraph';
 import { loudLine, recordLoud } from './loudness';
@@ -83,7 +83,7 @@ import { atTime } from './hook';
 import { newSaved, resolveSaved } from './saved';
 import { focusTabText } from '../components/head';
 import { statusOf } from '../components/status';
-import { isOnline, onNetChange } from '../lib/net';
+import { isOnline, onNetChange, recheckNet, spareBlock } from '../lib/net';
 import { Ambient } from './Ambient';
 import { auditCovers, isCover, measureLayers } from '../lib/overlayAudit';
 import { coverKey, coverStart, coverStep } from './coverState';
@@ -1566,15 +1566,22 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     });
   };
 
+  /** Runde 100: Sitzungs-Sperre nach einem Ladefehler. Ist das Netz nur überstimmt, bleibt sie einmal aus und die Netz-Nachprüfung läuft. */
+  const blockAfterLoadError = (m: Moment, why: string) => {
+    recheckNet(why);
+    if (spareBlock(`moment ${m.videoId}`)) diag.current.push(`net: not blocking ${m.id} (${why})`);
+    else bad.current.add(m.videoId);
+  };
+
   const markSeenRef = useRef(markSeen);
   markSeenRef.current = markSeen;
   /** Ein Moment, der nie gespielt hat (Hänge-Überwachung, Netzfehler, Autoplay verweigert), bleibt ungesehen (Entscheidung 45). Eine Zeile je Moment. */
-  const noteUnplayed = (m: Moment) => {
+  const noteUnplayed = (m: Moment, counts = true) => {
     if (played.current.enough(m.id) || stateRef.current.momentSeen[m.id] || unplayedNoted.current.has(m.id)) return;
     unplayedNoted.current.add(m.id);
     diag.current.push(`skipped (not seen) ${m.id}`);
     // Brief 24: nur ein Wegwischen durch den Nutzer zählt, kein Moment, den die App selbst übersprungen hat (Hänge-Überwachung, Fehler, Sitzungs-Sperre)
-    if (bad.current.has(m.videoId)) return;
+    if (!counts || bad.current.has(m.videoId)) return;
     const nowMs = clockNow().getTime();
     // Issue 57: nie spielbereit gewesen (kein erstes Bild, nie PLAYING): das Wegwischen zählt nicht
     const ready = played.current.ready(m.id);
@@ -1853,7 +1860,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     if (form === 'audio' && audioDeck.hungAction() === 'swap') {
       const c = audioDeck.swapNext();
       if (c) {
-        bad.current.add(m.videoId);
+        blockAfterLoadError(m, 'hidden watchdog');
         unplayedNoted.current.add(m.id);
         placeNext(c.key);
         autoMove.current = true;
@@ -2252,7 +2259,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       if (unseen) {
         const m = queue.current[idxRef.current];
         if (m) {
-          bad.current.add(m.videoId);
+          blockAfterLoadError(m, 'dead next');
           unplayedNoted.current.add(m.id);
           diag.current.push(`bg: dead next ${m.id} not seen, switched to ${to.id}`);
         }
@@ -2673,6 +2680,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
               onError: (code) => {
                 const m2 = queue.current[slot.index];
                 diag.current.push(`slot${s} ${slot.mid} error ${code}`);
+                if (!PERMANENT_ERRORS.has(code)) recheckNet('player error');
                 // Netzfehler setzen den Slot nicht zurück und wechseln den Moment nie (Issue 9): warten oder an derselben Stelle weiter.
                 // Nur Inhaltsfehler und wiederholtes Scheitern überspringen den Moment.
                 const act = errorAction(code, isOnline(), slot.tries);
@@ -2813,6 +2821,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
             if (cancelled) return;
             ytStub.current = true;
             diag.current.push('yt stub');
+            recheckNet('youtube api');
             const cur = queue.current[idxRef.current];
             if (cur && streamKind(cur) === 'youtube') {
               bad.current.add(cur.videoId);
@@ -3101,9 +3110,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
             }
             diag.current.push(`${m.audio || form === 'audio' ? 'audio' : 'video'}: gave up ${m.id} after ${Math.round(waited / 1000)} s, ${sl.bytesAt ? 'no new bytes' : 'no bytes'}`);
             diag.current.push(`watchdog ${m.id}`);
-            bad.current.add(m.videoId);
             // Nie als gesehen: der Moment bekommt nur die Sitzungs-Sperre und kommt wieder, sobald er lädt (Entscheidung 45)
-            noteUnplayed(m);
+            blockAfterLoadError(m, 'watchdog');
+            noteUnplayed(m, false);
             waitSince.current = 0;
             autoMove.current = true;
             goTo(idxRef.current + 1);

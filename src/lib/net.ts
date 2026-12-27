@@ -13,6 +13,12 @@ export const PROBE_TIMEOUT_MS = 4_000;
 export const PROBE_DELAYS = [5_000, 15_000, 30_000, 60_000] as const;
 /** Im überstimmten Zustand erneut prüfen, damit ein echtes Offline nicht übersehen wird */
 export const REVERIFY_MS = 120_000;
+/** Runde 100: Abstand zur zweiten Probe nach dem ersten Fehlschlag im überstimmten Zustand */
+export const CONFIRM_MS = 5_000;
+/** Runde 100: höchstens eine Nachprüfung wegen Ladefehlern in diesem Abstand */
+export const RECHECK_GAP_MS = 10_000;
+/** Runde 100: so lange nach dem ersten Anlass bleibt eine Sperre ausgesetzt. Deckt Abstand (10 s) und zwei Proben (4 s, 5 s, 4 s). */
+export const SPARE_MS = 30_000;
 
 export interface NetDeps {
   /** navigator.onLine, nur false gilt als offline */
@@ -23,6 +29,8 @@ export interface NetDeps {
   url: string;
   setTimer(fn: () => void, ms: number): unknown;
   clearTimer(handle: unknown): void;
+  /** Uhr für die Drossel der Nachprüfung, ohne Angabe Date.now */
+  now?(): number;
   log(line: string): void;
 }
 
@@ -34,6 +42,23 @@ export interface Net {
   browserWentOnline(): void;
   browserWentOffline(): void;
   visibilityChanged(): void;
+  /** Der Browser sagt offline, die App gilt trotzdem als online */
+  isOverruled(): boolean;
+  /** Runde 100: ein Lade- oder Netzfehler fiel auf. Nur im überstimmten Zustand: sofort eine Probe. */
+  recheck(reason: string): void;
+}
+
+/** Runde 100: eine Sperre je Schlüssel einmal aussetzen. true: nicht sperren (erster Anlass oder keine SPARE_MS her), danach false. */
+export function createSpare(now: () => number = Date.now): (key: string) => boolean {
+  const first = new Map<string, number>();
+  return (key) => {
+    const t = first.get(key);
+    if (t === undefined) {
+      first.set(key, now());
+      return true;
+    }
+    return now() - t < SPARE_MS;
+  };
 }
 
 export function createNet(d: NetDeps): Net {
@@ -46,13 +71,24 @@ export function createNet(d: NetDeps): Net {
   let running: { ac: AbortController; stale: boolean } | null = null;
   let again = false;
   let failLogged = false;
+  /** Runde 100: ein Fehlschlag im überstimmten Zustand wartet auf die Bestätigung */
+  let missed = false;
+  let lastRecheck = -Infinity;
+  const reasons = new Set<string>();
 
   const verdict = () => d.browserOnline() || overruled;
   const notify = (always = false) => {
     const v = verdict();
     if (v === reported && !always) return;
     reported = v;
-    for (const fn of [...listeners]) fn(v);
+    // Runde 100: ein werfender Abonnent blockiert die folgenden nicht
+    for (const fn of [...listeners]) {
+      try {
+        fn(v);
+      } catch (e) {
+        d.log(`net: listener failed ${e instanceof Error ? e.name : typeof e}`);
+      }
+    }
   };
   const disarm = () => {
     if (timer !== undefined) d.clearTimer(timer);
@@ -88,8 +124,23 @@ export function createNet(d: NetDeps): Net {
         .then(done, () => done(false));
     });
 
+  /** Runde 100: der Browser meldet wieder Netz, ohne dass ein Ereignis kam */
+  const browserBack = () => {
+    disarm();
+    overruled = false;
+    missed = false;
+    failLogged = false;
+    step = 0;
+    d.log('net: browser online');
+    notify();
+  };
+
   async function probe(): Promise<void> {
-    if (d.browserOnline() || !d.visible()) return;
+    if (!d.visible()) return;
+    if (d.browserOnline()) {
+      if (!running) browserBack();
+      return;
+    }
     if (running) return;
     disarm();
     const run = { ac: new AbortController(), stale: false };
@@ -103,19 +154,26 @@ export function createNet(d: NetDeps): Net {
       }
       return;
     }
-    // Inzwischen meldet der Browser selbst wieder Netz: das übernimmt sein Ereignis
-    if (d.browserOnline()) return;
+    // Inzwischen meldet der Browser selbst wieder Netz (sein Ereignis kann ausbleiben)
+    if (d.browserOnline()) return browserBack();
     if (ok) {
       if (!overruled) d.log('net: probe ok, treating as online');
       overruled = true;
       failLogged = false;
+      missed = false;
       step = 0;
       arm(REVERIFY_MS);
+    } else if (overruled && !missed) {
+      // Runde 100: ein einzelner Fehlschlag (schwaches Netz) kippt das Urteil nicht
+      missed = true;
+      d.log('net: probe slow, retrying');
+      arm(CONFIRM_MS);
     } else {
       // Eine Zeile je Ausfall, nicht je Wiederholung
       if (!failLogged) d.log('net: probe failed');
       failLogged = true;
       overruled = false;
+      missed = false;
       arm(PROBE_DELAYS[Math.min(step++, PROBE_DELAYS.length - 1)]);
     }
     notify();
@@ -125,6 +183,7 @@ export function createNet(d: NetDeps): Net {
   const restart = () => {
     step = 0;
     failLogged = false;
+    missed = false;
     disarm();
     if (running) {
       running.stale = true;
@@ -157,6 +216,7 @@ export function createNet(d: NetDeps): Net {
       overruled = false;
       step = 0;
       failLogged = false;
+      missed = false;
       d.log('net: browser online');
       notify(true);
     },
@@ -172,6 +232,18 @@ export function createNet(d: NetDeps): Net {
         overruled = false;
         notify();
       } else restart();
+    },
+    isOverruled: () => !d.browserOnline() && overruled,
+    recheck(reason) {
+      if (d.browserOnline() || !overruled || !d.visible() || running) return;
+      const t = (d.now ?? Date.now)();
+      if (t - lastRecheck < RECHECK_GAP_MS) return;
+      lastRecheck = t;
+      // Eine Zeile je Anlass, sonst füllt ein dauerhaft falsches Offline das Protokoll
+      if (!reasons.has(reason)) d.log(`net: recheck after ${reason}`);
+      reasons.add(reason);
+      disarm();
+      void probe();
     },
   };
 }
@@ -212,4 +284,16 @@ export function isOnline(): boolean {
 }
 export function onNetChange(fn: (online: boolean) => void): () => void {
   return inBrowser() ? net().subscribe(fn) : () => {};
+}
+export function isOverruled(): boolean {
+  return inBrowser() ? net().isOverruled() : false;
+}
+/** Runde 100: bei Lade- und Netzfehlern aufrufen. Meldet der Browser Netz, passiert nichts. */
+export function recheckNet(reason: string): void {
+  if (inBrowser()) net().recheck(reason);
+}
+const spare = createSpare();
+/** Runde 100: true, wenn eine Sperre (Sitzung oder Tag) jetzt ausbleiben soll, weil das Netz nur überstimmt und noch nicht nachgeprüft ist */
+export function spareBlock(key: string): boolean {
+  return isOverruled() && spare(key);
 }

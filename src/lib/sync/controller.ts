@@ -13,7 +13,7 @@ import { CryptoFail, decryptDoc, decryptLatest, encryptDoc, type PackStats } fro
 import { DIGEST_PATH, readRemote, SyncError, writeRemote } from './github';
 import type { DigestLatest } from '../../moments/digest';
 import { diagLog, type DiagEntry } from '../diag';
-import { isOnline as netOnline } from '../net';
+import { isOnline as netOnline, recheckNet } from '../net';
 
 export const WRITE_DELAY_MS = 10_000;
 /**
@@ -488,6 +488,8 @@ export function createSync(deps: SyncDeps): Sync {
       } catch (e) {
         const err = e instanceof SyncError ? e : new SyncError('server', 'Sync failed. Will retry.');
         set({ error: err.message });
+        // Runde 100: Zeitlimit oder fetch-Fehler (where gesetzt): ein überstimmtes Netz-Urteil gleich nachprüfen
+        if (err.kind === 'offline' && err.where) recheckNet('sync error');
         // Welche Anfrage scheitert und womit, statt nur "No connection" (Issue 45)
         const fastPut = err.kind === 'offline' && err.where === 'PUT contents';
         if (fastPut) putFails++;

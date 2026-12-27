@@ -20,6 +20,7 @@ import { speakerLine } from '../moments/speaker';
 import { preloadedLine } from '../moments/preload';
 import { usePreloadStats } from '../moments/usePreload';
 import { diagLog } from '../lib/diag';
+import { isOnline } from '../lib/net';
 import { backgroundLine } from '../moments/background';
 import { contextState, levelBroken, levelOn, setLevelOn } from '../moments/audioGraph';
 import { loudLog } from '../moments/loudness';
@@ -308,7 +309,7 @@ export function diagnosticsText(state: AppState, moments: MomentPool | null, ski
     `channel ${CHANNEL}, commit ${__APP_COMMIT__}`,
     `pool ${moments?.updatedAt ? new Date(moments.updatedAt).toISOString() : 'unknown'}, ${moments?.moments.length ?? 0} moments, skipped ${skipped}`,
     `device ${typeof navigator !== 'undefined' ? navigator.userAgent : ''}`,
-    `online ${typeof navigator !== 'undefined' ? navigator.onLine : ''}, standalone ${typeof window !== 'undefined' && window.matchMedia?.('(display-mode: standalone)').matches}`,
+    `browser ${typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'online'}, app ${isOnline() ? 'online' : 'offline'}, standalone ${typeof window !== 'undefined' && window.matchMedia?.('(display-mode: standalone)').matches}`,
     `sync token ${sync.status.hasToken ? 'yes' : 'no'}, last sync ${sync.status.lastSync ? new Date(sync.status.lastSync).toISOString() : 'never'}${sync.status.error ? `, error ${sync.status.error}` : ''}`,
     `saved ${Object.keys(state.savedMoments).length}, seen ${Object.keys(state.momentSeen).length}, speed ${rateOf(state.settings)}x`,
     `first frame preloaded: ${lat.n ? `median ${lat.median} ms, p90 ${lat.p90} ms, n ${lat.n}` : 'none'}`,

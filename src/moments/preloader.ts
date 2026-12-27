@@ -14,7 +14,7 @@ import { addNet, isPoorNet, keyOf, nextToLoad, planEviction, PRELOAD_CAP_BYTES, 
 import { headsKey, parseHeads, type Head } from './startHead';
 import type { Moment } from './types';
 import { dashName, lsKey } from '../lib/ns';
-import { isOnline, onNetChange } from '../lib/net';
+import { isOnline, onNetChange, recheckNet, spareBlock } from '../lib/net';
 
 export const CACHE_NAME = dashName('core-preload-v1');
 const INDEX_KEY = lsKey('preload.v1');
@@ -67,6 +67,9 @@ export interface PreloaderDeps {
   now: () => number;
   perfNow: () => number;
   online: () => boolean;
+  /** Runde 100: Netz-Urteil nachprüfen lassen, und ob die Host-Sperre jetzt ausbleiben soll */
+  recheck?: (reason: string) => void;
+  spare?: (key: string) => boolean;
   /** navigator.connection (Brief 09, Schritt 6): ein langsamer effectiveType oder downlink unter 1,5 Mbit/s gilt sofort als schlechtes Netz. Fehlt in iOS Safari. */
   conn?: () => Conn | undefined;
   /** App verdeckt (gesperrt oder im Hintergrund): ein Abruf, der dann scheitert, zählt weder gegen den Moment noch gegen den Host */
@@ -444,6 +447,7 @@ export class Preloader {
       this.failAt.set(m.id, this.d.now());
     }
     if (!this.entries.has(m.id)) void this.cache?.delete(this.keyFor(m.id)).catch(() => {});
+    this.d.recheck?.('preload stall');
     this.note(`fail ${m.id} stall ${ms} ms`);
     this.say(`fail ${m.id} stall ${ms} ms`);
   }
@@ -559,9 +563,15 @@ export class Preloader {
         this.fails.set(m.id, (this.fails.get(m.id) ?? 0) + 1);
         this.failAt.set(m.id, at);
       }
+      if (e instanceof TypeError || e instanceof TruncatedError) this.d.recheck?.('preload error');
       // Netzfehler ohne Antwort bei bestehender Verbindung: meist CORS oder Range nicht erlaubt
       if (e instanceof TypeError && this.d.online()) {
-        const n = (this.hostStrikes.get(host) ?? 0) + 1;
+        let n = (this.hostStrikes.get(host) ?? 0) + 1;
+        // Runde 100: Netz nur überstimmt und noch nicht nachgeprüft: der sperrende Strike zählt nicht
+        if (n >= HOST_STRIKES && this.d.spare?.(`host ${host}`)) {
+          n = HOST_STRIKES - 1;
+          this.say(`host ${host} not blocked (net recheck)`);
+        }
         this.hostStrikes.set(host, n);
         this.strikeAt.set(host, at);
         if (n === HOST_STRIKES) this.say(`host ${host} blocked until tomorrow`);
@@ -672,6 +682,8 @@ export function browserPreloader(): Preloader | null {
     now: () => Date.now(),
     perfNow: () => performance.now(),
     online: () => isOnline(),
+    recheck: recheckNet,
+    spare: spareBlock,
     conn: readConn,
     hidden: () => document.visibilityState === 'hidden',
     storage,

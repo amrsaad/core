@@ -155,10 +155,13 @@ describe('Runde 99: Netz-Urteil', () => {
     expect(w.seen).toEqual([true]);
     w.answer = 'fail';
     await run(120_000);
+    // Runde 100: erst der zweite Fehlschlag in Folge kippt
+    expect(net.isOnline()).toBe(true);
+    await run(5000);
     expect(net.isOnline()).toBe(false);
     expect(w.seen).toEqual([true, false]);
     await run(5000);
-    expect(at()).toEqual([0, 120, 240, 360, 365]);
+    expect(at()).toEqual([0, 120, 240, 360, 365, 370]);
     w.answer = 'ok';
     await run(15_000);
     expect(w.seen).toEqual([true, false, true]);

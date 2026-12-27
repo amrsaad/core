@@ -1,6 +1,6 @@
 // E2E Runde 99: der Browser meldet dauerhaft "offline" (navigator.onLine === false), das Netz geht aber (iPhone, 27.12.2026: 5G und
 // "Offline, reading works", zwei Tage kein Sync). Die App prüft mit ping.txt nach, überstimmt den Browser und gleicht ab. Fällt das Netz dann
-// wirklich weg, sagt sie spätestens bei der nächsten Prüfung (2 Minuten) wieder offline. Echter Service Worker: die App läuft wie in
+// wirklich weg, sagt sie nach der nächsten Prüfung (2 Minuten) und ihrer Bestätigung (Runde 100) wieder offline. Echter Service Worker: die App läuft wie in
 // offlinestart.mjs über einen Durchreicher vor <url>, der die ping.txt Anfragen am Server zählt (eine Antwort aus dem Worker käme dort nie an).
 // Nur Chromium. Aufruf: node tests/e2e/falseoffline.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -122,14 +122,15 @@ try {
   c.diagOverruled = up.includes('net: browser offline') && up.includes('net: probe ok, treating as online');
   await page.screenshot({ path: `${out}/chromium-1-overruled.png` });
 
-  // 3. Netz wirklich weg (ohne jedes Ereignis): die nächste Prüfung im überstimmten Zustand (2 Minuten) merkt es
+  // 3. Netz wirklich weg (ohne jedes Ereignis): höchstens 120 s bis zur Prüfung, 4 s Limit, 5 s bis zur zweiten Probe, 4 s Limit (133 s), dazu 27 s Reserve
   down = true;
   const t0 = Date.now();
-  c.offlineAgain = await waitFor(page, offlineLine, undefined, 135_000);
+  c.offlineAgain = await waitFor(page, offlineLine, undefined, 160_000);
   r.notes.offlineAfterS = Math.round((Date.now() - t0) / 1000);
   c.probeTriedWhileDown = pings.down > 0;
   c.pingFailsWhileDown = await page.evaluate(() => fetch('/core/ping.txt?check', { cache: 'no-store' }).then(() => false, () => true));
   const gone = await diagLines(page);
+  c.diagConfirmed = gone.indexOf('net: probe slow, retrying') >= 0 && gone.indexOf('net: probe slow, retrying') < gone.lastIndexOf('net: probe failed');
   c.diagFailed = gone.includes('net: probe failed');
   await page.screenshot({ path: `${out}/chromium-2-offline.png` });
 
