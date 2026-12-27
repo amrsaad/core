@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T15:39:05.030Z",
+ "at": "2026-12-27T17:55:43.876Z",
  "runs": [
   {
    "browser": "webkit",
@@ -116,6 +116,10 @@
     "quoteGapSame": true,
     "arabicColonSpaced": true,
     "quoteNoErrors": true,
+    "takeawayQuoteOnce": true,
+    "takeawayNoQuoteNoBlock": true,
+    "takeawayExcerptQuoteOnce": true,
+    "takeawayNoErrors": true,
     "1280videoClean": true,
     "1280audioClean": true,
     "1280textClean": true,
@@ -812,6 +816,10 @@
     "quoteGapSame": true,
     "arabicColonSpaced": true,
     "quoteNoErrors": true,
+    "takeawayQuoteOnce": true,
+    "takeawayNoQuoteNoBlock": true,
+    "takeawayExcerptQuoteOnce": true,
+    "takeawayNoErrors": true,
     "1280videoClean": true,
     "1280audioClean": true,
     "1280textClean": true,
