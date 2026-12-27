@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T09:53:58.805Z",
+ "at": "2026-12-27T11:28:27.143Z",
  "runs": [
   {
    "browser": "webkit",
@@ -109,12 +109,12 @@
    },
    "diagLines": 28,
    "diagSample": [
-    "8gtg sync: first upload released (sync now) after 3.2 s",
-    "8gtg sync: packed 3 kB to 1 kB in 14 ms",
-    "8gtg sync: PUT ok 2 kB in 0.0 s",
-    "8gtg app: hidden"
+    "n78u sync: first upload released (sync now) after 3.2 s",
+    "n78u sync: packed 3 kB to 1 kB in 13 ms",
+    "n78u sync: PUT ok 2 kB in 0.0 s",
+    "n78u app: hidden"
    ],
-   "writeDelayMs": 10041,
+   "writeDelayMs": 10036,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +135,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 382,
+   "lastSyncShownMs": 370,
    "syncDisplay": [
     {
-     "at": 382,
+     "at": 370,
      "t": "Last sync: just now"
     }
    ],
@@ -265,10 +265,10 @@
    },
    "diagLines": 28,
    "diagSample": [
-    "klyq sync: first upload released (sync now) after 3.1 s",
-    "klyq sync: packed 3 kB to 1 kB in 15 ms",
-    "klyq sync: PUT ok 2 kB in 0.0 s",
-    "klyq app: hidden"
+    "et7u sync: first upload released (sync now) after 3.1 s",
+    "et7u sync: packed 3 kB to 1 kB in 15 ms",
+    "et7u sync: PUT ok 2 kB in 0.0 s",
+    "et7u app: hidden"
    ],
    "writeDelayMs": 10028,
    "keyProbeB": {
@@ -291,10 +291,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 148,
+   "lastSyncShownMs": 146,
    "syncDisplay": [
     {
-     "at": 148,
+     "at": 146,
      "t": "Last sync: just now"
     }
    ],
