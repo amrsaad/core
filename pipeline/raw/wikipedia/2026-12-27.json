@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-27",
+ "records": [
+  {
+   "sourceId": "wiki:de:Fort Union National Monument",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Fort_Union_National_Monument",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/27",
+    "status": 200
+   },
+   "title": "Fort Union National Monument",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Fort Union National Monument ist eine Gedenkstätte vom Typ eines National Monuments im Nordosten des US-Bundesstaats New Mexico. Sie bewahrt einen historischen Militärstützpunkt, der 1851 angelegt wurde, um das im Mexikanisch-Amerikanischen Krieg 1846/48 eroberte Territorium New Mexico zu kontrollieren und die Handelszüge auf dem Santa Fe Trail vor Indianer-Überfällen zu schützen."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-27T04:04:10.384Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Fort_Union_National_Monument": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Helen Rodríguez Trías",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Helen_Rodr%C3%ADguez_Tr%C3%ADas",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/27",
+    "status": 200
+   },
+   "title": "Helen Rodríguez Trías",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Helen Rodríguez Trías war eine US-amerikanische Medizinerin, Hochschullehrerin und Frauenrechtlerin. Sie war die erste lateinamerikanische Präsidentin der American Public Health Association (APHA) und gründete die erste Säuglingsklinik in Puerto Rico."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-27T04:04:10.384Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Helen_Rodr%C3%ADguez_Tr%C3%ADas": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Flugunfall bei Namzew",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Flugunfall_bei_Namzew",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/27",
+    "status": 200
+   },
+   "title": "Flugunfall bei Namzew",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Am 27. Dezember 1951 kam es zum Flugunfall bei Namzew, wobei alle 20 Insassen starben. Die eingesetzte Lissunow Li-2 der Aeroflot sollte einen innersowjetischen Linienflug von Jakutsk nach Wiljuisk fliegen."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-27T04:04:10.384Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Flugunfall_bei_Namzew": 200
+   }
+  }
+ ]
+}
