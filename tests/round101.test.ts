@@ -1,7 +1,7 @@
 // Runde 101: Bestätigung wird nicht vorgezogen, Aussetzung der Sperren je überstimmtem Abschnitt, Takeaway in der breiten Ansicht. Frei erfundene Testtexte.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createNet, createSpare, PING_BODY, SPARE_MS, type NetDeps } from '../src/lib/net';
-import { takeawayQuoteRedundant } from '../src/moments/phone/takeaway';
+import { takeawayDeskQuote } from '../src/moments/phone/takeaway';
 
 function world() {
   let now = 0;
@@ -190,6 +190,7 @@ describe('Runde 101: spareBlock im Fenster', () => {
 });
 
 describe('Runde 101: Takeaway in der breiten Ansicht', () => {
+  const takeawayQuoteRedundant = (...a: Parameters<typeof takeawayDeskQuote>) => takeawayDeskQuote(...a) === '';
   const origin = 'Testquelle | Eintrag 2';
   const apply = 'Schreibe heute einen Testsatz auf.';
   const raw = `${origin}\nHeute anwenden\n${apply}`;

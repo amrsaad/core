@@ -46,8 +46,13 @@ export function takeawayParts(m: Pick<Moment, 'quote' | 'origin' | 'apply' | 'ta
   return { body: t || text, meta, apply };
 }
 
-/** Runde 101: breite Ansicht. Der Zitatblock entfällt, wenn er nur wiederholt, was der Fuß darunter zeigt (Herkunft, "Apply today"). */
-export function takeawayQuoteRedundant(m: Parameters<typeof takeawayParts>[0] & Pick<Moment, 'kind'>, text: string): boolean {
-  if (!isTakeaway(m) || !(m.origin?.trim() || m.apply?.trim())) return false;
-  return !takeawayParts(m, text).body;
+/**
+ * Runde 102: breite Ansicht. Text des Zitatblocks, wenn Herkunft oder "Apply today" als Felder darunter stehen: nur das Zitat (body), "" = kein Zitatblock.
+ * null = Anzeige wie bisher mit dem ganzen Text (andere Art, keine Felder, ohne quote im Text nichts von den Feldern erkannt).
+ */
+export function takeawayDeskQuote(m: Parameters<typeof takeawayParts>[0] & Pick<Moment, 'kind'>, text: string): string | null {
+  const fields = [m.origin, m.apply].map((f) => (f ?? '').trim()).filter(Boolean);
+  if (!isTakeaway(m) || !fields.length) return null;
+  if (!m.quote?.trim() && text && !fields.some((f) => text.includes(cleanText(f)))) return null;
+  return takeawayParts(m, text).body;
 }

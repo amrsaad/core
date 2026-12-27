@@ -26,6 +26,12 @@ for (let i = 46; i < 56; i++) moments.push(mk(i, 'body', { form: 'text', videoId
 // Runde 53: arabischer Textmoment (eigener Testtext), Doppelpunkt ohne Leerzeichen wie in der Quelle
 const AR_TXT = 'الطقس أنواع متعددة متفاوتة:قد يكون حارًّا جدًّا، كحال من يمشي في الصيف الطويل. ونرتِّب أيامنا بكل صفات:الهدوء والعمل الجميل؛فهذا هو المطلوب في هذه الصفحة 103:2 عند الساعة 10:30.';
 moments.push(mk(56, 'body', { form: 'text', videoId: 'texto00056', author: 'Author 56', ref: 'Ref 56', sourceUrl: 'https://example.org/s/56', license: 'CC BY 4.0', hook: 'هذا عنوان تجريبي لنص عربي', excerpt: AR_TXT }));
+// Runde 102: Takeaway in der breiten Ansicht (erfundene Texte): 57 mit Feld quote, 58 ohne eigenen Text, 59 eigener Text nur im excerpt
+const TK = { origin: 'Test origin, entry 57', apply: 'Write one test sentence today.', quote: 'An invented test quote.' };
+const TK_RAW = `${TK.origin}\nHeute anwenden\n${TK.apply}`;
+for (const [n, extra] of [[57, { quote: TK.quote, excerpt: `${TK.quote}\n${TK_RAW}` }], [58, { excerpt: TK_RAW }], [59, { excerpt: `${TK.quote}\n${TK_RAW}` }]]) {
+  moments.push(mk(n, 'body', { form: 'text', videoId: `texto000${n}`, author: `Author ${n}`, ref: `Ref ${n}`, sourceUrl: `https://example.org/s/${n}`, license: 'CC BY 4.0', kind: 'takeaway', origin: TK.origin, apply: TK.apply, ...extra }));
+}
 const raw = crypto.getRandomValues(new Uint8Array(32));
 const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
 const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -446,6 +452,33 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       c.quoteGapSame = !!L && !!A && Math.abs(gapL - gapA) <= 0.5 && Math.abs(L.ql - A.ql) <= 0.5 && Math.abs(L.qr - A.qr) <= 0.5;
       c.arabicColonSpaced = !!A && A.text.includes('متفاوتة: قد') && A.text.includes('صفات: الهدوء') && A.text.includes('103:2') && A.text.includes('10:30') && !/[:؛][ء-ي]/.test(A.text);
       c.quoteNoErrors = o.errors.length === 0;
+      await browser.close();
+    }
+    // ---------- Runde 102: Mac 1440, Takeaway: Zitat ohne Wiederholung, Herkunft und Apply je genau einmal ----------
+    {
+      const o = await open(type, { width: 1440, height: 900 });
+      browser = o.browser;
+      const pg = o.pg;
+      await press(pg, '3', 1500);
+      await waitFor(pg, () => !!document.querySelector('[data-testid=text-view]'), undefined, 4000);
+      for (const n of [57, 58, 59]) {
+        const id = `test${String(n).padStart(7, '0')}:100`;
+        for (let t = 0; t < 6; t++) { await pg.evaluate((i) => { window.__core.arrange([i]); window.__core.next(); }, id); if (await waitFor(pg, (i) => window.__core.moment()?.id === i, id, 2500)) break; }
+        await pg.waitForTimeout(500);
+        const d = await pg.evaluate(([i, tk]) => {
+          const card = document.querySelector('[data-testid=text-view] [data-testid=desk-textmeta]')?.parentElement;
+          if (!card || window.__core.moment()?.id !== i) return null;
+          const t = card.innerText; const count = (x) => t.split(x).length - 1;
+          const vis = (s) => { const e = card.querySelector(s); return !!e && e.getBoundingClientRect().height > 0; };
+          return { origin: count(tk.origin), apply: count(tk.apply), quoteCount: count(tk.quote), quote: card.querySelector('.dtx-quote')?.innerText.trim() ?? null, originSeen: vis('[data-testid=desk-origin]'), applySeen: vis('[data-testid=desk-apply]'), quoteSeen: vis('.dtx-quote'), placeholder: /No text/.test(t) };
+        }, [id, TK]);
+        console.error(`102 Mac 1440 Takeaway ${n}: ${JSON.stringify(d)}`);
+        const fields = !!d && d.origin === 1 && d.apply === 1 && d.originSeen && d.applySeen && !d.placeholder;
+        if (n === 58) c.takeawayNoQuoteNoBlock = fields && d.quote === null;
+        else c[n === 57 ? 'takeawayQuoteOnce' : 'takeawayExcerptQuoteOnce'] = fields && d.quoteSeen && d.quote === TK.quote && d.quoteCount === 1;
+      }
+      await pg.screenshot({ path: `${out}/${name}-1440-takeaway.png` });
+      c.takeawayNoErrors = o.errors.length === 0;
       await browser.close();
     }
     // ---------- 1280x800 und 1920x1080: keine Überschneidung ----------
