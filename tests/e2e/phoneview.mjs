@@ -548,7 +548,9 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       for (const [form, pool, first] of [['audio', POOL_W, 130], ['text', POOL_78, 151]]) {
         const size = SIZES[0];
         // je Fall eine frische Seite, damit ein Fehlschlag die folgenden nicht mitzieht
-        for (let n = 0; n < 6; n++) {
+        for (let n = 0; n < 7; n++) {
+          // Fall 7 (ruhender Finger, zweiter wischt) gibt es nur im Zeiger-Griff von Audio und Video
+          if (n === 6 && form === 'text') continue;
           const o = await open(type, size, { pool, tab: form });
           const pg = o.pg;
           await showMoment(pg, idOf(first));
@@ -582,6 +584,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
             ['zweiter Finger auf der Reiterleiste', async () => { await drag(); await send('touchStart', [f1(at(180)), f2(tab.y, tab.px)]); await send('touchEnd', [f2(tab.y, tab.px)]); }],
             ['zweiter Finger vor der Bewegung', async () => { await send('touchStart', [f1(y0())]); await send('touchStart', [f1(y0()), y2()]); for (let i = 1; i <= 6; i++) { await send('touchMove', [f1(at(30 * i)), y2()]); await pg.waitForTimeout(16); } }],
             ['touchcancel', async () => { await drag(); await send('touchCancel'); }],
+            // der erste Finger ruht nur (Daumen am Rand), der zweite wischt: der Wisch muss wie bisher gelingen
+            ['ruhender Finger, zweiter wischt', async () => { const still = { id: 1, x: 40, y: 500 }; await send('touchStart', [still]); await pg.waitForTimeout(60); await send('touchStart', [still, f2(y0())]); for (let i = 1; i <= 6; i++) { await send('touchMove', [still, f2(at(50 * i))]); await pg.waitForTimeout(16); } await send('touchEnd', [f2(at(300))]); }],
           ];
           const [name, run] = cases[n];
           const T = `R103 ${form}, ${name}`;
@@ -594,7 +598,13 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
           await pg.waitForTimeout(300);
           const after = await look();
           r.notes[T] = { before, held, after };
-          c[`${T}: Karte in Ruhelage, gleiche Karte, Ton- und Reiterzustand unverändert`] = [held, after].every((a) => rest(a) && a.id === before.id && a.state === before.state && a.form === before.form);
+          // Audio, zweiter Finger vor jeder Bewegung: der erste ruht nur, der Griff geht wie bisher an den zweiten (ruhender Daumen, anderer Finger wischt).
+          // Dort gilt nur: nach dem Abheben ruht die Karte, höchstens eine Karte weiter, Ton- und Reiterzustand unverändert.
+          const handover = form === 'audio' && (name === 'zweiter Finger vor der Bewegung' || name === 'ruhender Finger, zweiter wischt');
+          if (name === 'ruhender Finger, zweiter wischt') c[`${T}: der Wisch des zweiten Fingers wechselt genau eine Karte`] = after.i === before.i - d;
+          c[`${T}: Karte in Ruhelage, gleiche Karte, Ton- und Reiterzustand unverändert`] = handover
+            ? rest(after) && Math.abs(after.i - before.i) <= 1 && after.state === before.state && after.form === before.form
+            : [held, after].every((a) => rest(a) && a.id === before.id && a.state === before.state && a.form === before.form);
           // folgender Wisch mit einem Finger: genau eine Karte
           await send('touchStart', [f1(y0())]);
           for (let i = 1; i <= 6; i++) { await send('touchMove', [f1(at(50 * i))]); await pg.waitForTimeout(16); }

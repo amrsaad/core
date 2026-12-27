@@ -3892,11 +3892,11 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   const gestureUsed = useRef(false);
   const secondFinger = useRef(-1);
   const onDown = (e: React.PointerEvent) => {
+    // Runde 103: der zweite Finger, der einen Griff abgebrochen hat, beginnt selbst keinen
+    if (!e.isPrimary && e.pointerId === secondFinger.current) return;
     infoDown.current = false;
     ctrlDown.current = false;
     gestureUsed.current = false;
-    // Runde 103: der zweite Finger, der einen Griff abgebrochen hat, beginnt selbst keinen
-    if (!e.isPrimary && e.pointerId === secondFinger.current) return;
     const r = g.current;
     // Der Seitenwechsel wird gerade übernommen (eine Zeichnung lang): kein neuer Griff
     if (mot.current.busy && !mot.current.raf) return;
@@ -4089,7 +4089,12 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   // Runde 103: ein zweiter Finger (nie isPrimary), egal wo er aufsetzt, bricht den laufenden Griff ab: die Karte geht in die Ruhelage, sein Loslassen beendet nichts mehr.
   useEffect(() => {
     const second = (e: PointerEvent) => {
-      if (e.isPrimary || !(g.current.t || dragging.current)) return;
+      if (e.isPrimary) {
+        secondFinger.current = -1;
+        return;
+      }
+      // Nur ein Finger, der die Karte wirklich zieht, wird abgebrochen. Ruht der erste nur (Daumen am Rand), wischt der zweite wie bisher.
+      if (!dragging.current) return;
       secondFinger.current = e.pointerId;
       // Text-Reiter (kein Zeiger-Griff): dort bricht der Touch-Effekt das Ziehen ab
       if (g.current.t) cancelRef.current();
