@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AppState } from '../state';
-import type { SyncAccess } from '../useAppState';
+import { saveGate, type SyncAccess } from '../useAppState';
 import { loadSyncMeta, saveSyncMeta } from '../db';
 import { clearToken, loadToken, saveToken, syncKey } from '../vault';
 import { createSync, type Sync, type SyncStatus } from './controller';
@@ -35,6 +35,16 @@ export function testUploadGap(): number | undefined {
   }
 }
 
+/** Runde 105: in der nächsten Leerlaufphase, spätestens nach 5 s. Ohne requestIdleCallback (iOS Safari) gleich, der Zeitgeber des Sync hat schon gewartet. */
+function whenIdle(fn: () => void): () => void {
+  if (typeof window.requestIdleCallback !== 'function') {
+    fn();
+    return () => {};
+  }
+  const id = window.requestIdleCallback(() => fn(), { timeout: 5_000 });
+  return () => window.cancelIdleCallback(id);
+}
+
 /** Hängt den Sync an den App-Zustand. enabled erst, wenn Zustand und Pool-Schlüssel da sind. */
 export function useSync(state: AppState | null, access: SyncAccess, enabled: boolean, resolve?: (d: SyncDoc) => SyncDoc): SyncUi {
   const [status, setStatus] = useState<SyncStatus>(IDLE);
@@ -58,6 +68,8 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
       firstWait: SYNC_AFTER_STABLE ? { label: 'stable playback', why: `stable ${SYNC_STABLE_MS / 1000} s`, maxMs: SYNC_FIRST_MAX_MS } : undefined,
       playGate: SYNC_AFTER_STABLE ? () => playGateNow() : undefined,
       uploadBusy: isFeedLoading,
+      swiping: () => saveGate.busy,
+      whenIdle,
       weakNet: isWeakNet,
       uploadGapMs: testUploadGap(),
       diag: () => diagLog.entries(),

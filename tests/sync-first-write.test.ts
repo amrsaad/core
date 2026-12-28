@@ -1,6 +1,6 @@
 // Runde 12: der erste Upload nach dem Öffnen wartet auf das erste PLAYING (höchstens 20 s). Downloads bleiben, wie sie sind.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createSync, FIRST_WRITE_MAX_MS } from '../src/lib/sync/controller';
+import { createSync, DIRTY_CHECK_QUIET_MS, FIRST_WRITE_MAX_MS } from '../src/lib/sync/controller';
 import { hasFirstPlayed, markFirstPlay, resetFirstPlay, waitFirstPlay } from '../src/lib/sync/firstPlay';
 import { emptyState } from '../src/lib/state';
 import { fakeApi } from './sync-fake-api';
@@ -171,7 +171,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     t.state.state = { ...t.state.state, momentSeen: { ...t.state.state.momentSeen, [`n${n}`]: 1_700_000_300_000 + n } };
   };
 
-  it('Runde 58 a: eine relevante lokale Änderung macht pending sofort wahr, Nutzungszeit und Diagnose nicht', async () => {
+  it('Runde 58 a: eine relevante lokale Änderung macht pending nach der Ruhezeit wahr (Runde 105), Nutzungszeit und Diagnose nicht', async () => {
     const t = dev(false);
     const { s2, seen } = mk(t, { firstPlay: undefined });
     void s2.start();
@@ -182,10 +182,12 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     // Nutzungszeit (weich): keine Anzeigeänderung
     t.state.state = { ...t.state.state, feedTime: { ...t.state.state.feedTime, '2026-11-13': 120 } };
     s2.poke(true);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(seen.at(-1)!.pending).toBe(false);
     // Relevante Änderung: sofort pending, noch kein neuer PUT
     change(t);
     s2.poke(false);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(seen.at(-1)!.pending).toBe(true);
     expect(t.api.puts).toBe(1);
     // Änderung zurücknehmen: wieder gleich dem bestätigten Stand
@@ -193,6 +195,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     delete back.n1;
     t.state.state = { ...t.state.state, momentSeen: back };
     s2.poke(false);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(seen.at(-1)!.pending).toBe(false);
   });
 
@@ -203,6 +206,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     await advance(100);
     change(t);
     s2.poke(false);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(seen.at(-1)!.pending).toBe(true);
     await s2.syncNow();
     await advance(100);
@@ -236,6 +240,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(seen.at(-1)!.pending).toBe(false);
     change(t, 2);
     s2.poke(false);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(seen.at(-1)!.pending).toBe(true);
     release();
     await advance(100);
@@ -262,6 +267,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(seen.at(-1)!.lastSync).toBe(when);
     change(t);
     s2.poke(false);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(seen.at(-1)!.pending).toBe(true);
     await s2.syncNow();
     await advance(100);
@@ -279,6 +285,7 @@ describe('Erster Upload wartet auf das erste PLAYING', () => {
     expect(metas.at(-1)!.unsynced).toBe(false);
     change(t);
     s2.poke(false);
+    await advance(DIRTY_CHECK_QUIET_MS);
     expect(metas.at(-1)!.unsynced).toBe(true);
     await s2.syncNow();
     await advance(100);

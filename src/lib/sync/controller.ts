@@ -50,6 +50,14 @@ export const NEBENSACHE = {
 } as const;
 /** Runde 104: ist nur Nebensache neu und der letzte erfolgreiche Upload älter als das, geht sie beim nächsten regulären Anlass hoch */
 export const SIDE_UPLOAD_AFTER_MS = 3 * 60 * 60_000;
+/**
+ * Runde 105: die Prüfung "liegt lokal etwas, das GitHub nicht hat?" serialisiert den ganzen Stand. Sie läuft nicht mehr im React-Commit (poke),
+ * sondern frühestens so lange nach der letzten Änderung, nie während eines Wischs, spätestens beim Verlassen der App (ms).
+ * Sie steuert nur die Anzeige "upload pending" und SyncMeta.unsynced (bis zur Prüfung steht dort im Zweifel "ungesichert"). Ob hochgeladen wird, entscheidet der Lauf selbst am Stand auf GitHub.
+ */
+export const DIRTY_CHECK_QUIET_MS = 2_000;
+/** Runde 105: läuft gerade ein Wisch, wird nach dieser Zeit erneut versucht (ms) */
+export const DIRTY_CHECK_BUSY_MS = 500;
 
 /** Zustand eines Sync-Dokuments ohne NEBENSACHE, für Vergleiche */
 export function withoutSide(state: SyncState): Partial<SyncState> {
@@ -126,6 +134,10 @@ export interface SyncDeps {
   playGate?: () => number;
   /** Runde 18: ein Audio- oder Video-Moment lädt und spielt noch nicht. Solange das so ist, startet kein Upload (außer beim Verlassen der App und bei Sync now). */
   uploadBusy?: () => boolean;
+  /** Runde 105: läuft gerade ein Wisch oder eine Fahrt? Dann wartet die Prüfung auf ungesicherte Änderungen. */
+  swiping?: () => boolean;
+  /** Runde 105: führt fn in einer ruhigen Phase aus (requestIdleCallback), gibt den Abbruch zurück. Ohne Angabe sofort. */
+  whenIdle?: (fn: () => void) => () => void;
   /** Runde 18: Mindestabstand zwischen zwei Uploads (ms), Standard UPLOAD_GAP_VISIBLE_MS (Runde 65: immer, auch im guten Netz und verdeckt nach dem ersten Upload) */
   uploadGapMs?: number;
   /** Runde 18b: schwaches Netz (Merker aus Audio-Deck oder Video-Feed). Seit Runde 65 gelten Lücke und uploadBusy immer, der Merker steuert sie nicht mehr. */
@@ -206,13 +218,31 @@ export function createSync(deps: SyncDeps): Sync {
   const stripKey = (d: SyncDoc) => canon({ v: d.v, state: withoutSide(d.state) });
   /** Runde 104: wie stripKey, aber mit den Zeitstempeln (auch ein Löschen muss hochgeladen werden) */
   const contentKey = (d: SyncDoc) => canon({ v: d.v, state: withoutSide(d.state), ts: d.ts });
+  /** Runde 105: Dauer jeder Prüfung je Öffnung, eine Protokollzeile beim Verlassen */
+  let checkN = 0;
+  let checkMax = 0;
+  let checkSum = 0;
+  let checkNoted = false;
   const isDirty = () => {
+    const t0 = performance.now();
     const cur = deps.getState();
-    if (!cur || confirmedKey === null) return true;
-    return stripKey(fixDoc(toDoc(cur))) !== confirmedKey;
+    const d = !cur || confirmedKey === null || stripKey(fixDoc(toDoc(cur))) !== confirmedKey;
+    const ms = performance.now() - t0;
+    checkN++;
+    checkMax = Math.max(checkMax, ms);
+    checkSum += ms;
+    return d;
+  };
+  /** true: die Zeile wurde in diesem Aufruf geschrieben */
+  const noteChecks = () => {
+    if (checkNoted || !checkN) return false;
+    checkNoted = true;
+    log(`sync: dirty check n ${checkN} max ${Math.round(checkMax)} sum ${Math.round(checkSum)}`);
+    return true;
   };
   const pendingNow = () => st.hasToken && unsynced && !(inFlight && !changedInFlight);
-  const saveMeta = (lastSync: number | undefined) => void deps.saveMeta?.({ lastSync, unsynced, ...(uploadedAt === null ? {} : { uploadedAt }) });
+  /** Runde 105: solange eine Änderung ungeprüft ist, wird sie als ungesichert gespeichert (im Zweifel geändert, auch wenn die App gleich neu lädt) */
+  const saveMeta = (lastSync: number | undefined) => void deps.saveMeta?.({ lastSync, unsynced: unsynced || maybeDirty, ...(uploadedAt === null ? {} : { uploadedAt }) });
   const persist = () => saveMeta(st.lastSync ?? undefined);
   const setUnsynced = (v: boolean) => {
     const was = unsynced;
@@ -220,12 +250,61 @@ export function createSync(deps: SyncDeps): Sync {
     set({ pending: pendingNow() });
     if (was !== v) persist();
   };
+  /** Runde 105: seit der letzten Prüfung kam eine Änderung (nur ein Merker), wann zuletzt, und ob nach dem Lesen des laufenden Laufs */
+  let maybeDirty = false;
+  let changedAt = 0;
+  let changedSinceRead = false;
+  let checkTimer: ReturnType<typeof setTimeout> | undefined;
+  let cancelIdle: (() => void) | null = null;
+  const whenIdle = deps.whenIdle ?? ((fn: () => void) => (fn(), () => {}));
+  const dropCheck = () => {
+    maybeDirty = false;
+    clearTimeout(checkTimer);
+    checkTimer = undefined;
+    cancelIdle?.();
+    cancelIdle = null;
+  };
+  /** Frisch geprüft: ein vorgemerkter Lauf der Prüfung ist damit erledigt */
+  const freshDirty = () => {
+    dropCheck();
+    return isDirty();
+  };
+  /** Die vorgemerkte Prüfung jetzt ausführen */
+  const flushCheck = () => {
+    if (!maybeDirty) return;
+    if (!st.hasToken) return dropCheck();
+    const d = freshDirty();
+    if (d && inFlight && changedSinceRead) changedInFlight = true;
+    if (d !== unsynced) return setUnsynced(d);
+    if (!d) persist(); // den gespeicherten Zweifel zurücknehmen
+    if (pendingNow() !== st.pending) set({ pending: pendingNow() });
+  };
+  const armCheck = (ms: number) => {
+    checkTimer = setTimeout(() => {
+      checkTimer = undefined;
+      // Seit dem Stellen kam eine weitere Änderung: auf die Ruhe danach warten (nie länger als einmal die Ruhezeit, auch bei verstellter Uhr)
+      const left = Math.min(DIRTY_CHECK_QUIET_MS, changedAt + DIRTY_CHECK_QUIET_MS - now());
+      if (left > 0) return armCheck(left);
+      if (deps.swiping?.()) return armCheck(DIRTY_CHECK_BUSY_MS);
+      let ran = false;
+      const cancel = whenIdle(() => {
+        ran = true;
+        cancelIdle = null;
+        if (stopped) return;
+        // Zwischen Zeitgeber und Ruhephase kann ein Wisch oder eine neue Änderung begonnen haben
+        if (deps.swiping?.()) return armCheck(DIRTY_CHECK_BUSY_MS);
+        if (now() - changedAt >= 0 && now() - changedAt < DIRTY_CHECK_QUIET_MS) return armCheck(DIRTY_CHECK_QUIET_MS);
+        flushCheck();
+      });
+      if (!ran) cancelIdle = cancel;
+    }, ms);
+  };
   /** GitHub hat diesen Stand (nach erfolgreichem PUT oder weil Abruf und lokaler Stand gleich sind). Kam in der Zwischenzeit lokal etwas dazu, bleibt pending stehen. */
   const markSynced = (doc: SyncDoc) => {
     confirmedKey = stripKey(doc);
     inFlight = false;
     const t = now();
-    unsynced = isDirty();
+    unsynced = freshDirty();
     set({ lastSync: t, error: null, pending: pendingNow() });
     saveMeta(t);
   };
@@ -338,7 +417,7 @@ export function createSync(deps: SyncDeps): Sync {
       }
       const cur = deps.getState();
       if (!cur) return;
-      changedInFlight = false;
+      changedInFlight = changedSinceRead = false;
       const local = withDiag(fix(toDoc(cur)), lines);
       let merged = remoteDoc ? mergeDocs(local, remoteDoc) : local;
       const mergedKey = canon(merged);
@@ -377,7 +456,7 @@ export function createSync(deps: SyncDeps): Sync {
       if (remoteDoc && stripKey(merged) === stripKey(remoteDoc)) {
         const t = now();
         confirmedKey = stripKey(remoteDoc);
-        unsynced = isDirty();
+        unsynced = freshDirty();
         set({ lastSync: t, error: null, pending: false });
         saveMeta(t);
       } else {
@@ -408,7 +487,7 @@ export function createSync(deps: SyncDeps): Sync {
         if (stopped) return;
         // Runde 46: das Warten kann bis zu zwei Minuten dauern, der zusammengeführte Stand wird aus dem jetzigen lokalen neu gebildet (ohne Netz, derselbe Stand von GitHub)
         const cur2 = deps.getState();
-        changedInFlight = false;
+        changedInFlight = changedSinceRead = false;
         if (cur2) merged = remoteDoc ? mergeDocs(withDiag(fix(toDoc(cur2)), deps.diag?.() ?? []), remoteDoc) : withDiag(fix(toDoc(cur2)), deps.diag?.() ?? []);
       }
       try {
@@ -582,12 +661,16 @@ export function createSync(deps: SyncDeps): Sync {
       if (stopped) return;
       rev++;
       pending = true;
-      // Runde 58: eine Änderung am sync-relevanten Stand (keine Nutzungszeit, keine Diagnose) macht die Zeile sofort zu "upload pending"
+      // Runde 58: eine Änderung am sync-relevanten Stand (keine Nutzungszeit, keine Diagnose) macht die Zeile zu "upload pending".
+      // Runde 105: hier nur ein Merker, geprüft wird in der nächsten Ruhephase. Verdeckt gibt es keinen Wisch, und ein Zeitgeber käme vielleicht nicht mehr: sofort.
       if (!soft && st.hasToken) {
-        const d = isDirty();
-        if (d && inFlight) changedInFlight = true;
-        if (d !== unsynced) setUnsynced(d);
-        else set({ pending: pendingNow() });
+        const first = !maybeDirty;
+        maybeDirty = true;
+        changedAt = now();
+        if (first && !unsynced) persist(); // billig: nur die kleine SyncMeta, kein Serialisieren des Stands
+        if (inFlight) changedSinceRead = true;
+        if (hidden) flushCheck();
+        else if (!checkTimer && !cancelIdle) armCheck(DIRTY_CHECK_QUIET_MS);
       }
       // Weiche Änderung (Nutzungszeit-Tick): startet die Frist nur, wenn keine läuft, schiebt eine laufende nie weiter
       if (soft && timer) return;
@@ -607,6 +690,11 @@ export function createSync(deps: SyncDeps): Sync {
       hidden = !v;
       if (v) leaveNow = false;
       if (v) nothingNoted = dueNoted = false;
+      if (v && checkNoted) {
+        // neue Öffnung: die Messung beginnt von vorn
+        checkNoted = false;
+        checkN = checkMax = checkSum = 0;
+      }
       if (v) putBase = putFails;
       // Zurück im Vordergrund gilt eine Offline-Pause nicht mehr: iOS meldet das online-Ereignis nicht immer, die Pause blieb dann für immer (Issue 45).
       // Ist das Netz wirklich weg, scheitert der Lauf und die Wiederholung (15 s, 1 min, 5 min) übernimmt.
@@ -617,9 +705,15 @@ export function createSync(deps: SyncDeps): Sync {
         log('sync: pause ended on foreground, no online event came');
       }
       // Beim Verlassen sofort schreiben, was noch wartet. Beim Zurückkommen laden, was das andere Gerät geschrieben hat.
-      if (!v && !pending && !timer && !diagUnsynced()) {
+      // Runde 105: die vorgemerkte Prüfung nachholen, damit "upload pending" gespeichert ist, bevor die App verschwindet
+      if (!v) flushCheck();
+      // Vor der Messzeile bestimmt, damit sie selbst keinen Lauf auslöst
+      const idle = !v && !pending && !timer && !diagUnsynced();
+      const noted = !v && noteChecks();
+      if (idle) {
         leaveNow = true;
         openFirstWrite('app left');
+        if (noted) deps.adopt((s) => foldDiag(s, deps.diag?.() ?? []));
         return;
       }
       if (!v) {
@@ -668,6 +762,7 @@ export function createSync(deps: SyncDeps): Sync {
     stop() {
       stopped = true;
       clearTimers();
+      dropCheck();
     },
   };
 }

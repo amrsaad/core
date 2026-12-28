@@ -133,7 +133,8 @@ describe('Offline: kein periodischer Netzabruf', () => {
     s.visible(true);
     await advance(10, s);
     expect(api.calls.length).toBe(calls);
-    expect(lines.slice(before)).toEqual(['sync: offline, paused']);
+    // Runde 105: beim Verdecken kommt die eine Messzeile dazu
+    expect(lines.slice(before)).toEqual(['sync: offline, paused', expect.stringMatching(/^sync: dirty check n 1 max \d+ sum \d+$/)]);
     await s.syncNow();
     expect(api.calls.length).toBeGreaterThan(calls);
   });

@@ -237,15 +237,15 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       };
       await waitFor(A, () => !window.__sync.status().running, null, 8000);
       await sleep(300);
-      // (1) nach dem Sync eine lokale Änderung (Tempo): innerhalb 1 s "upload pending" plus sync-pending, PUT-Zähler unverändert, Sync now tippbar
+      // (1) nach dem Sync eine lokale Änderung (Tempo): nach der Ruhezeit der Prüfung (Runde 105, 2 s) "upload pending" plus sync-pending, PUT-Zähler unverändert, Sync now tippbar
       const c1 = api.puts.length;
       const tChange = Date.now();
       await A.selectOption('[data-testid=speed]', '1.5');
-      const pend1 = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? '') && !!document.querySelector('[data-testid=sync-pending]'), null, 1000);
+      const pend1 = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? '') && !!document.querySelector('[data-testid=sync-pending]'), null, 4000);
       const ms1 = Date.now() - tChange;
       const s1 = await shown(A);
       console.error(`[${name}] Nach Änderung (Tempo): "${s1.last}" nach ${ms1} ms, sync-pending ${s1.pend}, Sync now disabled ${s1.disabled}, PUT ${api.puts.length - c1} neu, Status ${JSON.stringify(s1.st)}`);
-      c.localChangeShowsPendingWithin1s = pend1 && s1.pend && ms1 <= 1500;
+      c.localChangeShowsPendingAfterQuiet = pend1 && s1.pend && ms1 <= 4500;
       c.localChangeNoNewPut = api.puts.length === c1;
       c.localChangeSyncNowTappable = s1.disabled === false;
       await A.screenshot({ path: `${out}/${name}-1c-nach-lokaler-aenderung.png`, fullPage: true });
@@ -256,17 +256,17 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       console.error(`[${name}] Nach Sync now: "${s1b.last}", sync-pending ${s1b.pend}, PUT ${api.puts.length - c1} neu`);
       c.afterSyncNowTimeAndEqual = /Last sync: (just now|\d+ min ago)/.test(s1b.last) && s1b.pend === false && (await eqLocal(A)) && api.puts.length === c1 + 1;
 
-      // (2) PUT künstlich 2,5 s verzögert, währenddessen ändern: nach dem PUT "upload pending", nicht "just now"
+      // (2) PUT künstlich 5 s verzögert (Runde 105: die Anzeige folgt erst nach der Ruhezeit, noch während des PUT), währenddessen ändern: nach dem PUT "upload pending", nicht "just now"
       const c2 = api.puts.length;
       let putStarted = false;
-      api.beforePut = async () => { putStarted = true; await sleep(2500); };
+      api.beforePut = async () => { putStarted = true; await sleep(5000); };
       await A.selectOption('[data-testid=speed]', '2');
       await A.click('[data-testid=sync-now]');
       const started = await poll(() => putStarted, 8000);
       const dur = await A.evaluate(() => ({ last: document.querySelector('[data-testid=sync-last]')?.textContent ?? '', pend: !!document.querySelector('[data-testid=sync-pending]') }));
       await A.selectOption('[data-testid=speed]', '1');
-      const pendDuring = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? ''), null, 1000);
-      const putDone = await poll(() => api.puts.length === c2 + 1, 6000);
+      const pendDuring = await waitFor(A, () => /Last sync: upload pending/.test(document.querySelector('[data-testid=sync-last]')?.textContent ?? ''), null, 4000) && api.puts.length === c2;
+      const putDone = await poll(() => api.puts.length === c2 + 1, 9000);
       await sleep(700);
       const s2 = await shown(A);
       console.error(`[${name}] PUT verzögert: vor Änderung "${dur.last}", Änderung während PUT zeigt pending ${pendDuring}, nach PUT "${s2.last}", sync-pending ${s2.pend}, PUT ${api.puts.length - c2} neu, lokal gleich API ${await eqLocal(A)}`);
