@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T08:55:38.172Z",
+ "at": "2026-12-28T11:17:12.443Z",
  "runs": [
   {
    "browser": "webkit",
@@ -111,12 +111,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "azt2 sync: PUT ok 2 kB in 0.0 s",
-    "azt2 app: hidden",
-    "azt2 sync: dirty check n 1 max 0 sum 0",
-    "azt2 sync: nothing to upload"
+    "h97l sync: PUT ok 2 kB in 0.0 s",
+    "h97l app: hidden",
+    "h97l sync: dirty check n 1 max 1 sum 1",
+    "h97l sync: nothing to upload"
    ],
-   "writeDelayMs": 10031,
+   "writeDelayMs": 10039,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -137,10 +137,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 281,
+   "lastSyncShownMs": 351,
    "syncDisplay": [
     {
-     "at": 281,
+     "at": 351,
      "t": "Last sync: just now"
     }
    ],
@@ -269,12 +269,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "uhc7 sync: PUT ok 2 kB in 0.0 s",
-    "uhc7 app: hidden",
-    "uhc7 sync: dirty check n 1 max 0 sum 0",
-    "uhc7 sync: nothing to upload"
+    "hjko sync: PUT ok 2 kB in 0.0 s",
+    "hjko app: hidden",
+    "hjko sync: dirty check n 1 max 0 sum 0",
+    "hjko sync: nothing to upload"
    ],
-   "writeDelayMs": 10022,
+   "writeDelayMs": 10021,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -295,10 +295,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 101,
+   "lastSyncShownMs": 144,
    "syncDisplay": [
     {
-     "at": 101,
+     "at": 144,
      "t": "Last sync: just now"
     }
    ],
