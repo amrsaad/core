@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T04:03:52.968Z",
+ "at": "2026-12-28T07:18:30.635Z",
  "runs": [
   {
    "browser": "webkit",
@@ -23,8 +23,10 @@
     "afterSyncNowPendingGone": true,
     "syncNowNoSecondPut": true,
     "remoteEqualsLocalAfterSyncNow": true,
+    "diagOnlyHideNoUpload": true,
+    "diagOnlyHideLineSaved": true,
     "firstFileCreated": true,
-    "diagFlushedOnHide": true,
+    "diagFlushedBySyncNow": true,
     "diagInFile": true,
     "diagOneDevice": true,
     "diagNoSecrets": true,
@@ -107,14 +109,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 28,
+   "diagLines": 29,
    "diagSample": [
-    "4d6n sync: first upload released (sync now) after 3.1 s",
-    "4d6n sync: packed 3 kB to 1 kB in 8 ms",
-    "4d6n sync: PUT ok 2 kB in 0.0 s",
-    "4d6n app: hidden"
+    "f75d sync: packed 3 kB to 1 kB in 10 ms",
+    "f75d sync: PUT ok 2 kB in 0.0 s",
+    "f75d app: hidden",
+    "f75d sync: nothing to upload"
    ],
-   "writeDelayMs": 10032,
+   "writeDelayMs": 10044,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -135,10 +137,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 248,
+   "lastSyncShownMs": 380,
    "syncDisplay": [
     {
-     "at": 248,
+     "at": 380,
      "t": "Last sync: just now"
     }
    ],
@@ -173,8 +175,10 @@
     "afterSyncNowPendingGone": true,
     "syncNowNoSecondPut": true,
     "remoteEqualsLocalAfterSyncNow": true,
+    "diagOnlyHideNoUpload": true,
+    "diagOnlyHideLineSaved": true,
     "firstFileCreated": true,
-    "diagFlushedOnHide": true,
+    "diagFlushedBySyncNow": true,
     "diagInFile": true,
     "diagOneDevice": true,
     "diagNoSecrets": true,
@@ -263,14 +267,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 28,
+   "diagLines": 29,
    "diagSample": [
-    "pu96 sync: first upload released (sync now) after 3.1 s",
-    "pu96 sync: packed 3 kB to 1 kB in 16 ms",
-    "pu96 sync: PUT ok 2 kB in 0.0 s",
-    "pu96 app: hidden"
+    "ahno sync: packed 3 kB to 1 kB in 15 ms",
+    "ahno sync: PUT ok 2 kB in 0.0 s",
+    "ahno app: hidden",
+    "ahno sync: nothing to upload"
    ],
-   "writeDelayMs": 10016,
+   "writeDelayMs": 10027,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -291,10 +295,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 84,
+   "lastSyncShownMs": 130,
    "syncDisplay": [
     {
-     "at": 84,
+     "at": 130,
      "t": "Last sync: just now"
     }
    ],
