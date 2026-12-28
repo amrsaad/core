@@ -1,5 +1,6 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 import { isArabic } from '../types';
+import { lineMeter } from './lineDiag';
 
 /**
  * Runde 51e: mitlaufender Text der iPhone-Ansicht als starre Spalte (wie bei Songtexten).
@@ -33,6 +34,10 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
   const want = useRef(0);
   const jump = useRef<{ out?: Animation; inn?: Animation; tok: number }>({ tok: 0 });
   const seenCues = useRef<unknown>(null);
+  // Runde 109: Messung je Zeilenwechsel. drawn: zuletzt gesetzte Zeile, t0: Beginn des Renderns mit der neuen Zeile
+  const drawn = useRef(-1);
+  const t0 = useRef(0);
+  if (!ghost && idx !== drawn.current) t0.current = performance.now();
 
   /** Klemmung K: größte Zeilenzahl, die in die Fläche passt (mindestens 2), mit der größten Zeilenhöhe der Zeilen (arabisch höher) */
   const fit = () => {
@@ -130,10 +135,14 @@ function PhoneLyricsView({ id, cues, idx, ghost }: PhoneLyricsProps) {
   useLayoutEffect(() => {
     // Spalte neu im DOM (erste Zeile, erster Aufbau): sofort setzen. K nur neu, wenn die Zeilen andere sind (nie bei einem Zeilenwechsel).
     const now = !!col.current;
+    // Runde 109: nur ein echter Zeilenwechsel zählt (nicht erster Aufbau, nicht andere Zeilen, nicht die Vorschau)
+    const change = !ghost && now && had.current && seenCues.current === cues && drawn.current !== idx;
+    drawn.current = idx;
     if (now && (!had.current || seenCues.current !== cues)) fit();
     seenCues.current = cues;
     place(!had.current);
     had.current = now;
+    if (change) lineMeter.add(performance.now() - t0.current, cues.length);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, idx, cues]);
 

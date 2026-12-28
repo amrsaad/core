@@ -191,7 +191,7 @@ html {
   line-height: var(--t-row-lh);
   resize: none;
 }
-.note-text::placeholder { color: var(--muted); }
+.note-text::placeholder { color: var(--note-ph, var(--muted)); }
 .note-input-label { margin-bottom: var(--s-2); font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--muted); }
 .note-back { width: 100%; min-height: var(--s-12); margin-top: var(--s-1); border-radius: var(--r-btn); color: var(--muted); font-size: var(--t-tab); }
 .note-done {

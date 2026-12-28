@@ -5707,6 +5707,7 @@ function EndPage({ form, counts, waiting, setForm, onBack, ghost, focus, onClear
     <div
       className="vend"
       data-testid={ghost ? undefined : 'end-page'}
+      data-endpage={ghost ? undefined : ''}
       {...(ghost ? ({ inert: '' } as object) : {})}
       onPointerDown={(e) => { y0.current = e.clientY; }}
       onPointerUp={(e) => { if (onBack && y0.current !== null && e.clientY - y0.current > 60) onBack(); y0.current = null; }}

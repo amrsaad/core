@@ -42,8 +42,9 @@
 html[data-ph-short] .vfeed[data-phone] { --ph-pb: var(--s-4); }
 html:has(.vfeed[data-phone]), html:has(.vfeed[data-phone]) body, html:has(.vfeed[data-phone]) #root { background: var(--feed-surface); }
 /* Runde 51d: solange Abrufkarte oder Endseite gezeigt wird, hat auch die Fläche hinter dem Feed (Streifen unter dem Fenster im Rückfall) die Farbe dieser Seite, keine hellere Kante unter ihr */
+/* Runde 109: kein data-testid in :has(). Jeder Zeilenwechsel im Audio-Reiter ändert data-testid an den Zeilen, damit rechnete Chromium den Stil der ganzen Seite neu. Darum hier data-endpage. */
 html:has(.vfeed[data-phone] .vrecall-page), html:has(.vfeed[data-phone] .vrecall-page) body, html:has(.vfeed[data-phone] .vrecall-page) #root,
-html:has(.vfeed[data-phone] .vend[data-testid='end-page']), html:has(.vfeed[data-phone] .vend[data-testid='end-page']) body, html:has(.vfeed[data-phone] .vend[data-testid='end-page']) #root { background: var(--stage); }
+html:has(.vfeed[data-phone] .vend[data-endpage]), html:has(.vfeed[data-phone] .vend[data-endpage]) body, html:has(.vfeed[data-phone] .vend[data-endpage]) #root { background: var(--stage); }
 @media (max-height: 740px) {
   .vfeed[data-phone] { --ph-act-pt: var(--s-2); --ph-act-pb: var(--s-1); }
 }
@@ -538,7 +539,9 @@ html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .s
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .sheet-head { color: var(--w-soft); }
 /* Runde 75: Bestätigung statt leerem Band: Kanalzeile und Bestätigung teilen sich ein Rasterfeld (Höhe 44 px wegen der Trefferfläche von Rückgängig, ändert sich nie), es ist nur eines sichtbar. Die Live-Region bleibt im DOM. */
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot { display: grid; margin-bottom: 0; }
-html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot > * { grid-area: 1 / 1; min-height: 44px; margin: 0; display: flex; align-items: center; }
+/* Runde 109: hinter html:has() kein Ziel "*" und kein ::placeholder. Mit beiden rechnete Chromium bei jedem eingefügten Element (Zeilenwechsel) den Stil der ganzen Seite neu.
+   :where() nennt die drei Kinder des Feldes bei gleicher Spezifität, die Platzhalterfarbe kommt über --note-ph (components/sheets.css). */
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot > :where(.sheet-head, .note-confirm, .note-undo) { grid-area: 1 / 1; min-height: 44px; margin: 0; display: flex; align-items: center; }
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-confirm { display: block; line-height: 44px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--w-ink); visibility: hidden; }
 /* Runde 75: mit Rückgängig rechts bleibt für die Taste Platz (Breite etwa 60 px plus Luft), der Text läuft nie darunter, ein langer Text endet mit Auslassung */
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-headslot:has(.note-undo) .note-confirm { padding-inline-end: 84px; }
@@ -557,8 +560,7 @@ html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .n
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chip:disabled { opacity: 0.6; color: var(--w-soft); }
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chips { border-top: 0; padding-top: 0; }
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-chips.note-playback { border-bottom: 1px solid color-mix(in srgb, var(--w-dim) 35%, transparent); padding-bottom: var(--s-1); }
-html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-text { background: color-mix(in srgb, var(--w-bg) 40%, transparent); border: 0; color: var(--w-ink); }
-html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-text::placeholder { color: var(--w-soft); }
+html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-text { background: color-mix(in srgb, var(--w-bg) 40%, transparent); border: 0; color: var(--w-ink); --note-ph: var(--w-soft); }
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-input-label,
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-back { color: var(--w-soft); }
 html:has(.vfeed[data-phone][data-form][data-area]) [data-testid='note-sheet'] .note-done { background: var(--w-acc); color: var(--w-bg); }
