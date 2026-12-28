@@ -242,7 +242,9 @@ export function createSync(deps: SyncDeps): Sync {
   const isDirty = () => {
     const t0 = performance.now();
     const cur = deps.getState();
-    const d = !cur || confirmedKey === null || stripKey(fixDoc(toDoc(cur))) !== confirmedKey;
+    // Runde 107: ohne bestätigten Stand wird nichts serialisiert, das zählt nicht in die Messung
+    if (!cur || confirmedKey === null) return true;
+    const d = stripKey(fixDoc(toDoc(cur))) !== confirmedKey;
     const ms = performance.now() - t0;
     checkN++;
     checkMax = Math.max(checkMax, ms);
@@ -470,6 +472,8 @@ export function createSync(deps: SyncDeps): Sync {
       if (!hidden && !urgent) {
         await nextTask();
         if (stopped) return;
+        // Runde 107: was seit dem Lesen geändert wurde, ist nicht in diesem Upload. Die Anzeige bleibt dann auf "upload pending".
+        if (changedSinceRead) changedInFlight = true;
       }
       // Runde 104: verglichen wird mit dem, was wirklich auf GitHub liegt. Ist der Inhalt gleich, wartet die Nebensache. Sync now lädt immer.
       // Ohne bekannten letzten Upload oder bei verstellter Uhr wird hochgeladen.
@@ -490,7 +494,7 @@ export function createSync(deps: SyncDeps): Sync {
         const t = now();
         confirmedKey = stripKey(remoteDoc);
         unsynced = freshDirty();
-        set({ lastSync: t, error: null, pending: false });
+        set({ lastSync: t, error: null, pending: pendingNow() });
         saveMeta(t);
       } else {
         inFlight = false;
@@ -771,7 +775,12 @@ export function createSync(deps: SyncDeps): Sync {
       if (idle) {
         leaveNow = true;
         openFirstWrite('app left');
-        if (noted) deps.adopt((s) => foldDiag(s, deps.diag?.() ?? []));
+        if (noted) {
+          const lines = deps.diag?.() ?? [];
+          // Runde 107: die eigene Messzeile zählt nicht als neue Diagnose, sonst startet das folgende pagehide ihretwegen einen Lauf
+          lastDiagT = Math.max(lastDiagT, newestT(lines));
+          deps.adopt((s) => foldDiag(s, lines));
+        }
         return;
       }
       if (!v) {

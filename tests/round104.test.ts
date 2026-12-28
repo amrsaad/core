@@ -185,7 +185,7 @@ describe('Runde 104: nur bei Änderung hochladen', () => {
     expect(api.puts).toBe(2);
   });
 
-  it('fehlgeschlagener Upload wird wiederholt, auch nach einem Neustart', async () => {
+  it('fehlgeschlagener Abruf (GET) vor dem Upload wird wiederholt, auch nach einem Neustart', async () => {
     const { api, a } = await synced();
     api.failNext.push(503);
     a.change(seen('f'));

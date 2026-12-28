@@ -4977,13 +4977,17 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     const onSecond = (e: TouchEvent) => {
       if (e.touches.length > 1 && t.mode !== 'off') onCancel(e);
     };
+    // Runde 107: ein langer Text (data-tscroll="yes") rollt nach dem Loslassen nativ weiter, jedes scroll-Ereignis frischt das Signal auf. Mit Finger auf der Karte gilt die lange Frist, ohne der Nachlauf.
+    const onScroll = () => (t.mode === 'scroll' ? scrollMoved : scrollStopped)(performance.now());
     window.addEventListener('touchstart', onSecond, { capture: true, passive: true });
+    el.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('touchstart', onStart, { passive: true });
     el.addEventListener('touchmove', onMove, { passive: false });
     el.addEventListener('touchend', onEnd, { passive: true });
     el.addEventListener('touchcancel', onCancel, { passive: true });
     return () => {
       window.removeEventListener('touchstart', onSecond, { capture: true });
+      el.removeEventListener('scroll', onScroll);
       el.removeEventListener('touchstart', onStart);
       el.removeEventListener('touchmove', onMove);
       el.removeEventListener('touchend', onEnd);
