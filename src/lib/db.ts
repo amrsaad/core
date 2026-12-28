@@ -2,6 +2,7 @@ import { openDB, type IDBPDatabase } from 'idb';
 import { emptyState, repair45, REPAIR45_KEY, type AppState } from './state';
 import { diagLog } from './diag';
 import { dashName } from './ns';
+import type { SyncMeta } from './sync/controller';
 
 const DB = dashName('core');
 const STORE = 'kv';
@@ -73,15 +74,15 @@ export function parseImport(text: string): AppState {
 /** Gerätespezifisches zum Sync (letzter Kontakt), nicht Teil des Nutzungsstands und nicht im Export */
 const META = 'sync-meta';
 
-export async function loadSyncMeta(): Promise<{ lastSync?: number; unsynced?: boolean } | undefined> {
+export async function loadSyncMeta(): Promise<SyncMeta | undefined> {
   try {
-    return (await (await db()).get(STORE, META)) as { lastSync?: number; unsynced?: boolean } | undefined;
+    return (await (await db()).get(STORE, META)) as SyncMeta | undefined;
   } catch {
     return undefined;
   }
 }
 
-export async function saveSyncMeta(m: { lastSync?: number; unsynced?: boolean }): Promise<void> {
+export async function saveSyncMeta(m: SyncMeta): Promise<void> {
   try {
     await (await db()).put(STORE, m, META);
   } catch {

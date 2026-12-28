@@ -1,6 +1,6 @@
 // Entscheidung 31, Baustein 1: Diagnose-Zeilen eines Geräts stehen im entschlüsselten Sync-Stand und kommen auf dem zweiten Gerät an.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createSync, DIAG_FLUSH_MS, WRITE_DELAY_MS, type Sync } from '../src/lib/sync/controller';
+import { createSync, SIDE_UPLOAD_AFTER_MS, WRITE_DELAY_MS, type Sync } from '../src/lib/sync/controller';
 import { decryptDoc } from '../src/lib/sync/crypto';
 import { stampChanges } from '../src/lib/sync/merge';
 import { emptyState, type AppState } from '../src/lib/state';
@@ -97,30 +97,34 @@ describe('Diagnose reist im Sync', () => {
     expect(d[1999].l).toBe('z 2199');
   });
 
-  it('nur das Protokoll ist neu: kein Schreiben bei Start oder Rückkehr, Schreiben beim Verlassen und nach 5 Minuten', async () => {
+  it('nur das Protokoll ist neu: kein Schreiben bei Start, Rückkehr oder Verlassen, erst 3 Stunden nach dem letzten Upload (Runde 104)', async () => {
     const api = fakeApi();
     const a = device(api, 'aaaa');
     a.log('erste');
     await a.sync.syncNow();
     expect(api.puts).toBe(1);
-    // neue Zeile, sonst nichts geändert: Rückkehr in die App (visible true) schreibt nicht
+    // neue Zeile, sonst nichts geändert: weder Rückkehr noch Verlassen schreibt
     vi.setSystemTime(Date.now() + 1000);
     a.log('zweite');
     a.sync.visible(true);
     await advance(100);
     expect(api.puts).toBe(1);
-    // Verlassen der App spült sofort, auch ohne weitere Änderung
+    a.sync.visible(false);
+    await advance(100);
+    expect(api.puts).toBe(1);
+    // nach 3 Stunden spült der nächste Anlass
+    vi.setSystemTime(Date.now() + SIDE_UPLOAD_AFTER_MS);
     a.sync.visible(false);
     await advance(100);
     expect(api.puts).toBe(2);
     expect((await remoteDiag(api)).map((x) => x.l)).toEqual(['erste', 'zweite']);
-    // wieder nur Protokoll, Rückkehr schreibt erst nach DIAG_FLUSH_MS
+    // wieder nur Protokoll, Rückkehr schreibt erst nach 3 Stunden
     vi.setSystemTime(Date.now() + 1000);
     a.log('dritte');
     a.sync.visible(true);
     await advance(100);
     expect(api.puts).toBe(2);
-    await advance(DIAG_FLUSH_MS);
+    await advance(SIDE_UPLOAD_AFTER_MS);
     a.sync.visible(true);
     await advance(100);
     expect(api.puts).toBe(3);

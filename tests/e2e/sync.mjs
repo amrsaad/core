@@ -174,10 +174,18 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
       console.error(`[${name}] Gleichheit Einzelteile: ${pick(remoteDoc.state) === pick(loc0)} ${setPick(remoteDoc.state.settings)} gegen ${setPick(loc0?.settings)}`);
       console.error(`[${name}] Gleichheit Gerät A gegen API: Moment-Zeilen ${Object.keys(remoteDoc.state.momentSeen ?? {}).length}/${Object.keys(loc0?.momentSeen ?? {}).length} gleich ${c.remoteEqualsLocalAfterSyncNow}`);
     }
-    // Diagnose im Sync-Stand (Entscheidung 31): Verlassen der App spült die Zeilen dieser Sitzung sofort in die Datei, eine Kennung für das Gerät, kein Token und kein Schlüssel darin
+    // Runde 104: neu sind nur Diagnosezeilen. Das Verlassen der App lädt nichts hoch (der Abruf läuft), die Zeilen stehen im gespeicherten Stand.
+    // Diagnose im Sync-Stand (Entscheidung 31): Sync now bringt sie in die Datei, eine Kennung für das Gerät, kein Token und kein Schlüssel darin
+    const getsBeforeHide = api.gets;
     await A.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
-    c.firstFileCreated = await poll(() => api.puts.length === 2, 8000); // Sync now war der erste PUT, das Verlassen spült die Diagnose-Zeilen als zweiten
-    c.diagFlushedOnHide = c.firstFileCreated;
+    await poll(() => api.gets > getsBeforeHide, 8000);
+    await waitFor(A, () => !window.__sync.status().running);
+    await sleep(2000);
+    c.diagOnlyHideNoUpload = api.gets > getsBeforeHide && api.puts.length === 1;
+    c.diagOnlyHideLineSaved = ((await readLocalState(A))?.diag ?? []).some((x) => x.l === 'sync: nothing to upload');
+    await A.evaluate(() => window.__sync.syncNow());
+    c.firstFileCreated = await poll(() => api.puts.length === 2, 8000); // Sync now davor war der erste PUT, dieser bringt die Diagnose-Zeilen als zweiten
+    c.diagFlushedBySyncNow = c.firstFileCreated;
     const diagDoc = await decryptFile(api.file.text);
     const diagLines = diagDoc.state.diag ?? [];
     r.diagLines = diagLines.length;

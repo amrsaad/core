@@ -2,17 +2,18 @@
  * Geräte-Sync (Auftrag Max 28.10.2026). Ablauf:
  * - Beim Start laden und zusammenführen, danach höchstens ein Schreiben, wenn sich etwas unterscheidet.
  * - 10 s nach der letzten Änderung schreiben. Beim Verlassen der App sofort, beim Zurückkommen laden.
+ * - Runde 104: geschrieben wird nur, wenn sich gegenüber GitHub Inhalt unterscheidet. Nebensache allein (NEBENSACHE) höchstens alle SIDE_UPLOAD_AFTER_MS.
  * - Weicht die Version auf GitHub ab (409 oder 422), erst laden, zusammenführen, dann schreiben (bis zu vier Anläufe).
  * - Ohne Netz sammelt die App weiter, der nächste erfolgreiche Lauf holt alles nach (Zusammenführen deckt das ab).
  * - Eine Datei, die nicht entschlüsselt werden kann, wird nie überschrieben.
  * Die Steuerung kennt weder React noch den Browser: Zeit, Netz, Schlüssel und Zustand kommen als Abhängigkeiten.
  */
 import type { AppState } from '../state';
-import { applyDoc, canon, canonNoDiag, mergeDocs, SYNC_VERSION, toDoc, withDiag, type SyncDoc } from './merge';
+import { applyDoc, canon, mergeDocs, SYNC_VERSION, toDoc, withDiag, type SyncDoc, type SyncState } from './merge';
 import { CryptoFail, decryptDoc, decryptLatest, encryptDoc, type PackStats } from './crypto';
 import { DIGEST_PATH, readRemote, SyncError, writeRemote } from './github';
 import type { DigestLatest } from '../../moments/digest';
-import { diagLog, type DiagEntry } from '../diag';
+import { diagLog, foldDiag, type DiagEntry } from '../diag';
 import { isOnline as netOnline, recheckNet } from '../net';
 
 export const WRITE_DELAY_MS = 10_000;
@@ -34,8 +35,39 @@ export const OFFLINE_PROBE_MS = 30 * 60_000;
 export const MAX_ATTEMPTS = 4;
 /** Runde 12: der erste Upload nach dem Öffnen wartet auf das erste PLAYING, höchstens so lange (ms). Downloads warten nie. */
 export const FIRST_WRITE_MAX_MS = 20_000;
-/** Unterscheidet sich nur das Diagnose-Protokoll, schreibt der Sync höchstens alle 5 Minuten, sofort beim Verlassen der App und bei Sync now (Entscheidung 31) */
-export const DIAG_FLUSH_MS = 5 * 60_000;
+/**
+ * Runde 104 (Gerät, 10 Tage: 46 Öffnungen, 26 Uploads zu 332 kB, meist nur wegen neuer Diagnosezeilen): Felder des Sync-Dokuments, die allein keinen Upload auslösen.
+ * Alles, was hier nicht steht, ist Inhalt, auch die Zeitstempel (ts). playLatency, tapMs und swipeFrames stehen gar nicht im Dokument (merge.ts, toDoc).
+ */
+export const NEBENSACHE = {
+  state: [
+    'diag', // Diagnoseprotokoll (Entscheidung 31), reine Diagnose
+    'feedTime', // Nutzungszeit je Tag: Inhalt, tickt aber bei jeder Wiedergabe und fährt deshalb nur mit
+  ],
+  daySignals: [
+    'coldNetStarts', // signals.days[Tag]: Zähler der Starts vom Netz, reine Messung (die App liest ihn nur in einer Test-Sonde)
+  ],
+} as const;
+/** Runde 104: ist nur Nebensache neu und der letzte erfolgreiche Upload älter als das, geht sie beim nächsten regulären Anlass hoch */
+export const SIDE_UPLOAD_AFTER_MS = 3 * 60 * 60_000;
+
+/** Zustand eines Sync-Dokuments ohne NEBENSACHE, für Vergleiche */
+export function withoutSide(state: SyncState): Partial<SyncState> {
+  const out: Partial<SyncState> = { ...state };
+  for (const k of NEBENSACHE.state) delete out[k];
+  if (out.signals) {
+    const days: NonNullable<SyncState['signals']>['days'] = {};
+    for (const [day, value] of Object.entries(out.signals.days)) {
+      const d = { ...value };
+      for (const k of NEBENSACHE.daySignals) delete d[k];
+      if (Object.keys(d).length) days[day] = d;
+    }
+    // Stand nur ein Messwert darin, zählt das wie "keine Signale" (auf GitHub fehlt das Feld dann)
+    if (Object.keys(days).length || out.signals.missed !== undefined) out.signals = { ...out.signals, days };
+    else delete out.signals;
+  }
+  return out;
+}
 /** Wartezeit nach einem Fehler, der sich von selbst erledigen kann: 15 s, 1 min, 5 min, dann alle 5 min (Issue 9) */
 export const RETRY_DELAYS = [15_000, 60_000, 5 * 60_000] as const;
 export const retryDelay = (fails: number) => RETRY_DELAYS[Math.min(Math.max(1, fails), RETRY_DELAYS.length) - 1];
@@ -56,6 +88,13 @@ export interface SyncStatus {
   running: boolean;
   /** Runde 57: lokale Änderungen sind noch nicht auf GitHub (Abruf und Zusammenführen sind fertig, der Upload wartet, ist zurückgestellt oder gescheitert). Gilt nicht, solange Abruf oder Upload wirklich laufen. */
   pending?: boolean;
+}
+
+/** Gerätespezifisches zum Sync. uploadedAt (Runde 104): letzter erfolgreicher PUT dieses Geräts, fehlt er, wird im Zweifel hochgeladen. */
+export interface SyncMeta {
+  lastSync?: number;
+  unsynced?: boolean;
+  uploadedAt?: number;
 }
 
 export interface SyncDeps {
@@ -94,8 +133,8 @@ export interface SyncDeps {
   fetchImpl?: typeof fetch;
   now?: () => number;
   /** unsynced (Runde 58): lokal lag beim letzten Speichern etwas, das GitHub nicht hat. Nach dem Neuladen zeigt die Karte dann "upload pending", bis ein Abruf abgeschlossen ist. */
-  loadMeta?: () => Promise<{ lastSync?: number; unsynced?: boolean } | undefined>;
-  saveMeta?: (m: { lastSync?: number; unsynced?: boolean }) => Promise<void>;
+  loadMeta?: () => Promise<SyncMeta | undefined>;
+  saveMeta?: (m: SyncMeta) => Promise<void>;
   onStatus?: (s: SyncStatus) => void;
 }
 
@@ -139,10 +178,13 @@ export function createSync(deps: SyncDeps): Sync {
   let pausedAt = 0;
   /** Version der zuletzt gelesenen Wochenkarte, damit dieselbe Datei nicht noch einmal entschlüsselt wird */
   let digestSha: string | null = null;
-  /** Diagnose: Zeitpunkt des letzten Schreibens mit Protokoll, jüngste Zeile, die schon auf GitHub liegt, und ob beim nächsten Lauf gespült werden soll */
-  let lastDiagWrite = -Infinity;
+  /** Diagnose: jüngste Zeile, die schon auf GitHub liegt */
   let lastDiagT = 0;
-  let flushDiag = false;
+  /** Runde 104: letzter erfolgreicher PUT (überlebt den Neustart in SyncMeta), ein offenes Sync now, und die Protokollzeilen je Öffnung nur einmal */
+  let uploadedAt: number | null = null;
+  let manual = false;
+  let nothingNoted = false;
+  let dueNoted = false;
   /** Der erste Upload wartet nicht mehr (er hat gewartet, die App wurde verlassen, oder Sync now) und ein Aufruf, der das Warten gerade beendet */
   let firstWriteOpen = !deps.firstPlay;
   let releaseFirstWrite: ((why: string) => void) | null = null;
@@ -161,17 +203,17 @@ export function createSync(deps: SyncDeps): Sync {
   let inFlight = false;
   let changedInFlight = false;
   const fixDoc = (d: SyncDoc) => (deps.resolve ? deps.resolve(d) : d);
-  const stripKey = (d: SyncDoc) => {
-    const { diag: _diag, feedTime: _ft, ...state } = d.state;
-    return canon({ v: d.v, state });
-  };
+  const stripKey = (d: SyncDoc) => canon({ v: d.v, state: withoutSide(d.state) });
+  /** Runde 104: wie stripKey, aber mit den Zeitstempeln (auch ein Löschen muss hochgeladen werden) */
+  const contentKey = (d: SyncDoc) => canon({ v: d.v, state: withoutSide(d.state), ts: d.ts });
   const isDirty = () => {
     const cur = deps.getState();
     if (!cur || confirmedKey === null) return true;
     return stripKey(fixDoc(toDoc(cur))) !== confirmedKey;
   };
   const pendingNow = () => st.hasToken && unsynced && !(inFlight && !changedInFlight);
-  const persist = () => void deps.saveMeta?.({ lastSync: st.lastSync ?? undefined, unsynced });
+  const saveMeta = (lastSync: number | undefined) => void deps.saveMeta?.({ lastSync, unsynced, ...(uploadedAt === null ? {} : { uploadedAt }) });
+  const persist = () => saveMeta(st.lastSync ?? undefined);
   const setUnsynced = (v: boolean) => {
     const was = unsynced;
     unsynced = v;
@@ -185,7 +227,15 @@ export function createSync(deps: SyncDeps): Sync {
     const t = now();
     unsynced = isDirty();
     set({ lastSync: t, error: null, pending: pendingNow() });
-    void deps.saveMeta?.({ lastSync: t, unsynced });
+    saveMeta(t);
+  };
+  /** Runde 104: kein Upload. Beim Verlassen kommen die Zeilen der Sitzung in den gespeicherten Stand, damit sie auch ohne Upload einen Neustart überleben. */
+  const noteNothing = () => {
+    if (!nothingNoted) {
+      nothingNoted = true;
+      log('sync: nothing to upload');
+    }
+    if (hidden) deps.adopt((s) => foldDiag(s, deps.diag?.() ?? []));
   };
   /** Runde 46b: die Wochenkarte wurde in diesem Lauf schon vor dem Warten auf den ersten Upload geladen */
   let digestLoaded = false;
@@ -272,7 +322,7 @@ export function createSync(deps: SyncDeps): Sync {
       let remoteDoc: SyncDoc | null = null;
       /** Stand auf GitHub, wie er liegt (kann alte IDs haben): nur dann entfällt das Schreiben, wenn der zusammengeführte Stand genau so schon dort liegt */
       let rawKey = '';
-      let rawNoDiag = '';
+      let rawDoc: SyncDoc | null = null;
       const fix = (d: SyncDoc) => (deps.resolve ? deps.resolve(d) : d);
       if (remote) {
         try {
@@ -283,7 +333,7 @@ export function createSync(deps: SyncDeps): Sync {
         }
         if (remoteDoc.v > SYNC_VERSION) throw new SyncError('format', 'The sync file is from a newer version of Core. Update the app.');
         rawKey = canon(remoteDoc);
-        rawNoDiag = canonNoDiag(remoteDoc);
+        rawDoc = remoteDoc;
         remoteDoc = fix(remoteDoc);
       }
       const cur = deps.getState();
@@ -304,14 +354,24 @@ export function createSync(deps: SyncDeps): Sync {
       set({ error: null });
       if (remoteDoc && mergedKey === rawKey) {
         lastDiagT = Math.max(lastDiagT, newestT(lines));
-        flushDiag = false;
+        manual = false;
+        noteNothing();
         markSynced(remoteDoc);
         return;
       }
-      // Unterscheidet sich nur das Protokoll, ist Schreiben nicht dringend (jeder Start und jede Rückkehr würde sonst einen Commit machen)
-      if (remoteDoc && canonNoDiag(merged) === rawNoDiag && !flushDiag && now() - lastDiagWrite < DIAG_FLUSH_MS) {
-        markSynced(remoteDoc);
-        return;
+      // Runde 104: verglichen wird mit dem, was wirklich auf GitHub liegt. Ist der Inhalt gleich, wartet die Nebensache. Sync now lädt immer.
+      // Ohne bekannten letzten Upload oder bei verstellter Uhr wird hochgeladen.
+      if (remoteDoc && rawDoc && !manual && contentKey(merged) === contentKey(rawDoc)) {
+        const age = uploadedAt === null ? -1 : now() - uploadedAt;
+        if (age >= 0 && age <= SIDE_UPLOAD_AFTER_MS) {
+          noteNothing();
+          markSynced(remoteDoc);
+          return;
+        }
+        if (!dueNoted) {
+          dueNoted = true;
+          log('sync: upload due (log only)');
+        }
       }
       // Runde 57/58: ab hier ist ein Upload nötig. Unterscheiden sich nur Nutzungszeit und Diagnose von GitHub (Ticks), ist der Stand bestätigt und die Karte bleibt bei der Zeit. Sonst steht sie bis zum PUT auf "upload pending".
       if (remoteDoc && stripKey(merged) === stripKey(remoteDoc)) {
@@ -319,7 +379,7 @@ export function createSync(deps: SyncDeps): Sync {
         confirmedKey = stripKey(remoteDoc);
         unsynced = isDirty();
         set({ lastSync: t, error: null, pending: false });
-        void deps.saveMeta?.({ lastSync: t, unsynced });
+        saveMeta(t);
       } else {
         inFlight = false;
         setUnsynced(true);
@@ -365,11 +425,11 @@ export function createSync(deps: SyncDeps): Sync {
         log(`sync: PUT ok ${Math.round(stats.bytes / 1000)} kB in ${((now() - t0) / 1000).toFixed(1)} s${putFails > 0 ? ` (try ${putFails + 1})` : ''}`);
         putFails = 0;
         putBase = 0;
-        lastDiagWrite = now();
         lastPut = now();
+        uploadedAt = now();
+        manual = false;
         leaveNow = false;
         lastDiagT = Math.max(lastDiagT, newestT(lines));
-        flushDiag = false;
         markSynced(merged);
         return;
       } catch (e) {
@@ -513,7 +573,7 @@ export function createSync(deps: SyncDeps): Sync {
     }
     if (again) {
       again = false;
-      if (pending) await run();
+      if (pending || manual) await run();
     }
   }
 
@@ -535,7 +595,7 @@ export function createSync(deps: SyncDeps): Sync {
       timer = setTimeout(() => void run(false, true), WRITE_DELAY_MS);
     },
     syncNow() {
-      flushDiag = true;
+      manual = true;
       urgent = true;
       openFirstWrite('sync now');
       return run(true).finally(() => {
@@ -546,6 +606,7 @@ export function createSync(deps: SyncDeps): Sync {
       if (stopped) return;
       hidden = !v;
       if (v) leaveNow = false;
+      if (v) nothingNoted = dueNoted = false;
       if (v) putBase = putFails;
       // Zurück im Vordergrund gilt eine Offline-Pause nicht mehr: iOS meldet das online-Ereignis nicht immer, die Pause blieb dann für immer (Issue 45).
       // Ist das Netz wirklich weg, scheitert der Lauf und die Wiederholung (15 s, 1 min, 5 min) übernimmt.
@@ -562,7 +623,6 @@ export function createSync(deps: SyncDeps): Sync {
         return;
       }
       if (!v) {
-        flushDiag = true;
         leaveNow = true;
         openFirstWrite('app left');
       }
@@ -601,6 +661,7 @@ export function createSync(deps: SyncDeps): Sync {
       const meta = await deps.loadMeta?.();
       const token = await deps.getToken();
       unsynced = !!token && !!meta?.unsynced;
+      uploadedAt ??= meta?.uploadedAt ?? null;
       set({ hasToken: !!token, lastSync: meta?.lastSync ?? null, pending: !!token && unsynced });
       if (token) await run();
     },
