@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-28",
+ "records": [
+  {
+   "sourceId": "wiki:de:Madlax",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Madlax",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/28",
+    "status": 200
+   },
+   "title": "Madlax",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Madlax ist eine Anime-Fernsehserie, die vom Studio Bee Train und Regisseur Kōichi Mashimo produziert und im Jahr 2004 erstmals in Japan ausgestrahlt wurde."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-28T03:56:43.553Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Madlax": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Michael Strogoff",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Michael_Strogoff",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/28",
+    "status": 200
+   },
+   "title": "Michael Strogoff",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Michael Strogoff ist ein ZDF-Abenteuervierteiler von Robert Brandau und Claude Desailly aus dem Jahre 1975 nach dem Roman Der Kurier des Zaren von Jules Verne mit Raimund Harmstorf in der Hauptrolle."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-28T03:56:43.553Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Michael_Strogoff": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Fatima Kuinova",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Fatima_Kuinova",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/28",
+    "status": 200
+   },
+   "title": "Fatima Kuinova",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Panir Ibragimova, besser bekannt unter ihrem Künstlernamen Fatima Kuinova, war eine bucharisch-jüdische Sängerin. Sie war eine bedeutende Vertreterin des Shashmakom, eines für Zentralasien typischen Musikstils, der als immaterielles Weltkulturerbe unter dem Schutz der UNESCO steht."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-28T03:56:43.553Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Fatima_Kuinova": 200
+   }
+  }
+ ]
+}
