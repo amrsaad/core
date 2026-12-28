@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T07:18:30.635Z",
+ "at": "2026-12-28T08:55:38.172Z",
  "runs": [
   {
    "browser": "webkit",
@@ -39,7 +39,7 @@
     "captionInFile": true,
     "debounceOneWrite": true,
     "debounceFromLast": true,
-    "localChangeShowsPendingWithin1s": true,
+    "localChangeShowsPendingAfterQuiet": true,
     "localChangeNoNewPut": true,
     "localChangeSyncNowTappable": true,
     "localChangeSyncNowOnePut": true,
@@ -109,14 +109,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 29,
+   "diagLines": 30,
    "diagSample": [
-    "f75d sync: packed 3 kB to 1 kB in 10 ms",
-    "f75d sync: PUT ok 2 kB in 0.0 s",
-    "f75d app: hidden",
-    "f75d sync: nothing to upload"
+    "azt2 sync: PUT ok 2 kB in 0.0 s",
+    "azt2 app: hidden",
+    "azt2 sync: dirty check n 1 max 0 sum 0",
+    "azt2 sync: nothing to upload"
    ],
-   "writeDelayMs": 10044,
+   "writeDelayMs": 10031,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -137,10 +137,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 380,
+   "lastSyncShownMs": 281,
    "syncDisplay": [
     {
-     "at": 380,
+     "at": 281,
      "t": "Last sync: just now"
     }
    ],
@@ -191,7 +191,7 @@
     "captionInFile": true,
     "debounceOneWrite": true,
     "debounceFromLast": true,
-    "localChangeShowsPendingWithin1s": true,
+    "localChangeShowsPendingAfterQuiet": true,
     "localChangeNoNewPut": true,
     "localChangeSyncNowTappable": true,
     "localChangeSyncNowOnePut": true,
@@ -267,14 +267,14 @@
     "onlyAllowedHosts": true,
     "noPageErrors": true
    },
-   "diagLines": 29,
+   "diagLines": 30,
    "diagSample": [
-    "ahno sync: packed 3 kB to 1 kB in 15 ms",
-    "ahno sync: PUT ok 2 kB in 0.0 s",
-    "ahno app: hidden",
-    "ahno sync: nothing to upload"
+    "uhc7 sync: PUT ok 2 kB in 0.0 s",
+    "uhc7 app: hidden",
+    "uhc7 sync: dirty check n 1 max 0 sum 0",
+    "uhc7 sync: nothing to upload"
    ],
-   "writeDelayMs": 10027,
+   "writeDelayMs": 10022,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -295,10 +295,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 130,
+   "lastSyncShownMs": 101,
    "syncDisplay": [
     {
-     "at": 130,
+     "at": 101,
      "t": "Last sync: just now"
     }
    ],
