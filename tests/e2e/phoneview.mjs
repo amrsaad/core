@@ -4802,7 +4802,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     // ---------- Runde 50b (Auflage 1): Verlauf eines Zeilenwechsels per rAF-Abtastung bei 4-facher CPU-Drosselung (nicht nur die Endlage): Dauer, verteilt über Frames, laufende Transitions, kein langer Frame (nur Chromium) ----------
     sec('Runde 50b (Auflage 1): Verlauf eines Zeilenwechsels per rAF-Abtastung bei 4-facher CPU-Dro');
     {
-      for (const size of [GER]) {
+      // Runde 108: eine Messung als Funktion, damit sie bei einem einzelnen Ausreißer einmal wiederholt werden kann
+      const sample = async (size) => {
         const o = await open(type, size, { tab: 'audio', pool: POOL_B });
         const pg = o.pg;
         await showMoment(pg, idOf(66));
@@ -4811,14 +4812,26 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await pg.evaluate(() => {
           window.__fr = { f: [], on: true };
+          // Runde 108: lange Aufgaben (ab 50 ms) mitschreiben, damit ein langes Bild einen Zeitpunkt und eine Dauer der Aufgabe daneben hat (WebKit kennt den Typ nicht)
+          window.__lt = [];
+          if (PerformanceObserver.supportedEntryTypes?.includes('longtask')) new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push({ s: e.startTime, d: e.duration }); }).observe({ entryTypes: ['longtask'] });
           const tick = (t) => { if (!window.__fr.on) return; window.__fr.f.push({ t, a: document.getAnimations().filter((x) => x.effect?.target?.closest?.('.ph-row, .ph-col') && x.playState === 'running').length, rows: [...document.querySelectorAll('.ph-row')].map((e) => [+e.dataset.i, e.getBoundingClientRect().top, +getComputedStyle(e).opacity, e.dataset.role]) }); requestAnimationFrame(tick); };
           requestAnimationFrame(tick);
         });
         const got = await waitFor(pg, () => { const f = window.__fr.f; return f.length > 0 && (f[f.length - 1].rows.find((x) => x[3] === 'cur')?.[0] ?? 0) >= 12; }, undefined, 15000);
-        const fr = await pg.evaluate(() => { window.__fr.on = false; return window.__fr.f; });
+        const { fr, lt } = await pg.evaluate(() => { window.__fr.on = false; return { fr: window.__fr.f, lt: window.__lt }; });
         await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+        const errors = o.errors;
+        await o.browser.close();
         const curOf = (f) => f.rows.find((x) => x[3] === 'cur')?.[0];
         const dts = fr.slice(1).map((f, i) => f.t - fr[i].t);
+        // Runde 108: Bilder über 34 ms nach dem Anlauf, mit Zeit seit dem ersten abgetasteten Bild, Zeile und den langen Aufgaben, die in das Bild fallen
+        const long = [];
+        for (let i = 20; i < dts.length; i++) if (dts[i] > 34) long.push({ ms: +dts[i].toFixed(1), atMs: Math.round(fr[i].t - fr[0].t), cue: curOf(fr[i + 1]), longTasks: lt.filter((x) => x.s < fr[i + 1].t && x.s + x.d > fr[i].t).map((x) => ({ atMs: Math.round(x.s - fr[0].t), ms: Math.round(x.d) })) });
+        return { got, fr, dts, long, errors, curOf };
+      };
+      for (const size of [GER]) {
+        const { got, fr, dts, long, errors, curOf } = await sample(size);
         const evs = [];
         for (let i = 1; i < fr.length; i++) if (curOf(fr[i]) !== undefined && curOf(fr[i - 1]) !== undefined && curOf(fr[i]) !== curOf(fr[i - 1])) evs.push(i);
         const res = [];
@@ -4841,10 +4854,16 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
         console.error(`Verlauf ${size.name}: Median Bildabstand ${medDt.toFixed(1)} ms, Frames je Wechsel ${done.map((x) => x.frames).join('/')} (verlangt ${done[0] ? needFr(done[0]) : '?'}), Dauer ${done.map((x) => x.durMs).join('/')} ms`);
         c[`${size.name} Verlauf: Bewegung auf mindestens 10 Frames verteilt, kein harter Sprung`] = done.length >= 8 && done.every((x) => x.frames >= needFr(x) && x.frames >= 4);
         c[`${size.name} Verlauf: während des Wechsels laufen Transitions (getAnimations)`] = done.length >= 8 && done.every((x) => x.animsSeen >= 5);
-        c[`${size.name} Verlauf: kein Frame über 34 ms bei 4x CPU (nach 20 Frames Anlauf)`] = type !== chromium || Math.max(...dts.slice(20)) <= 34; // nur mit Drosselung (Chromium) ein Zeitlimit je Frame
+        // Runde 108: auf der Zwei-Kern-Testmaschine hat rund 1 von 30 Messungen EIN Bild von 50 ms, auch mit dem Stand von Runde 104 (ein gewöhnlicher Zeilenwechsel braucht gedrosselt 20 bis 60 ms).
+        // Darum wird genau dann einmal neu gemessen, wenn es nur ein einziges Bild über 34 ms gab und es höchstens 51 ms (drei Bildtakte) dauerte. Zwei lange Bilder oder ein längeres sind sofort rot.
+        const runs = [long];
+        let againOk = true;
+        if (type === chromium && long.length === 1 && long[0].ms <= 51) { const again = await sample(size); runs.push(again.long); errors.push(...again.errors); againOk = again.got; }
+        r.notes[`${size.name} Verlauf lange Bilder 4x`] = runs;
+        if (runs[0].length) console.error(`Verlauf ${size.name}: Bilder über 34 ms je Messung ${JSON.stringify(runs)}`);
+        c[`${size.name} Verlauf: kein Frame über 34 ms bei 4x CPU (nach 20 Frames Anlauf)`] = type !== chromium || (againOk && runs[runs.length - 1].length === 0); // nur mit Drosselung (Chromium) ein Zeitlimit je Frame
         c[`${size.name} Verlauf: Ankunft an der festen Ankerposition (alle Wechsel gleiches Ziel, 1 px)`] = done.length >= 8 && done.every((x) => Math.abs(x.toTop - done[0].toTop) <= 1);
-        c[`${size.name} Verlauf: keine Seitenfehler`] = o.errors.length === 0;
-        await o.browser.close();
+        c[`${size.name} Verlauf: keine Seitenfehler`] = errors.length === 0;
       }
     }
 
