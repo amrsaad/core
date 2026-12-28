@@ -68,7 +68,7 @@ import { addTap, CONFIRM_MS, HEART_MS, nextLiked, swipeOf } from './actions';
 import { addFrames, atRest, CARD_FADE, commitVelocity, dragY, frameSample, incomingShift, release, SPRING_BACK_WIDE, SPRING_COMMIT_WIDE, stepSpring, Velocity, type Spring, type SpringState } from './swipe';
 import { swipeLine, swipeLogged } from './swipeDiag';
 import { decideRelease, dragOffset, FingerVelocity, GLIDE_SAFETY_MS, glideFrames, glidePlan } from './swipeMotion';
-import { saveGate } from '../lib/useAppState';
+import { saveGate, scrollMoved, scrollStopped } from '../lib/useAppState';
 import { blockedCount, emptyFormLine, END_SUB, endButtonLabel, endLine, filterPool, formOf, FORM_LABEL, FORMS, measuresWait, momentText, restartWait, otherForms, textEndReached, unseenCount, waitingLine, type Form } from './form';
 import { atEnd, EndLedger, isBackground, onLeave } from './background';
 import { setPlayingProbe } from '../lib/appUpdate';
@@ -3955,7 +3955,10 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         saveGate.busy = true;
       }
     }
-    if (dragging.current && r.axis === 'v') paint(phoneRef.current ? dragOffset(r.base + r.dy, r.h, canNext(), canPrev()) : dragY(r.base + r.dy, r.h, canNext(), canPrev()));
+    if (dragging.current && r.axis === 'v') {
+      saveGate.busy = true; // Runde 106: hält das Bewegungs-Signal frisch
+      paint(phoneRef.current ? dragOffset(r.base + r.dy, r.h, canNext(), canPrev()) : dragY(r.base + r.dy, r.h, canNext(), canPrev()));
+    }
   };
   const onUp = (e: React.PointerEvent) => {
     const r = g.current;
@@ -4936,7 +4939,10 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
           saveGate.busy = true;
         } else t.mode = 'scroll';
       }
+      // Runde 106: natives Scrollen zählt als Bewegung, der Sync wartet
+      if (t.mode === 'scroll') scrollMoved(performance.now());
       if (t.mode === 'drag') {
+        saveGate.busy = true;
         if (e.cancelable) e.preventDefault();
         tx.current.paint(dragOffset(t.base + t.dy, t.h, tx.current.canNext(), tx.current.canPrev()));
       }
@@ -4945,6 +4951,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       const mode = t.mode;
       t.mode = 'off';
       if (mode === 'off') return;
+      if (mode === 'scroll') scrollStopped(performance.now());
       if (mode === 'drag' && dragging.current) {
         dragging.current = false;
         const y = mot.current.y;
@@ -4959,6 +4966,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     const onCancel = (e: TouchEvent) => {
       const mode = t.mode;
       t.mode = 'off';
+      if (mode === 'scroll') scrollStopped(performance.now());
       if (mode === 'drag' && dragging.current) {
         dragging.current = false;
         tx.current.settle(0, 0);
@@ -4980,6 +4988,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       el.removeEventListener('touchmove', onMove);
       el.removeEventListener('touchend', onEnd);
       el.removeEventListener('touchcancel', onCancel);
+      if (t.mode === 'scroll') scrollStopped(performance.now());
       // Endet der Effekt mitten im Ziehen (Drehen, Wechsel von ph, Reiter oder For-you): Bewegung sauber beenden, kein Kartenwechsel
       if (t.mode === 'drag' || dragging.current) {
         t.mode = 'off';

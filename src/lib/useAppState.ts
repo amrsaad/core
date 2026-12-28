@@ -11,7 +11,38 @@ export interface SyncAccess {
 }
 
 /** Während eines Wischs (Ziehen und Auslaufen) wird nicht gespeichert: der Zustand bleibt im Speicher, das Schreiben in IndexedDB wartet. */
-export const saveGate = { busy: false };
+export const saveGate = {
+  get busy() {
+    return gateBusy;
+  },
+  set busy(v: boolean) {
+    gateBusy = v;
+    if (v) this.at = performance.now();
+  },
+  /** Runde 106: letztes Ereignis der Kartenbewegung (performance.now) */
+  at: 0,
+  /** Runde 106: bis dahin gilt natives Scrollen in der Textkarte (performance.now). Nur für den Sync, das Speichern wartet darauf nicht. */
+  scrollUntil: 0,
+};
+let gateBusy = false;
+
+/** Runde 106: ohne neues Ereignis gilt eine Bewegung nach dieser Zeit als beendet, das Signal kann nicht hängen bleiben (ms) */
+export const MOVING_MAX_MS = 5_000;
+/** Runde 106: Nachlauf nach dem Loslassen beim Scrollen, deckt das Ausrollen ab (ms) */
+export const SCROLL_TAIL_MS = 300;
+
+/** Runde 106: ein touchmove beim Scrollen in der Textkarte (eine Zuweisung), und das Loslassen mit Nachlauf */
+export const scrollMoved = (now: number) => {
+  saveGate.scrollUntil = now + MOVING_MAX_MS;
+};
+export const scrollStopped = (now: number) => {
+  saveGate.scrollUntil = now + SCROLL_TAIL_MS;
+};
+
+/** Runde 106: bewegt der Nutzer gerade etwas (Kartenwechsel, Fahrt der Karte, Scrollen in der Textkarte)? */
+export function userMoving(g: Pick<typeof saveGate, 'busy' | 'at' | 'scrollUntil'>, now: number): boolean {
+  return (g.busy && now - g.at < MOVING_MAX_MS) || now < g.scrollUntil;
+}
 
 export function useAppState(): [AppState | null, (fn: (s: AppState) => AppState, now?: boolean) => void, (s: AppState) => void, SyncAccess] {
   const [state, setState] = useState<AppState | null>(null);

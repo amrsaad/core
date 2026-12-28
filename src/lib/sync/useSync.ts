@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AppState } from '../state';
-import { saveGate, type SyncAccess } from '../useAppState';
+import { saveGate, userMoving, type SyncAccess } from '../useAppState';
 import { loadSyncMeta, saveSyncMeta } from '../db';
 import { clearToken, loadToken, saveToken, syncKey } from '../vault';
 import { createSync, type Sync, type SyncStatus } from './controller';
@@ -68,7 +68,7 @@ export function useSync(state: AppState | null, access: SyncAccess, enabled: boo
       firstWait: SYNC_AFTER_STABLE ? { label: 'stable playback', why: `stable ${SYNC_STABLE_MS / 1000} s`, maxMs: SYNC_FIRST_MAX_MS } : undefined,
       playGate: SYNC_AFTER_STABLE ? () => playGateNow() : undefined,
       uploadBusy: isFeedLoading,
-      swiping: () => saveGate.busy,
+      swiping: () => userMoving(saveGate, performance.now()),
       whenIdle,
       weakNet: isWeakNet,
       uploadGapMs: testUploadGap(),

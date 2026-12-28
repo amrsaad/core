@@ -59,6 +59,22 @@ export const DIRTY_CHECK_QUIET_MS = 2_000;
 /** Runde 105: läuft gerade ein Wisch, wird nach dieser Zeit erneut versucht (ms) */
 export const DIRTY_CHECK_BUSY_MS = 500;
 
+/** Runde 106: bewegt der Nutzer gerade etwas, startet ein Lauf bei sichtbarer App erst danach: so lange wird jeweils verschoben (ms) */
+export const RUN_BUSY_STEP_MS = 500;
+/** Runde 106: höchstens so lange wird ein Lauf verschoben, dann läuft er trotz Bewegung (ms) */
+export const RUN_BUSY_MAX_MS = 30_000;
+
+/** Runde 106: eine Unterbrechung als Makrotask (MessageChannel, kein Zeitgeber: keine Mindestwartezeit), damit Berührungen dazwischenkommen */
+const nextTask = () =>
+  new Promise<void>((res) => {
+    const ch = new MessageChannel();
+    ch.port1.onmessage = () => {
+      ch.port1.close();
+      res();
+    };
+    ch.port2.postMessage(0);
+  });
+
 /** Zustand eines Sync-Dokuments ohne NEBENSACHE, für Vergleiche */
 export function withoutSide(state: SyncState): Partial<SyncState> {
   const out: Partial<SyncState> = { ...state };
@@ -134,7 +150,7 @@ export interface SyncDeps {
   playGate?: () => number;
   /** Runde 18: ein Audio- oder Video-Moment lädt und spielt noch nicht. Solange das so ist, startet kein Upload (außer beim Verlassen der App und bei Sync now). */
   uploadBusy?: () => boolean;
-  /** Runde 105: läuft gerade ein Wisch oder eine Fahrt? Dann wartet die Prüfung auf ungesicherte Änderungen. */
+  /** Runde 105/106: bewegt der Nutzer gerade etwas (Wisch, Fahrt, Scrollen)? Dann warten die Prüfung auf ungesicherte Änderungen und bei sichtbarer App der Start eines Laufs. */
   swiping?: () => boolean;
   /** Runde 105: führt fn in einer ruhigen Phase aus (requestIdleCallback), gibt den Abbruch zurück. Ohne Angabe sofort. */
   whenIdle?: (fn: () => void) => () => void;
@@ -375,7 +391,18 @@ export function createSync(deps: SyncDeps): Sync {
       void run();
     }, OFFLINE_WAKE_MS);
   };
+  /** Runde 106: ein wegen Bewegung verschobener Lauf: Zeitgeber, Beginn des Wartens, ob alle Anlässe vom Schreib-Zeitgeber kamen, Zeile schon geschrieben */
+  let busyTimer: ReturnType<typeof setTimeout> | undefined;
+  let busyFrom: number | null = null;
+  let busyFromTimer = false;
+  let waitNoted = false;
+  const dropWait = () => {
+    clearTimeout(busyTimer);
+    busyTimer = undefined;
+    busyFrom = null;
+  };
   const clearTimers = () => {
+    dropWait();
     clearTimeout(wakeTimer);
     wakeTimer = undefined;
     clearTimeout(timer);
@@ -437,6 +464,12 @@ export function createSync(deps: SyncDeps): Sync {
         noteNothing();
         markSynced(remoteDoc);
         return;
+      }
+      // Runde 106: Lesen und Zusammenführen oben, Vergleichen und Packen unten sind je ein langer synchroner Block. Dazwischen einmal Luft holen (nicht verdeckt, nicht bei Sync now).
+      // Eine Änderung in dieser Lücke zählt wie eine während des Uploads (changedSinceRead).
+      if (!hidden && !urgent) {
+        await nextTask();
+        if (stopped) return;
       }
       // Runde 104: verglichen wird mit dem, was wirklich auf GitHub liegt. Ist der Inhalt gleich, wartet die Nebensache. Sync now lädt immer.
       // Ohne bekannten letzten Upload oder bei verstellter Uhr wird hochgeladen.
@@ -576,6 +609,30 @@ export function createSync(deps: SyncDeps): Sync {
 
   async function run(force = false, fromTimer = false): Promise<void> {
     if (stopped) return;
+    // Runde 106: der Lauf serialisiert den ganzen Stand mehrfach. Bewegt der Nutzer gerade etwas, beginnt er erst in der nächsten Ruhe (höchstens RUN_BUSY_MAX_MS),
+    // alle Anlässe bis dahin werden zu einem Lauf. Verdeckt und bei Sync now nie. Steht vor der Offline-Prüfung, damit die erst beim wirklichen Start gilt.
+    if (!force && !urgent && !hidden && !active && deps.swiping?.()) {
+      busyFrom ??= now();
+      const waited = now() - busyFrom;
+      if (waited >= 0 && waited < RUN_BUSY_MAX_MS) {
+        busyFromTimer = busyTimer === undefined ? fromTimer : busyFromTimer && fromTimer;
+        clearTimeout(busyTimer);
+        busyTimer = setTimeout(() => {
+          busyTimer = undefined;
+          void run(false, busyFromTimer);
+        }, RUN_BUSY_STEP_MS);
+        return;
+      }
+    }
+    // Ein Anlass, der nicht vom Schreib-Zeitgeber kam, verliert sein Recht auf den Abruf nicht
+    if (busyTimer !== undefined) fromTimer &&= busyFromTimer;
+    if (busyFrom !== null) {
+      if (!waitNoted) {
+        waitNoted = true;
+        log(`sync: run waited ${Math.round(Math.max(0, now() - busyFrom))} ms (busy)`);
+      }
+      dropWait();
+    }
     // Runde 60: offline kein Netzabruf aus Zeitgebern. Eine Zeile beim Übergang, danach Ruhe bis zur Rückkehr (online-Ereignis, Vordergrund oder Sync now).
     const probe = !force && paused && !isOnline() && now() - pausedAt >= OFFLINE_PROBE_MS;
     if (probe) {
@@ -689,7 +746,7 @@ export function createSync(deps: SyncDeps): Sync {
       if (stopped) return;
       hidden = !v;
       if (v) leaveNow = false;
-      if (v) nothingNoted = dueNoted = false;
+      if (v) nothingNoted = dueNoted = waitNoted = false;
       if (v && checkNoted) {
         // neue Öffnung: die Messung beginnt von vorn
         checkNoted = false;
@@ -708,7 +765,8 @@ export function createSync(deps: SyncDeps): Sync {
       // Runde 105: die vorgemerkte Prüfung nachholen, damit "upload pending" gespeichert ist, bevor die App verschwindet
       if (!v) flushCheck();
       // Vor der Messzeile bestimmt, damit sie selbst keinen Lauf auslöst
-      const idle = !v && !pending && !timer && !diagUnsynced();
+      // Runde 106: ein verschobener Lauf zählt als offen und wird beim Verdecken sofort nachgeholt
+      const idle = !v && !pending && !timer && !busyTimer && !diagUnsynced();
       const noted = !v && noteChecks();
       if (idle) {
         leaveNow = true;
