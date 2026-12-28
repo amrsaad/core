@@ -602,6 +602,8 @@ for (const [name, type] of [['webkit', webkit], ['chromium', chromium]].filter((
     c.noteEightChips = chipsSeen.join() === 'Already known,Not for me,Weak,Wrong,Bad cut,Mute speaker,Source,Topic' && !chipsSeen.includes('Great') && !chipsSeen.includes('Boring');
     c.noteTextAndDone = !!(await page.$('[data-testid=note-text]')) && (await page.textContent('[data-testid=note-done]')) === 'Done';
     c.noteNoSendButton = !(await page.$('[data-testid=note-send]')) && !(await page.$('text=Send'));
+    // Das Blatt fährt beim Öffnen ein (skaliert): erst messen, wenn die Chips ihre Endgröße haben, sonst misst der Test mitten in der Bewegung
+    await waitFor(page, () => { const e = [...document.querySelectorAll('[data-testid^=note-chip-]')]; return e.length > 0 && e.every((x) => { const q = x.getBoundingClientRect(); return q.height >= 56 && q.width >= 120; }); }, undefined, 2000);
     const chipBox = await page.evaluate(() => [...document.querySelectorAll('[data-testid^=note-chip-]')].map((e) => { const q = e.getBoundingClientRect(); return { w: q.width, h: q.height }; }));
     c.noteChipsLarge = chipBox.every((x) => x.h >= 56 && x.w >= 120);
     c.noteSheetOneLevel = (await page.evaluate(() => document.querySelectorAll('[data-testid=note-sheet]').length)) === 1;
