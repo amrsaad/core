@@ -6,7 +6,7 @@ import { applyToggled, logState, saveToggled, seenState } from '../src/today/boo
 import { bootDecision, MAX_STRIKES } from '../src/today/guard';
 import { dwellMs, dwellStep, newDwell, seenMinMs, type Dwell } from '../src/today/read';
 import { layoutFrom, stripLayout } from '../src/today/layout';
-import { arrange, buildPlan, cardText, dateLabel, durationLabel, hasApply, longestRun, msToMidnight, parsePlan, pickText, planFor, readMinutes, type PickInput } from '../src/today/pick';
+import { arrange, buildPlan, cardText, dateLabel, durationLabel, hasApply, longestRun, msToMidnight, nextRound, parsePlan, PLAN_KEY, pickText, planFor, readMinutes, ROUND_TEXT, type DayPlan, type PickInput } from '../src/today/pick';
 
 // Runde 111: Auswahl des Tages für das Tagesblatt. Nur erfundene Testtexte.
 const mk = (i: number, area: Area, extra: Partial<Moment> = {}): Moment => ({
@@ -14,7 +14,8 @@ const mk = (i: number, area: Area, extra: Partial<Moment> = {}): Moment => ({
 });
 const tk = (i: number, area: Area = 'body') => mk(i, area, { kind: 'takeaway', quote: 'A test quote.', apply: 'Do a test.', origin: 'Test entry' });
 const AREAS: Area[] = ['brain', 'body', 'beat'];
-const POOL = Array.from({ length: 15 }, (_, i) => mk(i, AREAS[i % 3]));
+const many = (n: number) => Array.from({ length: n }, (_, i) => mk(i, AREAS[i % 3]));
+const POOL = many(30);
 
 const seq = () => {
   let a = 7;
@@ -29,26 +30,27 @@ const input = (pool: Moment[], seen: Record<string, number> = {}): PickInput => 
 });
 
 describe('today: Auswahl', () => {
-  it('fünf Textkarten, nur Text, keine gesehenen', () => {
+  it('Runde 112: zehn Textkarten, nur Text, keine gesehenen', () => {
     const seen = { t0: 1, t1: 1, t2: 1 };
     const audio = mk(99, 'beat', { form: 'audio', audio: true });
     const out = pickText(input([...POOL, audio], seen));
-    expect(out).toHaveLength(5);
+    expect(ROUND_TEXT).toBe(10);
+    expect(out).toHaveLength(10);
     expect(out.every((m) => m.form === 'text' && !(m.id in seen))).toBe(true);
   });
-  it('weniger als fünf: nimmt weniger, nichts Neues: leer', () => {
+  it('weniger als zehn: nimmt weniger, nichts Neues: leer', () => {
     expect(pickText(input(POOL.slice(0, 3)))).toHaveLength(3);
     expect(pickText(input(POOL.slice(0, 3), { t0: 1, t1: 1, t2: 1 }))).toEqual([]);
   });
   it('höchstens zwei eines Bereichs hintereinander', () => {
-    const pool = [...Array.from({ length: 8 }, (_, i) => mk(i, 'brain')), mk(20, 'body'), mk(21, 'beat')];
+    const pool = [...Array.from({ length: 16 }, (_, i) => mk(i, 'brain')), ...[20, 21, 22].map((i) => mk(i, 'body')), ...[30, 31].map((i) => mk(i, 'beat'))];
     const out = pickText(input(pool));
-    expect(out).toHaveLength(5);
+    expect(out).toHaveLength(10);
     expect(longestRun(out)).toBeLessThanOrEqual(2);
     expect(arrange([mk(1, 'brain'), mk(2, 'brain'), mk(3, 'brain'), mk(4, 'body')], 4)?.map((m) => m.id)).toEqual(['t1', 't2', 't4', 't3']);
   });
-  it('gibt es nur einen Bereich, bleiben es trotzdem fünf', () => {
-    expect(pickText(input(Array.from({ length: 8 }, (_, i) => mk(i, 'brain'))))).toHaveLength(5);
+  it('gibt es nur einen Bereich, bleiben es trotzdem zehn', () => {
+    expect(pickText(input(Array.from({ length: 16 }, (_, i) => mk(i, 'brain'))))).toHaveLength(10);
   });
   it('mindestens eine Takeaway-Karte mit Apply today, wenn es eine ungesehene gibt', () => {
     const pool = [...Array.from({ length: 40 }, (_, i) => mk(i, AREAS[i % 3])), tk(100)];
@@ -83,12 +85,109 @@ describe('today: Plan des Tages', () => {
     const first = planFor(null, '2026-12-29', input(POOL));
     const rest = POOL.filter((m) => m.id !== first.text[0]);
     expect(planFor(first, '2026-12-29', input(rest)).text).toEqual(first.text.slice(1));
-    expect(planFor({ ...first, text: ['gone'] }, '2026-12-29', input(POOL)).text).toHaveLength(5);
+    expect(planFor({ ...first, text: ['gone'] }, '2026-12-29', input(POOL)).text).toHaveLength(10);
   });
   it('kaputte Ablage gilt als nicht vorhanden', () => {
     expect(parsePlan('{')).toBeNull();
     expect(parsePlan('{"day":"x","text":[1]}')).toBeNull();
     expect(parsePlan(null)).toBeNull();
+  });
+});
+
+describe('today: Runden (Runde 112)', () => {
+  const day = '2026-12-29';
+  const first = (pool: Moment[]) => planFor(null, day, input(pool));
+  const total = (p: DayPlan) => p.earlier.length + p.text.length;
+
+  it('Runde 1, neuer Speicherschlüssel', () => {
+    expect(first(POOL)).toMatchObject({ round: 1, earlier: [], page: 0 });
+    expect(PLAN_KEY.endsWith('today.v2')).toBe(true);
+  });
+  it('nächste Runde ohne Wiederholung, auch ungebucht, Tagessumme wächst, keine Obergrenze', () => {
+    const pool = many(80);
+    let p = first(pool);
+    const all = [...p.text];
+    for (let r = 2; r <= 8; r++) {
+      p = nextRound({ ...p, page: 10 }, input(pool))!;
+      expect(p).toMatchObject({ round: r, page: 0 });
+      expect(p.earlier).toEqual(all);
+      expect(p.text).toHaveLength(10);
+      all.push(...p.text);
+      expect(total(p)).toBe(r * 10);
+    }
+    expect(new Set(all).size).toBe(80);
+    expect(nextRound(p, input(pool))).toBeNull();
+  });
+  it('For later bleibt über die Runden gleich', () => {
+    const pool = [...POOL, ...[1, 2, 3, 4].map((i) => mk(50 + i, 'brain', { form: 'audio', audio: true })), mk(60, 'body', { form: 'video' }), mk(61, 'beat', { form: 'video' })];
+    const p = first(pool);
+    const q = nextRound(p, input(pool))!;
+    expect([q.audio, q.video]).toEqual([p.audio, p.video]);
+  });
+  it('die Karten früherer Runden stehen im Verlauf der Rangfolge', () => {
+    const p = first(many(10));
+    // gleiche Folge wie die zuletzt gezeigte Karte: der Verlauf sperrt sie in der nächsten Runde, die frische kommt
+    const last = many(10).find((m) => m.id === p.text[9])!;
+    const pool = [...many(10), mk(20, 'brain', { videoId: last.videoId }), mk(21, 'body')];
+    expect(nextRound(p, input(pool))!.text).toEqual(['t21']);
+  });
+  it('sperrt nur noch der Verlauf, kommt der Rest trotzdem', () => {
+    const pool = Array.from({ length: 2 }, (_, i) => mk(i, 'brain', { videoId: 'txt-same' }));
+    const p = first(pool);
+    expect(p.text).toHaveLength(1);
+    expect(nextRound(p, input(pool))!.text).toHaveLength(1);
+  });
+  it('Rest kleiner als zehn, dann kein Rest', () => {
+    const pool = many(13);
+    const p = first(pool);
+    const q = nextRound(p, input(pool))!;
+    expect(q.text).toHaveLength(3);
+    expect(total(q)).toBe(13);
+    expect(nextRound(q, input(pool))).toBeNull();
+    // Gesehene und stumme zählen nicht zum Rest
+    expect(nextRound(p, input(pool, Object.fromEntries(pool.map((m) => [m.id, 1]))))).toBeNull();
+  });
+  it('jede Runde hat eine Apply-Karte, wenn es eine neue gibt', () => {
+    const pool = [...many(40), tk(100), tk(101)];
+    const p = first(pool);
+    const q = nextRound(p, input(pool))!;
+    const applyIn = (ids: string[]) => ids.filter((id) => id === 't100' || id === 't101').length;
+    expect([applyIn(p.text), applyIn(q.text)]).toEqual([1, 1]);
+  });
+  it('Neustart am selben Tag: gleiche Runde, gleiche Seite', () => {
+    const pool = many(30);
+    const q = { ...nextRound(first(pool), input(pool))!, page: 4 };
+    const stored = parsePlan(JSON.stringify(q));
+    expect(stored).toEqual(q);
+    expect(planFor(stored, day, input(pool, Object.fromEntries(q.text.map((id) => [id, 1]))))).toEqual(q);
+  });
+  it('fallen alle Karten der laufenden Runde weg: gleiche Rundennummer, keine Karte von früher', () => {
+    const pool = many(40);
+    const p = first(pool);
+    const q = nextRound(p, input(pool))!;
+    const again = planFor(q, day, input(pool.filter((m) => !q.text.includes(m.id))));
+    expect(again.round).toBe(2);
+    expect(again.earlier).toEqual(p.text);
+    expect(again.text.length).toBe(10);
+    expect(again.text.some((id) => p.text.includes(id) || q.text.includes(id))).toBe(false);
+    const empty = planFor(q, day, input(pool.filter((m) => p.text.includes(m.id))));
+    expect(empty).toMatchObject({ round: 2, earlier: p.text, text: [], page: 0, audio: q.audio });
+  });
+  it('am neuen Tag beginnt Runde 1', () => {
+    const pool = many(40);
+    const q = nextRound(first(pool), input(pool))!;
+    const next = planFor(q, '2026-12-30', input(pool));
+    expect(next).toMatchObject({ day: '2026-12-30', round: 1, earlier: [], page: 0 });
+    expect(next.text).toHaveLength(10);
+  });
+  it('parsePlan: neue Felder, kaputte Werte', () => {
+    const ok = { day, text: ['a'], audio: [], video: [], page: 1, round: 3, earlier: ['b'] };
+    const read = (x: object) => parsePlan(JSON.stringify({ ...ok, ...x }));
+    expect(read({})).toEqual(ok);
+    for (const earlier of [undefined, null, 'b', [1]]) expect(read({ earlier })).toBeNull();
+    for (const round of [undefined, 0, -1, 1.5, '3', null]) expect(read({ round })?.round).toBe(1);
+    for (const page of [-1, 1.5, '1']) expect(read({ page })?.page).toBe(0);
+    for (const raw of ['null', '5', '[]', '"x"']) expect(parsePlan(raw)).toBeNull();
   });
 });
 

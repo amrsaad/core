@@ -1,5 +1,6 @@
 // Runde 111: Prototyp "Today" (Tagesblatt). Eigener Baum neben dem Feed: eine Karte je Seite, natives waagerechtes Scrollen mit scroll-snap,
 // am Ende "Done for today". Vom Feed kommen nur Daten und reine Funktionen.
+// Runde 112: Runden zu 10 Karten. Am Ende "Round done" mit der Tagessumme und dem Knopf für die nächste Runde.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/Icon';
 import { dayKey, now as clockNow } from '../lib/clock';
@@ -24,7 +25,7 @@ import { cleanText, textParagraphs, versePieces } from '../moments/textfit';
 import type { Moment } from '../moments/types';
 import { applyToggled, logState, saveToggled, seenState } from './book';
 import { todayRendered } from './guard';
-import { cardText, dateLabel, durationLabel, hasApply, loadPlan, minutesFor, msToMidnight, planFor, readMinutes, savePlan, type DayPlan } from './pick';
+import { cardText, dateLabel, durationLabel, hasApply, loadPlan, minutesFor, msToMidnight, nextRound, planFor, readMinutes, savePlan, type DayPlan, type PickInput } from './pick';
 import { dwellMs, dwellStep, loadDwell, newDwell, saveDwell, seenMinMs } from './read';
 import './today.css';
 
@@ -57,6 +58,20 @@ interface Props {
 const arLang = (t: string): 'ar' | undefined => (isArabic(t.match(/\p{L}/u)?.[0] ?? '') ? 'ar' : undefined);
 
 const areaStyle = (m: Pick<Moment, 'area'>) => ({ ['--area' as string]: `var(--td-${m.area})` });
+
+/** Runde 112: Eingaben der Auswahl aus dem Stand von jetzt, für die erste und jede weitere Runde */
+function pickInput(s: AppState, pool: Moment[], day: string): PickInput {
+  const at = clockNow().getTime();
+  const free = focusFilter(dropBlocked(pool, s.momentSwipes, at), readFocus(at), at);
+  const ctx = makeCtx({ signals: s.signals, today: day, hour: clockNow().getHours(), attention: newAttention(), position: () => 0, conn: readConn() });
+  return {
+    pool: free,
+    prefs: { areaShares: s.settings.areaShares, weights: s.momentWeights, seen: s.momentSeen, mutedChannels: s.mutedChannels, now: at, ctx },
+    history: recentFromLog(s.momentLog, free),
+    firstOfDay: s.momentDay !== day,
+    rng: makeRng(),
+  };
+}
 
 /** Ruhiger Platzhalter, solange Stand und Pool laden. Gleicher Aufbau wie die Ansicht, damit nichts springt. */
 export function TodayLoading() {
@@ -187,19 +202,9 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
     // Nach den Effekten der App (Umstellen alter IDs), darum einen Takt später
     const t = window.setTimeout(() => {
       try {
-        const s = stateRef.current;
-        const at = clockNow().getTime();
-        const free = focusFilter(dropBlocked(pool, s.momentSwipes, at), readFocus(at), at);
-        const ctx = makeCtx({ signals: s.signals, today: day, hour: clockNow().getHours(), attention: newAttention(), position: () => 0, conn: readConn() });
-        const next = planFor(loadPlan(), day, {
-          pool: free,
-          prefs: { areaShares: s.settings.areaShares, weights: s.momentWeights, seen: s.momentSeen, mutedChannels: s.mutedChannels, now: at, ctx },
-          history: recentFromLog(s.momentLog, free),
-          firstOfDay: s.momentDay !== day,
-          rng: makeRng(),
-        });
+        const next = planFor(loadPlan(), day, pickInput(stateRef.current, pool, day));
         savePlan(next);
-        diagLog.push(`today: plan ${next.text.length} text, ${next.audio.length} audio, ${next.video.length} video`);
+        diagLog.push(`today: plan round ${next.round}, ${next.text.length} text, ${next.audio.length} audio, ${next.video.length} video`);
         setPlan(next);
         setPage(next.page);
         target.current = null;
@@ -308,7 +313,31 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
       io.disconnect();
       window.removeEventListener('resize', snap);
     };
-  }, [ready, n, plan?.day]);
+  }, [ready, n, plan?.day, plan?.round]);
+
+  // Runde 112: die nächste Runde erst ab der letzten Karte berechnen. Der Knopf zeigt genau die Karten, die der Tipp dann bringt.
+  // undefined: noch nicht berechnet, null: nichts Neues mehr.
+  const nearEnd = !!plan && (n > 0 || plan.earlier.length > 0) && page >= n - 1;
+  const following = useMemo(
+    () => (plan && nearEnd ? nextRound(plan, pickInput(stateRef.current, pool, plan.day)) : undefined),
+    // nicht `plan` selbst: es wird bei jedem Seitenwechsel neu
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [nearEnd, plan?.day, plan?.round, plan?.text, pool, state.momentSeen, state.momentSwipes, state.momentWeights, state.mutedChannels, state.settings.areaShares],
+  );
+  const more = () => {
+    if (!plan || !following) return;
+    // Nach Mitternacht, bevor der Zeitgeber lief: erst der neue Tag
+    if (dayKey(clockNow()) !== plan.day) {
+      setDay(dayKey(clockNow()));
+      return;
+    }
+    savePlan(following);
+    diagLog.push(`today: round ${following.round}, ${following.text.length} text`);
+    target.current = null;
+    // Eine noch offene Buchung der letzten Karte löst der Wechsel der Karte aus (Effekt der Lesezeit), wie beim Blättern
+    setPlan(following);
+    setPage(0);
+  };
 
   const next = () => {
     const el = scroller.current;
@@ -325,8 +354,9 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
   const toggleApply = (m: Moment) => update((s) => applyToggled(s, m.id, dayKey(clockNow())));
   const card = page < n ? cards[page] : undefined;
   const saved = !!card && !!state.savedMoments[card.id];
-  const tasks = cards.filter(hasApply);
-  const readN = cards.filter((m) => !!state.momentSeen[m.id]).length;
+  // Runde 112: Aufgaben und Summe über alle Runden des Tages
+  const tasks = resolve([...(plan?.earlier ?? []), ...(plan?.text ?? [])]).filter(hasApply);
+  const total = (plan?.earlier.length ?? 0) + n;
 
   const savedList = Object.entries(state.savedMoments)
     .filter(([, e]) => !!e)
@@ -358,6 +388,8 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
             <div className="td-main" data-testid="td-wait" />
           ) : (
             <div
+              // Runde 112: je Runde ein frisches Element, sonst hält scroll-snap die Endseite fest
+              key={plan.round}
               className="td-main td-scroller"
               ref={scroller}
               data-testid="td-scroller"
@@ -375,8 +407,29 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
                   <span className="td-done-mark" aria-hidden="true">
                     <Icon name="check" />
                   </span>
-                  <h1>Done for today</h1>
-                  <p>{!n ? 'Nothing new today' : readN < n ? `${readN} of ${n} read` : `${n} ${n === 1 ? 'card' : 'cards'} · ${readMinutes(cards)} min`}</p>
+                  {total ? (
+                    <>
+                      <h1>Round done</h1>
+                      <p data-testid="td-total">
+                        {total} {total === 1 ? 'card' : 'cards'} today
+                      </p>
+                      {following && (
+                        <button type="button" className="td-more" data-testid="td-more" onClick={more}>
+                          {following.text.length} more
+                        </button>
+                      )}
+                      {following === null && (
+                        <p className="td-none" data-testid="td-none">
+                          Nothing new left for today
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <h1>Done for today</h1>
+                      <p>Nothing new today</p>
+                    </>
+                  )}
                 </div>
                 {tasks.length > 0 && (
                   <>

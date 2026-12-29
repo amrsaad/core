@@ -1,5 +1,5 @@
 // E2E Runde 111: Prototyp "Today" (Tagesblatt) neben dem bisherigen Feed.
-// Prüft: Standard ist Classic, ?layout=today zeigt fünf Karten, Next blättert, Fortschritt, "gesehen", Apply-Haken, Merken und Library, Endseite, For later
+// Prüft: Standard ist Classic, ?layout=today zeigt zehn Karten (Runde 112: "Round done", Tagessumme, nächste Runde, kleiner Rest, kein Rest), Next blättert, Fortschritt, "gesehen", Apply-Haken, Merken und Library, Endseite, For later
 // (öffnet den Feed an diesem Moment und zurück), Classic feed und zurück über die Settings, Neuladen, neuer Tag, nichts Neues, Ränder und Tasten bei 390x844 und 375x667.
 // Nur Kunst-IDs und erfundene Testtexte.
 // Aufruf: node tests/e2e/today.mjs <url> <ausgabeordner>   (vorher npm run build, dann vite preview). E2E_BROWSERS=chromium,webkit
@@ -26,6 +26,9 @@ const MOMENTS = [
   ...[1, 2, 3, 4].map((i) => text(i, 'brain', i === 1 ? { excerpt: LONG } : {})),
   ...[5, 6, 7].map((i) => text(i, 'beat', i === 5 ? { excerpt: 'هذه جملة تجريبية للاختبار فقط. وهذه جملة ثانية.' } : {})),
   takeaway(8), takeaway(9),
+  // Runde 112: 23 Textkarten, also zwei volle Runden und ein Rest von drei
+  ...[40, 41, 42, 43, 44, 45].map((i) => text(i, 'brain')), ...[46, 47, 48, 49].map((i) => text(i, 'beat')),
+  ...[50, 51].map((i) => takeaway(i)), text(52, 'body'), text(53, 'body'),
   ...[20, 21, 22].map((i) => mk(i, 'brain', { form: 'audio', audio: true, hls: `https://stream.test/${i}.m3u8`, cues: [[0, 'Test line.']] })),
   ...[30, 31].map((i) => mk(i, 'body', { cues: [[0, 'Test line.']] })),
 ];
@@ -79,6 +82,29 @@ const tappable = (pg, sel) =>
     const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5 && !!top && (e === top || e.contains(top));
   }, sel);
+const byId = (id) => MOMENTS.find((m) => m.id === id);
+/** Gemerkter Plan des Tages (localStorage) */
+const planOf = (pg) => pg.evaluate(() => JSON.parse(localStorage.getItem('core.today.v2') ?? 'null'));
+const toPage = async (pg, i) => {
+  await pg.locator(q('td-scroller')).evaluate((e, n) => e.scrollTo({ left: n * e.clientWidth }), i);
+};
+const onCardNr = (pg, nr, of) => wait(pg, ([a, b]) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${a} of ${b} `), [nr, of]);
+const toEnd = async (pg, n) => {
+  await toPage(pg, n);
+  await wait(pg, () => !document.querySelector('[data-testid=td-count]'));
+};
+/** Lange und arabische Karte prüfen, sobald sie in der laufenden Runde stehen */
+async function textChecks(pg, c, list) {
+  for (const [label, id] of [['long', MOMENTS[0].id], ['arabic', MOMENTS[4].id]]) {
+    const i = list.indexOf(id);
+    if (i < 0) continue;
+    await toPage(pg, i);
+    await onCardNr(pg, i + 1, list.length);
+    const p = pg.locator(`${q('td-page')}[data-page="${i}"]`);
+    if (label === 'long') c['long text scrolls inside the card, buttons stay'] = (await p.evaluate((e) => { e.scrollTop = 9999; return e.scrollTop > 0; })) && (await tappable(pg, q('td-next')));
+    else c['arabic text is right to left'] = (await p.locator(q('td-text')).evaluate((e) => getComputedStyle(e).direction)) === 'rtl';
+  }
+}
 const noSideScroll = (pg) =>
   pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.td-page, .td-list')].every((p) => p.scrollWidth <= p.clientWidth));
 
@@ -121,11 +147,11 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       c['?layout= leaves the address, the rest stays'] = await pg.evaluate(() => !location.search.includes('layout') && location.search.includes('seed=3'));
       const ids = () => pg.locator(q('td-page')).evaluateAll((l) => l.map((e) => e.dataset.id));
       const day1 = await ids();
-      c['today shows five cards'] = day1.length === 5 && day1.every((id) => MOMENTS.find((m) => m.id === id)?.form === 'text');
+      c['today shows ten cards'] = day1.length === 10 && day1.every((id) => MOMENTS.find((m) => m.id === id)?.form === 'text');
       c['a takeaway with apply is among them'] = day1.some((id) => MOMENTS.find((m) => m.id === id).kind === 'takeaway');
       const count = () => pg.locator(q('td-count')).textContent();
       const prog = () => pg.locator(`${q('td-progress')} i`).evaluateAll((l) => l.map((e) => e.dataset.state).join(','));
-      c['count and progress on the first card'] = /^1 of 5 · \d+ min$/.test(await count()) && (await prog()) === 'cur,ahead,ahead,ahead,ahead';
+      c['count and progress on the first card'] = /^1 of 10 · \d+ min$/.test(await count()) && (await prog()) === ['cur', ...Array(9).fill('ahead')].join();
       c['buttons visible and large enough'] = (await tappable(pg, q('td-next'))) && (await tappable(pg, q('td-save'))) && (await tappable(pg, q('td-nav-today'))) && (await tappable(pg, q('td-nav-library')));
       c['no horizontal overflow'] = await noSideScroll(pg);
       await sleep(2100);
@@ -142,14 +168,14 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       c['save toggles'] = (await pg.locator(q('td-save')).getAttribute('aria-pressed')) === 'true';
 
       await pg.locator(q('td-next')).click();
-      c['next moves one card'] = (await wait(pg, () => document.querySelector('[data-testid=td-count]')?.textContent.startsWith('2 of 5'))) && (await prog()) === 'past,cur,ahead,ahead,ahead';
+      c['next moves one card'] = (await wait(pg, () => document.querySelector('[data-testid=td-count]')?.textContent.startsWith('2 of 10'))) && (await prog()) === ['past', 'cur', ...Array(8).fill('ahead')].join();
       // Native Bewegung ohne Taste: die Seite weiter wie nach einem Wisch
       await pg.locator(q('td-scroller')).evaluate((e) => e.scrollTo({ left: 2 * e.clientWidth }));
-      c['native scroll updates the count'] = await wait(pg, () => document.querySelector('[data-testid=td-count]')?.textContent.startsWith('3 of 5'));
+      c['native scroll updates the count'] = await wait(pg, () => document.querySelector('[data-testid=td-count]')?.textContent.startsWith('3 of 10'));
 
       const tk = day1.findIndex((id) => MOMENTS.find((m) => m.id === id).kind === 'takeaway');
       await pg.locator(q('td-scroller')).evaluate((e, i) => e.scrollTo({ left: i * e.clientWidth }), tk);
-      await wait(pg, (i) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${i + 1} of 5`), tk);
+      await wait(pg, (i) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${i + 1} of 10`), tk);
       const card = pg.locator(`${q('td-page')}[data-page="${tk}"]`);
       c['takeaway shows the quote only'] = (await card.locator(q('td-text')).textContent()) === 'An invented test quote.';
       await card.locator(q('td-apply')).click();
@@ -157,29 +183,22 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       s = await stored(pg);
       c['apply check works'] = (await card.locator(q('td-apply')).getAttribute('aria-pressed')) === 'true' && s.applyDone?.[day1[tk]]?.['2026-10-23']?.done === true;
 
-      // Lange und arabische Karte
-      for (const [label, id] of [['long', MOMENTS[0].id], ['arabic', MOMENTS[4].id]]) {
-        const i = day1.indexOf(id);
-        if (i < 0) continue;
-        await pg.locator(q('td-scroller')).evaluate((e, n) => e.scrollTo({ left: n * e.clientWidth }), i);
-        await wait(pg, (n) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${n + 1} of 5`), i);
-        const p = pg.locator(`${q('td-page')}[data-page="${i}"]`);
-        if (label === 'long') c['long text scrolls inside the card, buttons stay'] = (await p.evaluate((e) => { e.scrollTop = 9999; return e.scrollTop > 0; })) && (await tappable(pg, q('td-next')));
-        else c['arabic text is right to left'] = (await p.locator(q('td-text')).evaluate((e) => getComputedStyle(e).direction)) === 'rtl';
-      }
+      // Lange und arabische Karte (stehen sie in einer späteren Runde, folgt die Prüfung dort)
+      await textChecks(pg, c, day1);
 
       // Bis zum Ende
-      await pg.locator(q('td-scroller')).evaluate((e) => e.scrollTo({ left: 4 * e.clientWidth }));
+      await pg.locator(q('td-scroller')).evaluate((e) => e.scrollTo({ left: 9 * e.clientWidth }));
       await wait(pg, () => document.querySelector('[data-testid=td-next]')?.textContent === 'Finish');
       c['last card says Finish'] = (await pg.locator(q('td-next')).textContent()) === 'Finish';
       await pg.locator(q('td-next')).click();
       await wait(pg, () => !document.querySelector('[data-testid=td-count]'));
       const end = pg.locator(q('td-end'));
       await sleep(500);
-      // Die übrigen Karten wurden nur durchgeblättert: die Endseite nennt die gelesenen
+      // Runde 112: Zwischenende mit Tagessumme, auch wenn die meisten Karten nur durchgeblättert sind
       s = await stored(pg);
-      const readN = day1.filter((id) => s.momentSeen[id]).length;
-      c['end page: Done for today, honest count'] = (await end.locator('h1').textContent()) === 'Done for today' && readN >= 1 && readN < 5 && (await end.locator('.td-done p').textContent()) === `${readN} of 5 read`;
+      c['end page: Round done with the day total'] = (await end.locator('h1').textContent()) === 'Round done' && (await end.locator(q('td-total')).textContent()) === '10 cards today';
+      c['end page: 10 more is the main button'] = (await wait(pg, () => !!document.querySelector('[data-testid=td-more]'))) && (await end.locator(q('td-more')).textContent()) === '10 more' && (await tappable(pg, q('td-more'))) && (await end.locator(q('td-none')).count()) === 0;
+      await pg.screenshot({ path: `${out}/${name}-${size.name}-round1-end.png` });
       c['read card is in the moment log like in the feed'] = s.momentLog.some((e) => e.id === day1[0] && e.day === '2026-10-23' && e.read === true && e.ended === false && e.watched >= 4);
       c['end page: apply task stays checked'] = (await end.locator(q('td-task')).count()) >= 1 && (await end.locator(`${q('td-task')}[aria-pressed="true"]`).count()) === 1;
       const laterIds = await end.locator(q('td-later')).evaluateAll((l) => l.map((e) => e.dataset.id));
@@ -198,12 +217,52 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       await pg.locator(q('td-end')).waitFor();
       c['reload keeps the selection of the day'] = (await ids()).join() === day1.join();
 
+      // Runde 112: zweite Runde
+      await pg.locator(q('td-more')).click();
+      c['10 more opens card 1 of round 2'] = (await onCardNr(pg, 1, 10)) && (await prog()) === ['cur', ...Array(9).fill('ahead')].join() && (await pg.locator(q('td-scroller')).evaluate((e) => e.scrollLeft)) === 0;
+      const r2 = await ids();
+      c['round 2 has ten other cards'] = r2.length === 10 && r2.every((id) => !day1.includes(id) && byId(id).form === 'text');
+      let p = await planOf(pg);
+      c['plan remembers round and earlier cards'] = p.round === 2 && p.earlier.join() === day1.join();
+      await textChecks(pg, c, r2);
+      await toPage(pg, 3);
+      await onCardNr(pg, 4, 10);
+      await pg.reload();
+      c['reload stays in round 2 on the same card'] = (await onCardNr(pg, 4, 10)) && (await ids()).join() === r2.join();
+      await toEnd(pg, 10);
+      c['round 2 end: 20 cards today'] = (await end.locator(q('td-total')).textContent()) === '20 cards today';
+      const tasksOf = (list) => list.filter((id) => byId(id).kind === 'takeaway').length;
+      c['apply tasks of all rounds, checked one stays'] = (await end.locator(q('td-task')).count()) === tasksOf([...day1, ...r2]) && (await end.locator(`${q('td-task')}[aria-pressed="true"]`).count()) === 1;
+      const laterNow = () => end.locator(q('td-later')).evaluateAll((l) => l.map((e) => e.dataset.id));
+      c['For later stays the same in round 2'] = (await laterNow()).join() === laterIds.join();
+      c['small rest: button says 3 more'] = (await wait(pg, () => document.querySelector('[data-testid=td-more]')?.textContent === '3 more')) && (await tappable(pg, q('td-more')));
+
+      // Rest von drei, danach nichts mehr
+      await pg.locator(q('td-more')).click();
+      c['3 more opens round 3 with three cards'] = await onCardNr(pg, 1, 3);
+      const r3 = await ids();
+      c['no card twice on one day'] = r3.length === 3 && new Set([...day1, ...r2, ...r3]).size === 23;
+      await textChecks(pg, c, r3);
+      await toEnd(pg, 3);
+      const noRest = async () =>
+        (await wait(pg, () => !!document.querySelector('[data-testid=td-none]'))) &&
+        (await pg.locator(q('td-more')).count()) === 0 &&
+        (await end.locator(q('td-none')).textContent()) === 'Nothing new left for today' &&
+        (await end.locator(q('td-total')).textContent()) === '23 cards today';
+      c['no rest: no button, a line instead'] = await noRest();
+      await pg.screenshot({ path: `${out}/${name}-${size.name}-last-end.png` });
+      await pg.reload();
+      await end.waitFor();
+      c['reload keeps round 3 and its end'] = (await noRest()) && (await planOf(pg)).round === 3;
+      c['long and arabic card were checked'] = 'long text scrolls inside the card, buttons stay' in c && 'arabic text is right to left' in c;
+
       // For later: der Feed öffnet an diesem Moment, zurück nach Today
       for (const [i, id] of [[0, laterIds[0]], [2, laterIds[2]]]) {
         await pg.locator(`${q('td-later')}[data-id="${id}"]`).click();
-        // Video: genau dieser Moment. Audio: der Feed stellt bei schwachem Netz oder mit Vorrat selbst um (bestehendes Verhalten), darum nur richtiger Reiter und vorn in der Warteschlange
-        const at = i === 2 ? await wait(pg, (x) => window.__core?.moment()?.id === x, id) : await wait(pg, (x) => !!window.__core?.moment()?.audio && window.__core.probe(x).queue.slice(0, 3).includes(x), id);
-        c[i === 2 ? 'for later video opens the feed at that moment' : 'for later audio opens the audio tab with that moment in front'] = at;
+        // Der Feed stellt bei schwachem Netz oder mit Vorrat selbst um (bestehendes Verhalten, im Test gilt das Netz als schwach), darum nur richtiger Reiter
+        // und vorn in der Warteschlange. Runde 112: auch beim Video, der strenge Vergleich fiel schon mit dem Stand von Runde 111 um, sobald der Test-Pool größer war
+        const at = await wait(pg, ([x, audio]) => !!window.__core?.moment() && !!window.__core.moment().audio === audio && window.__core.probe(x).queue.slice(0, 3).includes(x), [id, i !== 2]);
+        c[i === 2 ? 'for later video opens the video tab with that moment in front' : 'for later audio opens the audio tab with that moment in front'] = at;
         c[`back button ${i} is reachable`] = await tappable(pg, q('td-back'));
         // Der Weg zurück steht in einer eigenen Zeile über der Kopfleiste des Feeds
         c[`back button ${i} covers nothing of the feed head`] = await pg.evaluate(() => {
@@ -246,6 +305,8 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       await sleep(300);
       const day2 = await ids();
       c['next day: new selection, nothing seen'] = day2.length > 0 && day2.every((id) => !seen.includes(id)) && day2.join() !== day1.join();
+      p = await planOf(pg);
+      c['next day starts with round 1'] = p.round === 1 && p.earlier.length === 0 && day2.length === 10;
       c['no page errors'] = errors.length === 0;
       if (errors.length) console.error(errors);
     } catch (e) {
@@ -265,25 +326,31 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       const ids = await pg.locator(q('td-page')).evaluateAll((l) => l.map((e) => e.dataset.id));
       const link = pg.locator(`${q('td-meta')} a`).first();
       c['source link is at least 44 px high'] = (await link.evaluate((e) => e.getBoundingClientRect().height)) >= 44;
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 10; i++) {
         await pg.locator(q('td-next')).click();
         await sleep(120);
       }
       await wait(pg, () => !document.querySelector('[data-testid=td-count]'));
       await sleep(1200);
       let s = await stored(pg);
-      c['five quick Next book no card'] = ids.every((id) => !s?.momentSeen?.[id]) && !(s?.momentLog ?? []).length;
-      c['end page shows 0 of 5 read'] = (await pg.locator('.td-done p').textContent()) === '0 of 5 read';
+      c['ten quick Next book no card'] = ids.every((id) => !s?.momentSeen?.[id]) && !(s?.momentLog ?? []).length;
+      c['end page counts the cards of the round'] = (await pg.locator(q('td-total')).textContent()) === '10 cards today';
 
       // zurück auf eine kurze Karte und warten
       const i = ids.findIndex((id) => id !== MOMENTS[0].id);
       await pg.locator(q('td-scroller')).evaluate((e, n) => e.scrollTo({ left: n * e.clientWidth }), i);
-      await wait(pg, (n) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${n + 1} of 5`), i);
+      await wait(pg, (n) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${n + 1} of 10`), i);
       await sleep(4800);
       s = await stored(pg);
       c['after waiting exactly this card is booked'] = ids.filter((id) => s.momentSeen[id]).join() === ids[i];
-      await pg.locator(q('td-scroller')).evaluate((e) => e.scrollTo({ left: 5 * e.clientWidth }));
-      c['end page shows 1 of 5 read'] = await wait(pg, () => document.querySelector('.td-done p')?.textContent === '1 of 5 read');
+      // Runde 112: die nächste Runde wiederholt auch ungebuchte Karten nicht
+      await toEnd(pg, 10);
+      await pg.locator(q('td-more')).click();
+      await onCardNr(pg, 1, 10);
+      const r2 = await pg.locator(q('td-page')).evaluateAll((l) => l.map((e) => e.dataset.id));
+      c['next round repeats no unbooked card'] = r2.length === 10 && r2.every((id) => !ids.includes(id));
+      s = await stored(pg);
+      c['starting a round books nothing extra'] = ids.filter((id) => s.momentSeen[id]).join() === ids[i];
       c['no page errors'] = errors.length === 0;
     } catch (e) {
       c[`run: ${String(e.message).split('\n')[0]}`] = false;
@@ -329,13 +396,13 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
     results.push({ name: `${name} crash`, checks: c });
   }
 
-  // Keine Texte: direkt "Done for today"
+  // Keine Texte: direkt "Done for today", ohne Knopf für eine weitere Runde
   const c = {};
   const { cx, pg, errors } = await run(browser, SIZES[0], POOL_NOTEXT, 'dark');
   try {
     await pg.goto(`${url}?now=2026-10-23&seed=3&layout=today#k=${k}`);
     await pg.locator(q('td-end')).waitFor();
-    c['nothing new: end page with note'] = (await pg.locator('.td-done p').textContent()) === 'Nothing new today' && (await pg.locator(q('td-next')).count()) === 0;
+    c['nothing new: end page with note'] = (await pg.locator('.td-done p').textContent()) === 'Nothing new today' && (await pg.locator(q('td-next')).count()) === 0 && (await pg.locator(q('td-more')).count()) === 0;
     c['nothing new: For later still there'] = (await pg.locator(q('td-later')).count()) === 3;
     c['no page errors'] = errors.length === 0;
   } catch (e) {
