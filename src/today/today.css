@@ -63,7 +63,7 @@ html:has(.td):has(.td) #ios-edge-band { --edge-base: var(--bg); }
 .td-done { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 0 16px; }
 .td-done-mark { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--hairline); }
 .td-done-mark .icon { width: 26px; height: 26px; }
-.td-done h1 { margin-top: 20px; font-family: var(--td-serif); font-size: 30px; line-height: 38px; font-weight: 600; }
+.td-done h1 { margin-top: 20px; font-family: var(--td-serif); font-size: 30px; line-height: 38px; font-weight: 400; }
 .td-done p { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .td-end h2 { display: block; padding: 28px 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
