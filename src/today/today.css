@@ -1,0 +1,99 @@
+/* Runde 111: Tagesblatt. Eine Fläche, Haarlinien, keine Kästen, keine Schatten. Farben nur aus tokens.css (Stimmung brain: Papier und Tinte, hell und dunkel). */
+.td {
+  --td-brain: var(--world-brain-bar);
+  --td-body: var(--world-body-bar);
+  --td-beat: var(--world-beat-bar);
+  --td-x: 28px;
+  --td-serif: ui-serif, 'New York', Georgia, serif;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--top-c) var(--safe-r) 0 var(--safe-l);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .td { --td-brain: var(--world-brain-acc); --td-body: var(--world-body-acc); --td-beat: var(--world-beat-acc); }
+}
+/* Ein noch eingehängter Feed darf das Band unter der Statusleiste nicht dunkel färben */
+html:has(.td):has(.td) #ios-edge-band { --edge-base: var(--bg); }
+
+/* :where hält die Regel schwach, damit die Knöpfe der eingebetteten Settings ihr Aussehen behalten */
+:where(.td) button { cursor: pointer; touch-action: manipulation; }
+.td button:active:not(:disabled), .td a:active { opacity: 0.55; }
+.td h1, .td h2, .td p { margin: 0; }
+
+.td-top { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px var(--td-x) 0; min-height: 36px; font-size: 13px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.td-top h1 { font-family: var(--td-serif); font-size: 28px; line-height: 36px; font-weight: 600; color: var(--text); }
+.td-prog { flex: none; display: flex; gap: 6px; padding: 8px var(--td-x) 0; height: 2px; }
+.td-prog i { flex: 1; height: 2px; background: var(--hairline); }
+.td-prog i[data-state='past'] { background: var(--muted); }
+.td-prog i[data-state='cur'] { background: var(--area); }
+
+.td-main { flex: 1 1 0; min-height: 0; }
+.td-scroller { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.td-scroller::-webkit-scrollbar { display: none; }
+.td-page { flex: 0 0 100%; width: 100%; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; padding: 0 var(--td-x); }
+
+.td-card, .td-end, .td-list { max-width: 640px; }
+.td-card { margin: 0 auto; padding: 44px 0 32px; }
+.td-area { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--area, var(--muted)); }
+.td-text { margin-top: 20px; font-family: var(--td-serif); font-size: 23px; line-height: 1.45; overflow-wrap: break-word; text-wrap: pretty; }
+.td-text p + p { margin-top: 0.7em; }
+.td-text[lang='ar'] { font-family: var(--font-ar); font-size: 23px; line-height: 1.9; letter-spacing: 0; }
+.td-verse { font-family: var(--font-verse); line-height: 2; }
+.td-meta { margin-top: 24px !important; font-size: 13px; line-height: 19px; color: var(--muted); overflow-wrap: anywhere; }
+.td-meta a { color: inherit; text-decoration: none; }
+.td-card:has(.td-text[lang='ar']) :is(.td-area, .td-meta) { text-align: right; }
+
+.td button.td-apply { display: flex; align-items: flex-start; gap: 14px; width: 100%; min-height: 56px; text-align: left; padding: 16px 0; border-top: 1px solid var(--hairline); font-size: 17px; line-height: 25px; }
+.td-card .td-apply { margin-top: 28px; border-bottom: 1px solid var(--hairline); }
+.td-apply b { font-weight: 600; }
+.td-apply > span[dir] { flex: 1; min-width: 0; }
+.td-check { flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--muted); color: transparent; }
+.td-check .icon { width: 14px; height: 14px; }
+.td-apply[aria-pressed='true'] .td-check { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+.td-end { padding-bottom: 32px; }
+.td-end > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+.td-done { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 0 16px; }
+.td-done-mark { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--hairline); }
+.td-done-mark .icon { width: 26px; height: 26px; }
+.td-done h1 { margin-top: 20px; font-family: var(--td-serif); font-size: 30px; line-height: 38px; font-weight: 600; }
+.td-done p { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.td-end h2 { display: block; padding: 28px 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.td button.td-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; text-align: left; padding: 10px 0; border-top: 1px solid var(--hairline); font-size: 17px; line-height: 23px; }
+.td button.td-row:disabled { color: var(--muted); cursor: default; }
+.td-row .icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.td-row-title { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.td-row-note { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.td-actions { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px var(--td-x); border-top: 1px solid var(--hairline); }
+.td-actions[data-off] { visibility: hidden; }
+.td button.td-save { flex: none; display: flex; align-items: center; justify-content: flex-start; width: 52px; height: 52px; }
+.td-save .icon { width: 26px; height: 26px; }
+.td button.td-next { flex: 1; max-width: 584px; height: 52px; border-radius: 26px; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 600; }
+
+.td-list { width: 100%; box-sizing: border-box; margin: 0 auto; overflow-y: auto; padding: 20px var(--td-x) 32px; }
+.td-saved { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid var(--hairline); }
+.td-saved-line { font-family: var(--td-serif); font-size: 18px; line-height: 26px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.td-empty { padding-bottom: 14px; font-size: 14px; color: var(--muted); }
+.td-menu { margin-top: 32px; border-bottom: 1px solid var(--hairline); }
+
+.td-settings { position: relative; overflow: hidden; }
+.td-settings > .scr { height: 100%; overflow-y: auto; padding-top: 16px; padding-bottom: 32px; }
+
+.td-nav { flex: none; display: flex; border-top: 1px solid var(--hairline); padding-bottom: var(--safe-b); }
+.td button.td-tab { flex: 1; min-height: 50px; font-size: 14px; color: var(--muted); }
+.td button.td-tab[aria-current='page'] { color: var(--text); font-weight: 600; }
+
+/* Aus For later geöffneter Feed: --ph-clear (Abstand über der Kopfleiste, tokens.css) wird um eine Zeile größer, darin steht der Weg zurück. Alle Maße des Feeds folgen, nichts wird verdeckt. */
+html:has(.td-back) { --ph-clear: 48px !important; }
+.td-back { position: fixed; z-index: 70; left: calc(var(--safe-l) + 12px); top: calc(var(--safe-t) + 2px); display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px 0 10px; border: 0; border-radius: 22px; background: var(--media-shade); color: var(--on-media); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.td-back .icon { width: 18px; height: 18px; transform: rotate(180deg); }
+.td-back:active { opacity: 0.55; }

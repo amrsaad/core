@@ -1,3 +1,4 @@
+import { setLayout, useLayout } from '../today/layout';
 import { backupsComplete } from '../lib/vault';
 import { useRef, useState } from 'react';
 import type { Area } from '../types';
@@ -45,6 +46,23 @@ export function rebalance(shares: Record<Area, number>, area: Area, value: numbe
   return out;
 }
 
+/** Runde 111: Hauptansicht, nur auf diesem Gerät */
+function LayoutChoice({ row }: { row: string }) {
+  const layout = useLayout();
+  return (
+    <section className={row} data-testid="layout-choice">
+      <div className="grp-stack" role="group" aria-label="Layout">
+        {([['classic', 'Classic'], ['today', 'Today (preview)']] as const).map(([v, label]) => (
+          <button key={v} type="button" className={layout === v ? 'grp-btn strong' : 'grp-btn'} aria-pressed={layout === v} data-testid={`layout-${v}`} onClick={() => setLayout(v)}>
+            {layout === v ? `✓ ${label}` : label}
+          </button>
+        ))}
+      </div>
+      <p className="grp-note">Today shows a few cards per day with a clear end. This device only.</p>
+    </section>
+  );
+}
+
 export function Settings({ state, update, replace, moments, skipped = 0, sync }: { state: AppState; update: (fn: (s: AppState) => AppState) => void; replace: (s: AppState) => void; moments: MomentPool | null; skipped?: number; sync: SyncUi }) {
   const list = moments?.moments ?? [];
   const file = useRef<HTMLInputElement>(null);
@@ -78,6 +96,9 @@ export function Settings({ state, update, replace, moments, skipped = 0, sync }:
         <div className="scr-head">
           <h1 className="scr-title">Settings</h1>
         </div>
+
+        <span className="grp-label">Layout</span>
+        <LayoutChoice row={row} />
 
         <span className="grp-label">Mix</span>
         <section className={row}>
