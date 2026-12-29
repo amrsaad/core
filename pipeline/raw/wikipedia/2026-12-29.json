@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-29",
+ "records": [
+  {
+   "sourceId": "wiki:de:Rainer Maria Rilke",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Rainer_Maria_Rilke",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/29",
+    "status": 200
+   },
+   "title": "Rainer Maria Rilke",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Rainer Maria Rilke war ein österreichischer Erzähler und Lyriker deutscher und französischer Sprache."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-29T03:59:51.573Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Rainer_Maria_Rilke": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Guatemaltekischer Bürgerkrieg",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Guatemaltekischer_B%C3%BCrgerkrieg",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/29",
+    "status": 200
+   },
+   "title": "Guatemaltekischer Bürgerkrieg",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Guatemaltekische Bürgerkrieg wurde in Guatemala von 1960 bis 1996 zwischen vier linken Guerillaorganisationen und der guatemaltekischen Regierung ausgetragen, die meist aus sich abwechselnden, rechtsgerichteten Militärdiktaturen bestand. Dem Konflikt fielen 150.000 bis 250.000 Menschen zum Opfer, mehrheitlich Angehörige der indigenen Bevölkerung, zumeist Angehörige der Ethnien der Maya, die bei planmäßigen Massakern der Armee und rechter paramilitärischer Truppen ermordet wurden. Mindestens 100.000 Menschen, die genaue Zahl ist unbekannt, flüchteten in Nachbarländer. Das Morden fand seine Hochphase in den 1980er Jahren, als im März 1982 Efraín Ríos Montt durch einen Putsch an die Macht kam."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-29T03:59:51.573Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Guatemaltekischer_B%C3%BCrgerkrieg": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Harold Macmillan",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Harold_Macmillan",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/29",
+    "status": 200
+   },
+   "title": "Harold Macmillan",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Maurice Harold Macmillan, 1. Earl of Stockton OM, PC war ein britischer Politiker der Conservative Party und Premierminister des Vereinigten Königreichs vom 10. Januar 1957 bis zum 12. Oktober 1963."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-29T03:59:51.573Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Harold_Macmillan": 200
+   }
+  }
+ ]
+}
