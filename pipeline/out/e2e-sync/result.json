@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T04:07:23.908Z",
+ "at": "2026-12-29T08:30:29.933Z",
  "runs": [
   {
    "browser": "webkit",
@@ -111,12 +111,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "npqw sync: PUT ok 2 kB in 0.0 s",
-    "npqw app: hidden",
-    "npqw sync: dirty check n 1 max 0 sum 0",
-    "npqw sync: nothing to upload"
+    "uy51 sync: PUT ok 2 kB in 0.0 s",
+    "uy51 app: hidden",
+    "uy51 sync: dirty check n 1 max 0 sum 0",
+    "uy51 sync: nothing to upload"
    ],
-   "writeDelayMs": 10029,
+   "writeDelayMs": 10053,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -137,10 +137,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 282,
+   "lastSyncShownMs": 434,
    "syncDisplay": [
     {
-     "at": 282,
+     "at": 434,
      "t": "Last sync: just now"
     }
    ],
@@ -269,12 +269,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "0ksd sync: PUT ok 2 kB in 0.0 s",
-    "0ksd app: hidden",
-    "0ksd sync: dirty check n 1 max 0 sum 0",
-    "0ksd sync: nothing to upload"
+    "1g0t sync: PUT ok 2 kB in 0.0 s",
+    "1g0t app: hidden",
+    "1g0t sync: dirty check n 1 max 0 sum 0",
+    "1g0t sync: nothing to upload"
    ],
-   "writeDelayMs": 10024,
+   "writeDelayMs": 10027,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -295,10 +295,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 102,
+   "lastSyncShownMs": 147,
    "syncDisplay": [
     {
-     "at": 102,
+     "at": 147,
      "t": "Last sync: just now"
     }
    ],
