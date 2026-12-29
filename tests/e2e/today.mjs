@@ -118,6 +118,7 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
 
       await pg.goto(`${url}?now=2026-10-23&seed=3&layout=today`);
       await pg.locator(q('td-count')).waitFor();
+      c['?layout= leaves the address, the rest stays'] = await pg.evaluate(() => !location.search.includes('layout') && location.search.includes('seed=3'));
       const ids = () => pg.locator(q('td-page')).evaluateAll((l) => l.map((e) => e.dataset.id));
       const day1 = await ids();
       c['today shows five cards'] = day1.length === 5 && day1.every((id) => MOMENTS.find((m) => m.id === id)?.form === 'text');
@@ -129,7 +130,12 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       c['no horizontal overflow'] = await noSideScroll(pg);
       await sleep(2100);
       let s = await stored(pg);
-      c['seen is booked after 1.5 s, only for the visible card'] = !!s.momentSeen[day1[0]] && !s.momentSeen[day1[1]] && Object.values(s.dayCount).some((d) => d.seen >= 1);
+      c['nothing is booked after 2 s'] = !s?.momentSeen?.[day1[0]];
+      // 40 Prozent der Lesezeit der langen Karte sind 20 s, alle anderen Karten 4 s
+      const need = day1[0] === MOMENTS[0].id ? 20_000 : 4000;
+      await sleep(need - 1500);
+      s = await stored(pg);
+      c['seen is booked after the reading time, only for the visible card'] = !!s.momentSeen[day1[0]] && !s.momentSeen[day1[1]] && Object.values(s.dayCount).some((d) => d.seen >= 1);
 
       // Merken auf Karte 1
       await pg.locator(q('td-save')).click();
@@ -170,7 +176,11 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
       await wait(pg, () => !document.querySelector('[data-testid=td-count]'));
       const end = pg.locator(q('td-end'));
       await sleep(500);
-      c['end page: Done for today'] = (await end.locator('h1').textContent()) === 'Done for today' && /^5 cards · \d+ min$/.test(await end.locator('.td-done p').textContent());
+      // Die übrigen Karten wurden nur durchgeblättert: die Endseite nennt die gelesenen
+      s = await stored(pg);
+      const readN = day1.filter((id) => s.momentSeen[id]).length;
+      c['end page: Done for today, honest count'] = (await end.locator('h1').textContent()) === 'Done for today' && readN >= 1 && readN < 5 && (await end.locator('.td-done p').textContent()) === `${readN} of 5 read`;
+      c['read card is in the moment log like in the feed'] = s.momentLog.some((e) => e.id === day1[0] && e.day === '2026-10-23' && e.read === true && e.ended === false && e.watched >= 4);
       c['end page: apply task stays checked'] = (await end.locator(q('td-task')).count()) >= 1 && (await end.locator(`${q('td-task')}[aria-pressed="true"]`).count()) === 1;
       const laterIds = await end.locator(q('td-later')).evaluateAll((l) => l.map((e) => e.dataset.id));
       c['end page: For later has two audio and one video'] = laterIds.length === 3 && laterIds.filter((id) => MOMENTS.find((m) => m.id === id).form === 'audio').length === 2;
@@ -243,6 +253,80 @@ for (const name of (process.env.E2E_BROWSERS ?? 'chromium,webkit').split(',')) {
     }
     await cx.close();
     results.push({ name: T, checks: c });
+  }
+
+  // Schnell durchtippen bucht nichts, Warten bucht genau diese Karte
+  {
+    const c = {};
+    const { cx, pg, errors } = await run(browser, SIZES[0], POOL);
+    try {
+      await pg.goto(`${url}?now=2026-10-23&seed=3&layout=today#k=${k}`);
+      await pg.locator(q('td-count')).waitFor();
+      const ids = await pg.locator(q('td-page')).evaluateAll((l) => l.map((e) => e.dataset.id));
+      const link = pg.locator(`${q('td-meta')} a`).first();
+      c['source link is at least 44 px high'] = (await link.evaluate((e) => e.getBoundingClientRect().height)) >= 44;
+      for (let i = 0; i < 5; i++) {
+        await pg.locator(q('td-next')).click();
+        await sleep(120);
+      }
+      await wait(pg, () => !document.querySelector('[data-testid=td-count]'));
+      await sleep(1200);
+      let s = await stored(pg);
+      c['five quick Next book no card'] = ids.every((id) => !s?.momentSeen?.[id]) && !(s?.momentLog ?? []).length;
+      c['end page shows 0 of 5 read'] = (await pg.locator('.td-done p').textContent()) === '0 of 5 read';
+
+      // zurück auf eine kurze Karte und warten
+      const i = ids.findIndex((id) => id !== MOMENTS[0].id);
+      await pg.locator(q('td-scroller')).evaluate((e, n) => e.scrollTo({ left: n * e.clientWidth }), i);
+      await wait(pg, (n) => document.querySelector('[data-testid=td-count]')?.textContent.startsWith(`${n + 1} of 5`), i);
+      await sleep(4800);
+      s = await stored(pg);
+      c['after waiting exactly this card is booked'] = ids.filter((id) => s.momentSeen[id]).join() === ids[i];
+      await pg.locator(q('td-scroller')).evaluate((e) => e.scrollTo({ left: 5 * e.clientWidth }));
+      c['end page shows 1 of 5 read'] = await wait(pg, () => document.querySelector('.td-done p')?.textContent === '1 of 5 read');
+      c['no page errors'] = errors.length === 0;
+    } catch (e) {
+      c[`run: ${String(e.message).split('\n')[0]}`] = false;
+    }
+    await cx.close();
+    results.push({ name: `${name} dwell`, checks: c });
+  }
+
+  // Fehler in Today: zurück nach Classic und dort bleiben. Zwei Starts ohne Bild: ebenfalls Classic.
+  {
+    const c = {};
+    const { cx, pg } = await run(browser, SIZES[0], POOL);
+    const classic = async () => (await wait(pg, () => !!window.__core?.moment())) && (await pg.locator(q('today-view')).count()) === 0 && (await pg.evaluate(() => localStorage.getItem('core.layout'))) === 'classic';
+    try {
+      await pg.goto(`${url}?now=2026-10-23&seed=3#k=${k}`);
+      await wait(pg, () => !!window.__core?.moment());
+      await pg.evaluate(() => {
+        localStorage.setItem('core.layout', 'today');
+        localStorage.setItem('core.e2e.today-crash', '1');
+      });
+      await pg.reload();
+      c['a crash in Today shows the classic feed'] = await classic();
+      await pg.reload();
+      c['classic stays after reload'] = await classic();
+      await pg.evaluate(() => {
+        localStorage.removeItem('core.e2e.today-crash');
+        localStorage.setItem('core.layout', 'today');
+        localStorage.setItem('core.today.boot.v1', '2');
+      });
+      await pg.reload();
+      c['two starts without a render fall back to classic'] = await classic();
+      await pg.evaluate(() => localStorage.setItem('core.layout', 'today'));
+      await pg.reload();
+      await pg.locator(q('td-count')).waitFor();
+      await pg.reload();
+      await pg.locator(q('td-count')).waitFor();
+      await pg.reload();
+      c['normal reloads never trigger the fallback'] = await wait(pg, () => !!document.querySelector('[data-testid=td-count]'));
+    } catch (e) {
+      c[`run: ${String(e.message).split('\n')[0]}`] = false;
+    }
+    await cx.close();
+    results.push({ name: `${name} crash`, checks: c });
   }
 
   // Keine Texte: direkt "Done for today"

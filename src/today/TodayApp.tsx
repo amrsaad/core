@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../components/Icon';
 import { dayKey, now as clockNow } from '../lib/clock';
+import { lsKey } from '../lib/ns';
 import { diagLog } from '../lib/diag';
 import { AREA_LABEL, isArabic } from '../lib/labels';
 import { dropBlocked, type AppState } from '../lib/state';
@@ -14,21 +15,30 @@ import { focusFilter, readFocus } from '../moments/focus';
 import { formOf } from '../moments/form';
 import { isTakeaway, takeawayParts } from '../moments/phone/takeaway';
 import { recentFromLog } from '../moments/queue';
-import { wordCount } from '../moments/recall';
+import { readMinMs, wordCount } from '../moments/recall';
 import { makeRng } from '../moments/rng';
 import { savedView } from '../moments/saved';
 import { sourceLine } from '../moments/source';
 import { speakerLine } from '../moments/speaker';
 import { cleanText, textParagraphs, versePieces } from '../moments/textfit';
 import type { Moment } from '../moments/types';
-import { applyToggled, saveToggled, seenState } from './book';
-import { cardText, dateLabel, durationLabel, hasApply, loadPlan, minutesFor, planFor, readMinutes, savePlan, type DayPlan } from './pick';
+import { applyToggled, logState, saveToggled, seenState } from './book';
+import { todayRendered } from './guard';
+import { cardText, dateLabel, durationLabel, hasApply, loadPlan, minutesFor, msToMidnight, planFor, readMinutes, savePlan, type DayPlan } from './pick';
+import { dwellMs, dwellStep, loadDwell, newDwell, saveDwell, seenMinMs } from './read';
 import './today.css';
 
-/** So lange (ms) muss eine Karte die sichtbare Seite sein, bis sie als gesehen gilt */
-export const SEEN_MS = 1500;
+/** Nur für den e2e-Test der Fehlergrenze: steht dieser Schlüssel, wirft Today beim Rendern. Die App selbst setzt ihn nie. */
+const CRASH_TEST_KEY = lsKey('e2e.today-crash');
+const crashTest = (): boolean => {
+  try {
+    return localStorage.getItem(CRASH_TEST_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
 
-type Update = (fn: (s: AppState) => AppState) => void;
+type Update = (fn: (s: AppState) => AppState, now?: boolean) => void;
 type View = 'today' | 'library' | 'settings';
 
 interface Props {
@@ -124,6 +134,10 @@ function Card({ m, done, onToggle }: { m: Moment; done: boolean; onToggle: () =>
 }
 
 export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: Props) {
+  if (crashTest()) throw new Error('today crash test');
+  /** Fehler aus dem Zeitgeber der Auswahl: beim Rendern weiterwerfen, damit die Fehlergrenze ihn sieht */
+  const [fatal, setFatal] = useState<{ error: unknown } | null>(null);
+  if (fatal) throw fatal.error;
   const [view, setView] = useState<View>('today');
   const [day, setDay] = useState(() => dayKey(clockNow()));
   const [visible, setVisible] = useState(() => document.visibilityState !== 'hidden');
@@ -134,6 +148,9 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
   const scroller = useRef<HTMLDivElement>(null);
   /** Ziel eines laufenden "Next", damit zwei schnelle Tipps zwei Seiten weit gehen */
   const target = useRef<number | null>(null);
+  /** zusammengezählte Zeit je Karte als sichtbare Seite */
+  const [firstMs] = useState(loadDwell);
+  const dwell = useRef(newDwell(firstMs));
   const byId = useMemo(() => new Map(pool.map((m) => [m.id, m])), [pool]);
 
   useEffect(() => {
@@ -152,26 +169,45 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
 
+  // Bleibt die App über Mitternacht offen: neuer Tag, neue Auswahl
+  useEffect(() => {
+    let t = 0;
+    const arm = () => {
+      t = window.setTimeout(() => {
+        setDay(dayKey(clockNow()));
+        arm();
+      }, msToMidnight(clockNow()) + 500);
+    };
+    arm();
+    return () => window.clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     if (!pool.length) return;
     // Nach den Effekten der App (Umstellen alter IDs), darum einen Takt später
     const t = window.setTimeout(() => {
-      const s = stateRef.current;
-      const at = clockNow().getTime();
-      const free = focusFilter(dropBlocked(pool, s.momentSwipes, at), readFocus(at), at);
-      const ctx = makeCtx({ signals: s.signals, today: day, hour: clockNow().getHours(), attention: newAttention(), position: () => 0, conn: readConn() });
-      const next = planFor(loadPlan(), day, {
-        pool: free,
-        prefs: { areaShares: s.settings.areaShares, weights: s.momentWeights, seen: s.momentSeen, mutedChannels: s.mutedChannels, now: at, ctx },
-        history: recentFromLog(s.momentLog, free),
-        firstOfDay: s.momentDay !== day,
-        rng: makeRng(),
-      });
-      savePlan(next);
-      diagLog.push(`today: plan ${next.text.length} text, ${next.audio.length} audio, ${next.video.length} video`);
-      setPlan(next);
-      setPage(next.page);
-      target.current = null;
+      try {
+        const s = stateRef.current;
+        const at = clockNow().getTime();
+        const free = focusFilter(dropBlocked(pool, s.momentSwipes, at), readFocus(at), at);
+        const ctx = makeCtx({ signals: s.signals, today: day, hour: clockNow().getHours(), attention: newAttention(), position: () => 0, conn: readConn() });
+        const next = planFor(loadPlan(), day, {
+          pool: free,
+          prefs: { areaShares: s.settings.areaShares, weights: s.momentWeights, seen: s.momentSeen, mutedChannels: s.mutedChannels, now: at, ctx },
+          history: recentFromLog(s.momentLog, free),
+          firstOfDay: s.momentDay !== day,
+          rng: makeRng(),
+        });
+        savePlan(next);
+        diagLog.push(`today: plan ${next.text.length} text, ${next.audio.length} audio, ${next.video.length} video`);
+        setPlan(next);
+        setPage(next.page);
+        target.current = null;
+        // Lesezeiten nur zu Karten dieses Plans behalten
+        dwell.current = { ...dwell.current, ms: Object.fromEntries(Object.entries(dwell.current.ms).filter(([id]) => next.text.includes(id))) };
+      } catch (error) {
+        setFatal({ error });
+      }
     }, 0);
     return () => window.clearTimeout(t);
   }, [pool, day]);
@@ -182,20 +218,52 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
   const n = cards.length;
   const onCard = !!plan && view === 'today' && page < n;
 
-  const mark = useCallback(
+  /** Karte lang genug die sichtbare Seite? Dann gesehen (einmal) und ins Leselog, sonst nichts */
+  const book = useCallback(
     (m: Moment) => {
+      const ms = dwellMs(dwell.current, m.id, Date.now());
+      const words = wordCount(cardText(m));
+      if (ms < seenMinMs(words)) return;
       if (!stateRef.current.momentSeen[m.id]) diagLog.push(`seen: ${m.id} via today`);
-      update((s) => seenState(s, m, dayKey(clockNow()), clockNow()));
+      const at = clockNow();
+      // sofort speichern: die Buchung kommt oft beim Verlassen der App
+      update((s) => logState(seenState(s, m, dayKey(at), at), m, dayKey(at), Math.round(ms / 1000), ms >= readMinMs(words)), true);
     },
     [update],
   );
 
+  // Die Zeit läuft nur, solange die App sichtbar und diese Karte die aktive Seite ist
   const current = onCard ? cards[page] : undefined;
   useEffect(() => {
     if (!current || !visible) return;
-    const t = window.setTimeout(() => mark(current), SEEN_MS);
-    return () => window.clearTimeout(t);
-  }, [current, visible, mark]);
+    dwell.current = dwellStep(dwell.current, current.id, Date.now());
+    const rest = seenMinMs(wordCount(cardText(current))) - (dwell.current.ms[current.id] ?? 0);
+    const t = window.setTimeout(() => book(current), Math.max(0, rest) + 20);
+    const leave = () => {
+      if (dwell.current.id !== current.id) return;
+      dwell.current = dwellStep(dwell.current, null, Date.now());
+      saveDwell(dwell.current.ms);
+      book(current);
+    };
+    // direkt am Ereignis: ein eingefrorenes Gerät zeichnet vielleicht erst beim Zurückkommen neu, die Zeit dazwischen zählt nicht
+    const hide = () => {
+      if (document.visibilityState === 'hidden') leave();
+    };
+    document.addEventListener('visibilitychange', hide);
+    window.addEventListener('pagehide', leave);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener('visibilitychange', hide);
+      window.removeEventListener('pagehide', leave);
+      leave();
+    };
+  }, [current, visible, book]);
+
+  // Schutz beim Start (guard.ts): Today steht
+  const rendered = !!plan || !pool.length;
+  useEffect(() => {
+    if (rendered) todayRendered();
+  }, [rendered]);
 
   // Wie beim Lesen im Text-Reiter: nach einer Weile darf der Sync hochladen
   useEffect(() => {
@@ -246,7 +314,6 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
     const el = scroller.current;
     if (!el) return;
     const from = target.current ?? page;
-    if (cards[from]) mark(cards[from]);
     const to = Math.min(n, from + 1);
     target.current = to;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -259,6 +326,7 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
   const card = page < n ? cards[page] : undefined;
   const saved = !!card && !!state.savedMoments[card.id];
   const tasks = cards.filter(hasApply);
+  const readN = cards.filter((m) => !!state.momentSeen[m.id]).length;
 
   const savedList = Object.entries(state.savedMoments)
     .filter(([, e]) => !!e)
@@ -308,7 +376,7 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
                     <Icon name="check" />
                   </span>
                   <h1>Done for today</h1>
-                  <p>{n ? `${n} ${n === 1 ? 'card' : 'cards'} · ${readMinutes(cards)} min` : 'Nothing new today'}</p>
+                  <p>{!n ? 'Nothing new today' : readN < n ? `${readN} of ${n} read` : `${n} ${n === 1 ? 'card' : 'cards'} · ${readMinutes(cards)} min`}</p>
                 </div>
                 {tasks.length > 0 && (
                   <>

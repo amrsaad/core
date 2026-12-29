@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import type { Area } from '../src/types';
 import { emptyState } from '../src/lib/state';
 import type { Moment } from '../src/moments/types';
-import { applyToggled, saveToggled, seenState } from '../src/today/book';
-import { layoutFrom } from '../src/today/layout';
-import { arrange, buildPlan, cardText, dateLabel, durationLabel, hasApply, longestRun, parsePlan, pickText, planFor, readMinutes, type PickInput } from '../src/today/pick';
+import { applyToggled, logState, saveToggled, seenState } from '../src/today/book';
+import { bootDecision, MAX_STRIKES } from '../src/today/guard';
+import { dwellMs, dwellStep, newDwell, seenMinMs, type Dwell } from '../src/today/read';
+import { layoutFrom, stripLayout } from '../src/today/layout';
+import { arrange, buildPlan, cardText, dateLabel, durationLabel, hasApply, longestRun, msToMidnight, parsePlan, pickText, planFor, readMinutes, type PickInput } from '../src/today/pick';
 
 // Runde 111: Auswahl des Tages für das Tagesblatt. Nur erfundene Testtexte.
 const mk = (i: number, area: Area, extra: Partial<Moment> = {}): Moment => ({
@@ -109,6 +111,13 @@ describe('today: Helfer', () => {
     expect(layoutFrom('?layout=today', null)).toBe('today');
     expect(layoutFrom('?layout=other', 'x')).toBe('classic');
   });
+  it('?layout= fällt aus der Adresse, der Rest bleibt', () => {
+    expect(stripLayout('?layout=today')).toBe('');
+    expect(stripLayout('?now=2026-10-23&layout=classic&seed=3')).toBe('?now=2026-10-23&seed=3');
+  });
+  it('Zeit bis Mitternacht', () => {
+    expect(msToMidnight(new Date(2026, 11, 31, 23, 59, 30))).toBe(30_000);
+  });
 });
 
 describe('today: Buchungen', () => {
@@ -127,5 +136,66 @@ describe('today: Buchungen', () => {
     const b = applyToggled(emptyState(), 't1', '2026-12-29');
     expect(b.applyDone?.t1['2026-12-29'].done).toBe(true);
     expect(applyToggled(b, 't1', '2026-12-29').applyDone?.t1['2026-12-29'].done).toBe(false);
+  });
+});
+
+describe('today: Lesezeit bis "gesehen"', () => {
+  /** Folge von [sichtbare Karte oder null, Zeitpunkt] */
+  const run = (steps: [string | null, number][]): Dwell => steps.reduce((d, [id, t]) => dwellStep(d, id, t), newDwell());
+  const seen = (d: Dwell, id: string, words = 10, now = 1e9) => dwellMs(d, id, now) >= seenMinMs(words);
+
+  it('mindestens 4 s, 40 Prozent der Lesezeit, höchstens 20 s', () => {
+    expect(seenMinMs(0)).toBe(4000);
+    expect(seenMinMs(33)).toBe(4000);
+    expect(seenMinMs(100)).toBe(12_000);
+    expect(seenMinMs(167)).toBe(20_000);
+    expect(seenMinMs(5000)).toBe(20_000);
+  });
+  it('schnelles Next bucht nichts', () => {
+    const d = run([['a', 0], ['b', 200], ['c', 400], ['d', 600], ['e', 800], [null, 1000]]);
+    expect(['a', 'b', 'c', 'd', 'e'].filter((id) => seen(d, id))).toEqual([]);
+  });
+  it('genau an der Schwelle', () => {
+    expect(seen(run([['a', 0], [null, 3999]]), 'a')).toBe(false);
+    expect(seen(run([['a', 0], [null, 4000]]), 'a')).toBe(true);
+    expect(seen(run([['a', 0]]), 'a', 10, 4000)).toBe(true);
+  });
+  it('mehrere Besuche zählen zusammen', () => {
+    const d = run([['a', 0], ['b', 2500], ['a', 9000], [null, 10_500]]);
+    expect(dwellMs(d, 'a', 1e9)).toBe(4000);
+    expect(seen(d, 'a')).toBe(true);
+    expect(dwellMs(d, 'b', 1e9)).toBe(6500);
+  });
+  it('verdeckt zählt nicht', () => {
+    const d = run([['a', 0], [null, 1000], ['a', 600_000], [null, 601_000]]);
+    expect(dwellMs(d, 'a', 1e9)).toBe(2000);
+    expect(seen(d, 'a')).toBe(false);
+  });
+});
+
+describe('today: Schutz beim Start', () => {
+  it('zwei Starts ohne Erfolg, der dritte geht nach Classic', () => {
+    let n = 0;
+    for (let i = 0; i < MAX_STRIKES; i++) {
+      const b = bootDecision(n);
+      expect(b.classic).toBe(false);
+      n = b.strikes;
+    }
+    expect(bootDecision(n)).toEqual({ classic: true, strikes: 0 });
+  });
+  it('nach einem Erfolg (Zähler 0) beginnt es von vorn', () => {
+    expect(bootDecision(0)).toEqual({ classic: false, strikes: 1 });
+  });
+});
+
+describe('today: Leselog', () => {
+  const m = { id: 't1' };
+  it('gleiche Form wie im Feed: ein Eintrag je Tag, read bleibt, watched wächst nur', () => {
+    const a = logState(emptyState(), m, '2026-12-29', 4, false);
+    expect(a.momentLog).toEqual([{ id: 't1', day: '2026-12-29', ended: false, watched: 4 }]);
+    const b = logState(a, m, '2026-12-29', 9, true);
+    expect(b.momentLog).toEqual([{ id: 't1', day: '2026-12-29', ended: false, watched: 9, read: true }]);
+    expect(logState(b, m, '2026-12-29', 5, false)).toBe(b);
+    expect(logState(b, m, '2026-12-30', 5, true).momentLog).toHaveLength(2);
   });
 });

@@ -32,6 +32,8 @@ import { parseSaved, queueKey } from './moments/queue';
 import type { Moment } from './moments/types';
 import { setLayout, useLayout } from './today/layout';
 import { TodayApp, TodayLoading } from './today/TodayApp';
+import { TodayBoundary } from './today/TodayBoundary';
+import { writeStrikes } from './today/guard';
 import { Icon } from './components/Icon';
 
 // v1 (Karten) und v2 (Shorts) bleiben im Code, sind aber nicht mehr in der Navigation.
@@ -190,8 +192,15 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leaving]);
 
-  if (today && (!state || vault.status === 'loading' || review === null)) return <TodayLoading />;
+  if (today && (!state || vault.status === 'loading' || review === null))
+    return (
+      <TodayBoundary>
+        <TodayLoading />
+      </TodayBoundary>
+    );
   if (!state || vault.status === 'loading' || review === null) return <div className="vload h-[100dvh]" style={{ background: 'var(--stage)' }} />;
+  // Gesperrt oder ohne Pool kommt Today nie zum Rendern: das ist kein Absturz (Schutz beim Start, today/guard.ts)
+  if (vault.status === 'locked' || vault.status === 'error') writeStrikes(0);
   if (vault.status === 'locked') return <Unlock />;
   if (vault.status === 'error')
     return <Locked text={vault.offline ? 'Offline and nothing saved yet. Open once with internet.' : `Could not load the pool (${vault.message}). The first start needs internet.`} />;
@@ -283,14 +292,16 @@ export default function App() {
         </button>
       )}
       {!peek?.open && (
-        <TodayApp
-          state={state}
-          update={update}
-          pool={vault.pool.moments}
-          onOpen={openInFeed}
-          onClassic={() => setLayout('classic')}
-          settings={<Settings state={state} update={update} replace={replace} moments={vault.pool} skipped={vault.skipped} sync={sync} />}
-        />
+        <TodayBoundary>
+          <TodayApp
+            state={state}
+            update={update}
+            pool={vault.pool.moments}
+            onOpen={openInFeed}
+            onClassic={() => setLayout('classic')}
+            settings={<Settings state={state} update={update} replace={replace} moments={vault.pool} skipped={vault.skipped} sync={sync} />}
+          />
+        </TodayBoundary>
       )}
     </>
   );

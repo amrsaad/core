@@ -166,4 +166,7 @@ export const durationLabel = (m: Pick<Moment, 'start' | 'end'>): string => {
   return s < 60 ? `${s} s` : `${Math.round(s / 60)} min`;
 };
 
+/** Millisekunden bis zur nächsten lokalen Mitternacht */
+export const msToMidnight = (d: Date): number => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime() - d.getTime();
+
 export const dateLabel = (d: Date): string => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
