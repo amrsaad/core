@@ -298,3 +298,25 @@ describe('today: Leselog', () => {
     expect(logState(b, m, '2026-12-30', 5, true).momentLog).toHaveLength(2);
   });
 });
+
+// Runde 112 Nacharbeit: ein Fokus oder eine Sperre blendet Karten nur aus der Neuwahl aus, nicht aus dem bestehenden Plan
+describe('planFor mit gefiltertem Pool', () => {
+  const day = '2026-12-29';
+  const pool = many(30);
+  it('behält Karten, die nur gefiltert sind, und wiederholt sie später nicht', () => {
+    const p = planFor(null, day, input(pool));
+    const q = nextRound(p, input(pool))!;
+    const hidden = new Set(q.text.slice(0, 4));
+    const filtered = { ...input(pool.filter((x) => !hidden.has(x.id))), all: pool };
+    const again = planFor(q, day, filtered);
+    expect(again.text).toEqual(q.text);
+    expect(again.earlier).toEqual(q.earlier);
+    const r = nextRound(again, input(pool))!;
+    expect(r.text.some((id) => q.text.includes(id) || p.text.includes(id))).toBe(false);
+  });
+  it('alle Karten der Runde gefiltert: die Runde bleibt', () => {
+    const p = planFor(null, day, input(pool));
+    const hidden = new Set(p.text);
+    expect(planFor(p, day, { ...input(pool.filter((x) => !hidden.has(x.id))), all: pool })).toEqual(p);
+  });
+});

@@ -41,6 +41,8 @@ export interface PickInput {
   history: readonly Moment[];
   firstOfDay: boolean;
   rng?: () => number;
+  /** Runde 112: der ganze Pool ohne Fokus und Sperren. Ein bestehender Plan wird nur dagegen abgeglichen, sonst fielen Karten bei einem Fokus still aus dem Tag. */
+  all?: readonly Moment[];
 }
 
 /** Die ersten n Momente in der Rangfolge des Feeds */
@@ -154,7 +156,7 @@ export function parsePlan(raw: string | null | undefined): DayPlan | null {
  */
 export function planFor(stored: DayPlan | null, day: string, i: PickInput): DayPlan {
   if (stored && stored.day === day) {
-    const known = new Set(i.pool.map((m) => m.id));
+    const known = new Set((i.all ?? i.pool).map((m) => m.id));
     const text = stored.text.filter((id) => known.has(id));
     if (text.length) return { ...stored, text, page: Math.min(stored.page, text.length) };
     if (stored.earlier.length) return nextRound({ ...stored, text: [], round: stored.round - 1 }, i) ?? { ...stored, text: [], page: 0 };

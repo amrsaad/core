@@ -70,6 +70,7 @@ function pickInput(s: AppState, pool: Moment[], day: string): PickInput {
     history: recentFromLog(s.momentLog, free),
     firstOfDay: s.momentDay !== day,
     rng: makeRng(),
+    all: pool,
   };
 }
 
@@ -315,15 +316,29 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
     };
   }, [ready, n, plan?.day, plan?.round]);
 
-  // Runde 112: die nächste Runde erst ab der letzten Karte berechnen. Der Knopf zeigt genau die Karten, die der Tipp dann bringt.
+  // Runde 112: die nächste Runde erst ab der letzten Karte berechnen, und erst nach der Bewegung (die Auswahl geht bis zu 40 mal über den Pool,
+  // im Rendern mitten im Blättern würde das ruckeln). Der Knopf zeigt genau die Karten, die der Tipp dann bringt.
   // undefined: noch nicht berechnet, null: nichts Neues mehr.
   const nearEnd = !!plan && (n > 0 || plan.earlier.length > 0) && page >= n - 1;
-  const following = useMemo(
-    () => (plan && nearEnd ? nextRound(plan, pickInput(stateRef.current, pool, plan.day)) : undefined),
+  const [ahead, setAhead] = useState<{ day: string; round: number; plan: DayPlan | null } | null>(null);
+  const planRef = useRef(plan);
+  planRef.current = plan;
+  useEffect(() => {
+    if (!nearEnd) return;
+    const t = window.setTimeout(() => {
+      const p = planRef.current;
+      if (!p) return;
+      try {
+        setAhead({ day: p.day, round: p.round, plan: nextRound(p, pickInput(stateRef.current, pool, p.day)) });
+      } catch (error) {
+        setFatal({ error });
+      }
+    }, 300);
+    return () => window.clearTimeout(t);
     // nicht `plan` selbst: es wird bei jedem Seitenwechsel neu
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [nearEnd, plan?.day, plan?.round, plan?.text, pool, state.momentSeen, state.momentSwipes, state.momentWeights, state.mutedChannels, state.settings.areaShares],
-  );
+  }, [nearEnd, plan?.day, plan?.round, plan?.text, pool, state.momentSeen, state.momentSwipes, state.momentWeights, state.mutedChannels, state.settings.areaShares]);
+  const following = plan && nearEnd && ahead && ahead.day === plan.day && ahead.round === plan.round ? ahead.plan : undefined;
   const more = () => {
     if (!plan || !following) return;
     // Nach Mitternacht, bevor der Zeitgeber lief: erst der neue Tag
@@ -389,7 +404,7 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
           ) : (
             <div
               // Runde 112: je Runde ein frisches Element, sonst hält scroll-snap die Endseite fest
-              key={plan.round}
+              key={`${plan.day}:${plan.round}`}
               className="td-main td-scroller"
               ref={scroller}
               data-testid="td-scroller"
