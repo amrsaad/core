@@ -320,7 +320,7 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
   // im Rendern mitten im Blättern würde das ruckeln). Der Knopf zeigt genau die Karten, die der Tipp dann bringt.
   // undefined: noch nicht berechnet, null: nichts Neues mehr.
   const nearEnd = !!plan && (n > 0 || plan.earlier.length > 0) && page >= n - 1;
-  const [ahead, setAhead] = useState<{ day: string; round: number; plan: DayPlan | null } | null>(null);
+  const [ahead, setAhead] = useState<{ day: string; round: number; text: string[]; plan: DayPlan | null } | null>(null);
   const planRef = useRef(plan);
   planRef.current = plan;
   useEffect(() => {
@@ -329,7 +329,7 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
       const p = planRef.current;
       if (!p) return;
       try {
-        setAhead({ day: p.day, round: p.round, plan: nextRound(p, pickInput(stateRef.current, pool, p.day)) });
+        setAhead({ day: p.day, round: p.round, text: p.text, plan: nextRound(p, pickInput(stateRef.current, pool, p.day)) });
       } catch (error) {
         setFatal({ error });
       }
@@ -338,7 +338,7 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
     // nicht `plan` selbst: es wird bei jedem Seitenwechsel neu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nearEnd, plan?.day, plan?.round, plan?.text, pool, state.momentSeen, state.momentSwipes, state.momentWeights, state.mutedChannels, state.settings.areaShares]);
-  const following = plan && nearEnd && ahead && ahead.day === plan.day && ahead.round === plan.round ? ahead.plan : undefined;
+  const following = plan && nearEnd && ahead && ahead.day === plan.day && ahead.round === plan.round && ahead.text === plan.text ? ahead.plan : undefined;
   const more = () => {
     if (!plan || !following) return;
     // Nach Mitternacht, bevor der Zeitgeber lief: erst der neue Tag
@@ -428,16 +428,19 @@ export function TodayApp({ state, update, pool, settings, onOpen, onClassic }: P
                       <p data-testid="td-total">
                         {total} {total === 1 ? 'card' : 'cards'} today
                       </p>
-                      {following && (
-                        <button type="button" className="td-more" data-testid="td-more" onClick={more}>
-                          {following.text.length} more
-                        </button>
-                      )}
-                      {following === null && (
-                        <p className="td-none" data-testid="td-none">
-                          Nothing new left for today
-                        </p>
-                      )}
+                      {/* fester Platz: der Knopf kommt erst nach der Berechnung, darunter darf nichts springen */}
+                      <div className="td-more-slot">
+                        {following && (
+                          <button type="button" className="td-more" data-testid="td-more" onClick={more}>
+                            {following.text.length} more
+                          </button>
+                        )}
+                        {following === null && (
+                          <p className="td-none" data-testid="td-none">
+                            Nothing new left for today
+                          </p>
+                        )}
+                      </div>
                     </>
                   ) : (
                     <>

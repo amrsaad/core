@@ -67,6 +67,7 @@ html:has(.td):has(.td) #ios-edge-band { --edge-base: var(--bg); }
 .td-done p { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--muted); }
 /* Runde 112: nächste Runde */
 .td button.td-more { flex: none; width: 100%; max-width: 584px; height: 52px; margin-top: 24px; border-radius: 26px; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 600; }
+.td-more-slot { width: 100%; min-height: 76px; display: flex; flex-direction: column; align-items: center; }
 .td-done p.td-none { margin-top: 24px; }
 .td-end h2 { display: block; padding: 28px 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
