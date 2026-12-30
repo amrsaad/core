@@ -5,6 +5,7 @@ import App from './App';
 import { logStartup, watchRejections } from './lib/startDiag';
 import { startServiceWorker } from './lib/appUpdate';
 import { startNet } from './lib/net';
+import { dropTodayKeys } from './lib/dropToday';
 import { Preview } from './design/Preview';
 import './design/fonts.css';
 import './design/tokens.css';
@@ -20,6 +21,7 @@ import './components/landscape.css';
 import './index.css';
 
 logStartup();
+dropTodayKeys();
 startNet();
 startServiceWorker(registerSW);
 watchRejections();

@@ -160,7 +160,7 @@ jobs:
           - group: 1
             dirs: pipeline/out/e2e-moments pipeline/out/e2e-desktop pipeline/out/e2e-keyrestore pipeline/out/e2e-sync pipeline/out/e2e-landscape
           - group: 2
-            dirs: pipeline/out/e2e-digest pipeline/out/e2e-background pipeline/out/e2e-preload pipeline/out/e2e-endpage pipeline/out/e2e-swipe pipeline/out/e2e-recallfit pipeline/out/e2e-today
+            dirs: pipeline/out/e2e-digest pipeline/out/e2e-background pipeline/out/e2e-preload pipeline/out/e2e-endpage pipeline/out/e2e-swipe pipeline/out/e2e-recallfit
           - group: 3
             dirs: pipeline/out/e2e-loudness pipeline/out/e2e-offline pipeline/out/e2e-offlinestart pipeline/out/e2e-falseoffline pipeline/out/e2e-tempo pipeline/out/e2e-tempoperf pipeline/out/e2e-videostart pipeline/out/e2e-loadhold pipeline/out/e2e-ytdeck
           - group: 4
@@ -263,13 +263,6 @@ jobs:
           npx vite preview --host 127.0.0.1 --port 4192 --strictPort &
           node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4192/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}process.exit(1)})()"
           node tests/e2e/recallfit.mjs http://127.0.0.1:4192/core/ pipeline/out/e2e-recallfit
-      - name: Tagesblatt Today testen (Runde 111, Umschalten, fünf Karten, Endseite, Library, Rückweg zum Feed; WebKit und Chromium)
-        if: always() && matrix.group == 2
-        timeout-minutes: 8
-        run: |
-          npx vite preview --host 127.0.0.1 --port 4293 --strictPort &
-          node -e "(async()=>{for(let i=0;i<30;i++){try{if((await fetch('http://127.0.0.1:4293/core/')).ok)return}catch{}await new Promise(r=>setTimeout(r,1000))}process.exit(1)})()"
-          node tests/e2e/today.mjs http://127.0.0.1:4293/core/ pipeline/out/e2e-today
       - name: Gleiche Lautheit testen (GainNode je Moment, YouTube nur absenken, kein CORS und HLS unverändert, Settings-Diagnose; Chromium)
         if: matrix.group == 3
         timeout-minutes: 6
