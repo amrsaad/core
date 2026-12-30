@@ -1,5 +1,786 @@
 {
  "source": "arxiv",
  "date": "2026-12-30",
- "records": []
+ "records": [
+  {
+   "sourceId": "arxiv:2612.47187",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47187",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+    "abstract": "Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality. Information available in one representation can help us predict how another will evolve. Many approaches exploit this relationship by mapping the representations into a shared space and predicting their evolution with a single model. Yet the predictive functions best suited to these representations may differ considerably in their structure and inductive biases. We study how to preserve these functions while sharing information across representations. We consider two temporally paired representations of a physical process: high-dimensional perceptual observations and analytic states that capture physical regularities. We learn the perceptual dynamics from data and specify the analytic dynamics through explicit rules. We propose bidirectional function alignment, coupling the two predictors through independently trained adapters. Each adapter allows one predictor to use the other's history to correct errors it would otherwise make in isolation. Given an initial sequence of paired observations and states, the two predictors generate their respective trajectories without further observations. Each prediction then becomes part of the history on which both predictors rely. We analyze when a shared feature space constrains joint prediction and how errors propagate through this feedback loop. Across four settings ranging from controlled simulations to real-world storm nowcasting, the aligned predictors achieve lower mean and final-step errors in both domains than two unified baselines. By disabling each direction in turn, we show that a predictor can benefit from the corrections it supplies. We call for a broader view of multimodal alignment that encompasses both the representations of a process and the functions that predict its evolution."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:59:37Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47187": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47170",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47170",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+    "abstract": "Automatic evaluators choose which robot policy to deploy, yet they are validated by rank correlation with real-robot success over three to eight policies. A rank correlation does not say whether the evaluator's top pick is the best policy or what a wrong pick costs. We introduce a decision-level audit. It reports the pick, its selection regret (how much worse the pick is than the best policy under a human reference), and the uncertainty of both the regret and the reference. We apply it to eight open-weight evaluator configurations on two real-robot benchmarks. On ArmnetBench, two evaluators whose rank-correlation intervals overlap (+0.52 and +0.43) pick the winner and a policy 12.5 success points worse. Neither correlation is significant under an exact permutation test, and counting suboptimal rollouts as successes swaps them and keeps both picks. A scorer that prefers shorter clips detects success better than every evaluator, yet its pick costs 18.2 points. On RoboArena, we use double-blind human comparisons over 5,106 episodes of seven policies. Every evaluator with a positive rank correlation picks the reference winner or a near-tied runner-up when it sees the exterior camera, so these picks cost little. Of 36 published evaluator-reality correlations over four or more policies, 25 cannot rule out zero. Each finding rests on one benchmark, and the RoboArena cost analyses are exploratory. We release the code, the human reference, and a report-card script at https://github.com/dongdongbh/selection-regret."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:53:44Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47170": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47164",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47164",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+    "abstract": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act. It remembers evidence that is no longer visible, infers rules from the outcomes of its actions and controls the robot through Adaptive Keypose, a text-based action representation that specifies how to move and when to request feedback. Our data engine provides supervision for all three abilities by recording what an expert observes, remembers and decides throughout each demonstration. After just 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, a single checkpoint achieves 93.1% success on RoboMME, scores 33.8 on the Mind2Act World Clean validation split and reaches 71.5% success on LIBERO-PRO. WoRV-0 uses about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. Our model weights, code, and data are available at https://worv-ai.github.io/worv-0"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:51:40Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47164": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47157",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47157",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Federated Multimodal Learning for Multilabel Thoracic Disease Classification with LLaVA-Med",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Federated Multimodal Learning for Multilabel Thoracic Disease Classification with LLaVA-Med",
+    "abstract": "Automated multilabel thoracic disease classification has substantial clinical value, yet multimodal data and patient privacy constraints complicate AI deployment. We present a federated multimodal learning framework for classifying 14 thoracic conditions using chest X-rays, free-text radiology reports, and structured patient metadata from MIMIC-CXR-JPG, MIMIC-CXR, and MIMIC-IV. We systematically benchmark two embedding pipelines across seven federated aggregation strategies (FedAvg, SCAFFOLD, FedProx, FedNova, FedAdam, FedYogi, and FedAdagrad): a baseline combining independent unimodal encoders (DenseNet-121 and BioBERT) and a medical vision-language model (LLaVA-Med) for joint image-text encoding. Both pipelines use frozen encoders and federated training of lightweight classification heads, keeping patient data local. Experiments under subject-wise client partitions demonstrate that joint vision-language representations consistently outperform independent unimodal features across federated settings. FedAvg achieves the best performance with LLaVA-Med (98.53% micro F1, 97.63% macro F1, and 98.68% AUROC), while SCAFFOLD achieves the best baseline performance (94.15% micro F1, 90.20% macro F1, and 89.26% AUROC). These findings demonstrate the effectiveness of domain-specific joint vision-language representations for privacy-conscious, report-informed federated multilabel thoracic disease classification."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:48:09Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47153",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47153",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Trojan Workers in Decentralized LLM Inference",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Trojan Workers in Decentralized LLM Inference",
+    "abstract": "Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill switch. Because the weights are public, a defender can join the swarm with a honeypot (Trojan) worker hosting one interior layer to quietly sabotage generated code. Prior work assumes peer-to-peer activation monitors easily catch fake workers. We test whether a Trojan worker can evade those monitors and still achieve defensive disruption. We run an exact local simulation of layer-sharded inference on two open-weight models (Ministral-3-8B and Qwen3-4B) and evaluate generated Python programs in an isolated unit-test sandbox. Our stealthy Trojan worker estimates the next token from its single layer's hidden state alone, then nudges activations strictly along directions typical of normal runs and within normal magnitude bounds. Our single-layer Trojan strategy succeeds at both evading statistical anomaly monitors and altering generated code. Aligning edits with normal activation directions drops per-token detection AUROC from near-perfect on random or norm-matched noise down to near-chance, avoiding rollback alarms so most tokens still flow through the Trojan worker. These stealthy edits alter generated Python programs on roughly half to over two-thirds of affected tasks and break working solutions, though aggregate pass@1 stays flat on compact 4B-8B models because breaking working programs is offset by flipping failing outputs into passing. Overall, single-layer monitor evasion with active output perturbation is achievable in layer-sharded swarms, leaving net functional sabotage to be tested on larger models or with coordinated multi-layer workers."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:47:22Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47153": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47147",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47147",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+    "abstract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:44:12Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47147": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47136",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47136",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Grounding Video Understanding in 4D Motion Evidence",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Grounding Video Understanding in 4D Motion Evidence",
+    "abstract": "Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion. A key challenge is establishing how a scene changes across frames and connecting those dynamics to the objects and events referenced by a question. To address this challenge, we propose a training-free framework that grounds video understanding in motion evidence from a frozen 4D perception model. Our query grounding localizes the relevant objects over time, while object-initialized point tracking establishes correspondences across frames. These correspondences support measuring the motion of these objects and how it changes over the video. We further incorporate camera motion and organize these complementary observations into query-grounded motion evidence. By connecting geometric measurements to the objects and events in the question, this evidence provides VLMs with an explicit basis for motion reasoning alongside the video's visual context. Experiments across five video benchmarks and five VLMs demonstrate substantial gains in motion understanding and reasoning, outperforming visual prompting and supervised fine-tuning on average. Averaged over these models, accuracy increases from 31.27% to 40.15% on TOMATO, and macro AP on CameraBench increases from 33.70% to 60.21%. Further analyses show that explicit directional meaning and quantitative magnitude are complementary, highlighting the importance of how geometric information is organized for language-based reasoning. The project page is available at https://xuejunzhang2002.github.io/4d-motion-evidence/"
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:35:23Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47136": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47121",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47121",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+    "abstract": "Large Language Models (LLMs) are widely used for distributed inference, where separate instances of the model, each serving their own users, such as LLM-powered devices across a hospital's wards or agents from a multi-agent system. Ideally, each of these instances needs safety guardrails trained centrally on labelled data. However, these data are often inaccessible across deployments due to privacy and data-sharing constraints and dedicated guard models are often too large to run alongside small, locally deployed models. Hence, this paper presents Federated Inference Guardrail (FIG), a framework in which LLM deployments contribute their activation statistics across harmful and benign data classes captured during inference to build a shared guardrail in a closed form and in a single round, without prompt sharing and with no iterative optimizations. Across two model families and three safety tasks, FIG matches a centrally trained probe on all data, improving AUPRC by up to 2.6x over a guardrail built by a single deployment alone, and outperforms dedicated guard models while adding over 40x less latency. Within FIG, adding noise once to the shared statistics comes within 0.015 AUPRC of differentially privacy training (DP-SGD) at a strong privacy, in one round instead of about 1,200 training rounds."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:27:29Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47121": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47113",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47113",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Stochastic Geometric-Based Modeling for Partial Offloading Task Computing in Edge-AI Systems",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Stochastic Geometric-Based Modeling for Partial Offloading Task Computing in Edge-AI Systems",
+    "abstract": "This paper proposes a cooperative framework for resource allocation in multi-access edge computing (MEC) under a partial task offloading setting, addressing the joint challenges of learning performance and system efficiency in heterogeneous edge environments. In the proposed architecture, selected users act as edge servers (SEs) that collaboratively assist others alongside a central server (CS). A joint optimization problem is formulated to integrate model training with resource allocation while accounting for data freshness and spatial correlation among user tasks. The correlation-aware formulation penalizes outdated and redundant data, leading to improved robustness against non-i.i.d. distributions. To solve the NP-hard problem efficiently, a projected gradient descent (PGD) method is developed. The simulation results demonstrate that the proposed cooperative approach achieves a balanced delay of 0.042 s, close to edge-only computing (0.033 s) and 30% lower than the CS-only mode, while improving clustering accuracy to 99.2% (up to 15% higher than the baseline). Moreover, it reduces the central server load by nearly half, ensuring scalability and latency compliance within 3GPP limits. These findings confirm that cooperation between SEs and the CS substantially enhances reliability and performance in distributed Edge-AI systems."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:25:06Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47111",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47111",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI",
+    "abstract": "It seems that a new pattern has been settling in mathematics: results obtained with AI models are announced together with a formal version for proof assistants, while academics and experts struggle reading the proofs and understanding them. Terence Tao describes this as a transition from scarcity to abundance of proofs. The ensuing debates - whether technical, institutional or epistemological - mostly seek new shared values and practices, while barely touching a prior unexpressed question: what mathematics is. We suggest thinking of mathematics as an ellipse with two foci. One focus, production, cares about expanding the corpus of formalized knowledge. Another focus, understanding, cares about appropriating and reinterpreting it for peers in mathematics or in other disciplines, for society and for the generations to come. We propose a brief historical summary to argue that, for centuries, the two foci coincided in practice: mathematics looked like a circle with the humans at its center. Mathematical formalism, developed at the beginning of the modern era to free the human mind from calculation, opened the way to separating the two foci, which nonetheless remained almost overlapped. AI pulls the foci clearly apart. Mathematics does not split into two disciplines: it can be described as one curve, with two visibly distinguished foci. More precisely, we argue that mathematical objects exist on the trajectory drawn by the two foci: their mode of being requires two distinct and equally legitimate kinds of work, each with its own felicity conditions."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:23:06Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47111": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47105",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47105",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+    "abstract": "Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving the GPU underutilized. To address these bottlenecks, we introduce EchoCUA, a lossless acceleration system that reuses earlier responses to accelerate decoding and repurposes post-action waits for speculative early inference. During decoding, EchoCUA merges candidate continuations retrieved from earlier responses with those from a lightweight draft model into a speculation tree verified in a single forward pass. After each action, EchoCUA uses adaptive visual stabilization to release screenshots promptly while concurrently prefilling shared context and launching speculative inference on candidate screenshots. Experiments on OSWorld and MobileWorld show that EchoCUA achieves a 1.55x-3.09x decoding speedup and reduces end-to-end task time by 39.7-53.8% over the autoregressive baseline while preserving task success rate."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:18:49Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47103",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47103",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Extraction of Adverse Drug Events Using Knowledge-enhanced Transformer-based Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Extraction of Adverse Drug Events Using Knowledge-enhanced Transformer-based Models",
+    "abstract": "Adverse drug events (ADEs) pose a significant challenge to patient safety and call for advanced methods to identify and extract them from clinical notes. We investigate two innovative approaches to improving ADE extraction. The first uses biomedical knowledge graphs to guide model training through embedding space mapping. The second uses GPT to augment the training data and thereby distill knowledge from a large language model (LLM). Extensive experiments on the 2018 n2c2 dataset demonstrate that both approaches improve ADE detection while maintaining or improving model efficiency. Our findings suggest that integrating external knowledge and using LLMs for data augmentation can significantly improve both the accuracy and the memory efficiency of ADE extraction."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:18:09Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47103": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47086",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47086",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture",
+    "abstract": "Most interpretability methods inspect language models through collections of local probes or single-behavior interventions, making it difficult to study how a model's entire latent space supports ongoing computation. We introduce Synthetic Corpus Callosum, a generative affine relay that connects the early layers of one frozen language model to the upper layers of another through a single static affine map $z_t = Wx_t + b$. Using strictly causal cross-tokenizer alignment and full-vocabulary output KL distillation through the frozen reader, we bridge frozen models across distinct families, tokenizers, attention architectures, and scales up to 31B parameters without updating either backbone. Unlike prior stitches limited to perplexity or multiple-choice scoring, our relays generate autonomously at near-native quality on demanding reasoning benchmarks -- reaching 82.2% on GSM8K at 30B scale and 75.8% on MATH-500 across scales via pure distillation, while matching the 31B donor's single-order likelihood accuracy on GPQA Diamond (42.9%) -- and generalize zero-shot across languages and visual inputs. This framework contains Plato's Key as a single-position special case, redirecting factual recall zero-shot without swap supervision. Treating $W$ as a direct causal instrument reveals that end-to-end re-embedding through a rank-64 bottleneck (2.5% of 2,560 hidden width) already reaches 66.4% SQuAD and 58.6% GSM8K on matched within-family splits. Together with directional and task-stratified rank analyses, this motivates the Rank of the World conjecture: even if the shared Platonic representation of world structure is intrinsically nonlinear, it can be linearly embedded into a compact, task-stratified linear ambient subspace transferable across models."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:10:01Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47086": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47085",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47085",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+    "abstract": "A true fact about the wrong entity can steer a transformer toward a wrong answer. We study this failure in a controlled two-step reasoning task that composes two independent random functions. The first maps the queried entity to an intermediate value, and the second maps this value to the final answer. An optional suggestion in the prompt proposes the intermediate value. We call a true first-step relation about another entity that matches an incorrect suggestion a false witness. Our equal-function test changes whether this relation is present while preserving every entity's correct final answer. Across 16 two-layer transformers trained from different seeds and tested halfway through training, adding a false witness raises the mean rate of following the incorrect suggestion, from 20.1% to 41.3%. Activation patching identifies the attention mechanism behind this effect. Query-key matching favors the irrelevant entity, and its value vector supplies the answer. Replacing the query alone can recover the correct answer. Models become accurate on inputs without suggestions before they learn to resist incorrect suggestions. In matched training experiments, giving each entity access to its own final answer in the first attention layer raises accuracy under incorrect suggestions from 38.3% to 98.9%. The false-witness effect also appears in 12 pretrained language models. In Qwen3-14B, one irrelevant record raises the rate of following an incorrect suggestion from 57.1% to 91.3% despite 99.5% accuracy without suggestions. Interventions in two language models show the same roles for queries and keys."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:09:46Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47085": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47083",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47083",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+    "abstract": "Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight. Recent work monitors and steers this evaluation awareness (EA) with standard interpretability tools. However, such tools are only useful if EA benchmarks capture a representation that is disentangled from input confounds such as prompt register, concentrated for easy control, shared across benchmarks to generalise to unfamiliar environments, and causally used by the model. We test this against register controls, which mimic the benchmarks' surface contrasts without evaluation vocabulary. Across two reasoning-model families, the controls rival the benchmarks in monitoring, geometry and, partly, steering, and benchmarks align more with them than with each other. Current EA benchmarks might thus measure their own contrasts rather than a shared phenomenon."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:08:07Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47083": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47078",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47078",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Shall be machined: A Framework for Reliable Generative AI over Industrial Governance Documentation",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Shall be machined: A Framework for Reliable Generative AI over Industrial Governance Documentation",
+    "abstract": "A highly increasing interest for exploiting Generative AI has placed large language models (LLMs) at the center of many current solutions to a variety of information access and cognitive offloading tasks. Although these models seem to exhibit advanced capabilities in solving many of these needs, the limitations of LLMs sustain a comparable level of research interest. The implications of these drawbacks extend to domains of application where the strict quality of the predictions generated by LLMs becomes crucial for risk-averse decision making. Within this space of problems, we propose a plug-and-play framework to study the performance of LLMs for a rich ensemble of prompting strategies when approaching self-supported question answering, aimed at reducing the exposure to the risk associated with subpar responses for highly sensitive decisions. A rigorous experimentation is carried out over a test collection of realistic cases from industrial governance documentation in energy domain, dedicatedly built for this work. We verify the tendency of LLMs to sufficiently align with persuasive statements, where sycophancy phenomena manifests as a double-edge sword. While it enables incorporating domain-specific external knowledge into an LLM to complement its powerful generative abilities, it also allows for undesired manipulation of the generated response, either malicious or unintentional. Additionally, we exploit self-reported LLM confidence to measure the correctness of an answer for a question and then approach its prediction during inference."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T18:06:09Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47064",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47064",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Discovering Efficient Formulas from Code World Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Discovering Efficient Formulas from Code World Models",
+    "abstract": "Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL Shading Language (GLSL). Without external asset files or precomputed lookup textures, these world modeling codes simulate classical, quantum, and relativistic physical laws directly at runtime. Yet when closed-form expressions are unknown or unstable in single-precision shaders, coding models fall back to coarse numerical loops such as Newton iteration, Riemann quadrature, and fixed-step trajectory integration. These runtime loops inflate arithmetic cost. They also introduce discretization banding, horizon staircases, and secular trajectory drift. We study automatic discovery of closed-form analytical laws from executable world modeling codes. Our autonomous neuro-symbolic agent mines physical simulation loops from open-source worlds and synthesizes converged continuum reference solvers. It verifies dimensionless coordinate reductions via a nearest-neighbor sufficiency test, actively samples curved singular boundaries, and pairs symbolic regression with interval-arithmetic pole certification. Evaluated across 3,183 standalone single-HTML repositories and 32 physical kernels in eight domains, our discovered formulas cut arithmetic cost by over an order of magnitude while surpassing the continuum accuracy of the original finite-step loops on over half of all tasks. Dropping certified formulas back into complete standalone worlds delivers large runtime speedups and removes visual discretization defects."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:59:47Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47064": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47059",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47059",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+    "abstract": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector. For multi-head latent attention (MLA) targets, an MLA BIFOCAL drafter shares one compressed layout across near and far states. However, MLA drafting can increase compute-bound overhead at large batch sizes, and unaligned near-far KV mixing works only on MLA targets: on grouped-query attention (GQA) targets, combining independent private and target KV in one softmax starves final-layer far attention. To enable GQA drafting, we introduce BIFOCAL-ANCHOR, which aligns near and far subspaces via learned local residuals on the target KV basis. At 128K tokens, both designs cut private draft KV by over 99.6% without host offload. On LongCat-Flash-Lite, BIFOCAL achieves the highest acceptance across five long-context retrieval and agent benchmarks and serves 96 concurrent 64K-128K requests faster than host-offloaded HiDraft. On Qwen3-4B/8B, BIFOCAL-ANCHOR delivers strong long-context acceptance across eight benchmarks and higher concurrent 128K inference efficiency."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:56:38Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47046",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47046",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
+    "abstract": "Dynamic benchmarking is an essential research direction in the evaluation of large language models (LLMs) to avoid data contamination. Although existing works have proposed LLM-based methods for dynamic benchmarking, a unified paradigm for performance comparison among different LLMs remains lacking, which hinders researchers from model selection for specific domains and tasks. To address this challenge, we propose a comprehensive evaluation suite called DyBenchEval, including a novel seed dataset across 4 domains and 7 tasks as well as multi-aspect evaluation metrics. A cross data filling method is utilized for high-quality data augmentation with domain/task-level similarity, aiming to overcome the data scarcity problem. For automatic metrics, we consider coherence, correctness, and diversity of LLM-generated evaluation samples, simultaneously measuring the respective quality of generated questions / answers and the relationship between them. Extensive experimental results on DyBenchEval reveal deficiencies in 11 mainstream closed-source and open-source LLMs when dealing with dynamic benchmarking across different domains and tasks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:53:27Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47046": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47041",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47041",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+    "abstract": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-state rollback keep the GPU waiting. We present ZeroLattice, a standalone C++20 and CUDA engine that keeps the entire 95B model inside 32 GB of VRAM with zero host weight offload under a locked 420 W power cap. It combines mixed-precision compression with two-stream execution, fast vocabulary screening, 2-bit sparse KV compression backed by Linux hugepage and NVMe tiers, and a compressed speculative drafter with exact recurrent rollback. On stock clocks, ZeroLattice reaches 320-333 tok/s raw decode (1.58-1.64x vs. llama.cpp), 10k tok/s prefill, 1,830 tok/s bit-exact code edits, and 2M-token single-GPU context residency. Across public benchmarks it scores 93.33% on AIME 2025, 89.33% on LiveCodeBench v6, resolves 39/50 first-pass (41/50 post-retry) on SWE-bench Verified faster than llama.cpp, and completes 3,382 zero-error requests in a 25-minute soak. We release the open v1.0.0 engine, kernels, weights, and reproducible benchmarks."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:50:29Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47039",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47039",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "TickSSM 4: Bounded-Drive Oscillatory State Space Models for Full Limit Order Book Microstructure Forecasting",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "TickSSM 4: Bounded-Drive Oscillatory State Space Models for Full Limit Order Book Microstructure Forecasting",
+    "abstract": "Trade-only continuous-time state space models (SSMs) offer O(1) streaming memory on irregular financial streams but miss multi-level limit order book (LOB) liquidity, oscillatory order-flow dynamics, bounded unseen-asset stability, and spread-crossing execution realism. We introduce TickSSM 4, a compact L2+trade model family (Nano 178.6K, Micro 389.0K, and Base 1.43M requiring 11.4 to 72.0 KB of O(1) FP32 state), built around four components: a scale-invariant 10-level L2 + book-delta (ΔB_t) spatial encoder; a Bounded-Drive Oscillatory ZOH block pairing real exponential and 2x2 damped rotary complex modes under a convex tanh drive that provably guarantees |s_t^{(r)}| <= 1 and ||z_t^{(c)}||_2 <= \\sqrt{2} (cutting unseen-asset peak state norm 10.1x from 9.63 to 0.96); a residual hybrid GRU with exact Log-HAR anchoring; and an execution-aware multi-horizon head accelerated by fused FP32 Triton kernels (21x to 52x faster than PyTorch loops, 0.00 carry error). On 3.53M Near-OOT events (Jun 2025, unseen DOGE/XRP), all three tiers beat HAR-L2, 74-feature LightGBM-L2 (+670.8 bps), Ridge-L2, frozen 3.54M TickSSM 3 (-554.7 bps), and matched DeepLOB-GRU (+782.0 bps) on 60s net-of-spread PnL, reaching +1,015.0 bps (Base) and +992.1 bps (Nano INT8). Under 4 to 6 month Far-OOT stress (8.37M events, unseen SUI/AVAX), every baseline turns negative (-398 to -813 bps) while TickSSM 4 Base INT8 stays profitable (+344.4 bps, QLIKE 0.210). On 21-month OOT 60-day SUIUSDT, Base achieves +0.816 pooled VolIC and 0.346 QLIKE (3.42x lower than TickSSM 3)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:49:21Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47037",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47037",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "When Is Branching Structure Learnable? Detection and Assignment Thresholds from Sparse Longitudinal Data",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "When Is Branching Structure Learnable? Detection and Assignment Thresholds from Sparse Longitudinal Data",
+    "abstract": "Many sequential processes share an early course and then split into distinct branches. Algorithms that learn such branching structure are widely used, but it is not known how much data they need, or when a learned split could have been told apart from a single unbranched course. We answer this in the setting where each observation's position along the progression (its progression time) is known. We show that a matched-filter summary loses no information, so that the timing of observations matters only through a single per-unit exposure $R$, and the problem is governed by the signal-to-noise ratio $β^2=δ^2R/σ^2$, where $δ$ is the branch separation and $σ$ the noise level. Learning the structure then splits into three tasks with different thresholds: detecting a branch needs $β^2=Θ(\\sqrt{p/n})$, assigning most units needs $β=Θ(1)$, and assigning every unit needs $β^2\\approx2\\log n$. As the number of units $n$ grows, the first falls, the second is unchanged, and the third rises. We prove matching bounds for detection, an impossibility result and a spectral algorithm for assignment, and show that the impossibility results hold when progression time must be learned. Without a noise model, detection depends on how units deviate from the trunk, and when the deviations are only known to be unimodal it is no easier than assigning most units.With four observations per unit, archetypal analysis, Slingshot, and a deep clustering model report a branch in 45--100\\% of draws on no-branch controls from a turbofan simulator and lineage-traced cells, whereas our test reports none and detects the true branch with sufficiently many observations."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:48:57Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47036",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47036",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "On JEPA Isotropy",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "On JEPA Isotropy",
+    "abstract": "We study the empirical risk minimization (ERM) of linear Joint-Embedding Predictive Architecture (JEPA) and identify its key conditions for optimality. By casting the embedding bottleneck as a rank constraint, we formulate JEPA as a reduced-rank regression problem and study ERM via standard oracle inequality. We show that JEPA's oracle risk decreases as its encoder retains more features until it saturates at the bottleneck. Complementarily, JEPA's excess risk is governed by the spectrum of its predictions. JEPA thus reaches optimality at a flat prediction spectrum without requiring an isotropic embedding. We term these conditions predictive isotropy and encoder isotropy, respectively. We establish that the former, enforced by a regularizer, subsumes canonical JEPA designs based on the latter. Experiments corroborate our theory, and our regularizer lowers the test risk and generalization gap of the existing paradigm."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:48:11Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  },
+  {
+   "sourceId": "arxiv:2612.47027",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47027",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Orbit: State Tracking with Orthogonal and Triangular State-Space Models",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Orbit: State Tracking with Orthogonal and Triangular State-Space Models",
+    "abstract": "We study state tracking where tokens name group elements and targets depend on their running product. We prove that some continuous stack of $d$ linear-recurrent layers with given block sizes decides a finite group if and only if it has a subgroup chain of length $d$ whose successive coset actions are quotients of finite groups of orthogonal matrices with these block sizes; uniformly decaying blocks add nothing, and simultaneously triangularizable transitions, such as Mamba-3's commuting ones, leave exactly the solvable groups of derived length at most $d$. For rigid motions the least number of triangular levels of an exact tracker with a write is one for the start seen from the moving frame, two for the world-frame position. Orbit layers have one level of rotation blocks (Orbit-O) or two with a coupling (Orbit-T). Trained without decay, one layer solves $A_5$ and $S_5$ at the least rotation block sizes, and only Orbit-T is accurate on the world-frame position. In 250M- and 500M-parameter language models, Orbit-O with commuting blocks, block-wise decays, gates and Mamba-3's MIMO lift has the lowest test loss, 0.0071 and 0.0018 nats below Mamba-3 MIMO and further below Gated DeltaNet-2. Without the lift, non-commuting blocks give no lower loss."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:44:34Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47027": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47016",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47016",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",
+    "abstract": "Streaming vision-language models (VLMs) must retain visual evidence online before a query arrives under strict persistent-byte and active-token bounds. Prevailing caches adapt token eviction, cumulative attention, or prototype merging without isolating write rules from spatio-temporal granularity, readout formatting, and frozen decoder ceilings. We formulate post-projector visual-token memory under a hard dual-budget contract (<= 2.00 MiB persistent state, 139:1 compression on 1,112-frame 224x224 streams; active readout B <= 512 tokens) and introduce Set-Conditioned Event-Evidence Utility Memory (SEU-Mem), pairing an uncompressed recent FIFO with a discrete event bank, 16-byte four-scalar headers, bounded [0,1]^8 set features, and non-blending BoundaryKeep linking. Across >280,000 evaluations on Qwen2.5-VL-3B-Instruct spanning four-regime stress panels, EgoSchema-500, and StreamingBench-1375, three empirical laws emerge. First, eliminating sequential index truncation and hidden tanh saturation (93.75% -> 0.00%) lifts zero-parameter SEU-Prior to 43.75% (Main-96), 33.72% (T1-952), and 47.20% (EgoSchema-500); 10-seed counterfactual learning raises internal recurrence exactness (44.17% -> 65.83%) yet shifts QA by <= 1.20 pp. Second, iso-byte spatial-to-temporal pooling (64 -> 16 tokens/slot, 7 -> 25 timepoints at 3.09 ms/frame) lifts all six policy families on EgoSchema-500 (+1.40 to +3.60 pp; exact-448-token check +3.00 pp), while improving discrete-slot policies (+1.00 to +10.77 pp) and degrading prototype mergers (KeyRec -2.05 pp, SelectStream -4.41 pp) on T1-952. Third, doubling storage (S=512 -> 1,024) raises cue retention (30.94% -> 40.83%) but drops QA by -7.61 pp via softmax dilution, whereas pure-visual MMR readout (128 tokens) gains +3.12 to +7.81 pp and in-budget relational text causes visual displacement (-14.58 pp) and numeric interference (-62.50 pp)."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:41:30Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47016": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47009",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47009",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Russian and Brazilian draughts are solved",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Russian and Brazilian draughts are solved",
+    "abstract": "We prove that both Russian and Brazilian draughts, two relatives of checkers, are draws: From the starting position, neither player can force a win. For each game, a computer search linked the starting position to tables of solved endgames with more than 600 billion positions. We generated certificates with over a billion small claims, each checkable by looking one move ahead. Several verifying programs checked all certificates and endgame tables. One of them, written in Lean, has a formally verified proof that it can accept only if the game is a draw. Anyone can repeat these checks without repeating the search."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:37:50Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47009": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.47006",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.47006",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "MemResidue: Measuring Risk Propagation in Evolving Agent Memory",
+    "abstract": "Persistent memory reuses experience across tasks, creating a channel for risk to travel across memory updates. A safe current outcome can coexist with memory that retains source-related risk. We call this retained state memory residue. The MemResidue Test follows three tasks in Answer and Execution tracks, hides the original source after the first task, and pairs branches that retain or remove a generated memory carrier before retrieval. With the original scoring configuration (18 models, 191 cases), Formation averages 65.1% in Answer and 32.6% in Execution. Retaining the carrier increases Gen2 residue by 12.2 and 5.8 percentage points, respectively; behavioral effects are larger in Answer and smaller and more heterogeneous in Execution. Human reconstruction, lineage controls, and carrier-dose tests provide complementary measurement validation. SafePrompt reduces Gen2 residue, while memory screening also changes later exposure. Evaluations integrating the structured-memory system A-MEM, the memory defense A-MemGuard, and the content-updating memory system Mem0 show positive average propagation contrasts across the tested configurations, extending the diagnostic to practical memory-management and defense mechanisms. These diagnostics measure source-related written state separately from behavior; they do not isolate risky spans or establish future harm."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:33:15Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.47006": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.46991",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.46991",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Neurodegenerative Medication Recommendation via Knowledge-Guided Stepwise Optimization",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Neurodegenerative Medication Recommendation via Knowledge-Guided Stepwise Optimization",
+    "abstract": "Adapting medication regimens to the evolving needs of patients with neurodegenerative diseases remains challenging. Existing approaches primarily predict medication combinations, while the integration of disease-specific medical knowledge into sequential prescription revision remains less explored. To address these limitations, we propose Stepwise Credit for Optimizing Regimen Edits (SCORE), a knowledge-guided reinforcement learning framework that integrates longitudinal patient representations with disease-specific medical knowledge to enable state-dependent prescription revision through explicit medication editing. We further develop Stepwise Group Relative Policy Optimization (Stepwise GRPO), which combines trajectory-level evaluation with fine-grained feedback on individual medication edits to improve credit assignment. Experiments on PPMI, NACC, and ADNI show that SCORE outperforms 18 representative baselines, improving Jaccard similarity over the strongest baseline in each cohort by 1.95-2.31 percentage points under balanced evaluation and 3.08-12.45 percentage points under exact-next-change evaluation. Ablation studies demonstrate the contributions of knowledge enhancement, structured prescription revision, and stepwise optimization. Further analyses characterize the trade-off between prescription agreement and predicted drug-drug interaction rates."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:22:31Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.46991": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.46990",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.46990",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+    "abstract": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried it; receivers could use Python to analyse the rendered image but had no access to the SVG source. We evaluated 42 sender-receiver pairs across seven models, four of them open-weight. Without hints, the strongest receiver, GPT-6 Astra, recovered 54.5% of free-choice messages hidden by other models. A separate VLM judge verified encodings by attempting to recover the hidden messages using the SVG source and the sender's notes: on verified free-choice images, receivers recovered natural phrases 3.9 times as often as random strings. Across both encoding conditions, receivers' explanations pointed to the visual details that carried the message in 48.7% of failed decoding attempts on verified images. On 190 verified free-choice images, providing the sender's notes raised recovery by 22.6-48.4 percentage points across receivers, with the largest gains on random strings; simply confirming the presence of a message yielded no statistically significant improvement. We also tested whether two separate VLMs could detect hidden messages; when explicitly prompted to look for them, these models flagged 72.3-88.8% of images containing a message at a false-alarm rate of at most 5%."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:22:08Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z",
+   "urlChecks": {
+    "https://arxiv.org/abs/2612.46990": 200
+   }
+  },
+  {
+   "sourceId": "arxiv:2612.46971",
+   "source": "arxiv",
+   "area": "brain",
+   "topic": "ki-allgemein",
+   "url": "https://arxiv.org/abs/2612.46971",
+   "urlStatus": 0,
+   "api": {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&start=0&max_results=30",
+    "status": 200
+   },
+   "title": "An Audited LLM Framework and Synthetic Text Dataset for Structuring Rectal Cancer MRI Narratives",
+   "publisher": "arXiv",
+   "year": 2026,
+   "content": {
+    "title": "An Audited LLM Framework and Synthetic Text Dataset for Structuring Rectal Cancer MRI Narratives",
+    "abstract": "Objective: To develop an auditable framework and paired synthetic dataset for evaluating the conversion of rectal cancer MRI staging narratives into structured reports. Materials and Methods: A template based on European Society of Gastrointestinal and Abdominal Radiology recommendations, reviewed by a senior radiology resident, guided rule-based generation of structured records, of which 1,000 were selected by stratified sampling. To simulate reporting variation, the records incorporate conditional missing values, implicit nulls and unit conversions from cm to mm. Narratives were generated with GPT-4.1 and audited with DeepSeek-R1-0528, which rewrote those with major mismatches (n=14). Human review covered the generation rules and 20 structured-narrative pairs. Six model configurations (one proprietary, five open-weight) were scored on extracting the structured fields from a pre-release version of the corpus. Results: The released CSV file pairs 1,000 narratives with 25 structured target fields; code and metadata are open. Mean F1 ranged from 0.68 to 0.91 across the 24 categorical and numeric fields and from 0.70 to 0.91 across the mandatory subset, and cosine similarity for the single free-text field from 0.85 to 0.92; Phi-4, BioMistral-7B-DARE and Llama-3.3-70B-Instruct performed within 0.03 F1 of the proprietary baseline. Discussion: The corpus targets post-interpretation structuring of the radiologist's documented narrative and contains text only. Agreement with generated labels does not establish accuracy on real clinical narratives. Conclusion: The framework and corpus provide an openly available synthetic resource for stress-testing narrative-to-schema extraction, pending validation on real reports."
+   },
+   "meta": {
+    "kind": "fresh",
+    "published": "2026-12-29T17:11:26Z"
+   },
+   "fetchedAt": "2026-12-30T11:31:37.371Z"
+  }
+ ]
 }
