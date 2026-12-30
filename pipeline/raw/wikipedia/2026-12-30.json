@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-30",
+ "records": [
+  {
+   "sourceId": "wiki:de:Neokatechumenaler Weg",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Neokatechumenaler_Weg",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/30",
+    "status": 200
+   },
+   "title": "Neokatechumenaler Weg",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Neokatechumenale Weg (NKW), auch Neo-Katechumenaler Weg oder Neokatechumenat genannt, ist eine zu den neuen geistlichen Gemeinschaften gerechnete Gruppierung in der römisch-katholischen Kirche, die ein spezielles (Neu-)Katechumenat zur (Wieder-)Einführung bereits getaufter Erwachsener in den christlichen Glauben anwendet. Die Mitglieder werden kurz auch Neos oder Kikos genannt. Die Bewegung versteht ihre Glaubensunterweisung als „Reiseroute“ (Itinerarium). Dabei steht nicht die Vermittlung von Glaubenswissen, sondern persönliche Glaubenserfahrung im Mittelpunkt. Ziel des Wegs ist es, eine evangelisierte, geistlich geprägte Welt zu verwirklichen und die persönliche Glaubenserfahrung durch Mission weiterzutragen. Dafür werden auf dem Neokatechumenalen Weg kleine Gemeinschaften gebildet, die nach ihrem Selbstverständnis „wie die Heilige Familie von Nazaret (…) in Demut, Einfachheit und Lobpreis leben“."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-30T04:12:50.454Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Neokatechumenaler_Weg": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Datumsgrenze",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Datumsgrenze",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/30",
+    "status": 200
+   },
+   "title": "Datumsgrenze",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Datumsgrenze verläuft zwischen den beiden Polen der Erde durch den Pazifischen Ozean in der Nähe des 180. Längengrads. Wer die Datumsgrenze passiert, kommt in eine andere Zeitzone mit einem anderen Kalenderdatum: Überquert man die Datumsgrenze mit Ostkurs, gelangt man in den vorangegangenen, bei umgekehrter Richtung in den nächsten Kalendertag. Die Bewohner beiderseits der Datumsgrenze haben nicht das gleiche Kalenderdatum. Dieses ist auf der westlichen um einen Kalendertag höher als auf der östlichen Seite."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-30T04:12:50.454Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Datumsgrenze": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Argentinien-Krise",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Argentinien-Krise",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/30",
+    "status": 200
+   },
+   "title": "Argentinien-Krise",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Ausdruck Argentinien-Krise bezeichnet die letzte große Wirtschaftskrise in Argentinien zwischen 1998 und 2002, deren Auswirkungen bis in das Jahr 2005 zu spüren waren."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-30T04:12:50.454Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Argentinien-Krise": 200
+   }
+  }
+ ]
+}
