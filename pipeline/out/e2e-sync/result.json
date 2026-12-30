@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T10:05:23.248Z",
+ "at": "2026-12-30T11:39:28.685Z",
  "runs": [
   {
    "browser": "webkit",
@@ -111,12 +111,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "cghc sync: PUT ok 2 kB in 0.0 s",
-    "cghc app: hidden",
-    "cghc sync: dirty check n 1 max 1 sum 1",
-    "cghc sync: nothing to upload"
+    "d3fs sync: PUT ok 2 kB in 0.0 s",
+    "d3fs app: hidden",
+    "d3fs sync: dirty check n 1 max 1 sum 1",
+    "d3fs sync: nothing to upload"
    ],
-   "writeDelayMs": 10030,
+   "writeDelayMs": 10044,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -137,14 +137,14 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 269,
+   "lastSyncShownMs": 384,
    "syncDisplay": [
     {
-     "at": 269,
+     "at": 384,
      "t": "Last sync: just now"
     }
    ],
-   "tokenCacheUnproven": true,
+   "tokenCacheUnproven": false,
    "hosts": [
     "127.0.0.1:4176",
     "www.youtube.com",
@@ -269,12 +269,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "06f0 sync: PUT ok 2 kB in 0.0 s",
-    "06f0 app: hidden",
-    "06f0 sync: dirty check n 1 max 0 sum 0",
-    "06f0 sync: nothing to upload"
+    "vver sync: PUT ok 2 kB in 0.0 s",
+    "vver app: hidden",
+    "vver sync: dirty check n 1 max 0 sum 0",
+    "vver sync: nothing to upload"
    ],
-   "writeDelayMs": 10023,
+   "writeDelayMs": 10030,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -295,10 +295,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 83,
+   "lastSyncShownMs": 130,
    "syncDisplay": [
     {
-     "at": 83,
+     "at": 130,
      "t": "Last sync: just now"
     }
    ],
