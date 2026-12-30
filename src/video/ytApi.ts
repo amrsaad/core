@@ -13,6 +13,18 @@ import { QUALITY_UP_MS, startQuality } from './warmup';
 import { abortAction } from '../moments/slotplan';
 import { aheadOf, GATE_FAIR_MS, GATE_OFF_AFTER, gateBudget, gateCounts, gateStrikes, gateWhy, skipsReload, startGateCall } from '../moments/neighborGate';
 
+/** Runde 114: nur der Hostname einer Medienquelle für die Diagnose, nie die ganze Adresse */
+export function mediaHost(url: string): string {
+  if (url.startsWith('blob:')) return 'local';
+  try {
+    return new URL(url, typeof location === 'undefined' ? undefined : location.href).hostname || '?';
+  } catch {
+    return '?';
+  }
+}
+/** Runde 114: ohne Metadaten so lange nach load() steht einmal "video: meta slow" im Protokoll */
+export const META_SLOW_MS = 4000;
+
 /** Runde 87: Zeitabläufe des Start-Gates in Folge in dieser Sitzung (nur Modulvariable, kein Speicher). Ab GATE_OFF_AFTER ist das Gate für die Sitzung aus. */
 let gateStrikeCount = 0;
 let gateOffForSession = false;
@@ -57,6 +69,8 @@ export interface YTPlayer {
   isBuffered?(): boolean;
   /** Nur Stream-Player: Der Moment kommt aus dem Offline-Vorrat (Blob-URL) */
   isLocal?(): boolean;
+  /** Runde 114: nur eigenes Video-Element (Diagnose): readyState, networkState und Host der Quelle. null: YouTube, Deck oder ohne Quelle */
+  netObs?(): { rs: number; ns: number; host: string } | null;
   /**
    * Brief 12: Zähler für angekommene Daten des geladenen Moments. Er wächst, solange Bytes ankommen (Stream: progress-Ereignisse und Pufferende,
    * YouTube: geladener Anteil). Der Feed vergleicht nur, ob sich der Wert ändert, nie die Höhe. 0 heißt: noch kein Byte.
@@ -813,6 +827,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     });
 
   const pending = new WeakMap<HTMLMediaElement, () => void>();
+  /** Runde 114: laufender Zeitgeber "meta slow" je Element */
+  const metaSlow = new WeakMap<HTMLMediaElement, number>();
   /** Runde 15: Grund für ein gewolltes erneutes Laden des Moments (Netzfehler, Spurwechsel), gesetzt unmittelbar vor prepareHls, für die Zeile "hls reload" */
   let reloadWhy = '';
 
@@ -955,7 +971,8 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     const onMeta = () => {
       if (el !== media || el.dataset.src !== src) return; // inzwischen auf das andere Element oder eine andere Quelle gewechselt (Runde 87: auch freigegeben oder zerstört)
       metaMs = Math.round(performance.now() - loadedAt);
-      diag(`hls loadedmetadata ${vstate()} +${Math.round(performance.now() - loadedAt)}ms`);
+      // Runde 114: mit Host, für Messungen je Quelle
+      diag(`hls loadedmetadata ${vstate()} +${Math.round(performance.now() - loadedAt)}ms host=${mediaHost(src)}`);
       // Die Quelle lud in der geregelten Spur: der Host erlaubt CORS. Lud sie erst nach einem Fehler dort unverändert: er erlaubt es nicht.
       if (!loc) {
         if (isLevel(el)) markHost(src, 'ok');
@@ -1013,6 +1030,11 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
       });
       el.src = src;
       el.load();
+      // Runde 114: nur Messung. Gilt, solange dasselbe Element dieselbe Quelle ohne Metadaten hält
+      window.clearTimeout(metaSlow.get(el));
+      metaSlow.set(el, window.setTimeout(() => {
+        if (el.dataset.src === src && el.readyState < 1) diag(`video: meta slow ${mediaHost(src)} ${META_SLOW_MS} ms rs=${el.readyState} ns=${el.networkState}`);
+      }, META_SLOW_MS));
       applyRateTo(el);
       diag(`hls load ${play ? 'play' : 'cue'} start=${start} lane=${isLevel(el) ? 'level' : 'plain'} ${vstate()}`);
     } else onMeta();
@@ -1206,6 +1228,7 @@ export function createPlayer(YT: YTNamespace, el: HTMLElement, videoId: string, 
     getDuration: () => (mode === 'hls' ? (deckMode ? audioDeck.duration(sink) ?? 0 : (media.duration || 0) + offset) : yt.getDuration()),
     isBuffered: () => mode === 'hls' && hlsState === STATE.CUED && (deckMode ? !!deckClip && LOCAL.has(deckClip.key) : media.readyState >= 3),
     isLocal: () => mode === 'hls' && (deckMode ? audioDeck.local(sink) : media.dataset.local === '1'),
+    netObs: () => (mode === 'hls' && !deckMode && media.dataset.src ? { rs: media.readyState, ns: media.networkState, host: mediaHost(media.dataset.src) } : null),
     bytes: () => {
       if (mode === 'hls') {
         // Runde 18: auch das Audio-Deck meldet ankommende Daten, sonst sieht der Hänge-Wächter des Feeds im schwachen Netz nie ein Byte und springt nach 25 s weiter

@@ -1,6 +1,7 @@
+import { mediaHost } from '../src/video/ytApi';
 // Runde 19 (Diag 16.11., Mobilfunk): Video im schwachen Netz. Merker, ein Nachbar, erst nach 3 s stabilem Spiel, früher gestaffelter Wiederholungsstart bei YouTube.
 import { describe, expect, it } from 'vitest';
-import { isWeakNet, isWeakStable, neighborBudget, neighborCall, slowStart, startWatchCall, weakUntil, START_AUTO_TAP_MS, START_GIVEUP_MS, START_RETRY_FIRST_MS, START_RETRY_NEXT_MS, SLOW_START_MS, WEAK_STABLE_MS, WEAK_VIDEO_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
+import { isWeakNet, isWeakStable, neighborBudget, neighborCall, slowStart, soundGuardCall, startWatchCall, undoApplies, weakFromStart, weakUntil, SOUND_GUARD_DEFERS, START_GESTURE_TAP_MS, START_AUTO_TAP_MS, START_GIVEUP_MS, START_RETRY_FIRST_MS, START_RETRY_NEXT_MS, SLOW_START_MS, WEAK_STABLE_MS, WEAK_VIDEO_MS, type ActiveObs, type NeighborObs } from '../src/moments/neighborGate';
 
 const act = (o: Partial<ActiveObs> = {}): ActiveObs => ({ playedBefore: true, playing: false, playingMs: 0, waitingMs: 0, rs: 0, ahead: 0, userPaused: false, sinceMs: 0, weak: true, ...o });
 const nb = (o: Partial<NeighborObs> = {}): NeighborObs => ({ rank: 1, started: false, canplay: false, prevCanplay: true, prevStartedMs: 0, ...o });
@@ -94,23 +95,42 @@ describe('startWatchCall (YouTube, Start in der Geste)', () => {
   it('Ablauf aus der Diag: 3, -1, dann Versuch 1 bei 800 ms, Versuch 2 nach weiteren 2000 ms', () => {
     expect(call(-1, 0, 460)).toEqual({ call: 'wait', waitMs: 340 });
     expect(call(-1, 0, 800)).toEqual({ call: 'retry', try: 1 });
-    expect(call(-1, 1, 1500, 700)).toEqual({ call: 'wait', waitMs: START_RETRY_NEXT_MS - 700 });
-    expect(call(-1, 1, 2800, 2000)).toEqual({ call: 'retry', try: 2 });
+    expect(call(-1, 1, 1500, 700)).toEqual({ call: 'wait', waitMs: START_GESTURE_TAP_MS - 1500 });
+    // Zustand 5 und 2 behalten den zweiten Versuch
+    expect(call(5, 1, 1500, 700)).toEqual({ call: 'wait', waitMs: START_GESTURE_TAP_MS - 1500 });
+    expect(call(5, 1, 2000, 1200)).toEqual({ call: 'wait', waitMs: START_RETRY_NEXT_MS - 1200 });
+    expect(call(5, 1, 2800, 2000)).toEqual({ call: 'retry', try: 2 });
   });
   it('ein Versuch, der an Zustand 3 scheiterte, kommt, sobald der Player wieder -1 meldet', () => {
     expect(call(3, 0, 1200).call).toBe('wait');
     expect(call(-1, 0, 1450)).toEqual({ call: 'retry', try: 1 });
   });
-  it('nach zwei Versuchen kommt nur noch die Tippfläche, nach 6 s', () => {
-    expect(call(-1, 2, 3000, 200)).toEqual({ call: 'wait', waitMs: START_GIVEUP_MS - 3000 });
-    expect(call(-1, 2, START_GIVEUP_MS - 1, 3000)).toEqual({ call: 'wait', waitMs: 1 });
-    expect(call(-1, 2, START_GIVEUP_MS, 3000)).toEqual({ call: 'tap' });
+  it('nach zwei Versuchen in 5 oder 2 kommt nur noch die Tippfläche, nach 6 s', () => {
+    expect(call(5, 2, 3000, 200)).toEqual({ call: 'wait', waitMs: START_GIVEUP_MS - 3000 });
+    expect(call(5, 2, START_GIVEUP_MS - 1, 3000)).toEqual({ call: 'wait', waitMs: 1 });
+    expect(call(5, 2, START_GIVEUP_MS, 3000)).toEqual({ call: 'tap' });
   });
   it('die Tippfläche kommt auch im Zustand 3 nach 6 s (wie bisher)', () => {
     expect(call(3, 0, START_GIVEUP_MS)).toEqual({ call: 'tap' });
   });
   it('höchstens zwei Versuche', () => {
-    expect(call(-1, 2, 5000, 5000).call).toBe('wait');
+    expect(call(5, 2, 5000, 5000).call).toBe('wait');
+  });
+  it('Runde 114: -1 nach gescheitertem Versuch: Tippfläche nach rund 2 s statt 6 s', () => {
+    expect(START_GESTURE_TAP_MS).toBe(2000);
+    expect(call(-1, 1, 1100, 300)).toEqual({ call: 'wait', waitMs: 900 });
+    expect(call(-1, 1, 2000, 1200)).toEqual({ call: 'tap' });
+  });
+  it('Runde 114: ein später Versuch bekommt noch eine Sekunde', () => {
+    expect(call(-1, 1, 2100, 100)).toEqual({ call: 'wait', waitMs: START_AUTO_TAP_MS - 100 });
+    expect(call(-1, 1, 3000, START_AUTO_TAP_MS)).toEqual({ call: 'tap' });
+  });
+  it('Runde 114: ohne Versuch und im Zustand 3 keine frühe Tippfläche', () => {
+    expect(call(-1, 0, 2500)).toEqual({ call: 'retry', try: 1 });
+    expect(call(3, 1, 2500, 1700).call).toBe('wait');
+  });
+  it('Runde 114: puffert der Player nach dem Versuch, wird zu START_GESTURE_TAP_MS wieder geprüft', () => {
+    expect(call(3, 1, 1100, 300)).toEqual({ call: 'wait', waitMs: 900 });
   });
 });
 
@@ -151,10 +171,56 @@ describe('startWatchCall (Runde 72: Start ohne Geste durch automatisches Weiters
   it('die Frist START_GIVEUP_MS gilt weiter als äußere Grenze', () => {
     expect(auto(-1, 0, START_GIVEUP_MS)).toEqual({ call: 'tap', auto: true });
   });
-  it('Start in der Geste: Verhalten unverändert (kein früher Tipp, zwei Versuche, Tippfläche nach 6 s ohne auto)', () => {
-    expect(gest(-1, 1, 1800, START_AUTO_TAP_MS)).toEqual({ call: 'wait', waitMs: START_RETRY_NEXT_MS - START_AUTO_TAP_MS });
-    expect(gest(-1, 1, 2800, 2000)).toEqual({ call: 'retry', try: 2 });
-    expect(gest(-1, 2, START_GIVEUP_MS, 3000)).toEqual({ call: 'tap' });
+  it('Start in der Geste: ohne auto, früher Tipp nur bei -1 (Runde 114)', () => {
+    expect(gest(-1, 1, 1800, START_AUTO_TAP_MS)).toEqual({ call: 'wait', waitMs: START_GESTURE_TAP_MS - 1800 });
+    expect(gest(5, 1, 2800, 2000)).toEqual({ call: 'retry', try: 2 });
+    expect(gest(-1, 1, START_GESTURE_TAP_MS, 1200)).toEqual({ call: 'tap' });
     expect(startWatchCall({ st: -1, tries: 1, sinceCmdMs: 1800, sinceTryMs: START_AUTO_TAP_MS, noGesture: false })).toEqual(gest(-1, 1, 1800, START_AUTO_TAP_MS));
+  });
+});
+
+describe('Runde 114: Tonwächter', () => {
+  const base = { active: true, moving: false, otherGesture: false, defers: 0 };
+  it('handelt nur in Ruhe auf dem aktiven Moment', () => {
+    expect(soundGuardCall(base)).toBe('go');
+    expect(soundGuardCall({ ...base, active: false })).toBe('drop');
+    expect(soundGuardCall({ ...base, otherGesture: true })).toBe('drop');
+  });
+  it('bei laufender Bewegung neu ansetzen, nicht endlos', () => {
+    expect(soundGuardCall({ ...base, moving: true })).toBe('defer');
+    expect(soundGuardCall({ ...base, moving: true, defers: SOUND_GUARD_DEFERS })).toBe('drop');
+  });
+});
+
+describe('Runde 114: Gestenstart zurücknehmen', () => {
+  const base = { gestureAt: 1000, now: 2000, windowMs: 3000, mid: 'm1', st: 2 };
+  it('frisch: ja, ohne Kennung oder Marke: nein', () => {
+    expect(undoApplies(base)).toBe(true);
+    expect(undoApplies({ ...base, mid: '' })).toBe(false);
+    expect(undoApplies({ ...base, gestureAt: 0 })).toBe(false);
+  });
+  it('alt: nur, wenn der Slot noch läuft oder puffert', () => {
+    expect(undoApplies({ ...base, now: 9000 })).toBe(false);
+    expect(undoApplies({ ...base, now: 9000, st: 1 })).toBe(true);
+    expect(undoApplies({ ...base, now: 9000, st: 3 })).toBe(true);
+  });
+});
+
+describe('Runde 114: Netzurteil aus Wisch bis playing', () => {
+  const base = { ms: 7000, coldStart: false, audio: false, tapped: false };
+  it('langsam ohne Tipp: schwach', () => expect(weakFromStart(base)).toBe(true));
+  it('nach einem Tipp, beim Kaltstart, im Audio-Reiter oder schnell: kein Urteil', () => {
+    expect(weakFromStart({ ...base, tapped: true })).toBe(false);
+    expect(weakFromStart({ ...base, coldStart: true })).toBe(false);
+    expect(weakFromStart({ ...base, audio: true })).toBe(false);
+    expect(weakFromStart({ ...base, ms: 900 })).toBe(false);
+  });
+});
+
+describe('Runde 114: Host für die Diagnose', () => {
+  it('nur der Hostname, Blob als local', () => {
+    expect(mediaHost('https://host.test/pfad/a.mp4?x=1')).toBe('host.test');
+    expect(mediaHost('blob:abc')).toBe('local');
+    expect(mediaHost('kein url')).toBe('?');
   });
 });

@@ -115,7 +115,7 @@ async function scenario(type, name, view) {
     r.notes.preloadStartMs = preloadAt;
     r.notes.tapAtMs = tapAt;
     c.hungStart = hung !== undefined && (await page.evaluate(() => window.__core.moment().id)) === `ted-${hung}:100`;
-    c.noSwitchWhileLoading = !d1.some((l) => /video: switch ted-\d+:\d+ -> /.test(l)) && d1.some((l) => /^video: no skip while loading ted-\d+:\d+ via=tab waited=\d+$/.test(l));
+    c.noSwitchWhileLoading = !d1.some((l) => /video: switch ted-\d+:\d+ -> /.test(l)) && d1.some((l) => /^video: no skip while loading ted-\d+:\d+ via=tab waited=\d+( rs=\d ns=\d host=\S+)?$/.test(l));
     c.tapSurfaceAfter12s = tapAt !== null && tapAt >= 11_000 && tapAt <= 18_000;
     c.preloadWithin2200 = preloadAt !== null && preloadAt <= 2200;
     // Z3: der Sprung auf den bereiten Nachbarn: sein <video> spielt laut (freigeschaltet im Tipp auf den Reiter), kein abgelehntes play(), kein muted-retry

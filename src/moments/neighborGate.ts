@@ -172,6 +172,8 @@ export const START_POLL_MS = 250;
  * so lange noch in -1, 5 oder 2, kommt die Tippfläche sofort, ohne die restlichen Sekunden bis START_GIVEUP_MS (ms). Ein zweiter Versuch ohne Geste hilft dort nicht.
  */
 export const START_AUTO_TAP_MS = 1000;
+/** Runde 114: Start in der Geste, Player nach dem ersten Wiederholungsversuch weiter auf -1: Tippfläche so lange nach dem Startbefehl (ms), der Versuch bekommt mindestens START_AUTO_TAP_MS */
+export const START_GESTURE_TAP_MS = 2000;
 
 export type StartCall =
   /** Noch nichts tun, in waitMs erneut prüfen */
@@ -185,6 +187,7 @@ export type StartCall =
  * Was die Startüberwachung jetzt tut. st = Zustand des Players, tries = bisherige Wiederholungen, sinceCmdMs = Zeit seit dem Startbefehl in der Geste,
  * sinceTryMs = Zeit seit dem letzten Wiederholungsversuch (egal bei tries 0). Zustand 3 (puffert) und 1 (spielt) bekommen nie einen Versuch (Regel aus Runde 17).
  * Versuche nur bei -1, 5 oder 2. Die Tippfläche kommt nach START_GIVEUP_MS, auch wenn der Player puffert (wie bisher).
+ * Runde 114: Start in der Geste, Zustand -1 und der erste Versuch ohne Erfolg: Tippfläche schon nach START_GESTURE_TAP_MS. Zustand 3 bleibt ausgenommen.
  * Runde 72: noGesture (Start ohne Geste durch automatisches Weiterschalten): steht der Player in -1, 5 oder 2, nachdem ein Wiederholungsversuch START_AUTO_TAP_MS
  * zurückliegt, kommt die Tippfläche sofort (auto: true). Im Zustand 3 gilt unverändert die Grenze START_GIVEUP_MS, und auch dort kommt sie mit auto: true.
  */
@@ -199,9 +202,16 @@ export function startWatchCall(o: { st: number; tries: number; sinceCmdMs: numbe
   }
   // Nach einem Versuch ohne Geste im Zustand 3: im Prüftakt weiter beobachten, damit ein Rückfall auf -1, 5 oder 2 sofort zur Tippfläche führt
   if (auto && o.tries >= 1) return { call: 'wait', waitMs: Math.max(1, Math.min(START_POLL_MS, giveIn)) };
+  // Runde 114: in der Geste bleibt -1 nach einem Versuch fast immer -1, nicht bis START_GIVEUP_MS warten
+  if (!auto && o.tries >= 1 && o.st === -1) {
+    const tapIn = Math.max(START_GESTURE_TAP_MS - o.sinceCmdMs, START_AUTO_TAP_MS - o.sinceTryMs);
+    return tapIn <= 0 ? { call: 'tap' } : { call: 'wait', waitMs: Math.max(1, Math.min(tapIn, giveIn)) };
+  }
   if (o.tries >= START_RETRY_MAX) return { call: 'wait', waitMs: Math.max(1, giveIn) };
   const dueIn = o.tries === 0 ? START_RETRY_FIRST_MS - o.sinceCmdMs : START_RETRY_NEXT_MS - o.sinceTryMs;
-  if (dueIn > 0) return { call: 'wait', waitMs: Math.min(dueIn, giveIn) };
+  // Runde 114: nach dem ersten Versuch spätestens zu START_GESTURE_TAP_MS wieder prüfen, auch wenn der Player gerade puffert
+  const earlyIn = !auto && o.tries >= 1 && o.sinceCmdMs < START_GESTURE_TAP_MS ? START_GESTURE_TAP_MS - o.sinceCmdMs : giveIn;
+  if (dueIn > 0) return { call: 'wait', waitMs: Math.min(dueIn, giveIn, earlyIn) };
   if (!retryable) return { call: 'wait', waitMs: Math.min(START_POLL_MS, giveIn) };
   return { call: 'retry', try: o.tries + 1 };
 }
@@ -390,3 +400,32 @@ export function needsYtBeforeStart(m: Pick<Moment, 'form' | 'hls' | 'videoId'> |
   if (form === 'text' || m.form === 'text') return false;
   return streamKind(m) === 'youtube';
 }
+
+/** Runde 114: so oft setzt der Tonwächter bei laufender Bewegung neu an, dann gibt er auf */
+export const SOUND_GUARD_DEFERS = 5;
+/**
+ * Runde 114: darf der Tonwächter des Moments jetzt handeln? drop: der Moment ist nicht mehr aktiv, seit dem Setzen gab es einen Gestenstart für einen anderen Moment,
+ * oder die Bewegung dauert zu lange. defer: Wisch oder Feder läuft noch (der Index zeigt noch auf den alten Moment), neu ansetzen.
+ */
+export function soundGuardCall(o: { active: boolean; moving: boolean; otherGesture: boolean; defers: number }): 'go' | 'defer' | 'drop' {
+  if (!o.active || o.otherGesture) return 'drop';
+  if (o.moving) return o.defers < SOUND_GUARD_DEFERS ? 'defer' : 'drop';
+  return 'go';
+}
+
+/**
+ * Runde 114: gehört dieser Slot zu einem zurückzunehmenden Gestenstart? Ohne Moment-Kennung nie. Ein Start älter als windowMs nur, wenn der Slot noch läuft
+ * oder puffert (gefangene Feder lange gehalten), sonst bliebe er hörbar.
+ */
+export function undoApplies(o: { gestureAt: number; now: number; windowMs: number; mid: string; st: number }): boolean {
+  if (!o.gestureAt || !o.mid) return false;
+  return o.now - o.gestureAt < o.windowMs || o.st === 1 || o.st === 3;
+}
+
+/** Runde 114: Netzurteil "schwach" aus der Zeit Wisch bis playing. War ein Tipp zum Starten nötig, steckt die Wartezeit auf den Nutzer darin: kein Urteil. */
+export function weakFromStart(o: { ms: number; coldStart: boolean; audio: boolean; tapped: boolean }): boolean {
+  return !o.coldStart && !o.audio && !o.tapped && slowStart(o.ms);
+}
+
+/** Runde 114: Unterbrechungen unter dieser Dauer stehen nicht im Protokoll (ms) */
+export const STALL_LOG_MS = 200;

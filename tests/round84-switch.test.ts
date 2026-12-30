@@ -79,7 +79,7 @@ describe('Runde 84: Verdrahtung im Feed (Quelltext)', () => {
     expect((feed.match(/autoMove\.current = true;/g) ?? []).length).toBeGreaterThanOrEqual(8);
   });
   it('die neuen Diagnosezeilen stehen im Feed', () => {
-    expect(feed).toContain('`video: no skip while loading ${m.id} via=${reachVia.current} waited=${Math.round(waitedSw)}`');
+    expect(feed).toContain('`video: no skip while loading ${m.id} via=${reachVia.current} waited=${Math.round(waitedSw)}${no ? ` rs=${no.rs} ns=${no.ns} host=${no.host}` : \'\'}`');
     expect(feed).toContain('`video: waiting for tap ${m.id} (slow start)`');
   });
 });

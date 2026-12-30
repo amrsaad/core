@@ -99,7 +99,7 @@ try {
     // Zeile "no skip while loading ... via=tab", nach 12 s die Tippfläche (Zeile "waiting for tap ... (slow start)"). Früher (Runde 41) kam hier der Wechsel nach 2,5 bis 6 s,
     // er gilt jetzt nur noch für automatisch erreichte Momente (e2e loadhold, Fall B).
     c.notSwitched = !sw && !d.some((l) => /^video: switch ted-/.test(l));
-    c.noSkipLine = d.some((l) => /^video: no skip while loading ted-2:100 via=tab waited=\d+$/.test(l));
+    c.noSkipLine = d.some((l) => /^video: no skip while loading ted-2:100 via=tab waited=\d+( rs=\d ns=\d host=\S+)?$/.test(l));
     c.tapSurfaceSlowStart = d.some((l) => /^video: waiting for tap ted-2:100 \(slow start\)$/.test(l));
     c.stillSameMoment = (await page.evaluate(() => window.__core.moment()?.id)) === 'ted-2:100';
     c.leftNotSeen = (await page.evaluate(() => window.__core.probe('ted-2:100').seen)) === null;

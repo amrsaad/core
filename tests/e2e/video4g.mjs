@@ -12,6 +12,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { webcrypto as crypto } from 'node:crypto';
 import { chromium, devices, webkit } from 'playwright';
 import { onPageError } from './pageerrors.mjs';
+import { arrange, diag, hlsM, makePool, openPage, showMoment, swipeUp, ytM } from './ytlib.mjs';
 
 const [url = 'http://127.0.0.1:4173/core/', out = 'pipeline/out/e2e-video4g'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -502,6 +503,61 @@ const runSlow3GNoSkip = async (browser, ios) => {
   return r;
 };
 
+// Runde 114: zwei eigene Videos, dann YouTube. Der Tonwächter des ersten Wischs (Zeitgeber 1500 ms) wird während der Feder des zweiten fällig: er darf das eben
+// pausierte vorige Video nicht wieder starten. Damit das nicht am Takt des Runners hängt, hält der Test die 1500-ms-Zeitgeber des ersten Wischs fest und löst sie beim
+// Loslassen des zweiten aus (nach dem Gestenstart, die Feder läuft).
+const runSoundGuard = async (browser) => {
+  const r = { name: 'soundguard-gesture', checks: {} };
+  const c = r.checks;
+  const moments = [hlsM(1), hlsM(2), ytM(1), ytM(2), ytM(3), ytM(4)];
+  const { pool, k: key2 } = await makePool(moments);
+  const init = () => {
+    window.__held = []; window.__hold = false; window.__plays = []; window.__fired = null;
+    const st = window.setTimeout.bind(window);
+    window.setTimeout = (fn, ms, ...a) => { if (window.__hold && ms === 1500) { window.__held.push(fn); return 0; } return st(fn, ms, ...a); };
+    const P = HTMLMediaElement.prototype;
+    const play = P.play;
+    P.play = function () { window.__plays.push({ src: String(this.src), at: performance.now() }); return play.call(this); };
+  };
+  const { cx, pg, errors } = await openPage(browser, { pool, k: key2, url, init });
+  const [a, b, y] = moments;
+  await pg.mouse.click(196, 420); // Ton an
+  await showMoment(pg, a.id);
+  await pg.waitForTimeout(2000);
+  await arrange(pg, [b.id, y.id]);
+  await pg.evaluate(() => { window.__hold = true; });
+  await swipeUp(pg);
+  c.onSecondOwn = await waitFor(pg, (id) => window.__core.moment().id === id, b.id, 5000);
+  await pg.evaluate(() => { window.__hold = false; });
+  await pg.waitForTimeout(2500);
+  await arrange(pg, [y.id]);
+  await pg.evaluate(() => {
+    window.addEventListener('pointerup', () => {
+      const moving = !!document.querySelector('[data-moving]');
+      window.__fired = { at: performance.now(), moving, n: window.__held.length, idx: window.__core.idx() };
+      for (const fn of window.__held.splice(0)) fn();
+    }, { once: true });
+  });
+  const from = await pg.evaluate(() => window.__core.diag().length);
+  await swipeUp(pg);
+  c.onYoutube = await waitFor(pg, (id) => window.__core.moment().id === id, y.id, 5000);
+  await pg.waitForTimeout(5000);
+  const res = await pg.evaluate(() => ({ fired: window.__fired, plays: window.__plays }));
+  const lines = (await diag(pg)).slice(from);
+  r.fired = res.fired;
+  r.playsAfter = res.plays.filter((x) => res.fired && x.at >= res.fired.at);
+  c.guardDueWhileMoving = !!res.fired && res.fired.n >= 1 && res.fired.moving;
+  c.gestureStart = lines.includes(`yt: play in gesture ${y.id}`);
+  c.noPlayOnPrevious = !r.playsAfter.some((x) => x.src.endsWith('/2.m3u8'));
+  // das vorige Video liegt in Slot 1. Der Wächter des neuen Moments (Slot 2) darf laufen
+  c.noGuardOnPrevious = !lines.some((x) => /^soundGuard slot1 /.test(x));
+  c.noUndoneLine = !lines.some((x) => x.startsWith('yt: gesture play undone'));
+  c.pageErrors = errors.length === 0;
+  r.lines = lines.filter((x) => /^yt:|^soundGuard|^go |play#|state /.test(x)).slice(-30);
+  await cx.close();
+  return r;
+};
+
 // Brief 23 (Issue 48): iOS-Regeln im Nachbau (window.__ytIos): unMute ohne Geste hält ein stumm gestartetes Video an, ein lauter Start ohne Geste
 // läuft an und hält sich nach 800 ms selbst an, danach bleibt jeder laute Start ohne Geste ohne Wirkung. Nach cue ist der erste Start kalt (600 bis 1200 ms),
 // PLAYING kommt also erst nach dem Ende der Feder.
@@ -636,7 +692,7 @@ const runIosSwipes = async (browser, name) => {
     c.cTapPlaysInGesture = playsAfterTap && after.some((x) => x === `yt: play in gesture ${m.id} (tap)`) && after.some((x) => x.startsWith(`yt: playing after gesture ${m.id}`));
   }
   // Teil 3 (Issue 54): der Start in der Geste kommt nie auf PLAYING (state 3, dann -1, window.__ytStartHang). Erwartet (Runde 18b, nach Runde 19): der erste
-  // "yt: retry start" früh (rund 0,8 s), höchstens zwei, nach rund 6 s die Tippfläche "Tap to play", kein soundGuard, kein watchdog, kein Skip in 13 s.
+  // "yt: retry start" früh (rund 0,8 s), höchstens zwei, nach rund 2 s (Runde 114, vorher 6 s) die Tippfläche "Tap to play", kein soundGuard, kein watchdog, kein Skip in 13 s.
   // Der Tipp (Schalter weg) startet in der Geste, danach spielt der Moment.
   {
     await page.waitForTimeout(1500);
@@ -669,7 +725,8 @@ const runIosSwipes = async (browser, name) => {
     c.hCuedBeforeSwipe = cuedBefore === 5;
     c.hPlayInGesture = moved && lines.some((x) => x === `yt: play in gesture ${m.id}`);
     c.hEarlyRetry = retried && lines.filter((x) => x.startsWith(`yt: retry start ${m.id}`)).length <= 2 && retryAfterMs >= 600 && retryAfterMs < 2000;
-    c.hTapAfterRetry = tapShown && !tapBeforeRetry && tapAfterMs >= 5500 && tapAfterMs < 10_000 && lines.some((x) => x.startsWith(`yt: no start ${m.id} st=`)) && lines.some((x) => x === `yt: tap to play ${m.id}`);
+    // Runde 114: -1 nach dem Versuch: Tippfläche nach rund 2 s
+    c.hTapAfterRetry = tapShown && !tapBeforeRetry && tapAfterMs >= 1500 && tapAfterMs < 4500 && lines.some((x) => x.startsWith(`yt: no start ${m.id} st=`)) && lines.some((x) => x === `yt: tap to play ${m.id}`);
     c.hTapSurface = tapShown && atTap.tapAttr && atTap.tapText === 'Tap to play' && atTap.tapVisible && atTap.poster && atTap.play && !atTap.paused;
     c.hNoSoundGuard = !lines.some((x) => /^soundGuard/.test(x));
     c.hNoWatchdogSkip = idxAfter === idx0 + 1 && !lines.some((x) => x.startsWith('watchdog') || x.startsWith('skipped (not seen)') || x.startsWith('video: gave up')) && still.tapAttr;
@@ -749,6 +806,14 @@ for (const ios of [true, false]) if (!process.env.ONLY || `slow3g-no-skip-bytes-
 } catch (e) {
   results.runs.push({ name: `slow3g-no-skip-bytes-arriving-${ios ? 'ios' : 'android'}`, error: String(e), checks: { ran: false } });
   console.log(`slow3g-no-skip: FEHLER ${String(e).slice(0, 300)}`);
+}
+if (!process.env.ONLY || 'soundguard-gesture'.includes(process.env.ONLY)) try {
+  const r = await runSoundGuard(browser);
+  results.runs.push(r);
+  console.log(`${r.name}: ${JSON.stringify(r.checks)}`);
+} catch (e) {
+  results.runs.push({ name: 'soundguard-gesture', error: String(e), checks: { ran: false } });
+  console.log(`soundguard: FEHLER ${String(e).slice(0, 300)}`);
 }
 // Brief 23: iOS-Fall in Chromium und, wenn E2E_BROWSERS webkit nennt, auch in WebKit (ohne Netzdrossel, darum ohne CDP)
 if (!process.env.ONLY || 'ios-youtube-swipes'.includes(process.env.ONLY)) {

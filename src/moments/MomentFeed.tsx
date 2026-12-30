@@ -1,5 +1,5 @@
 import { describeMedia, holdsNeighbor, needsLoad, type MediaItem } from './slotplan';
-import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, slowStart, START_GIVEUP_MS, START_NO_YT_WAIT, START_REACH, START_POLL_MS, startWatchCall, SWITCH_MS, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs, type Reach } from './neighborGate';
+import { audioNoYt, hlsBehindYt, isWeakNet, needsYtBeforeStart, neighborCall, PRELOAD_EARLY_MS, recoverCall, START_GIVEUP_MS, START_NO_YT_WAIT, START_REACH, START_POLL_MS, soundGuardCall, STALL_LOG_MS, startWatchCall, SWITCH_MS, undoApplies, weakFromStart, switchCall, VIDEO_SWITCH, weakUntil, YT_START_WAIT_MS, youtubeObs, type ActiveObs, type Reach } from './neighborGate';
 import { notesRow } from './notesrow';
 import { diagLog, netType } from '../lib/diag';
 import { markFirstPlay, setFeedLoading, setPlayPhase, setReading, setWeakNet } from '../lib/sync/firstPlay';
@@ -162,6 +162,9 @@ interface Slot {
   sentPlayAt: number;
   /** Brief 23 (iOS): Zeitpunkt des Starts direkt im Wisch-Handler (0: nicht so gestartet) und ob sein PLAYING schon in der Diag steht */
   gestureAt: number;
+  /** Runde 114: Beginn der laufenden Unterbrechung (0: keine) und die schon festgehaltenen Angaben zur Zeile "video: stall" */
+  stallAt: number;
+  stallNote: string;
   gestureLogged: boolean;
   /** Brief 23 (iOS, Sicherheitsnetz c): Fremdpausen dieses Moments als aktueller Moment, Zeitpunkt des einen Weiterstart-Versuchs (0: keiner) und sein Zeitgeber */
   selfPauses: number;
@@ -182,7 +185,7 @@ interface Slot {
   recoveries: number;
   recoveredAt: number;
 }
-const newSlot = (): Slot => ({ host: null, el: null, player: null, lateMount: null, ready: false, index: -1, st: STATE.UNSTARTED, mid: '', loadStart: -1, broken: false, tries: 0, pos: 0, warm: 'idle', warmTimer: 0, warmAt: 0, visited: false, coverMs: 0, coverEnd: 0, coverTimer: 0, cover: null, stalls: 0, playedAt: 0, ownPause: false, sentPlayAt: 0, gestureAt: 0, gestureLogged: false, selfPauses: 0, resumeAt: 0, resumeTimer: 0, bytesSeen: 0, bytesAt: 0, cueAt: 0, preloadLogged: false, stillLogged: false, startTimer: 0, startRetried: false, recoveries: 0, recoveredAt: 0 });
+const newSlot = (): Slot => ({ host: null, el: null, player: null, lateMount: null, ready: false, index: -1, st: STATE.UNSTARTED, mid: '', loadStart: -1, broken: false, tries: 0, pos: 0, warm: 'idle', warmTimer: 0, warmAt: 0, visited: false, coverMs: 0, coverEnd: 0, coverTimer: 0, cover: null, stalls: 0, playedAt: 0, ownPause: false, sentPlayAt: 0, gestureAt: 0, stallAt: 0, stallNote: '', gestureLogged: false, selfPauses: 0, resumeAt: 0, resumeTimer: 0, bytesSeen: 0, bytesAt: 0, cueAt: 0, preloadLogged: false, stillLogged: false, startTimer: 0, startRetried: false, recoveries: 0, recoveredAt: 0 });
 /**
  * Brief 23 (Issue 48): Auf iOS laufen YouTube-Momente nicht stumm vorgewärmt (WebKit hält sie beim Lautschalten ohne Geste an). Sie werden nur
  * per cue vorbereitet und beim Wisch direkt im Handler der Berührung laut gestartet (Variante a des Briefs). Eigene Streams sind nicht betroffen.
@@ -939,10 +942,13 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     });
   };
   /** Ein im Wisch-Handler gestarteter Moment, der nie aktuell wurde (Finger fängt die Feder, Seite federt zurück): anhalten, der aktuelle läuft weiter */
+  /** Runde 114: letzter Start im Wisch-Handler (Zeit, Moment), für den Tonwächter */
+  const lastGesture = useRef({ at: 0, mid: '' });
   const undoGesturePlay = (keep?: Slot) => {
     let undone = false;
     for (const sl of slots.current) {
-      if (sl === keep || !sl.gestureAt || sl.index === idxRef.current) continue;
+      // Runde 114: alte Marken und geleerte Slots überspringen
+      if (sl === keep || sl.index === idxRef.current || !undoApplies({ gestureAt: sl.gestureAt, now: performance.now(), windowMs: GESTURE_MS, mid: sl.mid, st: sl.st })) continue;
       sl.gestureAt = 0;
       sl.gestureLogged = false;
       clearStartWatch(sl);
@@ -956,6 +962,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       }
       diag.current.push(`yt: gesture play undone ${sl.mid}`);
     }
+    // Runde 114: der zurückgenommene Gestenstart zählt für den Tonwächter nicht mehr
+    if (undone) lastGesture.current = { at: 0, mid: '' };
     // Der aktuelle Moment wurde im Wisch-Handler angehalten, ohne dass ein Wechsel folgte: weiter (der Player hat in einer Geste gespielt, der Befehl braucht keine)
     const cs = current();
     if (undone && !keep && cs.st === STATE.PAUSED && !userPaused.current && endedAt.current !== idxRef.current && !textRef.current && !forYouRef.current && !recallRef.current) {
@@ -986,6 +994,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       if (soundOn.current) sl.player.unMute();
       sl.player.playVideo();
       sl.gestureAt = performance.now();
+      lastGesture.current = { at: sl.gestureAt, mid: m!.id };
       sl.gestureLogged = false;
       // Runde 19: kein setPlaybackRate mehr direkt nach dem Startbefehl. Der Player ist noch nicht gestartet und fiel nach 3 oft auf -1 zurück (Diag 16.11.),
       // ein Tempobefehl mitten im Start ist der einzige eigene Befehl dort. Das Tempo kommt mit PLAYING (onState, auch für den Nachbarn in der Geste).
@@ -1004,6 +1013,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   /**
    * Issue 54 (iOS): nach einem Start in der Geste muss PLAYING kommen. Bleibt der Player bei -1, 3 oder 5, gehen gestaffelt bis zu zwei
    * weitere playVideo ab (ohne Tonänderung, nie im Zustand 3, Runde 19: nach 800 ms und 2000 ms später), nach 6 s ohne PLAYING steht die Tippfläche "Tap to play" (Weg aus Brief 23).
+   * Runde 114: bleibt der Player nach einem Versuch auf -1, steht sie schon nach rund 2 s.
    * Ein Nachbar, der nie aktuell wurde (Feder zurück), wird von undoGesturePlay abgeräumt, die Überwachung endet dort mit.
    */
   /**
@@ -1146,6 +1156,11 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         waitRef.current = null;
       }
     }
+    // Runde 114: bis zum ersten Fortschritt ist es Startwartezeit, keine Lücke
+    if (waitRef.current?.id === id) {
+      gapRef.current = null;
+      return;
+    }
     if (st !== STATE.PLAYING && st !== STATE.BUFFERING) {
       gapRef.current = null;
       return;
@@ -1192,10 +1207,18 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     }
     syncCover(slot);
   };
+  /** Runde 114: die Zeile "video: stall" steht erst am Ende der Unterbrechung, mit Dauer, und nur ab STALL_LOG_MS */
+  const flushStall = (slot: Slot, left = false) => {
+    if (!slot.stallAt) return;
+    const ms = Math.round(performance.now() - slot.stallAt);
+    slot.stallAt = 0;
+    if (ms >= STALL_LOG_MS) diag.current.push(`video: stall ${slot.stallNote}, ${ms} ms${left ? ' (left)' : ''}`);
+  };
   /** Neuer Moment im Slot: Warmlauf, Abdeckfläche und Zähler zurück auf Anfang */
   const resetWarm = (slot: Slot) => {
     window.clearTimeout(slot.warmTimer);
     window.clearTimeout(slot.coverTimer);
+    flushStall(slot, true);
     Object.assign(slot, { warm: 'idle', warmTimer: 0, warmAt: 0, visited: false, stalls: 0, playedAt: 0, coverMs: 0, coverEnd: 0, coverTimer: 0 });
     setCover(slot, false);
   };
@@ -1265,7 +1288,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       const ms = Math.round(performance.now() - sw.t0);
       diag.current.push(`first-frame ${ms}ms ${sw.buffered ? 'buffered' : 'cold'}${slot.player?.isLocal?.() ? ' local' : ''}`);
       // Runde 19: Wisch bis playing über 3 s (nicht der Kaltstart der App) merkt das schwache Netz. Audio-Reiter: das Deck führt seinen eigenen Merker.
-      if (!vstat.current?.start && weakForm.current !== 'audio' && slowStart(ms)) markWeakVideo();
+      // Runde 114: nach einem Tipp zum Starten ist die Zeit kein Netzurteil
+      if (weakFromStart({ ms, coldStart: !!vstat.current?.start, audio: weakForm.current === 'audio', tapped: tappedMid.current === slot.mid })) markWeakVideo();
       pre?.recordStart(ms, sw.buffered);
       update((x) => ({ ...x, playLatency: addSample(x.playLatency, { ms, buffered: sw.buffered, at: Date.now() }) }));
     }
@@ -1274,7 +1298,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     if (!vs || vs.done || slot.index !== vs.j || vs.j !== idxRef.current || !m || streamKind(m) !== 'youtube') return;
     vs.done = true;
     const playing = Math.round(performance.now() - vs.t0);
-    diag.current.push(`video: ${vs.start ? 'start' : 'swipe'}→ready ${vs.readyAt ?? playing}ms, →playing ${playing}ms, net ${netType()}, ${vs.mode}`);
+    diag.current.push(`video: ${vs.start ? 'start' : 'swipe'}→ready ${vs.readyAt ?? playing}ms, →playing ${playing}ms, net ${netType()}, ${vs.mode}${tappedMid.current === slot.mid ? ' tap' : ''}`);
     if (vs.start) return; // der Kaltstart zählt nicht in Median und p90 der Wische
     ytFrames.current.push(playing);
     const n = ytFrames.current.length;
@@ -1320,6 +1344,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
    */
   const parkNeighbor = (slot: Slot, m: Moment) => {
     nbr.current.wait.add(slot);
+    // Runde 114: ein geparkter Slot trägt keinen Gestenstart mehr
+    slot.gestureAt = 0;
+    slot.gestureLogged = false;
     if (slot.mid && slot.mid !== m.id && slot.player?.unloadPreload?.()) {
       slot.mid = '';
       slot.loadStart = -1;
@@ -1598,10 +1625,18 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
   // Verweigerung, sonst stand "Tap for sound" bei laufendem Ton (28.10.). Dann später noch einmal prüfen.
   // Nach dem ersten Tipp bleibt der Ton an. Startet ein Moment nicht von selbst, wird noch einmal angestoßen und
   // der Zustand protokolliert. Nie mehr stummschalten, nie mehr "Tap for sound" zurückholen (Max, 28. und 29.10.).
-  const soundGuard = (j: number, attempt = 0) => {
+  // Runde 114: since = erstes Setzen (bleibt beim Neuansetzen), defers = Neuansätze wegen laufender Bewegung
+  const soundGuard = (j: number, attempt = 0, since = performance.now(), defers = 0) => {
     window.setTimeout(() => {
       const sl = slotFor(j);
-      if (idxRef.current !== j || userPaused.current || !sl.player || forYouRef.current || recallRef.current) return;
+      const g = lastGesture.current;
+      const call = soundGuardCall({ active: idxRef.current === j, moving: moving(), otherGesture: g.at > since && g.mid !== sl.mid, defers });
+      if (call === 'drop') return;
+      if (call === 'defer') {
+        soundGuard(j, attempt, since, defers + 1);
+        return;
+      }
+      if (userPaused.current || !sl.player || forYouRef.current || recallRef.current) return;
       if (sl.st === STATE.PLAYING || !soundOn.current) return;
       // Brief 23 (iOS, Variante c): nach einer Selbstpause des Players kein Nachstoßen mehr, es gibt einen Weiterstart und dann die Tippfläche
       if (IOS && sl.selfPauses > 0) return;
@@ -1612,12 +1647,12 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       // Runde 17: ein YouTube-Player im Zustand 3 puffert schon auf Spielen. Ein weiteres playVideo() stört den Puffer (Diag 16.11.: drei Anstöße in 5 s bei Stockung),
       // darum nur lesen und später erneut prüfen. Bleibt er nicht im Puffern, greift der Anstoß wie bisher.
       if (sl.st === STATE.BUFFERING && sl.index === idxRef.current && activeIsYoutube()) {
-        soundGuard(j, attempt);
+        soundGuard(j, attempt, since);
         return;
       }
       diag.current.push(`soundGuard slot${sl.index} st=${sl.st} attempt=${attempt}`);
       try { sl.player.playVideo(); } catch { /* Player noch nicht bereit */ }
-      if (attempt < 3) soundGuard(j, attempt + 1);
+      if (attempt < 3) soundGuard(j, attempt + 1, since);
     }, attempt === 0 ? 1500 : 2500);
   };
 
@@ -2084,6 +2119,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       if (prevM && endedAt.current !== prev) log(prevM, readOk ? { read: true } : {});
       prevWasYt.current = !!prevM && prevM.form !== 'text' && !prevM.audio && streamKind(prevM) === 'youtube';
       prevWasHls.current = !!prevM && prevM.form !== 'text' && !prevM.audio && streamKind(prevM) !== 'youtube';
+      flushStall(current(), true);
       current().player?.pauseVideo();
       idxRef.current = next;
       if (msOnRef.current) setMeta(queue.current[next]);
@@ -2533,6 +2569,7 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
               onState: (st) => {
                 if (slot.mid) diag.current.push(`slot${s} ${slot.mid} state ${st}`);
                 slot.st = st;
+                if (st !== STATE.BUFFERING) flushStall(slot);
                 // Spielzeit des aktuellen Moments (Entscheidung 45)
                 const pm = queue.current[slot.index];
                 if (pm && slot.index === idxRef.current && !textRef.current) played.current.set(pm.id, st === STATE.PLAYING);
@@ -2572,7 +2609,10 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
                     if (st === STATE.BUFFERING && slot.playedAt) {
                       slot.stalls++;
                       const ho = slot.player?.hlsObs?.();
-                      diag.current.push(`video: stall #${slot.stalls} ${slot.mid} after ${Math.round((performance.now() - slot.playedAt) / 100) / 10}s, net ${netType()}${ho ? `, rs=${ho.rs} ahead=${ho.ahead.toFixed(1)}s` : ''}${document.visibilityState === 'hidden' ? ', app hidden' : ''}`);
+                      if (!slot.stallAt) {
+                        slot.stallAt = performance.now();
+                        slot.stallNote = `#${slot.stalls} ${slot.mid} after ${Math.round((performance.now() - slot.playedAt) / 100) / 10}s, net ${netType()}${ho ? `, rs=${ho.rs} ahead=${ho.ahead.toFixed(1)}s` : ''}${document.visibilityState === 'hidden' ? ', app hidden' : ''}`;
+                      }
                     }
                   }
                 }
@@ -2862,7 +2902,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
         s.el?.removeAttribute('data-live');
         s.el?.removeAttribute('data-hold');
         window.clearTimeout(s.startTimer);
-        Object.assign(s, { player: null, lateMount: null, ready: false, index: -1, st: STATE.UNSTARTED, mid: '', loadStart: -1, broken: false, tries: 0, pos: 0, warm: 'idle', warmTimer: 0, warmAt: 0, visited: false, coverMs: 0, coverEnd: 0, coverTimer: 0, stalls: 0, playedAt: 0, ownPause: false, sentPlayAt: 0, gestureAt: 0, gestureLogged: false, selfPauses: 0, resumeAt: 0, resumeTimer: 0, bytesSeen: 0, bytesAt: 0, cueAt: 0, preloadLogged: false, stillLogged: false, startTimer: 0, startRetried: false, recoveries: 0, recoveredAt: 0 });
+        flushStall(s, true);
+        Object.assign(s, { player: null, lateMount: null, ready: false, index: -1, st: STATE.UNSTARTED, mid: '', loadStart: -1, broken: false, tries: 0, pos: 0, warm: 'idle', warmTimer: 0, warmAt: 0, visited: false, coverMs: 0, coverEnd: 0, coverTimer: 0, stalls: 0, playedAt: 0, ownPause: false, sentPlayAt: 0, gestureAt: 0, stallAt: 0, stallNote: '', gestureLogged: false, selfPauses: 0, resumeAt: 0, resumeTimer: 0, bytesSeen: 0, bytesAt: 0, cueAt: 0, preloadLogged: false, stillLogged: false, startTimer: 0, startRetried: false, recoveries: 0, recoveredAt: 0 });
         if (s.cover) s.cover.style.visibility = 'hidden';
       }
       // Runde 84: Deck-Modus: das Deck pausiert und versteckt sich, der IFrame bleibt. Zusammenfassung in die Diagnose.
@@ -3022,7 +3063,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
           // Runde 84: ein vom Nutzer angesteuerter Moment, der noch lädt, wird nicht ersetzt. Der Ladezustand bleibt, nach USER_LOAD_GRACE_MS steht die Tippfläche (kein Skip).
           if (sw.call === 'hold' && !holdNoted.current.has(m.id)) {
             holdNoted.current.add(m.id);
-            diag.current.push(`video: no skip while loading ${m.id} via=${reachVia.current} waited=${Math.round(waitedSw)}`);
+            // Runde 114: eigene Medien mit Ladezustand und Host (YouTube hat kein Element, dort bleibt die Zeile wie bisher)
+            const no = p.netObs?.();
+            diag.current.push(`video: no skip while loading ${m.id} via=${reachVia.current} waited=${Math.round(waitedSw)}${no ? ` rs=${no.rs} ns=${no.ns} host=${no.host}` : ''}`);
           }
           if (sw.call === 'tap') {
             showTapMoment(sl.mid || m.id, `video: waiting for tap ${m.id} (slow start)`);
@@ -3856,6 +3899,9 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
     // Runde 8: der Kopf ist beim Tipp noch nicht da, ein anderer Moment liegt bereit im Vorrat: der bereite startet, im Tipp (Geste), der Kopf bleibt direkt dahinter
     if (au) readyFirst(idxRef.current, 'start');
     const sl = current();
+    // Runde 73: der Nutzer hat diesen Moment gewählt, der Wechsel "ohne erstes Bild" ersetzt ihn nicht mehr (nur Video, Audio bleibt unverändert)
+    // Runde 114: vor dem Startbefehl, damit auch ein sofortiges PLAYING den Tipp sieht
+    if (!au) tappedMid.current = sl.mid;
     try {
       if (soundOn.current) sl.player?.unMute();
       sl.player?.playVideo();
@@ -3875,8 +3921,6 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       }
     }
     clearTapPlay();
-    // Runde 73: der Nutzer hat diesen Moment gewählt, der Wechsel "ohne erstes Bild" ersetzt ihn nicht mehr (nur Video, Audio bleibt unverändert)
-    if (!au) tappedMid.current = sl.mid;
     startWait(queue.current[idxRef.current]);
     // Issue 54: auch dieser Start wird überwacht (ein Wiederholungsstart, dann wieder die Tippfläche), nie ein Watchdog-Skip.
     // Audio: lehnt das Element den Start ab, meldet das Deck es sofort wieder und die Tippfläche steht erneut.

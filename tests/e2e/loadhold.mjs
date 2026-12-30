@@ -44,7 +44,7 @@ try {
     await sleep(5000);
     const dMid = (await diag(pg)).slice(n0);
     c['A nach 5 s: B noch aktuell (kein Wechsel)'] = (await cur(pg)) === B;
-    c['A nach 5 s: Zeile "no skip while loading B via=swipe" genau einmal'] = lineHas(dMid, /^video: no skip while loading .* via=swipe waited=\d+$/, B).length === 1;
+    c['A nach 5 s: Zeile "no skip while loading B via=swipe" genau einmal'] = lineHas(dMid, /^video: no skip while loading .* via=swipe waited=\d+( rs=\d ns=\d host=\S+)?$/, B).length === 1;
     c['A nach 5 s: kein "video: switch", kein "skipped (not seen)" für B'] = !dMid.some((l) => /^video: switch /.test(l) || (/^skipped \(not seen\)/.test(l) && l.includes(B)));
     c['A: B spielt danach (Zustand 1) und ist noch aktuell'] = (await waitFor(pg, () => window.__core.state() === 1, undefined, 12000)) && (await cur(pg)) === B;
     const dEnd = (await diag(pg)).slice(n0);
@@ -94,7 +94,7 @@ try {
     await sleep(5000);
     const d = (await diag(pg)).slice(n0);
     c['C nach 5 s: derselbe Moment noch aktuell'] = (await cur(pg)) === first;
-    c['C: Zeile "no skip while loading ... via=tab"'] = d.some((l) => /^video: no skip while loading .* via=tab waited=\d+$/.test(l));
+    c['C: Zeile "no skip while loading ... via=tab"'] = d.some((l) => /^video: no skip while loading .* via=tab waited=\d+( rs=\d ns=\d host=\S+)?$/.test(l));
     c['C: kein Skip'] = !d.some((l) => /^video: switch |^skipped \(not seen\)/.test(l));
     c['C: spielt danach'] = (await waitFor(pg, () => window.__core.state() === 1, undefined, 12000)) && (await cur(pg)) === first;
     c['C: keine Seitenfehler'] = errors.length === 0;
@@ -160,7 +160,7 @@ try {
     await sleep(5000);
     const d = await diag(pg);
     c['F: der erste Moment nach dem Start bleibt (kein Wechsel nach 3 s)'] = (await cur(pg)) === first && !d.some((l) => /^video: switch /.test(l));
-    c['F: Zeile "no skip while loading ... via=tab"'] = d.some((l) => /^video: no skip while loading .* via=tab waited=\d+$/.test(l));
+    c['F: Zeile "no skip while loading ... via=tab"'] = d.some((l) => /^video: no skip while loading .* via=tab waited=\d+( rs=\d ns=\d host=\S+)?$/.test(l));
     c['F: keine Seitenfehler'] = errors.length === 0;
     await cx.close();
   }
