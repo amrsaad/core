@@ -191,7 +191,7 @@ export type StartCall =
  * Runde 72: noGesture (Start ohne Geste durch automatisches Weiterschalten): steht der Player in -1, 5 oder 2, nachdem ein Wiederholungsversuch START_AUTO_TAP_MS
  * zurückliegt, kommt die Tippfläche sofort (auto: true). Im Zustand 3 gilt unverändert die Grenze START_GIVEUP_MS, und auch dort kommt sie mit auto: true.
  */
-export function startWatchCall(o: { st: number; tries: number; sinceCmdMs: number; sinceTryMs: number; noGesture?: boolean }): StartCall {
+export function startWatchCall(o: { own?: boolean; st: number; tries: number; sinceCmdMs: number; sinceTryMs: number; noGesture?: boolean }): StartCall {
   const auto = !!o.noGesture;
   if (o.sinceCmdMs >= START_GIVEUP_MS) return auto ? { call: 'tap', auto } : { call: 'tap' };
   const giveIn = START_GIVEUP_MS - o.sinceCmdMs;
@@ -203,14 +203,15 @@ export function startWatchCall(o: { st: number; tries: number; sinceCmdMs: numbe
   // Nach einem Versuch ohne Geste im Zustand 3: im Prüftakt weiter beobachten, damit ein Rückfall auf -1, 5 oder 2 sofort zur Tippfläche führt
   if (auto && o.tries >= 1) return { call: 'wait', waitMs: Math.max(1, Math.min(START_POLL_MS, giveIn)) };
   // Runde 114: in der Geste bleibt -1 nach einem Versuch fast immer -1, nicht bis START_GIVEUP_MS warten
-  if (!auto && o.tries >= 1 && o.st === -1) {
+  // own: eigenes Video (kein YouTube). Dort kann -1 auch nur "lädt noch" heißen, die frühe Tippfläche gilt nur für YouTube.
+  if (!auto && !o.own && o.tries >= 1 && o.st === -1) {
     const tapIn = Math.max(START_GESTURE_TAP_MS - o.sinceCmdMs, START_AUTO_TAP_MS - o.sinceTryMs);
     return tapIn <= 0 ? { call: 'tap' } : { call: 'wait', waitMs: Math.max(1, Math.min(tapIn, giveIn)) };
   }
   if (o.tries >= START_RETRY_MAX) return { call: 'wait', waitMs: Math.max(1, giveIn) };
   const dueIn = o.tries === 0 ? START_RETRY_FIRST_MS - o.sinceCmdMs : START_RETRY_NEXT_MS - o.sinceTryMs;
   // Runde 114: nach dem ersten Versuch spätestens zu START_GESTURE_TAP_MS wieder prüfen, auch wenn der Player gerade puffert
-  const earlyIn = !auto && o.tries >= 1 && o.sinceCmdMs < START_GESTURE_TAP_MS ? START_GESTURE_TAP_MS - o.sinceCmdMs : giveIn;
+  const earlyIn = !auto && !o.own && o.tries >= 1 && o.sinceCmdMs < START_GESTURE_TAP_MS ? START_GESTURE_TAP_MS - o.sinceCmdMs : giveIn;
   if (dueIn > 0) return { call: 'wait', waitMs: Math.min(dueIn, giveIn, earlyIn) };
   if (!retryable) return { call: 'wait', waitMs: Math.min(START_POLL_MS, giveIn) };
   return { call: 'retry', try: o.tries + 1 };

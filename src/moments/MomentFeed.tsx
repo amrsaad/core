@@ -1036,7 +1036,8 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       sl.startTimer = 0;
       if (!stuck()) return;
       const now = performance.now();
-      const c = startWatchCall({ st: sl.st, tries, sinceCmdMs: now - t0, sinceTryMs: lastTryAt ? now - lastTryAt : 0, noGesture });
+      const wm = queue.current[sl.index];
+      const c = startWatchCall({ own: !!wm && wm.id === mid && streamKind(wm) !== 'youtube', st: sl.st, tries, sinceCmdMs: now - t0, sinceTryMs: lastTryAt ? now - lastTryAt : 0, noGesture });
       // Runde 84: automatisch erreichter Moment im schwachen Netz: der Wechsel auf einen bereiten Stream-Nachbarn kommt erst nach SWITCH_AUTO_WEAK_MS (6 s). Die Tippfläche nach START_GIVEUP_MS
       // käme gleichzeitig und verhinderte ihn: sie wartet nur im schwachen Netz, solange ein bereiter Nachbar da ist, höchstens 1,5 s länger (im guten Netz kommt sie wie vor Runde 84) (der Wechsel ist dann schon gefallen oder der Nachbar nicht mehr bereit).
       if (c.call === 'tap' && noGesture && reachVia.current === 'auto' && (poorRef.current || weakNow()) && now - t0 >= START_GIVEUP_MS && now - t0 < START_GIVEUP_MS + 1500 && (hlsReadyAt(idxRef.current + 1) || hlsReadyAt(idxRef.current + 2))) {
@@ -1290,8 +1291,11 @@ export function MomentFeed({ pool: rawPool, state, update: updateProp, active, o
       // Runde 19: Wisch bis playing über 3 s (nicht der Kaltstart der App) merkt das schwache Netz. Audio-Reiter: das Deck führt seinen eigenen Merker.
       // Runde 114: nach einem Tipp zum Starten ist die Zeit kein Netzurteil
       if (weakFromStart({ ms, coldStart: !!vstat.current?.start, audio: weakForm.current === 'audio', tapped: tappedMid.current === slot.mid })) markWeakVideo();
-      pre?.recordStart(ms, sw.buffered);
-      update((x) => ({ ...x, playLatency: addSample(x.playLatency, { ms, buffered: sw.buffered, at: Date.now() }) }));
+      // Runde 114: dasselbe gilt für das Netzurteil des Vorladers und die Startzeiten-Statistik
+      if (tappedMid.current !== slot.mid) {
+        pre?.recordStart(ms, sw.buffered);
+        update((x) => ({ ...x, playLatency: addSample(x.playLatency, { ms, buffered: sw.buffered, at: Date.now() }) }));
+      }
     }
     const vs = vstat.current;
     const m = queue.current[slot.index];

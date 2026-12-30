@@ -224,3 +224,14 @@ describe('Runde 114: Host für die Diagnose', () => {
     expect(mediaHost('kein url')).toBe('?');
   });
 });
+
+// Runde 114 Nacharbeit: die frühe Tippfläche gilt nur für YouTube, eigene Videos behalten die alte Staffel
+describe('startWatchCall bei eigenem Video', () => {
+  it('Zustand -1 nach dem ersten Versuch: keine Tippfläche nach 2 s', () => {
+    const c = startWatchCall({ own: true, st: -1, tries: 1, sinceCmdMs: 2100, sinceTryMs: 1300 });
+    expect(c.call).not.toBe('tap');
+  });
+  it('YouTube im selben Zustand: Tippfläche', () => {
+    expect(startWatchCall({ st: -1, tries: 1, sinceCmdMs: 2100, sinceTryMs: 1300 }).call).toBe('tap');
+  });
+});
