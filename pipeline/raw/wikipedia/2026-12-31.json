@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2026-12-31",
+ "records": [
+  {
+   "sourceId": "wiki:de:OutKast",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/OutKast",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/31",
+    "status": 200
+   },
+   "title": "OutKast",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "OutKast ist ein US-amerikanisches Hip-Hop-Duo aus Atlanta, bestehend aus André 3000 und Big Boi. Es war als Teil der Dungeon Family maßgeblich an der Entwicklung des Genres Dirty South und dessen überregionaler Akzeptanz beteiligt und ist bekannt dafür, mit den verschiedensten Musikstilen zu experimentieren. Die vom Südstaatenslang geprägten Texte von Big Boi und André 3000 beziehen sich dabei häufig auf das Leben in ihrer Heimatstadt."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2026-12-31T04:08:51.951Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/OutKast": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Irene Oldendorff",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Irene_Oldendorff",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/31",
+    "status": 200
+   },
+   "title": "Irene Oldendorff",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Die Irene Oldendorff war ein deutscher Frachtdampfer der Lübecker Reederei Egon Oldendorff. Beim Untergang des Schiffes am 31. Dezember 1951 in der Emsmündung kamen alle 22 Besatzungsmitglieder und ein Lotse ums Leben."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-31T04:08:51.951Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Irene_Oldendorff": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Der General (1926)",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Der_General_(1926)",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2026/12/31",
+    "status": 200
+   },
+   "title": "Der General (1926)",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der General ist eine 1926 gedrehte Stummfilm-Komödie von und mit Buster Keaton. Der Film spielt zur Zeit des Amerikanischen Bürgerkrieges und basiert auf dem historisch verbürgten Andrews-Überfall vom 12. April 1862. Der Lokomotivführer Johnnie Gray nimmt einsam die Verfolgung seiner von nordstaatlichen Spionen entführten Lokomotive General auf. Mit Hartnäckigkeit und Erfindungsreichtum gelingt es ihm, sowohl seine Maschine als auch die Gunst seines geliebten Mädchens Annabelle Lee zurückzuerobern."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2026-12-31T04:08:51.951Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Der_General_(1926)": 200
+   }
+  }
+ ]
+}
