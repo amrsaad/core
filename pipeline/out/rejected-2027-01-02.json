@@ -1,8 +1,8 @@
 {
  "date": "2027-01-02",
  "seed": false,
- "candidates": 88,
- "accepted": 88,
+ "candidates": 109,
+ "accepted": 109,
  "rejectedCount": 0,
  "passRate": 1,
  "selected": 16,
@@ -11,7 +11,7 @@
   "body": 0,
   "beat": 2
  },
- "total": 4713,
+ "total": 4729,
  "rejected": [],
  "skippedByBuilder": [
   {
@@ -881,6 +881,422 @@
   {
    "id": "pmid:43240216",
    "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41707077",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42497322",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41802172",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42896642",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41678750",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42524860",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41564280",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43078246",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40668983",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42785498",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41672366",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42489607",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39746595",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40849032",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42951099",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:41954482",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:38647511",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36565904",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36893438",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36055924",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:35718050",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:34991965",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39365199",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:34393212",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37406879",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38613533",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37611892",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36423732",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36642673",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37217093",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:36333227",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37154065",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42923109",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42465843",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42318005",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43082429",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42621039",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43145150",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42250455",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43085139",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42553294",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43209286",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42661791",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42760898",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41508653",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42714031",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42587704",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42497721",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42793799",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42487782",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42798531",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42620506",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42364039",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42745769",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42748669",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41346855",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42523659",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43151348",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42691785",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42597681",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42707855",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42302306",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42896140",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43141579",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41043137",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43031664",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41531409",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43197401",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42148069",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43259961",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42358682",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43133568",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43060977",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40619882",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41057224",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42867412",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
+  },
+  {
+   "id": "pmid:41087038",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:43024799",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42530633",
+   "reason": "Sperrliste: nur Ausblick"
+  },
+  {
+   "id": "pmid:42483938",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39256000",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41416636",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:40845214",
+   "reason": "Zahl im Titel fehlt im Conclusion-Satz"
+  },
+  {
+   "id": "pmid:39332844",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41850726",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38213003",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38413134",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41398985",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42028821",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42862730",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:42970420",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38416448",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38015738",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:39242177",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37883406",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:37578094",
+   "reason": "Sperrliste: nennt gepoolte Werte nicht"
+  },
+  {
+   "id": "pmid:39193818",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38599681",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36517215",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:41004274",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36669871",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36038357",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:36113975",
+   "reason": "Titel zu lang für Headline"
+  },
+  {
+   "id": "pmid:38626029",
+   "reason": "kein Conclusion-Satz unter 400 Zeichen"
   }
  ]
 }
