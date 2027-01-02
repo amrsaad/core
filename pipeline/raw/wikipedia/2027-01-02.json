@@ -1,0 +1,78 @@
+{
+ "source": "wikipedia",
+ "date": "2027-01-02",
+ "records": [
+  {
+   "sourceId": "wiki:de:Der Astronaut (Loriot)",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Der_Astronaut_(Loriot)",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2027/01/02",
+    "status": 200
+   },
+   "title": "Der Astronaut (Loriot)",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Der Astronaut ist ein Sketch des deutschen Humoristen Loriot. In ihm will ein Fernsehmoderator einen vermeintlichen US-Astronauten interviewen. Schnell wird jedoch klar, dass der Mann nur ein deutscher Verwaltungsinspektor ist. Der Moderator stellt dennoch seine für den Astronauten vorbereiteten Fragen, die für einen Verwaltungsbeamten vollkommen unpassend sind."
+   },
+   "meta": {
+    "kind": "tfa"
+   },
+   "fetchedAt": "2027-01-02T03:58:49.849Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Der_Astronaut_(Loriot)": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Eduardo Duhalde",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Eduardo_Duhalde",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2027/01/02",
+    "status": 200
+   },
+   "title": "Eduardo Duhalde",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Eduardo Alberto Duhalde Maldonado ist ein argentinischer Politiker, der zwischen dem 2. Januar 2002 und dem 25. Mai 2003 Präsident von Argentinien war. Zuvor war er von 1991 bis 1999 Gouverneur der Provinz Buenos Aires."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2027-01-02T03:58:49.849Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Eduardo_Duhalde": 200
+   }
+  },
+  {
+   "sourceId": "wiki:de:Nyahururu",
+   "source": "wikipedia",
+   "area": "brain",
+   "topic": "varia",
+   "url": "https://de.wikipedia.org/wiki/Nyahururu",
+   "urlStatus": 200,
+   "api": {
+    "url": "https://api.wikimedia.org/feed/v1/wikipedia/de/featured/2027/01/02",
+    "status": 200
+   },
+   "title": "Nyahururu",
+   "publisher": "Wikipedia",
+   "content": {
+    "extract": "Nyahururu ist mit 2303 m die höchstgelegene Stadt Kenias. Seit einer Gebietsreform 2007 war Nyahururu Hauptstadt des Nyandarua North District, heute liegt sie im Laikipia County. Die Stadt hatte 1999 32.120 Einwohner, davon 24.751 im eigentlichen Stadtgebiet."
+   },
+   "meta": {
+    "kind": "onthisday"
+   },
+   "fetchedAt": "2027-01-02T03:58:49.849Z",
+   "urlChecks": {
+    "https://de.wikipedia.org/wiki/Nyahururu": 200
+   }
+  }
+ ]
+}
