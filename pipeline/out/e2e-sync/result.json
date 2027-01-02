@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T11:02:20.851Z",
+ "at": "2027-01-02T04:06:29.327Z",
  "runs": [
   {
    "browser": "webkit",
@@ -111,12 +111,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "ij3m sync: PUT ok 2 kB in 0.0 s",
-    "ij3m app: hidden",
-    "ij3m sync: dirty check n 1 max 1 sum 1",
-    "ij3m sync: nothing to upload"
+    "eyx4 sync: PUT ok 2 kB in 0.0 s",
+    "eyx4 app: hidden",
+    "eyx4 sync: dirty check n 1 max 1 sum 1",
+    "eyx4 sync: nothing to upload"
    ],
-   "writeDelayMs": 10042,
+   "writeDelayMs": 10040,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -137,10 +137,10 @@
      "tokCache": false
     }
    },
-   "lastSyncShownMs": 368,
+   "lastSyncShownMs": 388,
    "syncDisplay": [
     {
-     "at": 368,
+     "at": 388,
      "t": "Last sync: just now"
     }
    ],
@@ -269,12 +269,12 @@
    },
    "diagLines": 30,
    "diagSample": [
-    "ples sync: PUT ok 2 kB in 0.0 s",
-    "ples app: hidden",
-    "ples sync: dirty check n 1 max 0 sum 0",
-    "ples sync: nothing to upload"
+    "ojae sync: PUT ok 2 kB in 0.0 s",
+    "ojae app: hidden",
+    "ojae sync: dirty check n 1 max 0 sum 0",
+    "ojae sync: nothing to upload"
    ],
-   "writeDelayMs": 10027,
+   "writeDelayMs": 10030,
    "keyProbeB": {
     "raw": true,
     "gh": true,
@@ -295,10 +295,10 @@
      "tokCache": true
     }
    },
-   "lastSyncShownMs": 128,
+   "lastSyncShownMs": 145,
    "syncDisplay": [
     {
-     "at": 128,
+     "at": 145,
      "t": "Last sync: just now"
     }
    ],
